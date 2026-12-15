@@ -17,10 +17,22 @@ from core.models import SecondFactorRule
 LANGUAGES = [("en", "Help"), ("es", "Ayuda"), ("de", "Hilfe"), ("fr", "Aide")]
 
 
-@pytest.fixture(autouse=True)
-def restore_language():
-    with translation.override("en"):
-        yield
+class TestRequestLanguageIsolation:
+    @pytest.fixture(scope="class", params=["de", None])
+    @classmethod
+    def incoming_language(cls, request):
+        with translation.override(request.param):
+            yield request.param
+            # Class teardown runs after the per-test language fixture restores the locale.
+            assert translation.get_language() == request.param
+
+    @pytest.mark.django_db
+    def test_localized_request_restores_language(self, client, incoming_language):
+        assert translation.get_language() == incoming_language
+        page = client.get(reverse("account_login"), HTTP_ACCEPT_LANGUAGE="fr")
+        assert page.status_code == 200
+        assert page["Content-Language"] == "fr"
+        assert 'aria-label="Aide"' in page.content.decode()
 
 
 @pytest.mark.django_db

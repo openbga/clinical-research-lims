@@ -1,6 +1,20 @@
 """Fixtures for every test suite run from the repository root (pyproject testpaths)."""
 
 import pytest
+from django.utils import translation
+
+
+@pytest.fixture(autouse=True)
+def _restore_language():
+    """Keep the language activated by a test client request within the test."""
+    language = translation.get_language()
+    try:
+        yield
+    finally:
+        if language is None:
+            translation.deactivate_all()
+        else:
+            translation.activate(language)
 
 
 @pytest.fixture(autouse=True)
