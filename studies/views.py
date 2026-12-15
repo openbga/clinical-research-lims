@@ -41,7 +41,7 @@ def study_read(view):
     return scoped
 
 
-def _schedule_text(values):
+def _schedule_text(values, *, include_plan=True):
     """Only schedule fields from the audited version belong in its timeline."""
     if "test_code" in values:
         result_format = ResultFormat(values.get("result_format", ResultFormat.NUMERIC))
@@ -50,6 +50,7 @@ def _schedule_text(values):
         return " · ".join(
             part
             for part in (
+                values.get("plan_label") if include_plan else "",
                 values["test_code"],
                 values["specimen_type"],
                 str(result_format.label),
@@ -85,7 +86,9 @@ def _audit_rows(record, *children):
     )
     for event in events:
         if event.action.startswith("protocol."):
-            before, after = _schedule_text(event.before), _schedule_text(event.after)
+            # Requirements cannot change plans. Name the original visit once per change.
+            before = _schedule_text(event.before)
+            after = _schedule_text(event.after, include_plan=not event.before.get("plan_label"))
             if before and after and before != after:
                 event.detail = f"{before} → {after}"
             else:

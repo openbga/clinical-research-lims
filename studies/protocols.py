@@ -102,9 +102,12 @@ def _item(plan, requirement_id):
 
 def _schedule_snapshot(record):
     values = snapshot(record)
-    if isinstance(record, Requirement) and record.container_id is not None:
-        # History must still name the container after a draft code is edited or removed.
-        values["container_code"] = record.container.test_code
+    if isinstance(record, Requirement):
+        # Test codes can recur at another visit. Both the plan and its first test
+        # can be renamed or removed while the draft is open.
+        values["plan_label"] = str(record.plan)
+        if record.container_id is not None:
+            values["container_code"] = record.container.test_code
     return values
 
 

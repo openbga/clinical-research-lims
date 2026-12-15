@@ -15,10 +15,78 @@ from studies.permissions import staff_studies
 from studies.selectors import visit_queue, visits_to_reconcile
 from studies.tests.closeout_helpers import lock
 from studies.tests.factories import make_visit
+from studies.views import _audit_rows
 
 
 def url(route, record):
     return reverse(route, args=[record.pk])
+
+
+def test_history_distinguishes_repeated_tests_after_plan_rename_and_removal(
+    study, manager, client, django_assert_num_queries
+):
+    draft = study.protocols.get()
+    scope = dict(actor=manager, study_id=study.pk, protocol_id=draft.pk, reason="Revise tests")
+    morning, evening = [
+        draft.plans.create(name="Visit A", timepoint=point, day=1)
+        for point in ("Morning", "Evening")
+    ]
+    for revision, plan in [(1, morning), (3, evening)]:
+        first, second = [
+            plan.requirements.create(test_code=code, specimen_type="Matrix A", unit="AU")
+            for code in ("MX1", "MX2")
+        ]
+        added = protocols.save_requirement(
+            **scope,
+            expected_revision=revision,
+            plan_id=plan.pk,
+            container_id=first.pk,
+            test_code="MX3",
+            unit="AU",
+        )
+        protocols.move_test(
+            **scope,
+            expected_revision=revision + 1,
+            plan_id=plan.pk,
+            requirement_id=added.pk,
+            container_id=second.pk,
+        )
+
+    for revision, item in enumerate(morning.requirements.order_by("-pk"), 5):
+        protocols.remove_requirement(
+            **scope,
+            expected_revision=revision,
+            plan_id=morning.pk,
+            requirement_id=item.pk,
+        )
+    protocols.remove_plan(**scope, expected_revision=8, plan_id=morning.pk)
+    protocols.save_plan(
+        **scope, expected_revision=9, plan_id=evening.pk, name="Visit B", timepoint="Later", day=2
+    )
+
+    with django_assert_num_queries(1):
+        history = _audit_rows(draft)
+    client.force_login(manager)
+    html = client.get(url("protocol-detail", draft)).content.decode()
+    test = "MX3 · Matrix A · Numeric · AU"
+    for plan in [morning, evening]:
+        added = f"{plan} · {test} · Container MX1"
+        moved = f"{added} → {test} · Container MX2"
+        events = {
+            event.action: event
+            for event in history
+            if event.after.get("test_code") == "MX3" and event.after["plan"] == plan.pk
+        }
+        assert events["protocol.test_added"].detail == added
+        change = events["protocol.test_moved"]
+        assert change.before["plan_label"] == change.after["plan_label"] == str(plan)
+        assert change.detail == moved and moved in html
+    removed = next(
+        event
+        for event in history
+        if event.before.get("test_code") == "MX3" and event.action == "protocol.requirement_removed"
+    )
+    assert removed.detail == f"Visit A · Morning · {test} · Container MX2"
 
 
 @pytest.fixture
