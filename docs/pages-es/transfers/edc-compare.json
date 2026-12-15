@@ -6,7 +6,7 @@
     {
       "title": "Comprobar un acuse de recibo EDC",
       "steps": [
-        "Compruebe el número de transferencia, el estudio y el patrocinador en el registro de la entrega.",
+        "Compruebe el archivo .edc exacto y su suma SHA-256 completa en el justificante de entrega. Verifique la transferencia, el estudio y el patrocinador.",
         "Seleccione un archivo en [[CSV del acuse de recibo EDC]].",
         "Seleccione [[Comparar acuse de recibo EDC]] y consulte las incidencias."
       ]
@@ -32,7 +32,7 @@
       "items": [
         {
           "label": "Transferencia, estudio y patrocinador",
-          "description": "Compruebe el nombre del archivo .edc, el estudio y el patrocinador. La comparación requiere una entrega registrada, incluida una entrega anterior verificada, y un paquete EDC verificable. Puede comparar tras una respuesta final o una corrección posterior mientras el estudio esté abierto."
+          "description": "Antes de cargar el acuse, compruebe en el justificante externo que el archivo .edc exacto y su suma SHA-256 completa correspondan a la transferencia, el estudio y el patrocinador. Se necesita una entrega registrada, incluida una entrega anterior verificada, y un paquete EDC verificable. Puede comparar tras una respuesta final o una corrección posterior mientras el estudio esté abierto."
         },
         {
           "label": "CSV del acuse de recibo EDC",
@@ -60,7 +60,7 @@
         },
         {
           "label": "package_sha256",
-          "description": "Repita la suma SHA-256 en minúsculas de todo el archivo .edc, incluidos el encabezado EDC1 y el CSV que contiene. Use el SHA-256 del paquete EDC que figura en la transferencia."
+          "description": "Repita la suma SHA-256 en minúsculas de todo el archivo .edc, incluidos el encabezado EDC1 y el CSV que contiene. La suma SHA-256 que figura en la transferencia identifica el archivo EDC reconstruido. Use el justificante externo de entrega para comprobar que coincida con la suma del paquete exacto que se envió."
         },
         {
           "label": "release",

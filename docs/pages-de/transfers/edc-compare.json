@@ -6,7 +6,7 @@
     {
       "title": "Eine EDC-Empfangsbestätigung abgleichen",
       "steps": [
-        "Gleichen Sie Transfernummer, Studie und Sponsor mit dem Liefernachweis ab.",
+        "Gleichen Sie die genaue .edc-Datei und ihre vollständige SHA-256-Prüfsumme mit dem Liefernachweis ab. Prüfen Sie Transfernummer, Studie und Sponsor.",
         "Wählen Sie unter [[CSV-Datei der EDC-Empfangsbestätigung]] eine Datei aus.",
         "Wählen Sie [[EDC-Empfangsbestätigung vergleichen]] und prüfen Sie die Auffälligkeiten."
       ]
@@ -32,7 +32,7 @@
       "items": [
         {
           "label": "Transfer, Studie und Sponsor",
-          "description": "Prüfen Sie den Namen der .edc-Datei, die Studie und den Sponsor. Der Vergleich setzt eine dokumentierte Lieferung voraus, einschließlich einer bestätigten früheren Lieferung, sowie ein prüfbares EDC-Paket. Solange die Studie offen ist, ist ein Vergleich auch nach der endgültigen Antwort oder einer späteren Korrektur möglich."
+          "description": "Gleichen Sie vor dem Upload die genaue .edc-Datei und ihre vollständige SHA-256-Prüfsumme anhand des externen Liefernachweises mit Transfer, Studie und Sponsor ab. Der Vergleich setzt eine dokumentierte Lieferung voraus, einschließlich einer bestätigten früheren Lieferung, sowie ein prüfbares EDC-Paket. Solange die Studie offen ist, ist ein Vergleich auch nach der endgültigen Antwort oder einer späteren Korrektur möglich."
         },
         {
           "label": "CSV-Datei der EDC-Empfangsbestätigung",
@@ -60,7 +60,7 @@
         },
         {
           "label": "package_sha256",
-          "description": "Geben Sie in jeder Zeile die SHA-256-Prüfsumme der gesamten .edc-Datei in Kleinbuchstaben an, einschließlich EDC1-Kopfzeile und enthaltener CSV-Datei. Verwenden Sie die beim Transfer angezeigte SHA-256-Prüfsumme des EDC-Pakets."
+          "description": "Geben Sie in jeder Zeile die SHA-256-Prüfsumme der gesamten .edc-Datei in Kleinbuchstaben an, einschließlich EDC1-Kopfzeile und enthaltener CSV-Datei. Die beim Transfer angezeigte SHA-256-Prüfsumme bezieht sich auf das wiederhergestellte EDC-Archiv. Gleichen Sie sie anhand des externen Liefernachweises mit der Prüfsumme des tatsächlich versandten Pakets ab."
         },
         {
           "label": "release",

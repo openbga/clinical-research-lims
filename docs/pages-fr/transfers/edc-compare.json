@@ -6,7 +6,7 @@
     {
       "title": "Contrôler un accusé de réception EDC",
       "steps": [
-        "Vérifiez le numéro du transfert, l’étude et le promoteur dans le registre de livraison.",
+        "Identifiez le fichier .edc exact et sa somme SHA-256 complète dans le justificatif de livraison. Vérifiez le transfert, l’étude et le promoteur.",
         "Sélectionnez un fichier dans [[CSV de l’accusé de réception EDC]].",
         "Sélectionnez [[Comparer l’accusé de réception EDC]] et examinez les écarts."
       ]
@@ -32,7 +32,7 @@
       "items": [
         {
           "label": "Transfert, étude et promoteur",
-          "description": "Vérifiez le nom du fichier .edc, l’étude et le promoteur. La comparaison exige une livraison consignée, y compris une livraison antérieure vérifiée, et un paquet EDC vérifiable. Une réponse finale ou une correction ultérieure permet toujours la comparaison tant que l’étude est ouverte."
+          "description": "Avant l’import, vérifiez dans le justificatif externe que le fichier .edc exact et sa somme SHA-256 complète correspondent au transfert, à l’étude et au promoteur. La comparaison exige une livraison consignée, y compris une livraison antérieure vérifiée, et un paquet EDC vérifiable. Elle reste possible après une réponse finale ou une correction ultérieure tant que l’étude est ouverte."
         },
         {
           "label": "CSV de l’accusé de réception EDC",
@@ -60,7 +60,7 @@
         },
         {
           "label": "package_sha256",
-          "description": "Répétez la somme SHA-256 en minuscules du fichier .edc complet, y compris l’en-tête EDC1 et le CSV qu’il contient. Utilisez la valeur SHA-256 du paquet EDC affichée sur le transfert."
+          "description": "Répétez la somme SHA-256 en minuscules du fichier .edc complet, y compris l’en-tête EDC1 et le CSV qu’il contient. La valeur affichée sur le transfert identifie l’archive EDC reconstituée. Consultez le justificatif externe de livraison pour confirmer que cette somme correspond au paquet exact envoyé."
         },
         {
           "label": "release",

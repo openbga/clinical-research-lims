@@ -10,7 +10,7 @@
     {
       "title": "Check an EDC receipt",
       "steps": [
-        "Check the transfer number, study and sponsor against your delivery record.",
+        "Use the delivery evidence to match the exact .edc file and its full SHA-256. Verify the transfer number, study and sponsor.",
         "Choose one file in [[EDC receipt CSV]].",
         "Select [[Compare EDC receipt]] and check the findings."
       ]
@@ -36,7 +36,7 @@
       "items": [
         {
           "label": "Transfer, study and sponsor",
-          "description": "Check the .edc file name, study and sponsor. Comparison requires a recorded delivery, including a verified prior delivery, and a verifiable EDC package. A final response or a later correction still allows comparison while the study is open."
+          "description": "Before uploading, use external delivery evidence to match the exact .edc file and its full SHA-256 to the transfer, study and sponsor. Comparison requires a recorded handoff, including a verified prior delivery, and a verifiable EDC package. You can compare after a final response or later correction while the study is open."
         },
         {
           "label": "EDC receipt CSV",
@@ -64,7 +64,7 @@
         },
         {
           "label": "package_sha256",
-          "description": "Repeat the lowercase SHA-256 digest of the entire .edc file, including its EDC1 header and the CSV it contains. Use the EDC package SHA-256 shown on the transfer."
+          "description": "Repeat the lowercase SHA-256 digest of the entire .edc file, including its EDC1 header and the CSV it contains. The EDC package SHA-256 on the transfer identifies the regenerated archive. Use the external delivery evidence to confirm that digest matches the exact package sent."
         },
         {
           "label": "release",
