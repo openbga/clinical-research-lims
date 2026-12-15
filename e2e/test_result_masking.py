@@ -6,6 +6,7 @@ import re
 import secrets
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
+from urllib.parse import urljoin
 
 import pytest
 from conftest import View
@@ -18,16 +19,19 @@ from accounts.models import User
 from accounts.roles import MASKING_CAPABILITY
 from clients.services import set_portal_access
 from results import instruments
-from results.tests.factories import instrument_file, release_result
+from results.tests.factories import instrument_file, make_grouped_visit, release_result
 from specimens.services import dispatch, receive
-from specimens.tests.factories import arrival, manifest
+from specimens.tests.factories import arrival, make_specimen, manifest
 from studies.tests.factories import make_visit
 from transfers.layout import DEFAULT_HEADERS
 from transfers.models import State
 from transfers.selectors import preview
 from transfers.services import prepare, record_step, save_specification
 
-pytestmark = [pytest.mark.django_db(transaction=True), pytest.mark.confirmation]
+pytestmark = [
+    pytest.mark.django_db(transaction=True, reset_sequences=True),
+    pytest.mark.confirmation,
+]
 
 STUDY = "MASK-01"
 PROTECTED_BARCODE = "MASK-0"
@@ -87,6 +91,8 @@ def masked_study():
         expected_client_id=site.client_id,
     )
 
+    # Offset request and specimen IDs in a study outside the analyst's worklist.
+    make_specimen(make_grouped_visit(), barcode="MASK-GROUP")
     dispatch(actor=manager, **manifest(visit, "MASK"))
     for specimen in visit.specimens.all():
         receive(actor=manager, **arrival(specimen))
@@ -188,14 +194,18 @@ def masked_result(page, specimen):
     no_horizontal_scroll(page)
 
 
+def fill_result(dialog, value, reason):
+    field(dialog, "Result value").fill(value)
+    pick(field(dialog, "Quality control"), "pass")
+    if reason:
+        field(dialog, "Reason").fill(reason)
+
+
 def enter_result(page, barcode, value, *, reason=""):
     open_result(page, barcode)
     amend = bool(reason)
     dialog = dialog_for(page, link(page, "Amend result" if amend else "Record result"))
-    field(dialog, "Result value").fill(value)
-    pick(field(dialog, "Quality control"), "pass")
-    if amend:
-        field(dialog, "Reason").fill(reason)
+    fill_result(dialog, value, reason)
     button(dialog, "Save revision" if amend else "Save result").press("Enter")
     expect(page.get_by_text("Result saved for independent review.")).to_be_visible()
 
@@ -215,10 +225,14 @@ def test_result_masking_across_existing_records_and_files(
     users, visit, protected, receipt, batch = masked_study
     study = visit.participant.study
 
-    def sign_in_separately(role):
-        tab = new_context().new_page()
+    def open_tab(context):
+        tab = context.new_page()
         tab.set_viewport_size(view.viewport)
         tab.emulate_media(color_scheme=view.theme)
+        return tab
+
+    def sign_in_separately(role):
+        tab = open_tab(new_context())
         users[role].enter(tab)
         return tab
 
@@ -307,26 +321,46 @@ def test_result_masking_across_existing_records_and_files(
     expect(reviewer.get_by_text(f"Revision 1 · {ORIGINAL} AU · QC passed")).to_be_visible()
     expect(reviewer.get_by_text(OLD_REASON, exact=True)).to_be_visible()
 
-    # The analyst has the old amendment form open while the manager withdraws access.
+    # Open amendments through both detail routes before the manager withdraws access.
+    test_request = protected.test_requests.get()
+    assert test_request.pk != protected.pk
     open_result(analyst, PROTECTED_BARCODE)
-    stale = dialog_for(analyst, link(analyst, "Amend result"))
-    field(stale, "Result value").fill(UNSAVED)
-    pick(field(stale, "Quality control"), "pass")
-    field(stale, "Reason").fill(DRAFT_REASON)
+    expect(analyst).to_have_url(reverse("result-request-detail", args=[test_request.pk]))
+    specimen_tab = open_tab(analyst.context)
+    specimen_detail = reverse("result-detail", args=[protected.pk])
+    specimen_tab.goto(specimen_detail)
+    expect(specimen_tab).to_have_url(specimen_detail)
+
+    amendments = []
+    for tab, path in (
+        (analyst, reverse("result-request-entry", args=[test_request.pk])),
+        (specimen_tab, reverse("result-entry", args=[protected.pk])),
+    ):
+        target = urljoin(tab.url, path)
+        stale = dialog_for(tab, link(tab, "Amend result"))
+        expect(stale.locator("form.vr-form")).to_have_attribute("action", target)
+        expect(stale.locator("legend")).to_have_text(f"{PROTECTED_BARCODE} · MX1")
+        fill_result(stale, UNSAVED, DRAFT_REASON)
+        amendments.append((tab, stale, target))
+
+    revisions = protected.results.order_by("revision")
+    history = list(revisions.values())
+    assert [entry["revision"] for entry in history] == [1, 2, 3]
     decide(page, "Revoke access", users["analyst"].user.username, "Analyst assignment completed")
-    target = reverse("result-entry", args=[protected.pk])
-    with analyst.expect_response(
-        lambda response: response.request.method == "POST" and response.url.endswith(target)
-    ) as posted:
-        button(stale, "Save revision").press("Enter")
-    response = posted.value
-    assert response.status == 403
-    assert_no_private_text(response)
-    assert list(protected.results.order_by("revision").values_list("revision", flat=True)) == [
-        1,
-        2,
-        3,
-    ]
+    for tab, stale, target in amendments:
+        with tab.expect_response(
+            lambda response, target=target: (
+                response.request.method == "POST" and response.url == target
+            )
+        ) as posted:
+            button(stale, "Save revision").press("Enter")
+        response = posted.value
+        assert response.status == 403
+        assert re.search(
+            r"<h1\b[^>]*>\s*You do not have access to this page\s*</h1>", response.text()
+        )
+        assert_no_private_text(response)
+        assert list(revisions.values()) == history
     masked_result(analyst, protected)
     denied(analyst, "instrument-download", receipt.pk, 404, receipt.checksum)
 
