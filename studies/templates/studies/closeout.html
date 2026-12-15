@@ -9,6 +9,7 @@
   <li class="vr-break-anywhere">{{ study.code }}</li>
   <li>{{ study.sponsor }}</li>
   <li>{% blocktranslate count count=sheet.released %}{{ count }} current release{% plural %}{{ count }} current releases{% endblocktranslate %}</li>
+  <li>{% blocktranslate count count=sheet.closed %}{{ count }} request closed without a result{% plural %}{{ count }} requests closed without a result{% endblocktranslate %}</li>
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
   {% if can_mask %}<a class="btn btn-outline-secondary" href="{% url 'study-masking' study.pk %}">{% translate "Result masking" %}</a>{% endif %}
@@ -49,7 +50,7 @@
         </tbody>
       </table>
     </div>
-    {% fill footer %}{% translate "Checks can overlap. Count each visit once, each eligible specimen by its latest revision and each file by its own response." %}{% endfill %}
+    {% fill footer %}{% translate "Checks can overlap. Each visit counts once. Each eligible test request needs sponsor acceptance of its current release or an independent reviewer’s decision to close it without a result. Each delivered file needs a final response." %}{% endfill %}
   {% endpanel %}
   {% endfill %}
   {% fill aside %}

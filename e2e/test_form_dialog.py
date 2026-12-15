@@ -341,6 +341,7 @@ def _research_dialog_paths():
 
     from accounts.models import User
     from accounts.roles import MASKING_CAPABILITY
+    from results.services import decide_request
     from specimens.models import Discrepancy, Specimen
     from studies import masking
     from studies.models import Study, Visit
@@ -357,6 +358,8 @@ def _research_dialog_paths():
     in_transit = Specimen.objects.get(barcode="AUR-010-A")
     accepted = Specimen.objects.get(barcode="AUR-007-A")
     review = Specimen.objects.get(barcode="AUR-004-B")
+    pending_entry = accepted.test_requests.get()
+    closed = Specimen.objects.get(barcode="AUR-007-B").test_requests.get()
     question = Discrepancy.objects.get(
         specimen__barcode="AUR-006-A", answered_at__isnull=True, resolved_at__isnull=True
     )
@@ -365,6 +368,14 @@ def _research_dialog_paths():
     sent = batches_for(orbit).get(state=State.SENT)
     manager = User.objects.get(username="demo_data_manager")
     supervisor = User.objects.get(username="demo_supervisor")
+    decide_request(
+        actor=supervisor,
+        request_id=closed.pk,
+        expected_revision=0,
+        expected_sequence=0,
+        action="close",
+        reason="No result available for this test",
+    )
     first = plan.requirements.get(test_code="MX1")
     additional = save_requirement(
         actor=supervisor,
@@ -425,6 +436,10 @@ def _research_dialog_paths():
         "discrepancy-resolve": [question.pk],
         "result-entry": [accepted.pk],
         "result-review": [review.pk],
+        "result-request-entry": [pending_entry.pk],
+        "result-request-review": [review.test_requests.get().pk],
+        "result-request-close": [pending_entry.pk],
+        "result-request-reopen": [closed.pk],
         "transfer-specification": [orbit.pk],
         "transfer-handoff": [prepared.pk],
         "transfer-response": [sent.pk],

@@ -28,21 +28,23 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
     client.force_login(team["supervisor"])
     response = client.get(reverse("dashboard"))
     queues = response.context["queues"]
-    assert {q["label"]: q["count"] for q in queues if q["area"] == "records"} == {
-        "Protocol drafts": 1,
-        "Awaiting receipt": 3,
-        "Open discrepancies": 3,
-        "Awaiting result entry": 2,
-        "Returned for correction": 1,
-        "Quality holds": 1,
-        "Awaiting independent review": 2,
-        "Transfer setup": 0,
-        "Affected deliveries": 0,
-        "Results to prepare": 1,
-        "Prepared files to review": 0,
-        "Awaiting sponsor response": 1,
-        "Acknowledgements to review": 0,
+    assert {q["label"]: (q["count"], q["unit"]) for q in queues if q["area"] == "records"} == {
+        "Protocol drafts": (1, "study"),
+        "Awaiting receipt": (3, "specimen"),
+        "Open discrepancies": (3, "discrepancy"),
+        "Awaiting result entry": (2, "test_request"),
+        "Returned for correction": (1, "test_request"),
+        "Quality holds": (1, "test_request"),
+        "Awaiting independent review": (2, "test_request"),
+        "Transfer setup": (0, "study"),
+        "Affected deliveries": (0, "study"),
+        "Results to prepare": (1, "study"),
+        "Prepared files to review": (0, "study"),
+        "Awaiting sponsor response": (1, "study"),
+        "Acknowledgements to review": (0, "study"),
     }
+    for label in ("1 test request", "2 test requests", "3 specimens", "3 discrepancies"):
+        assert f'<span class="visually-hidden">{label}</span>' in response.content.decode()
     for queue in queues:
         page = client.get(queue["url"])
         assert page.status_code == 200, queue["url"]

@@ -9,6 +9,15 @@ import pytest
 from django.urls import URLResolver, get_resolver, resolve, reverse
 
 from core.form_surfaces import FORM_SURFACES, form_route_patterns, surface_for_request
+from core.templatetags.navigation import ROUTE_ITEMS
+
+
+def test_result_request_routes_share_the_results_menu_and_large_action_dialogs():
+    for action in ("detail", "entry", "review", "close", "reopen"):
+        route = f"result-request-{action}"
+        assert ROUTE_ITEMS[route] == "results"
+        if action != "detail":
+            assert FORM_SURFACES[route] == "lg"
 
 
 def registered_routes(resolver=None, namespaces=(), converters=None):
@@ -54,6 +63,8 @@ def test_every_registered_form_resolves_and_matches_browser_pattern(view_name, s
         "/clients/",
         "/clients/17/",
         "/portal/",
+        reverse("result-detail", args=[17]),
+        reverse("result-request-detail", args=[17]),
         reverse("result-import"),
         reverse("instrument-check"),
         "/lab/profile/",

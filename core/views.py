@@ -16,6 +16,8 @@ from django.views.decorators.http import require_safe
 from accounts.roles import effective_roles, has_role, require_staff
 from clients.models import Client
 from clients.permissions import MANAGE_ROLES as CLIENT_ROLES
+from results.permissions import ENTRY_ROLES, READ_ROLES, REVIEW_ROLES
+from results.selectors import State as ResultState
 from results.selectors import result_worklist
 from specimens.selectors import staff_discrepancies, staff_specimens
 from studies.locking import with_lock_state
@@ -65,6 +67,7 @@ def _queue_count(count, unit):
     formats = {
         "study": ngettext("%(count)s study", "%(count)s studies", count),
         "specimen": ngettext("%(count)s specimen", "%(count)s specimens", count),
+        "test_request": ngettext("%(count)s test request", "%(count)s test requests", count),
         "discrepancy": ngettext("%(count)s discrepancy", "%(count)s discrepancies", count),
         "organization": ngettext("%(count)s organization", "%(count)s organizations", count),
     }
@@ -119,8 +122,8 @@ def _research_queues(user, roles, studies):
             tone="warning",
             note=_("Check the site reply and the laboratory decision still needed."),
         )
-    if roles.intersection(("analyst", "reviewer", "supervisor")):
-        # One grouped read of the latest revision for each eligible specimen.
+    if roles.intersection(READ_ROLES):
+        # Count each requested test by its current status, including masked work.
         result_counts = dict(
             result_worklist(user)
             .order_by()
@@ -128,22 +131,22 @@ def _research_queues(user, roles, studies):
             .annotate(total=Count("pk"))
             .values_list("result_state", "total")
         )
-        if roles.intersection(("analyst", "supervisor")):
+        if roles.intersection(ENTRY_ROLES):
             for state, label, note, tone in (
                 (
-                    "new",
+                    ResultState.NEW,
                     _("Awaiting result entry"),
-                    _("Enter a result for each eligible specimen."),
+                    _("Enter a result for each requested test."),
                     "info",
                 ),
                 (
-                    "returned",
+                    ResultState.RETURNED,
                     pgettext("dashboard queue", "Returned for correction"),
                     _("Read the review before entering a new revision."),
                     "warning",
                 ),
                 (
-                    "hold",
+                    ResultState.HOLD,
                     _("Quality holds"),
                     _("Check the quality decision before entering a new revision."),
                     "hold",
@@ -156,19 +159,19 @@ def _research_queues(user, roles, studies):
                     {"state": state},
                     area="records",
                     icon="list-check",
-                    unit="specimen",
+                    unit="test_request",
                     tone=tone,
                     note=note,
                 )
-        if roles.intersection(("reviewer", "supervisor")):
+        if roles.intersection(REVIEW_ROLES):
             yield _queue(
                 _("Awaiting independent review"),
-                result_counts.get("review", 0),
+                result_counts.get(ResultState.REVIEW, 0),
                 "result-list",
-                {"state": "review"},
+                {"state": ResultState.REVIEW},
                 area="records",
                 icon="check2",
-                unit="specimen",
+                unit="test_request",
                 tone="progress",
                 note=_("A different reviewer must decide on each submitted result."),
             )

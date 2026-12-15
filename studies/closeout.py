@@ -14,6 +14,7 @@ from accounts.acting import hold_actor
 from accounts.roles import require_role
 from core.audit import record_event
 from core.concurrency import one_reading
+from results.models import TestRequest
 from results.selectors import State as ResultState
 from results.selectors import current_release_ids, with_result_state
 from specimens.models import Discrepancy
@@ -36,6 +37,7 @@ class Checklist:
     revision: int
     counts: dict[str, int]
     released: int
+    closed: int
     draft_id: int | None
     token: str
 
@@ -49,8 +51,10 @@ def _counts(study):
     visits = Visit.objects.filter(participant__study=study)
     queries = Discrepancy.objects.filter(specimen__visit__in=visits, resolved_at=None)
     eligible = eligible_specimens().filter(visit__in=visits)
+    # Include protected tests even when the manager cannot read their results.
+    requests = TestRequest.objects.filter(specimen__in=eligible)
     states = dict(
-        with_result_state(eligible)
+        with_result_state(requests)
         .values("result_state")
         .annotate(total=Count("pk"))
         .values_list("result_state", "total")
@@ -66,7 +70,11 @@ def _counts(study):
     counts = {
         "visits": visits_to_reconcile(visits).count(),
         "queries": queries.count(),
-        **{state: states.get(state, 0) for state in ResultState if state != ResultState.RELEASED},
+        **{
+            state: states.get(state, 0)
+            for state in ResultState
+            if state not in (ResultState.RELEASED, ResultState.CLOSED)
+        },
         **batches.aggregate(
             prepared=Count("pk", filter=Q(state=State.PREPARED)),
             sent=Count("pk", filter=Q(state=State.SENT)),
@@ -74,7 +82,7 @@ def _counts(study):
         "comparisons": open_acknowledgements().filter(transfer__specification__study=study).count(),
         "unaccepted": current_release_ids(eligible).exclude(Exists(accepted)).count(),
     }
-    return counts, states.get(ResultState.RELEASED, 0)
+    return counts, states.get(ResultState.RELEASED, 0), states.get(ResultState.CLOSED, 0)
 
 
 def _checklist(actor, study):
@@ -82,12 +90,12 @@ def _checklist(actor, study):
     revision = StudyActivity.objects.filter(study=study).values_list("revision", flat=True).first()
     revision = revision or 0
     draft = study.protocols.filter(published_at=None).values_list("pk", flat=True).first()
-    counts, released = _counts(study)
+    counts, released, closed = _counts(study)
     payload = json.dumps(
-        [actor.pk, study.pk, locked, revision, counts, released, draft], sort_keys=True
+        [actor.pk, study.pk, locked, revision, counts, released, closed, draft], sort_keys=True
     )
     token = salted_hmac("studies.closeout", payload, algorithm="sha256").hexdigest()
-    return Checklist(study, locked, revision, counts, released, draft, token)
+    return Checklist(study, locked, revision, counts, released, closed, draft, token)
 
 
 @one_reading()
@@ -139,6 +147,7 @@ def decide(*, actor, study_id, intent, token, reason, approval_reference=""):
         checklist={
             "outstanding": sheet.counts,
             "released": sheet.released,
+            "closed": sheet.closed,
             "unused_draft": bool(sheet.draft_id),
         },
         reason=_evidence(reason, "reason", 500),

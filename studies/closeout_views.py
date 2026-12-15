@@ -58,7 +58,7 @@ def _checks(actor, sheet):
         (
             "new",
             _("Awaiting entry"),
-            _("Analysts enter the first result for each eligible specimen."),
+            _("Analysts enter the first result for each requested test."),
         ),
         ("hold", _("QC hold"), _("Analysts investigate the hold and enter a new revision.")),
         (

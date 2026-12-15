@@ -41,7 +41,12 @@ def test_drafts_are_advisory_and_closure_never_overwrites_an_earlier_decision(
             lock(manager, study, initial.token, reason=bad)
     first = lock(manager, study, initial.token)
     assert first.actor == manager and first.locked and first.recorded_at
-    assert first.checklist == {"outstanding": initial.counts, "unused_draft": True, "released": 0}
+    assert first.checklist == {
+        "outstanding": initial.counts,
+        "unused_draft": True,
+        "released": 0,
+        "closed": 0,
+    }
     assert is_locked(study.pk)
     with pytest.raises(ValidationError, match="changed"):
         lock(manager, study, initial.token)
