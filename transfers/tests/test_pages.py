@@ -11,6 +11,7 @@ from core.models import AccessKind, AccessRecord
 from results.tests.factories import release_result
 from studies.models import Study, StudyMember
 from studies.tests.factories import make_visit
+from transfers import forms, layout, selectors, services, views
 from transfers.forms import SpecificationForm
 from transfers.layout import DEFAULT_HEADERS, FIELDS
 from transfers.models import Event, Specification, State, Transfer
@@ -200,13 +201,19 @@ def test_new_columns_require_a_new_version_without_changing_the_archive(client, 
     t = team
     client.force_login(t.manager)
     release_result(t.first, t.analyst, t.reviewer)
+    field_order = tuple(FIELDS)
+    older_fields = {
+        key: label for key, label in FIELDS.items() if key not in {"collected_at", "prior_revision"}
+    }
     with monkeypatch.context() as older:
-        older.delitem(FIELDS, "collected_at")
-        older.delitem(FIELDS, "prior_revision")
-        configure(t, headers={key: DEFAULT_HEADERS[key] for key in FIELDS})
+        # Replacing the mapping preserves column order when the mock is removed.
+        for module in (forms, layout, selectors, services, views):
+            older.setattr(module, "FIELDS", older_fields)
+        configure(t, headers={key: DEFAULT_HEADERS[key] for key in older_fields})
         batch = prepare(**t.scope, token=preview(t.manager, t.study).token)
         record_step(**t.scope, transfer_id=batch.pk, action=State.SENT, reference="EX-OLD")
         original = client.get(url("download", batch)).content
+    assert tuple(FIELDS) == field_order
     assert b"COLLECTED_AT" not in original
     assert b"confirm the updated file columns" in client.get(url("study", t.study)).content
     spec_url = url("specification", t.study)
