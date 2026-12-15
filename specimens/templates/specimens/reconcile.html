@@ -6,7 +6,8 @@
 {% endblock %}
 {% block page_meta %}
   {% page_meta %}
-    <li>{% if visit.status != "scheduled" %}{% status label=visit.get_status_display tone="neutral" %}{% elif not shipment %}{% status label=_("Awaiting dispatch") tone="neutral" %}{% elif incomplete_manifest %}{% status label=_("Incomplete manifest") tone="warning" %}{% elif open_queries %}{% status label=_("Open discrepancies") tone="warning" %}{% elif held %}{% status label=_("On hold") tone="hold" %}{% elif pending %}{% status label=_("Awaiting receipt") tone="progress" %}{% else %}{% status label=_("Reconciled") tone="success" %}{% endif %}</li>
+    {% translate "On hold" context "specimen status" as held_label %}
+    <li>{% if visit.status != "scheduled" %}{% status label=visit.get_status_display tone="neutral" %}{% elif not shipment %}{% status label=_("Awaiting dispatch") tone="neutral" %}{% elif incomplete_manifest %}{% status label=_("Incomplete manifest") tone="warning" %}{% elif open_queries %}{% status label=_("Open discrepancies") tone="warning" %}{% elif held %}{% status label=held_label tone="hold" %}{% elif pending %}{% status label=_("Awaiting receipt") tone="progress" %}{% else %}{% status label=_("Reconciled") tone="success" %}{% endif %}</li>
     <li class="vr-break-anywhere">{{ visit.participant.study.code }}</li>
     <li class="vr-break-anywhere">{{ visit.participant.code }}</li>
     <li class="vr-break-anywhere">{{ visit.label }}</li>
@@ -37,8 +38,10 @@
           {% fact label=_("Additional arrivals") %}{{ additional|length }}{% endfact %}
           {% fact label=_("Manifest reference") value=shipment.reference class="vr-id vr-id-wrap" %}
           {% fact label=_("Dispatch time") %}<time datetime="{{ shipment.dispatched_at|date:'c' }}">{{ shipment.dispatched_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
-          {% fact label=_("Recorded by") value=shipment.declared_by.get_full_name|default:shipment.declared_by.username %}
-          {% fact label=_("Recorded") %}<time datetime="{{ shipment.recorded_at|date:'c' }}">{{ shipment.recorded_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+          {% translate "Recorded by" context "specimen custody recorder" as recorder_label %}
+          {% fact label=recorder_label value=shipment.declared_by.get_full_name|default:shipment.declared_by.username %}
+          {% translate "Recorded" context "specimen dispatch timestamp" as recorded_label %}
+          {% fact label=recorded_label %}<time datetime="{{ shipment.recorded_at|date:'c' }}">{{ shipment.recorded_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
         {% else %}
           {% fact label=_("Manifest") value=_("No declaration yet") %}
         {% endif %}

@@ -19,7 +19,8 @@
       {% fact label=_("Protocol version") value=visit.plan.protocol.label %}
       {% fact label=_("Scheduled") %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
       {% include "portalresearch/_timing.html" with visit=visit only %}
-      {% fact label=_("Recorded") %}<time datetime="{{ visit.shipment.recorded_at|date:'c' }}">{{ visit.shipment.recorded_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+      {% translate "Recorded" context "specimen dispatch timestamp" as recorded_label %}
+      {% fact label=recorded_label %}<time datetime="{{ visit.shipment.recorded_at|date:'c' }}">{{ visit.shipment.recorded_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
     </dl>
   {% endpanel %}
   {% endfill %}

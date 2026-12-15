@@ -10,7 +10,7 @@ from django.db.models import F, Q
 from django.db.models.functions import Upper
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy, gettext_noop, pgettext
+from django.utils.translation import gettext_lazy, gettext_noop, pgettext, pgettext_lazy
 
 # Keep automatically generated record text in its original form. Only translate it for display.
 DISPATCH_LOCATION = gettext_noop("In transit")
@@ -88,11 +88,11 @@ class Specimen(models.Model):
     class Status(models.TextChoices):
         DECLARED = "declared", gettext_lazy("Awaiting receipt")
         NOT_SENT = "not_sent", gettext_lazy("Not sent")
-        MISSING = "missing", gettext_lazy("Missing")
-        ACCEPTED = "accepted", gettext_lazy("Accepted")
+        MISSING = "missing", pgettext_lazy("specimen status", "Missing")
+        ACCEPTED = "accepted", pgettext_lazy("specimen status", "Accepted")
         TIMING = "timing", gettext_lazy("Timing hold")
-        HELD = "held", gettext_lazy("On hold")
-        REJECTED = "rejected", gettext_lazy("Rejected")
+        HELD = "held", pgettext_lazy("specimen status", "On hold")
+        REJECTED = "rejected", pgettext_lazy("specimen status", "Rejected")
         ALIQUOT = "aliquot", gettext_lazy("Aliquot")
 
     visit = models.ForeignKey("studies.Visit", on_delete=models.PROTECT, related_name="specimens")

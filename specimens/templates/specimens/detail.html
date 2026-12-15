@@ -35,7 +35,8 @@
       {% notice tone="warning" label=issue.get_kind_display %}<span class="vr-break-anywhere">{{ issue.display_finding }}</span> <a href="#issue-{{ issue.pk }}">{% translate "Review discrepancy" %}</a>{% endnotice %}
     {% endfor %}
   {% elif specimen.status == "rejected" %}
-    {% notice tone="hold" label=_("Rejected") %}{% translate "This container cannot enter the results worklist." %}{% endnotice %}
+    {% translate "Rejected" context "specimen status" as rejected_label %}
+    {% notice tone="hold" label=rejected_label %}{% translate "This container cannot enter the results worklist." %}{% endnotice %}
   {% elif specimen.status == "missing" or specimen.status == "not_sent" %}
     {% notice tone="neutral" label=_("Resolved without receipt") %}{% translate "The question was closed without a container. No result is expected from this line." %}{% endnotice %}
   {% endif %}
@@ -98,7 +99,7 @@
     {% panel title=_("Custody") heading_id="custody" count=movements|length table=True class="mb-3" %}
       {% list_results items=movements empty_title=_("No movements recorded") empty_body=_("An omitted requirement has no dispatch or receipt.") %}
         <div class="vr-table-wrap"><table class="table vr-table">
-          <thead><tr><th scope="col">{% translate "Movement" %}</th><th scope="col">{% translate "Event time" %}</th><th scope="col">{% translate "Location" %}</th><th scope="col">{% translate "Recorded by" %}</th><th scope="col">{% translate "Recorded at" %}</th></tr></thead>
+          <thead><tr><th scope="col">{% translate "Movement" %}</th><th scope="col">{% translate "Event time" %}</th><th scope="col">{% translate "Location" %}</th><th scope="col">{% translate "Recorded by" context "specimen custody recorder" %}</th><th scope="col">{% translate "Recorded at" %}</th></tr></thead>
           <tbody>
           {% for movement in movements %}
             <tr>
