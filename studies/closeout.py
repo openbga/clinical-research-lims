@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Count, Exists, OuterRef, Q
 from django.utils.crypto import constant_time_compare, salted_hmac
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.debug import sensitive_variables
 
 from accounts.acting import hold_actor
@@ -25,7 +26,7 @@ from .models import Study, StudyActivity, StudyCloseout, Visit
 from .permissions import MANAGERS, REOPEN_ROLES, lock_study_scope, staff_studies
 from .selectors import visits_to_reconcile
 
-STALE = "The study changed. Review the latest closeout checklist before confirming again."
+STALE = _("The study changed. Review the latest closeout checklist before confirming again.")
 
 
 @dataclass(frozen=True)
@@ -102,7 +103,7 @@ def _evidence(value, field, limit):
         or "\x00" in value
         or len(value.strip()) > limit
     ):
-        raise ValidationError({field: f"Enter 1 to {limit} characters."})
+        raise ValidationError({field: _("Enter 1 to %(limit)s characters.") % {"limit": limit}})
     return value.strip()
 
 
@@ -125,9 +126,9 @@ def decide(*, actor, study_id, intent, token, reason, approval_reference=""):
     if reopening:
         approval_reference = _evidence(approval_reference, "approval_reference", 120)
     elif not sheet.ready:
-        raise ValidationError("Resolve every outstanding check before locking this study.")
+        raise ValidationError(_("Resolve every outstanding check before locking this study."))
     elif approval_reference != "":
-        raise ValidationError("An approval reference belongs to a reopening.")
+        raise ValidationError(_("An approval reference belongs to a reopening."))
 
     advance_activity(study.pk)
     event = StudyCloseout.objects.create(

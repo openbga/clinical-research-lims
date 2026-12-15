@@ -1,22 +1,27 @@
 {% extends "base.html" %}
-{% load ui %}
-{% block page_intro %}Participants registered at sites in <a href="{% url 'study-detail' study.pk %}">{{ study.code }}</a>.{% endblock %}
+{% load ui i18n %}
+{% block page_intro %}{% url 'study-detail' study.pk as study_url %}{% blocktranslate with study_url=study_url code=study.code %}Participants registered at sites in <a href="{{ study_url }}">{{ code }}</a>.{% endblocktranslate %}{% endblock %}
 {% block page_actions %}
-  {% if can_register %}<a class="btn btn-primary" href="{% url 'participant-create' study.pk %}">{% icon name="plus-lg" %}Add participant</a>{% endif %}
+  {% if can_register %}<a class="btn btn-primary" href="{% url 'participant-create' study.pk %}">{% icon name="plus-lg" %}{% translate "Add participant" %}</a>{% endif %}
 {% endblock %}
 {% block content %}
 {% if study.locked %}{% include "studies/_locked.html" only %}{% endif %}
-{% panel title="Participants" table=True hidden_title=True %}
-  {% grid_toolbar label="Filter participants" grid="studies.participants" invalid=filter_form.errors chips=active_filters sort=sort %}
-  {% list_results items=page_obj noun="participants" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No participants registered" empty_body=study.locked|yesno:"The study was locked without any registrations.,A study needs a published protocol and an active site before a participant can be added." %}
+{% panel title=_("Participants") table=True hidden_title=True heading_id="participants-heading" %}
+  {% grid_toolbar label=_("Filter participants") grid="studies.participants" invalid=filter_form.errors chips=active_filters sort=sort %}
+  {% if study.locked %}
+    {% translate "The study was locked without any registrations." as participants_empty_body %}
+  {% else %}
+    {% translate "A study needs a published protocol and an active site before a participant can be added." as participants_empty_body %}
+  {% endif %}
+  {% list_results items=page_obj noun=_("participants") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path no_results_title=_("No participants match these filters") empty_title=_("No participants registered") empty_body=participants_empty_body %}
   <div class="vr-table-wrap">
     <table class="table table-hover vr-table" data-vr-grid="studies.participants" data-vr-grid-version="1" aria-labelledby="participants-heading">
       <thead><tr>
-        {% sort_header label="Participant" asc="code" desc="-code" col="code" locked=True %}
-        {% sort_header label="Site" asc="site" desc="-site" col="site" %}
-        {% sort_header label="Organization" asc="organization" desc="-organization" col="organization" %}
-        {% sort_header label="Day 1" asc="day" desc="-day" col="day" %}
-        {% sort_header label="Visits" asc="visits" desc="-visits" col="visits" %}
+        {% sort_header label=_("Participant") asc="code" desc="-code" col="code" locked=True %}
+        {% sort_header label=_("Site") asc="site" desc="-site" col="site" %}
+        {% sort_header label=_("Organization") asc="organization" desc="-organization" col="organization" %}
+        {% sort_header label=_("Day 1") asc="day" desc="-day" col="day" %}
+        {% sort_header label=_("Visits") asc="visits" desc="-visits" col="visits" %}
       </tr></thead>
       <tbody>
       {% for participant in page_obj %}

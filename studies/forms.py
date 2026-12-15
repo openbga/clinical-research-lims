@@ -1,6 +1,7 @@
 """Staff scheduling forms. Protocol edits carry the revision of the entire draft."""
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from accounts.confirmation import ConfirmIdentity
 from accounts.models import User
@@ -18,31 +19,32 @@ DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
 
 def reason_field():
     return forms.CharField(
-        label="Reason",
+        label=_("Reason"),
         max_length=500,
         widget=forms.Textarea(attrs={"rows": 2}),
-        help_text="Saved in the history. Leave out participant and specimen details.",
+        help_text=_("Saved in the history. Leave out participant and specimen details."),
     )
 
 
 class StudyFilter(SearchFilter):
     draft = forms.ChoiceField(
-        label="Open draft",
+        label=_("Open draft"),
         required=False,
-        choices=(("", "All studies"), ("yes", "With a draft"), ("no", "Without a draft")),
+        choices=(("", _("All studies")), ("yes", _("With a draft")), ("no", _("Without a draft"))),
     )
     status = forms.ChoiceField(
-        label="Study status",
+        label=_("Study status"),
         required=False,
-        choices=(("", "All statuses"), ("open", "Open"), ("locked", "Locked")),
+        choices=(("", _("All statuses")), ("open", _("Open")), ("locked", _("Locked"))),
     )
 
 
 class StudyScopeFilter(SearchFilter):
     study = forms.ModelChoiceField(
+        label=_("Study"),
         queryset=Study.objects.none(),
         required=False,
-        empty_label="All studies",
+        empty_label=_("All studies"),
         widget=RemoteSelect("staff-studies"),
     )
 
@@ -54,40 +56,43 @@ class StudyScopeFilter(SearchFilter):
 class VisitFilter(StudyScopeFilter):
     date_ranges = ("date",)
     status = forms.ChoiceField(
+        label=_("Status"),
         required=False,
-        choices=[("", "All statuses"), *Visit.Status.choices],
+        choices=[("", _("All statuses")), *Visit.Status.choices],
     )
     dispatch = forms.ChoiceField(
+        label=_("Dispatch"),
         required=False,
         choices=(
-            ("", "All visits"),
-            ("pending", "Awaiting dispatch"),
-            ("declared", "Dispatch recorded"),
+            ("", _("All visits")),
+            ("pending", _("Awaiting dispatch")),
+            ("declared", _("Dispatch recorded")),
         ),
     )
     attention = forms.ChoiceField(
+        label=_("Attention"),
         required=False,
         choices=(
-            ("", "All visits"),
-            ("open", "Open discrepancies"),
-            ("incomplete", "Incomplete receipt"),
-            ("reconcile", "Needs reconciliation"),
+            ("", _("All visits")),
+            ("open", _("Open discrepancies")),
+            ("incomplete", _("Incomplete receipt")),
+            ("reconcile", _("Needs reconciliation")),
         ),
     )
-    date_from = forms.DateField(required=False, label="From", widget=DATE)
-    date_to = forms.DateField(required=False, label="Through", widget=DATE)
+    date_from = forms.DateField(required=False, label=_("From"), widget=DATE)
+    date_to = forms.DateField(required=False, label=_("Through"), widget=DATE)
 
 
 class CloseoutForm(StyledForm, forms.Form):
     intent = forms.ChoiceField(
-        choices=(("lock", "Lock study"), ("reopen", "Reopen study")), widget=forms.HiddenInput
+        choices=(("lock", _("Lock study")), ("reopen", _("Reopen study"))), widget=forms.HiddenInput
     )
     token = forms.CharField(max_length=64, widget=forms.HiddenInput)
     approval_reference = forms.CharField(
-        label="Approval reference",
+        label=_("Approval reference"),
         max_length=120,
         widget=forms.TextInput(attrs={"autocomplete": "off"}),
-        help_text="Reference the approval for this correction. Leave out identifying details.",
+        help_text=_("Reference the approval for this correction. Leave out identifying details."),
     )
     reason = reason_field()
 
@@ -97,39 +102,46 @@ class CloseoutForm(StyledForm, forms.Form):
             del self.fields["approval_reference"]
         self.fields["reason"].widget.attrs["autocomplete"] = "off"
         self.fields["reason"].help_text = (
-            "Explain the correction needed."
+            _(
+                "Explain the correction needed. "
+                "Leave out participant details, results and treatment assignments."
+            )
             if reopening
-            else "Explain why the study can be locked."
-        ) + " Leave out participant details, results and treatment assignments."
+            else _(
+                "Explain why the study can be locked. "
+                "Leave out participant details, results and treatment assignments."
+            )
+        )
 
 
 class StudyForm(StyledForm, forms.ModelForm):
     label = forms.CharField(
-        label="Protocol version",
+        label=_("Protocol version"),
         max_length=60,
-        help_text="The sponsor’s version label for the first draft.",
+        help_text=_("The sponsor’s version label for the first draft."),
     )
 
     class Meta:
         model = Study
         fields = ["code", "title", "sponsor", "label"]
+        labels = {"sponsor": _("Sponsor")}
         help_texts = {
-            "code": "Permanent across all versions. Use a unique study code.",
-            "sponsor": "Organization responsible for this study.",
+            "code": _("Permanent across all versions. Use a unique study code."),
+            "sponsor": _("Organization responsible for this study."),
         }
 
 
 class SiteForm(ConfirmIdentity, GroupedForm, StyledForm, forms.Form):
-    groups = (("Investigator site", ["site", "code"]),)
+    groups = ((_("Investigator site"), ["site", "code"]),)
     site = forms.ModelChoiceField(
-        label="Investigator site",
+        label=_("Investigator site"),
         queryset=ClientSite.objects.none(),
         widget=RemoteSelect("study-sites"),
-        empty_label="Choose a site",
-        help_text="Choose an active site from Client organizations.",
+        empty_label=_("Choose a site"),
+        help_text=_("Choose an active site from Client organizations."),
     )
     code = StudySite._meta.get_field("code").formfield(
-        help_text="Permanent sponsor site code, unique within the study."
+        help_text=_("Permanent sponsor site code, unique within the study.")
     )
 
     def __init__(self, *args, actor, **kwargs):
@@ -138,13 +150,13 @@ class SiteForm(ConfirmIdentity, GroupedForm, StyledForm, forms.Form):
 
 
 class MemberForm(ConfirmIdentity, GroupedForm, StyledForm, forms.Form):
-    groups = (("Study team", ["user"]),)
+    groups = ((_("Study team"), ["user"]),)
     user = StaffChoiceField(
-        label="Team member",
+        label=_("Team member"),
         queryset=User.objects.none(),
-        empty_label="Choose a staff member",
+        empty_label=_("Choose a staff member"),
         widget=RemoteSelect("study-team"),
-        help_text="The staff member keeps their existing laboratory role.",
+        help_text=_("The staff member keeps their existing laboratory role."),
     )
 
     def __init__(self, *args, actor, **kwargs):
@@ -160,17 +172,17 @@ class ReasonForm(StyledForm, forms.Form):
 class AccessForm(ConfirmIdentity, GroupedForm, ReasonForm):
     """Ask for confirmation when changing who can reach a study."""
 
-    groups = (("Study access", ["reason"]),)
+    groups = ((_("Study access"), ["reason"]),)
 
 
 class AmendmentForm(StyledForm, forms.Form):
-    label = forms.CharField(label="New protocol version", max_length=60)
+    label = forms.CharField(label=_("New protocol version"), max_length=60)
     reason = reason_field()
 
 
 class DraftLabelForm(ReasonForm):
     field_order = ["label", "reason"]
-    label = forms.CharField(label="Protocol version", max_length=60)
+    label = forms.CharField(label=_("Protocol version"), max_length=60)
 
 
 class DraftForm(StyledForm, forms.ModelForm):
@@ -187,37 +199,51 @@ class PlanForm(DraftForm):
     class Meta:
         model = VisitPlan
         fields = ["name", "timepoint", "day", "early_days", "late_days"]
+        labels = {"early_days": _("Early days"), "late_days": _("Late days")}
         help_texts = {
-            "name": "The label the study uses for this planned visit.",
-            "timepoint": "Optional. Use 30 min before instead of a leading minus sign.",
-            "day": "Day 1 is the reference day. Use −1 for the day before it.",
-            "early_days": "Days before the target in the planned window. Use 0 for none.",
-            "late_days": "Days after the target in the planned window. Use 0 for none.",
+            "name": _("The label the study uses for this planned visit."),
+            "timepoint": _("Optional. Use 30 min before instead of a leading minus sign."),
+            "day": _("Day 1 is the reference day. Use −1 for the day before it."),
+            "early_days": _("Days before the target in the planned window. Use 0 for none."),
+            "late_days": _("Days after the target in the planned window. Use 0 for none."),
         }
 
 
 class RequirementForm(DraftForm):
     allowed_codes = forms.CharField(
+        label=_("Allowed codes"),
         required=False,
         strip=False,
         widget=forms.Textarea(attrs={"rows": 4, "spellcheck": "false"}),
         help_text=(
-            "Coded results only. Enter 1 to 100 codes in display order, one per line. "
-            "Use up to 40 characters per code. Keep leading zeros."
+            _(
+                "Coded results only. Enter 1 to 100 codes in display order, one per line. "
+                "Use up to 40 characters per code. Keep leading zeros."
+            )
         ),
     )
 
     class Meta:
         model = Requirement
         fields = ["specimen_type", "test_code", "result_format", "unit", "allowed_codes"]
+        labels = {
+            "specimen_type": _("Specimen type"),
+            "test_code": _("Test code"),
+            "result_format": _("Result format"),
+            "unit": _("Unit"),
+        }
         help_texts = {
-            "specimen_type": "The expected container’s specimen type.",
+            "specimen_type": _("The expected container’s specimen type."),
             "test_code": (
-                "Use a unique code for each container at this time point. Sponsor mappings "
-                "apply across versions. Use a new local code if the sponsor code must differ."
+                _(
+                    "Use a unique code for each container at this time point. Sponsor mappings "
+                    "apply across versions. Use a new local code if the sponsor code must differ."
+                )
             ),
-            "result_format": "Choose a number, a short observation or a code from a fixed list.",
-            "unit": "Required for numeric results. Leave blank for qualitative or coded results.",
+            "result_format": _("Choose a number, a short observation or a code from a fixed list."),
+            "unit": _(
+                "Required for numeric results. Leave blank for qualitative or coded results."
+            ),
         }
 
     def __init__(self, *args, **kwargs):
@@ -239,7 +265,7 @@ class RequirementForm(DraftForm):
 
 class ParticipantForm(StyledForm, forms.ModelForm):
     patient_information_fields = ("code", "reference_on")
-    study_site = forms.ModelChoiceField(queryset=StudySite.objects.none(), label="Study site")
+    study_site = forms.ModelChoiceField(queryset=StudySite.objects.none(), label=_("Study site"))
     protocol_id = forms.IntegerField(widget=forms.HiddenInput)
 
     class Meta:
@@ -247,8 +273,8 @@ class ParticipantForm(StyledForm, forms.ModelForm):
         fields = ["study_site", "code", "reference_on"]
         widgets = {"reference_on": DATE}
         help_texts = {
-            "code": "Use a study code only. Never enter a name or medical record number.",
-            "reference_on": "The reference date from which the protocol counts study days.",
+            "code": _("Use a study code only. Never enter a name or medical record number."),
+            "reference_on": _("The reference date from which the protocol counts study days."),
         }
 
     def __init__(self, *args, study, **kwargs):
@@ -260,9 +286,9 @@ class ParticipantForm(StyledForm, forms.ModelForm):
 
 class VisitForm(StyledForm, forms.Form):
     plan = forms.ModelChoiceField(
-        label="Visit and time point",
+        label=_("Visit and time point"),
         queryset=VisitPlan.objects.none(),
-        help_text="Only new visits or time points in the current schedule are shown.",
+        help_text=_("Only new visits or time points in the current schedule are shown."),
     )
     protocol_id = forms.IntegerField(widget=forms.HiddenInput)
 
@@ -274,20 +300,20 @@ class VisitForm(StyledForm, forms.Form):
 class VisitStatusForm(ReasonForm):
     field_order = ["status", "reason"]
     status = forms.ChoiceField(
-        label="Visit status",
+        label=_("Visit status"),
         choices=[
-            ("", "Choose a status"),
-            (Visit.Status.MISSED, "Missed"),
-            (Visit.Status.CANCELLED, "Cancelled"),
+            ("", _("Choose a status")),
+            (Visit.Status.MISSED, Visit.Status.MISSED.label),
+            (Visit.Status.CANCELLED, Visit.Status.CANCELLED.label),
         ],
-        help_text="Use Missed only once the planned window has opened.",
+        help_text=_("Use Missed only once the planned window has opened."),
     )
 
     def __init__(self, *args, visit, **kwargs):
         super().__init__(*args, **kwargs)
         if visit.status != Visit.Status.SCHEDULED:
             self.fields["status"] = forms.ChoiceField(
-                choices=[(Visit.Status.SCHEDULED, "Scheduled")],
+                choices=[(Visit.Status.SCHEDULED, Visit.Status.SCHEDULED.label)],
                 initial=Visit.Status.SCHEDULED,
                 widget=forms.HiddenInput,
             )

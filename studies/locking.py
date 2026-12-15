@@ -3,10 +3,11 @@
 from django.core.exceptions import ValidationError
 from django.db.models import F, OuterRef, Subquery
 from django.db.models.functions import Coalesce
+from django.utils.translation import gettext_lazy as _
 
 from .models import StudyActivity, StudyCloseout
 
-LOCKED = "This study is locked. Its records are read-only."
+LOCKED = _("This study is locked. Its records are read-only.")
 
 
 class StudyLocked(ValidationError):

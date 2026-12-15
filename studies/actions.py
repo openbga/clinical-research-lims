@@ -10,6 +10,8 @@ from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 
@@ -73,7 +75,7 @@ def _show(
             else:
                 form.add_error(None, error)
         else:
-            messages.success(request, "Changes saved.")
+            messages.success(request, _("Changes saved."))
             return redirect(destination)
     return render(
         request,
@@ -99,11 +101,11 @@ def study_create(request, studies, data):
     return _show(
         request,
         forms.StudyForm(data),
-        "New study",
+        _("New study"),
         save,
         cancel_url=reverse("study-list"),
-        submit="Create study",
-        note="Check the study details before saving. Only the protocol draft can be edited.",
+        submit=_("Create study"),
+        note=_("Check the study details before saving. Only the protocol draft can be edited."),
     )
 
 
@@ -114,12 +116,12 @@ def add_access(request, studies, data, pk):
     site = request.resolver_match.url_name == "study-site-add"
     if site:
         form = forms.SiteForm(data, actor=request.user)
-        title = "Add site"
-        note = "Linking a site lets portal accounts with access to it see its study visits."
+        title = _("Add site")
+        note = _("Linking a site lets portal accounts with access to it see its study visits.")
     else:
         form = forms.MemberForm(data, actor=request.user)
-        title = "Add team member"
-        note = "This assignment gives access to existing records as well as new ones."
+        title = _("Add team member")
+        note = _("This assignment gives access to existing records as well as new ones.")
 
     def save(values):
         if site:
@@ -151,15 +153,22 @@ def change_access(request, studies, data, pk):
         )
         service = services.change_site
         target = {"site_id": link.site_id}
-        description = f"{link}. This controls new scheduling and site portal access."
+        description = _("%(site)s. This controls new scheduling and site portal access.") % {
+            "site": link
+        }
     else:
         link = get_object_or_404(
             StudyMember.objects.select_related("study", "user"), study__in=studies, pk=pk
         )
         service = services.change_member
         target = {"user_id": link.user_id}
-        description = f"{link.user.username}. This changes the assignment only in this study."
-    title = ("Suspend" if link.is_active else "Restore") + (" site" if site else " assignment")
+        description = _("%(username)s. This changes the assignment only in this study.") % {
+            "username": link.user.username
+        }
+    if site:
+        title = _("Suspend site") if link.is_active else _("Restore site")
+    else:
+        title = _("Suspend assignment") if link.is_active else _("Restore assignment")
     form = forms.AccessForm(data, initial={"expected_revision": link.revision})
     back = reverse("study-detail", args=[link.study_id])
 
@@ -195,20 +204,22 @@ def protocol_action(request, studies, data, pk):
         (publish and protocol.published_at)
         or (not publish and protocol.study.current_protocol() != protocol)
     ):
-        raise Http404("Choose the current draft to publish or the current version to amend.")
+        raise Http404(_("Choose the current draft to publish or the current version to amend."))
     if publish:
         form = forms.ReasonForm(data, initial={"expected_revision": protocol.revision})
-        title = "Publish protocol"
+        title = _("Publish protocol")
         planned = protocol.plans.count()
-        note = (
-            f"Publish draft revision {protocol.revision} with "
-            f"{planned} planned {'visit' if planned == 1 else 'visits'}. "
-            "This freezes the schedule. Existing visits keep their original versions."
-        )
+        note = ngettext(
+            "Publish draft revision %(revision)s with %(planned)s planned visit. "
+            "This freezes the schedule. Existing visits keep their original versions.",
+            "Publish draft revision %(revision)s with %(planned)s planned visits. "
+            "This freezes the schedule. Existing visits keep their original versions.",
+            planned,
+        ) % {"revision": protocol.revision, "planned": planned}
     else:
         form = forms.AmendmentForm(data)
-        title = "Start amendment"
-        note = "Copy the current schedule to a draft. The published version stays in use."
+        title = _("Start amendment")
+        note = _("Copy the current schedule to a draft. The published version stays in use.")
 
     def save(values):
         if publish:
@@ -235,13 +246,13 @@ def protocol_action(request, studies, data, pk):
 
 
 SCHEDULE_ACTIONS = {
-    "protocol-edit": ("Edit version", forms.DraftLabelForm, protocols.rename_draft),
-    "plan-add": ("Add visit", forms.PlanForm, protocols.save_plan),
-    "plan-edit": ("Edit visit", forms.PlanForm, protocols.save_plan),
-    "plan-remove": ("Remove visit", forms.ReasonForm, protocols.remove_plan),
-    "requirement-add": ("Add requirement", forms.RequirementForm, protocols.save_requirement),
-    "requirement-edit": ("Edit requirement", forms.RequirementForm, protocols.save_requirement),
-    "requirement-remove": ("Remove requirement", forms.ReasonForm, protocols.remove_requirement),
+    "protocol-edit": (_("Edit version"), forms.DraftLabelForm, protocols.rename_draft),
+    "plan-add": (_("Add visit"), forms.PlanForm, protocols.save_plan),
+    "plan-edit": (_("Edit visit"), forms.PlanForm, protocols.save_plan),
+    "plan-remove": (_("Remove visit"), forms.ReasonForm, protocols.remove_plan),
+    "requirement-add": (_("Add requirement"), forms.RequirementForm, protocols.save_requirement),
+    "requirement-edit": (_("Edit requirement"), forms.RequirementForm, protocols.save_requirement),
+    "requirement-remove": (_("Remove requirement"), forms.ReasonForm, protocols.remove_requirement),
 }
 
 
@@ -276,7 +287,7 @@ def draft_action(request, studies, data, pk):
         if action == "requirement-edit":
             options["instance"] = item
     if draft.published_at and data is None:
-        raise Http404("A published protocol has no editable draft here.")
+        raise Http404(_("A published protocol has no editable draft here."))
     initial = {"expected_revision": draft.revision}
     if action == "protocol-edit":
         initial["label"] = draft.label
@@ -300,7 +311,7 @@ def draft_action(request, studies, data, pk):
         record=label,
         editing_study=draft.study_id,
         note=note,
-        submit="Save changes" if action.endswith("-edit") else title,
+        submit=_("Save changes") if action.endswith("-edit") else title,
         destructive=action.endswith("-remove"),
     )
 
@@ -318,20 +329,22 @@ def registration(request, studies, data, pk):
         study = participant.study
     protocol = study.current_protocol()
     if protocol is None:
-        raise Http404("This study has no published schedule.")
+        raise Http404(_("This study has no published schedule."))
     initial = {"protocol_id": protocol.pk}
     if participant:
         form = forms.VisitForm(data, initial=initial, participant=participant, protocol=protocol)
-        title = "Schedule visit"
+        title = _("Schedule visit")
         record = participant.code
         back = reverse("participant-detail", args=[participant.pk])
-        note = f"Participant {record}. The target date uses the original day 1."
+        note = _("Participant %(code)s. The target date uses the original day 1.") % {
+            "code": record
+        }
     else:
         form = forms.ParticipantForm(data, initial=initial, study=study)
-        title = "Add participant"
+        title = _("Add participant")
         record = study.code
         back = reverse("study-detail", args=[study.pk])
-        note = "Check all details before saving. This creates every planned visit."
+        note = _("Check all details before saving. This creates every planned visit.")
 
     def save(values):
         if participant:
@@ -361,7 +374,8 @@ def registration(request, studies, data, pk):
         cancel_url=back,
         record=record,
         editing_study=study.pk,
-        note=f"{study.code} · Version {protocol.label}. {note}",
+        note=_("%(study)s · Version %(version)s. %(note)s")
+        % {"study": study.code, "version": protocol.label, "note": note},
     )
 
 
@@ -373,19 +387,19 @@ def visit_status(request, studies, data, pk):
         pk=pk,
     )
     if data is None and scheduling.has_specimen_activity(visit):
-        raise Http404("This visit already has specimen activity.")
+        raise Http404(_("This visit already has specimen activity."))
     access.note(request, AccessKind.RECORD, target=visit)
     form = forms.VisitStatusForm(data, visit=visit, initial={"expected_revision": visit.revision})
     back = reverse("visit-detail", args=[visit.pk])
     scheduled = visit.status == Visit.Status.SCHEDULED
     if scheduled:
-        title = "Change visit status"
-        note = (
+        title = _("Change visit status")
+        note = _(
             "This stops dispatch. The site sees the status. The reason stays with the laboratory."
         )
     else:
-        title = "Restore visit"
-        note = "Restore the original schedule and allow dispatch again."
+        title = _("Restore visit")
+        note = _("Restore the original schedule and allow dispatch again.")
 
     def save(values):
         scheduling.change_visit_status(

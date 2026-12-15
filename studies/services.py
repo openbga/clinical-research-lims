@@ -6,6 +6,7 @@ and a site assignment does not grant portal access to an account.
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext_lazy as _
 
 from accounts.acting import hold_actor, hold_actors
 from accounts.models import User
@@ -20,14 +21,14 @@ from .permissions import MANAGERS, READERS, lock_study, lock_study_scope
 
 def require_reason(reason):
     if not reason.strip():
-        raise ValidationError({"reason": "Give a reason for this change."})
+        raise ValidationError({"reason": _("Give a reason for this change.")})
     return reason.strip()
 
 
 def require_revision(record, expected_revision):
     if record.revision != expected_revision:
         raise ValidationError(
-            "This record changed after you opened the form. Reload and compare before saving."
+            _("This record changed after you opened the form. Reload and compare before saving.")
         )
 
 
@@ -51,7 +52,7 @@ def create_study(*, actor, code, title, sponsor, label):
     except IntegrityError as error:
         if getattr(getattr(error.__cause__, "diag", None), "constraint_name", None) != "study_code":
             raise
-        raise ValidationError({"code": "This study code is already in use."}) from error
+        raise ValidationError({"code": _("This study code is already in use.")}) from error
     record_event(actor=actor, action="study.created", obj=study, after=snapshot(study))
     # Administrators already have all-study access. Do not leave a hidden assignment that would
     # survive removal of the administrator role.
@@ -73,18 +74,18 @@ def _team_change(actor, study_id, user_id):
     study = lock_study_scope(actor, study_id, *MANAGERS)
     user = held.get(user_id)
     if user is None or user.client_id is not None:
-        raise ValidationError("Choose a laboratory account.")
+        raise ValidationError(_("Choose a laboratory account."))
     if actor.pk == user_id:
-        raise ValidationError("Ask another manager to change your own assignment.")
+        raise ValidationError(_("Ask another manager to change your own assignment."))
     return actor, study, user
 
 
 def _eligible_member(user):
     roles = effective_roles(user)
     if "admin" in roles:
-        raise ValidationError("Administrators already have access to all studies.")
+        raise ValidationError(_("Administrators already have access to all studies."))
     if not roles.intersection(READERS):
-        raise ValidationError("Choose an active staff member with a study role.")
+        raise ValidationError(_("Choose an active staff member with a study role."))
 
 
 @transaction.atomic
@@ -104,7 +105,7 @@ def change_member(*, actor, study_id, user_id, expected_revision, reason):
     actor, study, user = _team_change(actor, study_id, user_id)
     member = study.members.filter(user=user).first()
     if member is None:
-        raise ValidationError("This account is not on the study team.")
+        raise ValidationError(_("This account is not on the study team."))
     if not member.is_active:
         require_open(study.pk)
         _eligible_member(user)
@@ -122,7 +123,7 @@ def active_site(site_id):
         )
         if site is not None:
             return site
-    raise ValidationError("Choose an active site at an active organization.")
+    raise ValidationError(_("Choose an active site at an active organization."))
 
 
 @transaction.atomic
@@ -142,7 +143,7 @@ def change_site(*, actor, study_id, site_id, expected_revision, reason):
     study = lock_study_scope(actor, study_id, *MANAGERS)
     link = study.study_sites.filter(site_id=site_id).first()
     if link is None:
-        raise ValidationError("This site is not linked to the study.")
+        raise ValidationError(_("This site is not linked to the study."))
     if not link.is_active:
         require_open(study.pk)
         active_site(site_id)

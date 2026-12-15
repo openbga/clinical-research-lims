@@ -14,18 +14,22 @@ from django.core.validators import MaxValueValidator, MinValueValidator, RegexVa
 from django.db import models
 from django.db.models import F, Q
 from django.db.models.functions import Upper
+from django.utils.translation import gettext_lazy as _
 
 from .validators import validate_export_text
 
 validate_code = RegexValidator(
     r"\A[^\W_][\w./-]*\Z",
-    "Use letters, numbers, periods, hyphens, slashes or underscores. Start with a letter or digit.",
+    _(
+        "Use letters, numbers, periods, hyphens, slashes or underscores. "
+        "Start with a letter or digit."
+    ),
 )
 
 
 class Study(models.Model):
-    code = models.CharField("study code", max_length=40, validators=[validate_code])
-    title = models.CharField("study title", max_length=160)
+    code = models.CharField(_("study code"), max_length=40, validators=[validate_code])
+    title = models.CharField(_("study title"), max_length=160)
     sponsor = models.CharField(max_length=160)
     sites = models.ManyToManyField(
         "clients.ClientSite", through="StudySite", related_name="studies"
@@ -38,7 +42,7 @@ class Study(models.Model):
             models.UniqueConstraint(
                 Upper("code"),
                 name="study_code",
-                violation_error_message="This study code is already in use.",
+                violation_error_message=_("This study code is already in use."),
             )
         ]
 
@@ -100,7 +104,7 @@ class StudyMember(models.Model):
             models.UniqueConstraint(
                 fields=["study", "user"],
                 name="study_member",
-                violation_error_message="This account already has a study assignment.",
+                violation_error_message=_("This account already has a study assignment."),
             ),
         ]
 
@@ -113,7 +117,7 @@ class StudySite(models.Model):
 
     study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="study_sites")
     site = models.ForeignKey("clients.ClientSite", on_delete=models.PROTECT)
-    code = models.CharField("study site code", max_length=40, validators=[validate_code])
+    code = models.CharField(_("study site code"), max_length=40, validators=[validate_code])
     is_active = models.BooleanField(default=True)
     revision = models.PositiveIntegerField(default=1)
 
@@ -123,13 +127,13 @@ class StudySite(models.Model):
             models.UniqueConstraint(
                 fields=["study", "site"],
                 name="study_site",
-                violation_error_message="This site is already linked to the study.",
+                violation_error_message=_("This site is already linked to the study."),
             ),
             models.UniqueConstraint(
                 F("study"),
                 Upper("code"),
                 name="study_site_code",
-                violation_error_message="The study already uses this site code.",
+                violation_error_message=_("The study already uses this site code."),
             ),
         ]
 
@@ -142,7 +146,9 @@ class Protocol(models.Model):
 
     study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="protocols")
     number = models.PositiveIntegerField()
-    label = models.CharField("protocol version", max_length=60, validators=[validate_export_text])
+    label = models.CharField(
+        _("protocol version"), max_length=60, validators=[validate_export_text]
+    )
     published_at = models.DateTimeField(null=True, blank=True)
     published_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT
@@ -158,13 +164,15 @@ class Protocol(models.Model):
                 F("study"),
                 Upper("label"),
                 name="study_protocol_label",
-                violation_error_message="Use a different version label for each amendment.",
+                violation_error_message=_("Use a different version label for each amendment."),
             ),
             models.UniqueConstraint(
                 fields=["study"],
                 condition=Q(published_at__isnull=True),
                 name="study_single_draft",
-                violation_error_message="Finish the existing draft before creating an amendment.",
+                violation_error_message=_(
+                    "Finish the existing draft before creating an amendment."
+                ),
             ),
             models.CheckConstraint(
                 condition=(Q(published_at__isnull=True) & Q(published_by__isnull=True))
@@ -179,12 +187,12 @@ class Protocol(models.Model):
 
 class VisitPlan(models.Model):
     protocol = models.ForeignKey(Protocol, on_delete=models.PROTECT, related_name="plans")
-    name = models.CharField("visit name", max_length=80, validators=[validate_export_text])
+    name = models.CharField(_("visit name"), max_length=80, validators=[validate_export_text])
     timepoint = models.CharField(
-        "time point", max_length=60, blank=True, validators=[validate_export_text]
+        _("time point"), max_length=60, blank=True, validators=[validate_export_text]
     )
     day = models.IntegerField(
-        "study day", validators=[MinValueValidator(-36500), MaxValueValidator(36500)]
+        _("study day"), validators=[MinValueValidator(-36500), MaxValueValidator(36500)]
     )
     early_days = models.PositiveSmallIntegerField(default=0, validators=[MaxValueValidator(3650)])
     late_days = models.PositiveSmallIntegerField(default=0, validators=[MaxValueValidator(3650)])
@@ -195,14 +203,14 @@ class VisitPlan(models.Model):
             models.CheckConstraint(
                 condition=~Q(day=0),
                 name="study_plan_no_day_zero",
-                violation_error_message="Day 1 is the reference day. The day before is day −1.",
+                violation_error_message=_("Day 1 is the reference day. The day before is day −1."),
             ),
             models.UniqueConstraint(
                 F("protocol"),
                 Upper("name"),
                 Upper("timepoint"),
                 name="study_plan_name",
-                violation_error_message="This visit and time point are already in the version.",
+                violation_error_message=_("This visit and time point are already in the version."),
             ),
         ]
 
@@ -215,9 +223,9 @@ class VisitPlan(models.Model):
 
 
 class ResultFormat(models.TextChoices):
-    NUMERIC = "numeric", "Numeric"
-    QUALITATIVE = "qualitative", "Qualitative"
-    CODED = "coded", "Coded"
+    NUMERIC = "numeric", _("Numeric")
+    QUALITATIVE = "qualitative", _("Qualitative")
+    CODED = "coded", _("Coded")
 
 
 class Requirement(models.Model):
@@ -239,7 +247,7 @@ class Requirement(models.Model):
         blank=True,
         default=list,
         db_default=[],
-        error_messages={"item_invalid": "Check the code on line %(nth)s."},
+        error_messages={"item_invalid": _("Check the code on line %(nth)s.")},
     )
 
     class Meta:
@@ -249,7 +257,7 @@ class Requirement(models.Model):
                 F("plan"),
                 Upper("test_code"),
                 name="study_plan_test",
-                violation_error_message="This visit already expects that test code.",
+                violation_error_message=_("This visit already expects that test code."),
             ),
             models.CheckConstraint(
                 condition=(
@@ -269,18 +277,18 @@ class Requirement(models.Model):
         errors = {}
         if self.result_format == ResultFormat.NUMERIC:
             if not self.unit or not self.unit.strip():
-                errors["unit"] = "Enter the unit for a numeric result."
+                errors["unit"] = _("Enter the unit for a numeric result.")
         elif self.unit:
-            errors["unit"] = "Leave the unit blank for a qualitative or coded result."
+            errors["unit"] = _("Leave the unit blank for a qualitative or coded result.")
         if self.result_format == ResultFormat.CODED:
             if not self.allowed_codes:
-                errors["allowed_codes"] = "Enter at least one allowed code."
+                errors["allowed_codes"] = _("Enter at least one allowed code.")
             elif len({code.casefold() for code in self.allowed_codes}) != len(self.allowed_codes):
-                errors["allowed_codes"] = (
+                errors["allowed_codes"] = _(
                     "Use distinct codes. Letter case alone cannot distinguish them."
                 )
         elif self.allowed_codes:
-            errors["allowed_codes"] = "Leave the code list blank unless the result is coded."
+            errors["allowed_codes"] = _("Leave the code list blank unless the result is coded.")
         if errors:
             raise ValidationError(errors)
 
@@ -291,8 +299,8 @@ class Requirement(models.Model):
 class Participant(models.Model):
     study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="participants")
     site = models.ForeignKey("clients.ClientSite", on_delete=models.PROTECT)
-    code = models.CharField("participant code", max_length=40, validators=[validate_code])
-    reference_on = models.DateField("day 1")
+    code = models.CharField(_("participant code"), max_length=40, validators=[validate_code])
+    reference_on = models.DateField(_("day 1"))
 
     class Meta:
         ordering = ["code", "pk"]
@@ -301,7 +309,7 @@ class Participant(models.Model):
                 F("study"),
                 Upper("code"),
                 name="study_participant_code",
-                violation_error_message="This participant code is already in the study.",
+                violation_error_message=_("This participant code is already in the study."),
             )
         ]
 
@@ -311,9 +319,9 @@ class Participant(models.Model):
 
 class Visit(models.Model):
     class Status(models.TextChoices):
-        SCHEDULED = "scheduled", "Scheduled"
-        MISSED = "missed", "Missed"
-        CANCELLED = "cancelled", "Cancelled"
+        SCHEDULED = "scheduled", _("Scheduled")
+        MISSED = "missed", _("Missed")
+        CANCELLED = "cancelled", _("Cancelled")
 
     participant = models.ForeignKey(Participant, on_delete=models.PROTECT, related_name="visits")
     plan = models.ForeignKey(VisitPlan, on_delete=models.PROTECT, related_name="visits")
@@ -331,7 +339,7 @@ class Visit(models.Model):
             models.UniqueConstraint(
                 fields=["participant", "plan"],
                 name="study_visit_plan",
-                violation_error_message="This participant already has this visit.",
+                violation_error_message=_("This participant already has this visit."),
             ),
         ]
 

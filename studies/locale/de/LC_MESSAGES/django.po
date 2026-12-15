@@ -1,0 +1,1637 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 06:52-0500\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA Clinical Research LIMS contributors\n"
+"Language-Team: de\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: actions.py:78
+msgid "Changes saved."
+msgstr "Die Änderungen wurden gespeichert."
+
+#: actions.py:104 templates/studies/study_list.html:4
+msgid "New study"
+msgstr "Neue Studie"
+
+#: actions.py:107
+msgid "Create study"
+msgstr "Studie anlegen"
+
+#: actions.py:108
+msgid "Check the study details before saving. Only the protocol draft can be edited."
+msgstr "Prüfen Sie vor dem Speichern die Studiendaten. Bearbeiten lässt sich nur der Protokollentwurf."
+
+#: actions.py:119 templates/studies/study_detail.html:15
+#: templates/studies/study_detail.html:56
+msgid "Add site"
+msgstr "Prüfzentrum hinzufügen"
+
+#: actions.py:120
+msgid "Linking a site lets portal accounts with access to it see its study visits."
+msgstr "Durch die Verknüpfung können Portalkonten mit Zugriff auf das Prüfzentrum dessen Studienvisiten einsehen."
+
+#: actions.py:123 templates/studies/study_detail.html:78
+msgid "Add team member"
+msgstr "Teammitglied hinzufügen"
+
+#: actions.py:124
+msgid "This assignment gives access to existing records as well as new ones."
+msgstr "Die Zuweisung gewährt Zugriff auf bestehende und neue Datensätze."
+
+#: actions.py:156
+#, python-format
+msgid "%(site)s. This controls new scheduling and site portal access."
+msgstr "%(site)s. Dieser Zugriff bestimmt, ob neue Visiten geplant werden können und ob das Prüfzentrum auf das Portal zugreifen kann."
+
+#: actions.py:165
+#, python-format
+msgid "%(username)s. This changes the assignment only in this study."
+msgstr "%(username)s. Die Änderung betrifft nur die Zuweisung zu dieser Studie."
+
+#: actions.py:169
+msgid "Suspend site"
+msgstr "Prüfzentrum sperren"
+
+#: actions.py:169
+msgid "Restore site"
+msgstr "Prüfzentrum wieder freigeben"
+
+#: actions.py:171
+msgid "Suspend assignment"
+msgstr "Zuweisung aussetzen"
+
+#: actions.py:171
+msgid "Restore assignment"
+msgstr "Zuweisung wiederherstellen"
+
+#: actions.py:207
+msgid "Choose the current draft to publish or the current version to amend."
+msgstr "Wählen Sie zum Veröffentlichen den aktuellen Entwurf und für eine Änderung die aktuelle Version."
+
+#: actions.py:210 templates/studies/protocol_detail.html:15
+msgid "Publish protocol"
+msgstr "Protokoll veröffentlichen"
+
+#: actions.py:213
+#, python-format
+msgid "Publish draft revision %(revision)s with %(planned)s planned visit. This freezes the schedule. Existing visits keep their original versions."
+msgid_plural "Publish draft revision %(revision)s with %(planned)s planned visits. This freezes the schedule. Existing visits keep their original versions."
+msgstr[0] "Veröffentlichen Sie Entwurfsrevision %(revision)s mit %(planned)s geplanter Visite. Der Besuchsplan wird festgeschrieben. Bestehende Visiten behalten ihre ursprünglichen Versionen."
+msgstr[1] "Veröffentlichen Sie Entwurfsrevision %(revision)s mit %(planned)s geplanten Visiten. Der Besuchsplan wird festgeschrieben. Bestehende Visiten behalten ihre ursprünglichen Versionen."
+
+#: actions.py:221 templates/studies/protocol_detail.html:17
+#: templates/studies/study_detail.html:42
+msgid "Start amendment"
+msgstr "Protokolländerung beginnen"
+
+#: actions.py:222
+msgid "Copy the current schedule to a draft. The published version stays in use."
+msgstr "Kopieren Sie den aktuellen Besuchsplan in einen Entwurf. Die veröffentlichte Version bleibt in Gebrauch."
+
+#: actions.py:249 templates/studies/protocol_detail.html:36
+msgid "Edit version"
+msgstr "Version bearbeiten"
+
+#: actions.py:250 templates/studies/protocol_detail.html:14
+msgid "Add visit"
+msgstr "Visite hinzufügen"
+
+#: actions.py:251 templates/studies/protocol_detail.html:52
+msgid "Edit visit"
+msgstr "Visite bearbeiten"
+
+#: actions.py:252 templates/studies/protocol_detail.html:53
+msgid "Remove visit"
+msgstr "Visite entfernen"
+
+#: actions.py:253 templates/studies/protocol_detail.html:54
+msgid "Add requirement"
+msgstr "Probenanforderung hinzufügen"
+
+#: actions.py:254
+msgid "Edit requirement"
+msgstr "Probenanforderung bearbeiten"
+
+#: actions.py:255
+msgid "Remove requirement"
+msgstr "Probenanforderung entfernen"
+
+#: actions.py:290
+msgid "A published protocol has no editable draft here."
+msgstr "Für das veröffentlichte Protokoll gibt es hier keinen bearbeitbaren Entwurf."
+
+#: actions.py:314
+msgid "Save changes"
+msgstr "Änderungen speichern"
+
+#: actions.py:332
+msgid "This study has no published schedule."
+msgstr "Für diese Studie wurde noch kein Besuchsplan veröffentlicht."
+
+#: actions.py:336 templates/studies/participant_detail.html:12
+msgid "Schedule visit"
+msgstr "Visite planen"
+
+#: actions.py:339
+#, python-format
+msgid "Participant %(code)s. The target date uses the original day 1."
+msgstr "Teilnehmende Person %(code)s. Das Zieldatum richtet sich nach dem ursprünglichen Tag 1."
+
+#: actions.py:344 templates/studies/participant_list.html:5
+#: templates/studies/study_detail.html:17
+msgid "Add participant"
+msgstr "Teilnehmende Person hinzufügen"
+
+#: actions.py:347
+msgid "Check all details before saving. This creates every planned visit."
+msgstr "Prüfen Sie vor dem Speichern alle Angaben. Dabei werden alle geplanten Visiten angelegt."
+
+#: actions.py:377
+#, python-format
+msgid "%(study)s · Version %(version)s. %(note)s"
+msgstr "%(study)s · Version %(version)s. %(note)s"
+
+#: actions.py:390
+msgid "This visit already has specimen activity."
+msgstr "Für diese Visite gibt es bereits Vorgänge zu Proben."
+
+#: actions.py:396 templates/studies/visit_detail.html:15
+msgid "Change visit status"
+msgstr "Visitenstatus ändern"
+
+#: actions.py:398
+msgid "This stops dispatch. The site sees the status. The reason stays with the laboratory."
+msgstr "Der Versand ist danach gesperrt. Das Prüfzentrum sieht den Status. Der Grund bleibt beim Labor."
+
+#: actions.py:401 templates/studies/visit_detail.html:15
+msgid "Restore visit"
+msgstr "Visite wiederherstellen"
+
+#: actions.py:402
+msgid "Restore the original schedule and allow dispatch again."
+msgstr "Stellen Sie den ursprünglichen Zeitplan wieder her, um den Versand erneut zu erlauben."
+
+#: closeout.py:29
+msgid "The study changed. Review the latest closeout checklist before confirming again."
+msgstr "Die Studie wurde geändert. Prüfen Sie die aktuelle Checkliste zum Studienabschluss, bevor Sie erneut bestätigen."
+
+#: closeout.py:106
+#, python-format
+msgid "Enter 1 to %(limit)s characters."
+msgstr "Geben Sie 1 bis %(limit)s Zeichen ein."
+
+#: closeout.py:129
+msgid "Resolve every outstanding check before locking this study."
+msgstr "Erledigen Sie alle offenen Prüfpunkte, bevor Sie diese Studie sperren."
+
+#: closeout.py:131
+msgid "An approval reference belongs to a reopening."
+msgstr "Eine Genehmigungsreferenz ist nur bei der Wiedereröffnung erforderlich."
+
+#: closeout_views.py:40
+msgid "Visits to reconcile"
+msgstr "Abzugleichende Visiten"
+
+#: closeout_views.py:43
+msgid "Study managers check missed or cancelled visits. Accessioning staff check dispatches, receipts and holds. Report incomplete manifests to a supervisor."
+msgstr "Die Studienleitung prüft ausgefallene und abgesagte Visiten. Die Probenannahme prüft Sendungen, Probeneingänge und Sperren. Melden Sie unvollständige Versandlisten der Laboraufsicht."
+
+#: closeout_views.py:49 forms.py:77 templates/studies/visit_list.html:18
+msgid "Open discrepancies"
+msgstr "Offene Abweichungen"
+
+#: closeout_views.py:51
+msgid "Accessioning staff resolve each question, including those with a site reply."
+msgstr "Die Probenannahme klärt alle Rückfragen, auch wenn das Prüfzentrum bereits geantwortet hat."
+
+#: closeout_views.py:58
+msgid "Awaiting entry"
+msgstr "Erfassung ausstehend"
+
+#: closeout_views.py:59
+msgid "Analysts enter the first result for each eligible specimen."
+msgstr "Die Analytik erfasst das erste Ergebnis für jede geeignete Probe."
+
+#: closeout_views.py:61
+msgid "QC hold"
+msgstr "QS-Sperre"
+
+#: closeout_views.py:61
+msgid "Analysts investigate the hold and enter a new revision."
+msgstr "Die Analytik untersucht die Ursache der Sperre und erfasst eine neue Revision."
+
+#: closeout_views.py:64
+msgid "Returned for correction"
+msgstr "Zur Korrektur zurückgegeben"
+
+#: closeout_views.py:65
+msgid "Analysts check the return and record a correction."
+msgstr "Die Analytik prüft den Grund für die Rückgabe und erfasst eine Korrektur."
+
+#: closeout_views.py:69
+msgid "Awaiting review"
+msgstr "Prüfung ausstehend"
+
+#: closeout_views.py:70
+msgid "An independent reviewer releases or returns each revision."
+msgstr "Eine unabhängige prüfende Person gibt jede Revision frei oder zur Korrektur zurück."
+
+#: closeout_views.py:80
+msgid "Prepared files"
+msgstr "Vorbereitete Dateien"
+
+#: closeout_views.py:81
+msgid "Data managers record a handoff or void an unsent file."
+msgstr "Die Datenverantwortlichen erfassen die Übergabe oder annullieren eine unversandte Datei."
+
+#: closeout_views.py:86
+msgid "Files awaiting response"
+msgstr "Dateien ohne Rückmeldung"
+
+#: closeout_views.py:87
+msgid "Data managers record the sponsor’s final response for each delivered file."
+msgstr "Die Datenverantwortlichen erfassen zu jeder übergebenen Datei die abschließende Rückmeldung des Sponsors."
+
+#: closeout_views.py:92
+msgid "Acknowledgements to review"
+msgstr "Zu prüfende Empfangsbestätigungen"
+
+#: closeout_views.py:94
+msgid "Data managers review each comparison with the sponsor. The link lists affected transfers. One transfer can have several comparisons."
+msgstr "Die Datenverantwortlichen prüfen jeden Abgleich mit dem Sponsor. Der Link führt zu den betroffenen Transfers. Zu einem Transfer kann es mehrere Abgleiche geben."
+
+#: closeout_views.py:101
+msgid "Releases without acceptance"
+msgstr "Freigaben ohne Annahme"
+
+#: closeout_views.py:103
+msgid "Data managers arrange delivery or reissue and confirm acceptance of each current revision."
+msgstr "Die Datenverantwortlichen veranlassen die Übergabe oder erneute Ausgabe und bestätigen die Annahme jeder aktuellen Revision."
+
+#: closeout_views.py:141
+msgid "Study locked."
+msgstr "Die Studie wurde gesperrt."
+
+#: closeout_views.py:141
+msgid "Study reopened for corrections."
+msgstr "Die Studie wurde für Korrekturen wiedereröffnet."
+
+#: closeout_views.py:178 templates/studies/study_detail.html:11
+msgid "Study closeout"
+msgstr "Studienabschluss"
+
+#: forms.py:22 templates/studies/closeout.html:19
+msgid "Reason"
+msgstr "Grund"
+
+#: forms.py:25
+msgid "Saved in the history. Leave out participant and specimen details."
+msgstr "Der Grund wird im Verlauf gespeichert. Lassen Sie Angaben zu Teilnehmenden und Proben weg."
+
+#: forms.py:31 templates/studies/study_list.html:15
+msgid "Open draft"
+msgstr "Offener Entwurf"
+
+#: forms.py:33 forms.py:47
+msgid "All studies"
+msgstr "Alle Studien"
+
+#: forms.py:33
+msgid "With a draft"
+msgstr "Mit Entwurf"
+
+#: forms.py:33
+msgid "Without a draft"
+msgstr "Ohne Entwurf"
+
+#: forms.py:36
+msgid "Study status"
+msgstr "Studienstatus"
+
+#: forms.py:38 forms.py:61
+msgid "All statuses"
+msgstr "Alle Status"
+
+#: forms.py:38
+msgid "Open"
+msgstr "Offen"
+
+#: forms.py:38 templates/studies/closeout.html:8
+#: templates/studies/study_detail.html:5 templates/studies/study_list.html:24
+msgid "Locked"
+msgstr "Gesperrt"
+
+#: forms.py:44 templates/studies/participant_detail.html:26
+#: templates/studies/protocol_detail.html:38
+#: templates/studies/study_detail.html:31 templates/studies/study_list.html:13
+#: templates/studies/visit_detail.html:28 templates/studies/visit_list.html:14
+#: views.py:165
+msgid "Study"
+msgstr "Studie"
+
+#: forms.py:59 templates/studies/participant_detail.html:36
+#: templates/studies/study_detail.html:44
+#: templates/studies/study_detail.html:64 templates/studies/visit_list.html:13
+msgid "Status"
+msgstr "Status"
+
+#: forms.py:64
+msgid "Dispatch"
+msgstr "Versand"
+
+#: forms.py:67 forms.py:76
+msgid "All visits"
+msgstr "Alle Visiten"
+
+#: forms.py:68 templates/studies/visit_list.html:27
+msgid "Awaiting dispatch"
+msgstr "Versand ausstehend"
+
+#: forms.py:69 templates/studies/visit_list.html:27
+msgid "Dispatch recorded"
+msgstr "Versand erfasst"
+
+#: forms.py:73
+msgid "Attention"
+msgstr "Klärungsbedarf"
+
+#: forms.py:78
+msgid "Incomplete receipt"
+msgstr "Unvollständiger Probeneingang"
+
+#: forms.py:79
+msgid "Needs reconciliation"
+msgstr "Abgleich erforderlich"
+
+#: forms.py:82
+msgid "From"
+msgstr "Von"
+
+#: forms.py:83
+msgid "Through"
+msgstr "Bis einschließlich"
+
+#: forms.py:88 templates/studies/closeout.html:66
+msgid "Lock study"
+msgstr "Studie sperren"
+
+#: forms.py:88 templates/studies/closeout.html:64
+msgid "Reopen study"
+msgstr "Studie wiedereröffnen"
+
+#: forms.py:92 templates/studies/closeout.html:18
+msgid "Approval reference"
+msgstr "Genehmigungsreferenz"
+
+#: forms.py:95
+msgid "Reference the approval for this correction. Leave out identifying details."
+msgstr "Geben Sie die Referenz der Genehmigung für diese Korrektur an. Lassen Sie identifizierende Angaben weg."
+
+#: forms.py:106
+msgid "Explain the correction needed. Leave out participant details, results and treatment assignments."
+msgstr "Erläutern Sie die erforderliche Korrektur. Lassen Sie Angaben zu Teilnehmenden, Ergebnisse und Behandlungszuweisungen weg."
+
+#: forms.py:111
+msgid "Explain why the study can be locked. Leave out participant details, results and treatment assignments."
+msgstr "Erläutern Sie, warum die Studie gesperrt werden kann. Lassen Sie Angaben zu Teilnehmenden, Ergebnisse und Behandlungszuweisungen weg."
+
+#: forms.py:119 forms.py:185 templates/studies/visit_detail.html:29
+msgid "Protocol version"
+msgstr "Protokollversion"
+
+#: forms.py:121
+msgid "The sponsor’s version label for the first draft."
+msgstr "Die Versionsbezeichnung des Sponsors für den ersten Entwurf."
+
+#: forms.py:127 templates/studies/protocol_detail.html:39
+#: templates/studies/study_detail.html:34 templates/studies/study_list.html:17
+msgid "Sponsor"
+msgstr "Sponsor"
+
+#: forms.py:129
+msgid "Permanent across all versions. Use a unique study code."
+msgstr "Der Code bleibt in allen Versionen gleich. Verwenden Sie einen eindeutigen Studiencode."
+
+#: forms.py:130
+msgid "Organization responsible for this study."
+msgstr "Für diese Studie verantwortliche Organisation."
+
+#: forms.py:135 forms.py:137 templates/studies/visit_detail.html:31
+msgid "Investigator site"
+msgstr "Prüfzentrum"
+
+#: forms.py:140
+msgid "Choose a site"
+msgstr "Prüfzentrum auswählen"
+
+#: forms.py:141
+msgid "Choose an active site from Client organizations."
+msgstr "Wählen Sie unter Kundenorganisationen ein aktives Prüfzentrum aus."
+
+#: forms.py:144
+msgid "Permanent sponsor site code, unique within the study."
+msgstr "Dauerhafter Zentrumscode des Sponsors, der innerhalb der Studie eindeutig ist."
+
+#: forms.py:153 templates/studies/study_detail.html:77 views.py:168
+msgid "Study team"
+msgstr "Studienteam"
+
+#: forms.py:155 templates/studies/study_detail.html:86
+msgid "Team member"
+msgstr "Teammitglied"
+
+#: forms.py:157
+msgid "Choose a staff member"
+msgstr "Mitarbeitende auswählen"
+
+#: forms.py:159
+msgid "The staff member keeps their existing laboratory role."
+msgstr "Die Person behält ihre bestehende Laborrolle."
+
+#: forms.py:175
+msgid "Study access"
+msgstr "Studienzugriff"
+
+#: forms.py:179
+msgid "New protocol version"
+msgstr "Neue Protokollversion"
+
+#: forms.py:202
+msgid "Early days"
+msgstr "Tage im Voraus"
+
+#: forms.py:202
+msgid "Late days"
+msgstr "Tage danach"
+
+#: forms.py:204
+msgid "The label the study uses for this planned visit."
+msgstr "Die in der Studie verwendete Bezeichnung für diese geplante Visite."
+
+#: forms.py:205
+msgid "Optional. Use 30 min before instead of a leading minus sign."
+msgstr "Optional. Schreiben Sie „30 min vorher“ statt eines führenden Minuszeichens."
+
+#: forms.py:206
+msgid "Day 1 is the reference day. Use −1 for the day before it."
+msgstr "Tag 1 ist der Referenztag. Geben Sie für den Tag davor −1 ein."
+
+#: forms.py:207
+msgid "Days before the target in the planned window. Use 0 for none."
+msgstr "Anzahl der Tage im Zeitfenster vor dem Zieldatum. Geben Sie 0 ein, wenn keine Tage vorgesehen sind."
+
+#: forms.py:208
+msgid "Days after the target in the planned window. Use 0 for none."
+msgstr "Anzahl der Tage im Zeitfenster nach dem Zieldatum. Geben Sie 0 ein, wenn keine Tage vorgesehen sind."
+
+#: forms.py:214
+msgid "Allowed codes"
+msgstr "Zulässige Codes"
+
+#: forms.py:220
+msgid "Coded results only. Enter 1 to 100 codes in display order, one per line. Use up to 40 characters per code. Keep leading zeros."
+msgstr "Nur für kodierte Ergebnisse. Geben Sie 1 bis 100 Codes in der Anzeigereihenfolge ein, je einen pro Zeile. Verwenden Sie höchstens 40 Zeichen pro Code. Behalten Sie führende Nullen bei."
+
+#: forms.py:230 templates/studies/protocol_detail.html:63
+#: templates/studies/visit_detail.html:40
+msgid "Specimen type"
+msgstr "Probenart"
+
+#: forms.py:231 templates/studies/protocol_detail.html:63
+#: templates/studies/visit_detail.html:40
+msgid "Test code"
+msgstr "Testcode"
+
+#: forms.py:232 templates/studies/protocol_detail.html:63
+#: templates/studies/visit_detail.html:40
+msgid "Result format"
+msgstr "Ergebnisformat"
+
+#: forms.py:233
+msgid "Unit"
+msgstr "Einheit"
+
+#: forms.py:236
+msgid "The expected container’s specimen type."
+msgstr "Probenart des erwarteten Behälters."
+
+#: forms.py:239
+msgid "Use a unique code for each container at this time point. Sponsor mappings apply across versions. Use a new local code if the sponsor code must differ."
+msgstr "Verwenden Sie für jeden Behälter zu diesem Zeitpunkt einen eindeutigen Code. Sponsorzuordnungen gelten versionsübergreifend. Wenn der Sponsorcode abweichen muss, verwenden Sie einen neuen lokalen Code."
+
+#: forms.py:243
+msgid "Choose a number, a short observation or a code from a fixed list."
+msgstr "Wählen Sie eine Zahl, eine kurze Beobachtung oder einen Code aus einer festen Liste."
+
+#: forms.py:245
+msgid "Required for numeric results. Leave blank for qualitative or coded results."
+msgstr "Pflichtfeld für numerische Ergebnisse. Lassen Sie das Feld bei qualitativen und kodierten Ergebnissen leer."
+
+#: forms.py:268
+msgid "Study site"
+msgstr "Studienzentrum"
+
+#: forms.py:276
+msgid "Use a study code only. Never enter a name or medical record number."
+msgstr "Verwenden Sie ausschließlich einen Studiencode. Geben Sie keine Namen und keine Nummern von Krankenakten ein."
+
+#: forms.py:277
+msgid "The reference date from which the protocol counts study days."
+msgstr "Referenzdatum, ab dem das Protokoll die Studientage zählt."
+
+#: forms.py:289
+msgid "Visit and time point"
+msgstr "Visite und Zeitpunkt"
+
+#: forms.py:291
+msgid "Only new visits or time points in the current schedule are shown."
+msgstr "Es werden nur neue Visiten und Zeitpunkte des aktuellen Besuchsplans angezeigt."
+
+#: forms.py:303
+msgid "Visit status"
+msgstr "Visitenstatus"
+
+#: forms.py:305
+msgid "Choose a status"
+msgstr "Status auswählen"
+
+#: forms.py:309
+msgid "Use Missed only once the planned window has opened."
+msgstr "Wählen Sie Versäumt erst nach Beginn des vorgesehenen Zeitfensters."
+
+#: locked_forms.py:46 templates/studies/_locked.html:2
+#: templates/studies/closeout.html:25 templates/studies/closeout.html:74
+#: templates/studies/study_detail.html:22
+#: templates/studies/study_detail.html:71
+#: templates/studies/study_detail.html:91 templatetags/study_history.py:18
+msgid "Study locked"
+msgstr "Studie gesperrt"
+
+#: locking.py:10
+msgid "This study is locked. Its records are read-only."
+msgstr "Diese Studie ist gesperrt. Die Datensätze sind schreibgeschützt."
+
+#: models.py:24
+msgid "Use letters, numbers, periods, hyphens, slashes or underscores. Start with a letter or digit."
+msgstr "Verwenden Sie Buchstaben, Ziffern, Punkte, Bindestriche, Schrägstriche oder Unterstriche. Beginnen Sie mit einem Buchstaben oder einer Ziffer."
+
+#: models.py:31
+msgid "study code"
+msgstr "Studiencode"
+
+#: models.py:32
+msgid "study title"
+msgstr "Studientitel"
+
+#: models.py:45 services.py:55
+msgid "This study code is already in use."
+msgstr "Dieser Studiencode wird bereits verwendet."
+
+#: models.py:107
+msgid "This account already has a study assignment."
+msgstr "Dieses Konto ist der Studie bereits zugewiesen."
+
+#: models.py:120
+msgid "study site code"
+msgstr "Zentrumscode in der Studie"
+
+#: models.py:130
+msgid "This site is already linked to the study."
+msgstr "Dieses Prüfzentrum ist bereits mit der Studie verknüpft."
+
+#: models.py:136
+msgid "The study already uses this site code."
+msgstr "Dieser Zentrumscode wird in der Studie bereits verwendet."
+
+#: models.py:150
+msgid "protocol version"
+msgstr "Protokollversion"
+
+#: models.py:167
+msgid "Use a different version label for each amendment."
+msgstr "Verwenden Sie für jede Protokolländerung eine eigene Versionsbezeichnung."
+
+#: models.py:174
+msgid "Finish the existing draft before creating an amendment."
+msgstr "Schließen Sie den bestehenden Entwurf ab, bevor Sie eine Protokolländerung beginnen."
+
+#: models.py:190
+msgid "visit name"
+msgstr "Visitenname"
+
+#: models.py:192
+msgid "time point"
+msgstr "Zeitpunkt"
+
+#: models.py:195
+msgid "study day"
+msgstr "Studientag"
+
+#: models.py:206
+msgid "Day 1 is the reference day. The day before is day −1."
+msgstr "Tag 1 ist der Referenztag. Davor liegt Tag −1."
+
+#: models.py:213
+msgid "This visit and time point are already in the version."
+msgstr "Die Visite mit diesem Zeitpunkt ist bereits in der Version enthalten."
+
+#: models.py:226
+msgid "Numeric"
+msgstr "Numerisch"
+
+#: models.py:227
+msgid "Qualitative"
+msgstr "Qualitativ"
+
+#: models.py:228
+msgid "Coded"
+msgstr "Kodiert"
+
+#: models.py:250
+#, python-format
+msgid "Check the code on line %(nth)s."
+msgstr "Prüfen Sie den Code in Zeile %(nth)s."
+
+#: models.py:260
+msgid "This visit already expects that test code."
+msgstr "Diese Visite enthält bereits eine Anforderung mit diesem Testcode."
+
+#: models.py:280
+msgid "Enter the unit for a numeric result."
+msgstr "Geben Sie die Einheit für ein numerisches Ergebnis ein."
+
+#: models.py:282
+msgid "Leave the unit blank for a qualitative or coded result."
+msgstr "Lassen Sie die Einheit für ein qualitatives oder kodiertes Ergebnis leer."
+
+#: models.py:285
+msgid "Enter at least one allowed code."
+msgstr "Geben Sie mindestens einen zulässigen Code ein."
+
+#: models.py:288
+msgid "Use distinct codes. Letter case alone cannot distinguish them."
+msgstr "Verwenden Sie unterschiedliche Codes. Groß- und Kleinschreibung allein reicht als Unterscheidung nicht aus."
+
+#: models.py:291
+msgid "Leave the code list blank unless the result is coded."
+msgstr "Lassen Sie die Codeliste leer, wenn das Ergebnis nicht kodiert ist."
+
+#: models.py:302
+msgid "participant code"
+msgstr "Teilnehmendencode"
+
+#: models.py:303
+msgid "day 1"
+msgstr "Tag 1"
+
+#: models.py:312
+msgid "This participant code is already in the study."
+msgstr "Dieser Teilnehmendencode wird in der Studie bereits verwendet."
+
+#: models.py:322
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: models.py:323
+msgid "Missed"
+msgstr "Versäumt"
+
+#: models.py:324
+msgid "Cancelled"
+msgstr "Abgesagt"
+
+#: models.py:342
+msgid "This participant already has this visit."
+msgstr "Diese Visite ist für die teilnehmende Person bereits angelegt."
+
+#: protocols.py:23
+msgid "Start an amendment from the current published version."
+msgstr "Beginnen Sie die Protokolländerung ausgehend von der aktuellen veröffentlichten Version."
+
+#: protocols.py:52
+msgid "Only an unpublished draft can be changed."
+msgstr "Nur ein unveröffentlichter Entwurf kann geändert werden."
+
+#: protocols.py:63
+msgid "Enter a different label for this version."
+msgstr "Geben Sie für diese Version eine andere Bezeichnung ein."
+
+#: protocols.py:84
+msgid "This visit is no longer in the draft."
+msgstr "Diese Visite steht nicht mehr im Entwurf."
+
+#: protocols.py:91
+msgid "This requirement is no longer in the visit."
+msgstr "Diese Anforderung gehört nicht mehr zur Visite."
+
+#: protocols.py:106
+msgid "Change at least one field before saving."
+msgstr "Ändern Sie mindestens ein Feld, bevor Sie speichern."
+
+#: protocols.py:151
+msgid "Remove this visit's requirements before removing the visit."
+msgstr "Entfernen Sie zuerst die Probenanforderungen dieser Visite."
+
+#: protocols.py:184
+msgid "Enter a reporting unit or leave the field blank."
+msgstr "Geben Sie eine Berichtseinheit ein oder lassen Sie das Feld leer."
+
+#: protocols.py:188
+msgid "Enter a list of text codes."
+msgstr "Geben Sie eine Liste mit Textcodes ein."
+
+#: protocols.py:223
+msgid "Add at least one visit and a specimen requirement for every visit."
+msgstr "Fügen Sie mindestens eine Visite und für jede Visite eine Probenanforderung hinzu."
+
+#: scheduling.py:29
+msgid "Choose an active site linked to this study."
+msgstr "Wählen Sie ein aktives Prüfzentrum aus, das mit dieser Studie verknüpft ist."
+
+#: scheduling.py:36
+msgid "The schedule has changed. Review the current protocol first."
+msgstr "Der Besuchsplan wurde geändert. Prüfen Sie zuerst das aktuelle Protokoll."
+
+#: scheduling.py:47
+msgid "The visit window is outside the supported date range."
+msgstr "Das Zeitfenster der Visite liegt außerhalb des unterstützten Datumsbereichs."
+
+#: scheduling.py:82
+msgid "Choose a participant in this study."
+msgstr "Wählen Sie eine teilnehmende Person aus dieser Studie aus."
+
+#: scheduling.py:87
+msgid "Choose a visit that has not been scheduled in this study."
+msgstr "Wählen Sie eine Visite aus, die in dieser Studie noch nicht geplant wurde."
+
+#: scheduling.py:114
+msgid "Choose a visit in this study."
+msgstr "Wählen Sie eine Visite aus dieser Studie aus."
+
+#: scheduling.py:118
+msgid "This visit already has specimen activity. Review reconciliation."
+msgstr "Für diese Visite gibt es bereits Vorgänge zu Proben. Prüfen Sie den Probenabgleich."
+
+#: scheduling.py:121
+msgid "Choose Missed or Cancelled."
+msgstr "Wählen Sie Versäumt oder Abgesagt."
+
+#: scheduling.py:123
+msgid "A visit cannot be missed before its planned window opens."
+msgstr "Eine Visite kann erst nach Beginn des vorgesehenen Zeitfensters als versäumt erfasst werden."
+
+#: scheduling.py:129
+msgid "Restore this visit before recording a different status."
+msgstr "Stellen Sie die Visite wieder her, bevor Sie einen anderen Status erfassen."
+
+#: services.py:24
+msgid "Give a reason for this change."
+msgstr "Geben Sie einen Grund für diese Änderung an."
+
+#: services.py:31
+msgid "This record changed after you opened the form. Reload and compare before saving."
+msgstr "Der Datensatz wurde seit dem Öffnen des Formulars geändert. Laden Sie ihn neu und vergleichen Sie die Angaben vor dem Speichern."
+
+#: services.py:77
+msgid "Choose a laboratory account."
+msgstr "Wählen Sie ein Laborkonto aus."
+
+#: services.py:79
+msgid "Ask another manager to change your own assignment."
+msgstr "Bitten Sie eine andere verantwortliche Person, Ihre eigene Zuweisung zu ändern."
+
+#: services.py:86
+msgid "Administrators already have access to all studies."
+msgstr "Administratoren haben bereits Zugriff auf alle Studien."
+
+#: services.py:88
+msgid "Choose an active staff member with a study role."
+msgstr "Wählen Sie eine aktive Person aus dem Laborpersonal mit einer Studienrolle aus."
+
+#: services.py:108
+msgid "This account is not on the study team."
+msgstr "Dieses Konto gehört nicht zum Studienteam."
+
+#: services.py:126
+msgid "Choose an active site at an active organization."
+msgstr "Wählen Sie ein aktives Prüfzentrum einer aktiven Organisation aus."
+
+#: services.py:146
+msgid "This site is not linked to the study."
+msgstr "Dieses Prüfzentrum ist nicht mit der Studie verknüpft."
+
+#: templates/studies/_closeout_summary.html:2
+#, python-format
+msgid "Approval reference · %(reference)s"
+msgstr "Genehmigungsreferenz · %(reference)s"
+
+#: templates/studies/_closeout_summary.html:3
+#: templates/studies/closeout.html:11
+#, python-format
+msgid "%(count)s current release"
+msgid_plural "%(count)s current releases"
+msgstr[0] "%(count)s aktuelle Freigabe"
+msgstr[1] "%(count)s aktuelle Freigaben"
+
+#: templates/studies/_closeout_summary.html:3
+#: templates/studies/closeout.html:30
+msgid "Unused draft"
+msgstr "Ungenutzter Entwurf"
+
+#: templates/studies/_locked.html:2
+msgid "Study records are read-only. Contact an assigned laboratory supervisor or an administrator if a correction is needed."
+msgstr "Die Studiendatensätze sind schreibgeschützt. Wenden Sie sich bei Korrekturbedarf an die zugewiesene Laboraufsicht oder an die Administration."
+
+#: templates/studies/closeout.html:5 templates/studies/form.html:5
+#: templates/studies/participant_detail.html:5
+#: templates/studies/protocol_detail.html:5
+#: templates/studies/study_detail.html:3 templates/studies/study_list.html:7
+#: views.py:129
+msgid "Studies"
+msgstr "Studien"
+
+#: templates/studies/closeout.html:8
+msgid "Ready to lock"
+msgstr "Bereit zur Sperrung"
+
+#: templates/studies/closeout.html:8
+msgid "Work remaining"
+msgstr "Offene Aufgaben"
+
+#: templates/studies/closeout.html:15
+msgid "Decision not saved"
+msgstr "Entscheidung nicht gespeichert"
+
+#: templates/studies/closeout.html:16
+msgid "The study or confirmation changed. Your submitted text is shown below for reference."
+msgstr "Die Studie oder die Bestätigung hat sich geändert. Ihr übermittelter Text wird unten zur Orientierung angezeigt."
+
+#: templates/studies/closeout.html:21
+#, python-format
+msgid "<a href=\"%(review_url)s\">Review current checklist</a> before making a new decision."
+msgstr "<a href=\"%(review_url)s\">Prüfen Sie die aktuelle Checkliste</a>, bevor Sie erneut entscheiden."
+
+#: templates/studies/closeout.html:25
+msgid "Staff and site records are read-only. Authorized users can still read records and download archives. Managers can suspend study access."
+msgstr "Die Datensätze des Labors und der Prüfzentren sind schreibgeschützt. Berechtigte können weiterhin Datensätze einsehen und Archive herunterladen. Verantwortliche können den Studienzugriff aussetzen."
+
+#: templates/studies/closeout.html:27
+msgid "Before locking"
+msgstr "Vor dem Sperren"
+
+#: templates/studies/closeout.html:27
+msgid "Resolve every outstanding check. Follow a link to review work or contact the team named in the checklist."
+msgstr "Erledigen Sie alle offenen Prüfpunkte. Folgen Sie einem Link zur jeweiligen Aufgabe oder wenden Sie sich an das in der Checkliste genannte Team."
+
+#: templates/studies/closeout.html:30
+#, python-format
+msgid "The <a href=\"%(draft_url)s\">protocol draft</a> stays unpublished and read-only while locked. It does not prevent closeout."
+msgstr "Der <a href=\"%(draft_url)s\">Protokollentwurf</a> bleibt unveröffentlicht und schreibgeschützt, solange die Studie gesperrt ist. Der Entwurf verhindert den Abschluss nicht."
+
+#: templates/studies/closeout.html:34
+msgid "Closeout checklist"
+msgstr "Checkliste zum Studienabschluss"
+
+#: templates/studies/closeout.html:37
+msgid "Check"
+msgstr "Prüfpunkt"
+
+#: templates/studies/closeout.html:37
+msgid "Outstanding"
+msgstr "Offen"
+
+#: templates/studies/closeout.html:37
+msgid "Follow-up"
+msgstr "Folgemaßnahme"
+
+#: templates/studies/closeout.html:43
+msgctxt "closeout check with no outstanding items"
+msgid "Clear"
+msgstr "Erledigt"
+
+#: templates/studies/closeout.html:49
+msgid "Checks can overlap. Count each visit once, each eligible specimen by its latest revision and each file by its own response."
+msgstr "Prüfpunkte können sich überschneiden. Zählen Sie jede Visite einmal, jede geeignete Probe anhand ihrer neuesten Revision und jede Datei anhand der zugehörigen Rückmeldung."
+
+#: templates/studies/closeout.html:53
+msgid "Laboratory decision"
+msgstr "Entscheidung des Labors"
+
+#: templates/studies/closeout.html:56
+msgid "An assigned supervisor or an administrator can reopen the study for an approved correction. Review all checks and lock it again when the correction is complete."
+msgstr "Die zugewiesene Laboraufsicht oder die Administration kann die Studie für eine genehmigte Korrektur wiedereröffnen. Prüfen Sie alle Punkte und sperren Sie die Studie nach der Korrektur erneut."
+
+#: templates/studies/closeout.html:58
+msgid "Locking stops changes to laboratory and site records for this study. Only an assigned supervisor or an administrator can reopen it for an approved correction."
+msgstr "Die Sperre verhindert Änderungen an den Datensätzen des Labors und der Prüfzentren für diese Studie. Nur die zugewiesene Laboraufsicht oder die Administration kann die Studie für eine genehmigte Korrektur wiedereröffnen."
+
+#: templates/studies/closeout.html:60
+msgid "The study stays open until an assigned study manager, supervisor or administrator confirms the lock."
+msgstr "Die Studie bleibt offen, bis die zugewiesene Studienleitung, die zugewiesene Laboraufsicht oder die Administration die Sperre bestätigt."
+
+#: templates/studies/closeout.html:71
+msgid "No closeout decisions yet"
+msgstr "Noch keine Entscheidungen zum Studienabschluss"
+
+#: templates/studies/closeout.html:76 templatetags/study_history.py:19
+msgid "Study reopened"
+msgstr "Studie wiedereröffnet"
+
+#: templates/studies/locked_form.html:4
+msgid "Changes not saved"
+msgstr "Änderungen nicht gespeichert"
+
+#: templates/studies/locked_form.html:5
+msgid "This study is locked. Your submitted text is shown here for reference only."
+msgstr "Diese Studie ist gesperrt. Der übermittelte Text wird hier zur Orientierung angezeigt."
+
+#: templates/studies/locked_form.html:6
+msgid "Contact the laboratory if a correction is needed."
+msgstr "Wenden Sie sich bei Korrekturbedarf an das Labor."
+
+#: templates/studies/locked_form.html:6
+msgid "Contact an assigned supervisor or administrator if a correction is needed."
+msgstr "Wenden Sie sich bei Korrekturbedarf an die zugewiesene Laboraufsicht oder an die Administration."
+
+#: templates/studies/locked_form.html:8
+msgid "Submitted text"
+msgstr "Übermittelter Text"
+
+#: templates/studies/participant_detail.html:5
+#: templates/studies/participant_list.html:9
+#: templates/studies/study_detail.html:35
+msgid "Participants"
+msgstr "Teilnehmende"
+
+#: templates/studies/participant_detail.html:8
+msgid "Site active"
+msgstr "Prüfzentrum aktiv"
+
+#: templates/studies/participant_detail.html:8
+#: templates/studies/participant_detail.html:18
+msgid "Site inactive"
+msgstr "Prüfzentrum inaktiv"
+
+#: templates/studies/participant_detail.html:9
+#, python-format
+msgid "Site %(code)s"
+msgstr "Prüfzentrum %(code)s"
+
+#: templates/studies/participant_detail.html:18
+msgid "Scheduling and portal access are paused. Earlier records remain available to the laboratory."
+msgstr "Die Planung und der Portalzugriff sind ausgesetzt. Frühere Datensätze bleiben für das Labor zugänglich."
+
+#: templates/studies/participant_detail.html:20
+msgid "New time points"
+msgstr "Neue Zeitpunkte"
+
+#: templates/studies/participant_detail.html:20
+#, python-format
+msgid "Version %(version)s has additional visit options. Review them before scheduling."
+msgstr "Version %(version)s enthält weitere Visitenoptionen. Prüfen Sie diese vor der Planung."
+
+#: templates/studies/participant_detail.html:24
+msgid "Registration"
+msgstr "Registrierung"
+
+#: templates/studies/participant_detail.html:27
+#: templates/studies/participant_list.html:23
+msgid "Day 1"
+msgstr "Tag 1"
+
+#: templates/studies/participant_detail.html:28
+#: templates/studies/participant_list.html:21
+#: templates/studies/study_detail.html:64 templates/studies/visit_list.html:16
+msgid "Site"
+msgstr "Prüfzentrum"
+
+#: templates/studies/participant_detail.html:29
+#: templates/studies/participant_list.html:22
+#: templates/studies/study_detail.html:64
+msgid "Organization"
+msgstr "Organisation"
+
+#: templates/studies/participant_detail.html:33
+#: templates/studies/participant_list.html:24
+#: templates/studies/visit_detail.html:3 templates/studies/visit_list.html:5
+#: views.py:330
+msgid "Visits"
+msgstr "Visiten"
+
+#: templates/studies/participant_detail.html:34
+msgid "No visits scheduled"
+msgstr "Keine Visiten geplant"
+
+#: templates/studies/participant_detail.html:34
+msgid "Review the published visit schedule."
+msgstr "Prüfen Sie den veröffentlichten Besuchsplan."
+
+#: templates/studies/participant_detail.html:36
+#: templates/studies/visit_list.html:11
+msgid "Visit"
+msgstr "Visite"
+
+#: templates/studies/participant_detail.html:36
+#: templates/studies/visit_list.html:12
+msgctxt "visit date column"
+msgid "Scheduled"
+msgstr "Geplant am"
+
+#: templates/studies/participant_detail.html:36
+#: templates/studies/study_detail.html:44
+msgid "Version"
+msgstr "Version"
+
+#: templates/studies/participant_detail.html:36
+#: templates/studies/visit_detail.html:37
+msgid "Expected containers"
+msgstr "Erwartete Behälter"
+
+#: templates/studies/participant_list.html:3
+#, python-format
+msgid "Participants registered at sites in <a href=\"%(study_url)s\">%(code)s</a>."
+msgstr "Teilnehmende, die an Prüfzentren der Studie <a href=\"%(study_url)s\">%(code)s</a> registriert sind."
+
+#: templates/studies/participant_list.html:10
+msgid "Filter participants"
+msgstr "Teilnehmende filtern"
+
+#: templates/studies/participant_list.html:12
+msgid "The study was locked without any registrations."
+msgstr "Die Studie wurde ohne registrierte Teilnehmende gesperrt."
+
+#: templates/studies/participant_list.html:14
+msgid "A study needs a published protocol and an active site before a participant can be added."
+msgstr "Bevor Sie Teilnehmende hinzufügen, benötigt die Studie ein veröffentlichtes Protokoll und ein aktives Prüfzentrum."
+
+#: templates/studies/participant_list.html:16
+msgid "participants"
+msgstr "Teilnehmende"
+
+#: templates/studies/participant_list.html:16
+msgid "No participants match these filters"
+msgstr "Keine Teilnehmenden entsprechen diesen Filtern"
+
+#: templates/studies/participant_list.html:16
+msgid "No participants registered"
+msgstr "Keine Teilnehmenden registriert"
+
+#: templates/studies/participant_list.html:20
+#: templates/studies/visit_detail.html:30 templates/studies/visit_list.html:15
+msgid "Participant"
+msgstr "Teilnehmende Person"
+
+#: templates/studies/protocol_detail.html:8
+#: templates/studies/protocol_detail.html:26
+#: templates/studies/study_detail.html:5 templates/studies/study_detail.html:48
+#: templates/studies/study_list.html:24
+msgid "Draft"
+msgstr "Entwurf"
+
+#: templates/studies/protocol_detail.html:8
+#: templates/studies/study_detail.html:48
+msgid "Current"
+msgstr "Aktuell"
+
+#: templates/studies/protocol_detail.html:8
+#: templates/studies/study_detail.html:48
+msgid "Earlier"
+msgstr "Früher"
+
+#: templates/studies/protocol_detail.html:9
+#, python-format
+msgid "%(count)s planned visit"
+msgid_plural "%(count)s planned visits"
+msgstr[0] "%(count)s geplante Visite"
+msgstr[1] "%(count)s geplante Visiten"
+
+#: templates/studies/protocol_detail.html:10
+#, python-format
+msgid "Draft revision %(revision)s"
+msgstr "Entwurfsrevision %(revision)s"
+
+#: templates/studies/protocol_detail.html:24
+msgid "Incomplete schedule"
+msgstr "Unvollständiger Besuchsplan"
+
+#: templates/studies/protocol_detail.html:24
+msgid "Publication requires at least one visit and a specimen requirement for every visit."
+msgstr "Damit das Protokoll veröffentlicht werden kann, sind mindestens eine Visite und für jede Visite eine Probenanforderung erforderlich."
+
+#: templates/studies/protocol_detail.html:26
+msgid "Publication freezes this schedule. Existing visits keep their original requirements."
+msgstr "Die Veröffentlichung schreibt den Besuchsplan fest. Bestehende Visiten behalten ihre ursprünglichen Anforderungen."
+
+#: templates/studies/protocol_detail.html:28
+msgid "Earlier version"
+msgstr "Frühere Version"
+
+#: templates/studies/protocol_detail.html:28
+#, python-format
+msgid "New participants use <a href=\"%(current_url)s\">version %(version)s</a>."
+msgstr "Für neue Teilnehmende gilt <a href=\"%(current_url)s\">Version %(version)s</a>."
+
+#: templates/studies/protocol_detail.html:30
+msgid "Amendment in progress"
+msgstr "Protokolländerung in Arbeit"
+
+#: templates/studies/protocol_detail.html:30
+#, python-format
+msgid "<a href=\"%(draft_url)s\">Draft %(version)s</a> does not change this schedule until published."
+msgstr "Der <a href=\"%(draft_url)s\">Entwurf %(version)s</a> ändert diesen Besuchsplan erst mit der Veröffentlichung."
+
+#: templates/studies/protocol_detail.html:35 views.py:185
+msgid "Protocol"
+msgstr "Protokoll"
+
+#: templates/studies/protocol_detail.html:41
+#: templates/studies/study_detail.html:44
+msgid "Published"
+msgstr "Veröffentlicht"
+
+#: templates/studies/protocol_detail.html:42
+#: templates/studies/study_detail.html:44
+msgid "Published by"
+msgstr "Veröffentlicht von"
+
+#: templates/studies/protocol_detail.html:50 views.py:60
+#, python-format
+msgid "Day %(day)s · %(early)sd early / %(late)sd late"
+msgstr "Tag %(day)s · %(early)s T. vorher / %(late)s T. nachher"
+
+#: templates/studies/protocol_detail.html:54
+#, python-format
+msgid " to %(plan)s"
+msgstr " für %(plan)s"
+
+#: templates/studies/protocol_detail.html:57
+msgid "Add a requirement for each expected container."
+msgstr "Fügen Sie für jeden erwarteten Behälter eine Anforderung hinzu."
+
+#: templates/studies/protocol_detail.html:59
+msgid "This draft has no expected containers for this visit."
+msgstr "Dieser Entwurf sieht für die Visite keine Behälter vor."
+
+#: templates/studies/protocol_detail.html:61
+msgid "No requirements"
+msgstr "Keine Probenanforderungen"
+
+#: templates/studies/protocol_detail.html:63
+#: templates/studies/study_detail.html:64
+#: templates/studies/study_detail.html:86
+msgid "Action"
+msgstr "Aktion"
+
+#: templates/studies/protocol_detail.html:66
+#, python-format
+msgid " in %(plan)s"
+msgstr " bei %(plan)s"
+
+#: templates/studies/protocol_detail.html:69
+msgctxt "remove protocol requirement"
+msgid "Remove"
+msgstr "Entfernen"
+
+#: templates/studies/protocol_detail.html:69
+#, python-format
+msgid " %(code)s from %(plan)s"
+msgstr " %(code)s aus %(plan)s"
+
+#: templates/studies/study_detail.html:4
+msgctxt "study status"
+msgid "Published"
+msgstr "Veröffentlicht"
+
+#: templates/studies/study_detail.html:6
+#, python-format
+msgid "Version %(version)s"
+msgstr "Version %(version)s"
+
+#: templates/studies/study_detail.html:7
+#, python-format
+msgid "Draft %(version)s"
+msgstr "Entwurf %(version)s"
+
+#: templates/studies/study_detail.html:8
+#, python-format
+msgid "%(count)s participant"
+msgid_plural "%(count)s participants"
+msgstr[0] "%(count)s teilnehmende Person"
+msgstr[1] "%(count)s Teilnehmende"
+
+#: templates/studies/study_detail.html:13
+msgid "Review draft"
+msgstr "Entwurf prüfen"
+
+#: templates/studies/study_detail.html:22
+msgid "Study records are read-only. Managers can suspend access. An assigned supervisor or an administrator can reopen the study for an approved correction."
+msgstr "Die Studiendatensätze sind schreibgeschützt. Verantwortliche können den Zugriff aussetzen. Die zugewiesene Laboraufsicht oder die Administration kann die Studie für eine genehmigte Korrektur wiedereröffnen."
+
+#: templates/studies/study_detail.html:24
+msgid "Setup"
+msgstr "Einrichtung"
+
+#: templates/studies/study_detail.html:24
+msgid "Publish a protocol and link an active investigator site before registering participants."
+msgstr "Veröffentlichen Sie ein Protokoll und verknüpfen Sie ein aktives Prüfzentrum, bevor Sie Teilnehmende registrieren."
+
+#: templates/studies/study_detail.html:26
+msgid "No active site"
+msgstr "Kein aktives Prüfzentrum"
+
+#: templates/studies/study_detail.html:26
+msgid "Add or restore an investigator site before scheduling visits."
+msgstr "Fügen Sie vor der Visitenplanung ein Prüfzentrum hinzu oder geben Sie ein Prüfzentrum wieder frei."
+
+#: templates/studies/study_detail.html:33 templates/studies/study_list.html:16
+msgid "Title"
+msgstr "Titel"
+
+#: templates/studies/study_detail.html:35
+#, python-format
+msgid "Participants (%(count)s)"
+msgstr "Teilnehmende (%(count)s)"
+
+#: templates/studies/study_detail.html:36
+msgid "Sponsor data"
+msgstr "Daten für den Sponsor"
+
+#: templates/studies/study_detail.html:36
+msgid "Study transfers"
+msgstr "Studientransfers"
+
+#: templates/studies/study_detail.html:37
+msgid "Schedule"
+msgstr "Besuchsplan"
+
+#: templates/studies/study_detail.html:37
+msgid "Study visits"
+msgstr "Studienvisiten"
+
+#: templates/studies/study_detail.html:41 views.py:166
+msgid "Protocol versions"
+msgstr "Protokollversionen"
+
+#: templates/studies/study_detail.html:49
+msgid "Pending"
+msgstr "Ausstehend"
+
+#: templates/studies/study_detail.html:55 views.py:167
+msgid "Investigator sites"
+msgstr "Prüfzentren"
+
+#: templates/studies/study_detail.html:58
+msgid "Link an active site from Client organizations to its study site code."
+msgstr "Verknüpfen Sie ein aktives Prüfzentrum aus den Kundenorganisationen und geben Sie dessen Zentrumscode in der Studie an."
+
+#: templates/studies/study_detail.html:60
+msgid "No investigator site has been linked to this study."
+msgstr "Mit dieser Studie ist kein Prüfzentrum verknüpft."
+
+#: templates/studies/study_detail.html:62
+msgid "No sites linked"
+msgstr "Keine Prüfzentren verknüpft"
+
+#: templates/studies/study_detail.html:64
+msgid "Study site code"
+msgstr "Zentrumscode in der Studie"
+
+#: templates/studies/study_detail.html:70
+#: templates/studies/study_detail.html:90
+msgid "Suspended"
+msgstr "Ausgesetzt"
+
+#: templates/studies/study_detail.html:70
+msgid "Directory inactive"
+msgstr "Im Verzeichnis inaktiv"
+
+#: templates/studies/study_detail.html:70
+msgid "Active"
+msgstr "Aktiv"
+
+#: templates/studies/study_detail.html:71
+#: templates/studies/study_detail.html:91
+msgid "Suspend"
+msgstr "Aussetzen"
+
+#: templates/studies/study_detail.html:71
+#: templates/studies/study_detail.html:91
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#: templates/studies/study_detail.html:71
+msgid "Reactivate in directory first"
+msgstr "Zuerst im Verzeichnis reaktivieren"
+
+#: templates/studies/study_detail.html:80
+msgid "Administrators already have access. Add laboratory staff who work on this study."
+msgstr "Die Administration hat bereits Zugriff. Fügen Sie Laborpersonal hinzu, das an dieser Studie arbeitet."
+
+#: templates/studies/study_detail.html:82
+msgid "Administrators have access through their role."
+msgstr "Die Administration hat aufgrund ihrer Rolle Zugriff."
+
+#: templates/studies/study_detail.html:84
+msgid "No assignments"
+msgstr "Keine Zuweisungen"
+
+#: templates/studies/study_detail.html:86
+msgid "Assignment"
+msgstr "Zuweisung"
+
+#: templates/studies/study_detail.html:90
+#: templates/studies/study_detail.html:91
+msgid "Account inactive"
+msgstr "Konto inaktiv"
+
+#: templates/studies/study_detail.html:90
+msgid "Assigned"
+msgstr "Zugewiesen"
+
+#: templates/studies/study_detail.html:91
+msgid "Your assignment"
+msgstr "Ihre Zuweisung"
+
+#: templates/studies/study_list.html:8
+msgid "Filter studies"
+msgstr "Studien filtern"
+
+#: templates/studies/study_list.html:9
+msgid "studies"
+msgstr "Studien"
+
+#: templates/studies/study_list.html:9
+msgid "No studies match these filters"
+msgstr "Keine Studien entsprechen diesen Filtern"
+
+#: templates/studies/study_list.html:9
+msgid "No studies assigned"
+msgstr "Keine Studien zugewiesen"
+
+#: templates/studies/study_list.html:9
+msgid "A study manager or supervisor can set up a study and add you to its team."
+msgstr "Die Studienleitung oder die Laboraufsicht kann eine Studie einrichten und Sie dem Team zuweisen."
+
+#: templates/studies/study_list.html:14
+msgid "Current version"
+msgstr "Aktuelle Version"
+
+#: templates/studies/study_list.html:23
+msgid "Unpublished"
+msgstr "Unveröffentlicht"
+
+#: templates/studies/study_list.html:24
+msgctxt "study without a draft"
+msgid "None"
+msgstr "Kein Entwurf"
+
+#: templates/studies/visit_detail.html:9
+#, python-format
+msgid "%(received)s of %(expected)s received"
+msgstr "Eingegangen: %(received)s von %(expected)s"
+
+#: templates/studies/visit_detail.html:10 templates/studies/visit_list.html:34
+#, python-format
+msgid "%(count)s accepted"
+msgid_plural "%(count)s accepted"
+msgstr[0] "%(count)s angenommen"
+msgstr[1] "%(count)s angenommen"
+
+#: templates/studies/visit_detail.html:11
+#, python-format
+msgid "%(count)s open discrepancy"
+msgid_plural "%(count)s open discrepancies"
+msgstr[0] "%(count)s offene Abweichung"
+msgstr[1] "%(count)s offene Abweichungen"
+
+#: templates/studies/visit_detail.html:12
+#, python-format
+msgid "%(count)s planned container"
+msgid_plural "%(count)s planned containers"
+msgstr[0] "%(count)s geplanter Behälter"
+msgstr[1] "%(count)s geplante Behälter"
+
+#: templates/studies/visit_detail.html:16
+msgid "Specimen records"
+msgstr "Probendatensätze"
+
+#: templates/studies/visit_detail.html:16
+msgid "Reconcile specimens"
+msgstr "Proben abgleichen"
+
+#: templates/studies/visit_detail.html:22
+msgid "Dispatch is closed. The schedule below preserves the original plan."
+msgstr "Der Versand ist gesperrt. Der folgende Besuchsplan zeigt die ursprüngliche Planung."
+
+#: templates/studies/visit_detail.html:26
+msgid "Visit schedule"
+msgstr "Visitenplan"
+
+#: templates/studies/visit_detail.html:32
+msgid "Study day"
+msgstr "Studientag"
+
+#: templates/studies/visit_detail.html:33
+msgid "Planned window"
+msgstr "Geplantes Zeitfenster"
+
+#: templates/studies/visit_detail.html:33
+msgctxt "planned visit date range"
+msgid "through"
+msgstr "bis"
+
+#: templates/studies/visit_detail.html:38
+msgid "No expected containers"
+msgstr "Keine Behälter erwartet"
+
+#: templates/studies/visit_detail.html:38
+msgid "Check the schedule with the study manager."
+msgstr "Prüfen Sie den Besuchsplan mit der Studienleitung."
+
+#: templates/studies/visit_detail.html:46
+msgid "Each row represents one planned container."
+msgstr "Jede Zeile steht für einen geplanten Behälter."
+
+#: templates/studies/visit_detail.html:46
+msgid "Check reconciliation for actual receipts."
+msgstr "Die tatsächlichen Probeneingänge finden Sie im Probenabgleich."
+
+#: templates/studies/visit_list.html:3
+msgid "Review planned visits, received containers and unresolved discrepancies."
+msgstr "Prüfen Sie geplante Visiten, eingegangene Behälter und ungeklärte Abweichungen."
+
+#: templates/studies/visit_list.html:6
+msgid "Filter visits"
+msgstr "Visiten filtern"
+
+#: templates/studies/visit_list.html:7
+msgid "visits"
+msgstr "Visiten"
+
+#: templates/studies/visit_list.html:7
+msgid "No visits match these filters"
+msgstr "Keine Visiten entsprechen diesen Filtern"
+
+#: templates/studies/visit_list.html:7
+msgid "No scheduled visits"
+msgstr "Keine Visiten geplant"
+
+#: templates/studies/visit_list.html:7
+msgid "Register a coded participant under a published protocol to create the expected visits."
+msgstr "Registrieren Sie eine teilnehmende Person mit einem Code unter einem veröffentlichten Protokoll, um die erwarteten Visiten anzulegen."
+
+#: templates/studies/visit_list.html:17
+msgid "Received"
+msgstr "Eingegangen"
+
+#: templates/studies/visit_list.html:23
+#, python-format
+msgid " for %(participant)s in %(study)s"
+msgstr " für %(participant)s in %(study)s"
+
+#: templates/studies/visit_list.html:34
+#, python-format
+msgid "%(received)s of %(expected)s"
+msgstr "%(received)s von %(expected)s"
+
+#: templates/studies/visit_list.html:35
+#, python-format
+msgid "%(count)s planned"
+msgid_plural "%(count)s planned"
+msgstr[0] "%(count)s geplant"
+msgstr[1] "%(count)s geplant"
+
+#: templates/studies/visit_list.html:38
+#, python-format
+msgid "%(count)s open"
+msgstr "%(count)s offen"
+
+#: templates/studies/visit_list.html:38
+#, python-format
+msgid " for %(visit)s, %(participant)s, %(study)s"
+msgstr " für %(visit)s, %(participant)s, %(study)s"
+
+#: templates/studies/visit_list.html:38
+msgctxt "visit with no open discrepancies"
+msgid "None"
+msgstr "Keine"
+
+#: templatetags/study_history.py:11
+msgid "Study created"
+msgstr "Studie angelegt"
+
+#: templatetags/study_history.py:12
+msgid "Study member added"
+msgstr "Studienmitglied hinzugefügt"
+
+#: templatetags/study_history.py:13
+msgid "Study assignment restored"
+msgstr "Studienzuweisung wiederhergestellt"
+
+#: templatetags/study_history.py:14
+msgid "Study assignment suspended"
+msgstr "Studienzuweisung ausgesetzt"
+
+#: templatetags/study_history.py:15
+msgid "Study site added"
+msgstr "Prüfzentrum zur Studie hinzugefügt"
+
+#: templatetags/study_history.py:16
+msgid "Study site restored"
+msgstr "Prüfzentrum der Studie wieder freigegeben"
+
+#: templatetags/study_history.py:17
+msgid "Study site suspended"
+msgstr "Prüfzentrum der Studie gesperrt"
+
+#: templatetags/study_history.py:20
+msgid "Protocol drafted"
+msgstr "Protokollentwurf erstellt"
+
+#: templatetags/study_history.py:21
+msgid "Protocol amendment started"
+msgstr "Protokolländerung begonnen"
+
+#: templatetags/study_history.py:22
+msgid "Protocol version edited"
+msgstr "Protokollversion bearbeitet"
+
+#: templatetags/study_history.py:23
+msgid "Protocol visit added"
+msgstr "Visite zum Protokoll hinzugefügt"
+
+#: templatetags/study_history.py:24
+msgid "Protocol visit edited"
+msgstr "Visite im Protokoll bearbeitet"
+
+#: templatetags/study_history.py:25
+msgid "Protocol visit removed"
+msgstr "Visite aus dem Protokoll entfernt"
+
+#: templatetags/study_history.py:26
+msgid "Protocol requirement added"
+msgstr "Probenanforderung zum Protokoll hinzugefügt"
+
+#: templatetags/study_history.py:27
+msgid "Protocol requirement edited"
+msgstr "Probenanforderung im Protokoll bearbeitet"
+
+#: templatetags/study_history.py:28
+msgid "Protocol requirement removed"
+msgstr "Probenanforderung aus dem Protokoll entfernt"
+
+#: templatetags/study_history.py:29
+msgid "Protocol published"
+msgstr "Protokoll veröffentlicht"
+
+#: templatetags/study_history.py:30
+msgid "Participant registered"
+msgstr "Teilnehmende Person registriert"
+
+#: templatetags/study_history.py:31
+msgid "Visit scheduled"
+msgstr "Visite geplant"
+
+#: templatetags/study_history.py:32
+msgid "Visit missed"
+msgstr "Visite versäumt"
+
+#: templatetags/study_history.py:33
+msgid "Visit cancelled"
+msgstr "Visite abgesagt"
+
+#: templatetags/study_history.py:34
+msgid "Visit restored"
+msgstr "Visite wiederhergestellt"
+
+#: validators.py:16
+msgid "Use one line of text without control characters or a leading =, +, - or @ sign."
+msgstr "Verwenden Sie eine einzelne Textzeile ohne Steuerzeichen und ohne =, +, - oder @ am Anfang."
+
+#: views.py:130
+msgid "Study code, title or sponsor"
+msgstr "Studiencode, Titel oder Sponsor"
+
+#: views.py:169 views.py:187
+msgid "History"
+msgstr "Verlauf"
+
+#: views.py:228
+#, python-format
+msgid "%(study)s participants"
+msgstr "Teilnehmende der Studie %(study)s"
+
+#: views.py:229
+msgid "Participant code, site or organization"
+msgstr "Teilnehmendencode, Prüfzentrum oder Organisation"
+
+#: views.py:331
+msgid "Participant code, visit, study or site"
+msgstr "Teilnehmendencode, Visite, Studie oder Prüfzentrum"

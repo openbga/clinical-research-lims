@@ -1,2 +1,3 @@
-{% if event.approval_reference %}<div>Approval reference · {{ event.approval_reference }}</div>{% endif %}
-<div>{{ event.checklist.released }} current release{{ event.checklist.released|pluralize }}{% if event.checklist.unused_draft %} · Unused draft{% endif %}</div>
+{% load i18n %}
+{% if event.approval_reference %}<div>{% blocktranslate with reference=event.approval_reference %}Approval reference · {{ reference }}{% endblocktranslate %}</div>{% endif %}
+<div>{% blocktranslate count count=event.checklist.released %}{{ count }} current release{% plural %}{{ count }} current releases{% endblocktranslate %}{% if event.checklist.unused_draft %} · {% translate "Unused draft" %}{% endif %}</div>

@@ -7,6 +7,7 @@ from django.db import transaction
 from django.db.models import Case, Count, Exists, F, OuterRef, Q, Subquery, Value, When
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_safe
 
 from accounts.roles import has_role, require_role
@@ -46,15 +47,22 @@ def _schedule_text(values):
         details = values["unit"] or ", ".join(values.get("allowed_codes", []))
         return " · ".join(
             part
-            for part in (values["test_code"], values["specimen_type"], result_format.label, details)
+            for part in (
+                values["test_code"],
+                values["specimen_type"],
+                str(result_format.label),
+                details,
+            )
             if part
         )
     if "name" in values:
         point = f" · {values['timepoint']}" if values.get("timepoint") else ""
-        return (
-            f"{values['name']}{point} · Day {values['day']} · "
-            f"{values['early_days']}d early / {values['late_days']}d late"
-        )
+        window = _("Day %(day)s · %(early)sd early / %(late)sd late") % {
+            "day": values["day"],
+            "early": values["early_days"],
+            "late": values["late_days"],
+        }
+        return f"{values['name']}{point} · {window}"
     return values.get("label", "")
 
 
@@ -118,8 +126,8 @@ def study_list(request, studies):
         inline=("draft", "status"),
         refine=refine,
         template="studies/study_list.html",
-        title="Studies",
-        placeholder="Study code, title or sponsor",
+        title=_("Studies"),
+        placeholder=_("Study code, title or sponsor"),
         extra={"can_manage": has_role(request.user, *MANAGERS)},
     )
 
@@ -154,11 +162,11 @@ def study_detail(request, studies, pk):
         visits_url=reverse("visit-list", query={"study": study.pk}),
         history=_audit_rows(study, sites, team),
         toc=[
-            ("study-heading", "Study"),
-            ("versions-heading", "Protocol versions"),
-            ("sites-heading", "Investigator sites"),
-            ("team-heading", "Study team"),
-            ("history-heading", "History"),
+            ("study-heading", _("Study")),
+            ("versions-heading", _("Protocol versions")),
+            ("sites-heading", _("Investigator sites")),
+            ("team-heading", _("Study team")),
+            ("history-heading", _("History")),
         ],
     )
 
@@ -174,9 +182,9 @@ def protocol_detail(request, studies, pk):
     draft = protocol.published_at is None
     locked = is_locked(protocol.study_id)
     can_manage = not locked and has_role(request.user, *MANAGERS)
-    toc = [("protocol-heading", "Protocol")]
+    toc = [("protocol-heading", _("Protocol"))]
     toc.extend((p.heading_id, str(p)) for p in plans)
-    toc.append(("history-heading", "History"))
+    toc.append(("history-heading", _("History")))
     return _read_record(
         request,
         "protocol_detail",
@@ -217,8 +225,8 @@ def participant_list(request, studies, pk):
         search_fields=("code", "site__name", "site__client__name"),
         filter_fields={},
         template="studies/participant_list.html",
-        title=f"{study.code} participants",
-        placeholder="Participant code, site or organization",
+        title=_("%(study)s participants") % {"study": study.code},
+        placeholder=_("Participant code, site or organization"),
         extra={
             "study": study,
             "can_register": not study.locked
@@ -319,8 +327,8 @@ def visit_list(request, studies):
         inline=("study", "status", "attention"),
         more=("dispatch", "date_from", "date_to"),
         template="studies/visit_list.html",
-        title="Visits",
-        placeholder="Participant code, visit, study or site",
+        title=_("Visits"),
+        placeholder=_("Participant code, visit, study or site"),
     )
 
 

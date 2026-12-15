@@ -9,6 +9,7 @@ from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods
 
@@ -36,28 +37,38 @@ def _checks(actor, sheet):
     pk = sheet.study.pk
     counts = sheet.counts
     yield Check(
-        "Visits to reconcile",
+        _("Visits to reconcile"),
         counts["visits"],
-        "Study managers check missed or cancelled visits. Accessioning staff check dispatches, "
-        "receipts and holds. Report incomplete manifests to a supervisor.",
+        _(
+            "Study managers check missed or cancelled visits. Accessioning staff check dispatches, "
+            "receipts and holds. Report incomplete manifests to a supervisor."
+        ),
         reverse("visit-list", query={"study": pk, "attention": "reconcile"}),
     )
     yield Check(
-        "Open discrepancies",
+        _("Open discrepancies"),
         counts["queries"],
-        "Accessioning staff resolve each question, including those with a site reply.",
+        _("Accessioning staff resolve each question, including those with a site reply."),
         reverse("discrepancy-list", query={"study": pk, "state": "open"}),
     )
     results = has_role(actor, *READ_ROLES)
     for state, title, task in (
-        ("new", "Awaiting entry", "Analysts enter the first result for each eligible specimen."),
-        ("hold", "QC hold", "Analysts investigate the hold and enter a new revision."),
+        (
+            "new",
+            _("Awaiting entry"),
+            _("Analysts enter the first result for each eligible specimen."),
+        ),
+        ("hold", _("QC hold"), _("Analysts investigate the hold and enter a new revision.")),
         (
             "returned",
-            "Returned for correction",
-            "Analysts check the return and record a correction.",
+            _("Returned for correction"),
+            _("Analysts check the return and record a correction."),
         ),
-        ("review", "Awaiting review", "An independent reviewer releases or returns each revision."),
+        (
+            "review",
+            _("Awaiting review"),
+            _("An independent reviewer releases or returns each revision."),
+        ),
     ):
         url = reverse("result-list", query={"study": pk, "state": state}) if results else ""
         yield Check(title, counts[state], task, url)
@@ -66,28 +77,32 @@ def _checks(actor, sheet):
     for key, title, task, filters in (
         (
             "prepared",
-            "Prepared files",
-            "Data managers record a handoff or void an unsent file.",
+            _("Prepared files"),
+            _("Data managers record a handoff or void an unsent file."),
             {"pending": "prepared"},
         ),
         (
             "sent",
-            "Files awaiting response",
-            "Data managers record the sponsor’s final response for each delivered file.",
+            _("Files awaiting response"),
+            _("Data managers record the sponsor’s final response for each delivered file."),
             {"pending": "sent"},
         ),
         (
             "comparisons",
-            "Acknowledgements to review",
-            "Data managers review each comparison with the sponsor. The link lists affected "
-            "transfers. One transfer can have several comparisons.",
+            _("Acknowledgements to review"),
+            _(
+                "Data managers review each comparison with the sponsor. The link lists affected "
+                "transfers. One transfer can have several comparisons."
+            ),
             {"review": "yes"},
         ),
         (
             "unaccepted",
-            "Releases without acceptance",
-            "Data managers arrange delivery or reissue "
-            "and confirm acceptance of each current revision.",
+            _("Releases without acceptance"),
+            _(
+                "Data managers arrange delivery or reissue "
+                "and confirm acceptance of each current revision."
+            ),
             {},
         ),
     ):
@@ -123,7 +138,7 @@ def study_closeout(request, pk):
             else:
                 messages.success(
                     request,
-                    "Study locked." if event.locked else "Study reopened for corrections.",
+                    _("Study locked.") if event.locked else _("Study reopened for corrections."),
                 )
                 return redirect("study-closeout", pk=pk)
 
@@ -160,7 +175,7 @@ def study_closeout(request, pk):
             request,
             "studies/closeout.html",
             {
-                "page_title": "Study closeout",
+                "page_title": _("Study closeout"),
                 "study": sheet.study,
                 "sheet": sheet,
                 "checks": list(_checks(actor, sheet)),

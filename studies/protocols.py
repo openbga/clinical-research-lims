@@ -3,6 +3,7 @@
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from accounts.acting import hold_actor
 from core.audit import record_event, snapshot
@@ -19,7 +20,7 @@ def amend_protocol(*, actor, study_id, source_id, label, reason):
     study = lock_study(actor, study_id, *MANAGERS)
     source = study.current_protocol()
     if source is None or source.pk != source_id:
-        raise ValidationError("Start an amendment from the current published version.")
+        raise ValidationError(_("Start an amendment from the current published version."))
     draft = Protocol(study=study, number=source.number + 1, label=label.strip())
     draft.full_clean()
     draft.save()
@@ -48,7 +49,7 @@ def _draft(actor, study_id, protocol_id, expected_revision):
     study = lock_study(actor, study_id, *MANAGERS)
     draft = study.protocols.select_for_update().filter(pk=protocol_id, published_at=None).first()
     if draft is None:
-        raise ValidationError("Only an unpublished draft can be changed.")
+        raise ValidationError(_("Only an unpublished draft can be changed."))
     require_revision(draft, expected_revision)
     return actor, draft
 
@@ -59,7 +60,7 @@ def rename_draft(*, actor, study_id, protocol_id, expected_revision, label, reas
     actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
     label = label.strip()
     if label == draft.label:
-        raise ValidationError({"label": "Enter a different label for this version."})
+        raise ValidationError({"label": _("Enter a different label for this version.")})
     reason = require_reason(reason)
     before = snapshot(draft)
     draft.label = label
@@ -80,14 +81,14 @@ def rename_draft(*, actor, study_id, protocol_id, expected_revision, label, reas
 def _plan(draft, plan_id):
     plan = draft.plans.filter(pk=plan_id).first()
     if plan is None:
-        raise ValidationError("This visit is no longer in the draft.")
+        raise ValidationError(_("This visit is no longer in the draft."))
     return plan
 
 
 def _item(plan, requirement_id):
     item = plan.requirements.filter(pk=requirement_id).first()
     if item is None:
-        raise ValidationError("This requirement is no longer in the visit.")
+        raise ValidationError(_("This requirement is no longer in the visit."))
     return item
 
 
@@ -102,7 +103,7 @@ def _save_change(actor, draft, record, action, *, before=None, reason="", remove
     else:
         record.full_clean()
         if before and before == snapshot(record):
-            raise ValidationError("Change at least one field before saving.")
+            raise ValidationError(_("Change at least one field before saving."))
         record.save()
         after = snapshot(record)
     draft.revision += 1
@@ -147,7 +148,7 @@ def remove_plan(*, actor, study_id, protocol_id, expected_revision, plan_id, rea
     actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
     plan = _plan(draft, plan_id)
     if plan.requirements.exists():
-        raise ValidationError("Remove this visit's requirements before removing the visit.")
+        raise ValidationError(_("Remove this visit's requirements before removing the visit."))
     _save_change(
         actor,
         draft,
@@ -180,11 +181,11 @@ def save_requirement(
     item = _item(plan, requirement_id) if requirement_id is not None else Requirement(plan=plan)
     before = snapshot(item) if item.pk else {}
     if not isinstance(unit, str):
-        raise ValidationError({"unit": "Enter a reporting unit or leave the field blank."})
+        raise ValidationError({"unit": _("Enter a reporting unit or leave the field blank.")})
     if not isinstance(allowed_codes, (list, tuple)) or not all(
         isinstance(code, str) for code in allowed_codes
     ):
-        raise ValidationError({"allowed_codes": "Enter a list of text codes."})
+        raise ValidationError({"allowed_codes": _("Enter a list of text codes.")})
     item.result_format = result_format
     item.allowed_codes = list(allowed_codes)
     item.specimen_type, item.test_code, item.unit = (
@@ -218,7 +219,9 @@ def publish_protocol(*, actor, study_id, protocol_id, expected_revision, reason)
     actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
     plans = list(draft.plans.prefetch_related("requirements"))
     if not plans or any(not plan.requirements.all() for plan in plans):
-        raise ValidationError("Add at least one visit and a specimen requirement for every visit.")
+        raise ValidationError(
+            _("Add at least one visit and a specimen requirement for every visit.")
+        )
     # Recheck the text about to be frozen. Old drafts can predate today's transfer rules.
     draft.clean_fields(exclude=["study", "published_by"])
     for plan in plans:

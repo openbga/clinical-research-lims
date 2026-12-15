@@ -3,6 +3,7 @@
 from django import forms
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_variables
 
 from accounts.confirmation import ConfirmationField
@@ -42,7 +43,7 @@ def locked_form(request, form, back, *, target=None):
         "studies/locked_form.html",
         {
             "layout": "layouts/portal.html" if request.user.client_id else "base.html",
-            "page_title": "Study locked",
+            "page_title": _("Study locked"),
             "submitted": submitted,
             "cancel_url": back,
         },

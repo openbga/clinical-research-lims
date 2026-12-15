@@ -1,79 +1,79 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load ui i18n %}
 {% block breadcrumbs %}
   {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
-  {% breadcrumbs section="Studies" section_url=list_url record=study.code record_url=study_url current=page_title %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url current=page_title %}
 {% endblock %}
 {% block page_meta %}{% page_meta %}
-  <li>{% if sheet.locked %}{% status label="Locked" tone="hold" %}{% elif sheet.ready %}{% status label="Ready to lock" tone="success" %}{% else %}{% status label="Work remaining" tone="warning" %}{% endif %}</li>
+  <li>{% if sheet.locked %}{% status label=_("Locked") tone="hold" %}{% elif sheet.ready %}{% status label=_("Ready to lock") tone="success" %}{% else %}{% status label=_("Work remaining") tone="warning" %}{% endif %}</li>
   <li class="vr-break-anywhere">{{ study.code }}</li>
   <li>{{ study.sponsor }}</li>
-  <li>{{ sheet.released }} current release{{ sheet.released|pluralize }}</li>
+  <li>{% blocktranslate count count=sheet.released %}{{ count }} current release{% plural %}{{ count }} current releases{% endblocktranslate %}</li>
 {% endpage_meta %}{% endblock %}
 {% block content %}
 {% if unsaved %}
-  {% notice tone="warning" label="Decision not saved" blocking=True %}
-    The study or confirmation changed. Your submitted text is shown below for reference.
+  {% notice tone="warning" label=_("Decision not saved") blocking=True %}
+    {% translate "The study or confirmation changed. Your submitted text is shown below for reference." %}
     <dl class="vr-facts">
-      {% if unsaved.approval_reference %}{% fact label="Approval reference" class="vr-verbatim" wide=True value=unsaved.approval_reference %}{% endif %}
-      {% fact label="Reason" class="vr-verbatim" wide=True value=unsaved.reason %}
+      {% if unsaved.approval_reference %}{% fact label=_("Approval reference") class="vr-verbatim" wide=True value=unsaved.approval_reference %}{% endif %}
+      {% fact label=_("Reason") class="vr-verbatim" wide=True value=unsaved.reason %}
     </dl>
-    <a href="{% url 'study-closeout' study.pk %}">Review current checklist</a> before making a new decision.
+    {% url 'study-closeout' study.pk as review_url %}{% blocktranslate with review_url=review_url %}<a href="{{ review_url }}">Review current checklist</a> before making a new decision.{% endblocktranslate %}
   {% endnotice %}
 {% endif %}
 {% if sheet.locked %}
-  {% notice tone="hold" label="Study locked" %}Staff and site records are read-only. Authorized users can still read records and download archives. Managers can suspend study access.{% endnotice %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "Staff and site records are read-only. Authorized users can still read records and download archives. Managers can suspend study access." %}{% endnotice %}
 {% elif not sheet.ready %}
-  {% notice tone="warning" label="Before locking" blocking=True %}Resolve every outstanding check. Follow a link to review work or contact the team named in the checklist.{% endnotice %}
+  {% notice tone="warning" label=_("Before locking") blocking=True %}{% translate "Resolve every outstanding check. Follow a link to review work or contact the team named in the checklist." %}{% endnotice %}
 {% endif %}
 {% if sheet.draft_id %}
-  {% notice tone="info" label="Unused draft" %}The <a href="{% url 'protocol-detail' sheet.draft_id %}">protocol draft</a> stays unpublished and read-only while locked. It does not prevent closeout.{% endnotice %}
+  {% notice tone="info" label=_("Unused draft") %}{% url 'protocol-detail' sheet.draft_id as draft_url %}{% blocktranslate with draft_url=draft_url %}The <a href="{{ draft_url }}">protocol draft</a> stays unpublished and read-only while locked. It does not prevent closeout.{% endblocktranslate %}{% endnotice %}
 {% endif %}
 {% record_layout %}
   {% fill lead %}
-  {% panel title="Closeout checklist" table=True heading_id="checklist-heading" %}
+  {% panel title=_("Closeout checklist") table=True heading_id="checklist-heading" %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" aria-labelledby="checklist-heading">
-        <thead><tr><th scope="col">Check</th><th scope="col" class="text-end">Outstanding</th><th scope="col">Follow-up</th></tr></thead>
+        <thead><tr><th scope="col">{% translate "Check" %}</th><th scope="col" class="text-end">{% translate "Outstanding" %}</th><th scope="col">{% translate "Follow-up" %}</th></tr></thead>
         <tbody>
           {% for check in checks %}
           <tr>
             <th scope="row" class="vr-wrap">{% if check.count and check.url %}<a class="vr-row-link" href="{{ check.url }}">{{ check.title }}</a>{% else %}{{ check.title }}{% endif %}</th>
             <td class="text-end">{% if check.count %}{% status label=check.count tone="warning" plain=True %}{% else %}0{% endif %}</td>
-            <td class="vr-wrap">{% if check.count %}{{ check.follow_up }}{% else %}Clear{% endif %}</td>
+            <td class="vr-wrap">{% if check.count %}{{ check.follow_up }}{% else %}{% translate "Clear" context "closeout check with no outstanding items" %}{% endif %}</td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    {% fill footer %}Checks can overlap. Count each visit once, each eligible specimen by its latest revision and each file by its own response.{% endfill %}
+    {% fill footer %}{% translate "Checks can overlap. Count each visit once, each eligible specimen by its latest revision and each file by its own response." %}{% endfill %}
   {% endpanel %}
   {% endfill %}
   {% fill aside %}
-    {% panel title="Laboratory decision" %}
+    {% panel title=_("Laboratory decision") %}
       <p class="vr-break-anywhere">{{ study.title }}</p>
       {% if sheet.locked %}
-        <p>An assigned supervisor or an administrator can reopen the study for an approved correction. Review all checks and lock it again when the correction is complete.</p>
+        <p>{% translate "An assigned supervisor or an administrator can reopen the study for an approved correction. Review all checks and lock it again when the correction is complete." %}</p>
       {% elif sheet.ready %}
-        <p>Locking stops changes to laboratory and site records for this study. Only an assigned supervisor or an administrator can reopen it for an approved correction.</p>
+        <p>{% translate "Locking stops changes to laboratory and site records for this study. Only an assigned supervisor or an administrator can reopen it for an approved correction." %}</p>
       {% else %}
-        <p>The study stays open until an assigned study manager, supervisor or administrator confirms the lock.</p>
+        <p>{% translate "The study stays open until an assigned study manager, supervisor or administrator confirms the lock." %}</p>
       {% endif %}
       {% if form %}
         {% if sheet.locked %}
-          {% form_page form=form action=request.path local=True submit_label="Reopen study" note=study.code %}{% endform_page %}
+          {% form_page form=form action=request.path local=True submit_label=_("Reopen study") note=study.code %}{% endform_page %}
         {% else %}
-          {% form_page form=form action=request.path local=True submit_label="Lock study" note=study.code %}{% endform_page %}
+          {% form_page form=form action=request.path local=True submit_label=_("Lock study") note=study.code %}{% endform_page %}
         {% endif %}
       {% endif %}
     {% endpanel %}
   {% endfill %}
-  {% history_panel events=history class="vr-break-anywhere" empty_title="No closeout decisions yet" %}
+  {% history_panel events=history class="vr-break-anywhere" empty_title=_("No closeout decisions yet") %}
     {% for event in history %}
       {% if event.locked %}
-        {% history_item title="Study locked" at=event.recorded_at actor=event.actor reason=event.reason extra="studies/_closeout_summary.html" %}
+        {% history_item title=_("Study locked") at=event.recorded_at actor=event.actor reason=event.reason extra="studies/_closeout_summary.html" %}
       {% else %}
-        {% history_item title="Study reopened" at=event.recorded_at actor=event.actor reason=event.reason extra="studies/_closeout_summary.html" %}
+        {% history_item title=_("Study reopened") at=event.recorded_at actor=event.actor reason=event.reason extra="studies/_closeout_summary.html" %}
       {% endif %}
     {% endfor %}
   {% endhistory_panel %}
