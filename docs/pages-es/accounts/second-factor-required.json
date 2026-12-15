@@ -1,0 +1,60 @@
+{
+  "title": "Configurar un segundo factor de inicio de sesión",
+  "purpose": "Añada la aplicación de autenticación que su laboratorio exige para su cuenta antes de continuar.",
+  "summary": "El laboratorio exige un segundo factor de inicio de sesión para su cuenta. Configure una aplicación de autenticación. Hasta entonces, esta sesión solo puede abrir las páginas de configuración.",
+  "tasks": [
+    {
+      "title": "Configurar la aplicación de autenticación",
+      "steps": [
+        "Seleccione [[Configurar la aplicación de autenticación]] y vuelva a introducir su contraseña cuando se le pida.",
+        "Escanee el código que aparece con su aplicación e introduzca el código de seis dígitos que le indique. Seleccione [[Activar]].",
+        "Guarde los códigos nuevos en un lugar privado y seleccione [[Continuar]]. Si ya tenía códigos, se conservan y se abre Autenticación de doble factor."
+      ]
+    },
+    {
+      "title": "Salir sin configurar la aplicación",
+      "steps": [
+        "Seleccione [[Cerrar sesión]]. Se le volverá a pedir que configure el segundo factor cuando vuelva a iniciar sesión."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Hasta que su cuenta tenga una aplicación de autenticación, las demás páginas, formularios y la consola de administración le devuelven aquí.",
+    "Continuar abre una sola vez la página a la que iba al iniciar sesión, o la página de inicio.",
+    "Las cuentas de demostración compartidas no pueden añadir una aplicación de autenticación. Cierre sesión y use otra cuenta.",
+    "Si pierde su teléfono, cada código de recuperación le permite iniciar sesión una vez. Si agota los códigos, genere más en Autenticación de doble factor después de configurar la aplicación."
+  ],
+  "sections": [
+    {
+      "title": "Por qué es necesario",
+      "paragraphs": [
+        "Un administrador del laboratorio eligió en los ajustes de seguridad qué cuentas deben tener un segundo factor de inicio de sesión. Puede exigirlo a todo el personal, al personal con determinados roles, a las cuentas con acceso a la consola de administración o a las cuentas del portal de clientes. Por qué es necesario indica qué partes de la regla se aplican a su cuenta en ese momento.",
+        "Al iniciar sesión se comprueba si la regla se aplica a su cuenta. Si no se aplicaba en ese momento, la sesión no se bloquea hasta que vuelva a iniciar sesión, aunque se guarden cambios en la regla. Si se aplicaba, la sesión vuelve a esta página siempre que la regla siga aplicándose y la cuenta no tenga una aplicación de autenticación."
+      ]
+    },
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Configurar la aplicación de autenticación",
+          "description": "Abre la configuración de la aplicación. Es posible que primero se le pida confirmar su identidad, con su contraseña o, si no tiene una, con un código de recuperación. Si ya lo hizo en los últimos 5 minutos, no se le vuelve a pedir. Si no tiene contraseña ni códigos de recuperación, no se le pide la confirmación. No aparece en cuentas de demostración compartidas."
+        },
+        {
+          "label": "Cerrar sesión",
+          "description": "Termina esta sesión. La aplicación sigue sin configurarse y, al volver a iniciar sesión, vuelve a esta página."
+        },
+        {
+          "label": "Continuar",
+          "description": "Una vez configurada la aplicación, se muestra en Códigos de recuperación o en Autenticación de doble factor. Abre la primera página que intentó visitar en la ventana tras el inicio de sesión y después descarta ese destino. Si la primera página fue esta misma, abre la página de inicio y omite las demás páginas de autenticación de doble factor. Si selecciona Continuar a la vez en dos pestañas, ambas pueden abrir el destino. Si abrió la página mientras terminaba la configuración en otro navegador, recárguela para ver Continuar."
+        }
+      ]
+    },
+    {
+      "title": "Qué puede abrir esta sesión",
+      "paragraphs": [
+        "Hasta que su cuenta tenga una aplicación de autenticación, esta sesión solo puede abrir esta página, Autenticación de doble factor, la configuración de la aplicación, la consulta o descarga de los códigos de recuperación existentes, la confirmación que exige la configuración, Cerrar sesión e Iniciar sesión. Para generar nuevos códigos debe configurar primero la aplicación. Las demás páginas, formularios, cuadros de diálogo y archivos le devuelven aquí. No aparecen el menú, Novedades ni las demás páginas de la cuenta. Los códigos de recuperación por sí solos no constituyen un segundo factor.",
+        "Tras configurar la aplicación, vuelve a estar disponible todo lo que permiten sus roles. Si quita la aplicación más adelante, las sesiones de su cuenta a las que se aplicaba la regla al iniciarlas vuelven aquí en su siguiente solicitud mientras siga vigente la regla para la cuenta. Si la regla deja de aplicarse, por ejemplo porque se retira un rol o cambia la regla, puede continuar sin un segundo factor mientras dure esa situación."
+      ]
+    }
+  ]
+}

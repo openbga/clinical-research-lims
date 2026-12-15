@@ -1,0 +1,60 @@
+{
+  "title": "Elegir una nueva contraseña",
+  "purpose": "Use el enlace de recuperación para sustituir la contraseña de la cuenta.",
+  "summary": "Use su enlace de recuperación para elegir una nueva contraseña.",
+  "tasks": [
+    {
+      "title": "Establecer la nueva contraseña",
+      "steps": [
+        "Introduzca la contraseña en [[Nueva contraseña]] y repítala en [[Nueva contraseña (de nuevo)]].",
+        "Seleccione [[Cambiar la contraseña]]. Después, inicie sesión con la nueva contraseña. La sesión no se inicia automáticamente."
+      ]
+    },
+    {
+      "title": "Solicitar otro enlace si el anterior falla",
+      "steps": [
+        "Si la página indica que el enlace no es válido, seleccione [[restablecer la contraseña de nuevo]] para solicitar otro."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Continúe en el mismo navegador en el que abrió el enlace.",
+    "No puede cambiar la contraseña con un enlace usado, inválido o caducado.",
+    "Restablecer la contraseña conserva la autenticación de doble factor y los permisos del laboratorio.",
+    "Si abre el enlace de otra cuenta mientras tiene una sesión abierta, se cierra la sesión actual.",
+    "La nueva contraseña debe tener al menos 15 caracteres, u 8 si el laboratorio exige un segundo factor de inicio de sesión para la cuenta. El formulario indica cuál es el mínimo."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Nueva contraseña",
+          "description": "Contraseña nueva obligatoria. La ayuda del campo indica si la cuenta requiere un mínimo de 15 caracteres, u 8 si se le aplica la regla del segundo factor de inicio de sesión. Se vuelve a comprobar al guardar. Se rechazan las contraseñas habituales. También se rechazan sus variantes cuando tienen al menos cuatro letras, y las variantes de los nombres del laboratorio, la aplicación o la cuenta, si solo se cambian dígitos, símbolos, espacios o mayúsculas y minúsculas. Se rechazan las repeticiones de un carácter o de un texto de menos de 15 caracteres, las secuencias como 123456789 o qwertyuiop y las contraseñas demasiado parecidas al nombre de usuario, los nombres o la dirección de correo electrónico. Se compara la contraseña completa, de modo que una frase que contiene una palabra común puede aceptarse. Se permiten letras de cualquier idioma, dígitos, símbolos y espacios. Se rechaza el carácter nulo. No hay longitud máxima ni tipos de caracteres obligatorios. La confirmación debe coincidir exactamente. Si hay errores, el formulario sigue abierto y puede que deba volver a escribir la contraseña en ambos campos."
+        },
+        {
+          "label": "Nueva contraseña (de nuevo)",
+          "description": "Repita exactamente la nueva contraseña. Este campo es obligatorio."
+        },
+        {
+          "label": "Cambiar la contraseña",
+          "description": "Guarda la contraseña solo si el enlace de recuperación es válido y sigue vigente. Si el cambio se guarda, se muestra una confirmación. Esta instalación no inicia sesión automáticamente después del restablecimiento."
+        },
+        {
+          "label": "Cancelar",
+          "description": "En un formulario de restablecimiento válido, cancela el paso pendiente mediante un cierre de sesión y vuelve a la página de inicio de sesión."
+        },
+        {
+          "label": "restablecer la contraseña de nuevo",
+          "description": "Si aparece Hay un problema con el token, use el enlace de esa página para solicitar otro restablecimiento. El formulario de contraseña no se muestra. Las claves usadas, inválidas o caducadas no permiten cambiar la cuenta."
+        }
+      ]
+    },
+    {
+      "title": "Reglas del enlace y de la sesión",
+      "paragraphs": [
+        "La clave que recibió por correo se guarda en la sesión de este navegador antes de que aparezca el formulario. Continúe en la misma sesión del navegador. Si sigue el enlace de otra cuenta mientras tiene una sesión abierta, se cierra la sesión actual. Solicitar un enlace no restablece la autenticación de doble factor ni los permisos del laboratorio. Si hay errores de validación, puede que tenga que volver a rellenar los campos de contraseña."
+      ]
+    }
+  ]
+}

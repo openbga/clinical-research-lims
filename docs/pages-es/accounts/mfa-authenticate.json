@@ -1,0 +1,72 @@
+{
+  "title": "Verificar la autenticación de doble factor",
+  "purpose": "Confirme un inicio de sesión o una acción sensible de la cuenta con un factor ya configurado.",
+  "summary": "Introduzca un código de su aplicación de autenticación o un código de recuperación para completar el inicio de sesión o confirmar una acción sensible de la cuenta.",
+  "tasks": [
+    {
+      "title": "Completar el inicio de sesión",
+      "steps": [
+        "Introduzca el código de seis dígitos de su aplicación o uno de recuperación de ocho dígitos sin usar en [[Código de la aplicación de autenticación o de recuperación]].",
+        "Seleccione [[Iniciar sesión]]. Para abandonar el intento y volver a la página de inicio de sesión, seleccione [[Cancelar]]."
+      ]
+    },
+    {
+      "title": "Confirmar una acción sensible",
+      "steps": [
+        "Introduzca el código en [[Código de la aplicación de autenticación o de recuperación]] y seleccione [[Confirmar]]. Se reanuda la acción que inició."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cada código de recuperación funciona una sola vez.",
+    "El mismo código de la aplicación no se puede usar dos veces. Si acaba de usarlo, espere al siguiente.",
+    "Los intentos con códigos incorrectos tienen un límite.",
+    "La comprobación de un código sigue vigente durante cinco minutos."
+  ],
+  "sections": [
+    {
+      "title": "Variantes de la página",
+      "paragraphs": [
+        "Durante el inicio de sesión, esta página requiere una comprobación pendiente del segundo factor de una cuenta con un factor principal habilitado. Si no hay una comprobación pendiente, vuelve a la página de inicio de sesión. Durante la reautenticación, requiere una sesión abierta y un método de autenticación por código ya configurado. Esa variante se puede abrir aunque no haya ninguna operación pendiente guardada. Ambas páginas comprueban factores ya configurados y no ofrecen activarlos ni restablecerlos."
+      ]
+    },
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Código de la aplicación de autenticación o de recuperación",
+          "description": "Debe introducir el código de seis dígitos que muestra su aplicación o un código de recuperación de ocho dígitos sin usar. Los códigos de recuperación se consumen cuando se aceptan. Los códigos temporales de la aplicación cambian cada 30 segundos de forma predeterminada. Una vez aceptado un código, no se admite de nuevo durante ese intervalo. Se limita la cantidad de intentos fallidos."
+        },
+        {
+          "label": "Iniciar sesión",
+          "description": "En la variante de inicio de sesión, valida el factor, registra su uso y completa la fase pendiente."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Solo aparece durante el inicio de sesión. Envía una solicitud de cierre de sesión, abandona la fase pendiente y vuelve a la página de inicio de sesión. El formulario de reautenticación no ofrece este botón."
+        },
+        {
+          "label": "Confirmar",
+          "description": "En la variante de reautenticación, registra una comprobación reciente del factor y reanuda la acción protegida o vuelve a la página de destino de la aplicación."
+        },
+        {
+          "label": "Opciones alternativas",
+          "description": "En la variante de reautenticación, la opción Utilice su contraseña aparece si la cuenta tiene una contraseña utilizable. La configuración incluida en esta versión no ofrece llaves de seguridad."
+        }
+      ]
+    },
+    {
+      "title": "Límites",
+      "paragraphs": [
+        "Un código válido prueba que tiene el factor configurado en la cuenta. No acredita ninguna cualificación ni rol en el laboratorio. La configuración de esta versión no permite omitir la comprobación en navegadores de confianza. Una reautenticación sigue vigente durante cinco minutos. El inicio de sesión habitual y las acciones sensibles se rigen por reglas distintas."
+      ]
+    },
+    {
+      "title": "Actividad de inicio de sesión",
+      "paragraphs": [
+        "Durante el inicio de sesión, si se rechaza un código, el intento fallido se registra en los registros de la aplicación. Solo se registra un inicio de sesión correcto al completar todos los pasos requeridos. Los registros incluyen el nombre de usuario guardado y nunca el código. Cancelar un intento pendiente no genera un evento de cierre de sesión autenticada. Los registros siguen la política de conservación del laboratorio y se mantienen incluso al reiniciar la base de datos. Al volver a autenticar, no se crea un evento de inicio o cierre de sesión nuevo.",
+        "En ambas variantes, si se rechaza el código, el Historial de inicios de sesión muestra Error de inicio de sesión o Error al volver a autenticar con el detalle Código de la aplicación de autenticación o de recuperación rechazado. Si se alcanza el límite antes de comprobar el código, muestra Demasiados intentos fallidos con el detalle Intento rechazado antes de comprobar el código, como máximo una vez por minuto para la misma dirección. Nunca se conserva el código. Un inicio de sesión completado se registra con el método verificado, por ejemplo Contraseña y código de recuperación."
+      ]
+    }
+  ]
+}

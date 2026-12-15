@@ -1,0 +1,72 @@
+{
+  "title": "Direcciones de correo electrónico",
+  "purpose": "Gestione las direcciones de correo electrónico asociadas a su propia cuenta.",
+  "summary": "Abra Direcciones de correo electrónico en el menú de la cuenta para gestionar las direcciones con las que inicia sesión y consultar cuáles están verificadas.",
+  "tasks": [
+    {
+      "title": "Añadir una dirección de correo electrónico",
+      "steps": [
+        "Introduzca la dirección en [[Correo electrónico]], en la sección Añadir correo electrónico.",
+        "Seleccione [[Añadir correo electrónico]]. Se enviará un enlace de verificación a esa dirección."
+      ]
+    },
+    {
+      "title": "Establecer una dirección como principal",
+      "steps": [
+        "Seleccione la dirección en la lista.",
+        "Seleccione [[Definir como principal]]. Si ya tiene una dirección verificada, la nueva dirección principal también debe estar verificada."
+      ]
+    },
+    {
+      "title": "Verificar o eliminar una dirección",
+      "steps": [
+        "Seleccione la dirección y luego [[Reenviar Verificación]] para obtener otro enlace, o [[Eliminar]] para quitarla."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Reenviar el enlace no verifica la dirección. Para verificarla, siga el enlace.",
+    "Para eliminar la dirección principal cuando hay otras direcciones, primero defina otra como principal.",
+    "Verificar una dirección es opcional. Una dirección sin verificar no impide configurar una aplicación de autenticación.",
+    "Los cambios solo afectan a su cuenta de inicio de sesión. Las direcciones de los contactos de clientes se mantienen."
+  ],
+  "sections": [
+    {
+      "title": "Direcciones y selección",
+      "paragraphs": [
+        "Requiere iniciar sesión. Muestra solo las direcciones de la cuenta que sirven para iniciar sesión, ordenadas por dirección. En cada fila puede seleccionar la dirección y ver la etiqueta Verificado o Sin verificar y, cuando corresponda, Principal. Se selecciona de antemano la principal o la única dirección. Si no selecciona ninguna, la acción no cambia la lista. Si la dirección registrada al administrar la cuenta aún no figura en la lista, al abrir la página se añade como dirección sin verificar. Estas direcciones son independientes de los contactos de los clientes que reciben informes."
+      ]
+    },
+    {
+      "title": "Acciones",
+      "items": [
+        {
+          "label": "Definir como principal",
+          "description": "Establece la dirección seleccionada como principal y actualiza el correo electrónico de la cuenta. Solo puede elegir una dirección sin verificar si ninguna de sus direcciones está verificada. Si ya tiene alguna verificada, elija una de ellas. La dirección anterior deja de ser la principal. El requisito de que el correo electrónico de la cuenta sea único también puede impedir el cambio."
+        },
+        {
+          "label": "Reenviar Verificación",
+          "description": "Solicita otro enlace de verificación para la dirección sin verificar seleccionada, sujeto a los límites de solicitudes y a la configuración del correo. Esta acción por sí sola no verifica la dirección."
+        },
+        {
+          "label": "Eliminar",
+          "description": "Con JavaScript activo, el navegador solicita confirmación antes de enviar la solicitud de eliminación. Si hay otras direcciones, primero defina otra como principal para poder eliminar la actual. Puede ser posible eliminar la última dirección porque también puede iniciar sesión con su nombre de usuario. Sin JavaScript, la solicitud se envía sin una página de confirmación aparte."
+        },
+        {
+          "label": "Correo electrónico",
+          "description": "En Añadir correo electrónico debe introducir una dirección nueva y válida. Se guarda en minúsculas. Se rechazan las direcciones que ya están asociadas a esta cuenta."
+        },
+        {
+          "label": "Añadir correo electrónico",
+          "description": "Añade la dirección como no verificada y solicita un enlace de verificación. La configuración predeterminada del laboratorio no impone un máximo de direcciones, por lo que el formulario de alta sigue visible."
+        }
+      ]
+    },
+    {
+      "title": "Lista vacía y reglas",
+      "paragraphs": [
+        "Si no hay direcciones, la página advierte que necesita una para recibir notificaciones y restablecer la contraseña, y ofrece el formulario para añadirla. Verificar el correo es opcional para el inicio de sesión habitual. Una dirección sin verificar no impide añadir una aplicación de autenticación. Las acciones sobre direcciones solo se aplican a la cuenta con la que inició sesión y no modifican los contactos de clientes. La configuración incluida en esta versión no exige volver a autenticar la cuenta para gestionar sus direcciones de forma habitual."
+      ]
+    }
+  ]
+}

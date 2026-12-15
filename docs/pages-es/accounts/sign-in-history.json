@@ -1,0 +1,143 @@
+{
+  "title": "Historial de inicios de sesión",
+  "purpose": "Consulte cuándo se inició o se cerró una sesión de su cuenta y qué intentos fallaron o fueron rechazados para identificar actividad que no reconozca.",
+  "summary": "Consulte los inicios y cierres de sesión de su cuenta durante los últimos 90 días y los intentos fallidos o rechazados. Compruebe si hay actividad que no reconozca.",
+  "tasks": [
+    {
+      "title": "Buscar inicios de sesión que no reconozca",
+      "steps": [
+        "Abra [[Historial de inicios de sesión]] desde el menú de la cuenta.",
+        "Consulte la hora, el navegador y la dirección de cada [[Inicio de sesión]]. [[Este navegador]] marca el inicio de la sesión que está usando.",
+        "Si no reconoce una sesión, ciérrela en [[Sesiones abiertas]] y cambie su contraseña. En una cuenta de demostración compartida, es normal ver sesiones de otras personas."
+      ]
+    },
+    {
+      "title": "Revisar los intentos fallidos",
+      "steps": [
+        "Revise [[Error de inicio de sesión]], [[Demasiados intentos fallidos]], [[Inicio de sesión rechazado]] o [[Error al volver a autenticar]], y sus [[Detalles]].",
+        "Si no los hizo, cambie su contraseña y avise al contacto de seguridad del laboratorio, o al laboratorio si usa el portal. Las cuentas compartidas no pueden cambiar su contraseña."
+      ]
+    },
+    {
+      "title": "Averiguar por qué se cerró una sesión",
+      "steps": [
+        "Busque el registro [[Sesión cerrada]] de esa hora. [[Detalles]] indica el motivo, por ejemplo Sin actividad, Contraseña nueva o Sesión cerrada por un administrador."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo usted ve su historial. Si se introduce una contraseña incorrecta para un nombre que coincide con varias cuentas o con ninguna, no aparece en el historial de nadie.",
+    "Ninguna entrada conserva la contraseña, el código, el nombre de usuario ni la dirección de correo electrónico que escribió.",
+    "El navegador y la dirección son los que comunicaron el navegador y la red, y pueden ser incorrectos.",
+    "Las entradas nunca se modifican ni se eliminan.",
+    "En una cuenta de demostración compartida figuran las entradas de otros visitantes. El navegador y la dirección de sus sesiones aparecen como No se muestra."
+  ],
+  "sections": [
+    {
+      "title": "Quién puede usar esta página",
+      "paragraphs": [
+        "Toda persona con una sesión abierta, tanto del personal como del portal de clientes, puede abrir esta página desde Historial de inicios de sesión en el menú de la cuenta o desde el enlace al final de Sesiones abiertas. La lista solo incluye entradas de su propia cuenta. La aplicación no muestra su historial a nadie más, incluidos administradores y superusuarios.",
+        "Si primero debe configurar un segundo factor de inicio de sesión o elegir otra contraseña porque la suya se marcó como comprometida, el menú no muestra esta página. Si intenta abrirla, vuelve al paso pendiente.",
+        "La página es de solo lectura. Para cerrar una sesión, use Sesiones abiertas."
+      ]
+    },
+    {
+      "title": "Columnas",
+      "items": [
+        {
+          "label": "Fecha y hora",
+          "description": "Fecha y hora de la entrada en la zona horaria del laboratorio, según el reloj de la base de datos. Si una sesión terminó por alcanzar un límite, indica cuándo se alcanzó. Puede ser anterior a la hora en que se registró el cierre. Consulte Reglas y registros."
+        },
+        {
+          "label": "Evento",
+          "description": "Lo que ocurrió. Consulte Eventos y detalles. Error de inicio de sesión, Inicio de sesión rechazado, Demasiados intentos fallidos y Error al volver a autenticar se muestran como avisos. Este navegador identifica únicamente la entrada Inicio de sesión de la sesión que está usando para leer esta página."
+        },
+        {
+          "label": "Detalles",
+          "description": "En un inicio de sesión, indica el método que se verificó. En un intento fallido, lo que se rechazó. En un rechazo o un cierre de sesión, indica el motivo. Si se desconoce, aparece Sin registrar."
+        },
+        {
+          "label": "Navegador",
+          "description": "Navegador y sistema, por ejemplo Firefox en Windows, deducidos de la información que indicó el navegador. Si no se pudo identificar, aparece Navegador desconocido. En un cierre de sesión se indica el navegador registrado al iniciar esa sesión. En cuentas de demostración compartidas, las entradas de otras sesiones indican No se muestra."
+        },
+        {
+          "label": "Dirección",
+          "description": "Dirección de red desde la que llegó la solicitud, según lo que comunica la instalación. Si se usa un proxy, debe configurarse cuál es de confianza. De lo contrario, todas las entradas llevan la dirección del proxy. En un cierre de sesión se indica la dirección registrada al iniciar esa sesión. Si no había una dirección disponible, aparece Sin registrar. En cuentas de demostración compartidas, las entradas de otras sesiones indican No se muestra."
+        },
+        {
+          "label": "Actividad reciente",
+          "description": "Título del panel. El número que lo acompaña cuenta las entradas que se muestran."
+        },
+        {
+          "label": "Revisar los intentos fallidos",
+          "description": "Aviso sobre la lista si hay entradas de Error de inicio de sesión, Inicio de sesión rechazado, Demasiados intentos fallidos o Error al volver a autenticar. Indica cuántas hay y qué hacer si no las reconoce. No aparece en las cuentas de demostración compartidas."
+        },
+        {
+          "label": "Todavía no se ha registrado actividad",
+          "description": "Aparece si no se registró actividad de su cuenta en los últimos 90 días, por ejemplo, si no ha iniciado sesión durante ese tiempo."
+        }
+      ]
+    },
+    {
+      "title": "Eventos y detalles",
+      "items": [
+        {
+          "label": "Inicio de sesión",
+          "description": "Se abrió una sesión. En Detalles aparece Contraseña, Contraseña y aplicación de autenticación, Contraseña y código de recuperación, Código enviado por correo electrónico, Código enviado por correo electrónico y aplicación de autenticación o Código enviado por correo electrónico y código de recuperación. Si se desconoce el método, aparece Sin registrar, por ejemplo, si una sesión que comenzó en una versión anterior seguía abierta durante la actualización."
+        },
+        {
+          "label": "Inicio de sesión rechazado",
+          "description": "Se aceptó la contraseña o un código enviado por correo electrónico, pero se impidió el inicio de sesión. Si el detalle indica Contraseña marcada como comprometida, se introdujo solo una contraseña que había marcado un superusuario y la sesión se cerró en el momento en que se inició. Si indica Cuenta desactivada, se introdujo la contraseña correcta o un código enviado por correo para una cuenta desactivada, o la cuenta se desactivó durante el intento. No se inició una sesión utilizable. Se registra en la cuenta para la que se aceptó la contraseña o el código."
+        },
+        {
+          "label": "Error de inicio de sesión",
+          "description": "Se rechazó un intento de iniciar sesión. En Detalles aparece Contraseña rechazada, Código de la aplicación de autenticación o de recuperación rechazado (en el segundo paso, que admite ambos tipos de código) o Código enviado por correo electrónico rechazado."
+        },
+        {
+          "label": "Demasiados intentos fallidos",
+          "description": "Se alcanzó el límite de intentos fallidos antes de comprobar la contraseña o el código, al iniciar sesión o cuando una página volvió a pedirlos. El detalle indica Intento rechazado antes de comprobar la contraseña o Intento rechazado antes de comprobar el código. Se registra una vez por minuto como máximo para el mismo paso y dirección. Si hay más intentos rechazados en ese minuto, no se añaden entradas."
+        },
+        {
+          "label": "Error al volver a autenticar",
+          "description": "Con una sesión abierta, una página volvió a pedir una contraseña o un código y se rechazó. Puede ocurrir al confirmar una acción como configurar o quitar una aplicación de autenticación. También cuando se le pide que confirme su identidad antes de guardar cambios de una cuenta o un rol en la consola de administración, o cambios en los límites de sesión o la regla del segundo factor en los ajustes de seguridad. También se registra al rechazar la contraseña actual en Cambiar la contraseña, incluso en la opción equivalente de la consola de administración. En Detalles aparece Contraseña rechazada o Código de la aplicación de autenticación o de recuperación rechazado."
+        },
+        {
+          "label": "Sesión cerrada",
+          "description": "Terminó una sesión. En Detalles puede aparecer Con «Cerrar sesión» (desde el menú de la cuenta o la consola de administración), Sin actividad, Duración máxima de la sesión alcanzada, Cuenta desactivada, Contraseña nueva, Nuevo inicio de sesión en el mismo navegador, Sesión cerrada desde otra sesión (desde Sesiones abiertas), Sesión cerrada por un administrador, Contraseña marcada como comprometida o Límite de sesión detectado al guardar un cambio. Este último indica que se cerró la sesión del navegador al detectar un límite alcanzado durante un guardado."
+        }
+      ]
+    },
+    {
+      "title": "Qué se registra",
+      "paragraphs": [
+        "Se registran el inicio y el cierre de todas las sesiones, cualquiera que sea el motivo del cierre. Un intento fallido o bloqueado por el límite solo se registra en este historial si el nombre de usuario o el correo proporcionados identifican exactamente una cuenta, sin distinguir mayúsculas y minúsculas. Si no coinciden con ninguna o coinciden con varias, el intento solo se guarda en los registros de inicio de sesión de la aplicación. Un inicio de sesión rechazado se registra en la cuenta cuya contraseña o código enviado por correo se aceptó. Los códigos rechazados y los errores al volver a autenticar se registran en la cuenta ya identificada en ese paso.",
+        "Ninguna entrada conserva la contraseña, el código ni lo que escribió como nombre de usuario o dirección de correo electrónico.",
+        "No se registran los intentos bloqueados por el límite de solicitudes por dirección antes de leer el formulario, las confirmaciones de identidad rechazadas porque la cuenta hizo demasiados intentos en un minuto, los formularios de códigos por correo enviados sin código, los códigos introducidos tras caducar el intento de inicio de sesión, las solicitudes de códigos por correo ni los intentos tramitados por procesos de la versión anterior mientras se sustituyen durante una actualización. Sí se registran los inicios y cierres de las sesiones que gestionan esos procesos.",
+        "El navegador y la dirección proceden de la solicitud. Solo indican el origen aparente de la solicitud y por sí solos no lo demuestran."
+      ]
+    },
+    {
+      "title": "Cuentas de demostración compartidas",
+      "paragraphs": [
+        "Otros visitantes también usan las cuentas de demostración cuya contraseña se publica en la página de inicio de sesión. Su historial incluye las entradas de los demás visitantes. El navegador y la dirección solo se muestran para la sesión que está usando. En las demás entradas figura No se muestra. Un aviso informativo lo explica y se omite el aviso de intentos fallidos. Es normal ver inicios de sesión e intentos fallidos de otras personas. Estas cuentas no permiten cambiar la contraseña ni cerrar las sesiones de otros visitantes."
+      ]
+    },
+    {
+      "title": "Reglas y registros",
+      "paragraphs": [
+        "La lista muestra hasta las 100 entradas más recientes de los últimos 90 días, de la más reciente a la más antigua, según el reloj de la base de datos.",
+        "La base de datos impide modificar o eliminar entradas. Las cuentas se desactivan en lugar de eliminarse. Si una cuenta se elimina por otros medios, su historial se conserva. La aplicación no impone un plazo de conservación y mantiene las entradas.",
+        "La base de datos registra el inicio y el cierre de una sesión en el mismo paso que la abre o la termina. Si la sesión alcanza un límite, se registra el cierre en el momento en que se alcanzó, aunque se detecte más tarde. Por ejemplo, al volver a iniciar sesión con la cuenta o al volver a abrir una página desde esa sesión.",
+        "Los inicios de sesión también se guardan en el registro operativo de inicios de sesión de la aplicación."
+      ]
+    },
+    {
+      "title": "Si no reconoce una entrada",
+      "paragraphs": [
+        "Si no reconoce un inicio de sesión, cierre esa sesión en Sesiones abiertas, cambie su contraseña desde el menú de la cuenta y avise al contacto de seguridad de su laboratorio, o al laboratorio si usa el portal de clientes. Al cambiar la contraseña también se cierran sus demás sesiones. Esto no se aplica a las cuentas de demostración compartidas.",
+        "Si no hizo los intentos fallidos, puede que alguien esté probando su nombre de usuario o su dirección de correo. Cambie su contraseña si cree que otra persona podría conocerla y avise al mismo contacto. Si configura una aplicación en Autenticación de doble factor, conocer su contraseña no basta para iniciar sesión. En una cuenta de demostración compartida es normal ver intentos fallidos de otros visitantes y no se pueden cambiar la contraseña ni los ajustes de autenticación de doble factor.",
+        "Compruebe la zona horaria y las horas antes de sacar conclusiones. Si deja una sesión abierta en un navegador, puede terminar con el motivo Sin actividad o Duración máxima de la sesión alcanzada."
+      ]
+    }
+  ]
+}

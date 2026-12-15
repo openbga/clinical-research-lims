@@ -1,0 +1,48 @@
+{
+  "title": "Cerrar sesión",
+  "purpose": "Confirme que quiere finalizar la sesión actual.",
+  "summary": "Confirme que quiere cerrar la sesión de este navegador.",
+  "tasks": [
+    {
+      "title": "Cerrar la sesión",
+      "steps": [
+        "Seleccione [[Cerrar sesión]]. La sesión termina y vuelve a la página de inicio de sesión."
+      ]
+    },
+    {
+      "title": "Mantener abierta la sesión",
+      "steps": [
+        "Salga de la página con los controles de navegación habituales. Abrir esta página no cierra la sesión."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La opción Cerrar sesión del menú de la cuenta cierra la sesión de inmediato, sin abrir esta página.",
+    "Sus preferencias de tema, columnas y panel de ayuda se conservan después de cerrar sesión.",
+    "Cerrar sesión también pone fin a cualquier inicio de sesión pendiente en este navegador."
+  ],
+  "sections": [
+    {
+      "title": "Acción",
+      "items": [
+        {
+          "label": "Cerrar sesión",
+          "description": "Envía la confirmación, cierra la sesión de este navegador, incluidas las fases de autenticación pendientes, y vuelve al inicio de sesión. La sesión no termina con solo abrir esta página. La opción Cerrar sesión del menú de la cuenta realiza la misma acción sin abrir la página de confirmación."
+        }
+      ]
+    },
+    {
+      "title": "Navegación y preferencias",
+      "paragraphs": [
+        "El formulario de confirmación carece de botones para volver o cancelar. Si quiere mantener la sesión abierta, salga de la página con los enlaces de navegación habituales. Al cerrar sesión se conservan sus preferencias de tema del navegador, columnas y ayuda. Esta página sirve para confirmar el cierre de sesión de su cuenta. La consola de administración tiene su propio control que cierra la sesión de inmediato."
+      ]
+    },
+    {
+      "title": "Actividad de cierre de sesión",
+      "paragraphs": [
+        "Al cerrar una sesión autenticada, queda constancia del cierre y del nombre de usuario guardado en los registros de la aplicación. Abrir esta página de confirmación o cancelar un inicio de sesión pendiente cuando aún no ha iniciado sesión no genera un registro de cierre. Los registros siguen la política de conservación del laboratorio y se mantienen incluso si se reinicia la base de datos. Que caduque la cookie del navegador o se reinicie la base de datos no equivale a un cierre explícito y no genera este evento.",
+        "El cierre también figura en su Historial de inicios de sesión como Sesión cerrada, con el detalle Con «Cerrar sesión», y con el navegador y la dirección registrados al iniciar la sesión."
+      ]
+    }
+  ]
+}

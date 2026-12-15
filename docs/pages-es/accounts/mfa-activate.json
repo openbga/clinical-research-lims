@@ -1,0 +1,58 @@
+{
+  "title": "Activar la aplicación de autenticación",
+  "purpose": "Configure una aplicación que genera códigos temporales para verificar futuros inicios de sesión.",
+  "summary": "Configure una aplicación de autenticación para usarla como segundo paso al iniciar sesión en su propia cuenta.",
+  "tasks": [
+    {
+      "title": "Configurar la aplicación de autenticación",
+      "steps": [
+        "Escanee el código QR con su aplicación de autenticación o introduzca el [[Secreto de autenticador]] manualmente.",
+        "Introduzca el código de seis dígitos que muestra la aplicación en [[Código del autenticador]].",
+        "Seleccione [[Activar]]. La primera vez se crean diez códigos de recuperación que se muestran a continuación."
+      ]
+    },
+    {
+      "title": "Salir sin configurar la aplicación",
+      "steps": [
+        "Salga con los controles de navegación habituales de la cuenta. La aplicación solo se activa al seleccionar Activar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Al recargar la página se generan nuevos datos de configuración. Use el código QR que se muestra en ese momento.",
+    "Se le pide que confirme su contraseña, aunque acabe de iniciar sesión, a menos que ya la haya confirmado en los últimos 5 minutos.",
+    "Guarde los códigos de recuperación en un lugar privado. Le permiten iniciar sesión si pierde el acceso a la aplicación.",
+    "Añadir una aplicación de autenticación no cambia sus roles en el laboratorio.",
+    "Si su laboratorio envía correo electrónico, recibirá un aviso al realizar esta acción. Así podrá saber si otra persona la realizó."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Código QR",
+          "description": "Escanéelo con su aplicación de autenticación. Los datos de configuración corresponden solo a la cuenta con la que ha iniciado sesión."
+        },
+        {
+          "label": "Secreto de autenticador",
+          "description": "Clave secreta de configuración de solo lectura, debajo de la imagen QR. Úsela para configurar la aplicación manualmente o para recuperar su configuración de forma privada."
+        },
+        {
+          "label": "Código del autenticador",
+          "description": "Código obligatorio de seis dígitos que muestra la aplicación en ese momento. De forma predeterminada, los códigos cambian cada 30 segundos y no se aceptan los del intervalo anterior ni los del siguiente. Si el código es incorrecto o el intento supera el límite, la activación queda pendiente."
+        },
+        {
+          "label": "Activar",
+          "description": "Valida el código y activa la aplicación de autenticación con códigos temporales (TOTP). Si aún no existen códigos de recuperación, crea diez códigos de ocho dígitos de forma automática y abre su página. Si ya existen, vuelve a Autenticación de doble factor. Si el laboratorio envía correo, se envía un aviso a la dirección de la cuenta. Se registra un evento de auditoría con solo los identificadores, el tipo y la fecha y hora. Se envía un solo aviso por activación. Solo menciona códigos nuevos si se generaron al añadir la aplicación. Si la cuenta ya tenía códigos, conserva los mismos."
+        }
+      ]
+    },
+    {
+      "title": "Requisitos y cambios de configuración",
+      "paragraphs": [
+        "Debe iniciar sesión y haber vuelto a autenticar la cuenta con una contraseña o un código durante los últimos cinco minutos. El inicio de sesión por sí solo no cuenta. Si la cuenta no tiene contraseña ni códigos con los que confirmar, no se le pide. Una dirección sin verificar no impide la activación. Si ya tiene una aplicación activa, esta dirección abre la página para desactivarla. Si recarga el formulario antes de enviarlo, se generan nuevos datos de configuración. Use el código QR o la clave secreta que se muestran en ese momento. El formulario no tiene botones para volver o cancelar. Para abandonar la configuración, use los controles de navegación de la cuenta.",
+        "Si el laboratorio exige un segundo factor para su cuenta y ha iniciado sesión sin él, llegará aquí desde Configurar un segundo factor de inicio de sesión. Solo podrá usar las páginas de configuración hasta activar la aplicación. La página de códigos de recuperación ofrece entonces la opción Continuar."
+      ]
+    }
+  ]
+}
