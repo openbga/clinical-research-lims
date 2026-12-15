@@ -32,7 +32,7 @@
 {% if latest_changed %}
   {% url 'transfer-detail' latest_changed.pk as changed_url %}
   {% notice tone="warning" label=_("Affected deliveries") %}
-    {% blocktranslate with transfer=latest_changed %}For at least one specimen, the last delivered revision differs from the current release or no release is eligible. Check <a href="{{ changed_url }}">{{ transfer }}</a> and follow up with the sponsor. A correction appears in the preview only after release.{% endblocktranslate %}
+    {% blocktranslate with transfer=latest_changed %}For at least one requested test, the last delivered revision differs from the current release or no release is eligible. Check <a href="{{ changed_url }}">{{ transfer }}</a> and follow up with the sponsor. A correction appears in the preview only after release.{% endblocktranslate %}
     {% if not changes_only %}<a href="?changed=yes#transfers-heading">{% translate "Show affected transfers" %}</a>{% endif %}
   {% endnotice %}
 {% endif %}

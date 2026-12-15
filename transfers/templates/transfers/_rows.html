@@ -16,7 +16,7 @@
       {% for row in rows %}
       <tr{% if row.pk %} id="transfer-row-{{ row.pk }}"{% endif %}>
         <th scope="row" class="vr-wrap">
-          <a class="vr-row-link" href="{% url 'specimen-detail' row.result.specimen_id %}">{{ row.cells.specimen }}</a><br>
+          <a class="vr-row-link" href="{% url 'specimen-detail' row.result.specimen_id %}">{{ row.cells.specimen }}<span class="visually-hidden"> · {{ row.cells.test }}</span></a><br>
           <span class="vr-muted small">{{ row.cells.material }}</span>
         </th>
         <td>{{ row.cells.site }}<br>{{ row.cells.participant }}</td>
@@ -24,7 +24,7 @@
         <td>{% if row.cells.collected_at %}<time datetime="{{ row.cells.collected_at }}">{{ row.cells.collected_at|slice:":10" }}<br>{{ row.cells.collected_at|slice:"11:" }}</time>{% else %}—{% endif %}</td>
         <td><span>{{ row.cells.test }}<br><span class="vr-verbatim">{{ row.cells.result }}{% if row.cells.unit %} {{ row.cells.unit }}{% endif %}</span></span></td>
         <td>{{ row.cells.release }} / {{ row.cells.revision }}<br><span class="vr-muted small">{% blocktranslate with protocol=row.cells.protocol %}Protocol {{ protocol }}{% endblocktranslate %}</span>{% if row.release_changed %}<br>{% status label=_("Release changed") tone="warning" plain=True %}{% endif %}</td>
-        <td>{{ row.delivery_label }}{% if row.previous_id %}<br><a href="{% url 'transfer-detail' row.previous.transfer_id %}#transfer-row-{{ row.previous_id }}">{{ row.cells.prior_batch }}</a><br><span class="vr-muted small">{% blocktranslate with release=row.cells.prior_release revision=row.previous.cells.revision %}Release {{ release }} / {{ revision }}{% endblocktranslate %}</span>{% endif %}</td>
+        <td>{{ row.delivery_label }}{% if row.previous_id %}<br><a href="{% url 'transfer-detail' row.previous.transfer_id %}#transfer-row-{{ row.previous_id }}">{{ row.cells.prior_batch }}<span class="visually-hidden"> · {{ row.previous.cells.specimen }} · {{ row.previous.cells.test }}</span></a><br><span class="vr-muted small">{% blocktranslate with release=row.cells.prior_release revision=row.previous.cells.revision %}Release {{ release }} / {{ revision }}{% endblocktranslate %}</span>{% endif %}</td>
       </tr>
       {% endfor %}
       </tbody>

@@ -10,6 +10,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_variables
 
 from core.concurrency import one_reading
+from results.models import Result
 from results.selectors import released_results
 from studies.locking import with_lock_state
 from studies.masking import masking_state
@@ -98,12 +99,13 @@ def _changed_rows(user):
     """A pending amendment suspends a release. Only a later handoff clears its flag.
 
     There can be one outstanding preparation per study, so the latest delivered
-    row for a specimen has the greatest transfer ID among rows with a handoff.
+    row for a requested test has the greatest transfer ID among its handoffs.
     Compare IDs, never exposing an unreviewed amendment or its value.
     """
     sent = TransferRow.objects.filter(transfer__events__action=State.SENT)
     later = sent.filter(
         result__specimen_id=OuterRef("result__specimen_id"),
+        result__test_code=OuterRef("result__test_code"),
         transfer_id__gt=OuterRef("transfer_id"),
     )
     return sent.exclude(Exists(later)).exclude(result__in=released_results(user))
@@ -124,18 +126,23 @@ def delivery_history(user, study):
 
 
 def _prior_rows(study, results):
-    """At most one row per specimen, across the batches the laboratory actually sent."""
+    """Last handoff for each requested test, even if the sponsor mapping changed."""
+    selected = Result.objects.filter(
+        pk__in=[result.pk for result in results],
+        specimen_id=OuterRef("result__specimen_id"),
+        test_code=OuterRef("result__test_code"),
+    )
     previous = (
         TransferRow.objects.filter(
+            Exists(selected),
             transfer__specification__study=study,
-            result__specimen_id__in=[result.specimen_id for result in results],
             transfer__events__action=State.SENT,
         )
         .select_related("result", "transfer")
-        .order_by("result__specimen_id", "-transfer_id")
-        .distinct("result__specimen_id")
+        .order_by("result__specimen_id", "result__test_code", "-transfer_id")
+        .distinct("result__specimen_id", "result__test_code")
     )
-    return {row.result.specimen_id: row for row in previous}
+    return {(row.result.specimen_id, row.result.test_code): row for row in previous}
 
 
 def _next_results(user, study):
@@ -239,10 +246,11 @@ def preview(user, study):
     if not results:
         return None
     sites = dict(study.study_sites.values_list("site_id", "code"))
-    prior = _prior_rows(study, results)
+    selected = results[:BATCH_SIZE]
+    prior = _prior_rows(study, selected)
     rows = [
-        _row(spec, sites, result, prior.get(result.specimen_id), i)
-        for i, result in enumerate(results[:BATCH_SIZE], 1)
+        _row(spec, sites, result, prior.get((result.specimen_id, result.test_code)), i)
+        for i, result in enumerate(selected, 1)
     ]
     digest = checksum(csv_bytes(spec, rows))
     latest = batches.values_list("pk", flat=True).first()

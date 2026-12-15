@@ -94,7 +94,7 @@ class TransferRow(models.Model):
     result = models.ForeignKey("results.Result", on_delete=models.PROTECT)
     ordinal = models.PositiveIntegerField()
     cells = models.JSONField()
-    # Last sent row for this specimen, whether acknowledged or still awaiting an answer.
+    # Last sent row for this specimen and local test code, regardless of response.
     previous = models.ForeignKey("self", on_delete=models.PROTECT, null=True)
 
     class Meta:

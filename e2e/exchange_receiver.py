@@ -33,7 +33,7 @@ class SyntheticEdcReceiver:
     def __init__(self):
         self._deliveries = {}
 
-    def receive(self, package, *, transfer, expected_rows, reject_barcode=None):
+    def receive(self, package, *, transfer, expected_rows, reject_release=None):
         """Validate the downloaded package against the receiver's independently specified rows."""
         if len(package) > 1024 * 1024:
             raise ValueError("EDC package exceeds 1 MiB.")
@@ -55,9 +55,6 @@ class SyntheticEdcReceiver:
             raise ValueError("EDC CSV checksum mismatch.")
         if not re.fullmatch("[1-9][0-9]{0,2}", count) or not 1 <= int(count) <= 100:
             raise ValueError("Invalid EDC row count.")
-        if reject_barcode is not None and reject_barcode not in expected_rows:
-            raise ValueError("A synthetic rejection must name an expected barcode.")
-
         reader = csv.DictReader(StringIO(payload.decode("utf-8"), newline=""), strict=True)
         if tuple(reader.fieldnames or ()) != SPONSOR_COLUMNS:
             raise ValueError("Unexpected sponsor columns.")
@@ -68,14 +65,18 @@ class SyntheticEdcReceiver:
             or reader.line_num != len(rows) + 1
         ):
             raise ValueError("EDC row count mismatch.")
-        by_barcode = {row["SPECIMEN"]: row for row in rows}
-        if by_barcode != expected_rows:
-            raise ValueError("Unexpected sponsor row mapping.")
+        by_test = {(row["SPECIMEN"], row["EDC_TEST"]): row for row in rows}
+        if len(by_test) != len(rows):
+            raise ValueError("Duplicate barcode and sponsor test.")
         releases = {row["RELEASE"] for row in rows}
         if len(releases) != len(rows) or any(
-            not re.fullmatch("[1-9][0-9]{0,18}", r) for r in releases
+            not re.fullmatch("[1-9][0-9]{0,18}", r or "") for r in releases
         ):
             raise ValueError("Invalid or duplicate EDC release ID.")
+        if by_test != expected_rows:
+            raise ValueError("Unexpected sponsor row mapping.")
+        if reject_release is not None and reject_release not in releases:
+            raise ValueError("A synthetic rejection must name an expected release.")
 
         output = StringIO(newline="")
         writer = csv.writer(output, lineterminator="\r\n")
@@ -83,7 +84,7 @@ class SyntheticEdcReceiver:
         number = len(self._deliveries) + 1
         package_digest = sha256(package).hexdigest()
         for row in rows:
-            status = "rejected" if row["SPECIMEN"] == reject_barcode else "accepted"
+            status = "rejected" if row["RELEASE"] == reject_release else "accepted"
             writer.writerow((profile, batch, number, package_digest, row["RELEASE"], status))
         receipt = output.getvalue().encode("utf-8")
         self._deliveries[key] = (package, receipt)

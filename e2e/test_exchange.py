@@ -16,8 +16,9 @@ from playwright.sync_api import expect
 
 from clients.services import create_client, create_site
 from results.models import Result, ResultReview
+from results.tests.factories import make_grouped_visit, release_result, worker
 from specimens.services import dispatch, receive
-from specimens.tests.factories import arrival, manifest
+from specimens.tests.factories import arrival, make_specimen, manifest
 from studies import protocols
 from studies.models import StudyActivity
 from studies.scheduling import register_participant
@@ -31,6 +32,19 @@ pytestmark = [pytest.mark.django_db(transaction=True), pytest.mark.confirmation]
 STUDY = "EXCHANGE-01"
 NUMBER_BARCODE = "EXCH-NUM"
 CODE_BARCODE = "EXCH-CODE"
+VISIT = {
+    "STUDY": STUDY,
+    "PROTOCOL": "1.0",
+    "SITE": "S01",
+    "PARTICIPANT": "EX-001",
+    "VISIT": "Baseline",
+    "TIMEPOINT": "Morning",
+    "COLLECTED_AT": "",
+}
+TESTS = (
+    (NUMBER_BARCODE, "MX1", "EX01", "6.250", "AU", "Matrix A"),
+    (CODE_BARCODE, "MX2", "EX02", "007", "", "Matrix B"),
+)
 INSTRUMENT_HEADER = b"profile,study,source,run,attempt,barcode,test_code,unit,value,qc,reason\r\n"
 RECEIPT_HEADER = ["source", "run", "attempt", "sha256", "line", "status", "reason_code"]
 
@@ -251,8 +265,10 @@ def release_results(page, team):
         expect(page.get_by_text("Result released.", exact=True)).to_be_visible()
         page.goto(reverse("result-list"))
     releases = {
-        row.specimen.barcode: row for row in Result.objects.select_related("specimen", "review")
+        (row.specimen.barcode, row.test_code): row
+        for row in Result.objects.select_related("specimen", "review")
     }
+    assert set(releases) == {(NUMBER_BARCODE, "MX1"), (CODE_BARCODE, "MX2")}
     assert all(
         row.entered_by_id == team["analyst"].pk and row.review.reviewer_id == team["reviewer"].pk
         for row in releases.values()
@@ -260,21 +276,12 @@ def release_results(page, team):
     return releases
 
 
-def expected_sponsor_rows(releases, prior_transfer=""):
+def expected_sponsor_rows(releases, prior_transfer="", *, context=VISIT, tests=TESTS):
     expected = {}
-    for barcode, test, value, unit, material in (
-        (NUMBER_BARCODE, "EX01", "6.250", "AU", "Matrix A"),
-        (CODE_BARCODE, "EX02", "007", "", "Matrix B"),
-    ):
-        row = releases[barcode]
-        expected[barcode] = {
-            "STUDY": STUDY,
-            "PROTOCOL": "1.0",
-            "SITE": "S01",
-            "PARTICIPANT": "EX-001",
-            "VISIT": "Baseline",
-            "TIMEPOINT": "Morning",
-            "COLLECTED_AT": "",
+    for barcode, local, test, value, unit, material in tests:
+        row = releases[barcode, local]
+        expected[barcode, test] = {
+            **context,
             "SPECIMEN": barcode,
             "MATERIAL": material,
             "EDC_TEST": test,
@@ -362,8 +369,12 @@ def test_instrument_and_edc_exchange(page, view, exchange_study):
         )
 
     # The receiver accepts the delivery, but the first reply is lost in transit.
+    rejected_release = releases[CODE_BARCODE, "MX2"]
     dropped = receiver.receive(
-        package, transfer=str(first), expected_rows=expected, reject_barcode=CODE_BARCODE
+        package,
+        transfer=str(first),
+        expected_rows=expected,
+        reject_release=str(rejected_release.pk),
     )
     record_handoff(page, "EX-DELIVERY-01")
     assert list(first.events.values_list("action", flat=True)) == [State.SENT]
@@ -387,7 +398,9 @@ def test_instrument_and_edc_exchange(page, view, exchange_study):
     finding = (
         page.get_by_role("table", name="Findings").get_by_role("row").filter(has_text="Rejected")
     )
-    expect(finding.get_by_role("link", name=f"Release {releases[CODE_BARCODE].pk}")).to_be_visible()
+    expect(
+        finding.get_by_role("link", name=f"Release {rejected_release.pk}", exact=True)
+    ).to_be_visible()
     compared = first.acknowledgements.get()
     assert (compared.accepted, compared.rejected, compared.lines) == (1, 1, 2)
     assert list(first.events.values_list("action", flat=True)) == [State.SENT]
@@ -472,4 +485,120 @@ def test_instrument_and_edc_exchange(page, view, exchange_study):
     page.goto(result_receipt_url)
     assert download(page, "Download receipt")[1] == result_receipt
     expect(page.locator("html")).to_have_attribute("data-bs-theme", view.theme)
+    assert page.console_errors == []
+
+
+def duplicate_cell(package, column):
+    """Produce a second row repeating one cell, with a valid CSV digest."""
+    envelope, _, payload = package.partition(b"\r\n")
+    header, first, second = read_csv(payload)
+    index = header.index(column)
+    assert first[index] != second[index]
+    second[index] = first[index]
+    data = StringIO(newline="")
+    csv.writer(data, quoting=csv.QUOTE_ALL).writerows((header, first, second))
+    altered = data.getvalue().encode()
+    return (
+        envelope.rpartition(b",")[0]
+        + b","
+        + sha256(altered).hexdigest().encode()
+        + b"\r\n"
+        + altered
+    )
+
+
+def test_shared_barcode_edc_rejection_and_reissue(page, view):
+    password = secrets.token_urlsafe(24)
+    manager = make_user("exchange_manager", password, "data_manager")
+    analyst, reviewer = worker("analyst"), worker("reviewer")
+    visit = make_grouped_visit(manager, analyst, reviewer, code="EXCHANGE-02")
+    study = visit.participant.study
+    barcode = "EXCH-SHARED"
+    specimen = make_specimen(visit, barcode=barcode)
+    tests = (
+        (barcode, "MX1", "EX01", "6.250", "AU", "Matrix A"),
+        (barcode, "MX2", "EX02", "007", "", "Matrix A"),
+    )
+    site = study.study_sites.get(site=visit.participant.site)
+    context = VISIT | {
+        "STUDY": "EXCHANGE-02",
+        "PROTOCOL": "Version 1",
+        "SITE": site.code,
+        "PARTICIPANT": visit.participant.code,
+        "TIMEPOINT": "",
+    }
+    releases = {}
+    for _, local, _, value, _, _ in tests:
+        request = specimen.test_requests.get(requirement__test_code=local)
+        releases[barcode, local] = release_result(request, analyst, reviewer, value=value)
+    save_specification(
+        actor=manager,
+        study_id=study.pk,
+        expected_version=0,
+        headers=DEFAULT_HEADERS | {"test": "EDC_TEST", "result": "EDC_VALUE"},
+        test_codes={"MX1": "EX01", "MX2": "EX02", "MX3": "EX03", "MX4": "EX04"},
+        reason="Agreed synthetic mapping",
+    )
+    sign_in(page, manager.username, password)
+    desk = reverse("transfer-study", args=[study.pk])
+    page.goto(desk)
+    for mapped in ("EX01", "EX02"):
+        expect(link(page, f"{barcode} · {mapped}")).to_have_attribute(
+            "href", reverse("specimen-detail", args=[specimen.pk])
+        )
+    first, package = prepare_and_download(page, view)
+    receiver = SyntheticEdcReceiver()
+    expected = expected_sponsor_rows(releases, context=context, tests=tests)
+    for column, error in (("EDC_TEST", "Duplicate barcode"), ("RELEASE", "duplicate EDC release")):
+        with pytest.raises(ValueError, match=error):
+            receiver.receive(
+                duplicate_cell(package, column), transfer=str(first), expected_rows=expected
+            )
+    with pytest.raises(ValueError, match="expected release"):
+        receiver.receive(package, transfer=str(first), expected_rows=expected, reject_release="0")
+    rejected = releases[barcode, "MX2"]
+    receipt = receiver.receive(
+        package, transfer=str(first), expected_rows=expected, reject_release=str(rejected.pk)
+    )
+    record_handoff(page, "EX-SHARED-01")
+    assert receiver.receive(package, transfer=str(first), expected_rows=expected) == receipt
+    compare_receipt(page, receipt)
+    expect(page.get_by_text("Needs review", exact=True)).to_be_visible()
+    original = page.url
+    comparison = first.acknowledgements.get()
+    assert (comparison.accepted, comparison.rejected, comparison.lines) == (1, 1, 2)
+    finding = comparison.findings.get()
+    assert finding.row == first.rows.get(result=rejected) and finding.rejected_lines == [3]
+    detail = reverse("transfer-detail", args=[first.pk])
+    target = link(page, f"Release {rejected.pk}")
+    expect(target).to_have_attribute("href", f"{detail}#transfer-row-{finding.row_id}")
+    target.press("Enter")
+    expect(page.locator(f"#transfer-row-{finding.row_id}")).to_contain_text("007")
+    page.goto(desk)
+    expect(button(page, "Prepare transfer")).to_have_count(0)
+    page.goto(detail)
+    record_response(page, decision=State.REJECTED, reference="EX-REPLY", reason="Reissue file")
+    page.goto(desk)
+    reissue, replacement = prepare_and_download(page, view)
+    for row in reissue.rows.select_related("previous"):
+        previous = first.rows.get(result_id=row.result_id)
+        assert row.previous == previous
+        expect(link(page, f"{first} · {barcode} · {row.cells['test']}")).to_have_attribute(
+            "href", f"{detail}#transfer-row-{previous.pk}"
+        )
+    reply = receiver.receive(
+        replacement,
+        transfer=str(reissue),
+        expected_rows=expected_sponsor_rows(releases, str(first), context=context, tests=tests),
+    )
+    record_handoff(page, "EX-SHARED-02")
+    compare_receipt(page, reply)
+    expect(page.get_by_text("Every frozen release has one accepted reply.")).to_be_visible()
+    assert reissue.acknowledgements.get().accepted == 2
+    page.goto(detail)
+    assert download(page, "Download archived EDC package")[1] == package
+    compare_receipt(page, receipt)
+    expect(page).to_have_url(original)
+    assert first.acknowledgements.get().outstanding
+    assert comparison.findings.get().row_id == finding.row_id
     assert page.console_errors == []
