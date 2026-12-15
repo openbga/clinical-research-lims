@@ -217,6 +217,8 @@ the exercise.
 
 Run these commands from the repository root. The temporary parent directory lets
 each run create a new output directory without overwriting earlier evidence.
+Use a writable parent on a filesystem that supports hard links. If the command
+reports `Cannot save evidence`, check the parent and try a fresh output directory.
 
 ```sh
 example_dir=$(mktemp -d)
