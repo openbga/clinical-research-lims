@@ -28,7 +28,8 @@
   "good_to_know": [
     "Ein nicht versandter Behälter wird mit einer Zeilennummer angezeigt, da das Prüfzentrum keinen Barcode gemeldet hat.",
     "Wählen Sie [[Visite suchen]], wenn für die Visite noch kein Versand erfasst wurde.",
-    "Eine Sperre wegen des Entnahmezeitpunkts blockiert die Ergebniserfassung auch nach dem erfassten Eingang."
+    "Eine Sperre wegen des Entnahmezeitpunkts blockiert die Ergebniserfassung auch nach dem erfassten Eingang.",
+    "Für einen gemeinsam genutzten Behälter gibt es einen Barcode und einen Eingangsstatus für alle geplanten Tests."
   ],
   "sections": [
     {
@@ -43,8 +44,8 @@
           "description": "Studiencode und Prüfzentrum kennzeichnen die Visite. Die Liste enthält zunächst alle für Sie sichtbaren Studien und ist nach Barcode sortiert, sofern Sie keine andere Reihenfolge gespeichert haben."
         },
         {
-          "label": "Probenart und Test",
-          "description": "Die Probenart beschreibt den Behälter. Der Testcode stammt aus einer Protokollanforderung. Zusätzliche Eingänge und Aliquote haben keinen geplanten Test."
+          "label": "Probenart und Tests",
+          "description": "Die Probenart beschreibt den Behälter. Tests listet alle dafür geplanten Testcodes auf, beginnend mit dem ersten Test. Nach diesem Code wird sortiert. Die Suche verwendet Barcode, Manifestreferenz oder Studiencode. Zusätzliche Eingänge und Aliquote haben keine geplanten Tests."
         },
         {
           "label": "Eingang oder Erstellung",

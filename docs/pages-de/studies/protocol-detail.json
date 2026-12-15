@@ -8,14 +8,15 @@
       "steps": [
         "Wählen Sie [[Visite hinzufügen]] und geben Sie den Studientag und das Zeitfenster an.",
         "Wählen Sie an der Visite für jeden erwarteten Behälter einmal [[Probenanforderung hinzufügen]].",
-        "Prüfen Sie Test und [[Ergebnisformat]] samt Einheit oder zulässigen Codes, bevor Sie [[Protokoll veröffentlichen]] wählen."
+        "Öffnen Sie [[Aktionen]] beim ersten Test und wählen Sie für jeden weiteren Test auf diesem Behälter [[Test hinzufügen]].",
+        "Prüfen Sie jedes [[Ergebnisformat]], jede Einheit und jede Liste zulässiger Codes, bevor Sie [[Protokoll veröffentlichen]] wählen."
       ]
     },
     {
       "title": "Einen Entwurf korrigieren",
       "steps": [
         "Wählen Sie [[Visite bearbeiten]], um Name, Zeitpunkt oder Zeitfenster zu ändern.",
-        "Öffnen Sie den Testcode, um die Anforderung zu bearbeiten. Wählen Sie [[Entfernen]], um sie zu löschen.",
+        "Öffnen Sie den Testcode zum Bearbeiten. Wählen Sie unter [[Aktionen]] die Option [[Test verschieben]] oder [[Entfernen]].",
         "Entfernen Sie zuerst die Probenanforderungen, wenn Sie die ganze Visite entfernen möchten.",
         "Wählen Sie [[Version bearbeiten]], um die Versionsbezeichnung des Sponsors vor der Veröffentlichung zu korrigieren."
       ]
@@ -29,10 +30,11 @@
     }
   ],
   "good_to_know": [
-    "Bearbeitungsaktionen sehen nur zugewiesene Studienleitung, zugewiesene Laboraufsicht und die Administration.",
+    "Die zugewiesene Studienleitung und Laboraufsicht dürfen einen offenen Entwurf bearbeiten. Administratoren dürfen Entwürfe jeder offenen Studie bearbeiten.",
     "Der Hinweis [[Unvollständiger Besuchsplan]] bleibt, bis es mindestens eine Visite gibt und jede Visite mindestens eine Probenanforderung hat.",
-    "Bereits geplante Visiten bleiben bei einer Protokolländerung mit ihrer ursprünglichen Version verknüpft.",
-    "Der Schutz folgt dem lokalen Testcode, auch bei geänderter Groß- oder Kleinschreibung. Prüfen Sie nach der Veröffentlichung, welche neuen Codes gesonderten Schutz brauchen."
+    "Bereits geplante Visiten behalten die veröffentlichte Zuordnung der Tests zu den Behältern und ihre Ergebnisformate.",
+    "Der Schutz folgt dem lokalen Testcode, auch bei geänderter Groß- oder Kleinschreibung. Prüfen Sie nach der Veröffentlichung, welche neuen Codes gesonderten Schutz brauchen.",
+    "Der erste Test kennzeichnet den Behälter. Tests auf demselben Behälter teilen sich einen Barcode."
   ],
   "sections": [
     {
@@ -47,8 +49,8 @@
           "description": "Nach Studientag sortiert. Jede Überschrift zeigt die Visite und gegebenenfalls den Zeitpunkt. Die Tage im Voraus und danach erweitern das Zeitfenster um das Zieldatum."
         },
         {
-          "label": "Probenanforderungen",
-          "description": "Jede Zeile nennt Testcode und Probenart eines erwarteten Behälters. Probeneingang und Ergebniserfassung sind getrennte Aktionen."
+          "label": "Testcode, Behälter und Probenart",
+          "description": "Jede Zeile steht für einen Test. Unter Behälter steht in jeder Zeile mit demselben Behälter der Code des ersten Tests. Die Fußzeile zählt jeden Behälter einmal. Keine Probenanforderungen bedeutet, dass keine Behälter erwartet werden."
         },
         {
           "label": "Ergebnisformat",
@@ -56,7 +58,7 @@
         },
         {
           "label": "Verlauf",
-          "description": "Zeigt bis zu 20 der jüngsten Ereignisse in zeitlicher Reihenfolge, jeweils mit Aktion, verantwortlicher Person, Zeitpunkt und gegebenenfalls erfasstem Grund. Bei Änderungen an Anforderungen sehen Sie das vorherige und das neue Format samt Einheit oder Codeliste."
+          "description": "Bis zu 20 aktuelle Ereignisse zeigen Aktion, Konto, Zeitpunkt und gegebenenfalls den Grund. Neue Teständerungen zeigen auch nach einer Umbenennung den ursprünglichen Namen und Zeitpunkt der Visite sowie Testcode und Formatdetails. Eine Verschiebung zeigt beide Behältercodes. Ältere Einträge behalten ihre ursprünglichen Angaben."
         }
       ]
     },
@@ -65,7 +67,7 @@
       "items": [
         {
           "label": "Entwurf",
-          "description": "Fügen Sie Visiten oder Probenanforderungen hinzu oder bearbeiten Sie sie. Entfernen ist bei einer Visite erst möglich, wenn ihre Anforderungsliste leer ist. Protokoll veröffentlichen erscheint, sobald der Visitenplan vollständig ist."
+          "description": "Probenanforderung hinzufügen legt auch bei gleicher Probenart einen separaten Behälter an. Wählen Sie den Testcode zum Bearbeiten. Nur leere Visiten lassen sich entfernen. Für die Veröffentlichung sind mindestens eine Visite und ein erwarteter Behälter je Visite erforderlich."
         },
         {
           "label": "Aktuell",
@@ -86,6 +88,14 @@
         {
           "label": "Ergebnismaskierung",
           "description": "Der Änderungsentwurf weist die Studienverantwortlichen darauf hin, dass der Schutz demselben lokalen Code über Versionen hinweg folgt. Ein anderer Code muss nach Veröffentlichung gesondert geschützt werden. Alle Personen, die diese Einstellungen nutzen, brauchen die Berechtigung Darf die Ergebnismaskierung einer Studie verwalten. Studienleitung und Laboraufsicht brauchen eine aktive Zuweisung. Die Administration hat den Studienzugriff über ihre Rolle."
+        },
+        {
+          "label": "Aktionen",
+          "description": "Das Zeilenmenü ist nach Test und geplanter Visite benannt. Drücken Sie die Tabulatortaste, um es zu erreichen, die Eingabetaste zum Öffnen, die Pfeiltasten zur Auswahl und Esc zum Schließen. Bei deaktivierten Optionen steht der Grund im Menü."
+        },
+        {
+          "label": "Test hinzufügen, Test verschieben und Entfernen",
+          "description": "Test hinzufügen steht im Menü des ersten Tests und übernimmt dessen Probenart. Ein Test kann nur in einen anderen Behälter derselben Art in dieser geplanten Visite oder, wenn er gruppiert ist, in einen eigenen Behälter verschoben werden. Verschieben oder entfernen Sie zuerst die zusätzlichen Tests. Ein Test im eigenen Behälter braucht ein anderes zulässiges Ziel."
         }
       ]
     },

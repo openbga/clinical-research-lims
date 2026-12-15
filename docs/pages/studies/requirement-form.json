@@ -5,7 +5,7 @@
     "requirement-edit"
   ],
   "title": "Add or edit requirement",
-  "purpose": "Specify an expected container, its test and the format of its result.",
+  "purpose": "Start a separate expected container or edit a test on the draft schedule.",
   "summary": "Set the specimen type, test and result format for one visit and time point. Each test code can appear here once.",
   "tasks": [
     {
@@ -26,7 +26,7 @@
     }
   ],
   "good_to_know": [
-    "The number of requirement rows determines the expected container count.",
+    "Add requirement starts a separate container, even when another uses the same specimen type. Use Add test on the first test to share a container.",
     "A test code can recur at other visits. Sponsor mappings apply across versions. Use distinct local codes if the sponsor requires different codes.",
     "A change to a draft leaves previously scheduled visits and receipts intact.",
     "Agree on code meanings with the sponsor. A sponsor file carries the exact result code, including leading zeros."
@@ -37,11 +37,11 @@
       "items": [
         {
           "label": "Specimen type",
-          "description": "Required, up to 80 characters. Use the type named on the study schedule."
+          "description": "Required, up to 80 characters. A shared test inherits the first test’s specimen type and shows it read-only. Editing the type on the first test updates every test on that container."
         },
         {
           "label": "Test code",
-          "description": "Required, unique within the planned visit and time point. It identifies the requirement for reconciliation."
+          "description": "Required and unique within this planned visit and time point, including other containers. The first test’s code identifies its container. Moving a test requires Move test."
         },
         {
           "label": "Code format",
@@ -77,7 +77,7 @@
       "title": "Access and saving",
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "Cancel closes the form without saving. Correct highlighted fields and try again. After an error in the dialog, focus returns to the first invalid field when one is identified.",
         "Each scheduled visit keeps its own published format and code list. The sponsor file retains the local result code. Agree on any conversion to descriptive terms separately from the sponsor’s test code mapping.",
         "The study must still be open when you save a requirement.",
         "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
@@ -100,6 +100,8 @@
     "studies/tests/test_result_formats.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/tests/test_protocol_grouping_views.py",
+    "e2e/test_protocol_grouping.py"
   ]
 }

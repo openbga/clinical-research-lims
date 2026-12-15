@@ -8,14 +8,15 @@
       "steps": [
         "Seleccione [[Añadir visita]] e introduzca el día del estudio y el intervalo permitido.",
         "En la visita, seleccione [[Añadir requisito]] por cada recipiente previsto.",
-        "Revise cada prueba y su [[Formato del resultado]], incluida la unidad o la lista de códigos permitidos, antes de seleccionar [[Publicar protocolo]]."
+        "Abra [[Acciones]] en la primera prueba y seleccione [[Añadir prueba]] por cada prueba adicional del recipiente.",
+        "Revise cada [[Formato del resultado]], unidad o lista de códigos permitidos antes de seleccionar [[Publicar protocolo]]."
       ]
     },
     {
       "title": "Corregir el borrador",
       "steps": [
         "Seleccione [[Editar visita]] para cambiar el nombre, el punto temporal o el intervalo planificado.",
-        "Abra un código de prueba para editar su requisito. Use [[Quitar]] para eliminarlo.",
+        "Abra el código de una prueba para editarla. En [[Acciones]], elija [[Mover prueba]] o [[Quitar]].",
         "Para quitar una visita completa, quite primero sus requisitos.",
         "Para corregir la etiqueta de versión del patrocinador antes de publicar, seleccione [[Editar versión]]."
       ]
@@ -29,10 +30,11 @@
     }
   ],
   "good_to_know": [
-    "Solo los responsables del estudio y los supervisores asignados, así como los administradores, ven las acciones de edición.",
+    "El responsable del estudio y el supervisor del laboratorio asignados pueden editar un borrador abierto. Los administradores pueden editar borradores de cualquier estudio abierto.",
     "El aviso [[Calendario incompleto]] se mantiene hasta que haya al menos una visita planificada y cada visita tenga al menos un requisito de muestra.",
-    "Una enmienda conserva el vínculo de cada visita ya programada con su versión original.",
-    "La protección sigue al código de prueba local, aunque cambien las mayúsculas o minúsculas. Tras publicar, revise los códigos nuevos para protegerlos por separado."
+    "Las visitas ya programadas conservan la asignación publicada de pruebas a recipientes y sus formatos de resultado.",
+    "La protección sigue al código de prueba local, aunque cambien las mayúsculas o minúsculas. Tras publicar, revise los códigos nuevos para protegerlos por separado.",
+    "La primera prueba identifica el recipiente. Las pruebas de un mismo recipiente comparten un código de barras."
   ],
   "sections": [
     {
@@ -47,8 +49,8 @@
           "description": "Se ordenan por día del estudio. Cada encabezado identifica la visita y, si corresponde, su punto temporal. Los días de adelanto y de retraso amplían el intervalo en torno a la fecha prevista."
         },
         {
-          "label": "Requisitos",
-          "description": "Cada fila indica el código de prueba y el tipo de muestra de un recipiente previsto. La recepción y el registro de resultados se realizan por separado."
+          "label": "Código de prueba, Recipiente y Tipo de muestra",
+          "description": "Cada fila corresponde a una prueba. Recipiente muestra el código de la primera prueba en todas las filas que comparten ese recipiente. El pie cuenta cada recipiente físico una vez. No hay requisitos indica que no hay recipientes previstos."
         },
         {
           "label": "Formato del resultado",
@@ -56,7 +58,7 @@
         },
         {
           "label": "Historial",
-          "description": "Muestra hasta 20 eventos recientes en orden cronológico. Cada uno identifica la acción, la persona que la hizo, la fecha y hora y el motivo si se registró. Los cambios de requisito muestran el formato anterior y el nuevo, incluida la unidad o la lista de códigos."
+          "description": "Hasta 20 eventos recientes indican la acción, la cuenta, la hora y el motivo, si lo hay. Los cambios nuevos muestran el nombre y el punto temporal originales de la visita, aunque se cambie su nombre, además del código y el formato de la prueba. Un traslado muestra los códigos de ambos recipientes. Los registros anteriores conservan sus detalles originales."
         }
       ]
     },
@@ -65,7 +67,7 @@
       "items": [
         {
           "label": "Borrador",
-          "description": "Añada o edite visitas y requisitos. Para quitar una visita, su lista de requisitos debe estar vacía. Publicar protocolo aparece cuando hay al menos una visita en el calendario y cada visita tiene al menos un requisito de muestra."
+          "description": "Añadir requisito crea un recipiente separado aunque ya exista otro del mismo tipo de muestra. Seleccione el código para editar la prueba. Solo se puede quitar una visita vacía. Para publicar, hace falta al menos una visita y un recipiente previsto por visita."
         },
         {
           "label": "Vigente",
@@ -86,6 +88,14 @@
         {
           "label": "Enmascaramiento de resultados",
           "description": "El borrador de la enmienda recuerda a los responsables que la protección sigue a los códigos locales entre versiones. Una vez publicado un código distinto, requiere su propia protección. Toda persona que use esta configuración necesita el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y supervisores del laboratorio necesitan una asignación activa. Los administradores acceden por su rol."
+        },
+        {
+          "label": "Acciones",
+          "description": "El nombre del menú de cada fila incluye la prueba y la visita prevista. Use Tab para llegar, Intro para abrir, las flechas para elegir una acción y Esc para cerrar. Si una opción está desactivada, lea la explicación en el menú."
+        },
+        {
+          "label": "Añadir prueba, Mover prueba y Quitar",
+          "description": "Añadir prueba está en el menú de la primera prueba y hereda su tipo de muestra. Una prueba solo se puede mover a otro recipiente del mismo tipo en la misma visita prevista o a uno propio si comparte recipiente. Mueva o quite las pruebas adicionales antes de mover o quitar la primera. Una prueba que ya tiene recipiente propio requiere otro destino apto."
         }
       ]
     },

@@ -7,7 +7,7 @@
       "title": "Die Versandmeldung vorbereiten",
       "steps": [
         "Gleichen Sie Teilnahmecode, geplantes Datum und [[Prüfzentrum]] mit Ihren Unterlagen ab.",
-        "Prüfen Sie die [[Protokollversion]] und die Zeilen unter [[Erwartete Behälter]].",
+        "Prüfen Sie die [[Protokollversion]] und gleichen Sie die [[Testcodes]] unter [[Erwartete Behälter]] mit den Behältern ab, die Sie versenden wollen.",
         "Wählen Sie [[Versand erfassen]], um die Versandmeldung des Prüfzentrums einzugeben."
       ]
     },
@@ -25,7 +25,7 @@
     "[[Versandmanifest erfasst]] bestätigt die Versandmeldung. Die tatsächliche Eingangszeit eines Behälters sehen Sie unter [[Eingegangen]].",
     "[[Außerhalb des Zeitfensters]] bezieht sich auf das Entnahmedatum. Ein späterer Versand allein löst keine Rückfrage zum Entnahmezeitpunkt aus.",
     "Nach der Antwort des Prüfzentrums prüft das Labor die Rückfrage. Nur das Labor kann sie lösen.",
-    "Das Portal zeigt Codes und Versandinformationen. Laborergebnisse und interne Notizen bleiben beim Labor."
+    "Das Portal zeigt geplante Testcodes und Behälterstatus. Ergebnisse, Entscheidungen zu Testaufträgen und interne Notizen bleiben beim Labor."
   ],
   "sections": [
     {
@@ -77,7 +77,7 @@
       "items": [
         {
           "label": "Erwartete Behälter",
-          "description": "Vor der Versandmeldung steht in jeder Zeile ein erforderlicher Testcode mit der passenden Probenart. Fehlen Anforderungen, bitten Sie das Labor, die Visite zu prüfen."
+          "description": "Eine Zeile je erwartetem Behälter. Testcodes listet alle dafür geplanten Tests, den Code des ersten Tests zuerst. Wenden Sie sich an das Labor, wenn keine Zeilen vorhanden sind."
         },
         {
           "label": "Versand erfassen",
@@ -101,11 +101,11 @@
         },
         {
           "label": "Status",
-          "description": "„Eingang ausstehend“ bedeutet, dass das Prüfzentrum einen Barcode gemeldet hat. Bei „Nicht versandt“ hat das Prüfzentrum bestätigt, dass der Behälter nicht versandt wurde. Bei „Fehlend“ konnte das Labor einen gemeldeten Behälter nicht zuordnen. Ein eingegangener Behälter kann „Angenommen“, „Gesperrt“ oder „Abgelehnt“ sein."
+          "description": "Der Status gilt für den gesamten Behälter. Eingang ausstehend bedeutet, dass ein Barcode deklariert wurde. Nicht versandt bezeichnet eine bestätigte Auslassung. Fehlend bedeutet, dass das Labor einen deklarierten Behälter nicht finden konnte. Ein eingegangener Behälter kann den Status Angenommen, Gesperrt oder Abgelehnt haben."
         },
         {
-          "label": "Probenart und Testcode",
-          "description": "Die erfasste Probenart und der erforderliche Testcode. „Unerwartet“ kennzeichnet einen zusätzlichen Eingang ohne passende Anforderung."
+          "label": "Probenart und Testcodes",
+          "description": "Erfasste Probenart und geplante Testcodes für diese Zeile. Unerwartet kennzeichnet einen zusätzlichen Eingang ohne passende Anforderung. Die Liste zeigt den Status des physischen Behälters, auch wenn mehrere Tests darauf entfallen."
         },
         {
           "label": "Eingegangen",

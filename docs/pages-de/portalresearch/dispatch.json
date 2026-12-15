@@ -8,7 +8,7 @@
       "steps": [
         "Gleichen Sie [[Studie]], [[Teilnehmende Person]], [[Prüfzentrum]] und [[Geplant]] mit den Unterlagen Ihres Prüfzentrums ab.",
         "Geben Sie [[Versandmanifest-Referenz]], wenn bekannt [[Entnahmezeit]] und die [[Versandzeit]] an. Verwenden Sie die unter [[Geplantes Zeitfenster]] angezeigte Zeitzone.",
-        "Geben Sie jeden Barcode genau wie aufgedruckt im Feld der passenden Probenart und des passenden Testcodes ein.",
+        "Geben Sie je Behälter einen Barcode ein. Das Feld zeigt alle dafür geplanten Testcodes.",
         "Prüfen Sie alle Eingaben und wählen Sie [[Versand erfassen]]."
       ]
     },
@@ -74,11 +74,11 @@
       "items": [
         {
           "label": "Barcode",
-          "description": "Jedes Feld nennt die erforderliche Probenart und den Testcode. Geben Sie bis zu 80 Zeichen ein, beginnend mit einem Buchstaben A–Z oder einer Ziffer. Groß- und Kleinbuchstaben, Ziffern, Punkt, Unterstrich, Doppelpunkt, Schrägstrich, Pluszeichen und Bindestrich sind zulässig. Übernehmen Sie die Schreibweise vom Aufdruck. Groß- und Kleinschreibung allein unterscheiden Barcodes nicht."
+          "description": "Jedes Feld steht für einen Behälter und nennt seine Probenart und alle geplanten Testcodes, den ersten Test zuerst. Geben Sie den Barcode wie aufgedruckt ein. Er beginnt mit einem Buchstaben oder einer Ziffer und umfasst bis zu 80 Zeichen. Erlaubt sind A bis Z, a bis z, Ziffern, Punkt, Unterstrich, Doppelpunkt, Schrägstrich, Plus und Bindestrich. Barcodes müssen unabhängig von Groß- und Kleinschreibung eindeutig sein."
         },
         {
-          "label": "Leere Barcodefelder bestätigen",
-          "description": "Ein leeres Feld gibt an, dass der Behälter nicht versandt wurde. Bleibt ein Feld leer, müssen Sie alle Auslassungen über das Kontrollkästchen bestätigen. Mit Bestätigung können alle Barcodefelder leer bleiben. Jede ausgelassene Zeile löst eine eigene Rückfrage aus."
+          "label": "Ich bestätige, dass jedes leere Barcodefeld für einen Behälter steht, den das Prüfzentrum nicht versandt hat.",
+          "description": "Wenn Sie einen Barcode leer lassen, bestätigen Sie die Auslassung mit dem Kontrollkästchen unter den Barcodefeldern. Je bestätigter leerer Zeile entsteht eine Abweichung zu diesem Behälter, auch bei mehreren angeforderten Tests."
         },
         {
           "label": "Versand erfassen",
@@ -90,8 +90,9 @@
         }
       ],
       "paragraphs": [
-        "Ein doppelter Barcode oder eine nicht bestätigte Auslassung verhindert, dass die Versandmeldung gespeichert wird. Korrigieren Sie alle Fehler vor dem erneuten Versuch. Hat sich die Visite bei geöffnetem Formular geändert, laden Sie sie neu und prüfen Sie die aktuellen Anforderungen oder das vorhandene Manifest. Wenden Sie sich an das Labor, wenn die Visite nicht mehr verfügbar ist.",
-        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ die nicht leeren Werte an, die das Formular anzeigen kann. Gibt es keine solchen Werte, kehren Sie zum Datensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+        "Ein doppelter Barcode oder eine unbestätigte Auslassung stoppt die gesamte Deklaration. Wenn bereits ein Manifest gespeichert ist, öffnen Sie es über die Visite. Wenden Sie sich an das Labor, wenn die Visite nicht mehr verfügbar ist.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ die nicht leeren Werte an, die das Formular anzeigen kann. Gibt es keine solchen Werte, kehren Sie zum Datensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“.",
+        "Mit der Tabulatortaste gelangen Sie zum nächsten Barcodefeld. Nach einem Feldfehler im Dialog bleiben die Eingaben erhalten und der Fokus springt zum ersten ungültigen Feld. Ist die Feldliste veraltet, laden Sie die Visite neu und prüfen Sie die Anforderungen."
       ]
     }
   ]

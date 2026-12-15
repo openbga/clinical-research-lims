@@ -23,12 +23,19 @@
         "Lisez l’historique de [[Garde]] dans l’ordre des événements et vérifiez le [[Dernier emplacement enregistré]].",
         "Sur une aliquote, suivez le lien [[Échantillon parent]]. Sur l’échantillon parent, ouvrez le code-barres de l’aliquote."
       ]
+    },
+    {
+      "title": "Ouvrir une demande d’analyse",
+      "steps": [
+        "Pour un contenant avec une seule analyse, sélectionnez [[Résultat de laboratoire]].",
+        "Pour un contenant partagé, choisissez le code-barres et l’analyse voulus sous [[Résultats de laboratoire]]."
+      ]
     }
   ],
   "good_to_know": [
     "Un contenant manquant peut encore être réceptionné tant que la demande liée à son absence est ouverte.",
     "La vérification du moment du prélèvement ne lève pas le blocage d’un contenant non conforme.",
-    "Seul un échantillon primaire accepté peut avoir une aliquote ou un résultat de laboratoire.",
+    "Un échantillon primaire accepté peut avoir plusieurs demandes sur un code-barres. Sa traçabilité et son statut de réception valent pour le contenant entier.",
     "Le centre reçoit des demandes formulées de manière standard. Les constats internes et les résolutions restent réservés au personnel du laboratoire."
   ],
   "sections": [
@@ -40,8 +47,8 @@
           "description": "Vérifiez le statut, le type, l’étude, le code du participant et la visite. Un numéro de ligne remplace le code-barres si le centre n’a pas expédié le contenant. Le lien Échantillons dans le fil d’Ariane ramène à la liste de travail."
         },
         {
-          "label": "Code-barres et Analyse",
-          "description": "Identifiant d’origine et code de l’analyse prévue. Les arrivées supplémentaires et les aliquotes n’ont pas d’analyse prévue."
+          "label": "Code-barres et Analyses",
+          "description": "Code-barres identifie le contenant physique. Analyses affiche tous les codes prévus, en commençant par la première analyse, quand les liens vers les demandes sont indisponibles ou qu’il n’y a qu’une analyse. Les arrivées supplémentaires et les aliquotes n’ont aucune analyse prévue."
         },
         {
           "label": "Centre et Version du protocole",
@@ -73,8 +80,8 @@
           "description": "Enregistre une aliquote identifiée séparément et liée à un échantillon primaire accepté. Aucune analyse prévue distincte ne lui est attribuée."
         },
         {
-          "label": "Résultat de laboratoire",
-          "description": "Les personnes ayant le rôle « Analyste », « Responsable de la vérification », « Responsable de la supervision du laboratoire » ou « Administration » peuvent ouvrir la page de résultat d’un échantillon primaire accepté sans demande ouverte. Pour une analyse protégée, le statut reste visible sur la page du résultat. La valeur et l’historique exigent une autorisation nominative en cours de validité."
+          "label": "Résultat de laboratoire et Résultats de laboratoire",
+          "description": "Les analystes, vérificateurs et responsables de la supervision ayant accès à l’étude, ainsi que les administrateurs, peuvent ouvrir les demandes d’un échantillon primaire accepté sans écart ouvert. Une analyse seule utilise le bouton Résultat de laboratoire. Résultats de laboratoire affiche un lien par analyse d’un contenant partagé, avec son code-barres et son code d’analyse, même si la demande est masquée ou close. Sans autorisation nominative en vigueur, seul le statut des demandes protégées est visible. Chaque analyse a son propre historique de résultats et de décisions."
         }
       ]
     },
@@ -95,7 +102,7 @@
         },
         {
           "label": "Bloqué en raison du moment du prélèvement",
-          "description": "Une date hors de la période ouvre une demande pour chaque contenant expédié. Sur un contenant reçu qui a ce statut, choisissez Accepter pour la saisie des résultats ou Rejeter l’échantillon, puis indiquez un motif. La décision figure dans l’historique. Tout blocage distinct lié à la réception reste en vigueur."
+          "description": "Une date hors délai ouvre une question de calendrier par contenant expédié. Pour un contenant reçu au statut Bloqué en raison du moment du prélèvement, choisissez Accepter pour la saisie des résultats ou Rejeter l’échantillon et donnez un motif. La décision vaut pour le contenant entier et est consignée dans l’historique. Les blocages distincts à la réception restent en vigueur."
         },
         {
           "label": "Bloqué, Rejeté et Résolu sans réception",

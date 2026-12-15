@@ -1,7 +1,7 @@
 {
   "title": "Probenanforderung entfernen",
-  "purpose": "Entfernen Sie einen erwarteten Behälter aus einer Visite im Entwurf.",
-  "summary": "Prüfen Sie Studie, geplante Visite und Testcode vor dem Entfernen. In diesem Entwurf wird dann ein Behälter weniger erwartet.",
+  "purpose": "Entfernen Sie einen Test aus einer Visite im Entwurf.",
+  "summary": "Prüfen Sie Studie, geplante Visite und Testcode. Beim Entfernen eines zusätzlichen Tests bleibt der Behälter bestehen. Ohne seinen einzigen Test entfällt er aus dem Entwurf.",
   "tasks": [
     {
       "title": "Die Probenanforderung prüfen",
@@ -19,9 +19,10 @@
     }
   ],
   "good_to_know": [
-    "Öffnen Sie zum Korrigieren einer Probenanforderung ihren Testcode im Entwurf.",
+    "Öffnen Sie den Testcode zum Korrigieren. Mit Test verschieben bleibt der Test erhalten und wechselt den Behälter.",
     "War dies die letzte Anforderung, fügen Sie vor der Veröffentlichung eine neue hinzu oder entfernen Sie die jetzt leere Visite.",
-    "Visiten nach einem veröffentlichten Plan bleiben unverändert."
+    "Bereits geplante Visiten behalten die veröffentlichte Zuordnung der Tests zu den Behältern und ihre Ergebnisformate.",
+    "Verschieben oder entfernen Sie alle zusätzlichen Tests, bevor Sie den ersten Test des Behälters entfernen."
   ],
   "sections": [
     {
@@ -33,7 +34,7 @@
         },
         {
           "label": "Probenanforderung entfernen",
-          "description": "Entfernt diese Zeile und erfasst die Änderung im Entwurfsverlauf. Einen Ersatz können Sie separat hinzufügen."
+          "description": "Entfernt diesen Test und hält die Änderung im Entwurfsverlauf fest. Beim Entfernen eines zusätzlichen Tests bleiben die anderen Tests auf dem Behälter. Der erste Test lässt sich erst entfernen, wenn ihm keine Tests mehr zugeordnet sind."
         },
         {
           "label": "Bei geändertem Entwurf",

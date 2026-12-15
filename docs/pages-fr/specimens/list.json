@@ -28,7 +28,8 @@
   "good_to_know": [
     "Un contenant omis est repéré par un numéro de ligne, puisque le centre n’a déclaré aucun code-barres.",
     "Utilisez [[Rechercher une visite]] si le centre n’a pas encore enregistré l’expédition.",
-    "Un blocage lié au moment du prélèvement empêche la saisie des résultats même après l’enregistrement de la réception."
+    "Un blocage lié au moment du prélèvement empêche la saisie des résultats même après l’enregistrement de la réception.",
+    "Un contenant partagé a un seul code-barres et un statut de réception commun à toutes ses analyses prévues."
   ],
   "sections": [
     {
@@ -43,8 +44,8 @@
           "description": "Le code d’étude et le centre de prélèvement identifient la visite. Par défaut, la liste comprend toutes les études accessibles et les lignes sont triées par code-barres, sauf si un autre ordre a été enregistré."
         },
         {
-          "label": "Type d’échantillon et Analyse",
-          "description": "Le type décrit le contenant. Le code d’analyse provient d’une exigence du protocole. Les arrivées supplémentaires et les aliquotes n’ont pas d’analyse prévue."
+          "label": "Type d’échantillon et Analyses",
+          "description": "Le type décrit le contenant. Analyses affiche tous ses codes prévus, en commençant par celui de la première analyse. Ce code sert au tri. La recherche utilise le code-barres, la référence du manifeste ou le code de l’étude. Les arrivées supplémentaires et les aliquotes n’ont aucune analyse prévue."
         },
         {
           "label": "Date de réception ou de création",

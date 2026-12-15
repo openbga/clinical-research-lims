@@ -45,7 +45,7 @@
         },
         {
           "label": "Container",
-          "description": "The barcode or omitted line number, specimen type and test code when the container matches a requirement."
+          "description": "The barcode or omitted line number, specimen type and all scheduled test codes when the container matches a requirement. The question concerns one physical container. Its scheduled codes identify the line. Results and request decisions are available only to authorized laboratory staff."
         },
         {
           "label": "Query",
@@ -103,6 +103,7 @@
     "studies/scheduling.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

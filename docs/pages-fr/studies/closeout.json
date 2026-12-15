@@ -14,7 +14,7 @@
     {
       "title": "Verrouiller les dossiers du laboratoire",
       "steps": [
-        "Vérifiez que les résultats libérés en vigueur et tout [[Brouillon inutilisé]] correspondent à ce que prévoit l’accord de l’étude.",
+        "Vérifiez les libérations actuelles, les demandes closes sans résultat et l’éventuel [[Brouillon inutilisé]].",
         "Lorsque le statut [[Prête à être verrouillée]] s’affiche, repérez [[Verrouiller l’étude]] dans Décision du laboratoire. Si seul le bouton s’affiche, sélectionnez-le pour ouvrir le formulaire.",
         "Saisissez un [[Motif]], puis envoyez le formulaire avec [[Verrouiller l’étude]]. Vérifiez la décision enregistrée dans [[Historique]]."
       ]
@@ -31,9 +31,9 @@
   ],
   "good_to_know": [
     "Une réponse du centre laisse l’écart ouvert jusqu’à la décision du laboratoire. Un contenant dont l’absence est confirmée ou un contenant rejeté ne nécessite aucun résultat.",
-    "Le promoteur doit accepter la révision exacte en vigueur. L’acceptation d’un fichier réémis peut régler un rejet antérieur.",
+    "Chaque demande admissible exige l’acceptation de sa libération actuelle par le promoteur ou une clôture indépendante sans résultat. Chaque analyse est traitée séparément.",
     "L’enregistrement d’une réponse au lot laisse à vérifier les constats encore ouverts dans l’accusé de réception.",
-    "Un brouillon de protocole inutilisé reste au dossier. Si l’étude ne comporte aucun résultat admissible, aucun fichier n’est requis pour le promoteur.",
+    "Un brouillon inutilisé reste au dossier. Si toutes les demandes admissibles sont closes sans résultat, aucune ligne de résultat n’est due au promoteur.",
     "Le verrouillage porte sur ces dossiers du laboratoire. L’analyse de l’essai et les décisions d’approbation se font en dehors de cette page."
   ],
   "sections": [
@@ -41,8 +41,8 @@
       "title": "Liste de vérification de clôture",
       "items": [
         {
-          "label": "Étude et résultats libérés en vigueur",
-          "description": "Vérifiez le code et le titre de l’étude, ainsi que le promoteur. Le total inclut uniquement la dernière révision libérée après vérification indépendante pour chaque échantillon admissible. Une correction en attente retire la révision antérieure de ce total."
+          "label": "Étude, libérations actuelles et demandes closes sans résultat",
+          "description": "Vérifiez le code, le titre et le promoteur de l’étude. Chaque demande admissible peut compter pour une révision actuelle libérée après vérification indépendante ou pour une clôture sans résultat. Une correction en attente retire la révision précédente du total des libérations. Les deux totaux incluent les analyses protégées sans afficher leurs valeurs ni motifs de clôture."
         },
         {
           "label": "Point à vérifier, En attente et Suivi",
@@ -50,7 +50,7 @@
         },
         {
           "label": "Visites à rapprocher",
-          "description": "Compte les visites planifiées en attente d’expédition ou de réception, celles dont le manifeste ne contient pas une ligne attendue et celles qui présentent un blocage, y compris pour une arrivée imprévue. Vérifiez l’expédition et la réception ou, selon le cas, signalez une visite manquée ou annulée. Signalez tout manifeste d’origine incomplet ou tout blocage sans question associée à un responsable de la supervision. Une omission résolue, un contenant dont l’absence a été confirmée et un échantillon rejeté ne nécessitent aucune réception supplémentaire."
+          "description": "Compte chaque visite programmée une fois si l’expédition ou la réception est attendue, si une ligne prévue manque au manifeste ou si un blocage subsiste, y compris pour une arrivée supplémentaire. Plusieurs analyses peuvent partager un contenant. Vérifiez l’expédition et la réception, ou enregistrez une visite manquée ou annulée selon le cas. Signalez à la supervision un manifeste incomplet ou un blocage sans question. Les omissions résolues, les absences confirmées et les échantillons rejetés ne demandent plus de réception."
         },
         {
           "label": "Écarts ouverts",
@@ -58,11 +58,11 @@
         },
         {
           "label": "En attente de saisie, Bloqué pour contrôle qualité et Renvoyé pour correction",
-          "description": "Chaque échantillon admissible est compté selon l’état de sa dernière révision. Les analystes ou les responsables de la supervision saisissent les premiers résultats et enregistrent de nouvelles révisions après un blocage ou un renvoi. Un blocage ou une correction exige un motif."
+          "description": "Compte chaque demande admissible selon son statut actuel. Les analystes ou la supervision saisissent les premiers résultats et les corrections. Un blocage ou une correction exige un motif. Un vérificateur indépendant autorisé peut clore une demande sans résultat avant la saisie, pendant un blocage ou après un renvoi si elle n’a jamais eu de libération. Un résultat ayant passé le contrôle qualité mais en attente de vérification doit d’abord faire l’objet d’une décision."
         },
         {
           "label": "En attente de vérification",
-          "description": "Un responsable de la vérification ou de la supervision qui n’a saisi aucune révision du résultat de l’échantillon doit libérer ou renvoyer ce résultat. Une correction suit les mêmes vérifications."
+          "description": "Un vérificateur ou un responsable de la supervision qui n’a jamais saisi de révision pour cette demande d’analyse peut libérer ou renvoyer son résultat. Les mêmes vérifications s’appliquent à une correction."
         },
         {
           "label": "Fichiers préparés et Fichiers en attente de réponse",
@@ -74,7 +74,7 @@
         },
         {
           "label": "Résultats libérés sans acceptation",
-          "description": "Compte les résultats libérés en vigueur qui ne figurent dans aucun lot accepté par le promoteur, y compris ceux de fichiers préparés ou en attente de réponse. Vérifiez la spécification de transfert, remettez ou réémettez le fichier si nécessaire, puis enregistrez la réponse finale. L’acceptation d’une révision antérieure ne s’applique pas à celle qui la remplace."
+          "description": "Compte les libérations actuelles exactes qui ne sont acceptées dans aucun lot du promoteur, y compris celles en préparation ou en attente de réponse. Vérifiez la spécification, livrez ou réémettez si nécessaire, puis enregistrez la réponse finale. L’acceptation d’une autre analyse du contenant ou d’une révision antérieure est distincte. Une demande close sans résultat n’a aucune libération à accepter."
         },
         {
           "label": "Brouillon inutilisé",
@@ -111,7 +111,7 @@
         },
         {
           "label": "Historique",
-          "description": "Chaque décision indique sa date et son heure, son auteur, son motif, le nombre de résultats libérés, la présence éventuelle d’un brouillon inutilisé et la référence d’approbation en cas de réouverture. Les décisions antérieures sont conservées. Un historique vide indique qu’aucune décision n’a été enregistrée."
+          "description": "Chaque décision affiche le nombre d’origine de libérations, l’heure, le compte, le motif, l’éventuel brouillon inutilisé et la référence d’approbation d’une réouverture. Les nouvelles décisions affichent aussi le nombre de demandes closes sans résultat, même s’il est nul. Les anciennes entrées gardent les totaux enregistrés à l’époque. Un historique vide indique qu’aucune décision n’a été enregistrée."
         }
       ]
     }

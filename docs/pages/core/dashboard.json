@@ -43,7 +43,7 @@
   ],
   "good_to_know": [
     "Your role and study scope determine what appears. Administrators can open any study in the register. Sponsor transfer queues require file access for every account.",
-    "The queue count is the same number you get when you open its list, so what you see on the dashboard is what you find there.",
+    "Queue counts use the same filters as their linked lists. Receipt counts containers. Results count each test request.",
     "Client portal accounts do not see this page. They are taken to the portal home page.",
     "Result queues include masked work status. Sponsor transfer queues exclude protected studies unless you have an effective named grant.",
     "[[Acknowledgements to review]] stays open after a final sponsor response until someone reviews each comparison with findings."
@@ -100,7 +100,7 @@
       "title": "Your work queues",
       "paragraphs": [
         "The panel appears only when your role has at least one queue. Each queue is a link to the list that holds its records, filtered the same way, with the number of records. A queue at zero is shown in a neutral tone and listed after queues that carry work. When every queue is at zero the panel says Nothing is waiting for you right now.",
-        "Result queues include the status of masked tests within your study scope. Open the worklist to see which tests are masked. Every sponsor transfer queue uses whole-file access. Data managers and laboratory supervisors need a study assignment. Administrators can work across studies. A study with protected tests requires an effective named grant for all three roles."
+        "Result queues count requests within your role and study access, including the individual status of protected tests. The worklist marks those that are masked to you. Access to protected details requires a current named grant. Every sponsor transfer queue uses whole-file access. Data managers and laboratory supervisors need a study assignment. Administrators can work across studies. A study with protected tests requires an effective named grant for all three roles."
       ],
       "items": [
         {
@@ -117,23 +117,23 @@
         },
         {
           "label": "Awaiting result entry",
-          "description": "Eligible specimens without a recorded result."
+          "description": "Eligible test requests awaiting a first result. Several requests can share a barcode. A request closed without a result leaves this queue."
         },
         {
           "label": "Returned for correction",
-          "description": "Specimens whose latest result was returned by a reviewer."
+          "description": "Test requests whose current result was returned for correction."
         },
         {
           "label": "Quality holds",
-          "description": "Specimens with a quality hold on the current result."
+          "description": "Test requests whose current result is held for quality review."
         },
         {
           "label": "Awaiting independent review",
-          "description": "Specimens with a submitted result awaiting a decision. The person who entered a result cannot approve it."
+          "description": "Test requests with a submitted result waiting for independent review. Staff who entered a revision on that request cannot review it."
         },
         {
           "label": "Affected deliveries",
-          "description": "Studies where the last revision delivered for a specimen differs from the current release, or the specimen has no eligible release. Check the affected file and follow up with the sponsor."
+          "description": "Studies where the last result delivered for a test request differs from its current release, or the request has no eligible release. The comparison uses both the barcode and test code. Check the affected file and follow up with the sponsor."
         },
         {
           "label": "Transfer setup",
@@ -208,6 +208,7 @@
     "tests/test_research_journey.py",
     "studies/locking.py",
     "studies/masking.py",
-    "transfers/permissions.py"
+    "transfers/permissions.py",
+    "results/permissions.py"
   ]
 }

@@ -7,7 +7,7 @@
       "title": "Preparar una declaración",
       "steps": [
         "Compruebe en sus registros el código del participante, la fecha programada y el [[Centro]].",
-        "Revise la [[Versión del protocolo]] y las filas de [[Recipientes previstos]].",
+        "Compruebe la [[Versión del protocolo]] y coteje los [[Códigos de prueba]] de [[Recipientes previstos]] con los recipientes que piensa enviar.",
         "Seleccione [[Registrar envío]] para introducir la declaración del centro."
       ]
     },
@@ -25,7 +25,7 @@
     "[[Manifiesto registrado]] confirma que se guardó la declaración. Consulte [[Recibido]] en cada recipiente para ver la hora real de recepción.",
     "[[Fuera del intervalo]] compara la fecha de toma con el intervalo planificado. Un envío tardío por sí solo no abre una consulta sobre el momento de la toma.",
     "Cuando el centro responde, el laboratorio revisa la consulta. Solo el laboratorio puede resolverla.",
-    "El portal muestra códigos y datos del envío. Los resultados y las notas internas solo son visibles para el personal del laboratorio."
+    "El portal muestra los códigos programados y el estado de los recipientes. Los resultados, las decisiones sobre solicitudes y las notas internas quedan en el laboratorio."
   ],
   "sections": [
     {
@@ -77,7 +77,7 @@
       "items": [
         {
           "label": "Recipientes previstos",
-          "description": "Antes de la declaración, cada fila asocia un código de prueba requerido con un tipo de muestra. Si faltan requisitos, pida al laboratorio que compruebe la visita."
+          "description": "Una fila por recipiente físico previsto. Códigos de prueba muestra todas las pruebas programadas del recipiente, empezando por el código de la primera. Consulte al laboratorio si no hay líneas."
         },
         {
           "label": "Registrar envío",
@@ -101,11 +101,11 @@
         },
         {
           "label": "Estado",
-          "description": "Pendiente de recepción indica que el centro declaró un código de barras. No enviado indica que confirmó una omisión. Faltante indica que el laboratorio no pudo localizar un recipiente declarado. Si el recipiente se recibió, puede figurar como Aceptada, En retención o Rechazada."
+          "description": "El estado se aplica a todo el recipiente. Pendiente de recepción indica que hay un código de barras declarado. No enviado indica una omisión confirmada. Faltante indica que el laboratorio no localizó un recipiente declarado. Un recipiente recibido puede figurar como Aceptada, En retención o Rechazada."
         },
         {
-          "label": "Tipo de muestra y Código de prueba",
-          "description": "El tipo registrado y el código de prueba requerido. Imprevisto indica una llegada adicional que carece de un requisito correspondiente."
+          "label": "Tipo de muestra y Códigos de prueba",
+          "description": "El tipo de muestra registrado y los códigos programados de la línea. Imprevisto identifica una llegada adicional sin requisito correspondiente. La lista muestra el estado del recipiente físico, incluso si lo comparten varias pruebas."
         },
         {
           "label": "Recibido",

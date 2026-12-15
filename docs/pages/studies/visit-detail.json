@@ -32,7 +32,8 @@
   "good_to_know": [
     "The planned window includes both dates shown. A single date means no allowance on either side.",
     "A stopped visit preserves its original expected containers and history. Dispatch is closed.",
-    "A manifest or other specimen activity prevents changes to visit status."
+    "A manifest or other specimen activity prevents changes to visit status.",
+    "A container counts once, even when it has several requested tests."
   ],
   "sections": [
     {
@@ -48,7 +49,7 @@
         },
         {
           "label": "Expected containers",
-          "description": "One row per planned container, with test code, specimen type and result format. Numeric results show their unit. Qualitative results use short text. For Coded, open the protocol version to check the allowed list. The visit keeps its original schedule after an amendment."
+          "description": "One row per planned container. Container shows its first test’s code. Specimen type applies to every test on the row. Requested tests and result formats lists every test code and format and any numeric unit. Open the linked protocol version for the allowed codes of a coded test. The visit keeps its original test assignments after an amendment."
         },
         {
           "label": "Reconcile specimens",
@@ -89,6 +90,8 @@
     "studies/tests/test_progress.py",
     "studies/templates/studies/protocol_detail.html",
     "studies/tests/test_result_formats.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/tests/test_protocol_grouping_views.py",
+    "studies/tests/test_container_groups.py"
   ]
 }

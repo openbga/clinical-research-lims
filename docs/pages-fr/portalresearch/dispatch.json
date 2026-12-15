@@ -8,7 +8,7 @@
       "steps": [
         "Vérifiez les champs [[Étude]], [[Participant]], [[Centre]] et [[Planifiée]] d’après les informations du centre.",
         "Saisissez la [[Référence du manifeste]] et l’[[Heure de prélèvement]] si elle est connue. Vérifiez l’[[Heure d’expédition]] dans le fuseau du laboratoire indiqué sous [[Période prévue]].",
-        "Saisissez chaque code-barres tel qu’il est imprimé, dans le champ du type d’échantillon et du code d’analyse correspondants.",
+        "Saisissez un code-barres par contenant physique. Le champ affiche tous ses codes d’analyse prévus.",
         "Vérifiez votre saisie, puis sélectionnez [[Enregistrer l’expédition]]."
       ]
     },
@@ -74,11 +74,11 @@
       "items": [
         {
           "label": "Code-barres",
-          "description": "Chaque champ indique un type d’échantillon et un code d’analyse prévus. Saisissez jusqu’à 80 caractères en commençant par une lettre A à Z ou un chiffre. Les majuscules, les minuscules, les chiffres, le point, le trait de soulignement, les deux-points, la barre oblique, le signe plus et le trait d’union sont autorisés. Respectez la casse d’origine. Une différence de casse ne rend pas un code unique."
+          "description": "Chaque champ représente un contenant et indique son type et tous ses codes d’analyse prévus, en commençant par la première analyse. Saisissez le code-barres tel qu’imprimé. Il commence par une lettre ou un chiffre et comporte au maximum 80 caractères. A à Z, a à z, les chiffres, le point, le tiret bas, les deux-points, la barre oblique, le signe plus et le trait d’union sont autorisés. Les codes-barres doivent être uniques quelle que soit la casse."
         },
         {
-          "label": "Confirmer les codes-barres laissés vides",
-          "description": "Un champ vide indique que le contenant n’a pas été expédié. Dès qu’un champ est vide, cochez la case qui confirme toutes les omissions. Vous pouvez laisser tous les champs vides si vous le confirmez. Chaque ligne omise ouvre sa propre demande du laboratoire."
+          "label": "Je confirme que chaque code-barres laissé vide correspond à un contenant que le centre n’a pas expédié.",
+          "description": "Si vous laissez un code-barres vide, confirmez l’omission avec la case sous les champs de code-barres. Chaque ligne vide confirmée ouvre un écart pour ce contenant, même si plusieurs analyses étaient demandées."
         },
         {
           "label": "Enregistrer l’expédition",
@@ -90,8 +90,9 @@
         }
       ],
       "paragraphs": [
-        "Un code-barres en double ou une omission non confirmée bloque l’ensemble de la déclaration. Corrigez les erreurs avant de réessayer. Si la visite a changé pendant que le formulaire était ouvert, rechargez-la pour vérifier les exigences en vigueur ou le manifeste existant. Contactez le laboratoire si la visite n’est plus accessible.",
-        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+        "Un code-barres en double ou une omission non confirmée bloque toute la déclaration. Si un manifeste a déjà été enregistré, ouvrez-le depuis la visite. Si cette dernière est indisponible, contactez le laboratoire.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité.",
+        "Utilisez Tab pour passer au champ de code-barres suivant. Après une erreur de champ dans le dialogue, les saisies sont conservées et le focus revient au premier champ invalide. Si la liste des champs est obsolète, rechargez la visite et vérifiez les exigences avant de réessayer."
       ]
     }
   ]

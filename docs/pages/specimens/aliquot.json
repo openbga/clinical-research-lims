@@ -26,7 +26,8 @@
   "good_to_know": [
     "Only an accepted primary container is eligible.",
     "The child has its own barcode and custody history.",
-    "An aliquot does not count as another receipt or receive an independent scheduled test."
+    "An aliquot does not count as another receipt or receive an independent scheduled test.",
+    "All scheduled tests stay on the accepted primary container when you record an aliquot."
   ],
   "sections": [
     {
@@ -78,6 +79,7 @@
     "templates/includes/form_page.html",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

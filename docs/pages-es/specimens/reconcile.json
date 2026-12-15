@@ -30,7 +30,8 @@
     "Cada visita tiene un solo manifiesto. Una vez guardado, no se puede editar.",
     "Un recipiente omitido conserva su propia línea aunque llegue un recipiente adicional.",
     "Los recipientes previstos retenidos o rechazados cuentan como recibidos. Solo la retención por la toma permite aceptar el recipiente. Resolver una llegada no apta o imprevista implica su rechazo.",
-    "Una fecha fuera del intervalo de la visita permanece visible después de que el personal termine la revisión."
+    "Una fecha fuera del intervalo de la visita permanece visible después de que el personal termine la revisión.",
+    "Un recipiente compartido tiene un solo código de barras y un único estado de recepción para todas sus pruebas programadas."
   ],
   "sections": [
     {
@@ -42,7 +43,7 @@
         },
         {
           "label": "Manifiesto de la visita",
-          "description": "El Centro y la Versión del protocolo sitúan la visita. Previstos cuenta los recipientes requeridos. Declarados cuenta los recipientes requeridos con código de barras. Recipientes previstos recibidos incluye las llegadas retenidas y rechazadas. Llegadas adicionales excluye las alícuotas."
+          "description": "El centro y la versión del protocolo identifican el plan. Previstos cuenta cada recipiente previsto una vez. Declarados cuenta los previstos con código de barras. Recipientes previstos recibidos incluye las llegadas retenidas y rechazadas. Llegadas adicionales excluye las alícuotas."
         },
         {
           "label": "Referencia del manifiesto, Hora de envío, Registrado por y Registro",
@@ -76,7 +77,7 @@
       "items": [
         {
           "label": "Recipientes previstos",
-          "description": "Tipo y Prueba proceden del requisito programado. Declarados indica si se introdujo un código de barras. Recibido muestra la hora de recepción. Estado refleja la decisión del laboratorio. Seleccione el recipiente para actuar o revisar una discrepancia."
+          "description": "Una fila por recipiente físico previsto. Recipiente muestra el código de la primera prueba hasta que haya un código de barras o una línea de omisión. Tipo procede del plan publicado. Pruebas enumera todos los códigos programados, empezando por el primero. Declarados indica si se dio un código de barras. Recibido indica la hora de recepción. Estado se aplica a todo el recipiente. Abra el código de barras o la línea para actuar o revisar una discrepancia."
         },
         {
           "label": "Llegadas adicionales",

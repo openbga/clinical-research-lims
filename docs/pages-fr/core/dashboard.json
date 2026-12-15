@@ -39,7 +39,7 @@
   ],
   "good_to_know": [
     "Votre rôle et votre accès aux études déterminent le contenu. L’administration peut ouvrir toutes les études du registre. Les files de transfert exigent l’accès aux fichiers.",
-    "Le nombre indiqué pour une file correspond au nombre de dossiers de la liste qui s’ouvre lorsque vous la sélectionnez.",
+    "Les files reprennent les filtres de leurs listes liées. La réception compte les contenants. Les résultats comptent chaque demande d’analyse.",
     "Les comptes du portail client sont redirigés vers leur page d’accueil lorsqu’ils tentent d’accéder à cette page.",
     "Les files de résultats incluent le statut des analyses masquées. Les transferts au promoteur d’études comportant des analyses protégées exigent une autorisation nominative en vigueur.",
     "[[Accusés de réception à vérifier]] reste ouverte après la réponse finale du promoteur tant qu’une comparaison comportant des écarts reste à vérifier."
@@ -96,7 +96,7 @@
       "title": "Vos files de travail",
       "paragraphs": [
         "Le panneau s’affiche si votre rôle donne accès à au moins une file. Chaque file indique le nombre de dossiers et ouvre la liste filtrée selon les mêmes critères. Les files vides apparaissent dans une couleur neutre après les files qui contiennent des dossiers. Si toutes les files sont vides, le panneau affiche « Aucune tâche ne vous attend pour le moment. ».",
-        "Les files de résultats incluent le statut des analyses masquées dans le périmètre de vos études. La liste de travail indique les analyses masquées. Toutes les files de transfert au promoteur exigent l’accès aux fichiers complets. Les responsables des données et de la supervision du laboratoire doivent être affectés à l’étude. L’administration intervient sur toutes les études. En présence d’analyses protégées, ces trois rôles ont besoin d’une autorisation nominative en vigueur."
+        "Les files de résultats comptent les demandes relevant de votre rôle et de votre accès à l’étude, avec le statut de chaque analyse protégée. La liste signale les analyses qui vous sont masquées. Les détails protégés exigent une autorisation nominative en vigueur. Les files de transferts appliquent l’accès au fichier entier. Les responsables des données et de la supervision doivent être affectés à l’étude. Les administrateurs peuvent travailler sur toutes les études. En présence d’analyses protégées, les trois rôles ont besoin d’une autorisation nominative en vigueur."
       ],
       "items": [
         {
@@ -113,23 +113,23 @@
         },
         {
           "label": "En attente de saisie des résultats",
-          "description": "Échantillons admissibles pour lesquels aucun résultat n’a été enregistré."
+          "description": "Demandes d’analyse admissibles en attente d’un premier résultat. Un code-barres peut correspondre à plusieurs demandes. Une demande close sans résultat quitte cette file."
         },
         {
           "label": "Renvoyés pour correction",
-          "description": "Échantillons dont le dernier résultat a été renvoyé par une personne chargée de la vérification."
+          "description": "Demandes d’analyse dont le résultat actuel a été renvoyé pour correction."
         },
         {
           "label": "Blocages qualité",
-          "description": "Échantillons dont le résultat actuel est bloqué pour contrôle qualité."
+          "description": "Demandes d’analyse dont le résultat actuel est bloqué pour contrôle qualité."
         },
         {
           "label": "En attente d’une vérification indépendante",
-          "description": "Échantillons dont le résultat soumis est en attente d’une décision. La personne qui a saisi le résultat ne peut pas l’approuver."
+          "description": "Demandes d’analyse dont le résultat soumis attend une vérification indépendante. Une personne ayant saisi une révision pour cette demande ne peut pas la vérifier."
         },
         {
           "label": "Livraisons concernées",
-          "description": "Études dont la dernière révision livrée pour un échantillon diffère de la révision actuellement libérée, ou dont un échantillon n’a aucune révision libérée admissible. Vérifiez le fichier concerné et faites le suivi auprès du promoteur."
+          "description": "Études où le dernier résultat livré pour une demande diffère de sa libération actuelle, ou pour lesquelles la demande n’a pas de libération admissible. La comparaison utilise le code-barres et le code d’analyse. Vérifiez le fichier concerné et contactez le promoteur."
         },
         {
           "label": "Configuration des transferts",

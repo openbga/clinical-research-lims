@@ -28,7 +28,8 @@
   "good_to_know": [
     "El intervalo planificado incluye las dos fechas mostradas. Si aparece una sola, el intervalo se limita a ese día.",
     "Una visita cancelada o no realizada conserva sus recipientes previstos originales y su historial. El envío queda cerrado.",
-    "Un manifiesto o cualquier otra actividad de muestras impide cambiar el estado de la visita."
+    "Un manifiesto o cualquier otra actividad de muestras impide cambiar el estado de la visita.",
+    "Cada recipiente cuenta una vez, aunque tenga varias pruebas solicitadas."
   ],
   "sections": [
     {
@@ -44,7 +45,7 @@
         },
         {
           "label": "Recipientes previstos",
-          "description": "Una fila por recipiente previsto, con su código de prueba, tipo de muestra y formato del resultado. Numérico muestra la unidad. Cualitativo usa texto breve. Para Codificado, abra la versión del protocolo y consulte la lista de códigos permitidos. La visita conserva su calendario original tras una enmienda."
+          "description": "Una fila por recipiente previsto. Recipiente muestra el código de su primera prueba. Tipo de muestra se aplica a todas las pruebas de la fila. Pruebas solicitadas y formatos de resultado enumera sus códigos, formatos y unidades de resultados numéricos. Consulte la versión enlazada del protocolo para ver los códigos permitidos. La visita conserva sus asignaciones de pruebas tras una enmienda."
         },
         {
           "label": "Conciliar muestras",

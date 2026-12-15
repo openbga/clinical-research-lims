@@ -30,7 +30,8 @@
     "Pro Visite gibt es ein gespeichertes Versandmanifest. Nach dem Speichern kann es nicht mehr bearbeitet werden.",
     "Ein nicht versandter Behälter bleibt als eigene Zeile erhalten, auch wenn ein zusätzlicher Behälter eingeht.",
     "Erwartete Behälter zählen auch gesperrt oder abgelehnt als eingegangen. Nur bei Sperre wegen der Entnahmezeit ist Annahme möglich. Ungeeignete oder unerwartete Eingänge werden bei Klärung abgelehnt.",
-    "Ein Entnahmedatum außerhalb des Visitenfensters bleibt nach abgeschlossener Prüfung sichtbar."
+    "Ein Entnahmedatum außerhalb des Visitenfensters bleibt nach abgeschlossener Prüfung sichtbar.",
+    "Für einen gemeinsam genutzten Behälter gibt es einen Barcode und einen Eingangsstatus für alle geplanten Tests."
   ],
   "sections": [
     {
@@ -42,7 +43,7 @@
         },
         {
           "label": "Versandmanifest der Visite",
-          "description": "Prüfzentrum und Protokollversion geben den Rahmen vor. „Erwartet“ zählt alle vorgeschriebenen Behälter. „Gemeldet“ zählt davon die Behälter mit Barcode. „Eingegangene erwartete Behälter“ umfasst auch gesperrte und abgelehnte Eingänge. Aliquote zählen bei „Zusätzliche Eingänge“ nicht mit."
+          "description": "Prüfzentrum und Protokollversion kennzeichnen den Plan. Erwartet zählt jeden geplanten Behälter einmal. Gemeldet zählt geplante Behälter mit Barcode. Eingegangene erwartete Behälter schließt gesperrte und abgelehnte Eingänge ein. Zusätzliche Eingänge schließt Aliquote aus."
         },
         {
           "label": "Versandmanifest-Referenz, Versandzeit, Erfasst von und Erfasst",
@@ -76,7 +77,7 @@
       "items": [
         {
           "label": "Erwartete Behälter",
-          "description": "„Typ“ und „Test“ stammen aus der geplanten Anforderung. „Gemeldet“ gibt an, ob ein Barcode vorliegt. „Eingegangen“ zeigt die Eingangszeit. „Status“ zeigt die Entscheidung des Labors. Wählen Sie einen Behälter aus, um eine Aktion auszuführen oder die Abweichung zu prüfen."
+          "description": "Eine Zeile je erwartetem Behälter. Behälter zeigt den ersten Testcode, bis es einen Barcode oder eine Auslassungszeile gibt. Typ stammt aus dem veröffentlichten Plan. Tests listet alle geplanten Codes auf, den ersten Test zuerst. Gemeldet zeigt, ob ein Barcode vorliegt. Eingegangen gibt die Eingangszeit an. Status gilt für den ganzen Behälter. Öffnen Sie Barcode oder Zeile, um eine Aktion auszuführen oder eine Abweichung zu prüfen."
         },
         {
           "label": "Zusätzliche Eingänge",

@@ -50,7 +50,7 @@
       "paragraphs": [
         "Protected tests lists the Test code, Protected on date and time, and Protected by name or username. It shows the spelling chosen when the test was protected. No protected tests means the usual result and file permissions still apply.",
         "Published tests offers one row per unprotected local Test code from any published version, including earlier versions. Under Action, Protect test opens the confirmation for that code. If the list is empty, publish a version with an unprotected code before trying again. This section is hidden during a lock.",
-        "Protection covers values and result explanations in all revisions for the selected code in this study. Test definitions, specimen work and status remain visible within existing access. Keep protected information out of unrelated notes. Keep treatment assignments and trial unblinding outside the application."
+        "Protection covers values, review explanations and closure reasons for the selected test code in this study. It applies separately to each test, even on a shared container. Other tests on the container follow their own access rules. Test definitions, physical specimen work and status remain visible within existing access. Keep protected information out of unrelated notes. Keep treatment assignments and trial unblinding outside the application."
       ]
     },
     {
@@ -83,6 +83,8 @@
     "results/permissions.py",
     "templates/includes/pagination.html",
     "templates/includes/history_panel.html",
-    "accounts/roles.py"
+    "accounts/roles.py",
+    "results/selectors.py",
+    "results/tests/test_masking.py"
   ]
 }

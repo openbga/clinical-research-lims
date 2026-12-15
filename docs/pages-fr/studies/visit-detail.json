@@ -28,7 +28,8 @@
   "good_to_know": [
     "La période prévue inclut les deux dates affichées. Une date unique indique que la visite est prévue ce jour-là sans marge avant ni après.",
     "Une visite manquée ou annulée conserve ses contenants attendus d’origine et son historique. L’expédition est fermée.",
-    "Dès qu’un manifeste ou une autre activité liée aux échantillons est enregistré, le statut de la visite ne peut plus être modifié."
+    "Dès qu’un manifeste ou une autre activité liée aux échantillons est enregistré, le statut de la visite ne peut plus être modifié.",
+    "Chaque contenant compte une fois, même s’il correspond à plusieurs analyses demandées."
   ],
   "sections": [
     {
@@ -44,7 +45,7 @@
         },
         {
           "label": "Contenants attendus",
-          "description": "Chaque ligne correspond à un contenant prévu et indique le code d’analyse, le type d’échantillon et le format du résultat. Le format Numérique affiche l’unité. Le format Qualitatif utilise un texte court. Pour le format Codé, ouvrez la version du protocole pour vérifier les codes autorisés. La visite conserve son calendrier d’origine après un amendement."
+          "description": "Une ligne par contenant prévu. Contenant affiche le code de sa première analyse. Le type d’échantillon vaut pour chaque analyse de la ligne. Analyses demandées et formats de résultat affiche les codes, les formats et les unités des résultats numériques. Ouvrez la version liée du protocole pour lire les codes autorisés. La répartition d’origine des analyses reste valable pour cette visite après un amendement."
         },
         {
           "label": "Rapprocher les échantillons",

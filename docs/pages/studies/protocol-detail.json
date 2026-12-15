@@ -12,14 +12,15 @@
       "steps": [
         "Select [[Add visit]] and enter the study day and allowed window.",
         "On the visit, select [[Add requirement]] once per expected container.",
-        "Review each test and its [[Result format]], including the unit or list of allowed codes, before selecting [[Publish protocol]]."
+        "Open [[Actions]] on the first test and select [[Add test]] for each additional test on that container.",
+        "Review each [[Result format]], unit or list of allowed codes before selecting [[Publish protocol]]."
       ]
     },
     {
       "title": "Correct the draft",
       "steps": [
         "Select [[Edit visit]] to change a name, time point or planned window.",
-        "Open a test code to edit its requirement. Use [[Remove]] to drop it.",
+        "Open a test code to edit it. Under [[Actions]], choose [[Move test]] or [[Remove]].",
         "To remove an entire visit, remove its requirements first.",
         "To correct the sponsor’s version label before publication, select [[Edit version]]."
       ]
@@ -33,10 +34,11 @@
     }
   ],
   "good_to_know": [
-    "Only assigned study managers, supervisors and administrators see editing actions.",
+    "Assigned study managers and laboratory supervisors can edit an open draft. Administrators can edit drafts in any open study.",
     "The [[Incomplete schedule]] notice remains until you have at least one planned visit and each visit has at least one specimen requirement.",
-    "An amendment leaves all previously scheduled visits attached to their original versions.",
-    "Protection follows the local test code, even if capitalization changes. After publication, review genuinely new codes for separate protection."
+    "Visits already scheduled keep their published test assignments to containers and their result formats.",
+    "Protection follows the local test code, even if capitalization changes. After publication, review genuinely new codes for separate protection.",
+    "The first test identifies the container. Tests on the same container share one barcode."
   ],
   "sections": [
     {
@@ -51,8 +53,8 @@
           "description": "Ordered by study day. Each heading identifies the visit and optional time point. The early and late allowances extend the window around the target date."
         },
         {
-          "label": "Requirements",
-          "description": "Each row names the test code and specimen type for one expected container. Receipt and result entry are separate actions."
+          "label": "Test code, Container and Specimen type",
+          "description": "Each row is one test. Container shows the first test’s code on every row that shares it. The footer counts each physical container once. No requirements means the visit has no expected containers."
         },
         {
           "label": "Result format",
@@ -60,7 +62,7 @@
         },
         {
           "label": "History",
-          "description": "History shows up to 20 recent events in time order. Each identifies the action, staff member, time and any recorded reason. A requirement change shows the earlier and new format, including the unit or code list."
+          "description": "Up to 20 recent events identify the action, account, time and any reason. New test changes show the original visit name and time point, even after a rename, along with the test code and format details. A move shows both container codes. Earlier entries keep their original details."
         }
       ]
     },
@@ -69,7 +71,7 @@
       "items": [
         {
           "label": "Draft",
-          "description": "Add or edit visits and requirements. Removing a visit requires an empty requirement list. Publish protocol appears when the schedule has at least one visit and every visit has at least one specimen requirement."
+          "description": "Add requirement starts a separate container even when the specimen type matches an existing one. Select a test code to edit the test. Remove visit requires an empty visit. Publication requires at least one visit and one expected container per visit."
         },
         {
           "label": "Current",
@@ -90,6 +92,14 @@
         {
           "label": "Result masking",
           "description": "The amendment draft reminds study managers that protection follows local codes across versions. Once a different code is published, it needs separate protection. Can manage study result masking is required for everyone who uses these settings. Study managers and laboratory supervisors need an active study assignment. Administrators have study access through their role."
+        },
+        {
+          "label": "Actions",
+          "description": "The row menu is named for its test and planned visit. Use Tab to reach it, Enter to open it, arrow keys to reach an action and Escape to close it. When an option is disabled, read the explanation in the menu."
+        },
+        {
+          "label": "Add test, Move test and Remove",
+          "description": "Add test is on the first test’s menu and inherits its specimen type. A test can move only to another container of the same type in this planned visit, or to its own container if grouped. Move or remove additional tests before moving or removing the first test. A test already on its own cannot move without another eligible destination."
         }
       ]
     },
@@ -111,6 +121,12 @@
     "studies/tests/test_protocols.py",
     "studies/tests/test_result_formats.py",
     "studies/locking.py",
-    "studies/masking.py"
+    "studies/masking.py",
+    "studies/actions.py",
+    "studies/forms.py",
+    "studies/templatetags/study_history.py",
+    "studies/tests/test_protocol_grouping_views.py",
+    "e2e/test_protocol_grouping.py",
+    "templates/includes/more_actions.html"
   ]
 }

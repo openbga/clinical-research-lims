@@ -1,6 +1,8 @@
 {
   "id": "studies-closeout",
-  "routes": ["study-closeout"],
+  "routes": [
+    "study-closeout"
+  ],
   "title": "Study closeout",
   "purpose": "Check outstanding laboratory work, record a study lock and trace any reopening for corrections.",
   "summary": "Assigned study managers and laboratory supervisors can check outstanding work and lock a study. An assigned supervisor can reopen the study for an approved correction. Administrators can do both.",
@@ -16,7 +18,7 @@
     {
       "title": "Lock the laboratory records",
       "steps": [
-        "Check the current releases and any [[Unused draft]] against your study agreement.",
+        "Check the current releases, requests closed without a result and any [[Unused draft]].",
         "When the status is [[Ready to lock]], find [[Lock study]] under Laboratory decision. If you see only the button, select it to open the form.",
         "Enter a [[Reason]], then submit with [[Lock study]]. Check the recorded decision in [[History]]."
       ]
@@ -33,9 +35,9 @@
   ],
   "good_to_know": [
     "A site reply leaves the discrepancy open for a laboratory decision. A resolved absence or a rejected container needs no result.",
-    "The sponsor must accept the exact current revision. A later accepted reissue can settle an earlier rejection.",
+    "Each eligible test request needs sponsor acceptance of its current release or an independent closure without a result. One test’s outcome does not settle the others.",
     "Recording a batch response leaves any outstanding acknowledgement findings open for review.",
-    "An unused protocol draft stays on file. A study with no eligible results needs no sponsor file.",
+    "An unused draft stays on file. If every eligible request is closed without a result, no result rows are due to the sponsor.",
     "A lock applies to these laboratory records only. Trial analysis and approval decisions remain outside this page."
   ],
   "sections": [
@@ -43,8 +45,8 @@
       "title": "Closeout checklist",
       "items": [
         {
-          "label": "Study and current releases",
-          "description": "Check the study code, title and sponsor. The release count includes only the latest independently released revision for each eligible specimen. A pending correction removes the earlier revision from that count."
+          "label": "Study, current releases and requests closed without a result",
+          "description": "Check the study code, title and sponsor. Each eligible test request can contribute one current independently released revision, or one closure without a result. A pending correction removes the earlier revision from the release count. Both totals include protected tests without exposing their values or closure reasons."
         },
         {
           "label": "Check, Outstanding and Follow-up",
@@ -52,7 +54,7 @@
         },
         {
           "label": "Visits to reconcile",
-          "description": "Counts scheduled visits awaiting dispatch or receipt, missing an expected manifest line or carrying a hold, including on an extra arrival. Check dispatch and receipt, or record a missed or cancelled visit where appropriate. Report an incomplete original manifest or a hold without a question to a supervisor. Resolved omissions, confirmed missing containers and rejected specimens need no further receipt."
+          "description": "Counts each scheduled visit once when it awaits dispatch or receipt, an expected manifest line is absent, or a hold remains, including on an extra arrival. Several tests can share a physical container. Check dispatch and receipt, or record a missed or cancelled visit where appropriate. Report an incomplete manifest or a hold without a question to a supervisor. Resolved omissions, confirmed missing containers and rejected specimens need no further receipt."
         },
         {
           "label": "Open discrepancies",
@@ -60,11 +62,11 @@
         },
         {
           "label": "Awaiting entry, QC hold and Returned for correction",
-          "description": "Each eligible specimen counts under the state of its latest revision. Analysts or supervisors enter first results and new revisions for holds or returns. A hold or correction needs a reason."
+          "description": "Counts each eligible test request by its current state. Analysts or supervisors enter first results and corrections. A hold or correction needs a reason. An authorized independent reviewer can close a request before entry, on hold or after a return if it has never had a release. A passed result awaiting review must receive a decision first."
         },
         {
           "label": "Awaiting review",
-          "description": "A reviewer or supervisor who has never entered a revision of that specimen’s result must release or return it. A correction goes through the same checks."
+          "description": "A reviewer or supervisor who has never entered a revision for that test request can release or return its result. A correction goes through the same checks."
         },
         {
           "label": "Prepared files and Files awaiting response",
@@ -76,7 +78,7 @@
         },
         {
           "label": "Releases without acceptance",
-          "description": "Counts current releases with no accepted sponsor batch, including those in preparations or awaiting a response. Check the transfer specification, deliver or reissue as needed and record the final response. An earlier accepted revision does not cover its replacement."
+          "description": "Counts exact current releases without acceptance in a sponsor batch, including those in preparations or awaiting response. Check the specification, deliver or reissue as needed and record the final response. Acceptance of a sibling test or an earlier revision is separate. A request closed without a result contributes no release to accept."
         },
         {
           "label": "Unused draft",
@@ -113,7 +115,7 @@
         },
         {
           "label": "History",
-          "description": "Each decision shows its time, author, reason, release count, any unused draft and the approval reference for a reopening. Earlier decisions remain unchanged. Empty history means no decision has been recorded."
+          "description": "Each decision shows the original release count, time, author and reason, any unused draft and the approval reference for a reopening. New decisions also show the number closed without a result, including zero. Earlier entries keep the totals recorded at the time. Empty history means no decision has been recorded."
         }
       ]
     }
@@ -133,6 +135,8 @@
     "results/selectors.py",
     "transfers/selectors.py",
     "studies/tests/test_closeout.py",
-    "studies/masking.py"
+    "studies/masking.py",
+    "results/services.py",
+    "results/tests/test_request_services.py"
   ]
 }

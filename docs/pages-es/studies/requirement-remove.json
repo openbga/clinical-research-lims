@@ -1,7 +1,7 @@
 {
   "title": "Quitar requisito",
-  "purpose": "Quite un recipiente previsto de una visita del borrador.",
-  "summary": "Compruebe el estudio, la visita planificada y el código de prueba antes de quitar el requisito. El recuento de recipientes previstos en este borrador se reducirá en uno.",
+  "purpose": "Quite una prueba de una visita del borrador.",
+  "summary": "Compruebe el estudio, la visita prevista y el código de prueba. Si quita una prueba adicional, el recipiente se conserva. Si quita su única prueba, se elimina del borrador.",
   "tasks": [
     {
       "title": "Comprobar el requisito",
@@ -19,9 +19,10 @@
     }
   ],
   "good_to_know": [
-    "Para corregir un requisito, abra su código de prueba en el borrador.",
+    "Abra el código para corregir la prueba. Use Mover prueba para conservarla y cambiarla de recipiente.",
     "Si era el último requisito, añada otro o quite la visita vacía antes de publicar.",
-    "Las visitas vinculadas a un calendario publicado se conservan intactas."
+    "Las visitas ya programadas conservan la asignación publicada de pruebas a recipientes y sus formatos de resultado.",
+    "Mueva o quite todas las pruebas adicionales antes de quitar la primera prueba del recipiente."
   ],
   "sections": [
     {
@@ -33,7 +34,7 @@
         },
         {
           "label": "Quitar requisito",
-          "description": "Quita esta fila y registra el cambio en el historial del borrador. Puede añadir un requisito de reemplazo por separado."
+          "description": "Quita esta prueba y registra el cambio en el historial del borrador. Al quitar una prueba adicional, las demás quedan en el recipiente. Solo se puede quitar la primera prueba cuando ya no tiene otras asociadas."
         },
         {
           "label": "Si cambia el borrador",

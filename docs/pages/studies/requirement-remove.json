@@ -4,8 +4,8 @@
     "requirement-remove"
   ],
   "title": "Remove requirement",
-  "purpose": "Drop one expected container from a draft visit.",
-  "summary": "Check the study, planned visit and test code before removing the requirement. The expected container count in this draft will decrease by one.",
+  "purpose": "Remove a test from a draft visit.",
+  "summary": "Check the study, planned visit and test code. Removing an additional test keeps the container. Removing the only test on it drops the container from the draft.",
   "tasks": [
     {
       "title": "Confirm the requirement",
@@ -23,9 +23,10 @@
     }
   ],
   "good_to_know": [
-    "To correct a requirement, open its test code on the draft.",
+    "Open the test code to correct it. Use Move test to keep the test and change its container.",
     "If this was the last requirement, add another or remove the empty visit before publishing.",
-    "The change has no effect on visits attached to a published schedule."
+    "Visits already scheduled keep their published test assignments to containers and their result formats.",
+    "Move or remove every additional test before removing the first test on a container."
   ],
   "sections": [
     {
@@ -37,7 +38,7 @@
         },
         {
           "label": "Remove requirement",
-          "description": "Removes this row and records the change in the draft history. A replacement can be added separately."
+          "description": "Removes this test and records the change in draft history. An additional test’s removal leaves the other tests on the container. Only a test with no others attached can be removed as the first test."
         },
         {
           "label": "If the draft changes",
@@ -66,6 +67,7 @@
     "studies/tests/test_protocols.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/tests/test_protocol_grouping_views.py"
   ]
 }

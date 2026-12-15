@@ -10,7 +10,7 @@
     {
       "title": "Check the version",
       "steps": [
-        "Compare the draft revision and planned visit count with the protocol page.",
+        "Compare the revision and planned visit count, then check the tests grouped under each container and their formats on the protocol page.",
         "Use [[Cancel]] if any visit or requirement needs correction."
       ]
     },
@@ -24,7 +24,7 @@
   ],
   "good_to_know": [
     "Publication requires at least one visit and one expected container for every visit.",
-    "Visits already scheduled keep their original requirements, including the result formats and any allowed codes.",
+    "Visits already scheduled keep their original test assignments to containers, result formats and allowed codes.",
     "A published version can only be revised by starting an amendment.",
     "Existing protection follows its local test code into the new version. Check any different codes after publication if they should be protected."
   ],
@@ -42,7 +42,7 @@
         },
         {
           "label": "Publish protocol",
-          "description": "Checks each requirement’s result format and any unit or code list, records who published it and when, then freezes the schedule. An active linked site is needed for registration. When publishing an amendment, the confirmation reminds you that protection follows each local test code, even if its letter case changes. Review new codes for separate protection after publication."
+          "description": "Checks grouping, specimen types and each test’s result format, unit or code list. Publication records who published and when, then freezes the schedule. Registration requires an active linked site. Protection follows each local code, including changes in case. Review new codes for separate protection after publication."
         },
         {
           "label": "Existing participants",
@@ -79,6 +79,8 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "studies/masking.py",
-    "studies/templates/studies/protocol_detail.html"
+    "studies/templates/studies/protocol_detail.html",
+    "studies/tests/test_protocol_grouping.py",
+    "studies/tests/test_protocol_grouping_views.py"
   ]
 }

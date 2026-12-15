@@ -30,7 +30,8 @@
     "Il n’y a qu’un manifeste par visite. Une fois enregistré, il ne peut plus être modifié.",
     "Un contenant omis reste sur une ligne distincte même si un contenant supplémentaire arrive.",
     "Les contenants attendus bloqués ou rejetés comptent comme reçus. Seul un blocage lié à l’heure de prélèvement permet l’acceptation. Clore un écart d’arrivée imprévue ou non conforme entraîne un rejet.",
-    "Une date hors de la période de visite reste visible après la vérification du laboratoire."
+    "Une date hors de la période de visite reste visible après la vérification du laboratoire.",
+    "Un contenant partagé a un seul code-barres et un statut de réception commun à toutes ses analyses prévues."
   ],
   "sections": [
     {
@@ -42,7 +43,7 @@
         },
         {
           "label": "Manifeste de la visite",
-          "description": "Le centre et la version du protocole donnent le contexte. Attendus compte les contenants prévus. Déclarés compte ceux pour lesquels un code-barres a été fourni. Contenants attendus et reçus inclut les arrivées bloquées ou rejetées. Arrivées supplémentaires exclut les aliquotes."
+          "description": "Le centre et la version du protocole identifient le calendrier. Attendus compte une fois chaque contenant prévu. Déclarés compte ceux qui ont un code-barres. Contenants attendus et reçus inclut les arrivées bloquées et rejetées. Arrivées supplémentaires exclut les aliquotes."
         },
         {
           "label": "Référence du manifeste, Heure d’expédition, Enregistré par et Enregistrement",
@@ -76,7 +77,7 @@
       "items": [
         {
           "label": "Contenants attendus",
-          "description": "Type et Analyse proviennent de l’exigence prévue. Déclarés indique si un code-barres a été fourni. Reçu indique l’heure de réception. Statut indique la décision du laboratoire. Sélectionnez le contenant pour agir ou vérifier un écart."
+          "description": "Une ligne par contenant physique attendu. Contenant affiche le code de la première analyse jusqu’à l’enregistrement d’un code-barres ou d’une ligne d’omission. Type provient du plan publié. Analyses liste tous les codes prévus, en commençant par celui de la première analyse. Déclarés indique si un code-barres a été fourni. Reçu indique l’heure de réception. Statut vaut pour le contenant entier. Ouvrez le code-barres ou la ligne pour agir ou examiner un écart."
         },
         {
           "label": "Arrivées supplémentaires",

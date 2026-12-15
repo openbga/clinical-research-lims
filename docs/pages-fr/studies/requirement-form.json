@@ -1,6 +1,6 @@
 {
   "title": "Ajouter ou modifier une exigence",
-  "purpose": "Définissez un contenant attendu, l’analyse associée et le format de son résultat.",
+  "purpose": "Créez un contenant attendu distinct ou modifiez une analyse dans le brouillon.",
   "summary": "Indiquez le type d’échantillon, l’analyse et le format du résultat pour une visite et un point temporel. Chaque code d’analyse ne peut y figurer qu’une seule fois.",
   "tasks": [
     {
@@ -21,7 +21,7 @@
     }
   ],
   "good_to_know": [
-    "Le nombre de lignes d’exigences détermine le nombre de contenants attendus.",
+    "Ajouter une exigence crée un contenant distinct même si un autre est du même type. Choisissez Ajouter une analyse sur la première analyse pour partager le contenant.",
     "Un code d’analyse peut servir à plusieurs visites. Les correspondances du promoteur valent pour toutes les versions. Utilisez des codes locaux distincts s’il exige des codes différents.",
     "Après modification d’un brouillon, les visites déjà planifiées et les réceptions correspondantes sont conservées.",
     "Convenez avec le promoteur de la signification des codes. Le fichier transmis reprend le code de résultat à l’identique, y compris les zéros initiaux."
@@ -32,11 +32,11 @@
       "items": [
         {
           "label": "Type d’échantillon",
-          "description": "Obligatoire, jusqu’à 80 caractères. Utilisez le type indiqué dans le calendrier de l’étude."
+          "description": "Obligatoire, 80 caractères au maximum. Une analyse supplémentaire hérite du type d’échantillon de la première et l’affiche en lecture seule. Modifier le type sur la première analyse met à jour toutes celles du contenant."
         },
         {
           "label": "Code d’analyse",
-          "description": "Obligatoire et unique dans la visite prévue et le point temporel concernés. Il permet d’identifier l’exigence lors du rapprochement."
+          "description": "Obligatoire et unique au sein de la visite et du point temporel prévus, quel que soit le contenant. Le code de la première analyse identifie son contenant. Pour changer de contenant, utilisez Déplacer l’analyse."
         },
         {
           "label": "Format du code",
@@ -72,7 +72,7 @@
       "title": "Accès et enregistrement",
       "paragraphs": [
         "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
-        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés et réessayez. Après une erreur dans le dialogue, le focus revient au premier champ signalé comme invalide.",
         "Chaque visite planifiée conserve le format et la liste de codes de la version publiée qui la régit. Le fichier transmis au promoteur conserve le code de résultat local. Convenez séparément de la conversion éventuelle de ces codes en libellés descriptifs et de la correspondance des codes d’analyse du promoteur.",
         "L’étude doit encore être ouverte lorsque vous enregistrez une exigence.",
         "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."

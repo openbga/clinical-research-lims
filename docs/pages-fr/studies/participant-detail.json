@@ -21,7 +21,7 @@
   "good_to_know": [
     "Les visites antérieures du participant restent rattachées à leur version d’origine après un amendement.",
     "Si le centre devient inactif, le laboratoire conserve l’accès aux dossiers antérieurs. La planification de nouvelles visites et l’accès du centre au portail sont alors suspendus.",
-    "Les nombres de contenants attendus sont définis dans le protocole. La réception est enregistrée séparément."
+    "Les nombres attendus comptent les contenants physiques du plan de chaque visite. Un contenant peut correspondre à plusieurs analyses."
   ],
   "sections": [
     {
@@ -42,6 +42,10 @@
         {
           "label": "Historique",
           "description": "L’historique présente jusqu’à 20 événements récents dans l’ordre chronologique. Chaque entrée indique l’action, la personne qui l’a effectuée, la date et l’heure ainsi que le motif, le cas échéant."
+        },
+        {
+          "label": "Contenants attendus",
+          "description": "Compte chaque contenant physique du plan publié d’origine une fois, même si plusieurs analyses le partagent. Ouvrez la visite pour voir les contenants et analyses prévus ou suivre la réception."
         }
       ]
     },

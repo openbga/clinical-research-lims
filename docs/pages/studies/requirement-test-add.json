@@ -1,0 +1,89 @@
+{
+  "id": "studies-requirement-test-add",
+  "routes": [
+    "requirement-test-add"
+  ],
+  "title": "Add test",
+  "purpose": "Add a requested test to an existing container in a planned visit.",
+  "summary": "The additional test shares a specimen type and barcode with the first test. Give it a local code and result format of its own.",
+  "tasks": [
+    {
+      "title": "Check the container",
+      "steps": [
+        "Check the planned visit, time point and first test code above the form.",
+        "Check the inherited [[Specimen type]]."
+      ]
+    },
+    {
+      "title": "Save the additional test",
+      "steps": [
+        "Enter [[Test code]] and choose [[Result format]].",
+        "Enter [[Unit]] for Numeric or [[Allowed codes]] for Coded. Leave both empty for Qualitative.",
+        "Enter a [[Reason]] and select [[Add test]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The container count stays the same. Use [[Add requirement]] on the planned visit when you need a separate container.",
+    "A test code must be unique for this visit and time point, even across containers. A difference in capitalization is insufficient.",
+    "Visits already scheduled keep their original containers and test requests."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Specimen type",
+          "description": "Read-only. Change it on the first test to update every test on the container."
+        },
+        {
+          "label": "Test code",
+          "description": "Required. Up to 40 characters. Start with a letter or digit. Use only letters, digits, periods, hyphens, slashes or underscores. Use a distinct local code if the sponsor mapping must differ."
+        },
+        {
+          "label": "Result format",
+          "description": "Required. Numeric is the default and requires a unit. Qualitative accepts a short single-line observation. Coded requires an exact match to an allowed code when results are entered or imported."
+        },
+        {
+          "label": "Unit",
+          "description": "Required only for Numeric, up to 30 characters. Enter a single line of reporting text without control characters or an initial =, +, - or @. Leave it blank for other formats."
+        },
+        {
+          "label": "Allowed codes",
+          "description": "Required only for Coded. Enter 1 to 100 codes, one per line, in selection order. Use the rules for Test code. Keep leading zeros. Blank lines and codes that differ only in case are invalid."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. The change history records the reason, account and time. Leave out identifying details."
+        },
+        {
+          "label": "Add test",
+          "description": "Adds the test to the first test’s container. The protocol shows a new test row under the same container code and records the addition in History."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can change an open draft. Administrators can manage drafts in any open study. Published versions are read-only.",
+        "Cancel, or Escape in the dialog, leaves the form without saving. After a field error, the dialog keeps your entries and focuses the first invalid control. When the draft has changed, reopen the protocol and review the current visit before trying again.",
+        "If a study lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and confirm Discard changes if asked."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/actions.py",
+    "studies/forms.py",
+    "studies/models.py",
+    "studies/protocols.py",
+    "studies/permissions.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/form.html",
+    "studies/templates/studies/locked_form.html",
+    "studies/templates/studies/protocol_detail.html",
+    "studies/tests/test_protocol_grouping_views.py",
+    "e2e/test_protocol_grouping.py"
+  ]
+}

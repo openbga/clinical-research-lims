@@ -18,7 +18,7 @@
       "title": "Prepare the revised schedule",
       "steps": [
         "Explain why this amendment is needed in [[Reason]] and select [[Start amendment]].",
-        "Check the copied visits and requirements, then edit the draft."
+        "Check the copied visits, the tests on each container and their formats, then edit the draft."
       ]
     }
   ],
@@ -46,7 +46,7 @@
         },
         {
           "label": "Start amendment",
-          "description": "Copies all planned visits and requirements, including each test’s result format, unit or ordered code list. Existing visits keep the original requirements. Publish the new version separately when ready."
+          "description": "Copies planned visits, with their tests grouped by container, and each test’s format, unit or ordered code list. Existing visits retain their original assignments. Publish the new version separately when ready."
         }
       ]
     },
@@ -75,6 +75,7 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "studies/masking.py",
-    "studies/templates/studies/protocol_detail.html"
+    "studies/templates/studies/protocol_detail.html",
+    "studies/tests/test_protocol_grouping.py"
   ]
 }

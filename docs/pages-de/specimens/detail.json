@@ -23,12 +23,19 @@
         "Lesen Sie unter [[Aufbewahrung]] die Bewegungen in zeitlicher Reihenfolge und prüfen Sie den Eintrag [[Zuletzt erfasster Standort]].",
         "Folgen Sie beim Aliquot dem Eintrag [[Ursprungsprobe]] oder öffnen Sie bei der Ursprungsprobe den Barcode eines Aliquots."
       ]
+    },
+    {
+      "title": "Testauftrag öffnen",
+      "steps": [
+        "Wählen Sie bei einem Behälter mit einem Test [[Laborergebnis]].",
+        "Wählen Sie bei einem gemeinsamen Behälter unter [[Laborergebnisse]] den passenden Barcode und Test."
+      ]
     }
   ],
   "good_to_know": [
     "Ein fehlender Behälter kann noch als eingegangen erfasst werden, solange die entsprechende Rückfrage offen ist.",
     "Die Prüfung des Entnahmezeitpunkts hebt keine Sperre wegen mangelnder Eignung auf.",
-    "Nur für angenommene Primärproben können Aliquote oder Laborergebnisse erfasst werden.",
+    "Eine angenommene Primärprobe kann mehrere Testaufträge mit einem Barcode haben. Probenverbleib und Eingangsstatus gelten für den ganzen Behälter.",
     "Das Prüfzentrum erhält standardisierte Rückfragen. Interne Feststellungen und Lösungen bleiben beim Laborpersonal."
   ],
   "sections": [
@@ -40,8 +47,8 @@
           "description": "Prüfen Sie Status, Probenart, Studie, Teilnahmecode und Visite. Für einen nicht versandten Behälter steht statt des Barcodes eine Zeilennummer. Über „Proben“ in der Navigation gelangen Sie zurück zur Arbeitsliste."
         },
         {
-          "label": "Barcode und Test",
-          "description": "Die ursprüngliche Kennung und der geplante Testcode. Zusätzlichen Eingängen und Aliquoten ist kein geplanter Test zugeordnet."
+          "label": "Barcode und Tests",
+          "description": "Barcode kennzeichnet den physischen Behälter. Tests listet alle geplanten Codes auf, den ersten Test zuerst, wenn keine Auftragslinks verfügbar sind oder es nur einen Test gibt. Zusätzliche Eingänge und Aliquote haben keine geplanten Tests."
         },
         {
           "label": "Prüfzentrum und Protokollversion",
@@ -73,8 +80,8 @@
           "description": "Erfassen Sie ein separat gekennzeichnetes Aliquot einer angenommenen Primärprobe. Es hat keinen eigenen geplanten Test."
         },
         {
-          "label": "Laborergebnis",
-          "description": "Mitarbeitende mit den Rollen Analyse, Prüfung, Laboraufsicht oder Administration können die Ergebnisseite einer angenommenen Primärprobe ohne offene Rückfragen öffnen. Bei einem geschützten Test bleibt der Status auf der Ergebnisseite sichtbar. Wert und Verlauf erfordern eine gültige persönliche Zugriffsfreigabe."
+          "label": "Laborergebnis und Laborergebnisse",
+          "description": "Laboranalysten, Prüfpersonal und Laboraufsicht mit Studienzugriff sowie Administratoren können Testaufträge einer angenommenen Primärprobe ohne offene Abweichung öffnen. Bei einem Test gibt es die Schaltfläche Laborergebnis. Laborergebnisse enthält je Test im gemeinsamen Behälter einen Link mit Barcode und Testcode, auch bei maskierten oder geschlossenen Aufträgen. Ohne aktuelle persönliche Zugriffsfreigabe ist bei geschützten Aufträgen nur der Status sichtbar. Jeder Test hat einen eigenen Ergebnis- und Entscheidungsverlauf."
         }
       ]
     },
@@ -95,7 +102,7 @@
         },
         {
           "label": "Sperre wegen Entnahmezeitpunkt",
-          "description": "Ein Entnahmedatum außerhalb des Visitenfensters löst für jeden versandten Behälter eine Rückfrage aus. Bei einem eingegangenen Behälter mit dem Status „Sperre wegen Entnahmezeitpunkt“ wählen Sie „Zur Ergebniserfassung annehmen“ oder „Probe ablehnen“ und geben einen Grund an. Die Entscheidung erscheint im Verlauf. Andere Eingangssperren bleiben bestehen."
+          "description": "Ein Datum außerhalb des Zeitfensters öffnet für jeden gesendeten Behälter eine Zeitfenster-Rückfrage. Wählen Sie beim eingegangenen Behälter mit Sperre wegen Entnahmezeitpunkt die Option Zur Ergebniserfassung annehmen oder Probe ablehnen und geben Sie einen Grund an. Die Entscheidung gilt für den ganzen Behälter und wird im Verlauf erfasst. Separate Eingangssperren bleiben bestehen."
         },
         {
           "label": "Gesperrt, Abgelehnt und Ohne Eingang geklärt",

@@ -39,7 +39,7 @@
   ],
   "good_to_know": [
     "Rolle und Studienzugriff bestimmen, welche Einträge erscheinen. Die Administration kann jede Studie im Verzeichnis öffnen. Arbeitslisten für Sponsorübermittlungen erfordern Dateizugriff.",
-    "Die Zahl in der Übersicht entspricht der Zahl in der geöffneten Arbeitsliste.",
+    "Arbeitslisten verwenden dieselben Filter wie die verknüpften Listen. Beim Eingang zählen Behälter. Bei Ergebnissen zählt jeder Testauftrag.",
     "Kundenportalkonten gelangen auf die Startseite des Portals.",
     "Ergebnislisten zählen den Status maskierter Tests mit. Sponsorübermittlungen für Studien mit geschützten Tests erfordern eine wirksame persönliche Zugriffsfreigabe.",
     "Die Arbeitsliste [[Zu prüfende Empfangsbestätigungen]] enthält auch nach einer abschließenden Antwort des Sponsors alle Studien mit noch ungeprüften Auffälligkeiten aus einem Abgleich."
@@ -96,7 +96,7 @@
       "title": "Ihre Arbeitslisten",
       "paragraphs": [
         "Der Abschnitt erscheint, wenn Ihre Rolle mindestens eine Arbeitsliste hat. Jeder Link zeigt die Anzahl der Einträge und öffnet die entsprechend gefilterte Liste. Arbeitslisten mit null Einträgen sind neutral gekennzeichnet und stehen hinter den Listen mit offenen Aufgaben. Sind alle Listen leer, erscheint „Derzeit warten keine Aufgaben auf Sie.“",
-        "Ergebnislisten enthalten den Status maskierter Tests im Rahmen Ihres Studienzugriffs. Die Arbeitsliste kennzeichnet maskierte Tests. Alle Arbeitslisten für Sponsorübermittlungen setzen Zugriff auf vollständige Dateien voraus. Datenmanagement und Laboraufsicht brauchen eine Studienzuweisung. Die Administration kann studienübergreifend arbeiten. Bei geschützten Tests brauchen alle drei Rollen eine wirksame persönliche Zugriffsfreigabe."
+        "Die Ergebnislisten zählen Aufträge im Umfang Ihrer Rolle und Ihres Studienzugriffs und enthalten den Status jedes geschützten Tests. Die Arbeitsliste kennzeichnet die für Sie maskierten Tests. Geschützte Details erfordern eine aktuelle persönliche Zugriffsfreigabe. Die Sponsortransferlisten berücksichtigen den Zugriff auf ganze Dateien. Datenmanagement und Laboraufsicht brauchen eine Studienzuweisung. Administratoren dürfen studienübergreifend arbeiten. Bei geschützten Tests brauchen alle drei Rollen eine wirksame persönliche Zugriffsfreigabe."
       ],
       "items": [
         {
@@ -113,23 +113,23 @@
         },
         {
           "label": "Ergebniserfassung ausstehend",
-          "description": "Proben, für die ein Ergebnis erfasst werden kann und noch keines vorliegt."
+          "description": "Geeignete Testaufträge, für die ein erstes Ergebnis aussteht. Mehrere Aufträge können einen Barcode teilen. Ein ohne Ergebnis geschlossener Auftrag verlässt die Arbeitsliste."
         },
         {
           "label": "Zur Korrektur zurückgegeben",
-          "description": "Proben, deren jüngstes Ergebnis bei der Prüfung zurückgegeben wurde."
+          "description": "Testaufträge, deren aktuelles Ergebnis zur Korrektur zurückgegeben wurde."
         },
         {
           "label": "Qualitätssperren",
-          "description": "Proben mit einer QK-Sperre für das aktuelle Ergebnis."
+          "description": "Testaufträge, deren aktuelles Ergebnis eine QK-Sperre hat."
         },
         {
           "label": "Unabhängige Prüfung ausstehend",
-          "description": "Proben mit einem eingereichten Ergebnis, für das die Prüfentscheidung aussteht. Wer ein Ergebnis erfasst hat, kann es nicht selbst genehmigen."
+          "description": "Testaufträge mit einem eingereichten Ergebnis, das auf eine unabhängige Prüfung wartet. Wer eine Revision für diesen Auftrag erfasst hat, darf sie nicht prüfen."
         },
         {
           "label": "Betroffene Lieferungen",
-          "description": "Studien, in denen die zuletzt gelieferte Revision einer Probe von der aktuell freigegebenen Revision abweicht oder keine freigegebene Revision lieferfähig ist. Prüfen Sie die betroffene Datei und klären Sie das weitere Vorgehen mit dem Sponsor."
+          "description": "Studien, bei denen das zuletzt übermittelte Ergebnis eines Testauftrags von der aktuellen Freigabe abweicht oder keine geeignete Freigabe vorliegt. Der Vergleich verwendet Barcode und Testcode. Prüfen Sie die betroffene Datei und klären Sie das weitere Vorgehen mit dem Sponsor."
         },
         {
           "label": "Transfer einrichten",

@@ -27,7 +27,8 @@
     "The new location must differ from the last one.",
     "The transfer cannot precede the latest movement on this container.",
     "A move does not release a timing or suitability hold.",
-    "An aliquot has its own custody record. Moving its parent does not update the child."
+    "An aliquot has its own custody record. Moving its parent does not update the child.",
+    "A transfer applies to the physical container, including when several tests share its barcode."
   ],
   "sections": [
     {
@@ -75,6 +76,7 @@
     "templates/includes/form_page.html",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

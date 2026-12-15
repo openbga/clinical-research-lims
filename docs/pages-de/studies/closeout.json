@@ -14,7 +14,7 @@
     {
       "title": "Die Laborunterlagen sperren",
       "steps": [
-        "Vergleichen Sie die aktuellen Freigaben und einen etwaigen Hinweis [[Ungenutzter Entwurf]] mit der Studienvereinbarung.",
+        "Prüfen Sie die aktuellen Freigaben, ohne Ergebnis geschlossene Aufträge und ggf. [[Ungenutzter Entwurf]].",
         "Wenn der Status [[Bereit zur Sperrung]] lautet, finden Sie [[Studie sperren]] unter Entscheidung des Labors. Ist nur die Schaltfläche sichtbar, öffnen Sie damit das Formular.",
         "Geben Sie einen [[Grund]] ein und senden Sie das Formular mit [[Studie sperren]] ab. Prüfen Sie die erfasste Entscheidung im [[Verlauf]]."
       ]
@@ -31,9 +31,9 @@
   ],
   "good_to_know": [
     "Nach einer Antwort des Prüfzentrums bleibt die Abweichung offen, bis das Labor entschieden hat. Für geklärte fehlende oder abgelehnte Behälter ist kein Ergebnis erforderlich.",
-    "Der Sponsor muss genau die aktuelle Revision annehmen. Eine später angenommene Neuausgabe kann eine frühere Ablehnung erledigen.",
+    "Für jeden geeigneten Testauftrag ist die Sponsorannahme der aktuellen Freigabe oder ein unabhängiger Abschluss ohne Ergebnis erforderlich. Andere Tests werden separat abgeschlossen.",
     "Auch nach Erfassung einer Rückmeldung zur Datei müssen Sie offene Befunde aus dem Abgleich der Empfangsbestätigung prüfen.",
-    "Ein ungenutzter Protokollentwurf bleibt erhalten. Eine Studie ohne für den Transfer geeignete Ergebnisse braucht keine Datei für den Sponsor.",
+    "Ein ungenutzter Entwurf bleibt gespeichert. Sind alle geeigneten Aufträge ohne Ergebnis geschlossen, stehen keine Ergebniszeilen für den Sponsor aus.",
     "Die Sperre gilt nur für die Laborunterlagen dieser Studie. Studienauswertung und Genehmigungsentscheidungen erfolgen außerhalb dieser Seite."
   ],
   "sections": [
@@ -41,8 +41,8 @@
       "title": "Checkliste zum Studienabschluss",
       "items": [
         {
-          "label": "Studie und aktuelle Freigaben",
-          "description": "Prüfen Sie Studiencode, Titel und Sponsor. Gezählt wird pro für die Ergebniserfassung zugelassener Probe nur die letzte unabhängig freigegebene Revision. Solange eine Korrektur aussteht, zählt die frühere Freigabe nicht mit."
+          "label": "Studie, aktuelle Freigaben und ohne Ergebnis geschlossene Aufträge",
+          "description": "Prüfen Sie Studiencode, Titel und Sponsor. Je geeignetem Testauftrag zählt eine aktuelle unabhängig freigegebene Revision oder ein Abschluss ohne Ergebnis. Bei einer ausstehenden Korrektur entfällt die frühere Revision aus der Freigabezahl. Beide Zahlen enthalten geschützte Tests, ohne Werte oder Abschlussgründe offenzulegen."
         },
         {
           "label": "Prüfpunkt, Offen und Folgemaßnahme",
@@ -50,7 +50,7 @@
         },
         {
           "label": "Abzugleichende Visiten",
-          "description": "Zählt geplante Visiten mit ausstehendem Versand oder Probeneingang, mit fehlender erwarteter Zeile in der Versandliste oder mit einer Sperre. Das gilt auch für Sperren bei zusätzlichen Eingängen. Prüfen Sie Versand und Eingang oder erfassen Sie gegebenenfalls, dass eine Visite versäumt oder abgesagt wurde. Melden Sie eine unvollständige ursprüngliche Versandliste oder eine Sperre ohne Rückfrage der Laboraufsicht. Bei geklärten Auslassungen, bestätigt fehlenden Behältern und abgelehnten Proben ist kein weiterer Probeneingang erforderlich."
+          "description": "Zählt jede geplante Visite einmal, wenn Versand oder Eingang ausstehen, eine erwartete Manifestzeile fehlt oder ein Behälter zurückgestellt ist. Auch zusätzliche Eingänge können eine Visite betreffen. Mehrere Tests können einen Behälter teilen. Prüfen Sie Versand und Eingang oder erfassen Sie eine versäumte oder abgesagte Visite. Melden Sie unvollständige Manifeste und Sperren ohne Rückfrage der Laboraufsicht. Geklärte Auslassungen, bestätigte Fehlbestände und abgelehnte Proben erfordern keinen weiteren Eingang."
         },
         {
           "label": "Offene Abweichungen",
@@ -58,11 +58,11 @@
         },
         {
           "label": "Erfassung ausstehend, QK-Sperre und Zur Korrektur zurückgegeben",
-          "description": "Jede für die Ergebniserfassung zugelassene Probe zählt unter dem Status ihrer neuesten Revision. Analysepersonal oder Laboraufsicht erfassen das erste Ergebnis oder bei einer Sperre oder Rückgabe eine neue Revision. Sperren und Korrekturen brauchen einen Grund."
+          "description": "Zählt jeden geeigneten Testauftrag nach seinem aktuellen Status. Laboranalysten oder die Laboraufsicht erfassen Erstergebnisse und Korrekturen. Eine Sperre oder Korrektur erfordert eine Begründung. Eine befugte unabhängige Prüfperson darf einen Auftrag vor der Erfassung, bei einer QK-Sperre oder nach Rückgabe ohne Ergebnis schließen, sofern es nie eine Freigabe gab. Ein Ergebnis mit bestandener Qualitätskontrolle und ausstehender Prüfung muss zuerst entschieden werden."
         },
         {
           "label": "Prüfung ausstehend",
-          "description": "Eine Person mit der Rolle Prüfung oder Laboraufsicht muss die Revision freigeben oder zurückgeben. Sie darf selbst noch keine Revision des Ergebnisses dieser Probe erfasst haben. Bei einer Korrektur gelten dieselben Prüfungen."
+          "description": "Eine Prüfperson oder die Laboraufsicht kann das Ergebnis freigeben oder zurückgeben, wenn sie für diesen Testauftrag noch nie eine Revision erfasst hat. Bei einer Korrektur gelten dieselben Prüfungen."
         },
         {
           "label": "Vorbereitete Dateien und Dateien ohne Rückmeldung",
@@ -74,7 +74,7 @@
         },
         {
           "label": "Freigaben ohne Annahme",
-          "description": "Zählt aktuelle Freigaben, für die keine vom Sponsor angenommene Transferdatei vorliegt. Dazu zählen auch Freigaben in vorbereiteten Dateien oder Dateien ohne Rückmeldung. Prüfen Sie die Transferspezifikation, übergeben Sie die Datei oder geben Sie sie bei Bedarf erneut aus und erfassen Sie die abschließende Rückmeldung. Die Annahme einer früheren Revision gilt für diese Revision allein."
+          "description": "Zählt aktuelle Freigaben, die der Sponsor noch nicht in einer Datei angenommen hat, auch bei vorbereiteten Dateien oder ausstehender Antwort. Prüfen Sie die Spezifikation, übermitteln Sie die Datei oder reichen Sie sie erneut ein und erfassen Sie die endgültige Antwort. Für andere Tests auf dem Behälter und frühere Revisionen gelten eigene Annahmen. Ein ohne Ergebnis geschlossener Auftrag hat keine anzunehmende Freigabe."
         },
         {
           "label": "Ungenutzter Entwurf",
@@ -111,7 +111,7 @@
         },
         {
           "label": "Verlauf",
-          "description": "Zu jeder Entscheidung sehen Sie Zeitpunkt, verantwortliche Person, Grund und Zahl der Freigaben. Gegebenenfalls stehen hier auch ein ungenutzter Entwurf und bei Wiedereröffnung die Genehmigungsreferenz. Frühere Entscheidungen bleiben unverändert. Ein leerer Verlauf bedeutet, dass noch keine Entscheidung erfasst wurde."
+          "description": "Jede Entscheidung zeigt die ursprüngliche Zahl der Freigaben, Zeitpunkt, Konto, Grund, einen ungenutzten Entwurf und beim Wiederöffnen die Genehmigungsreferenz. Neue Entscheidungen zeigen außerdem die Anzahl der ohne Ergebnis geschlossenen Aufträge, auch bei null. Ältere Einträge behalten die damals erfassten Zahlen. Ein leerer Verlauf zeigt, dass es noch keine Entscheidung gibt."
         }
       ]
     }

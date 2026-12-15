@@ -23,12 +23,19 @@
         "Lea [[Custodia]] en orden de los eventos y compruebe la [[Última ubicación registrada]].",
         "Siga el enlace [[Muestra de origen]] desde la alícuota o abra el código de la alícuota desde la muestra de origen."
       ]
+    },
+    {
+      "title": "Abra una solicitud de prueba",
+      "steps": [
+        "Si el recipiente tiene una sola prueba, seleccione [[Resultado de laboratorio]].",
+        "Si varias pruebas comparten recipiente, elija el código de barras y la prueba que busca en [[Resultados de laboratorio]]."
+      ]
     }
   ],
   "good_to_know": [
     "Puede registrar la recepción de un recipiente faltante mientras su consulta por faltante siga abierta.",
     "La revisión del momento de la toma no levanta una retención por falta de idoneidad.",
-    "Solo una muestra primaria aceptada puede tener una alícuota o un resultado de laboratorio.",
+    "Una muestra primaria aceptada puede tener varias solicitudes con un solo código de barras. La custodia y el estado de recepción se aplican a todo el recipiente.",
     "Las preguntas para el centro usan texto predefinido. Los hallazgos internos y las resoluciones solo son visibles para el personal del laboratorio."
   ],
   "sections": [
@@ -40,8 +47,8 @@
           "description": "Compruebe el estado, el tipo, el estudio, el código del participante y la visita. Si el centro no envió un recipiente, aparece un número de línea en lugar del código de barras. El enlace Muestras en la ruta de navegación vuelve a la lista de trabajo."
         },
         {
-          "label": "Código de barras y Prueba",
-          "description": "El identificador original y el código de la prueba programada. Las llegadas adicionales y las alícuotas carecen de prueba programada."
+          "label": "Código de barras y Pruebas",
+          "description": "Código de barras identifica el recipiente físico. Pruebas muestra todos los códigos programados, empezando por la primera prueba, si no hay enlaces a solicitudes o solo hay una prueba. Las llegadas adicionales y las alícuotas no tienen pruebas programadas."
         },
         {
           "label": "Centro y Versión del protocolo",
@@ -73,8 +80,8 @@
           "description": "Registre una alícuota con código propio vinculada a una muestra primaria aceptada. La alícuota carece de prueba programada propia."
         },
         {
-          "label": "Resultado de laboratorio",
-          "description": "Los analistas, revisores, supervisores del laboratorio y administradores pueden abrir la página de resultados de una muestra primaria aceptada que no tenga consultas abiertas. Si la prueba está protegida, la página del resultado sigue mostrando el estado. Para consultar el valor y el historial, necesita una autorización individual vigente."
+          "label": "Resultado de laboratorio y Resultados de laboratorio",
+          "description": "Los analistas, revisores y supervisores con acceso al estudio, y los administradores, pueden abrir las solicitudes de una muestra primaria aceptada sin discrepancias abiertas. Para una sola prueba, use Resultado de laboratorio. Resultados de laboratorio muestra un enlace por prueba con su código de barras y código de prueba, incluso si está enmascarada o cerrada. Sin autorización nominal vigente, cada solicitud protegida muestra solo su estado. Cada prueba tiene su historial de resultados y decisiones."
         }
       ]
     },
@@ -95,7 +102,7 @@
         },
         {
           "label": "Retenida por el momento de la toma",
-          "description": "Una fecha fuera del intervalo abre una consulta por cada recipiente enviado. Si un recipiente recibido está Retenida por el momento de la toma, elija Aceptar para registrar resultados o Rechazar muestra e indique el motivo. La decisión queda en Historial. Se mantienen las retenciones independientes aplicadas en la recepción."
+          "description": "Una fecha fuera del intervalo abre una consulta por recipiente enviado. Si la muestra recibida figura como Retenida por el momento de la toma, elija Aceptar para registrar resultados o Rechazar muestra e indique un motivo. La decisión se aplica a todo el recipiente y queda en Historial. Las retenciones de recepción independientes siguen vigentes."
         },
         {
           "label": "En retención, Rechazada y Resuelta sin recepción",

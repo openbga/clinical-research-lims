@@ -11,7 +11,7 @@
       "title": "Prepare a declaration",
       "steps": [
         "Check the participant code, scheduled date and [[Site]] against your records.",
-        "Review the [[Protocol version]] and the rows under [[Expected containers]].",
+        "Check the [[Protocol version]] and match the [[Test codes]] under [[Expected containers]] to the containers you plan to send.",
         "Select [[Record dispatch]] to enter the site's declaration."
       ]
     },
@@ -29,7 +29,7 @@
     "[[Manifest recorded]] confirms the declaration. Check [[Received]] on each container for an actual receipt time.",
     "[[Outside window]] compares the collection date with the scheduled window. A later dispatch alone does not trigger a timing query.",
     "After a site reply the laboratory reviews the question. Only the laboratory can resolve it.",
-    "The portal shows codes and dispatch information. Laboratory results and internal notes stay with the laboratory."
+    "The portal shows scheduled codes and container status. Results, request decisions and internal notes stay with laboratory staff."
   ],
   "sections": [
     {
@@ -81,7 +81,7 @@
       "items": [
         {
           "label": "Expected containers",
-          "description": "Before declaration, each row pairs a required test code with a specimen type. If requirements are missing, ask the laboratory to check the visit."
+          "description": "One row per expected physical container. Test codes lists every test scheduled on it, with the first test code first. Contact the laboratory if there are no lines."
         },
         {
           "label": "Record dispatch",
@@ -105,11 +105,11 @@
         },
         {
           "label": "Status",
-          "description": "Awaiting receipt means the site declared a barcode. Not sent means the site confirmed an omission. Missing means the laboratory could not account for a declared item. A received container can be Accepted, On hold or Rejected."
+          "description": "The status applies to the whole container. Awaiting receipt means a barcode was declared. Not sent means the site confirmed an omission. Missing means the laboratory could not account for a declared item. A received container can show Accepted, On hold or Rejected."
         },
         {
-          "label": "Specimen type and Test code",
-          "description": "The recorded type and the required test code. Unexpected indicates an additional arrival without a matching requirement."
+          "label": "Specimen type and Test codes",
+          "description": "The recorded specimen type and scheduled test codes for the line. Unexpected marks an additional arrival with no matching requirement. The list shows the physical container’s status, including when several tests share it."
         },
         {
           "label": "Received",
@@ -158,6 +158,8 @@
     "specimens/services.py",
     "portalresearch/templates/portalresearch/_timing.html",
     "studies/scheduling.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "specimens/templatetags/specimen_ui.py",
+    "e2e/test_grouped_dispatch.py"
   ]
 }

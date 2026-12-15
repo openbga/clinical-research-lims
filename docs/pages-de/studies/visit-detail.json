@@ -28,7 +28,8 @@
   "good_to_know": [
     "Das Zeitfenster gilt einschließlich der angezeigten Daten. Steht dort nur ein Datum, sind davor und danach keine zusätzlichen Tage vorgesehen.",
     "Bei versäumten oder abgesagten Visiten bleiben die ursprünglich erwarteten Behälter und der Verlauf erhalten. Der Versand ist gesperrt.",
-    "Sobald eine Versandliste oder ein anderer Vorgang zu Proben vorliegt, ist der Visitenstatus unveränderlich."
+    "Sobald eine Versandliste oder ein anderer Vorgang zu Proben vorliegt, ist der Visitenstatus unveränderlich.",
+    "Jeder Behälter zählt einmal, auch bei mehreren angeforderten Tests."
   ],
   "sections": [
     {
@@ -44,7 +45,7 @@
         },
         {
           "label": "Erwartete Behälter",
-          "description": "Eine Zeile pro geplantem Behälter, mit Testcode, Probenart und Ergebnisformat. Numerische Ergebnisse zeigen die Einheit. Qualitative Ergebnisse verwenden einen kurzen Text. Öffnen Sie bei Kodiert die Protokollversion, um die zulässigen Codes zu prüfen. Die Visite behält bei einer Protokolländerung ihren ursprünglichen Plan."
+          "description": "Eine Zeile je geplantem Behälter. Behälter zeigt seinen ersten Testcode. Die Probenart gilt für alle Tests der Zeile. Angeforderte Tests und Ergebnisformate listet Testcodes, Formate und numerische Einheiten auf. Die zulässigen Codes eines kodierten Tests stehen in der verknüpften Protokollversion. Bei einer Protokolländerung bleibt die ursprüngliche Zuordnung der Tests für diese Visite bestehen."
         },
         {
           "label": "Proben abgleichen",

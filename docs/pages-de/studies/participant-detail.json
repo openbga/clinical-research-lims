@@ -21,7 +21,7 @@
   "good_to_know": [
     "Frühere Visiten bleiben bei einer Protokolländerung unverändert.",
     "Bei einem inaktiven Prüfzentrum bleiben frühere Datensätze für das Personal verfügbar. Die Planung neuer Visiten und der Portalzugriff sind ausgesetzt.",
-    "Die Anzahl der erwarteten Behälter stammt aus dem Protokoll. Tatsächliche Eingänge stehen im Probenabgleich."
+    "Die erwartete Anzahl stammt aus dem Plan der Visite und zählt physische Behälter. Ein Behälter kann mehrere Tests haben."
   ],
   "sections": [
     {
@@ -42,6 +42,10 @@
         {
           "label": "Verlauf",
           "description": "Zeigt bis zu 20 der jüngsten Ereignisse in zeitlicher Reihenfolge. Jeder Eintrag nennt die Aktion, die verantwortliche Person, den Zeitpunkt und gegebenenfalls den erfassten Grund."
+        },
+        {
+          "label": "Erwartete Behälter",
+          "description": "Zählt jeden physischen Behälter des ursprünglich veröffentlichten Plans einmal, auch wenn mehrere Tests darauf entfallen. Öffnen Sie die Visite für die geplanten Behälter und Tests oder den Eingangsstand."
         }
       ]
     },

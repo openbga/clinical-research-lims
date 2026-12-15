@@ -12,7 +12,7 @@
       "steps": [
         "Check the visit and enter [[Manifest reference]].",
         "Enter [[Collection time]] if known, then check [[Dispatch time]].",
-        "Enter each barcode as printed beside the corresponding type and test.",
+        "Enter one barcode for each physical container. The field lists all its scheduled test codes.",
         "Check every line, then select [[Record dispatch]]."
       ]
     },
@@ -28,7 +28,7 @@
   "good_to_know": [
     "All entered times are in laboratory local time. Leave an unknown collection time blank.",
     "One recorded declaration covers this visit. You cannot replace or edit it after saving.",
-    "An omitted container opens a question for the site. It cannot be recorded as a receipt later.",
+    "An omitted container opens one question for the site and cannot be recorded as a receipt later, even if several tests share it.",
     "A collection date outside the visit window opens a separate question on each sent container."
   ],
   "sections": [
@@ -48,19 +48,20 @@
           "description": "Required. This defaults to the current laboratory time. Enter the actual dispatch time, never a future time. If nothing was sent, enter the time the site recorded the omission."
         },
         {
-          "label": "Barcode for each type and test",
-          "description": "Use a unique barcode up to 80 characters. Start with a letter or digit. Use only A to Z, a to z, digits, dot, underscore, colon, slash, plus or hyphen. A difference in case alone does not make a barcode unique."
+          "label": "Barcode for each container",
+          "description": "The field label includes the specimen type and all tests on that container, with the first test first. Enter the barcode exactly as printed, up to 80 characters starting with a letter or digit. Use only A to Z, a to z, digits, dot, underscore, colon, slash, plus or hyphen. Barcodes must be unique regardless of case."
         },
         {
-          "label": "Omission confirmation",
-          "description": "Leave a barcode empty only if the site omitted that item. Check the confirmation when any line is blank, including when nothing was sent. Missing fields and repeated barcodes prevent saving."
+          "label": "I confirm that each blank barcode means the site did not send that container.",
+          "description": "If you leave a barcode blank, confirm the omission using the checkbox below the barcode fields. A blank confirmed line opens one discrepancy about that container, even if several tests were requested."
         }
       ]
     },
     {
       "title": "What happens when you save",
       "paragraphs": [
-        "A scheduled visit with a published schedule can receive one manifest from the site or receiving staff. A declared barcode starts a custody record in transit. Omissions remain separate protocol lines. A collection outside the visit window requires a timing review for each sent item before result entry. Review a changed visit again if a dispatch was already saved."
+        "A scheduled visit with a published schedule can receive one manifest from the site or receiving staff. A declared barcode starts a custody record in transit. Omissions remain separate protocol lines. A collection outside the visit window requires a timing review for each sent item before result entry. Review a changed visit again if a dispatch was already saved.",
+        "Use Tab to reach the next barcode field. After a field error in the dialog, entries stay in place and focus returns to the first invalid field. If the list of fields is outdated, reload the visit and review the requirements before trying again."
       ]
     },
     {
@@ -89,6 +90,8 @@
     "templates/includes/form_page.html",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py",
+    "e2e/test_grouped_dispatch.py"
   ]
 }

@@ -8,7 +8,7 @@
       "steps": [
         "Compruebe [[Estudio]], [[Participante]], [[Centro]] y [[Programada]] con los registros del centro.",
         "Indique la [[Referencia del manifiesto]] y, si la conoce, la [[Hora de toma de muestra]]. Compruebe la [[Hora de envío]]. Use la zona horaria del [[Intervalo planificado]].",
-        "Introduzca cada código tal como está impreso en el campo del tipo de muestra y código de prueba correspondientes.",
+        "Introduzca un código de barras por recipiente físico. El campo muestra todos sus códigos de prueba programados.",
         "Revise todos los datos y seleccione [[Registrar envío]]."
       ]
     },
@@ -74,11 +74,11 @@
       "items": [
         {
           "label": "Código de barras",
-          "description": "Cada campo indica el tipo de muestra y el código de prueba requeridos. Introduzca hasta 80 caracteres, empezando por una letra de A a Z o de a a z, o un dígito. Se permiten mayúsculas y minúsculas de ese alfabeto, dígitos, punto, guion bajo, dos puntos, barra, signo más y guion. Respete las mayúsculas y minúsculas originales. Cambiarlas no basta para que un código sea único."
+          "description": "Cada campo corresponde a un recipiente e indica su tipo y los códigos de todas sus pruebas, con la primera al inicio. Introduzca el código tal como está impreso. Use hasta 80 caracteres y empiece con una letra o cifra. Se admiten letras A a Z y a a z, cifras, punto, guion bajo, dos puntos, barra, signo más y guion. El código debe ser único aunque cambie el uso de mayúsculas."
         },
         {
-          "label": "Confirmación de códigos de barras en blanco",
-          "description": "Un campo en blanco declara que el recipiente no se envió. Si algún campo está en blanco, marque la casilla para confirmar todas las omisiones. Puede dejar todos los códigos en blanco si confirma. Cada línea omitida abre su propia consulta del laboratorio."
+          "label": "Confirmo que cada código de barras en blanco corresponde a un recipiente que el centro no envió.",
+          "description": "Si deja un código de barras vacío, confirme la omisión con la casilla debajo de los campos. Cada línea vacía confirmada abre una discrepancia sobre ese recipiente, aunque se hayan solicitado varias pruebas."
         },
         {
           "label": "Registrar envío",
@@ -90,8 +90,9 @@
         }
       ],
       "paragraphs": [
-        "Un código de barras repetido o una omisión sin confirmar impiden guardar toda la declaración. Corrija los errores antes de volver a intentarlo. Si la visita cambió mientras el formulario estaba abierto, vuelva a cargarla para comprobar los requisitos vigentes o el manifiesto existente. Si la visita ya no está disponible, comuníquese con el laboratorio.",
-        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra los valores no vacíos que el formulario puede mostrar. Si no hay ninguno, vuelve al registro. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+        "Un código de barras repetido o una omisión sin confirmar impiden guardar toda la declaración. Si ya se guardó un manifiesto, ábralo desde la visita. Si la visita dejó de estar disponible, contacte con el laboratorio.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra los valores no vacíos que el formulario puede mostrar. Si no hay ninguno, vuelve al registro. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios.",
+        "Use Tab para pasar al siguiente código de barras. Si hay un error de campo en el cuadro de diálogo, se conservan los datos y el foco vuelve al primer campo no válido. Si la lista de campos está desactualizada, vuelva a cargar la visita y compruebe los requisitos antes de intentarlo de nuevo."
       ]
     }
   ]

@@ -96,7 +96,7 @@
         },
         {
           "label": "Received",
-          "description": "Number of planned containers physically received out of the number expected. A held or rejected container still counts as received. The second line shows only accepted containers. Missed and cancelled visits show the original plan. Sorting uses the number received."
+          "description": "Physical containers received out of the number expected. Several tests on one container count once. A held or rejected container still counts as received. The second line counts accepted containers only. Missed and cancelled visits show the original plan. Sorting uses the number received."
         },
         {
           "label": "Open discrepancies",
@@ -127,6 +127,7 @@
     "specimens/models.py",
     "studies/selectors.py",
     "studies/tests/test_progress.py",
-    "studies/tests/test_seed.py"
+    "studies/tests/test_seed.py",
+    "studies/tests/test_container_groups.py"
   ]
 }

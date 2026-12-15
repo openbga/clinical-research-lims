@@ -50,7 +50,7 @@
       "items": [
         {
           "label": "Finding and Site reply",
-          "description": "Confirm the affected item and read the internal finding. A reply is shown if the site has submitted one. You can close a question without an assignment or reply."
+          "description": "Check the barcode or line number, specimen type and all scheduled test codes shown above the form. Read the finding and any site reply. The decision applies to this discrepancy on the whole container. You can close a question without an assignment or reply."
         },
         {
           "label": "Timing decision",
@@ -109,6 +109,7 @@
     "templates/includes/form_page.html",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

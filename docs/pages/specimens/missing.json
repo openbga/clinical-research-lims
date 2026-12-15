@@ -37,7 +37,7 @@
         },
         {
           "label": "Mark missing",
-          "description": "Preserves the dispatch, changes the status to Missing and opens a question for the site. The account and time are recorded. Any collection timing question remains separate."
+          "description": "Preserves the dispatch, marks the whole container Missing and opens one question for the site, even if several tests share it. All scheduled codes appear above the form. The account and time are recorded. Any timing question remains separate."
         },
         {
           "label": "Later action",
@@ -71,6 +71,7 @@
     "templates/includes/form_page.html",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

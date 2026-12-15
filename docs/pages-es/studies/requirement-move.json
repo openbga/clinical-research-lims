@@ -1,0 +1,58 @@
+{
+  "title": "Mover prueba",
+  "purpose": "Mueva una prueba solicitada a otro recipiente en la misma visita prevista.",
+  "summary": "Elija otro recipiente del mismo tipo de muestra o asigne uno propio a una prueba adicional. La prueba conserva su código y formato de resultado.",
+  "tasks": [
+    {
+      "title": "Comparta otro recipiente",
+      "steps": [
+        "Compruebe la visita, el punto temporal y la prueba indicada en el formulario.",
+        "En [[Recipiente de destino]], elija el código de la primera prueba del recipiente que desea usar.",
+        "Indique un [[Motivo]] y seleccione [[Mover prueba]]."
+      ]
+    },
+    {
+      "title": "Asigne un recipiente propio a una prueba",
+      "steps": [
+        "Para una prueba adicional, elija [[Recipiente separado]] en [[Recipiente de destino]].",
+        "Indique un [[Motivo]] y seleccione [[Mover prueba]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Mueva o quite todas las pruebas adicionales antes de mover la primera prueba de un recipiente.",
+    "Dar un recipiente propio a una prueba agrupada suma uno al total previsto. Mover a otro recipiente una prueba que estaba sola resta uno.",
+    "El nuevo recipiente queda en el historial del borrador. Las visitas ya programadas conservan la asignación publicada de pruebas a recipientes."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Recipiente de destino",
+          "description": "Obligatorio. Seleccionar un recipiente es la opción inicial. La lista muestra los demás recipientes del mismo tipo de muestra de esta visita prevista, con el código de su primera prueba y su tipo. Si un destino no está disponible, vuelva a abrir el borrador y elija otro."
+        },
+        {
+          "label": "Recipiente separado",
+          "description": "Disponible solo si la prueba comparte recipiente. La prueba movida pasa a ser la primera de su propio recipiente previsto."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. El historial conserva el motivo, la cuenta y la hora. Omita los datos identificativos."
+        },
+        {
+          "label": "Mover prueba",
+          "description": "Cambia el recipiente de esta prueba y registra el código anterior y el nuevo. Un traslado entre dos grupos de pruebas mantiene el número de recipientes previstos."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "El responsable del estudio y el supervisor del laboratorio asignados pueden cambiar un borrador abierto. Los administradores pueden gestionar borradores de cualquier estudio abierto. Las versiones publicadas son de solo lectura.",
+        "Cancelar, o Esc en el cuadro de diálogo, cierra el formulario sin guardar. Si hay un error, el cuadro conserva los datos y coloca el foco en el primer campo no válido. Si cambió el borrador, vuelva a abrir el protocolo y revise la visita antes de intentarlo de nuevo.",
+        "Si el bloqueo del estudio impide guardar y usted conserva el acceso, Texto enviado muestra sus datos como referencia. Elija Cancelar y confirme Descartar cambios si se solicita."
+      ]
+    }
+  ]
+}

@@ -41,7 +41,7 @@
       "items": [
         {
           "label": "Barcode",
-          "description": "Select the link to go to this question on the specimen record. A line number indicates an omission. A partial search matches a barcode or study code regardless of case."
+          "description": "Select the barcode or omission line to open that question. The codes below it list every test scheduled on the container. Each row is one discrepancy on the physical container, even when it serves several tests. A partial search matches a barcode or study code regardless of case."
         },
         {
           "label": "State",
@@ -97,6 +97,8 @@
     "core/grids.py",
     "core/lists.py",
     "templates/includes/grid_toolbar.html",
-    "studies/forms.py"
+    "studies/forms.py",
+    "specimens/templatetags/specimen_ui.py",
+    "specimens/tests/test_grouped_containers.py"
   ]
 }

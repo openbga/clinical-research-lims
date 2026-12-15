@@ -7,7 +7,7 @@
       "title": "Préparer une déclaration",
       "steps": [
         "Vérifiez le code du participant, la date prévue et le [[Centre]] d’après vos dossiers.",
-        "Vérifiez la [[Version du protocole]] et les lignes sous [[Contenants attendus]].",
+        "Vérifiez la [[Version du protocole]] et comparez les [[Codes d’analyse]] des [[Contenants attendus]] aux contenants à expédier.",
         "Sélectionnez [[Enregistrer l’expédition]] pour saisir la déclaration du centre."
       ]
     },
@@ -25,7 +25,7 @@
     "[[Manifeste enregistré]] confirme la déclaration. Pour connaître l’heure réelle de réception d’un contenant, consultez la colonne [[Reçu]].",
     "[[Hors de la période]] concerne la date du prélèvement. Une expédition ultérieure ne déclenche pas à elle seule une demande sur le moment du prélèvement.",
     "Après la réponse du centre, le laboratoire vérifie la demande. Seul le laboratoire peut la résoudre.",
-    "Le portail affiche des codes et des informations d’expédition. Les résultats et les notes internes restent au laboratoire."
+    "Le portail affiche les codes prévus et le statut des contenants. Les résultats, les décisions sur les demandes et les notes internes restent au laboratoire."
   ],
   "sections": [
     {
@@ -77,7 +77,7 @@
       "items": [
         {
           "label": "Contenants attendus",
-          "description": "Avant la déclaration, chaque ligne associe un code d’analyse prévu à un type d’échantillon. S’il manque des exigences, demandez au laboratoire de vérifier la visite."
+          "description": "Une ligne par contenant physique attendu. Codes d’analyse affiche toutes les analyses prévues sur le contenant, en commençant par le code de la première. Contactez le laboratoire s’il n’y a aucune ligne."
         },
         {
           "label": "Enregistrer l’expédition",
@@ -101,11 +101,11 @@
         },
         {
           "label": "Statut",
-          "description": "En attente de réception signifie que le centre a déclaré un code-barres. Non expédié signifie qu’il a confirmé une omission. Manquant indique que le laboratoire n’a pas retrouvé le contenant déclaré. Après sa réception, un contenant peut être Accepté, Bloqué ou Rejeté."
+          "description": "Le statut vaut pour le contenant entier. En attente de réception signifie qu’un code-barres a été déclaré. Non expédié indique une omission confirmée. Manquant signifie que le laboratoire n’a pas retrouvé un contenant déclaré. Un contenant reçu peut porter le statut Accepté, Bloqué ou Rejeté."
         },
         {
-          "label": "Type d’échantillon et Code d’analyse",
-          "description": "Type enregistré et code de l’analyse prévue. Imprévu signale une arrivée supplémentaire qui ne correspond à aucune exigence."
+          "label": "Type d’échantillon et Codes d’analyse",
+          "description": "Le type d’échantillon enregistré et les codes prévus de la ligne. Imprévu signale une arrivée supplémentaire sans exigence correspondante. La liste affiche le statut du contenant physique, y compris s’il est partagé par plusieurs analyses."
         },
         {
           "label": "Reçu",

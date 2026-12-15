@@ -8,7 +8,7 @@
       "steps": [
         "Compruebe la visita e introduzca la [[Referencia del manifiesto]].",
         "Si conoce la [[Hora de toma de muestra]], introdúzcala. Compruebe la [[Hora de envío]].",
-        "Introduzca cada código de barras tal como está impreso, junto al tipo y la prueba que le correspondan.",
+        "Introduzca un código de barras por recipiente físico. El campo muestra todos sus códigos de prueba programados.",
         "Revise cada línea y seleccione [[Registrar envío]]."
       ]
     },
@@ -24,7 +24,7 @@
   "good_to_know": [
     "Introduzca las horas en la zona horaria del laboratorio. Si desconoce la hora de toma, deje el campo en blanco.",
     "Cada visita admite una sola declaración. Una vez guardada, no se puede editar ni sustituir.",
-    "Cada recipiente omitido abre una consulta para el centro. Esa línea no admite una recepción posterior.",
+    "Un recipiente omitido abre una consulta para el centro y no puede recibirse después, aunque varias pruebas lo compartan.",
     "Una fecha de toma fuera del intervalo de la visita abre una consulta por cada recipiente enviado."
   ],
   "sections": [
@@ -44,19 +44,20 @@
           "description": "Obligatoria. El valor inicial es la hora actual del laboratorio. Introduzca la hora real del envío, que no puede estar en el futuro. Si no se envió ningún recipiente, indique la hora en que el centro registró la omisión."
         },
         {
-          "label": "Código de barras para cada tipo y prueba",
-          "description": "Use un código de barras único de hasta 80 caracteres. Empiece por una letra o un dígito. Use solo letras de A a Z y de a a z, dígitos, punto, guion bajo, dos puntos, barra, signo más o guion. Cambiar solo las mayúsculas o minúsculas no basta para que un código sea único."
+          "label": "Código de barras por recipiente",
+          "description": "La etiqueta del campo incluye el tipo de muestra y todas las pruebas del recipiente, con la primera al inicio. Introduzca el código de barras exactamente como está impreso, con hasta 80 caracteres y una letra o cifra al comienzo. Use solo letras de A a Z o de a a z, cifras, punto, guion bajo, dos puntos, barra, signo más o guion. Cada código debe ser único aunque cambien las mayúsculas."
         },
         {
-          "label": "Confirmación de recipientes no enviados",
-          "description": "Deje un código de barras en blanco solo si el centro omitió ese recipiente. Marque la confirmación si alguna línea queda en blanco, incluso si no se envió nada. Los campos obligatorios vacíos y los códigos de barras repetidos impiden guardar."
+          "label": "Confirmo que cada código de barras en blanco corresponde a un recipiente que el centro no envió.",
+          "description": "Si deja un código de barras vacío, confirme la omisión con la casilla debajo de los campos. Cada línea vacía confirmada abre una discrepancia sobre ese recipiente, aunque se hayan solicitado varias pruebas."
         }
       ]
     },
     {
       "title": "Al guardar",
       "paragraphs": [
-        "El centro o el personal de recepción pueden registrar un solo manifiesto para una visita programada con calendario publicado. Cada código declarado inicia un registro de custodia en tránsito. Las omisiones conservan su propia línea del protocolo. Si la toma fue fuera del intervalo de la visita, revise el momento de la toma de cada recipiente enviado antes de registrar resultados. Si ya se guardó un envío, vuelva a revisar la visita actualizada."
+        "El centro o el personal de recepción pueden registrar un solo manifiesto para una visita programada con calendario publicado. Cada código declarado inicia un registro de custodia en tránsito. Las omisiones conservan su propia línea del protocolo. Si la toma fue fuera del intervalo de la visita, revise el momento de la toma de cada recipiente enviado antes de registrar resultados. Si ya se guardó un envío, vuelva a revisar la visita actualizada.",
+        "Use Tab para pasar al siguiente código de barras. Si hay un error de campo en el cuadro de diálogo, se conservan los datos y el foco vuelve al primer campo no válido. Si la lista de campos está desactualizada, vuelva a cargar la visita y compruebe los requisitos antes de intentarlo de nuevo."
       ]
     },
     {

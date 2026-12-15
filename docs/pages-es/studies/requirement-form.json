@@ -1,6 +1,6 @@
 {
   "title": "Añadir o editar requisito",
-  "purpose": "Especifique un recipiente previsto, su prueba y el formato del resultado.",
+  "purpose": "Cree un recipiente previsto separado o edite una prueba en el borrador.",
   "summary": "Indique el tipo de muestra, la prueba y el formato del resultado para una visita y un punto temporal. Cada código de prueba puede aparecer una sola vez aquí.",
   "tasks": [
     {
@@ -21,7 +21,7 @@
     }
   ],
   "good_to_know": [
-    "El número de filas de requisitos determina cuántos recipientes se esperan.",
+    "Añadir requisito crea un recipiente separado aunque otro sea del mismo tipo. Use Añadir prueba en la primera prueba para compartir recipiente.",
     "Un código de prueba puede repetirse en otras visitas. Las correspondencias del patrocinador se aplican a todas las versiones. Use códigos locales distintos si el patrocinador exige códigos diferentes.",
     "Los cambios de un borrador conservan intactas las visitas ya programadas y las recepciones.",
     "Acuerde con el patrocinador qué significa cada código. El archivo para el patrocinador conserva el código exacto del resultado, incluidos los ceros iniciales."
@@ -32,11 +32,11 @@
       "items": [
         {
           "label": "Tipo de muestra",
-          "description": "Obligatorio, hasta 80 caracteres. Use el tipo indicado en el calendario del estudio."
+          "description": "Obligatorio, hasta 80 caracteres. Una prueba adicional hereda el tipo de muestra de la primera y lo muestra en solo lectura. Si cambia el tipo en la primera prueba, se actualizan todas las del recipiente."
         },
         {
           "label": "Código de prueba",
-          "description": "Obligatorio y único dentro de la visita planificada y el punto temporal. Identifica el requisito durante la conciliación."
+          "description": "Obligatorio y único dentro de la visita y el punto temporal previstos, incluso en otros recipientes. El código de la primera prueba identifica su recipiente. Para cambiar una prueba de recipiente, use Mover prueba."
         },
         {
           "label": "Formato del código",
@@ -72,7 +72,7 @@
       "title": "Acceso y guardado",
       "paragraphs": [
         "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
-        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos señalados y vuelva a intentarlo. Tras un error en el cuadro de diálogo, el foco vuelve al primer campo no válido si se identifica uno.",
         "Cada visita programada conserva el formato y la lista de códigos de su versión publicada. El archivo para el patrocinador conserva el código local del resultado. Acuerde cualquier conversión a términos descriptivos por separado de la correspondencia de códigos de prueba del patrocinador.",
         "El estudio debe seguir abierto para poder guardar un requisito.",
         "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."

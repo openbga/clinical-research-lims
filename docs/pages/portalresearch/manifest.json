@@ -12,7 +12,7 @@
       "steps": [
         "Match the study and participant codes with [[Site]] and [[Scheduled]].",
         "Check [[Manifest reference]] and [[Dispatch time]].",
-        "Review each [[Declared barcode]] or [[Not sent]] entry against the site record."
+        "Compare [[Test codes]] for each line with [[Declared barcode]] or [[Not sent]]."
       ]
     },
     {
@@ -82,8 +82,8 @@
       "title": "Declared containers",
       "items": [
         {
-          "label": "Test code and Specimen type",
-          "description": "Each row represents one requirement on the visit's schedule. The count includes omissions. Contact the laboratory if there are no lines."
+          "label": "Test codes and Specimen type",
+          "description": "One row per expected physical container. Test codes lists every test scheduled on it, with the first test code first. Contact the laboratory if there are no lines. The total includes omitted containers."
         },
         {
           "label": "Declared barcode",
@@ -109,6 +109,8 @@
     "portalresearch/templates/portalresearch/_timing.html",
     "studies/models.py",
     "studies/scheduling.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "specimens/templatetags/specimen_ui.py",
+    "e2e/test_grouped_dispatch.py"
   ]
 }

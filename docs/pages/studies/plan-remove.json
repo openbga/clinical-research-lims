@@ -11,7 +11,7 @@
       "title": "Check the visit",
       "steps": [
         "Verify the study, version and time point in the form.",
-        "If the visit still has requirements, return to the draft and remove each requirement first."
+        "If the visit still has requirements, return to the draft and remove the additional tests from each container before its first test."
       ]
     },
     {
@@ -66,6 +66,7 @@
     "studies/tests/test_protocols.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/tests/test_protocol_grouping.py"
   ]
 }

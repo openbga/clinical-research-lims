@@ -1,6 +1,6 @@
 {
   "title": "Probenanforderung hinzufügen oder bearbeiten",
-  "purpose": "Legen Sie einen erwarteten Behälter, seinen Test und das Ergebnisformat fest.",
+  "purpose": "Legen Sie im Entwurf einen separaten Behälter an oder bearbeiten Sie einen Test.",
   "summary": "Legen Sie Probenart, Test und Ergebnisformat für eine Visite und einen Zeitpunkt fest. Jeder Testcode kann hier einmal vorkommen.",
   "tasks": [
     {
@@ -21,7 +21,7 @@
     }
   ],
   "good_to_know": [
-    "Die Anzahl der Probenanforderungen bestimmt die Anzahl der erwarteten Behälter.",
+    "Probenanforderung hinzufügen legt auch bei gleicher Probenart einen separaten Behälter an. Wählen Sie beim ersten Test Test hinzufügen, um den Behälter zu teilen.",
     "Ein Testcode kann bei anderen Visiten erneut vorkommen. Die Zuordnung zu Sponsorcodes gilt versionsübergreifend. Erfordert der Sponsor unterschiedliche Codes, verwenden Sie verschiedene lokale Codes.",
     "Änderungen am Entwurf lassen bereits geplante Visiten und erfasste Probeneingänge unverändert.",
     "Vereinbaren Sie die Bedeutung der Codes mit dem Sponsor. Die Datei für den Sponsor enthält den exakten Ergebniscode einschließlich führender Nullen."
@@ -32,11 +32,11 @@
       "items": [
         {
           "label": "Probenart",
-          "description": "Pflichtfeld mit bis zu 80 Zeichen. Verwenden Sie die Probenart aus dem Visitenplan der Studie."
+          "description": "Pflichtfeld, bis zu 80 Zeichen. Ein zusätzlicher Test übernimmt die Probenart des ersten Tests. Das Feld ist dann schreibgeschützt. Eine Änderung beim ersten Test gilt für alle Tests des Behälters."
         },
         {
           "label": "Testcode",
-          "description": "Pflichtfeld. Der Code muss bei der geplanten Visite zu diesem Zeitpunkt eindeutig sein. Er bezeichnet die Anforderung für den Probenabgleich."
+          "description": "Pflichtfeld und innerhalb der geplanten Visite und ihres Zeitpunkts eindeutig, auch über mehrere Behälter hinweg. Der erste Testcode kennzeichnet den Behälter. Verwenden Sie zum Ändern der Zuordnung Test verschieben."
         },
         {
           "label": "Codeformat",
@@ -72,7 +72,7 @@
       "title": "Zugriff und Speichern",
       "paragraphs": [
         "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
-        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie die markierten Felder und versuchen Sie es erneut. Nach einem Fehler im Dialog springt der Fokus zum ersten als ungültig erkannten Feld.",
         "Jede geplante Visite behält das für sie veröffentlichte Format und die zugehörige Codeliste. Die Datei für den Sponsor enthält den lokalen Ergebniscode. Vereinbaren Sie eine etwaige Übersetzung in beschreibende Begriffe getrennt von der Zuordnung der Testcodes des Sponsors.",
         "Sie können Probenanforderungen nur bei offener Studie speichern.",
         "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen."

@@ -1,0 +1,77 @@
+{
+  "id": "studies-requirement-move",
+  "routes": [
+    "requirement-move"
+  ],
+  "title": "Move test",
+  "purpose": "Move a requested test to another container in the same planned visit.",
+  "summary": "Choose another container of the same specimen type, or give an additional test its own container. The test keeps its code and result format.",
+  "tasks": [
+    {
+      "title": "Share another container",
+      "steps": [
+        "Check the planned visit, time point and test named in the form.",
+        "Under [[Destination container]], pick the first test code for the container you want.",
+        "Enter a [[Reason]] and select [[Move test]]."
+      ]
+    },
+    {
+      "title": "Give a test its own container",
+      "steps": [
+        "For an additional test, choose [[Separate container]] under [[Destination container]].",
+        "Enter a [[Reason]] and select [[Move test]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Move or remove every additional test before moving the first test on a container.",
+    "Giving a grouped test its own container adds one to the expected count. Joining another container from a separate one subtracts one.",
+    "The new container is recorded in draft history. Visits already scheduled keep their published test assignments."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Destination container",
+          "description": "Required. Choose a container is the initial prompt. The list shows other containers of the same specimen type in this planned visit by their first test code and type. If a destination is unavailable, reopen the draft and choose again."
+        },
+        {
+          "label": "Separate container",
+          "description": "Available only when the test shares a container. The moved test becomes the first test on its own expected container."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. The change history records the reason, account and time. Leave out identifying details."
+        },
+        {
+          "label": "Move test",
+          "description": "Changes the container for this test and records the earlier and new container codes. A move between two shared groups keeps the same expected container count."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can change an open draft. Administrators can manage drafts in any open study. Published versions are read-only.",
+        "Cancel, or Escape in the dialog, leaves the form without saving. After a field error, the dialog keeps your entries and focuses the first invalid control. When the draft has changed, reopen the protocol and review the current visit before trying again.",
+        "If a study lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and confirm Discard changes if asked."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/actions.py",
+    "studies/forms.py",
+    "studies/models.py",
+    "studies/protocols.py",
+    "studies/permissions.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/form.html",
+    "studies/templates/studies/locked_form.html",
+    "studies/templates/studies/protocol_detail.html",
+    "studies/tests/test_protocol_grouping_views.py",
+    "e2e/test_protocol_grouping.py"
+  ]
+}

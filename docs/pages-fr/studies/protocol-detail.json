@@ -8,14 +8,15 @@
       "steps": [
         "Sélectionnez [[Ajouter une visite]], puis renseignez le jour d’étude et la période prévue.",
         "Pour chaque contenant attendu, sélectionnez [[Ajouter une exigence]] dans la visite correspondante.",
-        "Vérifiez chaque analyse et son [[Format du résultat]], avec l’unité ou la liste de codes autorisés, avant de sélectionner [[Publier le protocole]]."
+        "Ouvrez [[Actions]] sur la première analyse et sélectionnez [[Ajouter une analyse]] pour chaque analyse supplémentaire sur ce contenant.",
+        "Vérifiez chaque [[Format du résultat]], unité ou liste de codes autorisés avant de sélectionner [[Publier le protocole]]."
       ]
     },
     {
       "title": "Corriger le brouillon",
       "steps": [
         "Sélectionnez [[Modifier la visite]] pour modifier un nom, un point temporel ou une période prévue.",
-        "Ouvrez un code d’analyse pour modifier son exigence. Utilisez [[Retirer]] pour la supprimer.",
+        "Ouvrez le code d’analyse pour le modifier. Sous [[Actions]], choisissez [[Déplacer l’analyse]] ou [[Retirer]].",
         "Pour retirer une visite entière, retirez d’abord ses exigences.",
         "Pour corriger le libellé du promoteur avant la publication, sélectionnez [[Modifier la version]]."
       ]
@@ -29,10 +30,11 @@
     }
   ],
   "good_to_know": [
-    "Seuls les responsables de l’étude et de la supervision affectés à l’étude, ainsi que les administrateurs, voient les commandes de modification.",
+    "Le responsable de l’étude et le responsable de la supervision du laboratoire affectés peuvent modifier un brouillon ouvert. Les administrateurs le peuvent pour toute étude ouverte.",
     "L’avis [[Calendrier incomplet]] s’affiche jusqu’à ce que le brouillon comporte au moins une visite et que chaque visite ait au moins une exigence.",
-    "Après un amendement, chaque visite déjà planifiée reste rattachée à sa version d’origine.",
-    "La protection suit le code d’analyse local, même si la casse change. Après la publication, vérifiez quels nouveaux codes exigent une protection distincte."
+    "Les visites déjà programmées conservent la répartition publiée des analyses par contenant et leurs formats de résultat.",
+    "La protection suit le code d’analyse local, même si la casse change. Après la publication, vérifiez quels nouveaux codes exigent une protection distincte.",
+    "La première analyse identifie le contenant. Les analyses d’un même contenant partagent un code-barres."
   ],
   "sections": [
     {
@@ -47,8 +49,8 @@
           "description": "Les visites sont classées par jour d’étude. Chaque en-tête indique la visite et le point temporel, s’il y en a un. Les jours d’avance et de retard définissent la période autour de la date cible."
         },
         {
-          "label": "Exigences",
-          "description": "Chaque ligne indique le code d’analyse et le type d’échantillon d’un contenant attendu. La réception et la saisie du résultat se font séparément."
+          "label": "Code d’analyse, Contenant et Type d’échantillon",
+          "description": "Chaque ligne correspond à une analyse. Contenant affiche le code de la première analyse sur toutes les lignes qui partagent ce contenant. Le pied du tableau compte chaque contenant physique une fois. Aucune exigence indique qu’aucun contenant n’est attendu."
         },
         {
           "label": "Format du résultat",
@@ -56,7 +58,7 @@
         },
         {
           "label": "Historique",
-          "description": "L’historique présente jusqu’à 20 événements récents dans l’ordre chronologique. Chaque entrée indique l’action, la personne qui l’a effectuée, la date et l’heure, ainsi que le motif, le cas échéant. Pour une exigence modifiée, il indique l’ancien et le nouveau format, y compris l’unité ou la liste de codes."
+          "description": "Jusqu’à 20 événements récents indiquent l’action, le compte, l’heure et le motif éventuel. Les nouvelles modifications affichent le nom et le point temporel d’origine de la visite, même après un changement de nom, ainsi que le code et le format de l’analyse. Un déplacement affiche les deux codes de contenant. Les événements antérieurs gardent leurs détails d’origine."
         }
       ]
     },
@@ -65,7 +67,7 @@
       "items": [
         {
           "label": "Brouillon",
-          "description": "Vous pouvez ajouter ou modifier des visites et des exigences. Retirez toutes les exigences d’une visite avant de la retirer. Publier le protocole s’affiche lorsque le calendrier est complet."
+          "description": "Ajouter une exigence crée un contenant distinct même si un autre utilise le même type d’échantillon. Sélectionnez le code pour modifier l’analyse. Seule une visite vide peut être supprimée. La publication exige au moins une visite et un contenant attendu par visite."
         },
         {
           "label": "En vigueur",
@@ -86,6 +88,14 @@
         {
           "label": "Masquage des résultats",
           "description": "Le brouillon d’amendement rappelle aux responsables que la protection suit les codes locaux d’une version à l’autre. Un code différent doit être protégé séparément après publication. Toute personne qui utilise ces paramètres doit avoir la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et de la supervision du laboratoire doivent être affectés à l’étude. Les administrateurs y accèdent par leur rôle."
+        },
+        {
+          "label": "Actions",
+          "description": "Le menu de la ligne porte le nom de l’analyse et de la visite prévue. Utilisez Tab pour l’atteindre, Entrée pour l’ouvrir, les flèches pour choisir une action et Échap pour le fermer. Si une option est désactivée, lisez l’explication dans le menu."
+        },
+        {
+          "label": "Ajouter une analyse, Déplacer l’analyse et Retirer",
+          "description": "Ajouter une analyse figure dans le menu de la première analyse et reprend son type d’échantillon. Une analyse peut rejoindre un autre contenant du même type lors de cette visite prévue, ou être placée dans son propre contenant si elle en partage un. Déplacez ou retirez les analyses supplémentaires avant la première. Une analyse déjà seule doit avoir un autre contenant admissible."
         }
       ]
     },

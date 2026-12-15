@@ -1,0 +1,58 @@
+{
+  "title": "Déplacer l’analyse",
+  "purpose": "Déplacez une analyse demandée vers un autre contenant de la même visite prévue.",
+  "summary": "Choisissez un autre contenant du même type d’échantillon ou donnez un contenant propre à une analyse supplémentaire. L’analyse conserve son code et son format de résultat.",
+  "tasks": [
+    {
+      "title": "Partager un autre contenant",
+      "steps": [
+        "Vérifiez la visite prévue, le point temporel et l’analyse indiquée dans le formulaire.",
+        "Sous [[Contenant de destination]], choisissez le code de la première analyse du contenant voulu.",
+        "Saisissez un [[Motif]] et sélectionnez [[Déplacer l’analyse]]."
+      ]
+    },
+    {
+      "title": "Donner à une analyse son propre contenant",
+      "steps": [
+        "Pour une analyse supplémentaire, choisissez [[Contenant distinct]] sous [[Contenant de destination]].",
+        "Saisissez un [[Motif]] et sélectionnez [[Déplacer l’analyse]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Déplacez ou retirez toutes les analyses supplémentaires avant de déplacer la première analyse du contenant.",
+    "Donner son propre contenant à une analyse groupée ajoute un contenant attendu. Déplacer une analyse seule vers un autre contenant en retire un.",
+    "Le nouveau contenant est consigné dans l’historique du brouillon. Les visites déjà programmées conservent la répartition publiée des analyses."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Contenant de destination",
+          "description": "Obligatoire. Choisir un contenant est l’invite initiale. La liste affiche les autres contenants du même type d’échantillon dans cette visite prévue, avec le code de leur première analyse et leur type. Si la destination est indisponible, rouvrez le brouillon et choisissez à nouveau."
+        },
+        {
+          "label": "Contenant distinct",
+          "description": "Disponible uniquement si l’analyse partage un contenant. L’analyse déplacée devient la première de son propre contenant attendu."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 500 caractères au maximum. L’historique consigne le motif, le compte et l’heure. Omettez les renseignements permettant une identification."
+        },
+        {
+          "label": "Déplacer l’analyse",
+          "description": "Change le contenant de cette analyse et consigne l’ancien et le nouveau code de contenant. Un déplacement entre deux groupes conserve le nombre de contenants attendus."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Le responsable de l’étude et le responsable de la supervision du laboratoire affectés peuvent modifier un brouillon ouvert. Les administrateurs peuvent gérer les brouillons de toute étude ouverte. Les versions publiées sont en lecture seule.",
+        "Annuler, ou Échap dans le dialogue, quitte le formulaire sans enregistrer. En cas d’erreur de champ, le dialogue conserve vos saisies et place le focus sur le premier champ invalide. Si le brouillon a changé, rouvrez le protocole et vérifiez la visite avant de réessayer.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie pour référence. Choisissez Annuler et confirmez Ignorer les modifications si cette option s’affiche."
+      ]
+    }
+  ]
+}

@@ -27,12 +27,19 @@
         "Read [[Custody]] in event order and check [[Last recorded location]].",
         "Follow [[Parent specimen]] from an aliquot or open an aliquot barcode on its parent."
       ]
+    },
+    {
+      "title": "Open a test request",
+      "steps": [
+        "For a container with one test, select [[Laboratory result]].",
+        "For a shared container, choose the barcode and test you need under [[Laboratory results]]."
+      ]
     }
   ],
   "good_to_know": [
     "A missing item can still be received while its missing question remains open.",
     "A timing review cannot release an unsuitable item.",
-    "Only an accepted primary specimen can have an aliquot or a laboratory result.",
+    "An accepted primary specimen can have several test requests on its one barcode. Its custody and receipt status apply to the whole container.",
     "Questions for the site use standard wording. Internal findings and resolutions stay with laboratory staff."
   ],
   "sections": [
@@ -44,8 +51,8 @@
           "description": "Check the status, type, study, coded participant and visit. A line number replaces a barcode for an item the site did not send. The Specimens breadcrumb returns to the worklist."
         },
         {
-          "label": "Barcode and Test",
-          "description": "The original identifier and scheduled test code. Additional arrivals and aliquots have no scheduled test."
+          "label": "Barcode and Tests",
+          "description": "Barcode identifies the physical container. Tests shows all scheduled test codes, with the first test first, when request links are unavailable or there is only one test. Additional arrivals and aliquots have no scheduled test."
         },
         {
           "label": "Site and Protocol version",
@@ -77,8 +84,8 @@
           "description": "Record a separately identified child of an accepted primary specimen. It has no independent scheduled test."
         },
         {
-          "label": "Laboratory result",
-          "description": "Analysts, reviewers, laboratory supervisors and administrators can open the result page for an accepted primary without open questions. For a protected test, the result page still shows the status. A current named grant is required to see the value and history."
+          "label": "Laboratory result and Laboratory results",
+          "description": "Analysts, reviewers and laboratory supervisors with study access, and administrators, can open requests on an accepted primary with no open discrepancy. A single test uses the Laboratory result button. Laboratory results lists one link per test on a shared container, identified by barcode and test code, even if masked or closed. Any protected request shows only its status without a current named grant. Each test has its own result and decision history."
         }
       ]
     },
@@ -99,7 +106,7 @@
         },
         {
           "label": "Timing hold",
-          "description": "An out-of-window date opens a question for each sent item. On a received container with Timing hold, choose Accept for result entry or Reject specimen and give a reason. History records the decision. Separate receipt holds remain in effect."
+          "description": "An out-of-window date opens a timing question on each sent container. For a received container with Timing hold, choose Accept for result entry or Reject specimen and give a reason. The decision applies to the whole container and is recorded in History. Separate receipt holds remain in effect."
         },
         {
           "label": "On hold, Rejected and Resolved without receipt",
@@ -139,6 +146,9 @@
     "studies/locking.py",
     "studies/masking.py",
     "results/views.py",
-    "results/templates/results/detail.html"
+    "results/templates/results/detail.html",
+    "specimens/templatetags/specimen_ui.py",
+    "specimens/tests/test_grouped_containers.py",
+    "results/permissions.py"
   ]
 }
