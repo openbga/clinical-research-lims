@@ -118,12 +118,20 @@ def open_dialog(trigger):
     trigger.press("Enter")
     dialog = trigger.page.locator("#vr-form-dialog")
     expect(dialog).to_be_visible()
+    # The dialog opens before HTMX settles and enables its controls.
+    expect(dialog.locator("#vr-form-content")).to_have_attribute("aria-busy", "false")
     fits(trigger.page)
     return dialog
 
 
+def press_submit(dialog, label):
+    control = button(dialog, label)
+    expect(control).to_be_enabled()
+    control.press("Enter")
+
+
 def submit(dialog, label):
-    button(dialog, label).press("Enter")
+    press_submit(dialog, label)
     expect(dialog).to_be_hidden()
 
 
@@ -273,7 +281,7 @@ def test_shared_container_request_to_relock(page, view, new_context, grouped_stu
     expect(dialog).to_be_hidden()
     expect(close).to_be_focused()
     dialog = open_dialog(close)
-    button(dialog, "Close without result").press("Enter")
+    press_submit(dialog, "Close without result")
     expect(field(dialog, "Reason")).to_have_attribute("aria-invalid", "true")
     expect(field(dialog, "Reason")).to_be_focused()
     field(dialog, "Reason").fill(CLOSE_REASON)
