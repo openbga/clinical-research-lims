@@ -3,6 +3,7 @@
 from datetime import datetime, time, timedelta
 
 import pytest
+from django.conf import settings
 from django.contrib.auth.models import Group
 from django.urls import reverse
 from django.utils import timezone
@@ -15,6 +16,7 @@ from specimens import services
 from specimens.models import Discrepancy, Shipment, Specimen
 from studies.models import StudyMember, Visit
 from studies.scheduling import change_visit_status
+from studies.tests.closeout_helpers import lock
 from studies.tests.factories import make_visit
 
 pytestmark = pytest.mark.django_db
@@ -363,7 +365,7 @@ def test_exception_is_visible_but_cannot_accept_a_manifest(client, account, visi
     assert list(client.get(url, {"status": status}).context["page_obj"]) == [visit]
     assert not client.get(url, {"status": "awaiting"}).context["page_obj"]
     page = client.get(visit_url(visit)).content.decode()
-    assert status.label in page and "cannot accept a dispatch" in page
+    assert str(status.label) in page and "cannot accept a dispatch" in page
     assert "Private scheduling note" not in page and action not in page
     assert client.get(action).url == visit_url(visit)
     assert client.post(action, payload(visit)).url == visit_url(visit)
@@ -420,3 +422,140 @@ def test_collection_can_precede_a_later_dispatch_without_a_timing_query(
     assert Shipment.objects.get().outside_window is False
     assert not Discrepancy.objects.exists()
     assert f"{day} 09:15" in client.get(visit_url(earlier, "manifest")).content.decode()
+
+
+@pytest.mark.parametrize(
+    ("language", "ui"),
+    [
+        (
+            "en",
+            (
+                "Study visits",
+                "Awaiting dispatch",
+                "Confirm the blank barcodes",
+                "Reply needed",
+                "Why was this expected container omitted from the dispatch?",
+                "Dispatch manifest",
+                "Unknown",
+                "Line",
+                "Study locked",
+            ),
+        ),
+        (
+            "es",
+            (
+                "Visitas del estudio",
+                "Pendiente de envío",
+                "Confirme los códigos de barras en blanco",
+                "Pendiente de respuesta",
+                "¿Por qué se omitió este recipiente previsto del envío?",
+                "Manifiesto de envío",
+                "Desconocida",
+                "Línea",
+                "Estudio bloqueado",
+            ),
+        ),
+        (
+            "de",
+            (
+                "Studienvisiten",
+                "Versand ausstehend",
+                "Bestätigen oder ergänzen Sie die leeren Barcodefelder",
+                "Antwort erforderlich",
+                "Warum wurde dieser erwartete Behälter nicht versandt?",
+                "Versandmanifest",
+                "Unbekannt",
+                "Zeile",
+                "Studie gesperrt",
+            ),
+        ),
+        (
+            "fr",
+            (
+                "Visites d’étude",
+                "En attente d’expédition",
+                "Confirmez ou renseignez les codes-barres",
+                "Réponse requise",
+                "Pourquoi ce contenant attendu a-t-il été omis de l’expédition ?",
+                "Manifeste d’expédition",
+                "Inconnue",
+                "Ligne",
+                "Étude verrouillée",
+            ),
+        ),
+    ],
+    ids=("en", "es", "de", "fr"),
+)
+def test_localized_site_scope_dispatch_and_locked_reply(
+    client, account, visit, staff, language, ui
+):
+    listing, awaiting, validation, reply_needed, question, manifest, unknown, line, locked = ui
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
+    same_org = ClientSite.objects.create(client=account.client, name="Other coded site")
+    other_visit = make_visit(staff, site=same_org, code="OTHER-SITE")
+    hidden_query = declare_omission(staff, other_visit)
+    page = client.get(reverse("research-portal"), {"status": "awaiting"})
+    assert page.status_code == 200 and page.headers["Content-Language"] == language
+    page_text = page.content.decode()
+    assert listing in page_text and awaiting in page_text and "OTHER-SITE" not in page_text
+    assert [row.pk for row in page.context["page_obj"]] == [visit.pk]
+    for url in (
+        visit_url(other_visit),
+        visit_url(other_visit, "dispatch"),
+        visit_url(other_visit, "manifest"),
+        reverse("portal-answer", args=[hidden_query.pk]),
+    ):
+        assert client.get(url).status_code == 404
+    assert client.post(visit_url(other_visit, "dispatch"), payload(other_visit)).status_code == 404
+    assert (
+        client.post(
+            reverse("portal-answer", args=[hidden_query.pk]), {"answer": "00 NO"}
+        ).status_code
+        == 404
+    )
+    assert not AccessRecord.objects.exists()
+
+    dispatch_url = visit_url(visit, "dispatch")
+    data = payload(visit, first="00aX-01", second="")
+    page = client.post(dispatch_url, data)
+    assert page.status_code == 200 and validation in page.content.decode()
+    assert not Shipment.objects.filter(visit=visit).exists()
+    assert client.post(dispatch_url, {**data, "confirm_omissions": "on"}).url == visit_url(visit)
+    issue = Discrepancy.objects.get(specimen__visit=visit)
+    assert issue.question == "Why was this expected container omitted from the dispatch?"
+    answer_url = reverse("portal-answer", args=[issue.pk])
+    page = client.get(visit_url(visit)).content.decode()
+    assert all(
+        text in page for text in (reply_needed, question, f"{line} {issue.specimen_id}", "00aX-01")
+    )
+    assert issue.finding not in page and staff.username not in page
+    assert (
+        list(client.get(reverse("research-portal"), {"status": "reply"}).context["page_obj"])[0].pk
+        == visit.pk
+    )
+    page = client.get(visit_url(visit, "manifest")).content.decode()
+    assert all(text in page for text in (manifest, unknown, "MAN-281", "00aX-01"))
+    assert question not in page and staff.username not in page
+
+    assert client.get(answer_url).status_code == 200
+    main = Specimen.objects.get(barcode="00aX-01")
+    missing = services.mark_missing(
+        actor=staff, specimen_id=main.pk, expected_revision=main.revision, reason="M1 absent"
+    )
+    for query in (issue, missing):
+        services.resolve_query(
+            actor=staff, discrepancy_id=query.pk, expected_revision=query.revision, reason="Checked"
+        )
+    lock(staff, visit.participant.study, reason="LOCK-00")
+
+    page = client.post(answer_url, {"answer": "00x  MX2"})
+    assert page.status_code == 200
+    assert locked in page.content.decode() and "00x  MX2" in page.content.decode()
+    issue.refresh_from_db()
+    assert issue.resolved_at and issue.resolution == "Checked" and issue.answer == ""
+    assert not AuditEvent.objects.filter(action="discrepancy.answered").exists()
+    assert client.get(visit_url(visit, "manifest")).status_code == 200
+    assert client.get(reverse("specimen-detail", args=[issue.specimen_id])).status_code == 403
+    PortalAccess.objects.filter(user=account).update(ends_at=timezone.now() - timedelta(minutes=1))
+    assert client.get(visit_url(visit, "manifest")).status_code == 404
+    assert client.post(answer_url, {"answer": "00x  MX2"}).status_code == 404

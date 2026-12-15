@@ -1,24 +1,24 @@
 {% extends "layouts/portal.html" %}
-{% load ui %}
-{% block breadcrumbs %}{% url "research-portal" as list_url %}{% breadcrumbs section="Study visits" section_url=list_url record=visit.label record_url=visit_url %}{% endblock %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% url "research-portal" as list_url %}{% breadcrumbs section=_("Study visits") section_url=list_url record=visit.label record_url=visit_url %}{% endblock %}
 {% block content %}
 {% panel title=visit.label class="mb-3" %}
   <dl class="vr-facts">
-    {% fact label="Study" value=study.code class="vr-id vr-id-wrap" %}
-    {% fact label="Participant" value=participant.code class="vr-id vr-id-wrap" %}
-    {% fact label="Site" %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
-    {% fact label="Scheduled" %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
+    {% fact label=_("Study") value=study.code class="vr-id vr-id-wrap" %}
+    {% fact label=_("Participant") value=participant.code class="vr-id vr-id-wrap" %}
+    {% fact label=_("Site") %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
+    {% fact label=_("Scheduled") %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
     {% if not query or query.kind == "window" %}{% include "portalresearch/_timing.html" with visit=visit only %}{% endif %}
     {% if query %}
-      {% fact label="Container" %}{{ query.specimen.identifier }} · {{ query.specimen.specimen_type }}{% if query.specimen.requirement %} · {{ query.specimen.requirement.test_code }}{% endif %}{% endfact %}
-      {% fact label="Query" value=query.get_kind_display %}
-      {% fact label="Question" value=query.question wide=True %}
+      {% fact label=_("Container") %}{{ query.specimen.display_identifier }} · {{ query.specimen.specimen_type }}{% if query.specimen.requirement %} · {{ query.specimen.requirement.test_code }}{% endif %}{% endfact %}
+      {% fact label=_("Query") value=query.get_kind_display %}
+      {% fact label=_("Question") value=query.display_question wide=True %}
     {% endif %}
   </dl>
 {% endpanel %}
 {% if query %}
   {% form_page form=form cancel_url=visit_url submit_label=page_title %}{% endform_page %}
 {% else %}
-  {% form_page form=form cancel_url=visit_url submit_label=page_title times=True note="Check the site and participant code. This visit accepts one manifest." %}{% endform_page %}
+  {% form_page form=form cancel_url=visit_url submit_label=page_title times=True note=_("Check the site and participant code. This visit accepts one manifest.") %}{% endform_page %}
 {% endif %}
 {% endblock %}

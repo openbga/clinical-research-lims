@@ -9,6 +9,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_safe
 
@@ -62,8 +63,8 @@ def visit_list(request):
                 "scheduled_to": "scheduled_on__lte",
             },
             template="portalresearch/visit_list.html",
-            title="Study visits",
-            placeholder="Study code, site, visit or time point",
+            title=_("Study visits"),
+            placeholder=_("Study code, site, visit or time point"),
             inline=("status",),
             more=("scheduled_from", "scheduled_to"),
         )
@@ -130,7 +131,7 @@ def manifest(request, pk):
         return render(
             request,
             "portalresearch/manifest.html",
-            {**_visit_context(visit), "page_title": "Dispatch manifest", "lines": lines},
+            {**_visit_context(visit), "page_title": _("Dispatch manifest"), "lines": lines},
         )
 
 
@@ -155,10 +156,10 @@ def record_dispatch(request, pk):
         if is_locked(visit.participant.study_id):
             return locked_form(request, form, back, target=visit)
         if visit.status != Visit.Status.SCHEDULED:
-            messages.info(request, "This visit is no longer scheduled for dispatch.")
+            messages.info(request, _("This visit is no longer scheduled for dispatch."))
             return redirect("portal-visit", pk=pk)
         if hasattr(visit, "shipment"):
-            messages.info(request, "A manifest is already on file for this visit.")
+            messages.info(request, _("A manifest is already on file for this visit."))
             return redirect("portal-manifest", pk=pk)
         context = _visit_context(visit)
 
@@ -170,14 +171,14 @@ def record_dispatch(request, pk):
         except ValidationError as exc:
             _add_errors(form, exc)
         else:
-            messages.success(request, "Dispatch recorded. Check the visit for any queries.")
+            messages.success(request, _("Dispatch recorded. Check the visit for any queries."))
             return redirect("portal-visit", pk=pk)
 
     access.note(request, AccessKind.RECORD, target=visit)
     return render(
         request,
         "portalresearch/action.html",
-        {**context, "page_title": "Record dispatch", "form": form},
+        {**context, "page_title": _("Record dispatch"), "form": form},
     )
 
 
@@ -198,7 +199,7 @@ def answer(request, pk):
         if is_locked(visit.participant.study_id):
             return locked_form(request, form, back, target=query)
         if query.answered_at or query.resolved_at:
-            messages.info(request, "This query no longer needs a reply.")
+            messages.info(request, _("This query no longer needs a reply."))
             return redirect("portal-visit", pk=visit.pk)
         context = _visit_context(visit)
 
@@ -210,12 +211,12 @@ def answer(request, pk):
         except ValidationError as exc:
             _add_errors(form, exc)
         else:
-            messages.success(request, "Reply recorded for the laboratory to review.")
+            messages.success(request, _("Reply recorded for the laboratory to review."))
             return redirect("portal-visit", pk=visit.pk)
 
     access.note(request, AccessKind.RECORD, target=query)
     return render(
         request,
         "portalresearch/action.html",
-        {**context, "page_title": "Answer query", "form": form, "query": query},
+        {**context, "page_title": _("Answer query"), "form": form, "query": query},
     )

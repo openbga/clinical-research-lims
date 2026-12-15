@@ -8,6 +8,8 @@ from django.core.exceptions import ValidationError
 from django.db.models import Case, IntegerField, Q, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_safe
 
@@ -25,7 +27,7 @@ from studies.models import Visit
 from studies.permissions import staff_studies
 
 from . import forms, services
-from .models import Discrepancy, Specimen
+from .models import ASSIGNMENT_REASONS, Discrepancy, Specimen
 from .permissions import READ_ROLES, RECEIVE_ROLES, can_receive
 from .selectors import staff_discrepancies, staff_specimens, with_owner_status
 
@@ -49,6 +51,18 @@ QUERY_FIELDS = {
     "state": "display_state",
 }
 
+HISTORY_TITLES = {
+    "specimen.registered": gettext_lazy("Specimen registered"),
+    "specimen.missing": gettext_lazy("Specimen missing"),
+    "specimen.received": gettext_lazy("Specimen received"),
+    "specimen.timing_reviewed": gettext_lazy("Specimen timing reviewed"),
+    "specimen.rejected": gettext_lazy("Specimen rejected"),
+    "discrepancy.opened": gettext_lazy("Discrepancy opened"),
+    "discrepancy.answered": gettext_lazy("Discrepancy answered"),
+    "discrepancy.assigned": gettext_lazy("Discrepancy assigned"),
+    "discrepancy.resolved": gettext_lazy("Discrepancy resolved"),
+}
+
 
 @login_required
 @require_safe
@@ -65,9 +79,9 @@ def specimen_list(request):
         search_fields=("barcode", "visit__participant__study__code", "visit__shipment__reference"),
         filter_fields={"status": "status"},
         template="specimens/list.html",
-        title="Specimens",
+        title=_("Specimens"),
         inline=("status",),
-        placeholder="Barcode, manifest reference or study code",
+        placeholder=_("Barcode, manifest reference or study code"),
     )
 
 
@@ -110,10 +124,10 @@ def discrepancy_list(request):
         filter_fields={"kind": "kind", "study": "specimen__visit__participant__study"},
         refine=filter_state,
         template="specimens/discrepancies.html",
-        title="Discrepancies",
+        title=_("Discrepancies"),
         inline=("state", "study"),
         more=("kind",),
-        placeholder="Barcode or study code",
+        placeholder=_("Barcode or study code"),
     )
 
 
@@ -146,7 +160,7 @@ def reconcile(request, pk):
         request,
         "specimens/reconcile.html",
         {
-            "page_title": "Reconcile visit",
+            "page_title": _("Reconcile visit"),
             "visit": visit,
             "shipment": shipment,
             "incomplete_manifest": shipment is not None
@@ -187,15 +201,26 @@ def _history(specimen, issues):
     staff = User.objects.only("first_name", "last_name", "username").in_bulk(assigned)
     statuses = dict(Specimen.Status.choices)
     for event in events:
+        event.title = HISTORY_TITLES.get(event.action)
+        event.display_reason = (
+            _(event.reason)
+            if event.action == "discrepancy.assigned"
+            and event.reason in ASSIGNMENT_REASONS.values()
+            else event.reason
+        )
         if event.object_type == Discrepancy._meta.label_lower:
-            event.detail = kinds[event.object_id]
+            event.detail = str(kinds[event.object_id])
             if owner := staff.get(event.after.get("assigned_to")):
-                event.detail += f" · Assigned to {staff_label(owner)}"
+                event.detail += " · " + _("Assigned to %(owner)s") % {"owner": staff_label(owner)}
             if decision := statuses.get(event.after.get("timing_decision")):
-                event.detail += f" · Timing decision · {decision}"
+                event.detail += " · " + _("Timing decision · %(decision)s") % {"decision": decision}
         elif status := statuses.get(event.after.get("status")):
             prior = statuses.get(event.before.get("status"))
-            event.detail = f"{prior} to {status}" if prior else f"Initial status · {status}"
+            event.detail = (
+                _("%(prior)s to %(status)s") % {"prior": prior, "status": status}
+                if prior
+                else _("Initial status · %(status)s") % {"status": status}
+            )
     return events
 
 
@@ -218,16 +243,16 @@ def detail(request, pk):
     has_missing = any(issue.kind == Discrepancy.Kind.MISSING for issue in active)
     movements = list(specimen.custody_events.select_related("recorded_by"))
     aliquots = list(specimen.aliquots.order_by("pk"))
-    toc = [("specimen-record", "Specimen record")]
+    toc = [("specimen-record", _("Specimen record"))]
     toc.extend((f"issue-{row.pk}", row.get_kind_display()) for row in issues)
     if aliquots:
-        toc.append(("aliquots", "Aliquots"))
-    toc.extend([("custody", "Custody"), ("history", "History")])
+        toc.append(("aliquots", _("Aliquots")))
+    toc.extend([("custody", _("Custody")), ("history", _("History"))])
     return render(
         request,
         "specimens/detail.html",
         {
-            "page_title": specimen.identifier,
+            "page_title": specimen.display_identifier,
             "list_url": reverse(
                 "specimen-list", query=return_list_params(request, forms.SpecimenFilter)
             ),
@@ -236,7 +261,7 @@ def detail(request, pk):
             "issues": issues,
             "open_issues": active,
             "movements": movements,
-            "location": movements[-1].location if movements else "",
+            "location": movements[-1].display_location if movements else "",
             "aliquots": aliquots,
             "toc": toc if len(toc) >= 4 else [],
             "history": _history(specimen, issues),
@@ -252,18 +277,34 @@ def detail(request, pk):
 
 
 ACTIONS = {
-    "specimen-dispatch": ("Record dispatch", forms.DispatchForm, services.dispatch),
+    "specimen-dispatch": (gettext_lazy("Record dispatch"), forms.DispatchForm, services.dispatch),
     "specimen-unexpected": (
-        "Record unexpected arrival",
+        gettext_lazy("Record unexpected arrival"),
         forms.UnexpectedForm,
         services.record_unexpected,
     ),
-    "specimen-receive": ("Record receipt", forms.ReceiptForm, services.receive),
-    "specimen-missing": ("Mark missing", forms.MissingForm, services.mark_missing),
-    "specimen-aliquot": ("Record aliquot", forms.AliquotForm, services.record_aliquot),
-    "specimen-custody": ("Record custody transfer", forms.CustodyForm, services.record_custody),
-    "discrepancy-assign": ("Assign discrepancy", forms.AssignForm, services.assign_query),
-    "discrepancy-resolve": ("Resolve discrepancy", forms.ResolveForm, services.resolve_query),
+    "specimen-receive": (gettext_lazy("Record receipt"), forms.ReceiptForm, services.receive),
+    "specimen-missing": (gettext_lazy("Mark missing"), forms.MissingForm, services.mark_missing),
+    "specimen-aliquot": (
+        gettext_lazy("Record aliquot"),
+        forms.AliquotForm,
+        services.record_aliquot,
+    ),
+    "specimen-custody": (
+        gettext_lazy("Record custody transfer"),
+        forms.CustodyForm,
+        services.record_custody,
+    ),
+    "discrepancy-assign": (
+        gettext_lazy("Assign discrepancy"),
+        forms.AssignForm,
+        services.assign_query,
+    ),
+    "discrepancy-resolve": (
+        gettext_lazy("Resolve discrepancy"),
+        forms.ResolveForm,
+        services.resolve_query,
+    ),
 }
 
 
@@ -307,7 +348,7 @@ def action(request, pk):
             target = {"visit_id": pk}
             kwargs = {"visit": visit} if name == "specimen-dispatch" else {}
             back = reverse("reconcile-visit", args=[pk])
-            record = "Reconcile visit"
+            record = _("Reconcile visit")
         else:
             if name.startswith("discrepancy-"):
                 issue = get_object_or_404(
@@ -332,13 +373,13 @@ def action(request, pk):
             elif name == "discrepancy-resolve":
                 kwargs["timing_decision"] = services.needs_timing_decision(issue, specimen)
             back = reverse("specimen-detail", args=[specimen.pk])
-            record = specimen.identifier
+            record = specimen.display_identifier
         form = form_class(data, **kwargs)
         if is_locked(visit.participant.study_id):
             return locked_form(request, form, back, target=issue or specimen or visit)
         access.note(request, AccessKind.RECORD, target=issue or specimen or visit)
         if not _available(name, visit, specimen, issue):
-            messages.warning(request, "Check the current status before continuing.")
+            messages.warning(request, _("Check the current status before continuing."))
             return redirect(back)
         timing_hold = (
             name == "specimen-receive"
@@ -358,7 +399,7 @@ def action(request, pk):
             else:
                 form.add_error(None, exc)
         else:
-            messages.success(request, "Record saved.")
+            messages.success(request, _("Record saved."))
             if name in ("specimen-unexpected", "specimen-aliquot"):
                 return redirect("specimen-detail", pk=saved.pk)
             return redirect(back)

@@ -1,17 +1,21 @@
-{% load ui tz %}
+{% load i18n ui tz %}
 {% get_current_timezone as lab_zone %}
 {% with zone=visit.shipment.collection_timezone|default:lab_zone %}
-  {% fact label="Planned window" wide=True %}
-    <time datetime="{{ visit.window_from|date:'Y-m-d' }}">{{ visit.window_from|date:"Y-m-d" }}</time>{% if visit.window_to != visit.window_from %} through <time datetime="{{ visit.window_to|date:'Y-m-d' }}">{{ visit.window_to|date:"Y-m-d" }}</time>{% endif %}
-    <span class="vr-sub">Laboratory time ({{ zone }})</span>
+  {% fact label=_("Planned window") wide=True %}
+    {% if visit.window_to == visit.window_from %}
+      <time datetime="{{ visit.window_from|date:'Y-m-d' }}">{{ visit.window_from|date:"Y-m-d" }}</time>
+    {% else %}
+      {% blocktranslate with start=visit.window_from|date:"Y-m-d" end=visit.window_to|date:"Y-m-d" %}<time datetime="{{ start }}">{{ start }}</time> through <time datetime="{{ end }}">{{ end }}</time>{% endblocktranslate %}
+    {% endif %}
+    <span class="vr-sub">{% blocktranslate %}Laboratory time ({{ zone }}){% endblocktranslate %}</span>
   {% endfact %}
   {% if visit.shipment %}
-    {% fact label="Collection time" %}
+    {% fact label=_("Collection time") %}
       {% if visit.shipment.collected_at %}
         <time datetime="{{ visit.shipment.collected_at|timezone:zone|date:'c' }}">{{ visit.shipment.collected_at|timezone:zone|date:"Y-m-d H:i T" }}</time>
-        {% if visit.shipment.outside_window %}{% status label="Outside window" tone="warning" plain=True %}{% endif %}
-      {% else %}Unknown{% endif %}
+        {% if visit.shipment.outside_window %}{% status label=_("Outside window") tone="warning" plain=True %}{% endif %}
+      {% else %}{% translate "Unknown" context "specimen collection time" %}{% endif %}
     {% endfact %}
-    {% fact label="Dispatch time" %}<time datetime="{{ visit.shipment.dispatched_at|timezone:zone|date:'c' }}">{{ visit.shipment.dispatched_at|timezone:zone|date:"Y-m-d H:i T" }}</time>{% endfact %}
+    {% fact label=_("Dispatch time") %}<time datetime="{{ visit.shipment.dispatched_at|timezone:zone|date:'c' }}">{{ visit.shipment.dispatched_at|timezone:zone|date:"Y-m-d H:i T" }}</time>{% endfact %}
   {% endif %}
 {% endwith %}

@@ -1,38 +1,38 @@
 {% extends "layouts/portal.html" %}
-{% load ui %}
-{% block breadcrumbs %}{% url "research-portal" as list_url %}{% breadcrumbs section="Study visits" section_url=list_url record=visit.label record_url=visit_url %}{% endblock %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% url "research-portal" as list_url %}{% breadcrumbs section=_("Study visits") section_url=list_url record=visit.label record_url=visit_url %}{% endblock %}
 {% block page_meta %}{% page_meta %}
-  <li>{% status label="Manifest recorded" tone="success" plain=True %}</li>
-  <li>Study <span class="vr-id vr-id-wrap">{{ study.code }}</span></li>
-  <li>Participant <span class="vr-id vr-id-wrap">{{ participant.code }}</span></li>
+  <li>{% status label=_("Manifest recorded") tone="success" plain=True %}</li>
+  <li>{% translate "Study" %} <span class="vr-id vr-id-wrap">{{ study.code }}</span></li>
+  <li>{% translate "Participant" %} <span class="vr-id vr-id-wrap">{{ participant.code }}</span></li>
   <li>{{ visit.label }}</li>
 {% endpage_meta %}{% endblock %}
-{% block page_intro %}<p class="vr-page-intro">Check the <a href="{{ visit_url }}">visit</a> for receipt updates and questions about this declaration.</p>{% endblock %}
+{% block page_intro %}<p class="vr-page-intro">{% blocktranslate %}Check the <a href="{{ visit_url }}">visit</a> for receipt updates and questions about this declaration.{% endblocktranslate %}</p>{% endblock %}
 {% block content %}
-{% if locked %}{% notice tone="hold" label="Study locked" %}This manifest remains available for reference. Contact the laboratory if a correction is needed.{% endnotice %}{% endif %}
+{% if locked %}{% notice tone="hold" label=_("Study locked") %}{% translate "This manifest remains available for reference. Contact the laboratory if a correction is needed." %}{% endnotice %}{% endif %}
 {% record_layout %}
   {% fill lead %}
-  {% panel title="Dispatch details" %}
+  {% panel title=_("Dispatch details") %}
     <dl class="vr-facts">
-      {% fact label="Manifest reference" value=visit.shipment.reference class="vr-id vr-id-wrap" wide=True %}
-      {% fact label="Site" %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
-      {% fact label="Protocol version" value=visit.plan.protocol.label %}
-      {% fact label="Scheduled" %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
+      {% fact label=_("Manifest reference") value=visit.shipment.reference class="vr-id vr-id-wrap" wide=True %}
+      {% fact label=_("Site") %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
+      {% fact label=_("Protocol version") value=visit.plan.protocol.label %}
+      {% fact label=_("Scheduled") %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
       {% include "portalresearch/_timing.html" with visit=visit only %}
-      {% fact label="Recorded" %}<time datetime="{{ visit.shipment.recorded_at|date:'c' }}">{{ visit.shipment.recorded_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+      {% fact label=_("Recorded") %}<time datetime="{{ visit.shipment.recorded_at|date:'c' }}">{{ visit.shipment.recorded_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
     </dl>
   {% endpanel %}
   {% endfill %}
-  {% panel title="Declared containers" count=lines|length table=True %}
-    {% list_results items=lines empty_title="No lines on file" empty_body="Ask the laboratory to check this manifest." %}
+  {% panel title=_("Declared containers") count=lines|length table=True %}
+    {% list_results items=lines empty_title=_("No lines on file") empty_body=_("Ask the laboratory to check this manifest.") %}
       <div class="vr-table-wrap"><table class="table vr-table">
-        <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th><th scope="col">Declared barcode</th></tr></thead>
+        <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Declared barcode" %}</th></tr></thead>
         <tbody>
           {% for item in lines %}
           <tr>
             <th scope="row"><span class="vr-id vr-id-wrap">{{ item.requirement.test_code }}</span></th>
             <td><span class="text-wrap vr-break-anywhere">{{ item.specimen_type }}</span></td>
-            <td>{% if item.barcode %}<span class="vr-id vr-id-wrap">{{ item.barcode }}</span>{% else %}{% status label="Not sent" tone="warning" plain=True %}{% endif %}</td>
+            <td>{% if item.barcode %}<span class="vr-id vr-id-wrap">{{ item.barcode }}</span>{% else %}{% status label=_("Not sent") tone="warning" plain=True %}{% endif %}</td>
           </tr>
           {% endfor %}
         </tbody>

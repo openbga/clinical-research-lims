@@ -1,27 +1,27 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load i18n ui %}
 {% block content %}
-{% panel title="Discrepancies" heading_id="discrepancies-heading" hidden_title=True table=True %}
-  {% grid_toolbar label="Filter discrepancies" grid="specimens.discrepancies" %}
-  {% list_results items=page_obj noun="discrepancies" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No discrepancies" empty_body="Omitted, missing, unexpected and held containers create a question for the site." %}
+{% panel title=_("Discrepancies") heading_id="discrepancies-heading" hidden_title=True table=True %}
+  {% grid_toolbar label=_("Filter discrepancies") grid="specimens.discrepancies" %}
+  {% list_results items=page_obj noun=_("discrepancies") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No discrepancies") empty_body=_("Omitted, missing, unexpected and held containers create a question for the site.") %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" data-vr-grid="specimens.discrepancies" data-vr-grid-version="1" aria-labelledby="discrepancies-heading">
         <thead><tr>
-          {% sort_header label="Barcode" asc="barcode" desc="-barcode" col="barcode" locked=True %}
-          {% sort_header label="State" asc="state" desc="-state" col="state" %}
-          {% sort_header label="Kind" asc="kind" desc="-kind" col="kind" %}
-          {% sort_header label="Study" asc="study" desc="-study" col="study" %}
-          {% sort_header label="Assigned to" asc="assignee" desc="-assignee" col="assignee" %}
-          {% sort_header label="Opened" asc="opened" desc="-opened" col="opened" %}
+          {% sort_header label=_("Barcode") asc="barcode" desc="-barcode" col="barcode" locked=True %}
+          {% sort_header label=_("State") asc="state" desc="-state" col="state" %}
+          {% sort_header label=_("Kind") asc="kind" desc="-kind" col="kind" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Assigned to") asc="assignee" desc="-assignee" col="assignee" %}
+          {% sort_header label=_("Opened") asc="opened" desc="-opened" col="opened" %}
         </tr></thead>
         <tbody>
         {% for issue in page_obj %}
           <tr>
-            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' issue.specimen_id %}#issue-{{ issue.pk }}">{{ issue.specimen.identifier }}</a></th>
+            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' issue.specimen_id %}#issue-{{ issue.pk }}">{{ issue.specimen.display_identifier }}</a></th>
             <td>{% status label=issue.state_label tone=issue.tone plain=True %}</td>
             <td>{{ issue.get_kind_display }}</td>
             <td class="vr-id">{{ issue.specimen.visit.participant.study.code }}</td>
-            <td>{% if issue.assigned_to %}{{ issue.assigned_to.get_full_name|default:issue.assigned_to.username }}{% if not issue.resolved_at and not issue.owner_available %}<br>{% status label="Needs reassignment" tone="warning" plain=True %}{% endif %}{% else %}Unassigned{% endif %}</td>
+            <td>{% if issue.assigned_to %}{{ issue.assigned_to.get_full_name|default:issue.assigned_to.username }}{% if not issue.resolved_at and not issue.owner_available %}<br>{% status label=_("Needs reassignment") tone="warning" plain=True %}{% endif %}{% else %}{% translate "Unassigned" %}{% endif %}</td>
             <td><time datetime="{{ issue.opened_at|date:'c' }}">{{ issue.opened_at|date:"Y-m-d H:i T" }}</time></td>
           </tr>
         {% endfor %}
