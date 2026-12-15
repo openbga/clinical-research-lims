@@ -1636,3 +1636,260 @@ msgstr "Teilnehmendencode, Prüfzentrum oder Organisation"
 #: views.py:331
 msgid "Participant code, visit, study or site"
 msgstr "Teilnehmendencode, Visite, Studie oder Prüfzentrum"
+
+#: templates/studies/masking.html:27 masking_views.py:129
+msgid "Protected tests"
+msgstr "Geschützte Tests"
+
+#: templates/studies/masking.html:45 masking_views.py:141
+msgid "Published tests"
+msgstr "Veröffentlichte Tests"
+
+#: templates/studies/masking.html:61 masking_views.py:142
+msgid "Access decisions"
+msgstr "Zugriffsentscheidungen"
+
+#: templates/studies/masking.html:80 masking_views.py:144
+msgid "Eligible accounts"
+msgstr "Geeignete Konten"
+
+#: templates/studies/masking.html:97 masking_views.py:145
+msgid "Decision history"
+msgstr "Entscheidungsverlauf"
+
+#: templates/studies/masking.html:30
+msgid "Protected on"
+msgstr "Geschützt am"
+
+#: templates/studies/masking.html:30
+msgid "Protected by"
+msgstr "Geschützt von"
+
+#: templates/studies/masking.html:68
+msgid "Revoked"
+msgstr "Widerrufen"
+
+#: templates/studies/masking.html:68
+msgid "New grant required"
+msgstr "Neue Zugriffsfreigabe erforderlich"
+
+#: templates/studies/masking.html:83
+msgid "Qualifying roles"
+msgstr "Rollen, die den Zugriff ermöglichen"
+
+#: templates/studies/masking.html:10
+msgid "protected tests"
+msgstr "geschützte Tests"
+
+#: templates/studies/masking.html:56
+msgid "published tests"
+msgstr "veröffentlichte Tests"
+
+#: templates/studies/masking.html:18
+msgid "accounts"
+msgstr "Konten"
+
+#: templates/studies/masking.html:81
+msgid "eligible accounts"
+msgstr "geeignete Konten"
+
+#: templates/studies/masking.html:61
+msgid "decisions"
+msgstr "Entscheidungen"
+
+#: forms.py:179 masking_views.py:1 templates/studies/closeout.html:14 templates/studies/masking_form.html:5 templates/studies/protocol_detail.html:13 templates/studies/study_detail.html:11
+msgid "Result masking"
+msgstr "Ergebnismaskierung"
+
+#: templates/studies/masking.html:52 masking_views.py:32
+msgid "Protect test"
+msgstr "Test schützen"
+
+#: templates/studies/masking.html:20 masking_views.py:33
+msgid "Grant access"
+msgstr "Zugriff gewähren"
+
+#: templates/studies/masking.html:71 templates/studies/masking_form.html:20 masking_views.py:34
+msgid "Revoke access"
+msgstr "Zugriff widerrufen"
+
+#: templates/studies/masking.html:20
+msgid "No active grants"
+msgstr "Keine aktiven Zugriffsfreigaben"
+
+#: templates/studies/masking.html:22
+msgid "Before protecting a test"
+msgstr "Vor dem Schutz eines Tests"
+
+#: templates/studies/masking.html:28
+msgid "No protected tests"
+msgstr "Keine geschützten Tests"
+
+#: templates/studies/masking.html:46
+msgid "No tests available to protect"
+msgstr "Keine Tests verfügbar, die geschützt werden können"
+
+#: templates/studies/masking.html:62
+msgid "No access decisions"
+msgstr "Keine Zugriffsentscheidungen"
+
+#: templates/studies/masking.html:81
+msgid "No eligible accounts"
+msgstr "Keine geeigneten Konten"
+
+#: templates/studies/masking.html:97
+msgid "No masking decisions yet"
+msgstr "Noch keine Entscheidungen zur Maskierung"
+
+#: templates/studies/masking_form.html:10
+msgid "Permanent protection"
+msgstr "Dauerhafter Schutz"
+
+#: templates/studies/masking_form.html:15
+msgid "Study-wide access"
+msgstr "Studienweiter Zugriff"
+
+#: templates/studies/masking_form.html:36
+msgid "Review current settings"
+msgstr "Aktuelle Einstellungen prüfen"
+
+#: templatetags/study_history.py:20
+msgid "Test protected"
+msgstr "Test geschützt"
+
+#: templatetags/study_history.py:21
+msgid "Result access granted"
+msgstr "Zugriff auf Ergebnisse gewährt"
+
+#: templatetags/study_history.py:22
+msgid "Result access revoked"
+msgstr "Zugriff auf Ergebnisse widerrufen"
+
+#: templates/studies/masking.html:18
+msgid "Active grants remain in effect. You can revoke access, including for inactive accounts. Protecting another test or granting access requires an open study."
+msgstr "Aktive Zugriffsfreigaben bleiben wirksam. Sie können den Zugriff auch für inaktive Konten widerrufen. Um einen weiteren Test zu schützen oder Zugriff zu gewähren, muss die Studie offen sein."
+
+#: templates/studies/masking.html:20
+msgid "Nobody can work on the protected results or open instrument or sponsor files. Grant access to staff with the appropriate roles."
+msgstr "Derzeit kann niemand mit den geschützten Ergebnissen arbeiten oder Geräte- oder Sponsordateien öffnen. Gewähren Sie Mitarbeitenden mit den passenden Rollen Zugriff."
+
+#: templates/studies/masking.html:22
+msgid "You can grant access first. Plan for result entry, independent review and sponsor transfers. Ask another authorized manager to approve your own access."
+msgstr "Sie können vorab Zugriff gewähren. Planen Sie die Ergebniserfassung, die unabhängige Prüfung und die Sponsortransfers. Bitten Sie eine andere berechtigte Person aus der Studienleitung, Ihren eigenen Zugriff zu genehmigen."
+
+#: templates/studies/masking.html:28
+msgid "Ordinary result and file permissions apply until a test is protected."
+msgstr "Solange kein Test geschützt ist, gelten die üblichen Berechtigungen für Ergebnisse und Dateien."
+
+#: templates/studies/masking.html:41
+msgid "Protection is permanent. It applies to the same local code in every protocol version, regardless of letter case. Test names and work status remain visible."
+msgstr "Der Schutz ist dauerhaft. Er gilt für denselben lokalen Code in allen Protokollversionen, unabhängig von der Groß- und Kleinschreibung. Testnamen und Bearbeitungsstatus bleiben sichtbar."
+
+#: templates/studies/masking.html:46
+msgid "Only unprotected codes from published protocol versions appear here."
+msgstr "Hier erscheinen nur ungeschützte Codes aus veröffentlichten Protokollversionen."
+
+#: templates/studies/masking.html:58
+msgid "Protecting even one test requires a grant for every instrument and sponsor file in this study, including archives. A different local code needs separate protection."
+msgstr "Sobald ein Test geschützt ist, benötigen Sie für alle Geräte- und Sponsordateien dieser Studie eine Zugriffsfreigabe, einschließlich archivierter Dateien. Ein anderer lokaler Code muss separat geschützt werden."
+
+#: templates/studies/masking.html:62
+msgid "The latest decision for each account appears here."
+msgstr "Hier steht die letzte Entscheidung zu jedem Konto."
+
+#: templates/studies/masking.html:77
+msgid "Suspending an assignment, deactivating an account or removing a qualifying role held at approval ends the grant. Restoring eligibility requires a new grant to regain access."
+msgstr "Die Zugriffsfreigabe endet, wenn die Studienzuweisung ausgesetzt, das Konto deaktiviert oder eine bei der Genehmigung maßgebliche Rolle entzogen wird. Wenn das Konto wieder geeignet ist, muss der Zugriff erneut gewährt werden."
+
+#: templates/studies/masking.html:81
+msgid "Only other active team members and administrators with a result or export role and no active grant appear here. Shared demo accounts are excluded."
+msgstr "Hier erscheinen nur andere aktive Teammitglieder und Administrationskonten mit einer Rolle für Ergebnisse oder Exporte, die keine aktive Zugriffsfreigabe haben. Gemeinsam genutzte Demokonten sind ausgeschlossen."
+
+#: templates/studies/masking.html:94
+msgid "Each grant covers all protected results in this study, including earlier records and tests protected later. The account still needs the role for each action."
+msgstr "Jede Zugriffsfreigabe gilt für alle geschützten Ergebnisse dieser Studie, einschließlich früherer Aufzeichnungen und später geschützter Tests. Für jede Aktion benötigt das Konto weiterhin die passende Rolle."
+
+#: templates/studies/masking_form.html:11
+#, python-format
+msgid "Protecting %(code)s in %(study)s cannot be undone. It covers every past and future result for this local code, including different letter cases and earlier protocol versions."
+msgstr "Der Schutz von %(code)s in %(study)s ist unwiderruflich. Er gilt für alle bisherigen und künftigen Ergebnisse mit diesem lokalen Code, auch bei abweichender Groß- und Kleinschreibung und in früheren Protokollversionen."
+
+#: templates/studies/masking_form.html:12
+msgid "Only people with a grant and the right role will be able to work with these results or any instrument or sponsor file for this study, including archives. Earlier downloads cannot be recalled."
+msgstr "Nur Personen mit Zugriffsfreigabe und passender Rolle können mit diesen Ergebnissen oder mit Geräte- und Sponsordateien dieser Studie arbeiten, einschließlich archivierter Dateien. Frühere Downloads lassen sich nicht zurückholen."
+
+#: templates/studies/masking_form.html:16
+#, python-format
+msgid "This gives %(username)s access to all protected results in %(study)s, including earlier records and any tests protected later."
+msgstr "Damit erhält %(username)s Zugriff auf alle geschützten Ergebnisse in %(study)s, einschließlich früherer Aufzeichnungen und später geschützter Tests."
+
+#: templates/studies/masking_form.html:17
+msgid "Their roles still determine which actions they can take and whether they can open instrument and sponsor files, including archives."
+msgstr "Die Rollen des Kontos bestimmen weiterhin, welche Aktionen möglich sind und ob Geräte- und Sponsordateien einschließlich archivierter Dateien geöffnet werden können."
+
+#: templates/studies/masking_form.html:21
+#, python-format
+msgid "End the grant for %(username)s in %(study)s. Restoring access to protected results and files requires a new grant. Earlier downloads cannot be recalled."
+msgstr "Widerrufen Sie die Zugriffsfreigabe für %(username)s in %(study)s. Für erneuten Zugriff auf geschützte Ergebnisse und Dateien ist eine neue Zugriffsfreigabe erforderlich. Frühere Downloads lassen sich nicht zurückholen."
+
+#: templates/studies/masking_form.html:31
+msgid "This study is locked. You can only revoke access."
+msgstr "Diese Studie ist gesperrt. Sie können nur Zugriff widerrufen."
+
+#: templates/studies/masking_form.html:33
+msgid "The selection or confirmation changed. Review the current settings before making a new decision."
+msgstr "Die Auswahl oder die Bestätigung hat sich geändert. Prüfen Sie die aktuellen Einstellungen, bevor Sie erneut entscheiden."
+
+#: templates/studies/protocol_detail.html:34
+msgid "Protection follows a local test code across versions, even if its letter case changes. Review any new codes for separate protection after publication."
+msgstr "Der Schutz gilt für denselben lokalen Testcode in allen Versionen, auch bei abweichender Groß- und Kleinschreibung. Prüfen Sie nach der Veröffentlichung, welche neuen Codes separat geschützt werden sollen."
+
+#: forms.py:186
+msgid "Saved in the masking decision history. Leave out identifying details, results and treatment assignments."
+msgstr "Der Grund wird im Verlauf der Maskierungsentscheidungen gespeichert. Lassen Sie Angaben zur Identität, Ergebnisse und Behandlungszuweisungen weg."
+
+#: masking.py:40
+msgid "Result masking changed. Review the current settings before confirming again."
+msgstr "Die Ergebnismaskierung hat sich geändert. Prüfen Sie die aktuellen Einstellungen, bevor Sie erneut bestätigen."
+
+#: masking.py:259
+msgid "Choose a result masking action and its target."
+msgstr "Wählen Sie eine Aktion zur Ergebnismaskierung und das zugehörige Ziel aus."
+
+#: masking.py:271
+msgid "Ask another manager to grant you access."
+msgstr "Bitten Sie eine andere Person aus der Studienleitung, Ihnen Zugriff zu gewähren."
+
+#: masking.py:273
+msgid "This account already has access to the protected results."
+msgstr "Dieses Konto hat bereits Zugriff auf die geschützten Ergebnisse."
+
+#: masking.py:275
+msgid "There is no grant to revoke for this account."
+msgstr "Für dieses Konto gibt es keine Zugriffsfreigabe, die widerrufen werden kann."
+
+#: masking.py:287
+msgid "Choose an eligible laboratory account for this study."
+msgstr "Wählen Sie ein Laborkonto aus, das für den Zugriff auf diese Studie geeignet ist."
+
+#: masking.py:305
+msgid "Choose a published test that is not already protected."
+msgstr "Wählen Sie einen veröffentlichten Test aus, der noch nicht geschützt ist."
+
+#: masking.py:360
+msgid "Enter a reason of 1 to 500 characters."
+msgstr "Geben Sie einen Grund mit 1 bis 500 Zeichen ein."
+
+#: templates/studies/masking.html:10
+#, python-format
+msgid "%(count)s protected test"
+msgid_plural "%(count)s protected tests"
+msgstr[0] "%(count)s geschützter Test"
+msgstr[1] "%(count)s geschützte Tests"
+
+#: templates/studies/masking.html:11
+#, python-format
+msgid "%(count)s active grant"
+msgid_plural "%(count)s active grants"
+msgstr[0] "%(count)s aktive Zugriffsfreigabe"
+msgstr[1] "%(count)s aktive Zugriffsfreigaben"
