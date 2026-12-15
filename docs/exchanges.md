@@ -265,10 +265,14 @@ in the report should match the digest of the exact `fixture-export.json` bytes.
 
 ### Before a sponsor evaluation
 
-A passing report shows that the frozen cells agree with the fixture's release and
-protocol facts, the declared mappings cover the included rows, and the observation
-keys and delivery history are internally consistent. Matching digests show that
-those exact bytes can be reproduced.
+In this example, each source participant stays at one site and maps to a distinct
+synthetic subject ID. Each synthetic subject and visit pair maps back to one original
+scheduled visit. Each barcode identifies one material at one original visit, and all
+rows for a visit share one collection time or all leave it empty. Test codes and
+units follow the original scheduled protocol. The evaluator checks the frozen rows
+against the supplied release, protocol and earlier-row facts for internal
+consistency. Complete delivery history and sender identity require separate
+evidence. Matching digests show that the same bytes can be reproduced.
 
 | Still to verify | What the laboratory and sponsor need |
 | --- | --- |
