@@ -1,0 +1,66 @@
+{
+  "id": "studies-requirement-remove",
+  "routes": [
+    "requirement-remove"
+  ],
+  "title": "Remove requirement",
+  "purpose": "Drop one expected container from a draft visit.",
+  "summary": "Check the study, planned visit and test code before removing the requirement. The expected container count in this draft will decrease by one.",
+  "tasks": [
+    {
+      "title": "Confirm the requirement",
+      "steps": [
+        "Check the visit, time point and test code named on the form.",
+        "Select [[Cancel]] if you meant to change the specimen type or reporting unit."
+      ]
+    },
+    {
+      "title": "Remove it from the draft",
+      "steps": [
+        "Enter a [[Reason]] and select [[Remove requirement]].",
+        "Check the remaining requirements on the protocol page."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "To correct a requirement, open its test code on the draft.",
+    "If this was the last requirement, add another or remove the empty visit before publishing.",
+    "The change has no effect on visits attached to a published schedule."
+  ],
+  "sections": [
+    {
+      "title": "Removal",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "Remove requirement",
+          "description": "Removes this row and records the change in the draft history. A replacement can be added separately."
+        },
+        {
+          "label": "If the draft changes",
+          "description": "A change anywhere in this draft advances its revision. If someone has edited or published it, reload the protocol and review the new state before trying again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/protocols.py",
+    "studies/tests/test_protocols.py"
+  ]
+}

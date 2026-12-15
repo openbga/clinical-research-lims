@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}{% breadcrumbs section="Results" section_url=list_url record=specimen.barcode record_url=detail_url current=page_title %}{% endblock %}
+{% block content %}
+{% form_page form=form cancel_url=detail_url submit_label=submit_label %}
+  <fieldset class="vr-form-section">
+    <legend>{{ specimen.barcode }} · {{ specimen.requirement.test_code }}</legend>
+    <dl class="vr-facts">
+      {% fact label="Study" value=specimen.visit.participant.study.code %}
+      {% fact label="Visit" value=specimen.visit.label %}
+      {% fact label="Specimen type" value=specimen.specimen_type %}
+      {% if latest %}
+        {% fact label="Revision" value=latest.revision %}
+        {% fact label="Recorded value" %}<strong>{{ latest.value }} {{ latest.unit }}</strong>{% endfact %}
+        {% if review and prior_release %}
+          {% fact label="Previous release" %}{{ prior_release.value }} {{ prior_release.unit }} (revision {{ prior_release.revision }}){% endfact %}
+        {% endif %}
+        {% fact label="QC" value=latest.get_qc_display %}
+        {% fact label="Entered by" %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
+        {% if latest.reason %}{% fact label="Entry reason" value=latest.reason wide=True %}{% endif %}
+        {% if latest.review.reason %}{% fact label="Review reason" value=latest.review.reason wide=True %}{% endif %}
+      {% endif %}
+    </dl>
+    {% if latest.released_at %}
+      {% notice tone="warning" label="Amendment" %}Saving a revision pauses new transfers until someone else reviews and releases it.{% endnotice %}
+    {% endif %}
+    {{ form.expected_revision }}
+    {% if review %}{{ form.decision.as_field_group }}{% else %}
+      {{ form.value.as_field_group }}
+      {{ form.qc.as_field_group }}
+    {% endif %}
+    {{ form.reason.as_field_group }}
+  </fieldset>
+{% endform_page %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load ui result_ui %}
+{% block page_actions %}
+  {% if can_enter %}<a class="btn btn-primary" href="{% url 'result-import' %}">Import results</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% panel title="Results" heading_id="results-heading" hidden_title=True table=True %}
+  {% grid_toolbar label="Filter results" grid="results.worklist" %}
+  {% list_results items=page_obj noun="specimens" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No specimens ready for testing" empty_body="Accepted specimens appear here once any open discrepancies are resolved." %}
+    {% chosen_query_string as list_query %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" data-vr-grid="results.worklist" data-vr-grid-version="1" aria-labelledby="results-heading">
+        <thead><tr>
+          {% sort_header label="Specimen" asc="specimen" desc="-specimen" col="specimen" locked=True %}
+          {% sort_header label="Status" asc="state" desc="-state" col="state" %}
+          {% sort_header label="Study" asc="study" desc="-study" col="study" %}
+          {% sort_header label="Test" asc="test" desc="-test" col="test" %}
+          {% sort_header label="Received" asc="received" desc="-received" col="received" %}
+        </tr></thead>
+        <tbody>
+        {% for specimen in page_obj %}
+          <tr>
+            <th scope="row"><a class="vr-row-link" href="{% url 'result-detail' specimen.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ specimen.barcode }}</a></th>
+            <td>{% with state=specimen.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</td>
+            <td class="vr-id">{{ specimen.visit.participant.study.code }}</td>
+            <td>{{ specimen.requirement.test_code }}<br><span class="vr-muted small">{{ specimen.specimen_type }}</span></td>
+            <td><time datetime="{{ specimen.received_at|date:'c' }}">{{ specimen.received_at|date:"Y-m-d H:i T" }}</time></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

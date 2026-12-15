@@ -1,0 +1,109 @@
+{
+  "id": "specimens-resolve",
+  "routes": [
+    "discrepancy-resolve"
+  ],
+  "title": "Resolve discrepancy",
+  "purpose": "Close a specific discrepancy with an attributed explanation.",
+  "summary": "Review the finding and any site reply before closing this question. For a received specimen on timing hold, choose whether to accept or reject it and explain your decision.",
+  "tasks": [
+    {
+      "title": "Document a decision",
+      "steps": [
+        "Check the discrepancy type and affected barcode or line number.",
+        "Compare the finding with any site reply and read the effect shown.",
+        "Enter the [[Resolution]] and select [[Resolve discrepancy]]."
+      ]
+    },
+    {
+      "title": "Decide a timing hold after receipt",
+      "steps": [
+        "Check the collection date and visit window against the site reply.",
+        "Under [[Timing decision]], choose [[Accept for result entry]] or [[Reject specimen]].",
+        "Explain your decision in [[Resolution]], then select [[Resolve discrepancy]]."
+      ]
+    },
+    {
+      "title": "Handle an item that arrived late",
+      "steps": [
+        "If the missing item arrived, select [[Cancel]].",
+        "Open [[Record receipt]] on the specimen and explain the late arrival there."
+      ]
+    },
+    {
+      "title": "Leave a hold in place",
+      "steps": [
+        "If the review is incomplete, select [[Cancel]].",
+        "Return to the specimen record to assign the open question for follow-up."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Resolving a missing question without receipt ends the option to receive that line.",
+    "Resolving an unsuitable or unexpected arrival rejects that container.",
+    "Rejecting a specimen on timing hold permanently excludes it from testing. A timing review cannot release an unsuitable hold.",
+    "A site reply by itself leaves the question open."
+  ],
+  "sections": [
+    {
+      "title": "Before you save",
+      "items": [
+        {
+          "label": "Finding and Site reply",
+          "description": "Confirm the affected item and read the internal finding. A reply is shown if the site has submitted one. You can close a question without an assignment or reply."
+        },
+        {
+          "label": "Timing decision",
+          "description": "Required only for a received specimen on Timing hold. No choice is selected in advance. Accept for result entry makes the specimen available to the results worklist. Reject specimen excludes it from testing. The decision appears in History."
+        },
+        {
+          "label": "Resolution",
+          "description": "Required, up to 500 characters. Explain the final decision using codes. The resolution stays on the laboratory record with the account and time. Once closed, this question cannot be reopened."
+        }
+      ]
+    },
+    {
+      "title": "Effect of closure",
+      "items": [
+        {
+          "label": "Not sent",
+          "description": "The site omitted the item. The line stays without a barcode or receipt."
+        },
+        {
+          "label": "Missing on arrival",
+          "description": "The search ends without recording receipt. Use Record receipt instead if the item arrived."
+        },
+        {
+          "label": "Unexpected arrival or Unsuitable on arrival",
+          "description": "The held item becomes Rejected and remains ineligible for testing."
+        },
+        {
+          "label": "Collection outside visit window",
+          "description": "A timing decision applies only to this specimen. Before receipt, resolving the question closes the timing review and leaves receipt outstanding. A separate missing, unsuitable or rejected status stays in effect. If a new reply arrives during review, reopen the question and check it before saving."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

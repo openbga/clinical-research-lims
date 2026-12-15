@@ -1,0 +1,87 @@
+{
+  "id": "transfers-response",
+  "routes": [
+    "transfer-response"
+  ],
+  "title": "Record response",
+  "purpose": "Save the sponsor’s decision for a delivered file.",
+  "summary": "Record one acceptance or rejection for the whole file. Check the study, sponsor and file number against the reply before saving.",
+  "tasks": [
+    {
+      "title": "Record acceptance",
+      "steps": [
+        "Select [[Accepted]] in [[Sponsor decision]].",
+        "Enter the sponsor’s reference in [[Response reference]].",
+        "Choose [[Record response]]."
+      ]
+    },
+    {
+      "title": "Record rejection",
+      "steps": [
+        "Select [[Rejected]] in [[Sponsor decision]].",
+        "Enter the [[Response reference]] and summarize the issue in [[Reason]].",
+        "Choose [[Record response]]. Return to the study to check results and mappings before preparing a replacement."
+      ]
+    },
+    {
+      "title": "Handle a mixed reply",
+      "steps": [
+        "Choose [[Cancel]] and clarify the decision with the sponsor.",
+        "Return when you have one decision for the whole file."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only a handed-off file awaiting a response can receive a decision. A saved decision cannot be replaced.",
+    "A rejection makes eligible releases available again. It does not send a replacement.",
+    "Leave names, participant codes and test results out of the reference and reason."
+  ],
+  "sections": [
+    {
+      "title": "Before saving",
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Check the file name, study code and sponsor shown on the form. A decision requires a recorded delivery with no previous response. Partial decisions are unavailable."
+      ]
+    },
+    {
+      "title": "Sponsor response",
+      "items": [
+        {
+          "label": "Sponsor decision",
+          "description": "Required. Accepted closes this delivery. Rejected keeps the original file and allows a replacement using current eligible releases. Approved corrections take precedence over earlier values."
+        },
+        {
+          "label": "Response reference",
+          "description": "Required. Use the sponsor’s reference code, up to 120 characters. Exclude names and participant details."
+        },
+        {
+          "label": "Reason",
+          "description": "Required for rejection, optional for acceptance. Use up to 500 characters. Exclude names, participant codes and result values."
+        },
+        {
+          "label": "Record response",
+          "description": "Saves the decision with the account and time in History. If someone has already recorded a response, check the latest transfer state. The original file is preserved."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the transfer without saving a response."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/permissions.py",
+    "transfers/forms.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/services.py",
+    "transfers/tests/test_pages.py",
+    "transfers/tests/test_delivery.py",
+    "transfers/templates/transfers/form.html",
+    "templates/includes/grouped_fields.html",
+    "templates/includes/form_page.html"
+  ]
+}

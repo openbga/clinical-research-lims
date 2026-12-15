@@ -1,0 +1,91 @@
+{
+  "id": "studies-plan-form",
+  "routes": [
+    "plan-add",
+    "plan-edit"
+  ],
+  "title": "Add or edit visit",
+  "purpose": "Define the visit name, time point and timing for one row of a draft schedule.",
+  "summary": "Each combination of visit name and time point appears once per version. The participant’s day 1 determines the planned calendar date.",
+  "tasks": [
+    {
+      "title": "Add a visit",
+      "steps": [
+        "Enter [[Visit name]] and an optional [[Time point]].",
+        "Enter [[Study day]], [[Early days]] and [[Late days]].",
+        "Select [[Add visit]], then add the expected containers on the protocol page."
+      ]
+    },
+    {
+      "title": "Change a planned visit",
+      "steps": [
+        "Review the version and current visit before editing.",
+        "Change the relevant fields and give a [[Reason]].",
+        "Select [[Save changes]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Day 1 is the reference date. Day −1 is the day before it. There is no day zero.",
+    "Use different time points to distinguish multiple planned visits with the same name.",
+    "Changing an existing draft visit preserves its attached requirements. Review them separately."
+  ],
+  "sections": [
+    {
+      "title": "Visit and window",
+      "items": [
+        {
+          "label": "Visit name",
+          "description": "Required, up to 80 characters. A name and time point must be unique together within a version, ignoring case."
+        },
+        {
+          "label": "Time point",
+          "description": "Optional, up to 60 characters. Use a descriptive label such as 30 min before. Leaving the field blank still identifies a distinct visit with that name."
+        },
+        {
+          "label": "Study day",
+          "description": "A whole number from −36500 to −1 or 1 to 36500. Day 2 is one calendar day after day 1."
+        },
+        {
+          "label": "Early days",
+          "description": "A whole number from 0 to 3650. Subtract this many calendar days from the target to get the first day in the window."
+        },
+        {
+          "label": "Late days",
+          "description": "A whole number from 0 to 3650. Add this many calendar days to the target to get the last day in the window. Both endpoints count."
+        },
+        {
+          "label": "Transfer text",
+          "description": "Use single-line text without control characters or a leading =, +, - or @ sign. The laboratory sends these labels unchanged in sponsor data."
+        },
+        {
+          "label": "Reason when editing",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "If the draft changes",
+          "description": "A change anywhere in this draft advances its revision. If someone has edited or published it, reload the protocol and review the new state before trying again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/protocols.py",
+    "studies/validators.py",
+    "studies/tests/test_protocols.py",
+    "studies/tests/test_scheduling.py"
+  ]
+}

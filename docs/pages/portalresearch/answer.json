@@ -1,0 +1,104 @@
+{
+  "id": "portalresearch-answer",
+  "routes": [
+    "portal-answer"
+  ],
+  "title": "Answer query",
+  "purpose": "Send the site's reply to one laboratory question about a visit container.",
+  "summary": "Check the question against the visit and container before replying on behalf of your site. The laboratory reviews your reply and decides when to close the question.",
+  "tasks": [
+    {
+      "title": "Reply to the laboratory",
+      "steps": [
+        "Match [[Study]], [[Participant]], [[Site]] and [[Scheduled]] to the visit you are reviewing.",
+        "Check [[Container]] and read the [[Question]].",
+        "Enter a concise answer in [[Site reply]]. Use codes only and leave out personal details.",
+        "Select [[Answer query]] and check the recorded reply on the visit."
+      ]
+    },
+    {
+      "title": "Check the visit before answering",
+      "steps": [
+        "Select [[Cancel]] to return to the visit without sending a reply.",
+        "Review the container and original [[Dispatch manifest]] if needed.",
+        "Return to [[Laboratory queries]] on the visit to answer while the question is still open."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only one reply is allowed per question across the site. Check it before saving.",
+    "The laboratory and authorized site users can read the reply. Keep names and other identifying details out of [[Site reply]].",
+    "A reply leaves the query open for laboratory review. Check its status on the visit.",
+    "If someone already replied or the laboratory resolved the question, refresh the visit to see the latest status.",
+    "For a timing question, check [[Collection time]] against the [[Planned window]]. Another question for the same container needs its own reply."
+  ],
+  "sections": [
+    {
+      "title": "Check the question",
+      "paragraphs": [
+        "Only portal users with current access to the active site and its organization can reply. The site must still be assigned to this study. The action is available only while the site has yet to answer and the laboratory has yet to close the question."
+      ],
+      "items": [
+        {
+          "label": "Visit heading",
+          "description": "The visit name and optional time point. Study and Participant give the codes for that visit, Site shows its name and study code, and Scheduled is the planned date."
+        },
+        {
+          "label": "Container",
+          "description": "The barcode or omitted line number, specimen type and test code when the container matches a requirement."
+        },
+        {
+          "label": "Query",
+          "description": "The kind of discrepancy being reviewed."
+        },
+        {
+          "label": "Question",
+          "description": "The laboratory's question for your site. Check the visit and container above before replying."
+        },
+        {
+          "label": "Planned window",
+          "description": "On a timing question, the scheduled range is inclusive and uses the laboratory time zone shown. The first and last dates are both allowed."
+        },
+        {
+          "label": "Collection time and Dispatch time",
+          "description": "For a timing question, compare the original collection time with the visit window. Outside window means its calendar date was outside that range. The dispatch is shown separately. Neither time can be edited here."
+        }
+      ]
+    },
+    {
+      "title": "Submit a reply",
+      "items": [
+        {
+          "label": "Site reply",
+          "description": "Required text of up to 500 characters. A blank answer or spaces alone will not save. Use coded references and omit personal information."
+        },
+        {
+          "label": "Answer query",
+          "description": "Save one site response and its time, then return to the visit. The question shows Site replied until the laboratory resolves it. The reply cannot be edited. Contact the laboratory to correct an error."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the visit without replying. On the full page, the visit name returns to the record and Study visits opens the list."
+        }
+      ],
+      "paragraphs": [
+        "Correct any validation errors before submitting again. If a colleague answered first or the laboratory resolved the query, the earlier action stands. Reload the visit to check the latest status. Contact the laboratory if your site access has changed."
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "portalresearch/templates/portalresearch/action.html",
+    "portalresearch/tests/test_portal.py",
+    "studies/permissions.py",
+    "specimens/forms.py",
+    "specimens/models.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "templates/includes/form_page.html",
+    "portalresearch/templates/portalresearch/_timing.html",
+    "studies/models.py",
+    "studies/scheduling.py"
+  ]
+}

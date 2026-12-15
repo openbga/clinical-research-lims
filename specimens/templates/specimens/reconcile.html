@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load ui tz %}
+{% block breadcrumbs %}
+  {% url 'visit-list' as visits_url %}{% url 'visit-detail' visit.pk as visit_url %}
+  {% breadcrumbs section="Visits" section_url=visits_url record=visit.label record_url=visit_url current=page_title %}
+{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li>{% if visit.status != "scheduled" %}{% status label=visit.get_status_display tone="neutral" %}{% elif not shipment %}{% status label="Awaiting dispatch" tone="neutral" %}{% elif open_queries %}{% status label="Open discrepancies" tone="warning" %}{% elif pending %}{% status label="Awaiting receipt" tone="progress" %}{% else %}{% status label="Reconciled" tone="success" %}{% endif %}</li>
+    <li class="vr-break-anywhere">{{ visit.participant.study.code }}</li>
+    <li class="vr-break-anywhere">{{ visit.participant.code }}</li>
+    <li class="vr-break-anywhere">{{ visit.label }}</li>
+    <li><time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time></li>
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if can_receive %}
+    {% if shipment %}<a class="btn btn-outline-secondary" href="{% url 'specimen-unexpected' visit.pk %}">Record unexpected arrival</a>
+    {% else %}<a class="btn btn-primary" href="{% url 'specimen-dispatch' visit.pk %}">Record dispatch</a>{% endif %}
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if open_queries %}{% notice tone="warning" label="Follow up" %}{{ open_queries }} open discrepanc{{ open_queries|pluralize:"y,ies" }}. Select the affected line to review the question and site reply.{% endnotice %}{% endif %}
+  {% record_layout %}
+    {% fill lead %}
+    {% panel title="Visit manifest" %}
+      <dl class="vr-facts">
+        {% fact label="Site" value=visit.participant.site.name %}
+        {% fact label="Protocol version" value=visit.plan.protocol.label %}
+        {% fact label="Expected" value=required|length %}
+        {% if shipment %}
+          {% fact label="Declared" %}{{ sent }}{% endfact %}
+          {% fact label="Expected items received" %}{{ received }}{% endfact %}
+          {% fact label="Additional arrivals" %}{{ additional|length }}{% endfact %}
+          {% fact label="Manifest reference" value=shipment.reference class="vr-id vr-id-wrap" %}
+          {% fact label="Dispatch time" %}<time datetime="{{ shipment.dispatched_at|date:'c' }}">{{ shipment.dispatched_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+          {% fact label="Recorded by" value=shipment.declared_by.get_full_name|default:shipment.declared_by.username %}
+          {% fact label="Recorded" %}<time datetime="{{ shipment.recorded_at|date:'c' }}">{{ shipment.recorded_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+        {% else %}
+          {% fact label="Manifest" value="No declaration yet" %}
+        {% endif %}
+      </dl>
+    {% endpanel %}
+    {% endfill %}
+    {% panel title="Collection timing" class="mb-3" %}
+      <dl class="vr-facts">
+        {% fact label="Visit window" %}<time class="text-nowrap" datetime="{{ visit.window_from|date:'Y-m-d' }}">{{ visit.window_from|date:"Y-m-d" }}</time> to <time class="text-nowrap" datetime="{{ visit.window_to|date:'Y-m-d' }}">{{ visit.window_to|date:"Y-m-d" }}</time>{% endfact %}
+        {% fact label="Collection time" empty="Unknown" %}
+          {% if shipment.collected_at %}
+            {% timezone shipment.collection_timezone %}
+              <time datetime="{{ shipment.collected_at|date:'c' }}">{{ shipment.collected_at|date:"Y-m-d H:i T" }}</time>
+            {% endtimezone %}
+          {% endif %}
+        {% endfact %}
+        {% fact label="Laboratory time zone" %}
+          {% if shipment.collection_timezone %}{{ shipment.collection_timezone }}{% else %}{% get_current_timezone as zone %}{{ zone }}{% endif %}
+        {% endfact %}
+        {% fact label="Calendar check" %}
+          {% if not shipment.collected_at %}No collection time to compare{% elif shipment.outside_window %}{% status label="Outside visit window" tone="warning" %}{% else %}{% status label="Within visit window" tone="success" %}{% endif %}
+        {% endfact %}
+      </dl>
+    {% endpanel %}
+    {% panel title="Expected containers" count=required|length table=True class="mb-3" %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table">
+        <thead><tr>
+          <th scope="col">Container</th><th scope="col">Type</th><th scope="col">Test</th>
+          <th scope="col">Declared</th><th scope="col">Received</th><th scope="col">Status</th>
+        </tr></thead>
+        <tbody>
+          {% for req, line in required %}
+            <tr>
+              <th scope="row">{% if line %}<a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' line.pk %}">{{ line.identifier }}</a>{% else %}{{ req.test_code }}{% endif %}</th>
+              <td>{{ req.specimen_type }}</td><td>{{ req.test_code }}</td>
+              <td>{% if visit.status != "scheduled" %}—{% elif not shipment %}Pending{% elif line.barcode %}Yes{% else %}No{% endif %}</td>
+              <td>{% if line.received_at %}<time datetime="{{ line.received_at|date:'c' }}">{{ line.received_at|date:"Y-m-d H:i T" }}</time>{% else %}—{% endif %}</td>
+              <td>{% if line %}{% status label=line.get_status_display tone=line.tone plain=True %}{% elif visit.status != "scheduled" %}{{ visit.get_status_display }}{% else %}Expected{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% endpanel %}
+    {% if additional %}
+      {% panel title="Additional arrivals" count=additional|length table=True %}
+        <div class="vr-table-wrap"><table class="table vr-table">
+          <thead><tr><th scope="col">Barcode</th><th scope="col">Type</th><th scope="col">Received</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+          {% for item in additional %}
+            <tr>
+              <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' item.pk %}">{{ item.identifier }}</a></th>
+              <td>{{ item.specimen_type }}</td>
+              <td><time datetime="{{ item.received_at|date:'c' }}">{{ item.received_at|date:"Y-m-d H:i T" }}</time></td>
+              <td>{% status label=item.get_status_display tone=item.tone plain=True %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+      {% endpanel %}
+    {% endif %}
+  {% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=visit.label %}{% endblock %}

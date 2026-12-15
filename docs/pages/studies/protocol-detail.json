@@ -1,0 +1,103 @@
+{
+  "id": "studies-protocol-detail",
+  "routes": [
+    "protocol-detail"
+  ],
+  "title": "Protocol",
+  "purpose": "Review the planned visits, time points and expected containers for one protocol version.",
+  "summary": "A draft can be edited until publication. Current and earlier versions show the exact plans that their visits use.",
+  "tasks": [
+    {
+      "title": "Complete a draft",
+      "steps": [
+        "Select [[Add visit]] and enter the study day and allowed window.",
+        "On the visit, select [[Add requirement]] once per expected container.",
+        "Review every test code and reporting unit before selecting [[Publish protocol]]."
+      ]
+    },
+    {
+      "title": "Correct the draft",
+      "steps": [
+        "Select [[Edit visit]] to change a name, time point or planned window.",
+        "Open a test code to edit its requirement. Use [[Remove]] to drop it.",
+        "To remove an entire visit, remove its requirements first.",
+        "To correct the sponsor’s version label before publication, select [[Edit version]]."
+      ]
+    },
+    {
+      "title": "Plan an amendment",
+      "steps": [
+        "Open the current version and select [[Start amendment]].",
+        "If another draft is already in progress, open that draft from the study."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only assigned study managers, supervisors and administrators see editing actions.",
+    "The [[Incomplete schedule]] notice remains until every planned visit has at least one requirement.",
+    "An amendment leaves all previously scheduled visits attached to their original versions."
+  ],
+  "sections": [
+    {
+      "title": "Reading the schedule",
+      "items": [
+        {
+          "label": "Protocol",
+          "description": "Review the study, sponsor and version label. Published versions identify the person and time of publication. A draft shows its current revision."
+        },
+        {
+          "label": "Planned visits",
+          "description": "Ordered by study day. Each heading identifies the visit and optional time point. The early and late allowances extend the window around the target date."
+        },
+        {
+          "label": "Requirements",
+          "description": "Each row is one expected container with its own test code, specimen type and reporting unit. Receipt and results are recorded separately."
+        },
+        {
+          "label": "History",
+          "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+        }
+      ]
+    },
+    {
+      "title": "Actions by version",
+      "items": [
+        {
+          "label": "Draft",
+          "description": "Add or edit visits and requirements. Removing a visit requires an empty requirement list. Publish protocol appears when the schedule is complete."
+        },
+        {
+          "label": "Current",
+          "description": "The latest published version supplies new registrations. A manager can start an amendment if no draft is open."
+        },
+        {
+          "label": "Earlier",
+          "description": "The schedule remains readable for visits already attached to it. Start changes from the current version."
+        },
+        {
+          "label": "Concurrent edits",
+          "description": "A change anywhere in this draft advances its revision. If someone has edited or published it, reload the protocol and review the new state before trying again."
+        },
+        {
+          "label": "Edit version",
+          "description": "Allows a manager to correct the draft label with a reason. This leaves the draft's visit rows in place."
+        }
+      ]
+    },
+    {
+      "title": "Who can open this page",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/templates/studies/protocol_detail.html",
+    "studies/protocols.py",
+    "studies/tests/test_protocols.py"
+  ]
+}

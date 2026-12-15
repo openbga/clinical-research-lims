@@ -1,0 +1,80 @@
+{
+  "id": "studies-participant-create",
+  "routes": [
+    "participant-create"
+  ],
+  "title": "Add participant",
+  "purpose": "Register a coded participant at an investigator site and create visits from the current protocol.",
+  "summary": "Check the study, version, participant code and day 1 before saving. The laboratory uses these details to generate the entire visit schedule.",
+  "tasks": [
+    {
+      "title": "Confirm the registration",
+      "steps": [
+        "Choose the correct [[Study site]].",
+        "Enter the site-provided [[Participant code]] and the reference date in [[Day 1]]."
+      ]
+    },
+    {
+      "title": "Create and review the visits",
+      "steps": [
+        "Select [[Add participant]] once the details match the study records.",
+        "Review the planned dates and version on the participant page."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Never type a name, medical record number or participant identity key.",
+    "The code must be unique within the study, even across different sites.",
+    "Every visit is created together with this registration. If one date is out of range, the registration is not saved."
+  ],
+  "sections": [
+    {
+      "title": "Required details",
+      "items": [
+        {
+          "label": "Study site",
+          "description": "Choose a linked investigator site. The study link, directory site and organization must all be active. Portal accounts with a valid grant for this location can see its visits."
+        },
+        {
+          "label": "Participant code",
+          "description": "The assigned coded identifier. It stays fixed with the site and reference date."
+        },
+        {
+          "label": "Code format",
+          "description": "Start with a letter or digit. Use up to 40 letters, digits, periods, hyphens, slashes or underscores. Case alone does not make a code distinct."
+        },
+        {
+          "label": "Day 1",
+          "description": "Reference date for this participant. Day −1 is the previous calendar date and day 2 is the next. Planned dates can therefore fall before or after this date."
+        },
+        {
+          "label": "Add participant",
+          "description": "Schedules every visit and time point in the current published version. The visit retains that version and its expected containers."
+        },
+        {
+          "label": "If a new version was published",
+          "description": "Reload and review the new schedule before registering. A form opened against an earlier version cannot create a registration."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers, laboratory supervisors and accessioning and client services staff can make this change. Administrators can work across studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/scheduling.py",
+    "studies/services.py",
+    "studies/tests/test_scheduling.py",
+    "studies/tests/test_views.py"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "specimens-assign",
+  "routes": [
+    "discrepancy-assign"
+  ],
+  "title": "Assign discrepancy",
+  "purpose": "Set the staff member responsible for an unresolved discrepancy.",
+  "summary": "Choose a member of the receiving team to handle the question. The assignment and its reason appear in the record history.",
+  "tasks": [
+    {
+      "title": "Assign a new question",
+      "steps": [
+        "Check the specimen and finding, then review any site reply.",
+        "Choose an active team member under [[Assign to]].",
+        "Choose [[Assignment reason]] and select [[Assign discrepancy]]."
+      ]
+    },
+    {
+      "title": "Hand over an existing question",
+      "steps": [
+        "Confirm the current owner in the specimen record.",
+        "Choose a different person and select [[Hand over responsibility]].",
+        "Save and check [[Assigned to]] on the record."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The list includes only eligible, active members of this study. A former owner stays in history if their access ends.",
+    "You cannot assign the same question to its current owner again.",
+    "Assignment leaves the discrepancy open and does not change specimen eligibility."
+  ],
+  "sections": [
+    {
+      "title": "Reading the question",
+      "paragraphs": [
+        "The heading identifies the visit and specimen. The internal finding and any recorded site reply are shown for review. A closed question cannot be reassigned."
+      ]
+    },
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Assign to",
+          "description": "Select a different, active study team member with a client services, laboratory supervisor or administrator role. If the list is empty, review study membership and role assignments."
+        },
+        {
+          "label": "Assignment reason",
+          "description": "Choose Follow up with the site, Review site reply, Hand over responsibility or Correct assignment. The selected reason and the account making the change are retained."
+        },
+        {
+          "label": "Assign discrepancy",
+          "description": "Sets or replaces the current owner on the specimen and discrepancy list. The question remains available for authorized staff to resolve."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "studies-visit-create",
+  "routes": [
+    "visit-create"
+  ],
+  "title": "Schedule visit",
+  "purpose": "Add a new visit or time point from the current protocol for an existing participant.",
+  "summary": "Only visit names and time points the participant has never been scheduled for are available. The new date uses the original day 1.",
+  "tasks": [
+    {
+      "title": "Choose the new visit",
+      "steps": [
+        "Check the participant code and published protocol version named on the form.",
+        "Choose the required [[Visit and time point]]."
+      ]
+    },
+    {
+      "title": "Confirm the addition",
+      "steps": [
+        "Select [[Schedule visit]].",
+        "Review the target date, planned window and expected containers on the visit."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "An earlier booked visit cannot be scheduled again with the same name and time point, even when it was cancelled.",
+    "The site must still be active in both the study and the client directory.",
+    "Adding a visit leaves every earlier visit attached to its own protocol version."
+  ],
+  "sections": [
+    {
+      "title": "Scheduling",
+      "items": [
+        {
+          "label": "Visit and time point",
+          "description": "Required. The choices come from the current published version. The system compares the name and time point together, ignoring case, against all this participant’s visits."
+        },
+        {
+          "label": "Schedule visit",
+          "description": "Creates one new scheduled visit and its link to the published plan. No dispatch or receipt is recorded."
+        },
+        {
+          "label": "If the list changed",
+          "description": "Return to the participant page and check for new visits or a different current protocol before trying again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers, laboratory supervisors and accessioning and client services staff can make this change. Administrators can work across studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/scheduling.py",
+    "studies/tests/test_scheduling.py"
+  ]
+}

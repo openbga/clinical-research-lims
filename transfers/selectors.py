@@ -1,0 +1,212 @@
+"""Study-scoped work queues, row previews and frozen files."""
+
+from dataclasses import dataclass
+from datetime import UTC
+
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Exists, OuterRef, Subquery
+
+from results.selectors import released_results
+from studies.models import Requirement
+
+from .layout import FIELDS, checksum, csv_bytes
+from .models import Specification, State, Transfer, TransferRow
+from .permissions import transfer_studies
+
+BATCH_SIZE = 100
+QUEUES = {
+    "ready": {"has_results": True, "awaiting_handoff": False, "mapping_version__isnull": False},
+    "prepared": {"awaiting_handoff": True},
+    "sent": {"awaiting_response": True},
+    "setup": {"mapping_version__isnull": True},
+    "changed": {"changed_since_delivery": True},
+}
+
+
+def study_queue(user):
+    specs = Specification.objects.filter(study_id=OuterRef("pk")).order_by("-version")
+    batches = Transfer.objects.with_state().filter(specification__study_id=OuterRef("pk"))
+    pending = _next_results(user, None).filter(
+        specimen__visit__participant__study_id=OuterRef("pk")
+    )
+    changed = _changed_rows(user).filter(transfer__specification__study_id=OuterRef("pk"))
+    return transfer_studies(user).annotate(
+        has_results=Exists(pending),
+        changed_since_delivery=Exists(changed),
+        mapping_version=Subquery(specs.values("version")[:1]),
+        awaiting_handoff=Exists(batches.filter(state=State.PREPARED)),
+        awaiting_response=Exists(batches.filter(state=State.SENT)),
+    )
+
+
+def current_spec(study):
+    return (
+        Specification.objects.select_related("created_by")
+        .filter(study=study)
+        .order_by("-version")
+        .first()
+    )
+
+
+def published_codes(study):
+    return list(
+        Requirement.objects.filter(
+            plan__protocol__study=study, plan__protocol__published_at__isnull=False
+        )
+        .order_by("test_code")
+        .values_list("test_code", flat=True)
+        .distinct()
+    )
+
+
+def batches_for(study):
+    return Transfer.objects.with_state().filter(specification__study=study)
+
+
+def _changed_rows(user):
+    """A pending amendment suspends a release. Only a later handoff clears its flag.
+
+    There can be one outstanding preparation per study, so the latest delivered
+    row for a specimen has the greatest transfer ID among rows with a handoff.
+    Compare IDs, never exposing an unreviewed amendment or its value.
+    """
+    sent = TransferRow.objects.filter(transfer__events__action=State.SENT)
+    later = sent.filter(
+        result__specimen_id=OuterRef("result__specimen_id"),
+        transfer_id__gt=OuterRef("transfer_id"),
+    )
+    return sent.exclude(Exists(later)).exclude(result__in=released_results(user))
+
+
+def delivery_history(user, study):
+    changes = _changed_rows(user).filter(transfer_id=OuterRef("pk"))
+    return (
+        batches_for(study)
+        .filter(specification__study__in=transfer_studies(user))
+        .annotate(changed_since_delivery=Exists(changes))
+    )
+
+
+def _prior_rows(results):
+    """At most one row per specimen, across the batches the laboratory actually sent."""
+    previous = (
+        TransferRow.objects.filter(
+            result__specimen_id__in=[result.specimen_id for result in results],
+            transfer__events__action=State.SENT,
+        )
+        .select_related("result", "transfer")
+        .order_by("result__specimen_id", "-transfer_id")
+        .distinct("result__specimen_id")
+    )
+    return {row.result.specimen_id: row for row in previous}
+
+
+def _next_results(user, study):
+    # A rejected or voided batch frees the revision for another attempt.
+    taken = TransferRow.objects.filter(result=OuterRef("pk")).exclude(
+        transfer__events__action__in=(State.VOID, State.REJECTED)
+    )
+    return (
+        released_results(user, study)
+        .exclude(Exists(taken))
+        .select_related(
+            "specimen__visit__participant",
+            "specimen__visit__plan__protocol",
+            "specimen__visit__shipment",
+        )
+        .order_by("review__reviewed_at", "pk")
+    )
+
+
+def _utc(value):
+    return value.astimezone(UTC).isoformat().replace("+00:00", "Z") if value else ""
+
+
+def _row(spec, sites, result, previous, ordinal):
+    specimen = result.specimen
+    participant = specimen.visit.participant
+    plan = specimen.visit.plan
+    shipment = getattr(specimen.visit, "shipment", None)
+    if participant.site_id not in sites or plan.protocol.study_id != spec.study_id:
+        raise ValidationError(f"Row {ordinal}: Check its study and site assignment.")
+    if result.test_code not in spec.test_codes:
+        raise ValidationError("A released test has no sponsor code. Revise the specification.")
+    cells = {
+        "study": spec.study.code,
+        "protocol": plan.protocol.label,
+        "site": sites[participant.site_id],
+        "participant": participant.code,
+        "visit": plan.name,
+        "timepoint": plan.timepoint,
+        "collected_at": _utc(shipment.collected_at) if shipment else "",
+        "specimen": specimen.barcode,
+        "material": specimen.specimen_type,
+        "test": spec.test_codes[result.test_code],
+        "result": result.value,
+        "unit": result.unit,
+        "release": str(result.pk),
+        "revision": str(result.revision),
+        "released_at": _utc(result.released_at),
+        "change": "NEW",
+        "prior_batch": "",
+        "prior_release": "",
+        "prior_revision": "",
+    }
+    if previous:
+        cells["change"] = "REISSUE" if previous.result_id == result.pk else "CORRECTION"
+        cells["prior_batch"] = str(previous.transfer)
+        cells["prior_release"] = str(previous.result_id)
+        cells["prior_revision"] = previous.cells["revision"]
+    return TransferRow(result=result, ordinal=ordinal, previous=previous, cells=cells)
+
+
+@dataclass(frozen=True)
+class Preview:
+    specification: Specification
+    rows: list[TransferRow]
+    more: bool
+    digest: str
+    token: str
+
+
+def preview(user, study):
+    """Check the release set and produce the same files for preview and preparation.
+
+    The preview runs inside the page's single reading. Preparation repeats it
+    after taking the study lock. Any change to the visible rows, mapping version
+    or latest batch invalidates a pending confirmation, even after a void.
+    """
+    if not transfer_studies(user).filter(pk=study.pk).exists():
+        raise PermissionDenied
+    spec = current_spec(study)
+    batches = batches_for(study)
+    if not spec or batches.filter(state=State.PREPARED).exists():
+        return None
+    # A new source field requires explicit sign-off. Frozen files always use
+    # the exact column list saved with their original specification.
+    if list(dict(spec.columns)) != list(FIELDS):
+        raise ValidationError("Revise the specification to confirm the updated file columns.")
+    results = list(_next_results(user, study)[: BATCH_SIZE + 1])
+    if not results:
+        return None
+    sites = dict(study.study_sites.values_list("site_id", "code"))
+    prior = _prior_rows(results)
+    rows = [
+        _row(spec, sites, result, prior.get(result.specimen_id), i)
+        for i, result in enumerate(results[:BATCH_SIZE], 1)
+    ]
+    digest = checksum(csv_bytes(spec, rows))
+    latest = batches.values_list("pk", flat=True).first()
+    token = checksum(f"{spec.pk}:{latest}:{digest}".encode())
+    return Preview(spec, rows, len(results) > BATCH_SIZE, digest, token)
+
+
+def frozen_rows(user, batch):
+    """Indicate which saved rows have changed without fetching any new result values."""
+    current = released_results(user, batch.specification.study).filter(pk=OuterRef("result_id"))
+    return batch.rows.annotate(release_changed=~Exists(current))
+
+
+def stale(user, batch):
+    """Do not send a frozen preparation after any included release is superseded."""
+    return frozen_rows(user, batch).filter(release_changed=True).exists()

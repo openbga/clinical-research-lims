@@ -1,0 +1,306 @@
+# OpenBGA Clinical Research LIMS operations
+
+Use the [installation guide](../README.md) to set up the application. The procedures below
+cover recovery, access controls and the optional public demonstration.
+
+## What is protected
+
+PostgreSQL holds all durable records, including account secrets and recovery codes,
+client grants, coded study records, specimen history, numeric revisions and frozen
+sponsor files. It also contains the laboratory's logo, uploaded files and audit history.
+The application does not encrypt these values at rest. Encrypt the storage and backups.
+Restrict access and test restores in an isolated environment. The container filesystem
+is disposable. Keep the re-identification key out of this database and its backups.
+
+Back up the deployment configuration and signing key separately in a secret manager.
+Reusing the deployment's signing key on recovery preserves signed sessions and the
+seal used by a demonstration database.
+
+The database enforces restrictions on updating and deleting history. A database owner or
+superuser can change the schema or disable triggers. Restrict database administration and
+keep separately protected backups.
+
+## Decisions the operator must make
+
+Set recovery time and recovery point objectives, backup retention, an encrypted off-provider
+destination and a restore-test schedule. Check that the provider's plan meets those
+objectives. Give each person a separate account so that audit events identify the people
+involved. Write the laboratory's record retention statement (Setup > Record retention): the
+application never deletes records by itself, and the statement schedules nothing.
+
+## Take a backup
+
+Use PostgreSQL 17 client tools. Configure connection details using PostgreSQL service
+definitions and a protected password file. The examples use service names `research_lims_source`
+and `research_lims_restore`. Give the second service its own empty database on an isolated
+instance. Confirm the database and host before running a restore.
+
+```sh
+pg_dump --dbname=service=research_lims_source --format=directory --jobs=4 --no-owner --file=clinical-research-lims.dump
+```
+
+Encrypt and copy the backup to its destination. Record the time, application revision and
+database version. To compare source and restored counts, suspend writes while taking the
+dump and recording the source counts. Queries issued separately from the dump can otherwise
+see a different snapshot.
+
+## Restore into an isolated database
+
+```sh
+pg_restore --exit-on-error --no-owner --no-privileges --jobs=4 \
+  --dbname=service=research_lims_restore clinical-research-lims.dump
+```
+
+Use a role with permission to create the objects in the empty database. Grant the application
+role its usual privileges before testing. A provider's point-in-time recovery can also
+supply an isolated restored database.
+
+## Verify the restore
+
+1. Start the same application revision with its database connection pointed at the restore.
+   Keep outbound mail disabled. Run `python manage.py migrate --check`.
+2. Compare these counts with the source summary taken while writes were suspended. An
+   installation that captures additional business records can include their tables too.
+
+   ```sql
+   select 'accounts', count(*) from accounts_user
+   union all select 'organizations', count(*) from clients_client
+   union all select 'sites', count(*) from clients_clientsite
+   union all select 'contacts', count(*) from clients_clientcontact
+   union all select 'studies', count(*) from studies_study
+   union all select 'protocols', count(*) from studies_protocol
+   union all select 'visits', count(*) from studies_visit
+   union all select 'manifests', count(*) from specimens_shipment
+   union all select 'specimens', count(*) from specimens_specimen
+   union all select 'discrepancies', count(*) from specimens_discrepancy
+   union all select 'results', count(*) from results_result
+   union all select 'decisions', count(*) from results_resultreview
+   union all select 'transfers', count(*) from transfers_transfer
+   union all select 'transfer rows', count(*) from transfers_transferrow
+   union all select 'attachments', count(*) from attachments_attachment
+   union all select 'audit events', count(*) from core_auditevent
+   union all select 'access records', count(*) from core_accessrecord
+   union all select 'sign-in history', count(*) from accounts_signinevent;
+   ```
+3. Check stored files and logos. Both queries should return zero.
+
+   ```sql
+   select count(*) from attachments_attachment a
+   left join attachments_attachmentblob b on b.attachment_id = a.id
+   where b.data is null or octet_length(b.data) <> a.size
+      or encode(sha256(b.data), 'hex') <> a.sha256;
+   select count(*) from core_lablogo where encode(sha256(image), 'hex') <> sha256;
+   ```
+4. Compare non-internal triggers against the original database and verify the restore
+   serves `/ready/`. Sign in and open a known study. Check the visit's original version
+   and the custody events on a specimen. Compare a saved sponsor file's SHA-256 with its
+   pre-backup digest. Record the result of the drill.
+
+## Recover production
+
+For a bad application release, check whether the previous revision works with the current
+schema before redeploying it. Restoring an older database discards newer writes.
+
+For data loss, stop writes and retain the damaged database. Restore to a separate database,
+verify it and reconcile records created since the backup with the laboratory. Switch the
+application to the verified database. Keep the old copy for the laboratory's recovery and
+retention requirements.
+
+## Security settings
+
+Setup > Security settings shows administrators the values this deployment runs with, among them
+the session limits, the failed sign-in limit, `SECURE_HSTS_SECONDS`, `CONTENT_SECURITY_POLICY` and
+whether email sign-in codes are available. The session limits, the second-factor rule and the
+confirmation before revealing patient information are set on that page; deployment settings are
+changed on the host, not on that page. The Patient information group is reserved for
+direct identifiers. Study access uses assignments and site grants. The page compares
+the configuration files as they were when the application started, so restart the application
+after changing them, and do not replace them while it starts or runs. Bytecode compiled in
+unchecked-hash mode is not compared with its source, so do not ship the configuration that way.
+The [safeguards reference](safeguards.md) separates what the application does from what stays
+with the laboratory and its host.
+
+## Marking a password as compromised
+
+A superuser marks a password as compromised in the admin console. The mark ends the account's
+sessions and the password no longer signs the account in on its own; the person must choose a new
+password. Server processes of an earlier release neither enforce nor lift a mark: while a
+deployment is still replacing processes, or after rolling back, mark passwords only once every
+process runs the current release, check open marks after a rollback, and for an urgent case clear
+Active on the account until the deployment has finished. Removing a password hasher from
+`PASSWORD_HASHERS` that a mark's stored hash uses stops that password being refused as a new one;
+Security settings then reports the setting as changed.
+
+## Sign-in history
+
+Each account's sign-ins, sign-outs and refused or failed attempts are kept in the table
+`accounts_signinevent`. Database triggers write each session's sign-in and sign-out and refuse to
+change or delete an entry. Refusals by the failed sign-in limit add at most one entry a minute for
+each account, step and address, so a flood of refused attempts does not add a row each. A wrong
+password or code that is checked adds one entry to the history of the account it is recorded for
+(at sign-in, a wrong password whose name matches no account, or several, adds none; on
+re-authentication it belongs to the signed-in person). At sign-in the failed sign-in limit bounds
+the passwords and the second factor's codes checked, and each emailed sign-in allows a few wrong
+codes in all, resends included; the account menu's Change password has a limit of its own (five a
+minute for each account), and the admin console's own Change password has none. Entries are kept,
+with no retention period and no setting to remove them; accounts are deactivated, not deleted, and
+an account deleted by other means leaves its history in place, under its id. Do not delete
+accounts: if one were deleted and the account id sequence then reset (Django's `loaddata` does),
+a new account could be given the deleted one's id and would list its entries. The browser and
+address recorded are those the request reported; the address follows
+`ALLAUTH_TRUSTED_PROXY_COUNT` or `ALLAUTH_TRUSTED_CLIENT_IP_HEADER` (see below), so behind a proxy
+without either, every entry shows the proxy's address. Each person reads their own entries of the
+last 90 days, at most 100, on Sign-in history.
+
+## Access records
+
+The table `core_accessrecord` holds one row for each sensitive read that feature pages note
+(`core.access`): the account, the capacity (laboratory staff or client portal), what kind of read
+(a record opened, its change history, who opened it, or a file downloaded), the record's model
+label and id, the request ID and the time, never what was shown. Opening a study record, site manifest or result detail and
+downloading a sponsor file are examples. A trigger refuses to change or delete a row. Records are kept with no retention period and no setting to remove them. Every file
+download (`attachments:download`) writes one; this release has no page that lists the rows. If a
+record cannot be written (the database refuses the insert), the page is not sent and the request
+fails with a server error, logged by `research_lims.request` with its request ID. Change events
+(`core_auditevent.request_ref`) keep the same request ID.
+
+This release sends no Django error report: `config/logging.py` replaces Django's handlers,
+including the one that mails `ADMINS`, and with `DEBUG` off the error page shows nothing of the
+request. A deployment that adds a mail handler or another reporter of Django's error report gets
+the request's posted values, the names of uploaded files and the variables of the code that
+failed, which can include personal data of staff and clients as well as sensitive study data. A password asked for again and a
+sign-in's credentials are hidden from such a report in this application's own code, but Django's
+sign-in passes the password to its authentication backend as an argument its report filter does
+not hide.
+
+## Sign-in limits behind a proxy
+
+Failed sign-ins, password resets and sign-in code requests are rate limited. By default the
+address is the connecting peer. If a proxy serves everyone, requests can share one
+per-address limit. Set `ALLAUTH_TRUSTED_PROXY_COUNT` to the number of trusted proxies
+appending to `X-Forwarded-For`, or set `ALLAUTH_TRUSTED_CLIENT_IP_HEADER` to a header
+your platform overwrites with the visitor's address. Verify the selected value from a known
+client. Make sure visitors cannot supply that value themselves. The counters are kept in the
+database table `research_lims_cache`, which a migration creates, so every worker and instance shares
+them. Their keys are HMACs made with `SECRET_KEY`: the table holds no name or address, and
+rotating the key starts every count afresh. Every write or deletion removes the entries that have
+expired, and none is removed to make room; an expired entry stays until the cache is next
+written, which a sign-in attempt does and opening a page does not. A completed sign-in with a
+second factor, and a password reset, clear the failures counted for their network address, and
+the reset those counted for the account's email addresses. Replacing `CACHES` with a per-process
+cache would give each worker its own counters again, and the Security settings page would say the
+configuration changed. The same setting chooses the address recorded for each session at sign-in
+and shown on Where you are signed in, and for each entry of the sign-in history; without it, every
+session shows the proxy's address.
+
+## Browser security headers
+
+The default Content Security Policy restricts resources to the application's origin.
+The Permissions Policy disables camera, microphone, geolocation, payment and USB access.
+`CONTENT_SECURITY_POLICY` replaces the entire policy. Review any replacement before deployment.
+
+## Request size
+
+The application rejects declared bodies larger than `MAX_REQUEST_BODY_BYTES` (12 MiB
+by default). Configure a body-size limit at the reverse proxy to cover requests without
+a declared length. Stored files are also checked for type, count and size in the application.
+
+## HTTPS policy
+
+With `DEBUG=false`, HTTP redirects to HTTPS and cookies are secure. The default
+`SECURE_HSTS_SECONDS` is one hour. Increase it once every applicable host works over HTTPS.
+Enable `SECURE_HSTS_INCLUDE_SUBDOMAINS` only if all subdomains support HTTPS.
+
+## Email
+
+Production mail is disabled until configured, and the configuration is provider-neutral: set
+the SMTP values in [.env.example](../.env.example) and verify delivery with a test account.
+Store credentials in the host's secret settings. Set `PUBLIC_URL` to the external HTTPS origin
+so sign-in links reach the correct deployment. "Email me a sign-in code" and password reset by
+email are offered only once a real `EMAIL_BACKEND` is set.
+
+The LIMS sends no study data by email. Account security notices cover changes to sign-in factors (an authenticator added
+or removed, new recovery codes, a password marked as compromised). Each names the laboratory, the
+username, what changed and when, never a code or secret. Each is recorded with the change and sent
+after the change commits. An SMTP failure leaves the change in place: the notice waits and the
+scheduled jobs retry it. The `research_lims.notifications` logger records each failed attempt
+with the notice id, the recipient's account id and the error's class, never an address or the
+server's message. Administrators see failed notices and those waiting to be retried on the
+Scheduled jobs page. With `EMAIL_BACKEND` set to the dummy backend, notices are recorded as not
+sent and are never sent later, even after mail is configured. `EMAIL_TIMEOUT` (10 seconds by
+default) bounds how long a send waits for the mail server. The attempt right after a change stops
+at the first notice the server does not take, and once one timeout has been spent, so a slow
+server delays a save by about one timeout, and the rest wait for the scheduled jobs. A run of
+`send_notices` stops after three failed sends in a row and leaves the rest for the next run.
+
+## Scheduled jobs
+
+Run `python manage.py run_scheduled_jobs` every five minutes from the host's scheduler, with the
+same image, settings and database as the web service. One run sends waiting email notices and
+retries those that could not be sent (`send_notices`), and removes typing kept across a sign-out
+once 24 hours have passed since that sign-out (`remove_kept_typing`). Without it, notices are
+still sent once right after each change, and kept typing is no longer given back after its 24
+hours but stays in the database until a run removes it. Feature work adds its periodic jobs to
+`jobs/registry.py`.
+
+- Overlap is safe: a run that starts while another holds the lock prints that nothing was done and
+  exits normally.
+- A failed job exits with an error status, so the scheduler can alert. The `research_lims.jobs`
+  logger records each job's counts and any error's class and frames.
+- The Scheduled jobs page (Setup) shows each job's last run and warns when no run started in the
+  last 30 minutes. It has no settings.
+- Use `--job <name>` to run one job by hand, for example `--job send_notices`.
+
+On Render, a cron job with the web service's image works: schedule `*/5 * * * *`, command
+`python manage.py run_scheduled_jobs`, and the web service's `DATABASE_URL`, `SECRET_KEY`,
+`TIME_ZONE` and mail settings. It is a separate paid service that `render.yaml` does not create.
+Deploy it from the same release as the web service.
+
+## Logs
+
+`research_lims.request` records the generated request ID, HTTP method, matched route, status
+and duration. Use the `X-Request-ID` response header to correlate an error. Change events
+(`core_auditevent.request_ref`) and access records (`core_accessrecord.request_ref`) keep the same
+ID, so a log line can be matched with what that request changed or read.
+`research_lims.signin` records sign-ins, failures, explicit sign-outs and sessions ended by the
+session limits (`signout.inactivity`, `signout.maximum`), a deactivation (`signout.deactivated`),
+a new password (`signout.new_password`), the person from another of their sessions
+(`signout.signed_out_elsewhere`), a superuser (`signout.administrator`) and a password marked as
+compromised (`signout.password_compromised`). Treat usernames as personal data. Set access and
+retention limits for platform and proxy logs too. Keep credentials, bodies, URLs carrying tokens
+and coded study data out of operational logs. The request log and the
+sign-in log hold no path, query string, body or form value.
+
+## Release checks
+
+Validate the image that will actually run, including its dependencies and configuration.
+An image built later from the same Dockerfile can include newer operating-system packages.
+The [release check](../.github/workflows/checks.yml) runs manually. Follow the
+[contributor guide](../CONTRIBUTING.md) for browser and local container checks.
+
+## Public demonstration
+
+Use a dedicated deployment with synthetic data: the seed creates "Example Clinical Research Laboratory",
+two studies with coded participants, staff accounts and two portal accounts. Never put a real
+patient record or a real clinical research report on a demonstration. To display shared sign-in credentials,
+run `seed_demo --announce-accounts` with a public `DEMO_PASSWORD` and a different,
+private `DEMO_ADMIN_PASSWORD`. The seed checks that announced accounts have the expected
+permissions, organization and site access. It publishes credentials only when it can verify
+that the demonstration was initialized from an empty database.
+
+For a scheduled reset, set `ALLOW_DEMO_RESET=true` **only on the demonstration reset job**.
+The reset (`reset_demo --noinput --announce-accounts`) erases application records, including
+sessions, sign-in history, audit history and access records, and reseeds in one transaction. It
+requires an empty or sealed demonstration database and matching migrations. A laboratory
+initialized with `setup_lab` is ineligible. `DEMO_RESET_NOTE` is the last sentence of the sign-in
+page announcement.
+
+`render.demo.yaml` defines an optional paid cron job (`openbga-clinical-research-lims-demo-reset`) for
+an existing demonstration web service and database. The job shares their source revision,
+database connection and signing key. Set both demo passwords when configuring it. Its default
+schedule is 08:00 UTC daily. Change the schedule and the public reset notice together. The regular
+`render.yaml` deploy button creates no reset job.
+
+Deploy the same approved commit to the web service and the reset job. Deploy the web
+service first so it applies migrations. Confirm the database is ready before running the
+reset job. New seed data appears on the next successful reset.

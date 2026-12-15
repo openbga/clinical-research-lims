@@ -1,0 +1,139 @@
+{
+  "id": "specimens-detail",
+  "routes": [
+    "specimen-detail"
+  ],
+  "title": "Specimen",
+  "purpose": "Review one container, its visit and any discrepancies or movements.",
+  "summary": "Use the barcode or line number to check a receipt, answer a discrepancy internally or trace an aliquot to its parent. The available actions depend on your role and the item's status.",
+  "tasks": [
+    {
+      "title": "Record an arrival",
+      "steps": [
+        "Check the barcode against [[Visit manifest]].",
+        "Select [[Record receipt]] for a matched arrival or [[Mark missing]] if none arrived."
+      ]
+    },
+    {
+      "title": "Work on a discrepancy",
+      "steps": [
+        "Select [[Review discrepancy]] and compare [[Internal finding]] with [[Site reply]].",
+        "Use [[Assign discrepancy]] for a handover or [[Resolve discrepancy]] to document the outcome."
+      ]
+    },
+    {
+      "title": "Trace an item",
+      "steps": [
+        "Read [[Custody]] in event order and check [[Last recorded location]].",
+        "Follow [[Parent specimen]] from an aliquot or open an aliquot barcode on its parent."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A missing item can still be received while its missing question remains open.",
+    "A timing review cannot release an unsuitable item.",
+    "Only an accepted primary specimen can have an aliquot or a laboratory result.",
+    "Questions for the site use standard wording. Internal findings and resolutions stay with laboratory staff."
+  ],
+  "sections": [
+    {
+      "title": "Specimen record",
+      "items": [
+        {
+          "label": "Heading",
+          "description": "Check the status, type, study, coded participant and visit. A line number replaces a barcode for an item the site did not send. The Specimens breadcrumb returns to the worklist."
+        },
+        {
+          "label": "Barcode and Test",
+          "description": "The original identifier and scheduled test code. Additional arrivals and aliquots have no scheduled test."
+        },
+        {
+          "label": "Site and Protocol version",
+          "description": "The site and published schedule in effect for the visit. Visit returns to the study record. Visit manifest opens the comparison of expected and received items."
+        },
+        {
+          "label": "Last recorded location",
+          "description": "The latest custody entry, including In transit after dispatch. The most recent event stays visible even if the item is rejected."
+        },
+        {
+          "label": "Parent specimen and Aliquots",
+          "description": "Follow the parent link or a child barcode to see its separate history. Each child lists its creation time."
+        }
+      ]
+    },
+    {
+      "title": "Available actions",
+      "items": [
+        {
+          "label": "Record receipt or Mark missing",
+          "description": "A declared item can be received or marked missing. A missing item with an open missing question can be received with a reason. An omitted line cannot be received."
+        },
+        {
+          "label": "Record custody transfer",
+          "description": "Add a movement for an accepted or held item, including a timing hold, or for an aliquot."
+        },
+        {
+          "label": "Record aliquot",
+          "description": "Record a separately identified child of an accepted primary specimen. It has no independent scheduled test."
+        },
+        {
+          "label": "Laboratory result",
+          "description": "Analysts, reviewers, laboratory supervisors and administrators can open the result page for an accepted primary without open questions."
+        }
+      ]
+    },
+    {
+      "title": "Discrepancies",
+      "items": [
+        {
+          "label": "State, Opened and Assigned to",
+          "description": "Each question shows its state, creator, opening time and recorded owner. Needs reassignment flags open work when the owner is no longer on the active receiving team. Choose Assign discrepancy to hand it over."
+        },
+        {
+          "label": "Internal finding and Question for site",
+          "description": "The finding explains why the issue was raised. The portal displays the standard question separately."
+        },
+        {
+          "label": "Site reply and Resolution",
+          "description": "Both retain the text, responsible account and time. A site reply alone leaves the question open. Resolve discrepancy requires a laboratory explanation and closes that question."
+        },
+        {
+          "label": "Timing hold",
+          "description": "An out-of-window date opens a question for each sent item. On a received container with Timing hold, choose Accept for result entry or Reject specimen and give a reason. History records the decision. Separate receipt holds remain in effect."
+        },
+        {
+          "label": "On hold, Rejected and Resolved without receipt",
+          "description": "Closing an unsuitable or unexpected arrival rejects it. Closing a missing or omitted item without receipt leaves it unavailable for testing."
+        }
+      ]
+    },
+    {
+      "title": "Custody and History",
+      "paragraphs": [
+        "Custody lists movements in event order with event time, location, recorder and recording time. History shows who made each change and when, including status changes and the assigned owner of each question. A movement or saved declaration cannot be overwritten."
+      ]
+    },
+    {
+      "title": "Access and navigation",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/detail.html"
+  ]
+}

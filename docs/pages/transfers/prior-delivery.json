@@ -1,0 +1,88 @@
+{
+  "id": "transfers-prior-delivery",
+  "routes": [
+    "transfer-prior-delivery"
+  ],
+  "title": "Record prior delivery",
+  "purpose": "Document an external delivery of a file that is now blocked.",
+  "summary": "Only supervisors can record a prior delivery. Verify that this exact file already reached the sponsor and preserve the external reference. Do not send this file now.",
+  "tasks": [
+    {
+      "title": "Check the external delivery",
+      "steps": [
+        "Compare the file name, study code and sponsor with the delivery record.",
+        "Check when the file was prepared. Use [[Cancel]] if you cannot confirm that it was delivered."
+      ]
+    },
+    {
+      "title": "Record the earlier delivery",
+      "steps": [
+        "Enter the actual [[Delivery time]] in laboratory local time and the [[Delivery reference]].",
+        "Explain why the delivery was recorded late in [[Reason]].",
+        "Select [[I confirm this exact file was already delivered to the sponsor]] after checking the evidence.",
+        "Choose [[Record prior delivery]]. Review the history and coordinate any follow-up with the sponsor."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "This exception documents a past event. It never authorizes a new delivery.",
+    "[[Delivery time]] must be after preparation and cannot be in the future. The application also keeps the time you save this entry.",
+    "For an unsent file, use [[Cancel]] and then [[Void transfer]] on the transfer page.",
+    "Once you record a delivery, the file awaits a sponsor response. Any approved correction uses a separate transfer."
+  ],
+  "sections": [
+    {
+      "title": "When this form is available",
+      "paragraphs": [
+        "Only a laboratory supervisor assigned to the study, or an administrator with that role’s access, can use this form. It requires a prepared file that has been blocked because at least one release changed or became unavailable. Ordinary handoff and download remain unavailable while the preparation is blocked.",
+        "Use the actual delivery time from the external record, regardless of when a release changed. The warning shows when the file was prepared. Check that the file name, study code and sponsor match the delivery record. If there is any doubt, cancel and confirm what happened before proceeding."
+      ]
+    },
+    {
+      "title": "Evidence of prior delivery",
+      "items": [
+        {
+          "label": "Delivery time",
+          "description": "Required. Enter the actual date and time shown on the external record in laboratory local time, after preparation and no later than the present."
+        },
+        {
+          "label": "Delivery reference",
+          "description": "Required. Enter up to 120 characters from the external reference. Leave names and participant details out."
+        },
+        {
+          "label": "Reason",
+          "description": "Required. Explain the delay in up to 500 characters. Leave names, participant codes and results out."
+        },
+        {
+          "label": "I confirm this exact file was already delivered to the sponsor",
+          "description": "Check this only with evidence that this particular file was already delivered."
+        },
+        {
+          "label": "Record prior delivery",
+          "description": "Rechecks study access and the state of the transfer. A concurrent handoff or void prevents saving. The transfer moves to Awaiting response. Its history preserves the account, delivery time, recording time, reference and reason. The saved results remain unchanged."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the transfer without recording a delivery."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/permissions.py",
+    "transfers/forms.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/services.py",
+    "transfers/tests/test_pages.py",
+    "transfers/tests/test_delivery.py",
+    "transfers/templates/transfers/form.html",
+    "templates/includes/grouped_fields.html",
+    "templates/includes/form_page.html",
+    "transfers/templates/transfers/detail.html",
+    "transfers/templates/transfers/_delivery_time.html",
+    "transfers/tests/test_changed_deliveries.py"
+  ]
+}

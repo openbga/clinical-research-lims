@@ -1,0 +1,130 @@
+{
+  "id": "transfers-list",
+  "routes": [
+    "transfer-list"
+  ],
+  "title": "Sponsor transfers",
+  "purpose": "Find a study to prepare a sponsor file or record a delivery or response.",
+  "summary": "Each row shows one study. Check which studies need a file specification, have results waiting for delivery or need a sponsor response.",
+  "tasks": [
+    {
+      "title": "Find the next file to prepare",
+      "steps": [
+        "Set [[Queue]] to [[Results to prepare]] and choose [[Apply]]. On a phone, first open [[Filter and sort]].",
+        "Select the study code. Check the sponsor and review the proposed rows before you prepare the file."
+      ]
+    },
+    {
+      "title": "Find a sponsor response to record",
+      "steps": [
+        "Choose [[Awaiting response]] under [[Queue]] and select [[Apply]].",
+        "Open the study, then open the transfer number that matches the sponsor’s reply."
+      ]
+    },
+    {
+      "title": "Find studies that need setup",
+      "steps": [
+        "Select [[No specification]] in [[Queue]] and choose [[Apply]].",
+        "Open a study to review its published tests and set the sponsor’s column headings."
+      ]
+    },
+    {
+      "title": "Find deliveries affected by an amendment",
+      "steps": [
+        "Under [[Queue]], select [[Affected deliveries]] and choose [[Apply]].",
+        "Open a study with [[Check releases]]. Follow the affected file link and check the saved rows before contacting the sponsor."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "These indicators count studies. A study may have more than one file waiting for a response.",
+    "A prepared file blocks the next preparation for that study until you record a handoff or void the unsent file.",
+    "[[Review rows]] means there are released results to check. The study page flags missing mappings and unsafe CSV data.",
+    "[[Affected deliveries]] stays open while a replacement is in review or only prepared. A recorded replacement handoff clears the earlier flag for that specimen."
+  ],
+  "sections": [
+    {
+      "title": "Who can use this list",
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+      ]
+    },
+    {
+      "title": "Find a study",
+      "items": [
+        {
+          "label": "Search",
+          "description": "Enter part of the study code, title or sponsor name. Only assigned studies are searched unless you have administrator access."
+        },
+        {
+          "label": "Queue",
+          "description": "All studies removes the queue restriction. Results to prepare finds mapped studies with eligible rows and no prepared file. Awaiting handoff finds a prepared file. Awaiting response finds a recorded delivery without a reply. No specification finds studies without a saved mapping. Affected deliveries finds studies where the last delivered revision for a specimen differs from its current release or no release is eligible."
+        },
+        {
+          "label": "Apply and Clear all",
+          "description": "Apply searches and filters together. Remove individual filter chips or choose Clear all to return to the full list. Correct invalid filters before continuing."
+        },
+        {
+          "label": "Filter and sort",
+          "description": "On a phone, open this sheet to search, choose a queue or sort the table."
+        },
+        {
+          "label": "Columns and sorting",
+          "description": "Choose which columns to display. Study stays visible. Sort by a column heading and select it again to reverse the order. The initial order is by study code."
+        },
+        {
+          "label": "Empty results",
+          "description": "Clear the filters if no study matches. If you have no studies assigned, ask a study manager to check your assignments."
+        }
+      ]
+    },
+    {
+      "title": "Study rows",
+      "items": [
+        {
+          "label": "Study",
+          "description": "The code opens the study’s next transfer, specification and transfer history."
+        },
+        {
+          "label": "Sponsor",
+          "description": "The organization due to receive the study’s files."
+        },
+        {
+          "label": "Specification",
+          "description": "The latest saved version. Set up means no version exists."
+        },
+        {
+          "label": "Results to prepare",
+          "description": "Review rows flags eligible released revisions to check. Needs specification calls for a mapping first. On hold means a prepared file is pending handoff. None means no eligible rows are waiting."
+        },
+        {
+          "label": "Handoff",
+          "description": "Prepared marks a file with no handoff or void recorded. A dash means there is no such file."
+        },
+        {
+          "label": "Response",
+          "description": "Awaiting response means at least one file has been handed off without an acceptance or rejection. A dash means none is awaiting a reply."
+        },
+        {
+          "label": "Affected deliveries",
+          "description": "Check releases means that at least one specimen’s last delivered revision differs from its current release or no release is eligible. A dash means no such difference is outstanding. Older archives already replaced do not count."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/permissions.py",
+    "transfers/forms.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/services.py",
+    "transfers/tests/test_pages.py",
+    "transfers/tests/test_delivery.py",
+    "transfers/templates/transfers/list.html",
+    "templates/includes/grid_toolbar.html",
+    "core/lists.py",
+    "transfers/tests/test_changed_deliveries.py"
+  ]
+}

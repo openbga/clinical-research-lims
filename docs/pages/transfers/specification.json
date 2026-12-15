@@ -1,0 +1,173 @@
+{
+  "id": "transfers-specification",
+  "routes": [
+    "transfer-specification"
+  ],
+  "title": "Transfer specification",
+  "purpose": "Set the sponsor’s test codes and CSV column headings for one study.",
+  "summary": "Save the agreement for future files. You can rename the columns and map each published test to a sponsor code. The source values, units and column order stay fixed.",
+  "tasks": [
+    {
+      "title": "Create the first layout",
+      "steps": [
+        "Check the study code and sponsor on the form.",
+        "Under [[Sponsor test codes]], replace each local code with the sponsor’s code if it differs.",
+        "Under [[CSV column headings]], compare every name with the agreed file layout.",
+        "Fill in [[Reason for this version]] and choose [[Save specification]]."
+      ]
+    },
+    {
+      "title": "Revise a layout",
+      "steps": [
+        "Start with the saved mapping. Check new tests and any new columns before changing other headings.",
+        "Explain the change in [[Reason for this version]] and choose [[Save specification]].",
+        "Check the next preview on the study page. Existing transfer files keep their original layout."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Each sponsor test code must be unique. Headings must also be unique. Capitalization alone does not distinguish them.",
+    "Use headings of up to 40 English letters, digits and underscores. Start with a letter.",
+    "If an unsent file is waiting, record its handoff or void the unsent file before editing the specification.",
+    "Changing the layout does not resend previously accepted results.",
+    "A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment."
+  ],
+  "sections": [
+    {
+      "title": "Who can save a version",
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "New specification creates version 1. Revise specification begins with the latest saved version. Both require a published protocol with tests and no pending handoff."
+      ]
+    },
+    {
+      "title": "Sponsor test codes",
+      "items": [
+        {
+          "label": "Sponsor code for each test",
+          "description": "Enter the sponsor’s code for every test in published protocol versions, including earlier versions. The initial suggestion is the local code. Start with a letter or digit and use up to 40 letters, digits, periods, hyphens, slashes or underscores. Codes must be unique even when capitalization differs. A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment."
+        }
+      ]
+    },
+    {
+      "title": "CSV column headings",
+      "paragraphs": [
+        "Every field needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown."
+      ],
+      "items": [
+        {
+          "label": "Study code",
+          "description": "Identifies the study."
+        },
+        {
+          "label": "Protocol version",
+          "description": "The label of the protocol that defined this visit."
+        },
+        {
+          "label": "Site code",
+          "description": "Identifies the participant’s site within this study."
+        },
+        {
+          "label": "Participant code",
+          "description": "The participant’s coded identifier."
+        },
+        {
+          "label": "Visit",
+          "description": "The protocol’s visit name."
+        },
+        {
+          "label": "Time point",
+          "description": "The time point for this visit, blank if absent."
+        },
+        {
+          "label": "Collected at (UTC)",
+          "description": "The actual collection time declared for this visit in UTC, blank if unknown. The planned visit date and receipt time are never substituted."
+        },
+        {
+          "label": "Specimen barcode",
+          "description": "The identifier on the source specimen."
+        },
+        {
+          "label": "Specimen type",
+          "description": "The material recorded for this specimen."
+        },
+        {
+          "label": "Sponsor test code",
+          "description": "The test code set in this mapping."
+        },
+        {
+          "label": "Original result",
+          "description": "The exact released value, including trailing decimal zeros."
+        },
+        {
+          "label": "Original unit",
+          "description": "The unit recorded with the result. No conversion is applied."
+        },
+        {
+          "label": "Release ID",
+          "description": "The identifier of this released result."
+        },
+        {
+          "label": "Result revision",
+          "description": "The revision of this specimen’s result."
+        },
+        {
+          "label": "Released at (UTC)",
+          "description": "The time the reviewer released the result, in UTC."
+        },
+        {
+          "label": "Delivery type",
+          "description": "NEW marks the first delivery. REISSUE repeats a rejected release. CORRECTION replaces a previously delivered release."
+        },
+        {
+          "label": "Previous transfer",
+          "description": "The latest file sent for this specimen, blank for a first delivery."
+        },
+        {
+          "label": "Previous release ID",
+          "description": "The release ID in that earlier file, blank for a first delivery."
+        },
+        {
+          "label": "Previous result revision",
+          "description": "The revision in the earlier file, blank for a first delivery."
+        }
+      ]
+    },
+    {
+      "title": "Version history and actions",
+      "items": [
+        {
+          "label": "Reason for this version",
+          "description": "Required for every version, up to 500 characters. Keep names, participant codes and test results out of the explanation."
+        },
+        {
+          "label": "Save specification",
+          "description": "Saves a new version for future files. Change a heading or test code, or confirm new fields. If another version or new tests appeared while the form was open, reload it and compare the current values."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the study without saving."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/permissions.py",
+    "transfers/forms.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/services.py",
+    "transfers/tests/test_pages.py",
+    "transfers/tests/test_delivery.py",
+    "transfers/templates/transfers/form.html",
+    "templates/includes/grouped_fields.html",
+    "templates/includes/form_page.html",
+    "transfers/layout.py",
+    "studies/validators.py",
+    "studies/models.py",
+    "specimens/models.py",
+    "transfers/tests/test_changed_deliveries.py"
+  ]
+}

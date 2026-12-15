@@ -1,0 +1,86 @@
+{
+  "id": "specimens-unexpected",
+  "routes": [
+    "specimen-unexpected"
+  ],
+  "title": "Record unexpected arrival",
+  "purpose": "Add an unlisted container without changing the visit declaration.",
+  "summary": "Use this form only after checking the original manifest. An unlisted arrival is held separately. It never fills a missing or omitted line.",
+  "tasks": [
+    {
+      "title": "Check the visit",
+      "steps": [
+        "Compare the study, site, participant code and visit with the original manifest.",
+        "If the barcode already appears there, select [[Cancel]] and open that line."
+      ]
+    },
+    {
+      "title": "Record the extra arrival",
+      "steps": [
+        "Enter [[Barcode]] and [[Specimen type]].",
+        "Check [[Receipt time]] and enter [[Receipt location]].",
+        "Explain the extra item in [[Reason for hold]] and select [[Record unexpected arrival]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A saved dispatch is required before an extra arrival can be recorded.",
+    "The laboratory records a hold and a separate question for the site.",
+    "Closing the question rejects this item. No scheduled test is assigned."
+  ],
+  "sections": [
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Use a unique barcode up to 80 characters. Start with a letter or digit. Use only A to Z, a to z, digits, dot, underscore, colon, slash, plus or hyphen. A difference in case alone does not make a barcode unique."
+        },
+        {
+          "label": "Specimen type",
+          "description": "Describe the unlisted item in up to 120 characters. The description stays with this record."
+        },
+        {
+          "label": "Receipt time",
+          "description": "Enter the arrival in laboratory local time. This defaults to now. It cannot precede the visit dispatch or be in the future."
+        },
+        {
+          "label": "Receipt location",
+          "description": "Enter a coded location up to 120 characters. The recorded receipt starts the custody record."
+        },
+        {
+          "label": "Reason for hold",
+          "description": "In up to 500 characters, explain why the item is unexpected. The site sees a standard question and the internal finding stays with the laboratory."
+        }
+      ]
+    },
+    {
+      "title": "Additional arrivals",
+      "paragraphs": [
+        "Saving opens the new specimen record. It appears under Additional arrivals on the visit and does not change required, declared or received totals for expected containers. Its separate barcode cannot be used to receive another line."
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

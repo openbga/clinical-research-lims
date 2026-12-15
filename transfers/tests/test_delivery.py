@@ -1,0 +1,411 @@
+import csv
+import io
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, timedelta
+from hashlib import sha256
+from threading import Barrier
+
+import pytest
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.management import call_command
+from django.db import DatabaseError, connections, transaction
+from django.db.models import F
+from django.utils import timezone
+
+from accounts.models import User
+from core.models import AuditEvent
+from results.models import Decision, Quality
+from results.services import review_result, submit_result
+from results.tests.factories import release_result
+from specimens.models import Shipment
+from specimens.tests.factories import make_specimen
+from studies import protocols
+from studies.models import StudyMember
+from studies.tests.factories import make_visit
+from transfers import selectors, services
+from transfers.layout import DEFAULT_HEADERS, csv_bytes
+from transfers.models import Event, Specification, State, Transfer, TransferRow
+from transfers.selectors import preview, study_queue
+from transfers.services import prepare, record_step
+
+from .conftest import configure, staff
+
+pytestmark = pytest.mark.django_db
+
+
+def step(team, action, *, reference="EX-SEND", reason=""):
+    return record_step(
+        **team.scope,
+        transfer_id=team.batch.pk,
+        action=action,
+        reference=reference,
+        reason=reason,
+    )
+
+
+def test_only_approved_latest_revisions_are_prepared(ready):
+    pending = submit_result(
+        actor=ready.analyst,
+        specimen_id=ready.second.pk,
+        expected_revision=0,
+        value="342.00",
+        qc=Quality.PASS,
+    )
+    plan = preview(ready.manager, ready.study)
+    assert len(plan.rows) == 1
+    content = csv_bytes(plan.specification, plan.rows)
+    assert plan.digest == sha256(content).hexdigest()
+    assert content.endswith(b"\r\n")
+    assert b"342.00" not in content
+    (row,) = csv.DictReader(io.StringIO(content.decode()))
+    assert row["RESULT"] == "-0.3400" and row["UNIT"] == "AU"
+    assert row["STUDY"] == ready.study.code and row["TEST"] == "A1"
+    assert row["COLLECTED_AT"] == "" and row["RELEASED_AT"].endswith("Z")
+    assert row["VISIT"] == "Baseline" and row["TIMEPOINT"] == "Morning"
+    assert row["PARTICIPANT"] == ready.visit.participant.code
+    assert row["SITE"] == ready.study.study_sites.get().code
+    assert row["SPECIMEN"] == ready.first.barcode and row["CHANGE"] == "NEW"
+    assert row["RELEASE"] == str(ready.released.pk)
+    review_result(
+        actor=ready.reviewer,
+        specimen_id=ready.second.pk,
+        expected_revision=pending.revision,
+        decision=Decision.RELEASE,
+    )
+    with pytest.raises(ValidationError, match="latest rows"):
+        prepare(**ready.scope, token=plan.token)
+    assert not Transfer.objects.exists()
+    next_plan = preview(ready.manager, ready.study)
+    assert len(next_plan.rows) == 2
+    batch = prepare(**ready.scope, token=next_plan.token)
+    assert csv_bytes(batch.specification, batch.rows.all()) == csv_bytes(
+        next_plan.specification, next_plan.rows
+    )
+    with pytest.raises(ValidationError):
+        prepare(**ready.scope, token=next_plan.token)
+
+
+def test_rejection_and_correction_are_linked_to_what_was_sent(prepared):
+    t = prepared
+    original = t.batch.rows.get()
+    assert study_queue(t.manager).get().awaiting_handoff
+    assert not study_queue(t.manager).get().awaiting_response
+    step(t, State.SENT)
+    assert study_queue(t.manager).get().awaiting_response
+    assert not study_queue(t.manager).get().awaiting_handoff
+    assert not study_queue(t.manager).get().has_results
+    assert not preview(t.manager, t.study)
+    step(t, State.REJECTED, reason="Use updated test code.")
+    assert not study_queue(t.manager).get().awaiting_response
+    assert study_queue(t.manager).get().has_results
+    spec = configure(t, version=1, codes={"MX1": "NEW1", "MX2": "NEW2"})
+    plan = preview(t.manager, t.study)
+    assert plan.specification == spec
+    (row,) = plan.rows
+    assert row.previous == original
+    assert row.cells["change"] == "REISSUE"
+    assert row.cells["prior_batch"] == str(t.batch)
+    assert row.cells["test"] == "NEW1" and original.cells["test"] == "A1"
+    t.batch = prepare(**t.scope, token=plan.token)
+    step(t, State.SENT)
+    step(t, State.ACCEPTED)
+    assert not preview(t.manager, t.study)
+    release = release_result(t.first, t.analyst, t.reviewer, value="4.60", reason="Correction")
+    (revised,) = preview(t.manager, t.study).rows
+    assert revised.previous == t.batch.rows.get()
+    assert revised.result == release
+    assert revised.cells["change"] == "CORRECTION"
+    assert revised.cells["prior_release"] == str(t.released.pk)
+    assert revised.cells["prior_revision"] == "1"
+    assert revised.cells["revision"] == "2" and revised.cells["result"] == "4.60"
+
+
+def test_pending_correction_suspends_prepared_file_until_void(prepared):
+    t = prepared
+    entry = submit_result(
+        actor=t.analyst,
+        specimen_id=t.first.pk,
+        expected_revision=1,
+        value="9.00",
+        qc=Quality.PASS,
+        reason="Review correction",
+    )
+    with pytest.raises(ValidationError, match="Void"):
+        step(t, State.SENT)
+    with pytest.raises(ValidationError, match="required"):
+        step(t, State.VOID)
+    step(t, State.VOID, reference="", reason="Previous value is under review.")
+    assert preview(t.manager, t.study) is None
+    review_result(
+        actor=t.reviewer,
+        specimen_id=t.first.pk,
+        expected_revision=entry.revision,
+        decision=Decision.RELEASE,
+    )
+    (row,) = preview(t.manager, t.study).rows
+    assert row.cells["change"] == "NEW" and not row.previous
+    assert row.cells["result"] == "9.00"
+
+
+def test_cannot_acknowledge_an_unsent_or_already_decided_batch(prepared):
+    t = prepared
+    for invalid in (State.ACCEPTED, State.REJECTED, State.PREPARED, "unknown"):
+        with pytest.raises(ValidationError):
+            step(t, invalid)
+    with pytest.raises(ValidationError):
+        step(t, State.SENT, reference=" ")
+    step(t, State.SENT, reference="DELIVERY-99")
+    with pytest.raises(ValidationError):
+        step(t, State.REJECTED, reason=" ")
+    step(t, State.ACCEPTED, reference="RECEIPT-4")
+    for closed in State.values:
+        with pytest.raises(ValidationError):
+            step(t, closed)
+    assert list(t.batch.events.values_list("action", flat=True)) == [State.SENT, State.ACCEPTED]
+    events = list(AuditEvent.objects.filter(action__startswith="transfer."))
+    assert [event.action for event in events] == [
+        "transfer.specification",
+        "transfer.prepared",
+        "transfer.sent",
+        "transfer.accepted",
+    ]
+    for event in events:
+        assert event.actor == t.manager
+        for private in ["DELIVERY-99", "RECEIPT-4", t.first.barcode, "-0.3400", "Agreed layout"]:
+            assert private not in str((event.before, event.after, event.reason))
+
+
+def test_approval_in_another_study_is_never_issued(ready):
+    other = make_visit(ready.manager, code="OTHER-02")
+    different = other.participant.study
+    assert study_queue(ready.manager).count() == 2
+    with pytest.raises(ValidationError):
+        prepare(
+            actor=ready.manager,
+            study_id=different.pk,
+            token=preview(ready.manager, ready.study).token,
+        )
+    StudyMember.objects.filter(study=ready.study, user=ready.manager).update(is_active=False)
+    assert list(study_queue(ready.manager)) == [different]
+    with pytest.raises(PermissionDenied):
+        preview(ready.manager, ready.study)
+    with pytest.raises(PermissionDenied):
+        configure(ready)
+    with pytest.raises(PermissionDenied):
+        prepare(**ready.scope, token="ignored")
+    admin = staff("admin")
+    assert preview(admin, ready.study)
+    assert not preview(admin, different)
+
+
+def test_stale_actor_or_incorrect_role_cannot_record_handoff(prepared):
+    t = prepared
+    for outsider in (t.analyst, t.reviewer, staff("supervisor"), None):
+        with pytest.raises(PermissionDenied):
+            record_step(
+                actor=outsider,
+                study_id=t.study.pk,
+                transfer_id=t.batch.pk,
+                action=State.SENT,
+                reference="EX-OFF",
+            )
+    User.objects.filter(pk=t.manager.pk).update(is_active=False)
+    with pytest.raises(PermissionDenied):
+        step(t, State.SENT)
+    assert not Event.objects.exists()
+
+
+def test_specification_changes_are_versioned_and_old_confirmations_expire(ready):
+    plan = preview(ready.manager, ready.study)
+    changed = {**DEFAULT_HEADERS, "test": "ASSAY"}
+    with pytest.raises(ValidationError, match="Reload"):
+        configure(ready, headers=changed)
+    with pytest.raises(ValidationError, match="Change a column"):
+        configure(ready, version=1)
+    with pytest.raises(ValidationError, match="required"):
+        configure(ready, version=1, headers=changed, reason="")
+    configure(ready, version=1, headers=changed)
+    with pytest.raises(ValidationError):
+        prepare(**ready.scope, token=plan.token)
+    current = preview(ready.manager, ready.study)
+    assert b'"ASSAY"' in csv_bytes(current.specification, current.rows)
+    batch = prepare(**ready.scope, token=current.token)
+    with pytest.raises(ValidationError, match="void"):
+        configure(ready, version=2)
+    record_step(**ready.scope, transfer_id=batch.pk, action=State.VOID, reason="Never sent.")
+    with pytest.raises(ValidationError):
+        prepare(**ready.scope, token=current.token)
+    assert list(Specification.objects.order_by("pk").values_list("version", flat=True)) == [1, 2]
+
+
+def test_mapping_requires_exact_coverage_and_distinct_safe_codes(team):
+    for codes in ({"MX1": "MISS"}, {"MX1": "A", "MX2": "a"}, {"MX1": "-A", "MX2": "B"}):
+        with pytest.raises(ValidationError):
+            configure(team, codes=codes)
+    for heading in ("@STUDY", "test", "1subject", "x\nheader", "x" * 41):
+        with pytest.raises(ValidationError):
+            configure(team, headers={**DEFAULT_HEADERS, "study": heading})
+    with pytest.raises(ValidationError):
+        configure(team, headers={})
+    assert not Specification.objects.exists()
+
+
+def test_invalid_source_is_rejected_without_altering_the_value(ready):
+    plan = preview(ready.manager, ready.study)
+    (row,) = plan.rows
+    for unsafe in ("@text", "\tname", "\n9", " +entry", "\ufeffname", "＝1", "-1+2"):
+        row.cells["visit"] = unsafe
+        with pytest.raises(ValidationError, match="Row 1: Visit"):
+            csv_bytes(ready.spec, [row])
+    row.cells["visit"] = 'A, B "label"'
+    (parsed,) = csv.DictReader(io.StringIO(csv_bytes(ready.spec, [row]).decode()))
+    assert parsed["VISIT"] == row.cells["visit"]
+
+
+def test_batches_are_bounded_and_skip_already_issued_rows(ready, monkeypatch):
+    monkeypatch.setattr(selectors, "BATCH_SIZE", 1)
+    other = release_result(ready.second, ready.analyst, ready.reviewer)
+    first = preview(ready.manager, ready.study)
+    assert first.more and len(first.rows) == 1
+    ready.batch = prepare(**ready.scope, token=first.token)
+    assert preview(ready.manager, ready.study) is None
+    step(ready, State.SENT)
+    second = preview(ready.manager, ready.study)
+    assert not second.more and second.rows[0].result == other
+
+
+def test_preparation_rolls_back_when_audit_fails(ready, monkeypatch):
+    def fail(**kwargs):
+        raise RuntimeError("audit failure")
+
+    monkeypatch.setattr(services, "record_event", fail)
+    with pytest.raises(RuntimeError):
+        prepare(**ready.scope, token=preview(ready.manager, ready.study).token)
+    assert not Transfer.objects.exists() and not TransferRow.objects.exists()
+
+
+def test_postgres_preserves_spec_rows_and_decisions(prepared):
+    step(prepared, State.SENT)
+    for model in (Transfer, TransferRow, Specification, Event):
+        with pytest.raises(DatabaseError, match="Historical"), transaction.atomic():
+            model.objects.update(id=F("id"))
+    with pytest.raises(DatabaseError, match="Historical"), transaction.atomic():
+        Event.objects.all().delete()
+
+
+def test_fresh_seed_shows_two_studies_and_no_duplicate_issues(monkeypatch):
+    monkeypatch.setenv("DEMO_PASSWORD", "synthetic-laboratory-example")
+    monkeypatch.delenv("DEMO_ADMIN_PASSWORD", raising=False)
+    call_command("seed_demo", verbosity=0)
+    manager = User.objects.get(username="demo_data_manager")
+    aurora, orbit = study_queue(manager)
+    assert aurora.code == "AURORA-01" and aurora.has_results
+    assert orbit.code == "ORBIT-02" and orbit.awaiting_response
+    plan = preview(manager, aurora)
+    assert len(plan.rows) == 6
+    assert all(row.cells["change"] == "REISSUE" for row in plan.rows)
+    assert b'"ASSAY"' in csv_bytes(plan.specification, plan.rows)
+    assert not preview(manager, orbit)
+    call_command("seed_demo", verbosity=0)
+    assert Transfer.objects.count() == 2
+
+
+def test_collection_time_is_the_actual_visit_timestamp_and_changes_the_digest(ready, settings):
+    t = ready
+    configure(t, version=1, headers={**DEFAULT_HEADERS, "collected_at": "COLLECTED_UTC"})
+    absent = preview(t.manager, t.study)
+    now = timezone.now().replace(microsecond=0)
+    actual = now - timedelta(hours=2)
+    Shipment.objects.create(
+        visit=t.visit,
+        reference="EX-SHIP",
+        dispatched_at=now,
+        collected_at=actual,
+        collection_timezone=settings.TIME_ZONE,
+        declared_by=t.manager,
+    )
+    plan = preview(t.manager, t.study)
+    assert plan.digest != absent.digest
+    with pytest.raises(ValidationError):
+        prepare(**t.scope, token=absent.token)
+    transfer = prepare(**t.scope, token=plan.token)
+    content = csv_bytes(transfer.specification, transfer.rows.all())
+    (row,) = csv.DictReader(io.StringIO(content.decode()))
+    assert row["COLLECTED_UTC"] == actual.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert row["COLLECTED_UTC"] != row["RELEASED_AT"]
+    assert sha256(content).hexdigest() == transfer.checksum
+
+
+@pytest.mark.django_db(transaction=True)
+def test_two_managers_confirming_one_preview_create_one_file(ready):
+    other = staff("data_manager", "second-manager")
+    StudyMember.objects.create(user=other, study=ready.study)
+    token = preview(ready.manager, ready.study).token
+    start = Barrier(2, timeout=10)
+
+    def confirm(actor):
+        try:
+            start.wait()
+            return prepare(actor=actor, study_id=ready.study.pk, token=token).pk
+        except ValidationError:
+            return None
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(confirm, [ready.manager, other]))
+    assert outcomes.count(None) == 1
+    assert Transfer.objects.get().pk in outcomes
+    assert TransferRow.objects.count() == 1
+
+
+def test_an_amended_protocol_cannot_relabel_an_earlier_release_or_file(prepared):
+    t = prepared
+    actor = staff("study_manager")
+    StudyMember.objects.create(user=actor, study=t.study)
+    archive = csv_bytes(t.batch.specification, t.batch.rows.all())
+    step(t, State.SENT)
+    amendment = protocols.amend_protocol(
+        actor=actor,
+        study_id=t.study.pk,
+        source_id=t.visit.plan.protocol_id,
+        label="Version 2",
+        reason="Change the time point and add a test.",
+    )
+    plan = amendment.plans.get()
+    draft = dict(actor=actor, study_id=t.study.pk, protocol_id=amendment.pk)
+    protocols.save_plan(
+        **draft,
+        expected_revision=1,
+        plan_id=plan.pk,
+        name="Follow-up",
+        timepoint="30 min before",
+        day=2,
+        reason="Updated schedule",
+    )
+    protocols.save_requirement(
+        **draft,
+        expected_revision=2,
+        plan_id=plan.pk,
+        specimen_type="Matrix C",
+        test_code="MX3",
+        unit="AU",
+    )
+    protocols.publish_protocol(**draft, expected_revision=3, reason="Approved schedule")
+    fresh = make_visit(study=t.study)
+    specimen = make_specimen(
+        fresh, requirement=fresh.requirements().get(test_code="MX3"), barcode="EX-MX3"
+    )
+    release_result(specimen, t.analyst, t.reviewer)
+    with pytest.raises(ValidationError, match="Revise the specification"):
+        preview(t.manager, t.study)
+    configure(t, version=1, codes={"MX1": "A1", "MX2": "A2", "MX3": "A3"})
+    release_result(t.first, t.analyst, t.reviewer, value="3.20", reason="Replace earlier revision")
+    current = preview(t.manager, t.study)
+    later, earlier = current.rows
+    assert later.cells["protocol"] == "Version 2" and later.cells["test"] == "A3"
+    assert later.cells["visit"] == "Follow-up" and later.cells["timepoint"] == "30 min before"
+    assert earlier.cells["protocol"] == "Version 1" and earlier.cells["change"] == "CORRECTION"
+    assert earlier.cells["visit"] == "Baseline" and earlier.cells["timepoint"] == "Morning"
+    assert earlier.previous == t.batch.rows.get()
+    assert csv_bytes(t.batch.specification, t.batch.rows.all()) == archive

@@ -1,0 +1,200 @@
+{
+  "id": "transfers-study",
+  "routes": [
+    "transfer-study"
+  ],
+  "title": "Study transfers",
+  "purpose": "Review the next sponsor file and find earlier transfers for one study.",
+  "summary": "Check released results against the sponsor’s specification. Prepare a file from the preview, or open an earlier transfer to follow up on delivery.",
+  "tasks": [
+    {
+      "title": "Check and prepare a file",
+      "steps": [
+        "Confirm the study and sponsor at the top of the page.",
+        "Review [[Released results]]. Follow a specimen barcode or earlier transfer number if you need to check a row.",
+        "Expand [[File specification]] to check test codes and column headings.",
+        "Choose [[Prepare transfer]] to save these rows as one file. Download and deliver it from the transfer page."
+      ]
+    },
+    {
+      "title": "Set up or change the file layout",
+      "steps": [
+        "Choose [[New specification]] or [[Revise specification]].",
+        "Check each test code and heading, give a reason and save the version. Return here to check the preview."
+      ]
+    },
+    {
+      "title": "Follow up on a rejected file",
+      "steps": [
+        "Under [[Transfers]], open the rejected transfer number and read its history.",
+        "Return to the study and check the proposed rows against the feedback. Resolve issues before preparing a replacement."
+      ]
+    },
+    {
+      "title": "Check the files affected by a changed release",
+      "steps": [
+        "Follow the transfer number under [[Affected deliveries]] or choose [[Show affected transfers]] to filter the history.",
+        "Look for [[Release changed]] on the file page. Follow up with the sponsor. Only an approved revision can enter a correction.",
+        "Choose [[Show all transfers]] in the study history to leave the filter."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The preview shows up to 100 releases, oldest first. After you record a handoff, check here for any remaining rows.",
+    "Newer results waiting for review can keep an earlier release out of the next file.",
+    "An unsent preparation blocks layout changes. Open that transfer to record delivery or void the unsent copy.",
+    "Preparing the file saves a copy here. Delivery through the agreed channel is a separate step."
+  ],
+  "sections": [
+    {
+      "title": "Study and next transfer",
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+      ],
+      "items": [
+        {
+          "label": "Study and sponsor",
+          "description": "The heading identifies the study code, current work status, recipient and latest specification number if available. In Next transfer, select the study title to open its protocols and visit schedule."
+        },
+        {
+          "label": "Setup needed",
+          "description": "A study manager must publish a protocol with tests. New specification then opens the initial mapping form."
+        },
+        {
+          "label": "Rows in preview",
+          "description": "Up to 100 eligible releases ordered by review time, then release ID. A message flags more rows beyond the preview."
+        },
+        {
+          "label": "Review rows",
+          "description": "Check the proposed sponsor file. Only the latest eligible released revision can appear. An outstanding, accepted or delivered file already containing that revision keeps it out. Rejection or voiding frees eligible rows for preparation."
+        },
+        {
+          "label": "No new results",
+          "description": "Nothing is waiting. A new release, correction or rejected file can make rows available."
+        },
+        {
+          "label": "On hold",
+          "description": "The page explains why a file cannot be prepared. Check missing sponsor codes, study and site assignments or source text that could be read as a spreadsheet formula. No row is silently changed or skipped. For a blocked preparation, open the file. Void it only if unsent. A supervisor can document a delivery that already happened."
+        },
+        {
+          "label": "Awaiting handoff",
+          "description": "Open the displayed transfer number to complete its handoff or void an unsent file. Only one preparation per study can wait for delivery."
+        },
+        {
+          "label": "Revise specification",
+          "description": "Save a new version for future preparations. Earlier files keep their original version."
+        },
+        {
+          "label": "Prepare transfer",
+          "description": "Saves the whole preview as a file with a checksum. A changed preview or specification requires a fresh review. This action does not deliver a file."
+        },
+        {
+          "label": "Affected deliveries",
+          "description": "At least one specimen’s last delivered revision differs from its current release or no release is eligible. The notice links to the most recent affected file. Only a later recorded delivery for that specimen clears its earlier flag."
+        }
+      ]
+    },
+    {
+      "title": "Released results",
+      "items": [
+        {
+          "label": "Specimen",
+          "description": "The barcode opens the source specimen. Its type appears below."
+        },
+        {
+          "label": "Site / participant",
+          "description": "The study’s site code and the participant’s coded identifier."
+        },
+        {
+          "label": "Visit / time point",
+          "description": "The visit name and its time point when one was specified."
+        },
+        {
+          "label": "Collected at (UTC)",
+          "description": "Collection time recorded for the visit, converted to UTC. A dash means this time is unavailable in these rows. The CSV leaves unknown times blank."
+        },
+        {
+          "label": "Test / result",
+          "description": "The sponsor’s test code above the exact released value and original unit."
+        },
+        {
+          "label": "Release / revision",
+          "description": "The release identifier and revision number above the protocol version."
+        },
+        {
+          "label": "Delivery",
+          "description": "New marks a first delivery. Reissue repeats a rejected release. Correction sends a revised result. A link opens the previous file at the corresponding row. The earlier release ID and revision sit below it. A voided file does not count as a delivery."
+        }
+      ]
+    },
+    {
+      "title": "File specification",
+      "items": [
+        {
+          "label": "Version, Saved by and Saved at",
+          "description": "The version number, account and time for this mapping."
+        },
+        {
+          "label": "Reason",
+          "description": "Why the data manager or supervisor saved this version."
+        },
+        {
+          "label": "Sponsor test codes",
+          "description": "Each published local test code is paired with its sponsor code. A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment."
+        },
+        {
+          "label": "CSV column headings",
+          "description": "The source field and saved heading for each column in file order. The file is UTF-8 with quoted fields and commas. Import identifiers and result values as text to preserve zeros."
+        }
+      ]
+    },
+    {
+      "title": "Transfers",
+      "items": [
+        {
+          "label": "Transfer",
+          "description": "Open a transfer number to review the saved file and history. Transfers appear newest first, 20 per page."
+        },
+        {
+          "label": "Status",
+          "description": "Prepared awaits handoff or void. Awaiting response means delivery is recorded. Accepted and Rejected record the sponsor’s decision. Voided closes an unsent file."
+        },
+        {
+          "label": "Prepared at",
+          "description": "When the file was saved."
+        },
+        {
+          "label": "Specification and Rows",
+          "description": "The mapping version used and number of saved result rows."
+        },
+        {
+          "label": "No transfers yet",
+          "description": "No file has been prepared for this study."
+        },
+        {
+          "label": "Show affected transfers and Show all transfers",
+          "description": "Switch between files with an outstanding change and all files. The current preview and saved specification remain visible with either selection. A flag on a file is separate from the sponsor’s decision."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/permissions.py",
+    "transfers/forms.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/services.py",
+    "transfers/tests/test_pages.py",
+    "transfers/tests/test_delivery.py",
+    "transfers/templates/transfers/study.html",
+    "transfers/layout.py",
+    "studies/validators.py",
+    "transfers/templates/transfers/_rows.html",
+    "transfers/templates/transfers/_specification.html",
+    "results/selectors.py",
+    "specimens/models.py",
+    "transfers/tests/test_changed_deliveries.py"
+  ]
+}

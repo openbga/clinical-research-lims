@@ -1,0 +1,10 @@
+{% load ui %}
+{% if visit.portal_status == "reply" %}
+  {% status label="Reply needed" tone="warning" plain=True %}
+{% elif visit.portal_status == "awaiting" %}
+  {% status label="Awaiting dispatch" tone="info" plain=True %}
+{% elif visit.portal_status == "declared" %}
+  {% status label="Manifest recorded" tone="success" plain=True %}
+{% else %}
+  {% status label=visit.get_status_display tone="neutral" plain=True %}
+{% endif %}

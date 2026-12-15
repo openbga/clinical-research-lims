@@ -1,0 +1,80 @@
+{
+  "id": "studies-participant-list",
+  "routes": [
+    "participant-list"
+  ],
+  "title": "Participants",
+  "purpose": "Find a coded participant within one study and open their visit schedule.",
+  "summary": "The list shows each participant’s study code, investigator site, reference date and number of planned visits. It includes participants from suspended sites.",
+  "tasks": [
+    {
+      "title": "Find a participant",
+      "steps": [
+        "Use [[Search]] for a participant code, site or organization and select [[Apply]].",
+        "Select the code to review its visit schedule."
+      ]
+    },
+    {
+      "title": "Register a new participant",
+      "steps": [
+        "If available, select [[Add participant]].",
+        "Confirm the study site and reference date before saving."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use only study-assigned participant codes. Keep names and the code key outside the laboratory system.",
+    "The visit count includes missed and cancelled visits.",
+    "A study must have a published protocol and active site before participants can be added."
+  ],
+  "sections": [
+    {
+      "title": "Search and columns",
+      "items": [
+        {
+          "label": "Search",
+          "description": "Matches part of a participant code, site name or organization name, ignoring case. The study remains fixed."
+        },
+        {
+          "label": "Participant",
+          "description": "Code within this study, ordered alphabetically by default. Select the code to open the participant."
+        },
+        {
+          "label": "Site and organization",
+          "description": "Investigator site and its client organization at registration. An inactive site does not remove earlier registrations."
+        },
+        {
+          "label": "Day 1",
+          "description": "The recorded reference date used to work out planned visits."
+        },
+        {
+          "label": "Visits",
+          "description": "Number of scheduled records across all protocol versions, including later additions and stopped visits."
+        },
+        {
+          "label": "Add participant",
+          "description": "Available to assigned study managers, supervisors and client services staff, and administrators, when the study is ready."
+        }
+      ]
+    },
+    {
+      "title": "Access and table controls",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here.",
+        "Select a column heading to change the sort order. The first column stays visible. Change the other columns using the table controls. Page sizes are 25, 50 and 100. A saved sort or page size can replace the default."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/templates/studies/participant_list.html",
+    "studies/forms.py",
+    "core/lists.py",
+    "core/grids.py",
+    "studies/scheduling.py",
+    "studies/tests/test_views.py"
+  ]
+}

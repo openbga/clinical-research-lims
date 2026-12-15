@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}{% breadcrumbs section="Specimens" section_url=list_url current=specimen.identifier %}{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li>{% status label=specimen.get_status_display tone=specimen.tone %}</li>
+    <li class="vr-break-anywhere">{{ specimen.specimen_type }}</li>
+    <li class="vr-break-anywhere">{{ visit.participant.study.code }}</li>
+    <li class="vr-break-anywhere">{{ visit.participant.code }}</li>
+    <li class="vr-break-anywhere">{{ visit.label }}</li>
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if can_receive %}
+    {% if specimen.status == "accepted" and not open_issues %}
+      <a class="btn btn-outline-secondary" href="{% url 'specimen-aliquot' specimen.pk %}">Record aliquot</a>
+    {% endif %}
+    {% if specimen.can_move %}
+      <a class="btn btn-outline-secondary" href="{% url 'specimen-custody' specimen.pk %}">Record custody transfer</a>
+    {% endif %}
+    {% if specimen.status == "declared" %}
+      <a class="btn btn-outline-secondary" href="{% url 'specimen-missing' specimen.pk %}">Mark missing</a>
+    {% endif %}
+  {% endif %}
+  {% if can_receive and can_arrive %}
+    <a class="btn btn-primary" href="{% url 'specimen-receive' specimen.pk %}">Record receipt</a>
+  {% elif can_view_result %}
+    <a class="btn btn-primary" href="{% url 'result-detail' specimen.pk %}">Laboratory result</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if open_issues %}
+    {% for issue in open_issues %}
+      {% notice tone="warning" label=issue.get_kind_display %}<span class="vr-break-anywhere">{{ issue.finding }}</span> <a href="#issue-{{ issue.pk }}">Review discrepancy</a>{% endnotice %}
+    {% endfor %}
+  {% elif specimen.status == "rejected" %}
+    {% notice tone="hold" label="Rejected" %}This container cannot enter the results worklist.{% endnotice %}
+  {% elif specimen.status == "missing" or specimen.status == "not_sent" %}
+    {% notice tone="neutral" label="Resolved without receipt" %}The question was closed without a container. No result is expected from this line.{% endnotice %}
+  {% endif %}
+  {% page_toc items=toc %}
+  {% record_layout %}
+    {% fill lead %}
+      {% panel title="Specimen record" heading_id="specimen-record" %}
+        <dl class="vr-facts">
+          {% fact label="Barcode" value=specimen.barcode empty="Not declared" %}
+          {% fact label="Test" value=specimen.requirement.test_code empty="No scheduled test" %}
+          {% fact label="Site" value=visit.participant.site.name %}
+          {% fact label="Protocol version" value=visit.plan.protocol.label %}
+          {% fact label="Visit" %}<a href="{% url 'visit-detail' visit.pk %}">{{ visit.label }}</a>{% endfact %}
+          {% fact label="Visit manifest" %}<a href="{% url 'reconcile-visit' visit.pk %}">{{ visit.shipment.reference|default:"Reconcile visit" }}</a>{% endfact %}
+          {% if specimen.parent_id %}
+            {% fact label="Parent specimen" %}<a href="{% url 'specimen-detail' specimen.parent_id %}">{{ specimen.parent.identifier }}</a>{% endfact %}
+          {% endif %}
+          {% if location %}{% fact label="Last recorded location" value=location %}{% endif %}
+        </dl>
+      {% endpanel %}
+    {% endfill %}
+    {% for issue in issues %}
+      {% with anchor=issue.pk|stringformat:"s" %}
+        {% panel title=issue.get_kind_display heading_id="issue-"|add:anchor class="mb-3" %}
+          {% fill actions %}
+            {% if not issue.resolved_at and can_receive %}
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'discrepancy-assign' issue.pk %}">Assign discrepancy</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'discrepancy-resolve' issue.pk %}">Resolve discrepancy</a>
+            {% endif %}
+          {% endfill %}
+          <dl class="vr-facts">
+            {% fact label="State" %}{% status label=issue.state_label tone=issue.tone %}{% endfact %}
+            {% fact label="Opened" %}<time datetime="{{ issue.opened_at|date:'c' }}">{{ issue.opened_at|date:"Y-m-d H:i T" }}</time> · {{ issue.opened_by.get_full_name|default:issue.opened_by.username }}{% endfact %}
+            {% fact label="Assigned to" empty="Unassigned" %}{% if issue.assigned_to %}{{ issue.assigned_to.get_full_name|default:issue.assigned_to.username }}{% if not issue.resolved_at and not issue.owner_available %}<br>{% status label="Needs reassignment" tone="warning" plain=True %}{% endif %}{% endif %}{% endfact %}
+            {% fact label="Internal finding" value=issue.finding wide=True %}
+            {% fact label="Question for site" value=issue.question wide=True %}
+            {% fact label="Site reply" wide=True empty="No reply recorded" %}{% if issue.answered_at %}{{ issue.answer }}<br><span class="vr-muted small"><time datetime="{{ issue.answered_at|date:'c' }}">{{ issue.answered_at|date:"Y-m-d H:i T" }}</time> · {{ issue.answered_by.get_full_name|default:issue.answered_by.username }}</span>{% endif %}{% endfact %}
+            {% if issue.resolved_at %}
+              {% fact label="Resolution" wide=True %}{{ issue.resolution }}<br><span class="vr-muted small"><time datetime="{{ issue.resolved_at|date:'c' }}">{{ issue.resolved_at|date:"Y-m-d H:i T" }}</time> · {{ issue.resolved_by.get_full_name|default:issue.resolved_by.username }}</span>{% endfact %}
+            {% endif %}
+          </dl>
+        {% endpanel %}
+      {% endwith %}
+    {% endfor %}
+    {% if aliquots %}
+      {% panel title="Aliquots" heading_id="aliquots" table=True count=aliquots|length class="mb-3" %}
+        <div class="vr-table-wrap"><table class="table table-hover vr-table">
+          <thead><tr><th scope="col">Barcode</th><th scope="col">Created</th></tr></thead>
+          <tbody>
+          {% for item in aliquots %}
+            <tr>
+              <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' item.pk %}">{{ item.barcode }}</a></th>
+              <td><time datetime="{{ item.received_at|date:'c' }}">{{ item.received_at|date:"Y-m-d H:i T" }}</time></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+      {% endpanel %}
+    {% endif %}
+    {% panel title="Custody" heading_id="custody" count=movements|length table=True class="mb-3" %}
+      {% list_results items=movements empty_title="No movements recorded" empty_body="An omitted requirement has no dispatch or receipt." %}
+        <div class="vr-table-wrap"><table class="table vr-table">
+          <thead><tr><th scope="col">Movement</th><th scope="col">Event time</th><th scope="col">Location</th><th scope="col">Recorded by</th><th scope="col">Recorded at</th></tr></thead>
+          <tbody>
+          {% for movement in movements %}
+            <tr>
+              <th scope="row">{{ movement.get_kind_display }}</th>
+              <td><time datetime="{{ movement.occurred_at|date:'c' }}">{{ movement.occurred_at|date:"Y-m-d H:i T" }}</time></td>
+              <td>{{ movement.location }}</td>
+              <td>{{ movement.recorded_by.get_full_name|default:movement.recorded_by.username }}</td>
+              <td><time datetime="{{ movement.recorded_at|date:'c' }}">{{ movement.recorded_at|date:"Y-m-d H:i T" }}</time></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+      {% endlist_results %}
+    {% endpanel %}
+    {% history_panel events=history heading_id="history" %}{% endhistory_panel %}
+  {% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=specimen.identifier %}{% endblock %}

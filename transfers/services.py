@@ -1,0 +1,160 @@
+"""Prepare under the study lock and record each externally confirmed step once."""
+
+from datetime import datetime
+
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.utils import timezone
+
+from accounts.roles import require_role
+from core.audit import record_event
+
+from .layout import FIELDS, validate_mapping
+from .models import Event, Specification, State, Transfer, TransferRow
+from .permissions import PRIOR_DELIVERY_ROLE, hold_study
+from .selectors import batches_for, current_spec, preview, published_codes, stale
+
+STALE_PREVIEW = "The transfer changed. Check the latest rows before preparing a file."
+STALE_BATCH = (
+    "A release has changed. Void this preparation only if it is still unsent. "
+    "If delivery already took place, a supervisor can record it with the delivery reference."
+)
+OUTSTANDING = "Record the handoff or void the prepared transfer before revising the specification."
+
+
+def _text(value, name, limit, required=True):
+    if not isinstance(value, str) or "\x00" in value or len(value.strip()) > limit:
+        raise ValidationError({name: f"Use up to {limit} characters."})
+    if required and not value.strip():
+        raise ValidationError({name: "This field is required."})
+    return value.strip()
+
+
+@transaction.atomic
+def save_specification(*, actor, study_id, expected_version, headers, test_codes, reason):
+    actor, study = hold_study(actor, study_id)
+    latest = current_spec(study)
+    if type(expected_version) is not int or expected_version != (latest.version if latest else 0):
+        raise ValidationError("The specification changed. Reload and compare the current version.")
+    if batches_for(study).filter(state=State.PREPARED).exists():
+        raise ValidationError(OUTSTANDING)
+    validate_mapping(headers, test_codes, required_codes=published_codes(study))
+    columns = [[key, headers[key]] for key in FIELDS]
+    if latest and columns == latest.columns and test_codes == latest.test_codes:
+        raise ValidationError("Change a column heading or a test code to save a new version.")
+    spec = Specification.objects.create(
+        study=study,
+        version=expected_version + 1,
+        columns=columns,
+        test_codes=test_codes,
+        created_by=actor,
+        reason=_text(reason, "reason", 500),
+    )
+    record_event(
+        actor=actor,
+        action="transfer.specification",
+        obj=spec,
+        after={"study": study.pk, "version": spec.version},
+    )
+    return spec
+
+
+@transaction.atomic
+def prepare(*, actor, study_id, token):
+    actor, study = hold_study(actor, study_id)
+    plan = preview(actor, study)
+    if not plan or plan.token != token:
+        raise ValidationError(STALE_PREVIEW)
+    transfer = Transfer.objects.create(
+        specification=plan.specification,
+        checksum=plan.digest,
+        prepared_by=actor,
+    )
+    for row in plan.rows:
+        row.transfer = transfer
+    TransferRow.objects.bulk_create(plan.rows)
+    record_event(
+        actor=actor,
+        action="transfer.prepared",
+        obj=transfer,
+        after={
+            "specification": plan.specification.pk,
+            "rows": len(plan.rows),
+            "sha256": plan.digest,
+        },
+    )
+    return transfer
+
+
+def _held_transfer(actor, study_id, transfer_id):
+    # Every writer holds the study, including results staff entering an amendment.
+    # Re-read state after that lock so a concurrent void or delivery takes effect.
+    actor, study = hold_study(actor, study_id)
+    transfer = (
+        batches_for(study).select_related("specification__study").filter(pk=transfer_id).first()
+    )
+    if not transfer:
+        raise PermissionDenied
+    return actor, transfer
+
+
+def _append_event(actor, transfer, action, reference, reason, *, occurred_at=None):
+    prior = occurred_at is not None
+    event = Event.objects.create(
+        actor=actor,
+        transfer=transfer,
+        action=action,
+        occurred_at=occurred_at,
+        reference=_text(reference, "reference", 120, required=action != State.VOID),
+        reason=_text(
+            reason, "reason", 500, required=prior or action in (State.VOID, State.REJECTED)
+        ),
+    )
+    # References and explanations stay on the scoped history record.
+    after = {"state": action, "event": event.pk}
+    if prior:
+        after["prior_delivery_confirmed"] = True
+    record_event(
+        actor=actor,
+        action=f"transfer.{action}",
+        obj=transfer,
+        before={"state": transfer.state},
+        after=after,
+    )
+    return event
+
+
+@transaction.atomic
+def record_step(*, actor, study_id, transfer_id, action, reference="", reason=""):
+    actor, transfer = _held_transfer(actor, study_id, transfer_id)
+    if action in (State.VOID, State.SENT):
+        required = State.PREPARED
+    elif action in (State.ACCEPTED, State.REJECTED):
+        required = State.SENT
+    else:
+        raise ValidationError("Choose a handoff, response or void.")
+    if transfer.state != required:
+        raise ValidationError("The transfer is no longer at this step. Check its history.")
+    if action == State.SENT and stale(actor, transfer):
+        raise ValidationError(STALE_BATCH)
+    return _append_event(actor, transfer, action, reference, reason)
+
+
+@transaction.atomic
+def record_prior_delivery(
+    *, actor, study_id, transfer_id, confirmed, occurred_at, reference, reason
+):
+    """Document an external delivery of a blocked file. Never send a file."""
+    actor, transfer = _held_transfer(actor, study_id, transfer_id)
+    require_role(actor, PRIOR_DELIVERY_ROLE)
+    if transfer.state != State.PREPARED or not stale(actor, transfer):
+        raise ValidationError("Only a blocked preparation can have a prior delivery recorded.")
+    if confirmed is not True:
+        raise ValidationError({"confirmed": "Confirm that this exact file was already delivered."})
+    if not isinstance(occurred_at, datetime) or timezone.is_naive(occurred_at):
+        raise ValidationError({"occurred_at": "Enter the date and time of the delivery."})
+    if occurred_at <= transfer.prepared_at:
+        raise ValidationError({"occurred_at": "Delivery must be after the file was prepared."})
+    if occurred_at > timezone.now():
+        raise ValidationError({"occurred_at": "Delivery cannot be in the future."})
+    return _append_event(actor, transfer, State.SENT, reference, reason, occurred_at=occurred_at)

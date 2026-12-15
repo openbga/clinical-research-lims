@@ -1,0 +1,96 @@
+{
+  "id": "specimens-receive",
+  "routes": [
+    "specimen-receive"
+  ],
+  "title": "Record receipt",
+  "purpose": "Document the arrival of a declared container and the laboratory suitability decision.",
+  "summary": "Check the physical barcode against the site declaration. Enter where and when the container arrived, then record whether the laboratory accepted it or placed it on hold.",
+  "tasks": [
+    {
+      "title": "Record a matching arrival",
+      "steps": [
+        "Use [[Scan or enter barcode]] and check the exact printed code.",
+        "Check [[Receipt time]] and enter [[Receipt location]].",
+        "Choose [[Accept]] in [[Suitability decision]] and select [[Record receipt]]."
+      ]
+    },
+    {
+      "title": "Record an unsuitable arrival",
+      "steps": [
+        "Select [[Hold as unsuitable]].",
+        "Explain the finding in [[Reason for hold or late receipt]].",
+        "Save the receipt and review the new discrepancy."
+      ]
+    },
+    {
+      "title": "Record a late arrival",
+      "steps": [
+        "Open the missing line while its missing question is still open.",
+        "Complete the receipt and explain why the missing question can be closed.",
+        "Record the suitability decision and save."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Barcode matching is case sensitive at receipt.",
+    "Choosing [[Accept]] with a timing question open records receipt. A separate decision to accept or reject the specimen is required to close the timing hold.",
+    "A late arrival closes the missing question. An unsuitable late arrival also opens a new question.",
+    "An unlisted barcode belongs under [[Record unexpected arrival]] on the visit reconciliation page."
+  ],
+  "sections": [
+    {
+      "title": "Receipt fields",
+      "items": [
+        {
+          "label": "Scan or enter barcode",
+          "description": "Required. Enter the declared barcode exactly, including upper and lower case. The saved barcode cannot be changed here."
+        },
+        {
+          "label": "Receipt time",
+          "description": "Required. The default is the current laboratory local time. The actual event cannot precede dispatch or be in the future."
+        },
+        {
+          "label": "Receipt location",
+          "description": "Required. Enter a coded location up to 120 characters. This becomes the latest location in the custody record."
+        },
+        {
+          "label": "Suitability decision",
+          "description": "Required. Accept records an accepted primary specimen, or a timing hold if collection review is still outstanding. To resolve that hold, staff must accept or reject the specimen with a reason. Hold as unsuitable keeps the item out of testing and opens a separate question."
+        },
+        {
+          "label": "Reason for hold or late receipt",
+          "description": "Required for a hold or a previously missing item, up to 500 characters. For a late arrival this closes the missing question. For a hold it becomes the internal finding. Leave it blank for a routine acceptance."
+        }
+      ]
+    },
+    {
+      "title": "When receipt is available",
+      "paragraphs": [
+        "The original manifest and dispatch stay unchanged. Only a declared container awaiting receipt or one with an open missing question can be received. Each receipt records the event time, the time entered and the account responsible. Use the specimen record to review any outstanding question."
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

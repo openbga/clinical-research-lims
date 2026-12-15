@@ -1,0 +1,75 @@
+{
+  "id": "specimens-custody",
+  "routes": [
+    "specimen-custody"
+  ],
+  "title": "Record custody transfer",
+  "purpose": "Record a change in the location of a received container or aliquot.",
+  "summary": "Use the actual transfer time and new location to extend the custody history. This action leaves the receipt and the testing decision unchanged.",
+  "tasks": [
+    {
+      "title": "Record a movement",
+      "steps": [
+        "Check that the barcode belongs to the item that moved.",
+        "Check [[Transfer time]] and enter [[New location]].",
+        "Select [[Record custody transfer]]."
+      ]
+    },
+    {
+      "title": "Verify the transfer",
+      "steps": [
+        "Return to the specimen and check [[Last recorded location]].",
+        "Find the new row under [[Custody]] and compare the event and recording times."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The new location must differ from the last one.",
+    "The transfer cannot precede the latest movement on this container.",
+    "A move does not release a timing or suitability hold.",
+    "An aliquot has its own custody record. Moving its parent does not update the child."
+  ],
+  "sections": [
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Transfer time",
+          "description": "Enter laboratory local time. The default is now. It must be on or after the latest event for this container and cannot be in the future."
+        },
+        {
+          "label": "New location",
+          "description": "Enter a different location code up to 120 characters. This entry becomes the last recorded location."
+        }
+      ]
+    },
+    {
+      "title": "Eligible records and history",
+      "paragraphs": [
+        "An accepted primary, a container on a timing or receipt hold, or an aliquot can move. Items still in transit, omitted, missing or rejected are ineligible. Saving appends an event with the account and recording time. Previous movements cannot be changed."
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

@@ -1,0 +1,31 @@
+/* tools/entrance_scene/build.py embeds one theme in each generated illustration. */
+/* theme: light */
+svg {
+  --sky: #dbeefa; --air: #ebf5ff; --horizon: #ffe6b3; --sun: #fff9da;
+  --cloud: #fbfdff; --bird: #6688a8; --night: 0;
+  --hill: #c7dcf2; --ridge: #a0c7da; --city: #8daec9; --city-light: #bed5e8;
+  --wall: #f7fbff; --side: #d2e1f1; --roof: #6788ab; --trim: #204ca5;
+  --window: #94badd; --lit: #beddf0; --shade: #7099c4; --fin: #3b74bd;
+  --glass-light: #9ed4e8; --glass-dark: #538ab8; --reflection: #fcffff59;
+  --dome: #527095; --metal: #264461; --lamp: #f4c477; --van: #fffdf1;
+  --leaf: #4d9c95; --leaf-light: #69b4a6; --leaf-dark: #307e7c; --trunk: #325665;
+  --paving: #f0e8dc; --road: #839caf; --lawn: #86bb9d;
+  --water: #8ad4d7; --water-deep: #55acc6; --ripple: #ccefe6; --glint: #f8d98a;
+}
+
+/* theme: dark */
+svg {
+  --sky: #111b37; --air: #1c3255; --horizon: #8c779b; --sun: #fff7dc;
+  --cloud: #354e72; --bird: #9ab0cc; --night: 1;
+  --hill: #3a537b; --ridge: #324465; --city: #253b5c; --city-light: #566990;
+  --wall: #657b9e; --side: #405375; --roof: #324261; --trim: #9ebeff;
+  --window: #1f3550; --lit: #fdd493; --shade: #202b45; --fin: #4e82be;
+  --glass-light: #39678f; --glass-dark: #243a56; --reflection: #a1dcfc44;
+  --dome: #526085; --metal: #111c35; --lamp: #fed697; --van: #a2adc1;
+  --leaf: #1d5057; --leaf-light: #29636a; --leaf-dark: #113f48; --trunk: #112736;
+  --paving: #56647d; --road: #29364c; --lawn: #285959;
+  --water: #295276; --water-deep: #152b48; --ripple: #477a92; --glint: #f8d98a;
+}
+
+/* Fill classes */
+.night { opacity: var(--night); }
