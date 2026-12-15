@@ -1,12 +1,31 @@
 from django.urls import path
 
-from . import actions, closeout_views, views
+from . import actions, closeout_views, masking_views, views
 
 urlpatterns = [
     path("", views.study_list, name="study-list"),
     path("new/", actions.study_create, name="study-create"),
     path("<int:pk>/", views.study_detail, name="study-detail"),
     path("<int:pk>/closeout/", closeout_views.study_closeout, name="study-closeout"),
+    path("<int:pk>/masking/", masking_views.overview, name="study-masking"),
+    path(
+        "<int:pk>/masking/protect/<int:target>/",
+        masking_views.change,
+        {"intent": "protect"},
+        name="study-masking-protect",
+    ),
+    path(
+        "<int:pk>/masking/grant/<int:target>/",
+        masking_views.change,
+        {"intent": "grant"},
+        name="study-masking-grant",
+    ),
+    path(
+        "<int:pk>/masking/revoke/<int:target>/",
+        masking_views.change,
+        {"intent": "revoke"},
+        name="study-masking-revoke",
+    ),
     path("<int:pk>/sites/new/", actions.add_access, name="study-site-add"),
     path("sites/<int:pk>/change/", actions.change_access, name="study-site-change"),
     path("<int:pk>/team/new/", actions.add_access, name="study-member-add"),

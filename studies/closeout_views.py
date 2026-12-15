@@ -17,12 +17,14 @@ from accounts.roles import has_role, require_role
 from core import access
 from core.concurrency import one_reading, reading_account
 from core.models import AccessKind
-from results.permissions import EXPORT_ROLES, READ_ROLES
+from results.permissions import READ_ROLES
 
 from . import closeout
 from .forms import CloseoutForm
+from .masking import can_manage_masking
 from .models import Study
 from .permissions import MANAGERS, REOPEN_ROLES, staff_studies
+from .selectors import can_view_transfers
 
 
 @dataclass(frozen=True)
@@ -73,7 +75,7 @@ def _checks(actor, sheet):
         url = reverse("result-list", query={"study": pk, "state": state}) if results else ""
         yield Check(title, counts[state], task, url)
 
-    transfers = has_role(actor, *EXPORT_ROLES)
+    transfers = can_view_transfers(actor, pk)
     for key, title, task, filters in (
         (
             "prepared",
@@ -179,6 +181,7 @@ def study_closeout(request, pk):
                 "study": sheet.study,
                 "sheet": sheet,
                 "checks": list(_checks(actor, sheet)),
+                "can_mask": can_manage_masking(actor, pk),
                 "form": form,
                 "unsaved": unsaved,
                 "history": history,

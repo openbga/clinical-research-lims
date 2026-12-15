@@ -4,6 +4,7 @@ A panel: one titled section of a page (docs/ui-standards.md sections 5 and 6). R
 Parameters:
   title         the h2 (required)
   heading_id    id of the h2, which labels the section; default "<slugified title or title part>-heading"
+  focus_heading truthy to let a fragment link focus this heading without adding a tab stop
   count         optional text after the title (a row count, "3 of 12", a short qualifier); 0 shows
   table         truthy for a table card (section.card.vr-table-card): the body is flush, so a
                 .vr-table-wrap, toolbar, list state or pagination fills the card's width
@@ -29,10 +30,10 @@ Usage:
 Stacked bodies: flush=True with {% panel_section %} (includes/panel_section.html).
 {% endcomment %}
 {% if collapsible %}<details{% else %}<section{% endif %} class="card{% if table %} vr-table-card{% endif %}{% if class %} {{ class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %} aria-labelledby="{{ heading_id }}"{% if collapsible and open %} open{% endif %}>
-  {% if hidden_title %}<h2 class="visually-hidden" id="{{ heading_id }}">{{ title }}</h2>{% elif collapsible %}
-  <summary class="card-header"><h2 class="card-title d-inline" id="{{ heading_id }}">{% if slots.title %}{{ slots.title }}{% else %}{{ title }}{% endif %}</h2>{% if slots.count %} <span class="vr-count">{{ slots.count }}</span>{% elif count is not None and count != "" %} <span class="vr-count">{{ count }}</span>{% endif %}</summary>
+  {% if hidden_title %}<h2 class="visually-hidden" id="{{ heading_id }}"{% if focus_heading %} tabindex="-1"{% endif %}>{{ title }}</h2>{% elif collapsible %}
+  <summary class="card-header"><h2 class="card-title d-inline" id="{{ heading_id }}"{% if focus_heading %} tabindex="-1"{% endif %}>{% if slots.title %}{{ slots.title }}{% else %}{{ title }}{% endif %}</h2>{% if slots.count %} <span class="vr-count">{{ slots.count }}</span>{% elif count is not None and count != "" %} <span class="vr-count">{{ count }}</span>{% endif %}</summary>
   {% else %}
-  <div class="card-header"><h2 class="card-title" id="{{ heading_id }}">{% if slots.title %}{{ slots.title }}{% else %}{{ title }}{% endif %}</h2>{% if slots.count %}<span class="vr-count">{{ slots.count }}</span>{% elif count is not None and count != "" %}<span class="vr-count">{{ count }}</span>{% endif %}{% if slots.actions %}<div class="ms-auto d-flex flex-wrap align-items-center gap-2">{{ slots.actions }}</div>{% endif %}</div>
+  <div class="card-header"><h2 class="card-title" id="{{ heading_id }}"{% if focus_heading %} tabindex="-1"{% endif %}>{% if slots.title %}{{ slots.title }}{% else %}{{ title }}{% endif %}</h2>{% if slots.count %}<span class="vr-count">{{ slots.count }}</span>{% elif count is not None and count != "" %}<span class="vr-count">{{ count }}</span>{% endif %}{% if slots.actions %}<div class="ms-auto d-flex flex-wrap align-items-center gap-2">{{ slots.actions }}</div>{% endif %}</div>
   {% endif %}
   {% if flush or hidden_title %}{{ body }}{% else %}<div class="card-body {% if table %}vr-table-body{% else %}vr-panel-body{% endif %}{% if body_class %} {{ body_class }}{% endif %}">{{ body }}</div>{% endif %}
   {% if slots.footer %}<div class="card-footer">{{ slots.footer }}</div>{% endif %}

@@ -16,14 +16,14 @@ from core.concurrency import one_reading, reading_account
 from core.forms import SearchFilter
 from core.lists import list_response, return_list_params
 from core.models import AccessKind, AuditEvent
-from results.permissions import EXPORT_ROLES
 
 from .forms import StudyFilter, VisitFilter
 from .locking import is_locked, with_lock_state
+from .masking import can_manage_masking
 from .models import Participant, Protocol, ResultFormat, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
 from .scheduling import has_specimen_activity, remaining_plans
-from .selectors import visit_queue, visits_to_reconcile
+from .selectors import can_view_transfers, visit_queue, visits_to_reconcile
 
 
 def study_read(view):
@@ -151,7 +151,8 @@ def study_detail(request, studies, pk):
         can_manage=has_role(request.user, *MANAGERS),
         can_edit=not study.locked and has_role(request.user, *MANAGERS),
         can_schedule=not study.locked and has_role(request.user, *COORDINATORS),
-        can_transfer=has_role(request.user, *EXPORT_ROLES),
+        can_transfer=can_view_transfers(request.user, study.pk),
+        can_mask=can_manage_masking(request.user, study.pk),
         current=current,
         draft=draft,
         versions=versions,
@@ -196,6 +197,7 @@ def protocol_detail(request, studies, pk):
         plans=plans,
         locked=locked,
         can_edit=draft and can_manage,
+        can_mask=can_manage_masking(request.user, protocol.study_id),
         current=protocol.study.current_protocol(),
         open_draft=protocol.study.protocols.filter(published_at=None).first(),
         can_manage=can_manage,

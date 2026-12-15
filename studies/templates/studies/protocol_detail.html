@@ -10,6 +10,7 @@
   {% if draft %}<li>{% blocktranslate with revision=protocol.revision %}Draft revision {{ revision }}{% endblocktranslate %}</li>{% endif %}
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
+  {% if can_mask %}<a class="btn btn-outline-secondary" href="{% url 'study-masking' study.pk %}">{% translate "Result masking" %}</a>{% endif %}
   {% if can_edit %}
     <a class="btn btn-outline-secondary" href="{% url 'plan-add' protocol.pk %}">{% icon name="plus-lg" %}{% translate "Add visit" %}</a>
     {% if ready %}<a class="btn btn-primary" href="{% url 'protocol-publish' protocol.pk %}">{% translate "Publish protocol" %}</a>{% endif %}
@@ -28,6 +29,9 @@
   {% notice tone="neutral" label=_("Earlier version") %}{% url 'protocol-detail' current.pk as current_url %}{% blocktranslate with current_url=current_url version=current.label %}New participants use <a href="{{ current_url }}">version {{ version }}</a>.{% endblocktranslate %}{% endnotice %}
 {% elif open_draft %}
   {% notice tone="info" label=_("Amendment in progress") %}{% url 'protocol-detail' open_draft.pk as draft_url %}{% blocktranslate with draft_url=draft_url version=open_draft.label %}<a href="{{ draft_url }}">Draft {{ version }}</a> does not change this schedule until published.{% endblocktranslate %}{% endnotice %}
+{% endif %}
+{% if draft and can_manage and current %}
+  {% notice tone="info" label=_("Result masking") %}{% translate "Protection follows a local test code across versions, even if its letter case changes. Review any new codes for separate protection after publication." %}{% endnotice %}
 {% endif %}
 {% page_toc items=toc %}
 {% record_layout %}

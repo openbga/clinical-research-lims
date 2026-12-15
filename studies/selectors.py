@@ -1,11 +1,22 @@
-"""Visit progress across the studies already scoped to the current laboratory account."""
+"""Study links and visit progress for the current laboratory account."""
 
 from django.db.models import Count, Exists, OuterRef, Q, Subquery
 from django.db.models.functions import Coalesce
 
+from accounts.roles import has_role
+from results.permissions import EXPORT_ROLES
 from specimens.models import Shipment, Specimen
 
+from .masking import whole_file_studies
 from .models import Requirement, Visit
+from .permissions import staff_studies
+
+
+def can_view_transfers(actor, study_id):
+    return (
+        has_role(actor, *EXPORT_ROLES)
+        and whole_file_studies(actor, staff_studies(actor)).filter(pk=study_id).exists()
+    )
 
 
 def visits_to_reconcile(visits):

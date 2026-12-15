@@ -8,6 +8,7 @@
   <li>{% blocktranslate count count=participant_count %}{{ count }} participant{% plural %}{{ count }} participants{% endblocktranslate %}</li>
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
+  {% if can_mask %}<a class="btn btn-outline-secondary" href="{% url 'study-masking' study.pk %}">{% translate "Result masking" %}</a>{% endif %}
   {% if can_manage %}<a class="btn btn-outline-secondary" href="{% url 'study-closeout' study.pk %}">{% translate "Study closeout" %}</a>{% endif %}
   {% if can_edit and draft and not current %}
     <a class="btn btn-primary" href="{% url 'protocol-detail' draft.pk %}">{% translate "Review draft" %}</a>

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load ui i18n study_history %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if study.locked %}{% status label=_("Locked") tone="hold" %}{% else %}{% status label=_("Open") tone="info" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ study.code }}</li>
+  <li>{% blocktranslate count count=protected.paginator.count %}{{ count }} protected test{% plural %}{{ count }} protected tests{% endblocktranslate %}</li>
+  <li>{% blocktranslate count count=active_grants %}{{ count }} active grant{% plural %}{{ count }} active grants{% endblocktranslate %}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-outline-secondary" href="{% url 'study-closeout' study.pk %}">{% translate "Study closeout" %}</a>
+{% endblock %}
+{% block content %}
+{% if study.locked %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "Active grants remain in effect. You can revoke access, including for inactive accounts. Protecting another test or granting access requires an open study." %}{% endnotice %}
+{% elif protected and not active_grants %}
+  {% notice tone="warning" label=_("No active grants") %}{% translate "Nobody can work on the protected results or open instrument or sponsor files. Grant access to staff with the appropriate roles." %}{% endnotice %}
+{% else %}
+  {% notice tone="info" label=_("Before protecting a test") %}{% translate "You can grant access first. Plan for result entry, independent review and sponsor transfers. Ask another authorized manager to approve your own access." %}{% endnotice %}
+{% endif %}
+{% page_toc items=toc %}
+{% record_layout %}
+  {% fill lead %}
+  {% panel title=_("Protected tests") heading_id="protected-heading" focus_heading=True count=protected.paginator.count table=True %}
+    {% list_results items=protected paginate=False empty_title=_("No protected tests") empty_body=_("Ordinary result and file permissions apply until a test is protected.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="protected-heading">
+        <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Protected on" %}</th><th scope="col">{% translate "Protected by" %}</th></tr></thead>
+        <tbody>{% for item in protected %}
+          <tr>
+            <th scope="row" class="vr-wrap vr-break-anywhere">{{ item.test_code }}</th>
+            <td><time datetime="{{ item.recorded_at|date:'c' }}">{{ item.recorded_at|date:"Y-m-d H:i" }}</time></td>
+            <td class="vr-wrap vr-break-anywhere">{{ item.actor.get_full_name|default:item.actor.username }}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+      {% pagination page_obj=protected noun=_("protected tests") page_parameter="protected" fragment="protected-heading" fixed_size=True %}
+    {% endlist_results %}
+    {% fill footer %}{% translate "Protection is permanent. It applies to the same local code in every protocol version, regardless of letter case. Test names and work status remain visible." %}{% endfill %}
+  {% endpanel %}
+  {% endfill %}
+  {% if not study.locked %}
+    {% panel title=_("Published tests") heading_id="published-heading" focus_heading=True count=published.paginator.count table=True class="mb-3" %}
+      {% list_results items=published paginate=False empty_title=_("No tests available to protect") empty_body=_("Only unprotected codes from published protocol versions appear here.") %}
+        <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="published-heading">
+          <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Action" %}</th></tr></thead>
+          <tbody>{% for item in published %}
+            <tr>
+              <th scope="row" class="vr-wrap vr-break-anywhere">{{ item.test_code }}</th>
+              <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'study-masking-protect' study.pk item.requirement_id %}">{% translate "Protect test" %}<span class="visually-hidden"> {{ item.test_code }}</span></a></td>
+            </tr>
+          {% endfor %}</tbody>
+        </table></div>
+        {% pagination page_obj=published noun=_("published tests") page_parameter="published" fragment="published-heading" fixed_size=True %}
+      {% endlist_results %}
+      {% fill footer %}{% translate "Protecting even one test requires a grant for every instrument and sponsor file in this study, including archives. A different local code needs separate protection." %}{% endfill %}
+    {% endpanel %}
+  {% endif %}
+  {% panel title=_("Access decisions") heading_id="decisions-heading" focus_heading=True count=decisions.paginator.count table=True class="mb-3" %}
+    {% list_results items=decisions paginate=False empty_title=_("No access decisions") empty_body=_("The latest decision for each account appears here.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="decisions-heading">
+        <thead><tr><th scope="col">{% translate "Account" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Recorded" %}</th><th scope="col">{% translate "Recorded by" %}</th><th scope="col">{% translate "Action" %}</th></tr></thead>
+        <tbody>{% for item in decisions %}
+          <tr>
+            <th scope="row" class="vr-wrap vr-break-anywhere">{{ item.user.username }}{% if item.user.get_full_name %}<br>{{ item.user.get_full_name }}{% endif %}</th>
+            <td>{% if not item.granted %}{% status label=_("Revoked") tone="neutral" plain=True %}{% elif item.effective %}{% status label=_("Active") tone="success" plain=True %}{% else %}{% status label=_("New grant required") tone="warning" plain=True %}{% endif %}{% if not item.user.is_active %}<br>{% translate "Account inactive" %}{% endif %}</td>
+            <td><time datetime="{{ item.recorded_at|date:'c' }}">{{ item.recorded_at|date:"Y-m-d H:i" }}</time></td>
+            <td class="vr-wrap vr-break-anywhere">{{ item.actor.get_full_name|default:item.actor.username }}</td>
+            <td>{% if item.granted %}<a class="btn btn-sm btn-outline-danger" href="{% url 'study-masking-revoke' study.pk item.user_id %}">{% translate "Revoke access" %}<span class="visually-hidden"> {{ item.user.username }}</span></a>{% else %}—{% endif %}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+      {% pagination page_obj=decisions noun=_("accounts") page_parameter="decisions" fragment="decisions-heading" fixed_size=True %}
+    {% endlist_results %}
+    {% fill footer %}{% translate "Suspending an assignment, deactivating an account or removing a qualifying role held at approval ends the grant. Restoring eligibility requires a new grant to regain access." %}{% endfill %}
+  {% endpanel %}
+  {% if not study.locked %}
+    {% panel title=_("Eligible accounts") heading_id="eligible-heading" focus_heading=True count=eligible.paginator.count table=True class="mb-3" %}
+      {% list_results items=eligible paginate=False empty_title=_("No eligible accounts") empty_body=_("Only other active team members and administrators with a result or export role and no active grant appear here. Shared demo accounts are excluded.") %}
+        <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="eligible-heading">
+          <thead><tr><th scope="col">{% translate "Account" %}</th><th scope="col">{% translate "Qualifying roles" %}</th><th scope="col">{% translate "Action" %}</th></tr></thead>
+          <tbody>{% for account in eligible %}
+            <tr>
+              <th scope="row" class="vr-wrap vr-break-anywhere">{{ account.username }}{% if account.get_full_name %}<br>{{ account.get_full_name }}{% endif %}</th>
+              <td class="vr-wrap">{{ account.result_roles }}</td>
+              <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'study-masking-grant' study.pk account.pk %}">{% translate "Grant access" %}<span class="visually-hidden"> {{ account.username }}</span></a></td>
+            </tr>
+          {% endfor %}</tbody>
+        </table></div>
+        {% pagination page_obj=eligible noun=_("eligible accounts") page_parameter="eligible" fragment="eligible-heading" fixed_size=True %}
+      {% endlist_results %}
+      {% fill footer %}{% translate "Each grant covers all protected results in this study, including earlier records and tests protected later. The account still needs the role for each action." %}{% endfill %}
+    {% endpanel %}
+  {% endif %}
+  {% history_panel events=history title=_("Decision history") heading_id="history-heading" focus_heading=True class="vr-break-anywhere" count=history.paginator.count empty_title=_("No masking decisions yet") %}
+    {% for event in history reversed %}
+      {% capture as decision %}{{ event.action|study_event_label }} · {{ event.detail }}{% endcapture %}
+      {% history_item title=decision at=event.recorded_at actor=event.actor by=_("Recorded by") reason=event.reason %}
+    {% endfor %}
+    {% fill footer %}{% if history %}{% pagination page_obj=history noun=_("decisions") page_parameter="history" fragment="history-heading" fixed_size=True %}{% endif %}{% endfill %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=study.code %}{% endblock %}

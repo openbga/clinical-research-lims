@@ -26,6 +26,7 @@ whitespace, so an empty body is falsy.
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from urllib.parse import quote
 
 from django import template
 from django.http import QueryDict
@@ -261,7 +262,7 @@ COMPONENTS = {
     "panel": Component(
         I + "panel.html",
         ("title", "heading_id", "count", "table", "flush", "hidden_title", "collapsible",
-         "open", "class", "id", "body_class"),
+         "open", "class", "id", "body_class", "focus_heading"),
         body="block",
         derive=panel_values,
     ),
@@ -298,7 +299,7 @@ COMPONENTS = {
     "history_panel": Component(
         I + "history_panel.html",
         ("events", "newest_first", "title", "heading_id", "count", "class", "empty_title",
-         "empty_body"),
+         "empty_body", "focus_heading"),
         body="block",
         reads=("form_dialog",),
         derive=history_panel_values,
@@ -362,7 +363,7 @@ COMPONENTS = {
     ),
     "pagination": Component(
         I + "pagination.html",
-        ("page_obj", "noun", "filtered", "post_name", "page_parameter", "fixed_size"),
+        ("page_obj", "noun", "filtered", "post_name", "page_parameter", "fixed_size", "fragment"),
         reads=("page_obj",),
     ),
     "select_all": Component(I + "select_all.html", ("name", "label", "ready_label")),
@@ -587,12 +588,12 @@ def saved_param_names(context):
 
 
 @register.simple_tag(takes_context=True)
-def pagination_query(context, page_number, page_parameter="page"):
+def pagination_query(context, page_number, page_parameter="page", fragment=""):
     """Change one table's GET page while preserving the other table and filter parameters the
     person chose (not those added from saved settings)."""
     query = _chosen_query(context)
     query[page_parameter or "page"] = page_number
-    return "?" + query.urlencode()
+    return "?" + query.urlencode() + ("#" + quote(fragment) if fragment else "")
 
 
 @register.filter

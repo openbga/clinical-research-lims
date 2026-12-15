@@ -10,6 +10,9 @@
   <li>{{ study.sponsor }}</li>
   <li>{% blocktranslate count count=sheet.released %}{{ count }} current release{% plural %}{{ count }} current releases{% endblocktranslate %}</li>
 {% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if can_mask %}<a class="btn btn-outline-secondary" href="{% url 'study-masking' study.pk %}">{% translate "Result masking" %}</a>{% endif %}
+{% endblock %}
 {% block content %}
 {% if unsaved %}
   {% notice tone="warning" label=_("Decision not saved") blocking=True %}

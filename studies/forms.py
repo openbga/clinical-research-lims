@@ -175,6 +175,20 @@ class AccessForm(ConfirmIdentity, GroupedForm, ReasonForm):
     groups = ((_("Study access"), ["reason"]),)
 
 
+class MaskingForm(ConfirmIdentity, GroupedForm, StyledForm, forms.Form):
+    groups = ((_("Result masking"), ["reason"]),)
+    token = forms.CharField(max_length=64, strip=False, widget=forms.HiddenInput)
+    reason = forms.CharField(
+        label=_("Reason"),
+        max_length=500,
+        widget=forms.Textarea(attrs={"rows": 3, "autocomplete": "off"}),
+        help_text=_(
+            "Saved in the masking decision history. Leave out identifying details, results "
+            "and treatment assignments."
+        ),
+    )
+
+
 class AmendmentForm(StyledForm, forms.Form):
     label = forms.CharField(label=_("New protocol version"), max_length=60)
     reason = reason_field()

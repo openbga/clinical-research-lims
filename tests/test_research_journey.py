@@ -131,6 +131,56 @@ def test_assignment_change_affects_counts_detail_and_frozen_download_in_one_sess
         assert client.get(url).status_code in (403, 404), url
 
 
+def test_masking_keeps_result_counts_and_limits_transfer_queues_to_readers(client, team):
+    from django.contrib.auth.models import Permission
+
+    from accounts.roles import MASKING_CAPABILITY
+    from studies import masking
+
+    supervisor = team["supervisor"]
+    manager = team["study_manager"]
+    manager.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
+    first = Study.objects.get(code="AURORA-01")
+    second = Study.objects.get(code="ORBIT-02")
+    client.force_login(supervisor)
+
+    def change(study, intent):
+        target = {"test_code": "MX1"} if intent == "protect" else {"user_id": supervisor.pk}
+        request = dict(actor=manager, study_id=study.pk, intent=intent, **target)
+        masking.decide(
+            **request, token=masking.confirmation_token(**request), reason="Access review"
+        )
+
+    def check(ready, sent):
+        dashboard = client.get(reverse("dashboard"))
+        queues = {item["label"]: item for item in dashboard.context["queues"]}
+        for name, expected in (
+            ("Awaiting result entry", 2),
+            ("Returned for correction", 1),
+            ("Quality holds", 1),
+            ("Awaiting independent review", 2),
+            ("Results to prepare", ready),
+            ("Awaiting sponsor response", sent),
+        ):
+            assert queues[name]["count"] == expected
+            assert client.get(queues[name]["url"]).context["page_obj"].paginator.count == expected
+        # The checklist still blocks closeout on the hidden file, without offering its link.
+        response = client.get(reverse("study-closeout", args=[second.pk]))
+        sheet = response.context["sheet"]
+        assert sheet.counts["sent"] == 1 and not sheet.ready
+        link = reverse("transfer-study", args=[second.pk])
+        assert (link in response.content.decode()) is bool(sent)
+
+    change(first, "protect")
+    change(second, "protect")
+    check(0, 0)
+    change(second, "grant")
+    check(0, 1)
+    change(first, "grant")
+    change(second, "revoke")
+    check(1, 0)
+
+
 def test_new_layout_and_changed_delivery_cannot_look_clear_to_the_data_manager(client, team):
     from results.models import Quality
     from results.services import submit_result

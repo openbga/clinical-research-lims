@@ -337,8 +337,12 @@ def test_edc_receipt_dialog_opens_from_transfer_and_returns_keyboard_focus(page:
 
 def _research_dialog_paths():
     """Use the real demo records at the stages where each form is available."""
+    from django.contrib.auth.models import Permission
+
     from accounts.models import User
+    from accounts.roles import MASKING_CAPABILITY
     from specimens.models import Discrepancy, Specimen
+    from studies import masking
     from studies.models import Study, Visit
     from transfers.models import State
     from transfers.selectors import batches_for, preview
@@ -359,6 +363,12 @@ def _research_dialog_paths():
     # so handoff and void both have a prepared transfer to act on.
     sent = batches_for(orbit).get(state=State.SENT)
     manager = User.objects.get(username="demo_data_manager")
+    supervisor = User.objects.get(username="demo_supervisor")
+    supervisor.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
+    decision = dict(actor=supervisor, study_id=orbit.pk, intent="grant", user_id=manager.pk)
+    masking.decide(
+        **decision, token=masking.confirmation_token(**decision), reason="Review file access"
+    )
     prepared = prepare(actor=manager, study_id=aurora.pk, token=preview(manager, aurora).token)
     comparison, _ = compare_acknowledgement(
         actor=manager,
@@ -372,6 +382,12 @@ def _research_dialog_paths():
         "study-site-change": [orbit.study_sites.get().pk],
         "study-member-add": [orbit.pk],
         "study-member-change": [orbit.members.get(user__username="demo_analyst").pk],
+        "study-masking-protect": [
+            orbit.pk,
+            orbit.current_protocol().plans.get(day=1).requirements.get(test_code="MX1").pk,
+        ],
+        "study-masking-grant": [orbit.pk, User.objects.get(username="demo_analyst").pk],
+        "study-masking-revoke": [orbit.pk, manager.pk],
         "protocol-amend": [aurora.current_protocol().pk],
         "protocol-edit": [draft.pk],
         "protocol-publish": [draft.pk],

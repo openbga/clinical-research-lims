@@ -342,3 +342,71 @@ def test_filter_sheet_in_every_view(page: Page, demo: Lab, view: View):
         colour(page, ".vr-filter-count", "backgroundColor"),
     )
     assert badge >= 4.5, f"{view.theme}: count badge {badge:.2f}:1"
+
+
+def test_masking_panel_pagers_keep_keyboard_focus_and_fit_each_view(page: Page, view: View):
+    from secrets import token_urlsafe
+
+    from django.contrib.auth.models import Group, Permission
+    from django.urls import reverse
+    from helpers import field, make_user
+
+    from accounts.models import User
+    from accounts.roles import MASKING_CAPABILITY
+    from studies import masking
+    from studies.masking_views import PAGE_SIZE
+    from studies.tests.factories import make_visit
+
+    password = token_urlsafe(20)
+    manager = make_user("mask_lead", password, "study_manager")
+    manager.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
+    role = Group.objects.get_or_create(name="reviewer")[0]
+    accounts = []
+    for number in range(2 * (PAGE_SIZE + 1)):
+        username = f"reader-{number:03}"
+        if number in (PAGE_SIZE, PAGE_SIZE * 2 + 1):
+            username += "X" * 100
+        account = User.objects.create_user(username, f"review-{number}@example.invalid")
+        account.groups.add(role)
+        accounts.append(account)
+    study = make_visit(manager, *accounts).participant.study
+    for account in accounts[: PAGE_SIZE + 1]:
+        action = dict(actor=manager, study_id=study.pk, intent="grant", user_id=account.pk)
+        masking.decide(
+            **action, token=masking.confirmation_token(**action), reason="Independent review"
+        )
+    sign_in(page, manager.username, password)
+    page.goto(reverse("study-masking", args=[study.pk]))
+    problems = []
+
+    def layout():
+        for width in (360, 430) if view.phone else (1280, 1440):
+            page.set_viewport_size({**view.viewport, "width": width})
+            if view.phone:
+                check(page, f"Result masking {width}", problems)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert page.locator(".vr-table-wrap:visible").evaluate_all(
+                "tables => tables.every(t => t.scrollWidth <= t.clientWidth + 1)"
+            )
+        page.set_viewport_size(view.viewport)
+
+    layout()
+    for key in ("decisions", "history", "eligible"):
+        section = page.locator(f'section[aria-labelledby="{key}-heading"]')
+        expect(section.locator(".vr-pagination")).to_have_count(1)
+        section.get_by_role("link", name="Next page").press("Enter")
+        expect(page.locator(f"#{key}-heading")).to_be_focused()
+        expect(section.get_by_text("Page 2 of 2")).to_be_visible()
+        layout()
+    assert page.url.endswith("?decisions=2&history=2&eligible=2#eligible-heading")
+    page.keyboard.press("Tab")
+    trigger = page.get_by_role("link", name=f"Grant access {accounts[-1].username}")
+    expect(trigger).to_be_focused()
+    page.keyboard.press("Enter")
+    dialog = page.get_by_role("dialog", name="Grant access")
+    expect(field(dialog, "Reason")).to_be_focused()
+    layout()
+    page.keyboard.press("Escape")
+    expect(trigger).to_be_focused()
+    assert not problems, "\n".join(problems)
+    assert page.console_errors == []
