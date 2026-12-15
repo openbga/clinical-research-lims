@@ -28,7 +28,9 @@ def visits_to_reconcile(visits):
         requirement_id=OuterRef("pk"),
         parent__isnull=True,
     )
-    missing = Requirement.objects.filter(plan_id=OuterRef("plan_id")).exclude(Exists(manifest_line))
+    missing = Requirement.objects.filter(
+        plan_id=OuterRef("plan_id"), container__isnull=True
+    ).exclude(Exists(manifest_line))
     # An additional arrival can also be on hold, even without an open discrepancy.
     pending = Specimen.objects.filter(
         visit_id=OuterRef("pk"),
@@ -45,7 +47,7 @@ def visit_queue(studies):
     # Count requirements separately, avoiding a product of requirements and received lines.
     # A planned container can have multiple queries. Count its requirement once even then.
     planned = (
-        Requirement.objects.filter(plan_id=OuterRef("plan_id"))
+        Requirement.objects.filter(plan_id=OuterRef("plan_id"), container__isnull=True)
         .order_by()
         .values("plan_id")
         .annotate(total=Count("pk"))

@@ -2,6 +2,7 @@
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import Prefetch
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -34,13 +35,20 @@ def amend_protocol(*, actor, study_id, source_id, label, reason):
     # The amendment event identifies the frozen source for every copied row.
     for plan in source.plans.prefetch_related("requirements"):
         requirements = list(plan.requirements.all())
+        # A test moved to an existing container can predate its first test. Keep the
+        # original keys until every first test has its own new, draft-local ID.
+        first = {item.pk: item for item in requirements if item.container_id is None}
+        additional = [item for item in requirements if item.container_id is not None]
         plan.pk = None
         plan.protocol = draft
         plan.save(force_insert=True)
         for item in requirements:
             item.pk = None
             item.plan = plan
-        Requirement.objects.bulk_create(requirements)
+        Requirement.objects.bulk_create(first.values())
+        for item in additional:
+            item.container = first[item.container_id]
+        Requirement.objects.bulk_create(additional)
     return draft
 
 
@@ -86,26 +94,49 @@ def _plan(draft, plan_id):
 
 
 def _item(plan, requirement_id):
-    item = plan.requirements.filter(pk=requirement_id).first()
+    item = plan.requirements.select_related("container").filter(pk=requirement_id).first()
     if item is None:
         raise ValidationError(_("This requirement is no longer in the visit."))
     return item
 
 
+def _schedule_snapshot(record):
+    values = snapshot(record)
+    if isinstance(record, Requirement) and record.container_id is not None:
+        # History must still name the container after a draft code is edited or removed.
+        values["container_code"] = record.container.test_code
+    return values
+
+
 def _save_change(actor, draft, record, action, *, before=None, reason="", remove=False):
     """Record the edited schedule row and the publication revision on the protocol's timeline."""
     before = before or {}
-    if before:
+    test = isinstance(record, Requirement)
+    if before or (test and record.container_id is not None):
+        if test and (not isinstance(reason, str) or "\x00" in reason or len(reason.strip()) > 500):
+            raise ValidationError(
+                {"reason": _("Enter 1 to %(limit)s characters.") % {"limit": 500}}
+            )
         reason = require_reason(reason)
     if remove:
         record.delete()
         after = {}
     else:
         record.full_clean()
-        if before and before == snapshot(record):
+        if before and before == _schedule_snapshot(record):
             raise ValidationError(_("Change at least one field before saving."))
         record.save()
-        after = snapshot(record)
+        after = _schedule_snapshot(record)
+        if test and before and before["specimen_type"] != record.specimen_type:
+            members = record.additional_tests.filter(plan_id=record.plan_id)
+            affected = list(members.values_list("pk", flat=True))
+            if affected:
+                members.update(specimen_type=record.specimen_type)
+                after["additional_test_ids"] = affected
+    if action == "protocol.test_moved":
+        # Make both ends legible even when this test starts or ends on its own.
+        before.setdefault("container_code", before["test_code"])
+        after.setdefault("container_code", after["test_code"])
     draft.revision += 1
     draft.save(update_fields=["revision"])
     record_event(
@@ -168,18 +199,43 @@ def save_requirement(
     protocol_id,
     expected_revision,
     plan_id,
-    specimen_type,
     test_code,
+    specimen_type=None,
     unit="",
     result_format=ResultFormat.NUMERIC,
     allowed_codes=(),
     requirement_id=None,
+    container_id=None,
     reason="",
 ):
     actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
     plan = _plan(draft, plan_id)
-    item = _item(plan, requirement_id) if requirement_id is not None else Requirement(plan=plan)
-    before = snapshot(item) if item.pk else {}
+    if requirement_id is not None:
+        if container_id is not None:
+            raise ValidationError(_("Use Move test to change the container."))
+        item = _item(plan, requirement_id)
+        action = "protocol.requirement_edited"
+    elif container_id is not None:
+        first = _item(plan, container_id)
+        if first.container_id is not None:
+            raise ValidationError(_("Add a test to the first test on the container."))
+        item = Requirement(plan=plan, container=first, specimen_type=first.specimen_type)
+        action = "protocol.test_added"
+    else:
+        item = Requirement(plan=plan)
+        action = "protocol.requirement_added"
+    before = _schedule_snapshot(item) if item.pk else {}
+    if item.container_id is not None:
+        if specimen_type is None:
+            specimen_type = item.specimen_type
+        if not isinstance(specimen_type, str) or specimen_type.strip() != item.specimen_type:
+            raise ValidationError(
+                {"specimen_type": _("Edit the specimen type on the container’s first test.")}
+            )
+    if not isinstance(specimen_type, str):
+        raise ValidationError({"specimen_type": _("Enter a specimen type.")})
+    if not isinstance(test_code, str):
+        raise ValidationError({"test_code": _("Enter a test code.")})
     if not isinstance(unit, str):
         raise ValidationError({"unit": _("Enter a reporting unit or leave the field blank.")})
     if not isinstance(allowed_codes, (list, tuple)) or not all(
@@ -193,8 +249,54 @@ def save_requirement(
         test_code.strip(),
         unit.strip(),
     )
-    action = "protocol.requirement_edited" if before else "protocol.requirement_added"
     return _save_change(actor, draft, item, action, before=before, reason=reason)
+
+
+def _require_no_dependents(item):
+    if item.additional_tests.exists():
+        raise ValidationError(
+            _("Move or remove the additional tests before moving or removing the first test.")
+        )
+
+
+def move_destinations(item):
+    """Only other first tests in this authorized draft visit can receive the test."""
+    return (
+        item.plan.requirements.filter(container__isnull=True, specimen_type=item.specimen_type)
+        .exclude(pk=item.pk)
+        .exclude(pk=item.container_id)
+    )
+
+
+@transaction.atomic
+def move_test(
+    *,
+    actor,
+    study_id,
+    protocol_id,
+    expected_revision,
+    plan_id,
+    requirement_id,
+    container_id,
+    reason,
+):
+    """An explicit null destination gives an additional test its own expected container."""
+    actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
+    item = _item(_plan(draft, plan_id), requirement_id)
+    _require_no_dependents(item)
+    before = _schedule_snapshot(item)
+    if container_id is None:
+        if item.container_id is None:
+            raise ValidationError({"container_id": _("This test already has its own container.")})
+        item.container = None
+    else:
+        first = move_destinations(item).filter(pk=container_id).first()
+        if first is None:
+            raise ValidationError(
+                {"container_id": _("Choose another container of the same type in this visit.")}
+            )
+        item.container = first
+    return _save_change(actor, draft, item, "protocol.test_moved", before=before, reason=reason)
 
 
 @transaction.atomic
@@ -203,12 +305,13 @@ def remove_requirement(
 ):
     actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
     item = _item(_plan(draft, plan_id), requirement_id)
+    _require_no_dependents(item)
     _save_change(
         actor,
         draft,
         item,
         "protocol.requirement_removed",
-        before=snapshot(item),
+        before=_schedule_snapshot(item),
         reason=reason,
         remove=True,
     )
@@ -217,7 +320,8 @@ def remove_requirement(
 @transaction.atomic
 def publish_protocol(*, actor, study_id, protocol_id, expected_revision, reason):
     actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
-    plans = list(draft.plans.prefetch_related("requirements"))
+    tests = Requirement.objects.select_related("container")
+    plans = list(draft.plans.prefetch_related(Prefetch("requirements", queryset=tests)))
     if not plans or any(not plan.requirements.all() for plan in plans):
         raise ValidationError(
             _("Add at least one visit and a specimen requirement for every visit.")
@@ -227,7 +331,9 @@ def publish_protocol(*, actor, study_id, protocol_id, expected_revision, reason)
     for plan in plans:
         plan.clean_fields(exclude=["protocol"])
         for item in plan.requirements.all():
-            item.clean_fields(exclude=["plan"])
+            # The parent is loaded above. Requirement.clean checks both ends of every
+            # link, including missing, nested and cross-plan references.
+            item.clean_fields(exclude=["plan", "container"])
             item.clean()
     reason = require_reason(reason)
     before = snapshot(draft)

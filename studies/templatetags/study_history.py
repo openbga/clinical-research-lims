@@ -27,6 +27,8 @@ EVENT_LABELS = {
     "protocol.visit_edited": _("Protocol visit edited"),
     "protocol.visit_removed": _("Protocol visit removed"),
     "protocol.requirement_added": _("Protocol requirement added"),
+    "protocol.test_added": _("Test added to container"),
+    "protocol.test_moved": _("Test moved"),
     "protocol.requirement_edited": _("Protocol requirement edited"),
     "protocol.requirement_removed": _("Protocol requirement removed"),
     "protocol.published": _("Protocol published"),

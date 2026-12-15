@@ -344,6 +344,7 @@ def _research_dialog_paths():
     from specimens.models import Discrepancy, Specimen
     from studies import masking
     from studies.models import Study, Visit
+    from studies.protocols import save_requirement
     from transfers.models import State
     from transfers.selectors import batches_for, preview
     from transfers.services import compare_acknowledgement, prepare
@@ -364,6 +365,18 @@ def _research_dialog_paths():
     sent = batches_for(orbit).get(state=State.SENT)
     manager = User.objects.get(username="demo_data_manager")
     supervisor = User.objects.get(username="demo_supervisor")
+    first = plan.requirements.get(test_code="MX1")
+    additional = save_requirement(
+        actor=supervisor,
+        study_id=orbit.pk,
+        protocol_id=draft.pk,
+        expected_revision=draft.revision,
+        plan_id=plan.pk,
+        container_id=first.pk,
+        test_code="MX3",
+        unit="AU",
+        reason="Check the shared container",
+    )
     supervisor.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
     decision = dict(actor=supervisor, study_id=orbit.pk, intent="grant", user_id=manager.pk)
     masking.decide(
@@ -395,7 +408,9 @@ def _research_dialog_paths():
         "plan-edit": [plan.pk],
         "plan-remove": [plan.pk],
         "requirement-add": [plan.pk],
+        "requirement-test-add": [first.pk],
         "requirement-edit": [plan.requirements.get(test_code="MX1").pk],
+        "requirement-move": [additional.pk],
         "requirement-remove": [plan.requirements.get(test_code="MX2").pk],
         "participant-create": [orbit.pk],
         "visit-create": [pending.participant_id],

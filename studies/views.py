@@ -1,10 +1,11 @@
 """Staff lists and records. Every part of a page uses the same reading of study assignments."""
 
+from collections import Counter
 from functools import partial, wraps
 
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.db.models import Case, Count, Exists, F, OuterRef, Q, Subquery, Value, When
+from django.db.models import Case, Count, Exists, F, OuterRef, Prefetch, Q, Subquery, Value, When
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -20,7 +21,7 @@ from core.models import AccessKind, AuditEvent
 from .forms import StudyFilter, VisitFilter
 from .locking import is_locked, with_lock_state
 from .masking import can_manage_masking
-from .models import Participant, Protocol, ResultFormat, StudySite, Visit
+from .models import Participant, Protocol, Requirement, ResultFormat, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
 from .scheduling import has_specimen_activity, remaining_plans
 from .selectors import can_view_transfers, visit_queue, visits_to_reconcile
@@ -45,6 +46,7 @@ def _schedule_text(values):
     if "test_code" in values:
         result_format = ResultFormat(values.get("result_format", ResultFormat.NUMERIC))
         details = values["unit"] or ", ".join(values.get("allowed_codes", []))
+        container = values.get("container_code")
         return " · ".join(
             part
             for part in (
@@ -52,6 +54,7 @@ def _schedule_text(values):
                 values["specimen_type"],
                 str(result_format.label),
                 details,
+                _("Container %(code)s") % {"code": container} if container else "",
             )
             if part
         )
@@ -177,9 +180,20 @@ def protocol_detail(request, studies, pk):
     protocol = get_object_or_404(
         Protocol.objects.select_related("study", "published_by"), study__in=studies, pk=pk
     )
-    plans = list(protocol.plans.prefetch_related("requirements"))
+    first_tests = Requirement.objects.filter(container__isnull=True).prefetch_related(
+        "additional_tests"
+    )
+    plans = list(
+        protocol.plans.prefetch_related(
+            Prefetch("requirements", queryset=first_tests, to_attr="containers")
+        )
+    )
     for plan in plans:
         plan.heading_id = f"plan-{plan.pk}-heading"
+        by_type = Counter(first.specimen_type for first in plan.containers)
+        for first in plan.containers:
+            first.tests = [first, *first.additional_tests.all()]
+            first.can_join = by_type[first.specimen_type] > 1
     draft = protocol.published_at is None
     locked = is_locked(protocol.study_id)
     can_manage = not locked and has_role(request.user, *MANAGERS)
@@ -199,9 +213,11 @@ def protocol_detail(request, studies, pk):
         can_edit=draft and can_manage,
         can_mask=can_manage_masking(request.user, protocol.study_id),
         current=protocol.study.current_protocol(),
-        open_draft=protocol.study.protocols.filter(published_at=None).first(),
+        open_draft=protocol
+        if draft
+        else protocol.study.protocols.filter(published_at=None).first(),
         can_manage=can_manage,
-        ready=bool(plans) and all(p.requirements.all() for p in plans),
+        ready=bool(plans) and all(p.containers for p in plans),
         history=_audit_rows(protocol),
         toc=toc if len(toc) >= 4 else [],
     )
@@ -259,7 +275,9 @@ def participant_detail(request, studies, pk):
     )
     visits = list(
         participant.visits.select_related("plan__protocol").annotate(
-            expected=Count("plan__requirements")
+            expected=Count(
+                "plan__requirements", filter=Q(plan__requirements__container__isnull=True)
+            )
         )
     )
     return _read_record(
@@ -340,6 +358,9 @@ def visit_detail(request, studies, pk):
     participant = visit.participant
     locked = is_locked(participant.study_id)
     link = get_object_or_404(StudySite, study=participant.study, site=participant.site)
+    requirements = list(visit.requirements().prefetch_related("additional_tests"))
+    for first in requirements:
+        first.tests = [first, *first.additional_tests.all()]
     return _read_record(
         request,
         "visit_detail",
@@ -349,7 +370,7 @@ def visit_detail(request, studies, pk):
         site_link=link,
         study=participant.study,
         participant=participant,
-        requirements=visit.requirements(),
+        requirements=requirements,
         window_from=visit.window_from,
         window_to=visit.window_to,
         scheduled=visit.status == Visit.Status.SCHEDULED,

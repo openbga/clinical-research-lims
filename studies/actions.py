@@ -257,7 +257,9 @@ SCHEDULE_ACTIONS = {
     "plan-edit": (_("Edit visit"), forms.PlanForm, protocols.save_plan),
     "plan-remove": (_("Remove visit"), forms.ReasonForm, protocols.remove_plan),
     "requirement-add": (_("Add requirement"), forms.RequirementForm, protocols.save_requirement),
+    "requirement-test-add": (_("Add test"), forms.RequirementForm, protocols.save_requirement),
     "requirement-edit": (_("Edit requirement"), forms.RequirementForm, protocols.save_requirement),
+    "requirement-move": (_("Move test"), forms.MoveTestForm, protocols.move_test),
     "requirement-remove": (_("Remove requirement"), forms.ReasonForm, protocols.remove_requirement),
 }
 
@@ -283,24 +285,42 @@ def draft_action(request, studies, data, pk):
             options["instance"] = plan
     else:
         item = get_object_or_404(
-            Requirement.objects.select_related("plan__protocol__study"),
+            Requirement.objects.select_related("plan__protocol__study", "container"),
             plan__protocol__study__in=studies,
             pk=pk,
         )
         plan = item.plan
         draft = plan.protocol
-        target = {"plan_id": plan.pk, "requirement_id": pk}
+        target = {"plan_id": plan.pk}
+        if action == "requirement-test-add":
+            if data is None and item.container_id is not None:
+                raise Http404
+            target["container_id"] = pk
+            options["container"] = item
+        else:
+            target["requirement_id"] = pk
         if action == "requirement-edit":
             options["instance"] = item
+        elif action in ("requirement-move", "requirement-remove"):
+            if data is None and item.additional_tests.exists():
+                raise Http404
+            if action == "requirement-move":
+                options["item"] = item
     if draft.published_at and data is None:
         raise Http404(_("A published protocol has no editable draft here."))
     initial = {"expected_revision": draft.revision}
     if action == "protocol-edit":
         initial["label"] = draft.label
+    if action in ("requirement-add", "requirement-test-add"):
+        options["instance"] = Requirement(plan=plan)
     form = form_class(data, initial=initial, **options)
+    if action == "requirement-move" and data is None and not form.has_destinations:
+        raise Http404
     back = reverse("protocol-detail", args=[draft.pk])
     label = f"{draft.study.code} · {draft.label}"
     note = " · ".join(str(obj) for obj in (label, plan, item) if obj)
+    if item and item.container_id is not None:
+        note += " · " + _("Container %(code)s") % {"code": item.container.test_code}
 
     def save(values):
         service(

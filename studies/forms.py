@@ -12,6 +12,7 @@ from core.lookups import RemoteSelect
 
 from .lookups import eligible_staff, sites_for_setup
 from .models import Participant, Requirement, ResultFormat, Study, StudySite, Visit, VisitPlan
+from .protocols import move_destinations
 from .scheduling import remaining_plans
 
 DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
@@ -203,9 +204,9 @@ class DraftForm(StyledForm, forms.ModelForm):
     expected_revision = forms.IntegerField(widget=forms.HiddenInput)
     reason = reason_field()
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, reason_required=False, **kwargs):
         super().__init__(*args, **kwargs)
-        if not self.instance.pk:
+        if not self.instance.pk and not reason_required:
             del self.fields["reason"]
 
 
@@ -247,10 +248,12 @@ class RequirementForm(DraftForm):
             "unit": _("Unit"),
         }
         help_texts = {
-            "specimen_type": _("The expected container’s specimen type."),
+            "specimen_type": _(
+                "A new requirement starts a separate container, even for the same type."
+            ),
             "test_code": (
                 _(
-                    "Use a unique code for each container at this time point. Sponsor mappings "
+                    "Use a unique code for each test at this time point. Sponsor mappings "
                     "apply across versions. Use a new local code if the sponsor code must differ."
                 )
             ),
@@ -260,8 +263,21 @@ class RequirementForm(DraftForm):
             ),
         }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, *args, container=None, **kwargs):
+        super().__init__(*args, reason_required=container is not None, **kwargs)
+        first = container or self.instance.container
+        specimen_type = self.fields["specimen_type"]
+        if first:
+            self.initial["specimen_type"] = first.specimen_type
+            specimen_type.disabled = True
+            specimen_type.help_text = _(
+                "This test shares a container with %(code)s. "
+                "Edit that first test to change the specimen type."
+            ) % {"code": first.test_code}
+        elif self.instance.pk:
+            specimen_type.help_text = _(
+                "Changing the specimen type updates every test on this container."
+            )
         self.initial["allowed_codes"] = "\n".join(self.instance.allowed_codes)
         # A numeric requirement form opened before the upgrade has no format selector.
         if (
@@ -272,9 +288,50 @@ class RequirementForm(DraftForm):
             self.data = self.data.copy()
             self.data["result_format"] = ResultFormat.NUMERIC
 
+    def clean_test_code(self):
+        # The expression constraint reports a form-wide error. Point to the code
+        # here as well, so a duplicate takes keyboard focus when the form returns.
+        code = self.cleaned_data["test_code"]
+        if self.instance.plan_id and (
+            self.instance.plan.requirements.filter(test_code__iexact=code)
+            .exclude(pk=self.instance.pk)
+            .exists()
+        ):
+            raise forms.ValidationError(_("This visit already expects that test code."))
+        return code
+
     def clean_allowed_codes(self):
         text = self.cleaned_data["allowed_codes"].replace("\r\n", "\n").removesuffix("\n")
         return text.split("\n") if text else []
+
+
+class MoveTestForm(ReasonForm):
+    field_order = ["container_id", "reason"]
+    container_id = forms.TypedChoiceField(
+        label=_("Destination container"),
+        coerce=lambda value: None if value == "separate" else int(value),
+        help_text=_(
+            "The first test code identifies each container. "
+            "Only other containers of the same type in this visit are listed."
+        ),
+        error_messages={
+            "invalid_choice": _(
+                "This destination is unavailable. Reload the draft and choose again."
+            )
+        },
+    )
+
+    def __init__(self, *args, item, **kwargs):
+        super().__init__(*args, **kwargs)
+        choices = []
+        if item.container_id is not None:
+            choices.append(("separate", _("Separate container")))
+        choices.extend(
+            (str(first.pk), f"{first.test_code} · {first.specimen_type}")
+            for first in move_destinations(item)
+        )
+        self.has_destinations = bool(choices)
+        self.fields["container_id"].choices = [("", _("Choose a container")), *choices]
 
 
 class ParticipantForm(StyledForm, forms.ModelForm):
