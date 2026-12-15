@@ -43,10 +43,11 @@ def save(client, row, action, **data):
     assert response.url == url(row)
 
 
-def assert_unsaved(response, row, text):
+def assert_unsaved(response, row, text, *, legacy=False):
     assert response.status_code == 200 and "no-store" in response["Cache-Control"]
     assert b"Changes not saved" in response.content and b"Open test request" in response.content
-    assert url(row).encode() in response.content and text.encode() in response.content
+    detail = reverse("result-detail", args=[row.specimen_id]) if legacy else url(row)
+    assert detail.encode() in response.content and text.encode() in response.content
     for field in ("token", "expected_sequence", "expected_revision"):
         assert f'name="{field}"'.encode() not in response.content
     assert b"data-vr-keep" not in response.content and b"vr-form-actions" in response.content
@@ -399,6 +400,58 @@ def test_actions_require_staff_role_and_assignment_even_when_locked(group, clien
             )
             assert response.status_code == expected and not reads(response).exists()
             assert b"EX-123" not in response.content and b"22.1400" not in response.content
+
+
+@pytest.mark.parametrize("dialog", [False, True])
+@pytest.mark.parametrize("action", ["entry", "review"])
+def test_stale_singleton_form_preserves_authorized_input(team, client, monkeypatch, action, dialog):
+    row = team.specimen.test_requests.get()
+    if action == "review":
+        services.submit_result(
+            actor=team.analyst, request_id=row.pk, expected_revision=0, value="1.50", qc="pass"
+        )
+    actor = team.analyst if action == "entry" else team.reviewer
+    client.force_login(actor)
+    detail = reverse("result-detail", args=[row.specimen_id])
+    path = reverse(f"result-{action}", args=[row.specimen_id])
+    assert detail.encode() in client.get(reverse("specimen-detail", args=[row.specimen_id])).content
+    assert path.encode() in client.get(detail).content
+    initial = proof(client, row, action, legacy=True)
+    if action == "entry":
+        data = {"value": "76.0400", "qc": "hold"}
+        services.decide_request(
+            actor=team.reviewer,
+            request_id=row.pk,
+            expected_revision=0,
+            expected_sequence=0,
+            action="close",
+            reason="Closed elsewhere",
+        )
+    else:
+        data = {"decision": "return"}
+        services.review_result(
+            actor=team.supervisor, request_id=row.pk, expected_revision=1, decision="release"
+        )
+    monkeypatch.setattr(views, "confirmation_token", lambda **kwargs: pytest.fail("New proof"))
+    assert client.get(path).url == detail
+    headers = {"X-VR-Form": "1"} if dialog else {}
+    post = {**initial, **data, "reason": "Unsent <reason>"}
+    response = client.post(path, post, headers=headers)
+    assert_unsaved(response, row, "Unsent &lt;reason&gt;", legacy=True)
+    assert "HX-Redirect" not in response and (b"<!doctype html>" not in response.content) == dialog
+    assert initial["token"].encode() not in response.content
+    assert b"Unsent <reason>" not in response.content
+    assert post["reason"] not in str(dict(client.session))
+    if action == "entry":
+        assert b"76.0400" in response.content and b"On hold" in response.content
+        assert not row.results().exists()
+    else:
+        assert b"Return for correction" in response.content
+        assert row.results().get().review.reviewer == team.supervisor
+    StudyMember.objects.filter(user=actor).update(is_active=False)
+    denied = client.post(path, post, headers=headers)
+    assert denied.status_code == 404 and not reads(denied).exists()
+    assert b"Unsent" not in denied.content and b"76.0400" not in denied.content
 
 
 def test_stale_entry_preserves_text_when_status_disappears_or_returns(group, client):

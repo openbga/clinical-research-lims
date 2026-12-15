@@ -231,7 +231,7 @@ def _show_action(request, context, form, intent, *, locked=False, stale=False):
     if locked or context["locked"]:
         return locked_form(request, form, context["detail_url"], target=latest or context["target"])
     title = context["actions"].get(intent)
-    if not title and (not form.is_bound or context["legacy"]):
+    if not title and not form.is_bound:
         messages.warning(request, _("Check the current status before continuing."))
         return redirect(context["detail_url"])
     if not title or stale:
