@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load ui %}
-{% block page_intro %}Open a study to prepare a file or record a response, or go to <a href="{% url 'transfer-list' %}?queue=acknowledgements">Acknowledgements to review</a>.{% endblock %}
+{% block page_intro %}<p class="vr-page-intro">Open a study to prepare a file or record a response, or go to <a href="{% url 'transfer-list' %}?queue=acknowledgements">Acknowledgements to review</a>.</p>{% endblock %}
 {% block content %}
 {% panel title="Sponsor transfers" table=True hidden_title=True %}
   {% grid_toolbar label="Filter studies" grid="transfers.studies" invalid=filter_form.errors chips=active_filters sort=sort %}
