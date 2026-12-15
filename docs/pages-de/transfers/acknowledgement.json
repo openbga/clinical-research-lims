@@ -1,0 +1,129 @@
+{
+  "title": "Vergleich der Empfangsbestätigung",
+  "purpose": "Erkennen Sie Auffälligkeiten in den Zeilen und klären Sie diese mit dem Sponsor.",
+  "summary": "Gleichen Sie die Antwort des Sponsors mit den fixierten Freigaben im gelieferten Transfer ab. Nutzen Sie die ursprüngliche Empfangsbestätigung, um die zu klärenden Zeilen zu finden.",
+  "tasks": [
+    {
+      "title": "Auffälligkeit untersuchen",
+      "steps": [
+        "Gleichen Sie die [[SHA-256-Prüfsumme]] mit der ursprünglichen Empfangsbestätigung ab.",
+        "Folgen Sie unter [[Auffälligkeiten]] einem Link in der Spalte [[Festgeschriebene Freigabe]], um die fixierte Zeile zu prüfen.",
+        "Prüfen Sie die Antwort anhand der Spalten [[Zeilen mit Annahme]] und [[Zeilen mit Ablehnung]]. Die Kopfzeile zählt als Zeile 1.",
+        "Nutzen Sie die Hinweise unter [[Klärung]], um die einzelnen Punkte mit dem Sponsor zu klären."
+      ]
+    },
+    {
+      "title": "Prüfung abschließen",
+      "steps": [
+        "Prüfen Sie alle Seiten unter [[Auffälligkeiten]].",
+        "Wenn Sie alle Auffälligkeiten geklärt haben, wählen Sie [[Empfangsbestätigung prüfen]] und beschreiben Sie die Klärung."
+      ]
+    },
+    {
+      "title": "Abschließende Entscheidung des Sponsors dokumentieren",
+      "steps": [
+        "Öffnen Sie den Link unter [[Transfer]].",
+        "Steht dort [[Antwort ausstehend]], wählen Sie [[Antwort dokumentieren]], sobald die Entscheidung des Sponsors für die gesamte Datei vorliegt."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Auch eine doppelt gemeldete Freigabe zählt nur einmal. Widersprüchliche Antworten bleiben bis zur dokumentierten Prüfung offen.",
+    "Unbekannte IDs finden Sie nur in der Originaldatei. Nutzen Sie die hier angegebenen Zeilennummern.",
+    "Auch bei genau einer Antwort je Freigabe kann es Ablehnungen geben. Die Abdeckung gibt an, ob jede gelieferte Freigabe genau einmal beantwortet wurde.",
+    "Auch nach einer weiteren Empfangsbestätigung oder einer abschließenden Antwort des Sponsors bleibt diese Prüfung offen."
+  ],
+  "sections": [
+    {
+      "title": "Vergleich der Empfangsbestätigung",
+      "items": [
+        {
+          "label": "Vergleichsnummer, Transfer, Studie und Sponsor",
+          "description": "Die ACK-Nummer kennzeichnet eine bestimmte Antwort. Die TR-Nummer kennzeichnet die Lieferung. Prüfen Sie den Studiencode und den Sponsor, bevor Sie fortfahren."
+        },
+        {
+          "label": "Transfer",
+          "description": "Öffnet die gelieferte Datei und den Verlauf. Der Status neben dem Link ergibt sich aus der Übergabe und der abschließenden Antwort des Sponsors. Vergleiche und Prüfungen haben darauf keinen Einfluss."
+        },
+        {
+          "label": "SHA-256-Prüfsumme",
+          "description": "Prüfsumme der exakten Bytes der Empfangsbestätigung einschließlich der Zeilenenden. Bewahren Sie das Original außerhalb der Anwendung gemäß Ihrer Transfervereinbarung auf."
+        },
+        {
+          "label": "Datenzeilen",
+          "description": "Anzahl der Zeilen in der Antwort des Sponsors einschließlich wiederholter Zeilen. Die Kopfzeile zählt nicht mit."
+        },
+        {
+          "label": "Abdeckung",
+          "description": "„Eine Antwort je Freigabe“ bedeutet, dass die Antwort jede fixierte Freigabe genau einmal und keine zusätzlichen IDs enthält. „Zeilen kontrollieren“ weist auf fehlende, wiederholte oder unbekannte IDs hin."
+        },
+        {
+          "label": "Akzeptiert und Abgelehnt",
+          "description": "Zählen jeweils die gelieferten Freigaben mit genau einer Antwort der entsprechenden Art. Schon eine einzige Ablehnung erfordert eine Prüfung, auch bei vollständiger Abdeckung."
+        },
+        {
+          "label": "Fehlende Antworten",
+          "description": "Für eine fixierte Freigabe fehlt die Antwort. Bitten Sie den Sponsor um die fehlende Entscheidung."
+        },
+        {
+          "label": "Doppelte Antworten",
+          "description": "Eine fixierte Freigabe kommt mehrfach vor. „Widersprüchliche Antworten“ bedeutet, dass beide Entscheidungen vorkommen. Klären Sie eine eindeutige Entscheidung mit dem Sponsor."
+        },
+        {
+          "label": "Unbekannte Freigaben",
+          "description": "Jede ID außerhalb der gelieferten Freigaben zählt einmal, auch bei Wiederholungen. Prüfen Sie den Transfer und die Zeilen mit dem Sponsor."
+        }
+      ],
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar.",
+        "Jede eindeutige Freigabe wird genau einer Kategorie zugeordnet. Unbekannte IDs zählen immer unter „Unbekannte Freigaben“, auch bei wiederholten oder widersprüchlichen Antworten."
+      ]
+    },
+    {
+      "title": "Auffälligkeiten",
+      "items": [
+        {
+          "label": "Festgeschriebene Freigabe",
+          "description": "Wählen Sie eine bekannte Freigabe aus, um die Zeile im Transfer zu öffnen. Bei „Unbekannt“ fehlt die ID in diesem Transfer. Das System speichert die unbekannte ID nicht."
+        },
+        {
+          "label": "Auffälligkeit",
+          "description": "Je Auffälligkeit erscheint eine Zeile. Bei gemeldeten IDs bestimmt das erste Vorkommen die Reihenfolge. Freigaben ohne Antwort folgen in der Reihenfolge des Transfers. Jede Seite zeigt bis zu 25 Auffälligkeiten."
+        },
+        {
+          "label": "Zeilen mit Annahme und Zeilen mit Ablehnung",
+          "description": "Zeilennummern je Entscheidung in der ursprünglichen CSV-Datei. Die Kopfzeile zählt als Zeile 1. Ein Strich bedeutet, dass es keine entsprechenden Zeilen gibt."
+        },
+        {
+          "label": "Klärung",
+          "description": "Hinweis zur Prüfung je Auffälligkeit. Sie kontaktieren den Sponsor außerhalb der Anwendung. Die Hinweise ändern keine Ergebnisse."
+        },
+        {
+          "label": "Keine Auffälligkeiten",
+          "description": "Zu jeder gelieferten Freigabe gibt es genau eine Annahme und keine zusätzlichen IDs. Eine Prüfung ist nicht erforderlich."
+        }
+      ]
+    },
+    {
+      "title": "Aktionen und Verlauf",
+      "items": [
+        {
+          "label": "Prüfung erforderlich",
+          "description": "Der Vergleich weist Auffälligkeiten auf und bleibt in der Arbeitsliste. Neue Vergleiche, erneute Übermittlungen und abschließende Antworten lassen die Auffälligkeiten offen."
+        },
+        {
+          "label": "Empfangsbestätigung prüfen",
+          "description": "Nachdem Sie alle Auffälligkeiten geklärt haben, geben Sie eine Begründung ein, um nur diese Prüfung abzuschließen. Diese Aktion ist je Vergleich mit Auffälligkeiten einmal verfügbar."
+        },
+        {
+          "label": "Geprüft",
+          "description": "Die Prüfung ist abgeschlossen. Die ursprünglichen Anzahlen und Auffälligkeiten bleiben sichtbar."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Zeigt die Zeitpunkte und Konten für Vergleich und Prüfung sowie, falls dokumentiert, die Begründung der Prüfung. Bei einer gesperrten Studie bleiben Vergleich und Prüfung einsehbar."
+        }
+      ]
+    }
+  ]
+}

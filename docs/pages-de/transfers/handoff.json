@@ -1,0 +1,57 @@
+{
+  "title": "Übergabe dokumentieren",
+  "purpose": "Bestätigen Sie die externe Lieferung einer vorbereiteten Datei an den Sponsor.",
+  "summary": "Erfassen Sie die Lieferreferenz unmittelbar nachdem Sie genau diese Datei über den vereinbarten Kanal an den Sponsor übermittelt haben. Das Formular dokumentiert die Übergabe.",
+  "tasks": [
+    {
+      "title": "Lieferung bestätigen",
+      "steps": [
+        "Gleichen Sie Dateiname, Studie und Sponsor oberhalb des Formulars mit Ihrem Liefernachweis ab.",
+        "Geben Sie den Code unter [[Lieferreferenz]] ein.",
+        "Wählen Sie [[Übergabe dokumentieren]]. Der Transfer erhält den Status „Antwort ausstehend“."
+      ]
+    },
+    {
+      "title": "Formular ohne Lieferbestätigung schließen",
+      "steps": [
+        "Wählen Sie [[Abbrechen]], wenn Sie die falsche Datei geöffnet haben oder die Lieferung noch aussteht.",
+        "Prüfen Sie auf der Transferseite den Status und die Prüfsumme der Datei, bevor Sie fortfahren."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Geben Sie nur den Liefercode an. Lassen Sie Namen und Angaben zu Teilnehmenden weg.",
+    "Das System prüft die Freigaben beim Speichern. Zurückgehaltene oder ersetzte Freigaben blockieren die Übergabe. Bei erfolgter Lieferung sichern Sie die Referenz und informieren die Laboraufsicht.",
+    "Nach der dokumentierten Übergabe können Sie die Antwort des Sponsors erfassen. Eine übergebene Datei kann nicht annulliert werden."
+  ],
+  "sections": [
+    {
+      "title": "Vor der Bestätigung",
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar.",
+        "Gleichen Sie Dateiname, Studiencode und Sponsor mit dem externen Liefernachweis ab. Die Datei muss noch den Status „Vorbereitet“ haben und alle enthaltenen Freigaben müssen weiterhin übermittlungsfähig sein.",
+        "Ist die Datei blockiert und bereits zugestellt, bewahren Sie die Referenz auf. Die Laboraufsicht kann bei der blockierten Datei „Frühere Lieferung dokumentieren“ wählen und den tatsächlichen Lieferzeitpunkt und den Grund erfassen."
+      ]
+    },
+    {
+      "title": "Liefernachweis",
+      "items": [
+        {
+          "label": "Lieferreferenz",
+          "description": "Pflichtfeld. Geben Sie den externen Liefercode mit bis zu 120 Zeichen ein. Lassen Sie Namen und Angaben zu Teilnehmenden weg."
+        },
+        {
+          "label": "Übergabe dokumentieren",
+          "description": "Speichert die Referenz, das Konto und den Zeitpunkt der Dokumentation im Transferverlauf. Die Datei erhält den Status „Antwort ausstehend“. Sie können dann eine weitere Datei vorbereiten. Das System verweigert die Übergabe einer überholten Vorbereitung und die erneute Dokumentation einer Übergabe. Die Studie muss offen sein."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Transfer zurück, ohne die Lieferung zu dokumentieren."
+        }
+      ],
+      "paragraphs": [
+        "Wird die Studie vor dem Speichern gesperrt und haben Sie weiterhin Zugriff, sehen Sie Ihre Eingaben zur Orientierung unter „Übermittelter Text“. Wählen Sie „Abbrechen“ und bei Rückfrage „Änderungen verwerfen“, um das Formular ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

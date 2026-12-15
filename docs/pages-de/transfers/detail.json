@@ -1,0 +1,225 @@
+{
+  "title": "Transferdatei",
+  "purpose": "Prüfen Sie die für einen Transfer fixierten Ergebnisse und dokumentieren Sie den weiteren Verlauf.",
+  "summary": "Prüfen Sie die Datei für den Sponsor, dokumentieren Sie die Lieferung, vergleichen Sie die Empfangsbestätigung auf Zeilenebene und erfassen Sie die abschließende Antwort für die gesamte Datei.",
+  "tasks": [
+    {
+      "title": "Vorbereitete Datei liefern",
+      "steps": [
+        "Prüfen Sie Transfernummer, Studie und Sponsor. Sehen Sie unter [[Fixierte Ergebnisse]] und [[Dateispezifikation]] nach.",
+        "Wählen Sie [[CSV herunterladen]]. Gleichen Sie die gespeicherte Datei mit der [[SHA-256-Prüfsumme]] ab. Verwenden Sie dazu Ihr gewohntes Prüfwerkzeug.",
+        "Liefern Sie exakt diese Kopie über den vereinbarten Kanal.",
+        "Wählen Sie [[Übergabe dokumentieren]] und geben Sie die Lieferreferenz ein."
+      ]
+    },
+    {
+      "title": "Antwort prüfen und Entscheidung dokumentieren",
+      "steps": [
+        "Gleichen Sie die Transfernummer mit der Antwort des Sponsors ab.",
+        "Wählen Sie für eine CSV-Datei mit Antworten zu einzelnen Zeilen [[Empfangsbestätigung vergleichen]].",
+        "Öffnen Sie unter [[Empfangsbestätigungen]] einen Vergleich, um Auffälligkeiten zu untersuchen und die Prüfung zu dokumentieren.",
+        "Wählen Sie bei [[Antwort ausstehend]] die Aktion [[Antwort dokumentieren]], sobald der Sponsor die Entscheidung für die gesamte Datei bestätigt hat."
+      ]
+    },
+    {
+      "title": "Korrektur oder Ablehnung nachvollziehen",
+      "steps": [
+        "Prüfen Sie im [[Verlauf]] die dokumentierten Aktionen und Gründe. Öffnen Sie zum Abgleich der Freigaben die frühere Transfernummer in der jeweiligen Zeile.",
+        "Folgen Sie einem Link unter [[Spätere Transfers]], falls eine Ersatzdatei vorbereitet wurde. Andernfalls prüfen Sie die nächste Datei in der Studie."
+      ]
+    },
+    {
+      "title": "Ungesendete Datei zurückziehen",
+      "steps": [
+        "Wenn [[Nicht senden]] erscheint, prüfen Sie, ob die Datei noch ungesendet ist. Wurde sie bereits geliefert, wenden Sie sich an die Laboraufsicht.",
+        "Wählen Sie [[Transfer annullieren]] und geben Sie einen Grund an. Kehren Sie zur Studie zurück, um die aktuellen Freigaben zu prüfen."
+      ]
+    },
+    {
+      "title": "Externe Lieferung einer blockierten Datei klären",
+      "steps": [
+        "Wenn [[Nicht senden]] erscheint und Sie einen Nachweis über eine frühere Lieferung haben, sichern Sie die Lieferreferenz und wenden Sie sich an die Laboraufsicht.",
+        "Die Laboraufsicht kann unter [[Frühere Lieferung dokumentieren]] den tatsächlichen Lieferzeitpunkt, die Referenz und den Grund für die nachträgliche Dokumentation erfassen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein Download verändert den Transferstatus nicht. Liefern Sie die Datei außerhalb der Anwendung.",
+    "[[Archiv-CSV herunterladen]] ruft die Datei in der damals vorbereiteten Fassung ab. Sie kann frühere Freigaben enthalten.",
+    "[[Historische Ergebnisse]] weist auf mindestens eine geänderte oder zurückgehaltene Freigabe hin. Die ursprüngliche Datei bleibt zum Abgleich verfügbar.",
+    "[[Antwort dokumentieren]] gilt für die gesamte Datei. Klären Sie uneinheitliche Antworten zuerst mit dem Sponsor.",
+    "Ein Vergleich prüft die in dieser Datei gelieferten Freigaben. Auch eine vollständige Antwort kann Ablehnungen enthalten."
+  ],
+  "sections": [
+    {
+      "title": "Transferdatei",
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar."
+      ],
+      "items": [
+        {
+          "label": "Transfernummer, Studie, Sponsor und Zeilen",
+          "description": "Der Kopfbereich zeigt die gespeicherte Datei, den aktuellen Status, den Empfänger und die Anzahl der Ergebniszeilen."
+        },
+        {
+          "label": "Dateiname",
+          "description": "Die Transfernummer mit der Erweiterung .csv."
+        },
+        {
+          "label": "Spezifikation",
+          "description": "Die Version, nach der diese Datei vorbereitet wurde."
+        },
+        {
+          "label": "Vorbereitet von",
+          "description": "Das Konto, das die Datei vorbereitet hat."
+        },
+        {
+          "label": "SHA-256-Prüfsumme",
+          "description": "Prüfsumme der exakten Bytes der UTF-8-CSV-Datei einschließlich Überschriften, in Anführungszeichen gesetzter Felder und Zeilenenden. Weicht die Prüfsumme ab, wird der Download verweigert."
+        },
+        {
+          "label": "Spätere Transfers",
+          "description": "Jeder Link öffnet eine spätere, nicht annullierte Datei, die mindestens eine dieser Zeilen unmittelbar erneut übermittelt oder korrigiert. Prüfen Sie ihren Status, bevor Sie fortfahren."
+        }
+      ]
+    },
+    {
+      "title": "Status und Aktionen",
+      "items": [
+        {
+          "label": "Vorbereitet",
+          "description": "Die Datei ist für die Lieferung gespeichert. „CSV herunterladen“ ruft die Datei ab. „Übergabe dokumentieren“ öffnet das Formular zur Bestätigung der externen Lieferung. „Transfer annullieren“ schließt eine ungesendete Datei und erfordert einen Grund."
+        },
+        {
+          "label": "Nicht senden",
+          "description": "Mindestens eine Freigabe ist nicht mehr übermittlungsfähig. Download und Übergabe sind blockiert. Ist die Datei noch ungesendet, verwerfen Sie heruntergeladene Kopien und annullieren Sie den Transfer, bevor Sie zur Studie zurückkehren. Wurde sie bereits geliefert, sichern Sie die Referenz und informieren Sie die Laboraufsicht."
+        },
+        {
+          "label": "Antwort ausstehend",
+          "description": "Die Lieferung ist dokumentiert. Wählen Sie „Antwort dokumentieren“, sobald der Sponsor eine Entscheidung für die gesamte Datei mitteilt."
+        },
+        {
+          "label": "Akzeptiert",
+          "description": "Der Sponsor hat die Datei akzeptiert. Spätere Korrekturen erfolgen in einem eigenen Transfer."
+        },
+        {
+          "label": "Abgelehnt",
+          "description": "Lesen Sie den Grund im Verlauf. Öffnen Sie die Studie und prüfen Sie die Zeilen und die erforderlichen Änderungen, bevor Sie eine Ersatzdatei vorbereiten. Eine neuere freigegebene Revision hat Vorrang vor einer erneuten Übermittlung derselben Freigabe."
+        },
+        {
+          "label": "Archiv-CSV herunterladen",
+          "description": "Ruft die gespeicherte Kopie einer übergebenen Datei zum Vergleich ab. Der Download wird protokolliert und wirkt sich nicht auf den Status aus. Bei „Studie gesperrt“ können Sie verfügbare Archivdateien weiterhin herunterladen und den Transfer- und Vergleichsverlauf einsehen. Die Sperre verhindert neue Übergaben, Antworten und Vergleiche."
+        },
+        {
+          "label": "Historische Ergebnisse",
+          "description": "Einige Zeilen sind für einen neuen Transfer nicht mehr übermittlungsfähig. Prüfen Sie die aktuellen Freigaben in der verlinkten Studie."
+        },
+        {
+          "label": "Annulliert",
+          "description": "Die ungesendete Datei bleibt im Verlauf sichtbar. Download und Übergabe sind gesperrt. Verwerfen Sie vorhandene Kopien und kehren Sie zur Studie zurück."
+        },
+        {
+          "label": "Frühere Lieferung dokumentieren",
+          "description": "Nur die Laboraufsicht mit Studienzugriff oder die Administration kann die frühere externe Lieferung einer blockierten Vorbereitung dokumentieren. Dazu sind eine ausdrückliche Bestätigung, der tatsächliche Lieferzeitpunkt, eine Referenz und ein Grund erforderlich. Die Ausnahme gilt nur für bereits erfolgte Lieferungen."
+        }
+      ]
+    },
+    {
+      "title": "Empfangsbestätigungen",
+      "items": [
+        {
+          "label": "Empfangsbestätigung vergleichen",
+          "description": "Nach einer dokumentierten Übergabe, auch bei einer nachträglich belegten Lieferung, können Sie die CSV-Datei des Sponsors mit den fixierten Freigabe-IDs des Transfers abgleichen. Das gilt auch nach einer abschließenden Antwort. Der Vergleich wirkt sich weder auf die gelieferte Datei noch auf die Entscheidung oder die Möglichkeit einer erneuten Übermittlung aus."
+        },
+        {
+          "label": "Zu prüfende Empfangsbestätigungen",
+          "description": "„Zu prüfende Vergleiche anzeigen“ filtert die Tabelle auf Vergleiche mit offenen Auffälligkeiten. „Alle Vergleiche anzeigen“ öffnet den vollständigen Verlauf. Eine leere Tabelle bedeutet, dass noch keine Vergleiche vorliegen oder keiner zur gewählten Ansicht passt."
+        },
+        {
+          "label": "Vergleich",
+          "description": "Wählen Sie die ACK-Nummer, um die Übersicht, die Auffälligkeiten der Zeilen und den Prüfverlauf zu lesen. Wiederholte Uploads derselben Datei mit identischen Bytes erscheinen nur einmal. Pro Seite erscheinen bis zu 20 Vergleiche, die neuesten zuerst."
+        },
+        {
+          "label": "Status",
+          "description": "„Prüfung erforderlich“ weist auf fehlende Antworten, doppelte Antworten, unbekannte Freigaben oder Ablehnungen hin. „Geprüft“ bedeutet, dass die Klärung dokumentiert wurde. „Keine Auffälligkeiten“ bedeutet, dass jede gelieferte Freigabe genau einmal akzeptiert wurde und keine zusätzlichen IDs vorkommen."
+        },
+        {
+          "label": "Abdeckung",
+          "description": "„Eine Antwort je Freigabe“ bedeutet, dass die CSV-Datei je fixierter Freigabe genau eine Antwort und keine zusätzlichen IDs enthält. „Zeilen kontrollieren“ weist auf fehlende, doppelte oder unbekannte IDs hin. Prüfen Sie in beiden Fällen, ob Freigaben abgelehnt wurden."
+        },
+        {
+          "label": "Verglichen von und Verglichen am",
+          "description": "Konto und Zeitpunkt des ersten Vergleichs für diese Datei. Beim erneuten Upload identischer Bytes bleiben beide Angaben erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Fixierte Ergebnisse",
+      "paragraphs": [
+        "Diese Zeilen geben die Datei zum Zeitpunkt der Vorbereitung wieder. Spätere Änderungen am Quelldatensatz wirken sich darauf nicht aus."
+      ],
+      "items": [
+        {
+          "label": "Probe",
+          "description": "Der Barcode öffnet den ursprünglichen Probendatensatz. Darunter steht die Probenart."
+        },
+        {
+          "label": "Prüfzentrum / teilnehmende Person",
+          "description": "Prüfzentrumscode innerhalb der Studie und codierte Kennung der teilnehmenden Person."
+        },
+        {
+          "label": "Visite / Zeitpunkt",
+          "description": "Name der Visite und, sofern festgelegt, ihr Zeitpunkt."
+        },
+        {
+          "label": "Entnahmezeit (UTC)",
+          "description": "Die für die Visite erfasste Entnahmezeit in UTC. Ein Strich bedeutet, dass die Zeit nicht vorliegt. In der CSV-Datei bleibt sie dann leer."
+        },
+        {
+          "label": "Test / Ergebnis",
+          "description": "Über dem fixierten numerischen Messwert, der qualitativen Textbeobachtung oder dem Laborergebniscode steht der Testcode des Sponsors. Messwerte behalten ihre ursprüngliche Einheit. Bei qualitativen und codierten Ergebnissen bleibt die Einheit in der CSV-Datei leer. Importieren Sie Ergebnisse als Text, damit Leerzeichen, führende Nullen in Codes und nachgestellte Dezimalnullen in Messwerten erhalten bleiben."
+        },
+        {
+          "label": "Freigabe / Revision",
+          "description": "Die Freigabe-ID und die Revisionsnummer stehen oberhalb der Protokollversion."
+        },
+        {
+          "label": "Lieferung",
+          "description": "„Neu“ kennzeichnet die erste Lieferung. „Erneute Übermittlung“ wiederholt eine abgelehnte Freigabe. „Korrektur“ liefert ein revidiertes Ergebnis. Der Link öffnet die entsprechende Zeile der vorherigen Datei. Darunter stehen die frühere Freigabe-ID und Revision. Eine annullierte Datei zählt nicht als Lieferung."
+        },
+        {
+          "label": "Freigabe geändert",
+          "description": "Diese gespeicherte Freigabe ist nicht mehr aktuell. Der ursprüngliche Wert bleibt zum Vergleich sichtbar. Werte, deren Prüfung noch aussteht, erscheinen hier nie. Ein älteres Archiv kann den Hinweis auch nach Lieferung einer Korrektur weiter anzeigen."
+        }
+      ]
+    },
+    {
+      "title": "Dateispezifikation",
+      "items": [
+        {
+          "label": "Version, Gespeichert von und Gespeichert am",
+          "description": "Versionsnummer, Konto und Zeitpunkt dieser Zuordnung."
+        },
+        {
+          "label": "Grund",
+          "description": "Begründung des Datenmanagements oder der Laboraufsicht für das Speichern dieser Version."
+        },
+        {
+          "label": "Testcodes des Sponsors",
+          "description": "Jedem veröffentlichten lokalen Testcode ist ein Sponsorcode zugeordnet. Jedem lokalen Testcode ist pro Studie über alle Protokollversionen hinweg ein Sponsorcode zugeordnet. Benötigt der Sponsor einen eigenen Code, legen Sie in der Protokolländerung einen anderen lokalen Testcode fest."
+        },
+        {
+          "label": "CSV-Spaltenüberschriften",
+          "description": "Quellfeld und gespeicherte Überschrift je Spalte in der Reihenfolge der Datei. Frühere Dateien behalten die Überschriften ihrer ursprünglichen Spezifikation. Die UTF-8-CSV-Datei verwendet Kommas als Trennzeichen und setzt die Werte in Anführungszeichen. Importieren Sie Kennungen und Ergebnisse als Text und behalten Sie Leerzeichen sowie führende und nachgestellte Nullen bei."
+        }
+      ]
+    },
+    {
+      "title": "Verlauf",
+      "paragraphs": [
+        "Prüfen Sie Konto und Zeitpunkt der Vorbereitung und aller späteren Aktionen. Übergabe und Antworten des Sponsors enthalten die externen Referenzen. Bei Ablehnung oder Annullierung erscheint der Grund.",
+        "„Frühere Lieferung dokumentiert“ kennzeichnet eine externe Lieferung, die die Laboraufsicht nachträglich erfasst hat. Im Verlauf stehen der Zeitpunkt der Dokumentation und separat unter „Geliefert am“ der tatsächliche Lieferzeitpunkt aus dem externen Nachweis."
+      ]
+    }
+  ]
+}
