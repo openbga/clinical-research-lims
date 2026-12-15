@@ -1,0 +1,72 @@
+{
+  "title": "Formulario de límites de sesión",
+  "purpose": "Fije el tiempo de inactividad tras el que se cierra la sesión de las cuentas del personal o del portal de clientes y la duración máxima de esas sesiones. Indique el motivo.",
+  "summary": "Fije el límite de inactividad y la duración máxima de las sesiones del personal o del portal de clientes. Indique el motivo. Solo el rol Administrador puede abrir esta página.",
+  "tasks": [
+    {
+      "title": "Acortar o alargar el límite de inactividad",
+      "steps": [
+        "Indique entre 5 y 60 minutos en [[Cerrar sesión tras un periodo de inactividad de]].",
+        "Escriba el [[Motivo]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Cambiar la duración máxima de la sesión",
+      "steps": [
+        "Indique entre 1 y 24 horas en [[Duración máxima de la sesión]], escriba el motivo y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Confirmar su identidad",
+      "steps": [
+        "Si el formulario muestra [[Su contraseña]] o [[Código de la aplicación de autenticación o de recuperación]], introduzca lo que se le pide antes de guardar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El formulario cambia los límites de un grupo de cuentas a la vez. El título indica si son los límites del personal o los del portal de clientes.",
+    "El cambio se aplica a cada cuenta del grupo desde su próxima solicitud. Si la sesión ya lleva inactiva más tiempo que el nuevo límite, se cierra en ese momento.",
+    "Abrir una página, guardar o seleccionar Mantener la sesión abierta cuenta como actividad. Leer o escribir en la página no cuenta.",
+    "Al guardar se le pide que confirme su identidad, salvo si ya lo hizo hace unos minutos en este navegador."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "items": [
+        {
+          "label": "Cerrar sesión tras un periodo de inactividad de",
+          "description": "Obligatorio, un número entero de minutos entre 5 y 60. Si queda fuera del intervalo, aparece Elija entre 5 y 60 minutos. Abrir una página, guardar o elegir Mantener la sesión abierta cuenta como actividad. Leer o escribir en una página no cuenta."
+        },
+        {
+          "label": "Duración máxima de la sesión",
+          "description": "Obligatorio, un número entero de horas entre 1 y 24. Si queda fuera del intervalo, aparece Elija entre 1 y 24 horas. Se cuenta desde el inicio de sesión, independientemente de la actividad."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 2000 caracteres. Se conserva junto con el cambio en el historial de Configuración de seguridad."
+        },
+        {
+          "label": "Confirme su identidad",
+          "description": "Solo aparece si no ha confirmado su identidad recientemente en este navegador. Pide Su contraseña si su cuenta tiene una que pueda usar, y Código de la aplicación de autenticación o de recuperación si tiene una aplicación de autenticación. El cambio solo se decide y se guarda si se aceptan los datos solicitados."
+        }
+      ]
+    },
+    {
+      "title": "Guardado",
+      "items": [
+        {
+          "label": "Guardar cambios",
+          "description": "Guarda y vuelve a Configuración de seguridad con un mensaje como Se guardaron los límites de sesión (Personal). Si guarda sin modificar nada, aparece No hay cambios que guardar. Se audita el cambio con los valores anteriores y posteriores y el motivo."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a Configuración de seguridad sin guardar."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Si los límites cambiaron desde que abrió el formulario, se rechaza el guardado y se conserva lo que introdujo. Recargue y compare con los límites vigentes antes de volver a guardar."
+        }
+      ]
+    }
+  ]
+}

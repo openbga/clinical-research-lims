@@ -1,0 +1,90 @@
+{
+  "title": "Editar confirmación antes de mostrar información de pacientes",
+  "purpose": "Elija si el personal debe confirmar su identidad antes de mostrar información de pacientes por primera vez en cada sesión e indique el motivo.",
+  "summary": "Elija si el personal debe confirmar su identidad antes de mostrar información de pacientes por primera vez en cada sesión. Solo el rol Administrador puede hacerlo y debe indicar el motivo.",
+  "tasks": [
+    {
+      "title": "Pedir al personal que confirme su identidad",
+      "steps": [
+        "Marque [[Confirmar la identidad antes de mostrar información por primera vez en una sesión]].",
+        "Explique por qué en [[Motivo]].",
+        "Si aparece Confirme su identidad, introduzca [[Su contraseña]], un [[Código de la aplicación de autenticación o de recuperación]] o ambos, según lo que se le pida.",
+        "Seleccione [[Guardar cambios]]. Volverá a Configuración de seguridad."
+      ]
+    },
+    {
+      "title": "Dejar de pedir confirmación",
+      "steps": [
+        "Desmarque la casilla, indique el [[Motivo]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Volver sin guardar",
+      "steps": [
+        "Seleccione [[Cancelar]]. No se aplica ningún cambio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La regla se aplica la próxima vez que se muestre información en cada sesión. Si ya confirmó su identidad en una sesión, no se le vuelve a pedir hasta que termine.",
+    "Una cuenta del personal sin contraseña ni aplicación de autenticación no puede confirmar su identidad ni mostrar información mientras la regla esté activa.",
+    "Cada vez que se muestra información se registra, con o sin confirmación. Esta regla añade una confirmación y conserva los permisos existentes.",
+    "Si alguien guardó este ajuste desde que abrió el formulario, se rechaza su cambio y se conserva lo que eligió. Recargue la página y compare.",
+    "Al guardar, se le pide que confirme su identidad (con su contraseña, un código o ambos, según la página), salvo si ya lo hizo en este navegador en los últimos 5 minutos."
+  ],
+  "sections": [
+    {
+      "title": "Acceso",
+      "paragraphs": [
+        "Solo el rol Administrador puede abrir este formulario. Se deniega el acceso a los demás roles del personal, a las cuentas del portal de clientes y a los superusuarios sin el rol. Se abre al seleccionar Editar en el panel Mostrar información de pacientes de Configuración de seguridad, como cuadro de diálogo o página completa, y vuelve allí. Al guardar, se comprueba de nuevo el rol que tiene su cuenta en ese momento."
+      ]
+    },
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Confirmar la identidad antes de mostrar información por primera vez en una sesión",
+          "description": "Si está marcada, el personal debe confirmar su identidad antes de mostrar información de pacientes por primera vez después de cada inicio de sesión. Se pide la contraseña y, si hay una aplicación de autenticación, un código de la aplicación o de recuperación. Una cuenta sin contraseña solo introduce el código. Las consultas posteriores en ese inicio de sesión no requieren confirmación. Un nuevo inicio de sesión la vuelve a pedir, incluso con la misma cuenta y navegador. Si la casilla está desmarcada, basta con tener el permiso. La casilla está desmarcada hasta que se guarda el ajuste por primera vez."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 2000 caracteres. Se conserva junto con el cambio en el historial de Configuración de seguridad."
+        },
+        {
+          "label": "Su contraseña",
+          "description": "Aparece en Confirme su identidad, después del motivo, si debe confirmar para guardar y su cuenta tiene contraseña. Introduzca su contraseña actual. Si deja el campo vacío, aparece Introduzca su contraseña para guardar este cambio. Si se rechaza, se indica que la contraseña es incorrecta. Si se acepta la contraseña pero se rechaza el código, aparece Vuelva a introducir su contraseña junto con el código. La página no conserva la contraseña."
+        },
+        {
+          "label": "Código de la aplicación de autenticación o de recuperación",
+          "description": "En Confirme su identidad, si su cuenta tiene una aplicación de autenticación, introduzca un código de esa aplicación o un código de recuperación sin usar, que se consume al usarlo. Si deja el campo vacío, aparece Para guardar este cambio, introduzca un código de su aplicación de autenticación o un código de recuperación. Si se rechaza, se indica que el código es incorrecto. Primero se comprueba la contraseña. Si se rechaza, el código queda sin comprobar y aún puede usarlo."
+        },
+        {
+          "label": "Guardar cambios",
+          "description": "Tras confirmar su identidad, guarda el ajuste con un evento de auditoría que registra quién hizo el cambio, los valores anterior y nuevo y el motivo. Aparece Se guardó la confirmación antes de mostrar información de pacientes. Si guarda sin modificar nada, no se registra ningún cambio y aparece No hay cambios que guardar."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a Configuración de seguridad sin guardar."
+        }
+      ]
+    },
+    {
+      "title": "Confirme su identidad",
+      "paragraphs": [
+        "Al guardar, se le pide que confirme su identidad, salvo si ya lo hizo en este navegador en los últimos 5 minutos. Si debe confirmar, aparece Confirme su identidad después del motivo. El cambio solo se guarda si se acepta lo que introdujo. Iniciar sesión por sí solo no cuenta. Al iniciar sesión de nuevo, incluso en el mismo navegador con la misma cuenta, se descartan las confirmaciones anteriores. Tras confirmar, las otras páginas que lo requieren (límites de sesión, regla del segundo factor y administración de cuentas para superusuarios) no vuelven a pedirlo en ese navegador durante 5 minutos.",
+        "Si falta la confirmación o se rechaza, no se guarda el cambio ni se registra un evento de auditoría. Se conservan su elección y el motivo en el formulario. Una contraseña o un código rechazados se registran en su Historial de inicios de sesión como Error al volver a autenticar y cuentan para el límite de intentos fallidos. Lo que introduzca en Confirme su identidad nunca se guarda, se escribe en registros ni se incluye en un evento de auditoría.",
+        "Una cuenta sin contraseña ni aplicación de autenticación no puede confirmar su identidad. Para guardar este ajuste, debe establecer primero una contraseña."
+      ]
+    },
+    {
+      "title": "Reglas y estados",
+      "paragraphs": [
+        "La confirmación queda desactivada hasta que el ajuste se guarda por primera vez. Se aplica la próxima vez que se muestre información en cada sesión. Si ya se confirmó la identidad para mostrar información, no se vuelve a pedir hasta que termine la sesión, aunque se desactive y vuelva a activar el ajuste. Al desactivarlo, todas las sesiones pueden volver a mostrar información sin pedir confirmación desde la siguiente consulta.",
+        "Cada solicitud de mostrar información comprueba el ajuste vigente al decidir si se muestra. El guardado espera a que terminen las consultas ya iniciadas. Si se solicita mostrar información mientras el guardado está en espera, se consulta el ajuste una vez guardado.",
+        "El formulario lleva la revisión del ajuste que mostraba. Si otra persona guardó un cambio entretanto, se rechaza el suyo, se conserva lo que eligió y se le pide que recargue y compare. Esto se comprueba después de que confirme su identidad.",
+        "Las páginas del portal y de los estudios no muestran datos identificativos. Mantenga la clave de identificación de los participantes fuera de la aplicación.",
+        "El laboratorio decide si activa este ajuste. Está desactivado de forma predeterminada."
+      ]
+    }
+  ]
+}

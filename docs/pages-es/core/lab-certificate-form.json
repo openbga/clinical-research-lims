@@ -1,0 +1,83 @@
+{
+  "title": "Formulario de certificado",
+  "purpose": "Registre un certificado del laboratorio tal como se emitió o modifique uno ya registrado.",
+  "summary": "Registre un certificado o una acreditación tal como se emitió, con el organismo emisor, el identificador y las fechas. Solo el rol Administrador puede abrir esta página.",
+  "tasks": [
+    {
+      "title": "Añadir un certificado",
+      "steps": [
+        "Introduzca el [[Organismo emisor]] y el [[Identificador del certificado o del laboratorio]].",
+        "Añada el programa y las fechas si figuran en el certificado y seleccione [[Añadir certificado]]."
+      ]
+    },
+    {
+      "title": "Corregir o renovar un certificado",
+      "steps": [
+        "Ábralo desde el panel Certificados del perfil del laboratorio, cambie los datos y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Ordenar los certificados",
+      "steps": [
+        "Indique la [[Posición en la lista]]. Se ordenan de menor a mayor."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La lista reproduce los certificados tal como se registraron. La aplicación no realiza comprobaciones con ellos. Que un certificado figure en la lista no acredita que el laboratorio lo tenga.",
+    "El estado (Vigente, Aún no válido o Vencido) se calcula al comparar las fechas registradas con la de hoy.",
+    "Para quitar un certificado, use Quitar en el perfil del laboratorio. Sus datos se conservan en el historial.",
+    "Un laboratorio puede registrar hasta 50 certificados."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "El formulario se divide en Certificado, Validez y Orden de la lista. Se quitan los espacios al principio y al final del organismo emisor, el programa y el identificador antes de guardar."
+      ],
+      "items": [
+        {
+          "label": "Organismo emisor",
+          "description": "Obligatorio, hasta 160 caracteres. El organismo que emitió el certificado, tal como figura en él."
+        },
+        {
+          "label": "Programa o alcance",
+          "description": "Opcional, hasta 160 caracteres. El programa o alcance indicado en el certificado."
+        },
+        {
+          "label": "Identificador del certificado o del laboratorio",
+          "description": "Obligatorio, hasta 80 caracteres. El número de certificado o identificador del laboratorio asignado por el organismo."
+        },
+        {
+          "label": "Válido desde",
+          "description": "Fecha opcional. Deje el campo vacío si el certificado no indica una fecha de inicio."
+        },
+        {
+          "label": "Válido hasta",
+          "description": "Fecha opcional. Deje el campo vacío si el certificado no indica una fecha de fin. Si es anterior a Válido desde, se rechaza el guardado con el mensaje La fecha de fin de validez no puede ser anterior a la de inicio."
+        },
+        {
+          "label": "Posición en la lista",
+          "description": "Número entero con valor predeterminado 0. Los certificados se ordenan por este valor, de menor a mayor. En caso de empate se ordenan por organismo emisor."
+        }
+      ]
+    },
+    {
+      "title": "Guardado",
+      "items": [
+        {
+          "label": "Añadir certificado / Guardar cambios",
+          "description": "Añadir certificado aparece al crear y Guardar cambios al editar. Ambos devuelven al perfil del laboratorio con el mensaje Se añadió el certificado o Se guardó el certificado. Se audita cada cambio con los valores anteriores y posteriores. Una nota de la página indica que registre el certificado tal como se emitió. Si guarda sin cambiar nada, aparece No hay cambios que guardar."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve al perfil del laboratorio sin guardar."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Si el certificado cambió desde que abrió el formulario, se rechaza el guardado con un mensaje que indica que el registro cambió. Se conserva lo que introdujo."
+        }
+      ]
+    }
+  ]
+}

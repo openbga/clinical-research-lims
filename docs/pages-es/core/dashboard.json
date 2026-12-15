@@ -1,0 +1,189 @@
+{
+  "title": "Panel de control",
+  "purpose": "Consulte los estudios y las colas de trabajo disponibles para usted.",
+  "summary": "Abra un estudio o siga el enlace de una cola para ver los registros pendientes de atención. Si carece de asignaciones a estudios, el panel de control muestra las organizaciones añadidas recientemente.",
+  "tasks": [
+    {
+      "title": "Buscar trabajo pendiente para un estudio",
+      "steps": [
+        "Seleccione un código en [[Sus estudios]] para abrir el registro. Use [[Todos los estudios]] para ver los más antiguos.",
+        "Siga un enlace en [[Sus colas de trabajo]] para abrir la lista con el filtro correspondiente.",
+        "Abra una visita en [[Visitas pendientes de envío]] para comprobar el plan antes de que el centro declare un envío."
+      ]
+    },
+    {
+      "title": "Configurar un estudio",
+      "steps": [
+        "Si gestiona estudios, seleccione [[Nuevo estudio]] para empezar un borrador."
+      ]
+    },
+    {
+      "title": "Abrir la lista de organizaciones que necesitan un contacto",
+      "steps": [
+        "En [[Sus colas de trabajo]], seleccione [[Organizaciones activas sin contacto activo]]. Se abre la lista de clientes con los filtros aplicados."
+      ]
+    },
+    {
+      "title": "Abrir una organización añadida recientemente",
+      "steps": [
+        "En [[Organizaciones añadidas recientemente]], seleccione el nombre de la organización.",
+        "Seleccione [[Todas las organizaciones]] para ver la lista completa."
+      ]
+    },
+    {
+      "title": "Consultar qué cuenta una cola",
+      "steps": [
+        "En [[Sus colas de trabajo]], seleccione el botón de información ([[Definición de las colas]])."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Su rol determina qué colas puede ver y sus asignaciones a estudios, qué registros se cuentan. El rol Administrador tiene acceso a todos los estudios.",
+    "El contador de cada cola coincide con el número de registros que encontrará al abrir su lista.",
+    "Las cuentas del portal de clientes van directamente al inicio del portal.",
+    "Las colas de transferencias cuentan estudios. Un estudio puede tener varios archivos pendientes de respuesta.",
+    "[[Acuses de recibo por revisar]] queda pendiente incluso tras la respuesta definitiva del patrocinador, hasta que se revise cada comparación con incidencias."
+  ],
+  "sections": [
+    {
+      "title": "Encabezado de la página",
+      "items": [
+        {
+          "label": "Fecha",
+          "description": "Fecha de hoy y número de semana ISO según la zona horaria del laboratorio."
+        },
+        {
+          "label": "Nueva organización",
+          "description": "El personal de Recepción de muestras y atención al cliente puede abrir aquí el formulario de organización. Los responsables del estudio y los supervisores ven Nuevo estudio."
+        },
+        {
+          "label": "Anuncios",
+          "description": "Anuncios visibles en ese momento para su cuenta, del más reciente al más antiguo, con la etiqueta de importancia, el título y el mensaje de cada uno. El apartado se muestra si hay anuncios. Los anuncios se redactan en la página Anuncios."
+        },
+        {
+          "label": "Nuevo estudio",
+          "description": "Inicia un estudio y su primer borrador del protocolo. Disponible para supervisores, responsables del estudio y administradores."
+        }
+      ]
+    },
+    {
+      "title": "Sus estudios",
+      "items": [
+        {
+          "label": "Estudio",
+          "description": "Hasta los ocho estudios más recientes entre los disponibles para su cuenta. Seleccione un código para abrir ese estudio o Todos los estudios para consultar el registro completo. Si carece de acceso a estudios, aparece el panel del directorio de clientes."
+        },
+        {
+          "label": "Protocolo",
+          "description": "Borrador abierto indica que hay una versión en preparación, incluidas las modificaciones de un calendario publicado. Publicado indica que no hay borrador abierto. Bloqueado indica que el estudio es de solo lectura, aunque tenga un borrador sin publicar."
+        }
+      ]
+    },
+    {
+      "title": "Visitas pendientes de envío",
+      "items": [
+        {
+          "label": "Estudio y visita",
+          "description": "Las cinco visitas programadas más próximas que siguen sin envío. Seleccione el estudio y el código del participante para ver la visita. Quedan fuera las visitas no realizadas y canceladas."
+        },
+        {
+          "label": "Programación",
+          "description": "Fecha fijada en el plan de visitas. Todas las pendientes abre la lista completa con los filtros aplicados."
+        }
+      ]
+    },
+    {
+      "title": "Sus colas de trabajo",
+      "paragraphs": [
+        "El panel aparece si su rol tiene al menos una cola. Cada cola indica cuántos registros contiene y enlaza a su lista con los mismos filtros. Una cola con cero registros se muestra en un tono neutro, después de las colas con trabajo pendiente. Si todas están a cero, el panel muestra No tiene tareas pendientes en este momento."
+      ],
+      "items": [
+        {
+          "label": "Borradores de protocolo",
+          "description": "Estudios abiertos con una versión sin publicar. Revise el calendario antes de publicar el protocolo."
+        },
+        {
+          "label": "Pendiente de recepción",
+          "description": "Recipientes declarados en un manifiesto, pendientes de recepción en el laboratorio."
+        },
+        {
+          "label": "Discrepancias abiertas",
+          "description": "Discrepancias sin resolver, incluidas las que ya tienen respuesta del centro."
+        },
+        {
+          "label": "Pendiente de registrar resultados",
+          "description": "Muestras aptas que aún carecen de un resultado registrado."
+        },
+        {
+          "label": "Devueltos para corrección",
+          "description": "Muestras cuyo resultado más reciente fue devuelto por un revisor."
+        },
+        {
+          "label": "Retenciones por calidad",
+          "description": "Muestras cuyo resultado actual está retenido por motivos de calidad."
+        },
+        {
+          "label": "Pendiente de revisión independiente",
+          "description": "Muestras con un resultado enviado y pendiente de decisión. La persona que registró el resultado carece de permiso para aprobarlo."
+        },
+        {
+          "label": "Entregas afectadas",
+          "description": "Estudios en los que la última revisión entregada para una muestra difiere de la revisión liberada actual, o la muestra carece de una revisión liberada apta. Compruebe el archivo afectado y haga el seguimiento con el patrocinador."
+        },
+        {
+          "label": "Configuración de transferencias",
+          "description": "Estudios abiertos que aún carecen de especificación para el archivo del patrocinador. Se necesita un protocolo publicado con pruebas para terminar la asignación."
+        },
+        {
+          "label": "Resultados por preparar",
+          "description": "Estudios con una especificación y resultados liberados para un archivo nuevo, incluidos resultados de archivos rechazados. Compruebe si hay códigos sin asignar en la especificación antes de preparar el archivo."
+        },
+        {
+          "label": "Archivos preparados por revisar",
+          "description": "Estudios con un archivo preparado para el patrocinador. Compruebe que el archivo sigue vigente. Evite enviar archivos reemplazados. Anule un archivo obsoleto solo si nunca salió del laboratorio."
+        },
+        {
+          "label": "Pendiente de respuesta del patrocinador",
+          "description": "Estudios con un archivo entregado cuya respuesta aún no se ha registrado."
+        },
+        {
+          "label": "Acuses de recibo por revisar",
+          "description": "Los responsables de datos y los supervisores ven una sola vez cada estudio asignado con incidencias pendientes en las filas. Los administradores ven todos esos estudios. Abra Revisar incidencias para investigar las revisiones liberadas ausentes, desconocidas, duplicadas o rechazadas. Cada comparación requiere su propia revisión, independiente de la respuesta definitiva del patrocinador."
+        },
+        {
+          "label": "Organizaciones activas sin contacto activo",
+          "description": "Cuenta las organizaciones cliente activas que carecen de contactos activos, incluidas las que carecen de todo contacto. La ven los roles Supervisor del laboratorio, Recepción de muestras y atención al cliente y Administrador. Si hay trabajo pendiente, figura como Incompleto. Abre la lista de clientes con Estado en Activo y Contactos en Sin contacto activo. Añada allí a las personas con las que trata el laboratorio."
+        },
+        {
+          "label": "Definición de las colas",
+          "description": "Botón de información en el encabezado del panel. Abre un panel lateral que describe cada cola e indica que un registro puede aparecer en varias."
+        }
+      ]
+    },
+    {
+      "title": "Organizaciones añadidas recientemente",
+      "items": [
+        {
+          "label": "Organización",
+          "description": "Las ocho organizaciones cliente creadas más recientemente, activas o inactivas, de la más nueva a la más antigua. El nombre abre la página de la organización. Debajo figura el código de cuenta (o un guion) y, en pantallas estrechas, la ubicación."
+        },
+        {
+          "label": "Ubicación",
+          "description": "Ciudad y estado de la dirección postal, o un guion. En pantallas más anchas aparece en su propia columna."
+        },
+        {
+          "label": "Estado",
+          "description": "Activo o Inactivo."
+        },
+        {
+          "label": "Todas las organizaciones",
+          "description": "Abre la lista de clientes. Aparece si hay al menos una organización."
+        },
+        {
+          "label": "Aún no hay organizaciones cliente",
+          "description": "Aparece si la lista está vacía. Ofrece Nueva organización a los roles que pueden añadirla."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "title": "Perfil del laboratorio",
+  "purpose": "Consulte la dirección postal, los datos de contacto, el logotipo, la dirección del laboratorio, los contactos de seguridad y privacidad y los certificados, tal como los ven el personal y los clientes. El rol Administrador puede modificarlos.",
+  "summary": "Datos de contacto, dirección postal, logotipo, dirección del laboratorio, contactos de seguridad y privacidad y certificados. Todos los roles del personal pueden consultar la página. Solo el rol Administrador puede editarla.",
+  "tasks": [
+    {
+      "title": "Consultar los datos del laboratorio",
+      "steps": [
+        "Consulte la dirección, el teléfono, el correo electrónico y el sitio web en el panel [[Laboratorio]].",
+        "Consulte los paneles de contactos para ver los de seguridad y privacidad y la dirección del laboratorio."
+      ]
+    },
+    {
+      "title": "Cambiar la dirección o los datos de contacto",
+      "steps": [
+        "Seleccione [[Editar]], cambie los datos y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Reemplazar el logotipo",
+      "steps": [
+        "En el panel [[Logotipo]], seleccione [[Reemplazar logotipo]] (o [[Subir logotipo]] si aún no hay uno).",
+        "Elija un archivo PNG o JPEG y seleccione el botón para guardarlo."
+      ]
+    },
+    {
+      "title": "Registrar un certificado",
+      "steps": [
+        "En el panel [[Certificados]], seleccione [[Añadir certificado]].",
+        "Introduzca el organismo emisor y el identificador del certificado o del laboratorio. Seleccione [[Añadir certificado]]."
+      ]
+    },
+    {
+      "title": "Designar a los contactos de seguridad y privacidad o a la dirección",
+      "steps": [
+        "Seleccione el nombre del contacto en su fila, introduzca los datos y el motivo y seleccione [[Guardar cambios]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El inicio del portal muestra la dirección postal, los datos de contacto y el logotipo. Esta página, los certificados, los contactos de seguridad y privacidad y la dirección son solo para el personal.",
+    "El nombre del laboratorio se fija al instalar la aplicación y no se puede cambiar aquí.",
+    "Los certificados aparecen tal como los registró el laboratorio. La aplicación no verifica datos usando un certificado, un contacto o la dirección del laboratorio.",
+    "Al quitar el logotipo o un certificado, sus datos se conservan en el historial al final de la página.",
+    "Los botones de edición son exclusivos del rol Administrador. El servidor rechaza las solicitudes de las demás cuentas."
+  ],
+  "sections": [
+    {
+      "title": "Laboratorio",
+      "items": [
+        {
+          "label": "Nombre del laboratorio",
+          "description": "Nombre establecido al instalar la aplicación. Se mantiene fijo en esta página."
+        },
+        {
+          "label": "Dirección, Teléfono, Correo electrónico, Sitio web",
+          "description": "Se muestran tal como se registraron. Si faltan, aparece Sin registrar. El personal los ve aquí y las cuentas del portal de clientes, en el inicio del portal."
+        },
+        {
+          "label": "Editar",
+          "description": "Solo para el rol Administrador. Abre el formulario de dirección y datos de contacto."
+        },
+        {
+          "label": "No hay un laboratorio configurado",
+          "description": "Aparece en lugar del perfil si aún no se ha configurado el laboratorio en este despliegue."
+        }
+      ]
+    },
+    {
+      "title": "Logotipo",
+      "items": [
+        {
+          "label": "Imagen del logotipo, Tamaño, Tipo",
+          "description": "Logotipo actual, tamaño en píxeles y tipo (PNG o JPEG). Si no hay logotipo, aparece Sin logotipo y en el portal se muestra solo el nombre del laboratorio."
+        },
+        {
+          "label": "Subir logotipo / Reemplazar logotipo",
+          "description": "Solo para el rol Administrador. Abre el formulario del logotipo."
+        },
+        {
+          "label": "Quitar",
+          "description": "Solo para el rol Administrador y cuando hay un logotipo. Abre el cuadro de diálogo Quitar logotipo. El portal de clientes pasa a mostrar el nombre del laboratorio sin logotipo y la imagen se conserva en el historial del perfil."
+        }
+      ]
+    },
+    {
+      "title": "Contactos de seguridad y privacidad y Dirección del laboratorio",
+      "paragraphs": [
+        "Dos paneles muestran las personas u oficinas que indica el laboratorio. Un panel reúne los contactos de seguridad y privacidad. El otro muestra la dirección del laboratorio. Solo el personal puede consultarlos. La aplicación no usa estos datos para hacer comprobaciones ni designar a nadie."
+      ],
+      "items": [
+        {
+          "label": "Contacto",
+          "description": "Identifica el contacto de la fila. Para el rol Administrador, el nombre abre el formulario de contacto."
+        },
+        {
+          "label": "Nombre u oficina, Cargo o función, Correo electrónico, Teléfono",
+          "description": "Se muestran tal como se registraron. Si nunca se registró un contacto, aparecen Sin registrar y guiones. El enlace del correo electrónico abre su aplicación de correo."
+        }
+      ]
+    },
+    {
+      "title": "Certificados",
+      "paragraphs": [
+        "Certificaciones y acreditaciones que el laboratorio registra como propias, por posición en la lista y luego por organismo emisor. La aplicación no utiliza los certificados para hacer comprobaciones. Un laboratorio puede registrar hasta 50."
+      ],
+      "items": [
+        {
+          "label": "Organismo emisor, Programa o alcance, Identificador del certificado o del laboratorio",
+          "description": "Se muestran tal como los registró el laboratorio. Para el rol Administrador, el organismo emisor abre el formulario del certificado."
+        },
+        {
+          "label": "Válido desde, Válido hasta",
+          "description": "Las fechas registradas. Un guion indica que falta la fecha."
+        },
+        {
+          "label": "Estado",
+          "description": "Se calcula comparando las fechas registradas con la de hoy. Puede ser Vigente, Aún no válido (antes de Válido desde) o Vencido (después de Válido hasta). Se incluyen ambas fechas. Una fecha sin registrar no impone límite."
+        },
+        {
+          "label": "Añadir certificado",
+          "description": "Solo para el rol Administrador. Abre el formulario del certificado. Si aparece No hay certificados registrados, se ofrece la misma acción."
+        },
+        {
+          "label": "Quitar",
+          "description": "Solo para el rol Administrador. Aparece en cada fila y abre el cuadro de diálogo Quitar certificado. El certificado deja de figurar en la lista y sus datos se conservan en el historial del perfil."
+        }
+      ]
+    },
+    {
+      "title": "Cómo se usan estos datos e Historial",
+      "items": [
+        {
+          "label": "Cómo se usan estos datos",
+          "description": "Indica quién puede ver cada dato. El personal puede leer todo el perfil. Las cuentas del portal de clientes ven la dirección, los datos de contacto y el logotipo. Los contactos y los certificados son para el personal. El estado de los certificados se calcula a partir de sus fechas. La aplicación no usa los certificados para hacer comprobaciones."
+        },
+        {
+          "label": "Historial",
+          "description": "Los 20 cambios más recientes del perfil, en orden del más reciente al más antiguo. Incluyen cambios de dirección, datos de contacto, logotipo, certificados y contactos, con la hora y la persona. Las entradas de certificados indican el organismo emisor y el número. Las de contactos indican qué contacto cambió, a quién se designó o si se borró, y el motivo. Si el historial está vacío, aparece No hay cambios registrados."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "title": "Formulario de anuncio",
+  "purpose": "Publique un aviso en la página de inicio de sesión, en el panel de control del personal o en el inicio del portal de clientes, o modifique uno que siga sin retirarse.",
+  "summary": "Redacte un aviso, elija dónde y cuándo se mostrará y publíquelo. Solo el rol Administrador puede abrir esta página. Los anuncios retirados son de solo lectura.",
+  "tasks": [
+    {
+      "title": "Publicar un anuncio",
+      "steps": [
+        "Introduzca el [[Título]] y el [[Mensaje]] y elija la [[Importancia]].",
+        "En [[Mostrar en]], marque cada lugar donde debe aparecer.",
+        "Deje [[Mostrar desde]] como está para empezar ahora, o programe el anuncio para más tarde. Seleccione [[Publicar anuncio]]."
+      ]
+    },
+    {
+      "title": "Programar el fin de un anuncio",
+      "steps": [
+        "Indique en [[Mostrar hasta]] un momento posterior al de [[Mostrar desde]]. Déjelo vacío para mostrar el anuncio hasta que se retire.",
+        "Seleccione [[Publicar anuncio]] o [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Modificar un anuncio",
+      "steps": [
+        "Ábralo desde la lista, haga los cambios necesarios y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Destacar una palabra",
+      "steps": [
+        "Rodee con dos asteriscos las palabras del [[Mensaje]] que quiera destacar, por ejemplo **cerrado hoy**. Aparecerán en negrita."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La página de inicio de sesión es pública. Cualquiera puede leer sus anuncios antes de iniciar sesión. Evite incluir datos de clientes e información confidencial.",
+    "Cada lugar muestra solo los anuncios visibles en ese momento para ese público, empezando por el más reciente.",
+    "Los anuncios retirados son de solo lectura y no se pueden volver a mostrar. Publique uno nuevo.",
+    "Si el anuncio cambió desde que abrió el formulario, se rechaza el guardado y se conserva lo que introdujo. Recargue y compare antes de volver a guardar."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "El título y el mensaje son obligatorios. Se quitan los espacios del principio y del final de ambos antes de guardar."
+      ],
+      "items": [
+        {
+          "label": "Título",
+          "description": "Obligatorio, hasta 120 caracteres. Aparece como encabezado del aviso."
+        },
+        {
+          "label": "Mensaje",
+          "description": "Obligatorio, texto sin formato, hasta 2000 caracteres. Se conservan los saltos de línea. Las palabras entre dos asteriscos a cada lado aparecen en negrita. Los demás formatos y enlaces se muestran tal como se escribieron."
+        },
+        {
+          "label": "Importancia",
+          "description": "Aviso (opción predeterminada) o Importante. Los anuncios importantes llevan la etiqueta Importante y usan los colores de advertencia."
+        },
+        {
+          "label": "Mostrar en",
+          "description": "Elija al menos un lugar. Página de inicio de sesión (pública antes de iniciar sesión), Panel de control del personal o Inicio del portal de clientes. La cuenta determina el público. Los usuarios del portal no ven los anuncios del personal. Las cuentas sin acceso no ven anuncios."
+        },
+        {
+          "label": "Mostrar desde",
+          "description": "Momento en que empieza a mostrarse, con precisión de minutos, en la hora local del laboratorio. Un anuncio nuevo empieza a mostrarse a la hora actual. Para programarlo, indique una hora posterior."
+        },
+        {
+          "label": "Mostrar hasta",
+          "description": "Opcional. Momento en que deja de mostrarse. Debe ser posterior a Mostrar desde. Deje el campo vacío para mostrar el anuncio hasta que se retire."
+        }
+      ]
+    },
+    {
+      "title": "Guardado, historial y anuncios retirados",
+      "items": [
+        {
+          "label": "Publicar anuncio / Guardar cambios",
+          "description": "Publicar anuncio aparece al crear y Guardar cambios al editar. Ambos devuelven a la lista con el mensaje Se publicó el anuncio o Se guardó el anuncio. Si guarda sin cambiar nada, aparece No hay cambios que guardar. Se auditan cada publicación y cada cambio, con los valores anteriores y posteriores. Una nota de la página indica que se auditan esos valores."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la lista sin guardar."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Si el anuncio cambió desde que abrió el formulario, se rechaza el guardado con un mensaje que indica que el registro cambió y pide recargar y comparar. Se conserva lo que introdujo."
+        },
+        {
+          "label": "Retirado",
+          "description": "Un anuncio retirado se abre en modo de solo lectura con un aviso que indica cuándo se retiró. El botón de guardar no aparece. Los anuncios se retiran desde la lista."
+        },
+        {
+          "label": "Historial",
+          "description": "Al editar, el panel Historial debajo del formulario muestra hasta los 20 eventos registrados más recientes (publicación, cambios y retirada), con la persona y la hora, del más reciente al más antiguo."
+        }
+      ]
+    }
+  ]
+}
