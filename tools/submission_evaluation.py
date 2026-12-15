@@ -115,6 +115,21 @@ def _lookup(table, key, rule):
     return table[key]
 
 
+def _visit_identities(visits):
+    # A study participant keeps one spelling, site and mapped subject across visits.
+    sites, participants, subjects, targets = {}, {}, {}, set()
+    for visit in visits:
+        site, participant, subject = _key(visit, ("site", "participant", "subject_id"))
+        check(sites.setdefault(site.upper(), site) == site, "collision", "site")
+        identity = (site, participant, subject)
+        known = participants.setdefault(participant.upper(), identity)
+        check(known == identity, "collision", "participant")
+        check(subjects.setdefault(subject, participant) == participant, "collision", "subject_id")
+        target = (subject, visit["visit_id"])
+        check(target not in targets, "collision", "visit_id")
+        targets.add(target)
+
+
 def _tables(guide, terms, mapping):
     _fields(guide, "name version scope key numeric optional excluded_fields".split(), "guide")
     _fields(terms, "version tests materials units outcomes".split(), "terms")
@@ -143,6 +158,7 @@ def _tables(guide, terms, mapping):
         "visits": _index(mapping["visits"], VISIT, ("subject_id", "visit_id"), "visits"),
         "tests": _index(mapping["tests"], TEST, ("format", "unit", "target"), "tests"),
     }
+    _visit_identities(mapping["visits"])
     for field in ("materials", "units", "outcomes"):
         _unique_codes(terms[field], field)
         keys = ("test", "source") if field == "outcomes" else ("source",)
@@ -417,6 +433,7 @@ def evaluate(example):
     rows = []
     releases, requests, keys = set(), set(), set()
     prior_releases, prior_states = set(), {}
+    specimens, collections, requirements = {}, {}, {}
     for ordinal, row in enumerate(manifest["rows"], 1):
         report["checked_rows"] += 1
         inventory.append({"ordinal": ordinal, "sha256": digest(row)})
@@ -428,6 +445,16 @@ def evaluate(example):
             check(cells["release"] not in releases, "duplicate", "release")
             check(request not in requests, "duplicate", "request")
             check(key not in keys, "collision", "key")
+            # Compare original facts, even when separate sources map to the same term.
+            visit = _key(cells, VISIT)
+            specimen = (cells["specimen"], cells["material"], visit)
+            recorded = specimens.setdefault(cells["specimen"].upper(), specimen)
+            check(recorded == specimen, "mismatch", "specimen")
+            collected = collections.setdefault(visit, cells["collected_at"])
+            check(collected == cells["collected_at"], "mismatch", "collected_at")
+            requirement = row["requirement"]
+            original = requirements.setdefault(_key(requirement, TEST), requirement)
+            check(original == requirement, "mismatch", "requirement")
             check(cells["release"] not in prior_releases, "lineage", "release")
             if prior := row["previous"]:
                 check(prior["release"] not in releases | prior_releases, "lineage", "release")

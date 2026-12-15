@@ -344,3 +344,101 @@ def test_numeric_correction_needs_a_numeric_predecessor(example):
     assert evaluation.evaluate(example)[0]["passed"]
     row["previous"]["value"] = "a string"
     _failed(example, "lineage", "previous", 1)
+
+
+@pytest.mark.parametrize(
+    ("change", "rule"),
+    [
+        ("participant", "specimen"),
+        ("material", "specimen"),
+        ("barcode_case", "specimen"),
+        ("time", "collected_at"),
+        ("other_container_time", "collected_at"),
+    ],
+)
+def test_one_visit_per_barcode_and_one_collection_time_per_visit(example, change, rule):
+    mapping, manifest = example["mapping"], example["manifest"]
+    row = manifest["rows"][2]
+    cells = row["cells"]
+    if change == "participant":
+        cells["participant"] = "LOCAL-09"
+        mapping["visits"].append(
+            dict(mapping["visits"][0], participant="LOCAL-09", subject_id="P-SIM-02")
+        )
+    elif change == "material":
+        cells["material"] = row["requirement"]["material"] = "Matrix B"
+        mapping["materials"].append({"source": "Matrix B", "target": "M-SIM-A"})
+    elif change == "barcode_case":
+        cells["specimen"] = row["result"]["specimen"] = cells["specimen"].lower()
+    else:
+        if change == "other_container_time":
+            cells["specimen"] = row["result"]["specimen"] = "SIM-BOX-9"
+        cells["collected_at"] = "2025-03-31T05:00:00Z"
+    _refresh_csv(manifest)
+    _failed(example, "mismatch", rule, 3)
+
+
+@pytest.mark.parametrize(
+    ("second", "rule"),
+    [
+        ({"site": "OTHER", "subject_id": "P-SIM-02"}, "participant"),
+        ({"site": "site-sim-03", "participant": "LOCAL-09", "subject_id": "P-SIM-02"}, "site"),
+        ({"participant": "local-08", "subject_id": "P-SIM-02"}, "participant"),
+        ({"participant": "LOCAL-09", "visit_id": "V-SIM-B"}, "subject_id"),
+        ({"visit": "Later", "subject_id": "P-SIM-02"}, "participant"),
+        ({"visit": "Later"}, "visit_id"),
+    ],
+)
+def test_crosswalk_cannot_split_or_merge_sources(example, second, rule):
+    visits = example["mapping"]["visits"]
+    visits.append(visits[0] | second)
+    _failed(example, "collision", rule)
+
+
+def test_one_subject_can_have_distinct_visits_and_collection_times(example):
+    mapping, manifest = example["mapping"], example["manifest"]
+    mapping["visits"].append(dict(mapping["visits"][0], visit="Later", visit_id="V-SIM-B"))
+    mapping["tests"].append(dict(mapping["tests"][2], visit="Later"))
+    row = manifest["rows"][2]
+    row["cells"]["visit"] = row["requirement"]["visit"] = "Later"
+    row["cells"]["specimen"] = row["result"]["specimen"] = "SIM-BOX-9"
+    row["cells"]["collected_at"] = "2025-04-03T05:00:00Z"
+    _refresh_csv(manifest)
+    report, candidate = evaluation.evaluate(example)
+    assert report["passed"]
+    assert [r["key"][1:3] for r in candidate["rows"]] == [
+        ["P-SIM-01", "V-SIM-A"],
+        ["P-SIM-01", "V-SIM-A"],
+        ["P-SIM-01", "V-SIM-B"],
+    ]
+
+
+@pytest.mark.parametrize("field", ["allowed_codes", "material"])
+def test_one_original_requirement_across_participants(example, field):
+    mapping, manifest = example["mapping"], example["manifest"]
+    mapping["visits"].append(
+        dict(mapping["visits"][0], participant="LOCAL-09", subject_id="P-SIM-02")
+    )
+    other = deepcopy(manifest["rows"][1])
+    other.update(ordinal=4, previous=None)
+    other["result"].update(release="105", revision="1", specimen="SIM-BOX-9")
+    other["cells"].update(
+        release="105",
+        revision="1",
+        specimen="SIM-BOX-9",
+        participant="LOCAL-09",
+        change="NEW",
+        prior_batch="",
+        prior_release="",
+        prior_revision="",
+    )
+    manifest["rows"].append(other)
+    _refresh_csv(manifest)
+    assert evaluation.evaluate(example)[0]["passed"]
+    if field == "allowed_codes":
+        other["requirement"][field] = ["007"]
+    else:
+        other["requirement"][field] = other["cells"][field] = "Matrix B"
+        mapping["materials"].append({"source": "Matrix B", "target": "M-SIM-A"})
+        _refresh_csv(manifest)
+    _failed(example, "mismatch", "requirement", 4)
