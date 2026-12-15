@@ -11,6 +11,7 @@ from test_language import choose
 
 from core import page_docs
 from studies.protocols import amend_protocol
+from studies.scheduling import change_visit_status
 from studies.services import add_member
 from studies.tests.factories import make_visit
 
@@ -45,6 +46,10 @@ LANGUAGES = {
         "unsaved": "Cambios sin guardar",
         "reopen": "Reabrir estudio",
         "approval": "Referencia de aprobación",
+        "decision": "Decisión del laboratorio",
+        "history": "Historial",
+        "open_form": "selecciónelo para abrir el formulario",
+        "submit_form": "Envíe el formulario con",
     },
     "de": {
         "option": "Deutsch",
@@ -76,6 +81,10 @@ LANGUAGES = {
         "unsaved": "Änderungen nicht gespeichert",
         "reopen": "Studie wiedereröffnen",
         "approval": "Genehmigungsreferenz",
+        "decision": "Entscheidung des Labors",
+        "history": "Verlauf",
+        "open_form": "öffnen Sie damit das Formular",
+        "submit_form": "Senden Sie das Formular mit",
     },
     "fr": {
         "option": "Français",
@@ -107,6 +116,10 @@ LANGUAGES = {
         "unsaved": "Modifications non enregistrées",
         "reopen": "Rouvrir l’étude",
         "approval": "Référence d’approbation",
+        "decision": "Décision du laboratoire",
+        "history": "Historique",
+        "open_form": "sélectionnez-le pour ouvrir le formulaire",
+        "submit_form": "Envoyez le formulaire avec",
     },
 }
 
@@ -126,7 +139,15 @@ def check_layout(page, width):
 
 
 @pytest.fixture
-def missing_closeout_help(monkeypatch):
+def _isolate_page_help_cache():
+    # Keep the deliberately missing guide separate from the real cached translations.
+    page_docs._cached_documents.cache_clear()
+    yield
+    page_docs._cached_documents.cache_clear()
+
+
+@pytest.fixture
+def missing_closeout_help(monkeypatch, _isolate_page_help_cache):
     """Simulate the guide being missing even after companion guide translations are installed."""
     read = page_docs.read_translation
 
@@ -281,3 +302,109 @@ def test_study_formats_and_closeout_in_each_language(page, code, missing_closeou
     expect(page.get_by_role("heading", level=1)).to_have_text(ui["visits"])
     expect(page.locator("tbody")).to_contain_text(ui["cancelled"])
     assert page.console_errors == []
+
+
+@pytest.fixture
+def ready_closeout(page, transactional_db):
+    password = secrets.token_urlsafe(18)
+    supervisor = make_user("closeout_supervisor", password, "supervisor")
+    visit = make_visit(supervisor)
+    study = visit.participant.study
+    change_visit_status(
+        actor=supervisor,
+        study_id=study.pk,
+        visit_id=visit.pk,
+        status="cancelled",
+        expected_revision=visit.revision,
+        reason="Synthetic cancellation",
+    )
+    sign_in(page, supervisor.username, password)
+    page.goto(reverse("study-closeout", args=[study.pk]))
+    return study
+
+
+@pytest.mark.parametrize("code", LANGUAGES)
+def test_translated_closeout_help_matches_the_decision_forms(page, code, ready_closeout):
+    ui = LANGUAGES[code]
+    choose(page, ui["option"])
+    expect(page.locator("html")).to_have_attribute("lang", code)
+    page.locator(".vr-topbar [data-vr-documentation-toggle]").press("Enter")
+    drawer = page.locator("#vr-documentation")
+    expect(drawer).to_be_visible()
+    guide = drawer.locator('[data-vr-documentation-id="studies-closeout"]')
+    expect(guide.get_by_role("heading", level=2)).to_have_text(ui["closeout"])
+
+    tasks = guide.locator(".vr-help-task")
+    lock_steps = tasks.nth(1).get_by_role("listitem")
+    reopen_steps = tasks.nth(2).get_by_role("listitem")
+    for step in (lock_steps.nth(1), reopen_steps.nth(0)):
+        expect(step).to_contain_text(ui["decision"])
+        expect(step).to_contain_text(ui["open_form"])
+    for step in (lock_steps.nth(2), reopen_steps.nth(2)):
+        expect(step).to_contain_text(ui["submit_form"], ignore_case=True)
+    expect(lock_steps.nth(1).locator(".vr-help-ui")).to_have_text([ui["ready"], ui["lock"]])
+    expect(lock_steps.nth(2).locator(".vr-help-ui")).to_have_text(
+        [ui["reason"], ui["lock"], ui["history"]]
+    )
+    expect(reopen_steps.nth(0).locator(".vr-help-ui")).to_have_text(ui["reopen"])
+    expect(reopen_steps.nth(1).locator(".vr-help-ui")).to_have_text([ui["approval"], ui["reason"]])
+    expect(reopen_steps.nth(2).locator(".vr-help-ui")).to_have_text(ui["reopen"])
+    page.keyboard.press("Escape")
+    expect(drawer).to_be_hidden()
+
+    study = ready_closeout
+    closeout_url = reverse("study-closeout", args=[study.pk])
+    posts = []
+
+    def record_decision(request):
+        if request.method == "POST" and request.url.endswith(closeout_url):
+            posts.append(request)
+
+    page.on("request", record_decision)
+    decision = page.get_by_role("region", name=ui["decision"], exact=True)
+    dialog = page.locator("#vr-form-dialog")
+    lock = decision.get_by_role("button", name=ui["lock"], exact=True)
+    expect(lock).to_have_attribute("type", "button")
+    lock.press("Enter")
+    field(dialog, ui["reason"]).fill("Synthetic closeout")
+    assert posts == []
+    submit = dialog.get_by_role("button", name=ui["lock"], exact=True)
+    expect(submit).to_have_attribute("type", "submit")
+    submit.press("Enter")
+    expect(page.get_by_text(ui["saved"], exact=True)).to_be_visible()
+    assert len(posts) == 1
+
+    reopen = decision.get_by_role("button", name=ui["reopen"], exact=True)
+    expect(reopen).to_have_attribute("type", "button")
+    reopen.press("Enter")
+    field(dialog, ui["approval"]).fill("SYN-APPROVAL-01")
+    field(dialog, ui["reason"]).fill("Synthetic correction")
+    assert len(posts) == 1
+    submit = dialog.get_by_role("button", name=ui["reopen"], exact=True)
+    expect(submit).to_have_attribute("type", "submit")
+    submit.press("Enter")
+    expect(page.get_by_text(f"{ui['approval']} · SYN-APPROVAL-01", exact=True)).to_be_visible()
+    assert len(posts) == 2
+    assert list(study.closeouts.values_list("locked", "reason", "approval_reference")) == [
+        (True, "Synthetic closeout", ""),
+        (False, "Synthetic correction", "SYN-APPROVAL-01"),
+    ]
+    assert page.console_errors == []
+
+
+@pytest.mark.browser_context_args(java_script_enabled=False)
+def test_closeout_decision_form_is_inline_without_javascript(page, ready_closeout):
+    decision = page.get_by_role("region", name="Laboratory decision", exact=True)
+    field(decision, "Reason").fill("Synthetic closeout")
+    lock = decision.get_by_role("button", name="Lock study", exact=True)
+    expect(lock).to_have_attribute("type", "submit")
+    lock.press("Enter")
+    expect(page.get_by_text("Study locked.", exact=True)).to_be_visible()
+
+    field(decision, "Approval reference").fill("SYN-APPROVAL-02")
+    field(decision, "Reason").fill("Synthetic correction")
+    reopen = decision.get_by_role("button", name="Reopen study", exact=True)
+    expect(reopen).to_have_attribute("type", "submit")
+    reopen.press("Enter")
+    expect(page.get_by_text("Approval reference · SYN-APPROVAL-02", exact=True)).to_be_visible()
+    assert list(ready_closeout.closeouts.values_list("locked", flat=True)) == [True, False]
