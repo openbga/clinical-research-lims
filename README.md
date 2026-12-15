@@ -20,8 +20,8 @@ a sponsor file?
 | Set up a study | Staff assignments and site codes, published protocol versions, visit windows and one test per expected container. An amendment leaves scheduled visits linked to their original version. |
 | Coordinate with investigator sites | Coded participant visits, dispatch manifests with optional collection time, missing items and site replies to queries. Site users see only the sites their grant covers. |
 | Reconcile receipt | Expected, declared and received containers side by side, barcode history, holds, discrepancy owners, custody and child aliquots. |
-| Review results | Exact numeric entries or a previewed CSV of up to 100 first results per file for one study. A QC hold prevents release. A different account reviews each revision. |
-| Deliver to a sponsor | Versioned CSV headings and test codes, frozen batches, a file checksum, handoff reference and sponsor response. A queue flags delivered results that need review. Reissues link to the previous file. |
+| Review results | Exact decimals, short qualitative observations and codes from the published protocol. Preview a CSV of up to 100 first results for one study. A QC hold prevents release. A different account reviews each release. |
+| Deliver to a sponsor | Versioned CSV headings and test codes, frozen batches, file checksums and handoff references. Compare an incoming acknowledgement with the delivered rows and follow up on findings. Record the batch response separately. Reissues link to the previous file. |
 
 Use participant codes only. Keep names, re-identification keys and treatment allocations outside
 this system. The [scope](docs/product.md) explains the limits, including kit management and
@@ -70,9 +70,9 @@ you provide a separate `DEMO_ADMIN_PASSWORD`. Public announcements require disti
 | `demo_client` | Visits and dispatch at Example Dermatology Associates |
 | `demo_client_site` | Portal access limited to one site of Example Community Hospital |
 | `demo_client_services` | Receipt, discrepancies, custody and site contacts |
-| `demo_analyst` | Numeric result entry, CSV import and returned results |
+| `demo_analyst` | Result entry, CSV import and returned results |
 | `demo_reviewer` | Review a result or an amendment entered by another account |
-| `demo_data_manager` | Sponsor CSV layouts, handoffs and responses |
+| `demo_data_manager` | Sponsor CSV layouts, handoffs, acknowledgement comparisons and batch responses |
 | `demo_billing` | Read the directory and laboratory profile |
 | `demo_admin` | Laboratory setup and security settings. Excluded from the public account list. |
 

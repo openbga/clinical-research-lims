@@ -13,8 +13,8 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 | `studies` | Study membership, investigator sites, protocol versions, participant codes and visit schedules |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
 | `specimens` | Manifests, reconciliation, custody, aliquot lineage, discrepancies and the eligible-specimen query |
-| `results` | Numeric observations, signed CSV previews, independent review and the released-revision query |
-| `transfers` | Sponsor layouts, frozen CSV files, handoff events and reissue references |
+| `results` | Result revisions in the published format, signed CSV previews, independent review and the released-revision query |
+| `transfers` | Sponsor layouts, frozen CSV files, handoff and response events, acknowledgement comparisons and reissue references |
 | `config` | Runtime settings, URL configuration, logging and the digests the security settings compare |
 | `accounts` | User identities, roles, explicit capabilities and their end dates, authentication and its limits, sessions, sign-in history, the second-factor rule's enforcement, compromised passwords, Confirm it is you (before a change to access or security settings), deactivation records, kept typing, the account administration console and the initial setup command |
 | `core` | Laboratory profile (logo, certificates, privacy, security and laboratory director contacts), the security settings facts (patient information among them), session limits, the second-factor rule and the rule for confirming before the first reveal of patient information, the marking of fields that hold patient information, audit events, access records, sign-offs, record retention statement, navigation, preferences, page help, lists and grids, announcements, What's new and the changelog, shared controls, request logging and limits, security headers, error pages and the demonstration commands |
@@ -44,7 +44,8 @@ help (`docs/pages`).
 A scheduled visit points to a plan in a published protocol. Draft revisions advance on
 changes to the schedule. Published plans are protected at the database boundary. An
 amendment copies the schedule into a new draft. Existing visit references and transfers
-retain their historical meaning.
+retain their historical meaning, including the result formats, units and allowed codes on
+the original requirements.
 
 For a write, hold the acting account before the study row and recheck the active assignment.
 Operations that touch the same work then lock the applicable visit, specimen or result in
@@ -52,12 +53,19 @@ that order. Site dispatch and laboratory reconciliation share the same service d
 The database enforces one original dispatch per visit and one primary line per expected
 container. Extra containers and aliquots cannot satisfy an expectation by matching a name.
 
-A result revision captures the decimal value and the number of entered decimal places.
+A result revision holds one observation in the published format. A numeric revision
+keeps its decimal places and unit. A qualitative or coded revision has an empty unit.
 The independent review is a separate record. A new proposal supersedes the previous
-revision for export eligibility. The CSV import confirms the preview in one transaction
-and rechecks all rows before writing. Transfer preparation validates its preview against
-the current layout and released rows, then stores an immutable file with its own rows.
-Sponsor replies add events. A previous download never gets rebuilt from current data.
+revision for export eligibility. CSV confirmation rechecks all rows against their published
+requirements before writing in one transaction.
+
+Transfer preparation validates its preview against the current layout and released rows.
+The archive reproduces the prepared file from its frozen rows and specification. Handoff
+and final response add events. An acknowledgement compares release IDs within the delivered
+batch, so a later revision or reissue cannot change the comparison. Repeating the same bytes
+for that transfer returns the original comparison. The application retains the file's
+checksum, counts, findings and attributed review, with a row reference for known releases
+and line references for unexpected input. The laboratory keeps the original acknowledgement.
 
 The dashboard uses the same study-scoped queries as the worklists. Counts are computed
 in one database reading and follow the unit of the destination list. The site portal

@@ -76,8 +76,9 @@ An administrator has access across studies. Superuser status alone does not conf
    account exists. Viewing or answering for a visit in the portal requires a current grant.
 2. As **Study manager**, create a study with its sponsor and first protocol label. Assign
    staff, link the site and enter its sponsor site code.
-3. Add visit plans with study day and calendar windows. Add a test code, specimen type and
-   unit for each required container. Check the draft and publish it.
+3. Add visit plans with study day and calendar windows. On each plan, choose **Add requirement**
+   for each expected container. Enter its specimen type and test code, then set the
+   **Result format**. Check the code lists and units on the draft and choose **Publish protocol**.
 4. Register a participant with a code and reference date. Review the resulting visits.
    Keep the code key at the investigator site. Before any specimen activity, staff can cancel
    a visit with a reason. Marking it missed requires the visit window to have opened.
@@ -85,14 +86,87 @@ An administrator has access across studies. Superuser status alone does not conf
    versions. Use distinct local test codes when two versions need different sponsor codes.
    An earlier visit still names the version under which it was scheduled.
 
-## Enter several results
+## Enter results in the published format
 
-Use **Results** to download the CSV template. Work with one assigned study and at most
-100 new results per file. The UTF-8 file limit is 128 KiB. The header is
-`barcode,test_code,unit,value,qc,reason`. Match each specimen's code and unit exactly.
-Use `pass` or `hold`, with a reason for a hold. Review the preview and confirm within
-15 minutes. A failed check prevents the whole batch from being recorded. A successful
-import still needs independent review. Open an existing result directly to correct it.
+The result form follows the requirement on the specimen's visit, even after a later
+protocol amendment. Use an invented study in a local copy to try all three formats.
+
+| Result format | On a draft requirement | At result entry |
+| --- | --- | --- |
+| Numeric | Enter the reporting **Unit**. Leave **Allowed codes** empty. | Enter a decimal such as `6.250`. The recorded precision includes trailing zeros. |
+| Qualitative | Leave **Unit** and **Allowed codes** empty. | Enter an observation in one line of up to 100 characters, such as `Band A`. Omit identifying details and treatment assignments. Avoid control characters and leading `=`, `+`, `-` or `@`. |
+| Coded | Leave **Unit** empty. List 1 to 100 **Allowed codes** in display order, one per line, with up to 40 characters each. Use distinct codes such as `007` and `A-2`. Letter case alone cannot distinguish two allowed codes. | Choose the exact code from the published list. Keep its letter case and leading zeros in CSVs. |
+
+From **Results**, select **Import results** and **Download CSV template**. Use one
+assigned study and 1 to 100 first results in one UTF-8 CSV up to 128 KiB. Keep the headers
+and their order exactly as shown. Match each barcode and test code. Use the published unit
+for numeric results and an empty unit for the other formats. Use `pass` or `hold` in
+`qc` and give a reason for each hold. The sample rows assume three eligible specimens with
+the indicated test codes and formats.
+
+```csv
+barcode,test_code,unit,value,qc,reason
+EX-101,MX1,AU,6.250,pass,
+EX-102,MX2,,"Band A, faint",hold,Check source reading
+EX-103,MX3,,007,pass,
+```
+
+Select the study and file, then choose **Preview results**. Check the format and value
+on each row and choose **Confirm import** within 15 minutes. A failed check prevents the
+whole batch from being recorded. A different account reviews passed results before release.
+Open an existing result directly to correct it with a reason.
+
+The sponsor CSV carries the released value in `RESULT` and the unit, when applicable, in
+`UNIT` under the default headings. If a spreadsheet would turn `007` into `7`, import the
+result code column as text. Agree on the meaning of each local code with the sponsor.
+
+## Compare a sponsor acknowledgement
+
+As a **Data manager** or **Laboratory supervisor**, open the delivered batch in
+**Sponsor transfers** and select **Compare acknowledgement**. Use the exact transfer
+identifier shown on the form, without the file extension, and the release IDs under
+**Frozen results**. In the downloaded sponsor CSV the release ID column is `RELEASE` by
+default. The acknowledgement header stays fixed even if the sponsor CSV headings were renamed.
+
+Use a UTF-8 `.csv` file with 1 to 500 data lines and up to 128 KiB. Supply one line per
+frozen release, using `accepted` or `rejected` in lowercase. Leave out participant codes,
+barcodes and result values. Each comparison checks the whole batch. A partial file flags
+the remaining releases as missing even if another comparison includes them.
+
+For a local exercise, the invented transfer `TR-000042` has frozen releases `821`, `822`,
+`823` and `824`. Substitute the identifiers from your synthetic delivery to try the comparison.
+
+```csv
+transfer,release,status
+TR-000042,821,accepted
+TR-000042,822,rejected
+TR-000042,823,accepted
+TR-000042,823,rejected
+TR-000042,899,accepted
+```
+
+This example leaves one accepted reply and four findings. Use the **Acknowledgements to
+review** filter in **Sponsor transfers** to return to comparisons with open findings.
+
+| Finding | What to check with the sponsor |
+| --- | --- |
+| Rejected, release `822` | Confirm the reason and agree whether a corrected result or a replacement file is needed. |
+| Conflicting duplicate, release `823` | Use the two line references to ask for one decision for the release. |
+| Missing, release `824` | Ask for the missing reply. |
+| Unknown release, line 6 | Check that line against the original file and confirm the transfer. |
+
+Keep the original acknowledgement under the transfer agreement. The application stores
+its SHA-256 checksum, findings and review history. Compare the checksum before using a
+line reference in the archived original. Uploading the same bytes again opens the saved
+comparison. When you compare a corrected file, any earlier comparison with findings stays
+in the review queue until you record its review.
+
+Once the sponsor and laboratory have resolved the findings, choose **Review acknowledgement**
+and give a **Review reason**. Omit names, file names, release IDs, participant details
+and results. While the batch is **Awaiting response**, use **Record response** to record the
+sponsor's final decision and response reference. Give a reason for a batch rejection. A
+comparison checks release IDs and reply statuses. The parties confirm file contents
+and delivery separately.
 
 See a page's **Help** panel for its fields and permitted actions. [Operations](operations.md)
 covers laboratory setup, access records and recovery.

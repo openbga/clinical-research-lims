@@ -19,8 +19,9 @@ a code refers to and keeps that key outside the LIMS.
 A **study** has a sponsor, assigned staff and investigator sites. The study manager publishes
 a protocol version with visit plans. Each plan has a relative day, a time point if needed,
 a calendar window and requirements. One requirement represents one expected container with
-one laboratory test and unit. Day 1 is the participant's reference day. The preceding day
-is day −1.
+one laboratory test and a result format. The requirement specifies the unit for a
+numeric result or the allowed values for a coded result. Day 1 is the participant's
+reference day. The preceding day is day −1.
 
 A **visit** ties a coded participant to a plan. It retains the original plan after an
 amendment. Assigned study managers, supervisors and accessioning staff can mark it missed
@@ -36,16 +37,20 @@ window requires review. The comparison uses the laboratory's configured time zon
 must explicitly accept or reject an item received on timing hold. A rejected item cannot
 enter the results worklist.
 
-A **result** is a numeric observation for an eligible specimen. The laboratory records the
-quality decision. Another account must review a submission before release. A correction
-leaves the previous version available for traceability and pauses new exports for that
+A **result** is an exact decimal, a short qualitative observation or one code from the
+requirement's allowed list. The format and list come from the visit's published protocol.
+All three formats use the same quality decision and independent release. A correction
+leaves the previous revision available for traceability and pauses new exports for that
 specimen until the replacement is released.
 
 A **transfer** freezes the file and its mapping to the sponsor's column names and test
 codes. Mappings apply across protocol versions. If two versions require different sponsor
 codes at the same time, assign distinct local test codes in the amendment. Laboratory staff
-send the downloaded file over an agreed external channel and record the reply. The dashboard
-flags delivered results that differ from the current release. A replacement links to the earlier delivery.
+send the downloaded file through an agreed external channel. They can upload a row
+acknowledgement for comparison with the delivered releases and document follow-up on
+missing, duplicate, unknown or rejected rows. Staff record the sponsor's decision for
+the whole batch separately. The dashboard flags delivered results that differ from the
+current release. A replacement links to the earlier delivery.
 
 ## Boundaries of this release
 
@@ -57,11 +62,12 @@ flags delivered results that differ from the current release. A replacement link
   assembly or distribution.
 - The application records laboratory decisions. It does not determine specimen suitability,
   calculate clinical interpretations, recommend treatment or issue diagnostic reports.
-- One numeric observation per requirement is supported. Use a new revision for a
-  correction. Qualitative results, multi-test panels on one container and automated
-  instrument ingestion are outside this release.
-- A sponsor CSV can be mapped to a study agreement. Direct EDC delivery, automatic
-  acknowledgement and regulatory submission datasets are outside this release.
+- Each requirement supports one observation and one test per expected container.
+  Record QC holds and missing specimens through their own workflows. Instrument ingestion
+  and multi-test panels are outside this release.
+- A sponsor CSV can be mapped to a study agreement. Agree on the meaning of local result
+  codes with the sponsor. File exchange and the final batch decision are manual. Direct EDC
+  delivery and regulatory submission datasets are outside this release.
 - A deployment needs its own risk assessment, operating procedures, validation and
   access review. Review [safeguards](safeguards.md) before evaluating a real study.
 
@@ -75,8 +81,11 @@ The lab results domain in [CDISC SDTMIG v3.3, LB](https://www.cdisc.org/standard
 informed the participant, visit, time point and test context in each transfer row. The
 current file is a sponsor-defined CSV. No CDISC terminology or conformance claim is included.
 
-The exchange and reconciliation considerations in [ICH E6(R3), Annex 1 §4.2.5, EMA Step 5 edition](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6r3-guideline-good-clinical-practice-step-5_en.pdf#page=43)
-informed the separation of preparation, handoff and acknowledgement. This reference explains
-a design decision. The sponsor and laboratory decide what evidence and checks their study needs.
+The distinction between the test and its quantitative, textual or coded value informed
+how the published requirement governs each observation. See [HL7 FHIR R5 Observation](https://hl7.org/fhir/R5/observation.html).
+
+Traceable exchange and discrepancy follow-up informed the separation of preparation,
+handoff, acknowledgement comparison and the sponsor's final response. The sponsor and
+laboratory decide what evidence and checks their study needs. See [ICH E6(R3), Annex 1 §4.2.5, EMA Step 5 edition](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=45) and [SCDM Laboratory Data Handling, pp. 6–7](https://scdm.org/wp-content/uploads/2024/07/Laboratory-Data-Handling.pdf#page=6).
 
 [Try the workflows](workflows.md) · [Roadmap](roadmap.md)
