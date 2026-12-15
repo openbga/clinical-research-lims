@@ -95,6 +95,26 @@ def download_archive(page, label, filename):
     return downloaded.path().read_bytes()
 
 
+def check_file_note(page, view, dialog, batch, extension):
+    study = batch.specification.study
+    note = dialog.locator(".vr-form-note")
+    expect(note).to_be_visible()
+    page.set_viewport_size({**view.viewport, "width": 360 if view.phone else 1280})
+    # The file and sponsor must stand apart from both the required-fields note and instructions.
+    identity = f"{batch}.{extension} · {study.code} · {study.sponsor}"
+    assert identity in note.inner_text().splitlines()[1:-1]
+    assert note.evaluate(
+        """note => {
+            const box = note.getBoundingClientRect();
+            const fields = note.closest("form").querySelector("fieldset");
+            return note.scrollWidth <= note.clientWidth + 1
+                && box.left >= 0 && box.right <= innerWidth + 1
+                && box.bottom <= fields.getBoundingClientRect().top + 1;
+        }"""
+    )
+    page.set_viewport_size(view.viewport)
+
+
 @pytest.mark.parametrize("language", LANGUAGES)
 def test_transfer_comparison_in_each_language(page, sign_in_as, view, language):
     option, title, download, compare, error, findings, review, reason_label, reviewed = LANGUAGES[
@@ -125,6 +145,7 @@ def test_transfer_comparison_in_each_language(page, sign_in_as, view, language):
     upload = dialog.locator('input[type="file"]')
     expect(upload).to_be_attached()
     expect(dialog).to_contain_text("transfer,release,status")
+    check_file_note(page, view, dialog, batch, "csv")
     submit = dialog.get_by_role("button", name=compare, exact=True)
     header = "transfer,release,status\r\n"
     expect(submit).to_be_enabled()
@@ -176,6 +197,7 @@ def test_transfer_comparison_in_each_language(page, sign_in_as, view, language):
     expect(upload).to_have_attribute("type", "file")
     edc_header = "profile,transfer,receipt,package_sha256,release,status"
     expect(dialog).to_contain_text(edc_header)
+    check_file_note(page, view, dialog, batch, "edc")
     help_toggle = dialog.locator("[data-vr-documentation-toggle]")
     help_toggle.press("Enter")
     drawer = page.locator("#vr-documentation")
