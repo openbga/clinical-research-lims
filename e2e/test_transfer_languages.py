@@ -195,6 +195,7 @@ def test_transfer_comparison_in_each_language(page, sign_in_as, view, language):
     expect(page.get_by_role("dialog", name=compare_edc, exact=True)).to_be_visible()
     upload = field(dialog, edc_field)
     expect(upload).to_have_attribute("type", "file")
+    expect(upload).to_be_enabled()
     edc_header = "profile,transfer,receipt,package_sha256,release,status"
     expect(dialog).to_contain_text(edc_header)
     check_file_note(page, view, dialog, batch, "edc")
