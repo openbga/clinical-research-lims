@@ -337,9 +337,9 @@ msgstr "Motivo de la revisión"
 msgid "Amendment"
 msgstr "Modificación"
 
-#: templates/results/action.html:27
-msgid "Saving a revision pauses new transfers until someone else reviews and releases it."
-msgstr "Al guardar una revisión, se pausan las nuevas transferencias hasta que otra persona la revise y la libere."
+#: templates/results/action.html:52
+msgid "Saving a revision pauses transfers of this test until an independent reviewer releases it. Other eligible tests can still be sent. Any unsent file containing the previous release becomes stale."
+msgstr "Al guardar una revisión, se suspenden las transferencias de esta prueba hasta que un revisor independiente la libere. Las demás pruebas aptas pueden enviarse. Todo archivo sin enviar que incluya la versión liberada anterior queda obsoleto."
 
 #: templates/results/detail.html:8
 #, python-format
@@ -369,8 +369,8 @@ msgstr "Modificación pendiente"
 
 #: templates/results/detail.html:27
 #, python-format
-msgid "Revision %(revision)s remains in the history. New transfers must wait for a reviewed amendment."
-msgstr "La revisión %(revision)s permanece en el historial. Para realizar nuevas transferencias, es necesario revisar la modificación."
+msgid "Revision %(revision)s remains in the history. Transfers of this test are paused until an independent reviewer releases the amendment. Other eligible tests can still be sent. Any unsent file containing the previous release is stale."
+msgstr "La revisión %(revision)s permanece en el historial. Las transferencias de esta prueba se suspenden hasta que un revisor independiente libere la modificación. Las demás pruebas aptas pueden enviarse. Todo archivo sin enviar que incluya la versión liberada anterior está obsoleto."
 
 #: templates/results/detail.html:29 templates/results/detail.html:54
 msgid "Study visit"

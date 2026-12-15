@@ -24,7 +24,7 @@
   {% notice tone="info" label=_("Independent review") %}{% translate "You entered a revision of this result. Another person must review it." %}{% endnotice %}
 {% endif %}
 {% if prior_release and not latest.released_at %}
-  {% notice tone="hold" label=_("Amendment pending") %}{% blocktranslate with revision=prior_release.revision %}Revision {{ revision }} remains in the history. New transfers must wait for a reviewed amendment.{% endblocktranslate %}{% endnotice %}
+  {% notice tone="hold" label=_("Amendment pending") %}{% blocktranslate with revision=prior_release.revision %}Revision {{ revision }} remains in the history. Transfers of this test are paused until an independent reviewer releases the amendment. Other eligible tests can still be sent. Any unsent file containing the previous release is stale.{% endblocktranslate %}{% endnotice %}
 {% endif %}
 {% record_layout aside_label=_("Study visit") %}
   {% fill lead %}

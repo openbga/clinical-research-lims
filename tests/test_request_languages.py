@@ -17,7 +17,7 @@ from accounts.roles import MASKING_CAPABILITY
 from clients.models import PortalAccess
 from results.models import Decision, Disposition
 from results.services import decide_request, submit_result
-from results.tests.factories import make_grouped_team, make_grouped_visit, worker
+from results.tests.factories import make_grouped_team, make_grouped_visit, release_result, worker
 from specimens import services as receiving
 from specimens.tests.factories import arrival, manifest
 from studies import masking, protocols
@@ -41,6 +41,15 @@ LANGUAGES = {
             "4 solicitudes cerradas sin resultado",
         ],
         "entry": "Registrar resultado",
+        "amend": "Modificar resultado",
+        "amendment_pending": "Modificación pendiente",
+        "release_history": "La revisión 1 permanece en el historial.",
+        "transfers_of_test": "las transferencias de esta prueba",
+        "pause": "se suspenden",
+        "independent_reviewer": "un revisor independiente",
+        "other_test_transfers": "Las demás pruebas aptas pueden enviarse.",
+        "unsent_file": "Todo archivo sin enviar que incluya la versión liberada anterior",
+        "stale": "obsoleto",
         "review": "Revisar resultado",
         "record_decision": "Registrar decisión",
         "returned": "Devolver para corregir",
@@ -79,6 +88,15 @@ LANGUAGES = {
             "4 Aufträge ohne Ergebnis geschlossen",
         ],
         "entry": "Ergebnis erfassen",
+        "amend": "Ergebnis ändern",
+        "amendment_pending": "Änderung ausstehend",
+        "release_history": "Revision 1 bleibt im Verlauf erhalten.",
+        "transfers_of_test": "Transfers für diesen Test",
+        "pause": "ausgesetzt",
+        "independent_reviewer": "eine unabhängige Person",
+        "other_test_transfers": "Andere transferfähige Tests können weiterhin übermittelt werden.",
+        "unsent_file": "Jede noch nicht übermittelte Datei mit der früheren Freigabe",
+        "stale": "veraltet",
         "review": "Ergebnis prüfen",
         "record_decision": "Entscheidung erfassen",
         "returned": "Zur Korrektur zurückgeben",
@@ -117,6 +135,15 @@ LANGUAGES = {
             "4 demandes closes sans résultat",
         ],
         "entry": "Saisir un résultat",
+        "amend": "Modifier le résultat",
+        "amendment_pending": "Modification en attente",
+        "release_history": "La révision 1 reste dans l’historique.",
+        "transfers_of_test": "transferts pour cette analyse",
+        "pause": "suspend",
+        "independent_reviewer": "une personne indépendante",
+        "other_test_transfers": "Les autres analyses admissibles peuvent toujours être envoyées.",
+        "unsent_file": "Tout fichier non envoyé qui contient la version précédemment libérée",
+        "stale": "obsolète",
         "review": "Vérifier le résultat",
         "record_decision": "Enregistrer la décision",
         "returned": "Renvoyer pour correction",
@@ -303,6 +330,68 @@ def test_result_revisions_and_request_decisions_keep_their_routes_and_values(cli
         Disposition.CLOSE,
         Disposition.REOPEN,
     ]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_amendment_notice_is_localized_and_scoped_to_the_visible_request(client, language):
+    ui = LANGUAGES[language]
+    team = make_grouped_team()
+    request = team.numeric
+    previous_value, revised_value = "18.50070", "18.50071"
+    reason = "Synthetic amendment 000427."
+    release_result(request, team.analyst, team.reviewer, value=previous_value)
+    client.force_login(team.analyst)
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
+    detail = _url("result-request-detail", request)
+    entry = _url("result-request-entry", request)
+
+    proposal = _dialog(client, entry, language, ui["amend"])
+    action = _body(proposal, language)
+    _saved(
+        client,
+        entry,
+        detail,
+        {**_proof(proposal), "qc": "pass", "value": revised_value, "reason": reason},
+    )
+    pending = _body(client.get(detail), language).split("</main>", 1)[0]
+    assert ui["amendment_pending"] in pending and ui["release_history"] in pending
+    assert all(value in pending for value in (previous_value, revised_value, reason))
+    for body in (action, pending):
+        assert all(
+            ui[key].casefold() in body.casefold()
+            for key in (
+                "transfers_of_test",
+                "pause",
+                "independent_reviewer",
+                "other_test_transfers",
+                "unsent_file",
+                "stale",
+            )
+        )
+
+    sibling = _body(client.get(_url("result-request-detail", team.coded)), language)
+    assert ui["amendment_pending"] not in sibling.split("</main>", 1)[0]
+
+    team.supervisor.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
+    protect = {
+        "actor": team.supervisor,
+        "study_id": team.study.pk,
+        "intent": "protect",
+        "test_code": request.requirement.test_code,
+    }
+    masking.decide(
+        **protect,
+        token=masking.confirmation_token(**protect),
+        reason="Synthetic protection",
+    )
+    masked = _body(client.get(detail), language)
+    live_status = masked.split("</main>", 1)[0]
+    assert ui["masked"] in live_status and "EX-123 · MX1" in live_status
+    assert ui["amendment_pending"] not in live_status and ui["release_history"] not in live_status
+    denied = _body(client.get(entry, headers=DIALOG), language, status=403)
+    for body in (masked, denied):
+        assert all(value not in body for value in (previous_value, revised_value, reason))
 
 
 @pytest.mark.django_db

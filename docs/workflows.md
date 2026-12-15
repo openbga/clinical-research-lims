@@ -46,24 +46,28 @@ channel separately. Preparing or downloading the CSV sends nothing.
 ## A correction after release
 
 Open `AUR-004-A` in **Results** as a reviewer. Compare the released value with the proposed
-correction and its reason. Until an independent reviewer releases the correction, neither the
-pending value nor the superseded value is available for a new transfer.
+correction and its reason. Transfers of that test pause until an independent reviewer releases
+the correction. Other eligible tests can still be sent, including tests on the same container.
 
 In **Sponsor transfers**, open `AURORA-01` as a data manager. The example sponsor rejected an
 earlier file. Inspect the history and the next preview. A reissue sends the same release
-again after the sponsor rejects its batch. A correction sends a later release. Both point to
-the earlier handoff for the same test request. An accepted file stays available with its
+again after the sponsor rejects its batch. A correction sends a later release for a test
+request with a recorded handoff. Use the prior transfer and release shown on either row
+to match it to that request’s earlier handoff. An accepted file stays available with its
 original bytes.
 
-Record a real handoff immediately after sending the same downloaded file. If a release changes
-while the file is still unsent, void the obsolete preparation and prepare again. An obsolete
-preparation cannot be downloaded or handed off in the normal way.
+Record a real handoff immediately after sending the same downloaded file. If you save an
+amendment for a test in an unsent file, void the obsolete preparation before preparing a new
+file. An obsolete preparation cannot be downloaded or handed off in the normal way.
 
 If the file already reached the sponsor, give the evidence to the study's
 laboratory supervisor. **Record prior delivery** requires confirmation of the exact file, the
 actual delivery time, a reference and the reason for the late entry. The history retains both
-the delivery and recording times. Never use this action to send a blocked file. Check
-**Affected deliveries** for differences from the latest delivered file and coordinate any replacement with the sponsor.
+the delivery and recording times. Never use this action to send a blocked file. Under
+**Affected deliveries**, choose **Show affected transfers** to review every flagged file.
+Compare the last handoff for each affected test request with its current release, if one
+is eligible. Only a later recorded handoff for that same request clears its flag.
+Coordinate any replacement with the sponsor.
 
 ## Set up a new study
 
@@ -101,8 +105,11 @@ type on that first test.
 Use **Move test** to choose **Separate container** or another container of the same
 specimen type in the same planned visit. Requirements with the same specimen type
 stay on separate containers until you group them. Move or remove any additional tests
-before moving or removing the first test. Give a reason for each saved change. Published groups stay with their scheduled visits. Use a protocol amendment
-to change expectations for newly scheduled visits.
+before moving or removing the first test. Give a reason for each saved change. New
+requirement edits record the planned visit name and time point at the time of the edit,
+so you can identify the change in history after renaming the plan. Published groups stay
+with their scheduled visits. Use a protocol amendment to change expectations for newly
+scheduled visits.
 
 At dispatch and receipt, record one physical line for the container. It carries one
 barcode when supplied and one custody history. Site users with a current grant see the

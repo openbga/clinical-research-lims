@@ -49,7 +49,7 @@
     {% elif intent == "reopen" %}
       {% notice tone="info" label=page_title %}{% translate "This test will return to its previous status. The closure and its reason will stay in the history." %}{% endnotice %}
     {% elif latest.released_at %}
-      {% notice tone="warning" label=_("Amendment") %}{% translate "Saving a revision pauses new transfers until someone else reviews and releases it." %}{% endnotice %}
+      {% notice tone="warning" label=_("Amendment") %}{% translate "Saving a revision pauses transfers of this test until an independent reviewer releases it. Other eligible tests can still be sent. Any unsent file containing the previous release becomes stale." %}{% endnotice %}
     {% endif %}
     {% for field in form.hidden_fields %}{{ field }}{% endfor %}
     {% for field in form.visible_fields %}{{ field.as_field_group }}{% endfor %}

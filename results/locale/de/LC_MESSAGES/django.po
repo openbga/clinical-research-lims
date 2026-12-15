@@ -337,9 +337,9 @@ msgstr "Grund für die Entscheidung"
 msgid "Amendment"
 msgstr "Änderung"
 
-#: templates/results/action.html:27
-msgid "Saving a revision pauses new transfers until someone else reviews and releases it."
-msgstr "Sobald Sie eine Revision speichern, sind neue Transfers ausgesetzt, bis eine andere Person sie geprüft und freigegeben hat."
+#: templates/results/action.html:52
+msgid "Saving a revision pauses transfers of this test until an independent reviewer releases it. Other eligible tests can still be sent. Any unsent file containing the previous release becomes stale."
+msgstr "Wenn Sie eine Revision speichern, sind Transfers für diesen Test ausgesetzt, bis eine unabhängige Person die Revision freigibt. Andere transferfähige Tests können weiterhin übermittelt werden. Jede noch nicht übermittelte Datei mit der früheren Freigabe ist dann veraltet."
 
 #: templates/results/detail.html:8
 #, python-format
@@ -369,8 +369,8 @@ msgstr "Änderung ausstehend"
 
 #: templates/results/detail.html:27
 #, python-format
-msgid "Revision %(revision)s remains in the history. New transfers must wait for a reviewed amendment."
-msgstr "Revision %(revision)s bleibt im Verlauf erhalten. Neue Transfers sind erst nach Prüfung der Änderung möglich."
+msgid "Revision %(revision)s remains in the history. Transfers of this test are paused until an independent reviewer releases the amendment. Other eligible tests can still be sent. Any unsent file containing the previous release is stale."
+msgstr "Revision %(revision)s bleibt im Verlauf erhalten. Transfers für diesen Test sind ausgesetzt, bis eine unabhängige Person die Änderung freigibt. Andere transferfähige Tests können weiterhin übermittelt werden. Jede noch nicht übermittelte Datei mit der früheren Freigabe ist veraltet."
 
 #: templates/results/detail.html:29 templates/results/detail.html:54
 msgid "Study visit"
