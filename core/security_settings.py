@@ -271,8 +271,8 @@ class Fact:
     setting: str = ""
 
     @property
-    def source_label(self):
-        return SOURCES[self.source]
+    def source_label(self) -> str:
+        return str(SOURCES[self.source])
 
 
 @dataclass(frozen=True)

@@ -14,7 +14,7 @@ from core.forms import StaffChoiceField
 from core.grids import GridRequest, PageSizeForm
 from core.management.commands.seed_demo import ACCOUNTS_ANNOUNCEMENT
 from core.models import Announcement, AuditEvent, Lab, LabCertificate
-from core.security_settings import duration_text
+from core.security_settings import Fact, duration_text
 
 RELEASE_NOTE = {
     "es": (
@@ -191,6 +191,23 @@ def test_configuration_record_constraints_use_current_locale():
             with pytest.raises(ValidationError) as certificate_errors:
                 certificate.validate_constraints()
             assert certificate_errors.value.messages == [date_error]
+
+
+def test_settings_fact_source_label_returns_text_in_the_active_language():
+    fact = Fact(
+        key="second-factor", label="Second sign-in factor", value="Optional", source="second-factor"
+    )
+    labels = {
+        "en": "Second sign-in factor, above",
+        "es": "Segundo factor de inicio de sesión, arriba",
+        "de": "Zweiter Anmeldefaktor, siehe oben",
+        "fr": "Second facteur de connexion, ci-dessus",
+    }
+    for code, expected in labels.items():
+        with translation.override(code):
+            label = fact.source_label
+            assert label in f"({expected})"
+            assert " ".join([label, "—"]) == f"{expected} —"
 
 
 @pytest.mark.django_db
