@@ -86,6 +86,39 @@ An administrator has access across studies. Superuser status alone does not conf
    versions. Use distinct local test codes when two versions need different sponsor codes.
    An earlier visit still names the version under which it was scheduled.
 
+## Mask selected study results
+
+Masking starts when a manager protects a local test code. To try it, use an open synthetic
+study with two published codes and separate personal accounts for entry, independent review
+and sponsor transfer work. Give each account its usual role and study access. Shared
+demonstration accounts announced for public sign-in cannot manage masking or receive result
+access grants.
+
+1. In the account console, the deployment owner gives **Can manage study result masking**
+   to a designated study manager or laboratory supervisor using a personal account. The
+   manager needs current study scope. The capability and the Administrator role give no
+   automatic access to protected results.
+2. Open the study and choose **Result masking**. Select **Grant access** for each eligible
+   account that needs to work with protected results or study files. A named grant covers
+   every protected test in that study, including historical results and codes protected
+   later. A manager who needs access must get approval from another authorized manager.
+3. Choose **Protect test** and select a published local code, such as `MX1`. Protection
+   applies across published versions and historical results, regardless of the code's letter
+   case. It continues for the same code in future versions. Review genuinely different
+   codes when planning an amendment. Protection is permanent for the selected code.
+4. Give a reason and confirm your identity for each protection, grant or revocation. Check
+   the study with an account that has no grant. In **Results**, it can see the test and its
+   status under ordinary study access. **Masked** identifies protected work. Values, review
+   details and result history require a grant. Compare with an account that has a grant
+   and the relevant action role.
+
+Use **Revoke access** when a person no longer needs protected results. Suspension from the
+study, account deactivation or loss of any qualifying role held at approval also ends
+the grant. Review access and issue a fresh grant if the person becomes eligible again.
+A study lock preserves effective grants and allows revocation. Protecting another code or
+issuing a grant requires an open study. Check the [safeguards](safeguards.md#result-masking),
+including existing exports and what study staff can still see, before applying protection.
+
 ## Enter results in the published format
 
 The result form follows the requirement on the specimen's visit, even after a later
@@ -115,6 +148,11 @@ Select the study and file, then choose **Preview results**. Check the format and
 on each row and choose **Confirm import** within 15 minutes. A failed check prevents the
 whole batch from being recorded. A different account reviews passed results before release.
 Open an existing result directly to correct it with a reason.
+
+An ordinary CSV can contain first results for unprotected tests even if the study
+protects other codes. If any resolved row targets a test masked to you, the whole file is
+refused. If a change to protection or to your grant invalidates your preview, check your
+access and start a new preview. See [Access to study files](exchanges.md#access-to-study-files).
 
 The sponsor CSV carries the released value in `RESULT` and the unit, when applicable, in
 `UNIT` under the default headings. If a spreadsheet would turn `007` into `7`, import the
@@ -203,6 +241,10 @@ locked, authorized laboratory and site users can still read the records their ac
 Authorized staff can still download archived sponsor files. Study managers and supervisors
 can suspend staff assignments and site links within their study scope, and administrators
 can do so across studies. Adding or restoring an assignment or link requires an open study.
+
+The checklist includes protected results and sponsor batches even when a manager cannot
+open their details. Ask staff with the appropriate role and named grant to resolve that work.
+Authorized masking managers can revoke result access during a lock.
 
 For an approved correction, an assigned supervisor or administrator selects **Reopen study**
 and enters the **Reason** and **Approval reference**. The team's usual permissions apply. For a

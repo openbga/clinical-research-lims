@@ -44,6 +44,12 @@ leaves the previous revision available for traceability and pauses new exports f
 specimen until the replacement is released. An instrument file can bring in first
 observations and record an attributed receipt with the attempt's line dispositions.
 
+A laboratory can opt in to **result masking** by protecting selected published local test
+codes in a study. Authorized managers grant access to named accounts for all protected tests
+in that study. Current study scope and action roles still apply. Staff with ordinary study
+access can see that a test exists and where it stands in the workflow. See the
+[result masking workflow](workflows.md#mask-selected-study-results).
+
 A **transfer** freezes the file and its mapping to the sponsor's column names and test
 codes. Mappings apply across protocol versions. If two versions require different sponsor
 codes at the same time, assign distinct local test codes in the amendment. Laboratory staff
@@ -63,7 +69,9 @@ See the [closeout workflow](workflows.md#close-a-study).
 
 - Use coded study data only. Do not enter participant names or identifying details in
   free text, barcodes or files. Keep treatment allocation outside the system. Access is by
-  role, study and site. Studies requiring masking by test or value need additional controls.
+  role, study and site, with named grants for protected study results. Masking protects
+  values and result explanations inside the application. Trial blinding and unblinding
+  remain the responsibility of the study team outside the application.
 - Study operations such as consent, randomization, enrollment decisions and adverse event
   reporting stay in the study's other systems. There is no collection kit inventory,
   assembly or distribution.

@@ -5,6 +5,20 @@ from a simulated instrument into **Results**. EDC1 packages a frozen sponsor CSV
 electronic data capture (EDC) test receiver. Staff move the files and record the handoff
 and final sponsor response in **Sponsor transfers**.
 
+## Access to study files
+
+Once a study protects any test, all INS1 activity and sponsor transfer work for that study
+require a current named result access grant as well as the usual action role and study
+scope. This includes INS1 checks, retries and receipts for rejected attempts. It also
+includes sponsor CSV and EDC1 preparation, archived downloads, handoff, responses and
+acknowledgement comparisons. The grant applies to the whole file and its related
+history. Authorized downloads keep the exact archived bytes.
+
+Ordinary first-result CSV import in **Results** checks access row by row. It accepts a
+file for unprotected tests in a protected study under the usual entry rules. If any
+resolved row targets a result masked to the importer, the whole file is refused.
+See the [masking workflow](workflows.md#mask-selected-study-results).
+
 ## Upload conventions
 
 | Rule | INS1 input | EDC1 reply |

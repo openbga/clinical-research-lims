@@ -10,7 +10,7 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 
 | Package | Responsibility |
 | --- | --- |
-| `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules and study closeout |
+| `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules, result masking and study closeout |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
 | `specimens` | Manifests, reconciliation, custody, aliquot lineage, discrepancies and the eligible-specimen query |
 | `results` | Result revisions in the published format, signed CSV previews, instrument attempt receipts, independent review and the released-revision query |
@@ -75,7 +75,8 @@ acting account, current study scope and the same checklist state the person revi
 Study changes invalidate a pending confirmation even when the counts are unchanged.
 The latest closeout event determines whether study writes are permitted. Each decision adds
 to protected history and commits with its audit event. Access suspension can still take
-effect during a lock. See [Study closeout](workflows.md#close-a-study).
+effect during a lock. Closeout checks all outstanding work, including protected results
+and transfers unavailable to the reader. See [Study closeout](workflows.md#close-a-study).
 
 The dashboard uses the same study-scoped queries as the worklists. Counts are computed
 in one database reading and follow the unit of the destination list. The site portal
@@ -90,10 +91,10 @@ Django groups created by `setup_lab`: `admin`, `supervisor`, `reviewer`,
 `study_manager`, `analyst`, `data_manager`, `client_services` and
 `billing`, with the labels in `ROLE_LABELS`. The admin role includes the operational roles
 (`effective_roles`). A capability is an explicit grant, to a person or a group, for a step that
-needs a named person rather than a role; no role implies one, the admin role included. The frame
-defines one, `view_patient_information` ("Can view patient information", `PATIENT_CAPABILITY`);
-`CAPABILITIES` holds it and feature work adds others. Superuser and staff status only open the
-admin console. Portal accounts have a client organization and cannot hold staff roles or
+needs a named person rather than a role; no role implies one, the admin role included.
+`CAPABILITIES` includes the reserved `view_patient_information` and
+`manage_result_masking` for the study decisions described below. Superuser and staff status
+only open the admin console. Portal accounts have a client organization and cannot hold staff roles or
 capabilities. Client organizations are changed by the supervisor and client services roles
 (`clients/permissions.py`); every staff role reads them.
 
@@ -141,6 +142,30 @@ the save is checked and not held through the save. Tests run as confirmed unless
 `confirmation` (the root and e2e `conftest.py`). `start_session` drops the re-authentication
 records at every sign-in, even of the same account in the same browser.
 [Confirm it is you](../accounts/confirmation.py)
+
+### Study result masking
+
+Masking is optional per study. `studies.masking` checks the study and the case-insensitive
+local test code on the actual published requirement. Protection covers older and future
+protocol versions for that code. The original spelling, observations and frozen file bytes
+are preserved.
+
+A study manager, laboratory supervisor or administrator needs a personal account, current
+study scope and the explicit capability to protect a test or decide who has access.
+Reading a protected result requires an effective named grant and the usual role and study
+scope for the action. A grant covers every protected test in the study. Protections, grants
+and revocations add to an append-only history with a reason and identity confirmation.
+The latest decision and current eligibility govern access.
+Suspending the study assignment, deactivating the account or removing a qualifying role held
+at approval ends the grant. Restored eligibility requires a fresh grant. A locked study
+allows revocation and preserves grants that are still effective.
+
+Result status remains available within the existing scope. Status-only views record a
+specimen read. Ordinary first-result CSV import checks the actual target of each row and
+refuses the entire file if any resolved row is masked to the importer. INS1 and sponsor
+transfer paths check access at the study level, including history and downloads. New work
+from a preview rechecks the protection and the named grant under the existing locks.
+See [Safeguards](safeguards.md#result-masking).
 
 ## The acting account and the access gate
 

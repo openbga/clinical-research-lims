@@ -6,8 +6,9 @@ cover recovery, access controls and the optional public demonstration.
 ## What is protected
 
 PostgreSQL holds all durable records, including account secrets and recovery codes,
-client grants, coded study records, specimen history, numeric revisions and frozen
-sponsor files. It also contains the laboratory's logo, uploaded files and audit history.
+client grants, coded study records, result masking decisions, specimen history, result
+revisions and frozen sponsor files. It also contains the laboratory's logo, uploaded files
+and audit history.
 The application does not encrypt these values at rest. Encrypt the storage and backups.
 Restrict access and test restores in an isolated environment. The container filesystem
 is disposable. Keep the re-identification key out of this database and its backups.
@@ -96,7 +97,9 @@ supply an isolated restored database.
    serves `/ready/`. Sign in and open a known study. Check the visit's original version
    and the custody events on a specimen. Compare a saved sponsor file's SHA-256 with its
    pre-backup digest. If the source includes a locked study, confirm that the restored copy
-   shows the lock and its decision history. Record the result of the drill.
+   shows the lock and its decision history. If a restored study protects results, verify its
+   decision history and test protected result and file access with separate accounts with
+   and without a current grant. Record the result of the drill.
 
 ## Recover production
 
@@ -117,6 +120,28 @@ checklist and review it before confirming the lock.
 If a rollback would bring back a version that ignores study locks, pause study writes before
 starting the rollback. Keep writes paused until every instance enforces locks again.
 See the [study closeout workflow](workflows.md#close-a-study).
+
+## Deploying result masking
+
+1. Back up the deployment. Apply the accounts and studies migrations. Replace every
+   application instance with the version that enforces masking, including workers. Wait
+   for older processes and their requests to finish before enabling masking management.
+   The upgrade leaves existing studies without protected tests.
+2. Review the laboratory's access policy and earlier disclosures. Designate a study manager
+   or laboratory supervisor with current study scope. Give the masking capability through
+   the deployment owner's account console. Designate a second authorized manager if
+   continuity or a separate approver is needed. Plan named access for entry, independent
+   review and sponsor work before protecting the first code.
+3. Test the [masking workflow](workflows.md#mask-selected-study-results) with synthetic
+   records and separate accounts. On the first protected study, verify that an account
+   without a grant can still check status and that protected results, INS1 history and
+   sponsor archives require a grant. For authorized staff, check a known archive against
+   its original digest.
+
+Once any test is protected, older application versions can expose protected results and
+whole files. If recovery involves an older version, take all application traffic offline,
+including reads and downloads. Keep it offline until every running instance enforces
+masking against the retained decisions. Preserve the migrations and decision history.
 
 ## Security settings
 

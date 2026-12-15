@@ -3077,3 +3077,31 @@ msgstr ""
 "Sie ergänzen den Verlauf der Importversuche für Laborgeräte und die Nummern der EDC-Empfangsbestätigungen. "
 "Testen Sie INS1 und EDC1 mit synthetischen Daten und dem lokalen Empfänger. Vereinbaren Sie mit "
 "jedem Partner die Zuordnung der Felder, die Archivierung und den Abgleich, bevor Sie Studiendateien austauschen."
+
+#: changelog.d/2026-12-15-study-result-masking.md
+msgctxt "release note"
+msgid "Mask selected study results"
+msgstr "Ausgewählte Studienergebnisse maskieren"
+
+#: changelog.d/2026-12-15-study-result-masking.md
+msgctxt "release note"
+msgid ""
+"Authorized managers can protect selected test results and grant access to named staff. "
+"Staff with study access still see test status."
+msgstr ""
+"Berechtigte Personen können ausgewählte Testergebnisse schützen und einzelnen "
+"Mitarbeitenden Zugriff gewähren. Mitarbeitende mit Studienzugriff sehen weiterhin "
+"den Status der Tests."
+
+#: changelog.d/2026-12-15-study-result-masking.md
+msgctxt "release note"
+msgid ""
+"Apply the accounts and studies migrations and replace all older application instances "
+"before enabling masking. Once a test is protected, keep traffic offline during recovery "
+"until all running instances enforce masking. Preserve the decision history."
+msgstr ""
+"Führen Sie die Migrationen für accounts und studies aus und ersetzen Sie alle älteren "
+"Anwendungsinstanzen, bevor Sie die Ergebnismaskierung aktivieren. Sobald ein Test geschützt "
+"ist, lassen Sie die Anwendung bei einer Wiederherstellung erst wieder Anfragen annehmen, "
+"wenn alle laufenden Instanzen die Ergebnismaskierung durchsetzen. Bewahren Sie den "
+"Entscheidungsverlauf auf."

@@ -38,6 +38,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Mask selected study results (2026-12-15, Studies)
+
+  Authorized managers can protect selected test results and grant access to named staff. Staff with study access still see test status.
+
+  <details><summary>Technical notes</summary>
+
+  Apply the accounts and studies migrations and replace all older application instances before enabling masking. Once a test is protected, keep traffic offline during recovery until all running instances enforce masking. Preserve the decision history.
+
+  </details>
+
 - **Added:** Record qualitative and coded results (2026-12-15, Results)
 
   Set a result format for each protocol test. Analysts can enter or import numbers, short observations and study-defined codes together.
