@@ -55,6 +55,9 @@ def test_create_a_study_and_schedule_a_visit_from_the_forms(manager, client):
         ).status_code
         == 302
     )
+    publication = client.get(url("protocol-publish", draft))
+    assert b"Existing visits keep their original versions." in publication.content
+    assert b"Review any new codes" not in publication.content
     assert (
         client.post(
             url("protocol-publish", draft), {"reason": "Ready", "expected_revision": 3}

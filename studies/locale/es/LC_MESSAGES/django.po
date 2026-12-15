@@ -263,9 +263,9 @@ msgstr "Los responsables de datos registran la respuesta final del patrocinador 
 msgid "Acknowledgements to review"
 msgstr "Acuses de recibo por revisar"
 
-#: closeout_views.py:94
-msgid "Data managers review each comparison with the sponsor. The link lists affected transfers. One transfer can have several comparisons."
-msgstr "Los responsables de datos revisan cada comparación con el patrocinador. El enlace muestra las transferencias afectadas. Una transferencia puede tener varias comparaciones."
+#: closeout_views.py:96
+msgid "Data managers review each comparison with the sponsor. One transfer can have several comparisons."
+msgstr "Los responsables de datos revisan cada comparación con el patrocinador. Una transferencia puede tener varias comparaciones."
 
 #: closeout_views.py:101
 msgid "Releases without acceptance"
@@ -1829,8 +1829,8 @@ msgstr "Los roles de la cuenta siguen determinando qué acciones puede realizar 
 
 #: templates/studies/masking_form.html:21
 #, python-format
-msgid "End the grant for %(username)s in %(study)s. Restoring access to protected results and files requires a new grant. Earlier downloads cannot be recalled."
-msgstr "Revoque la autorización de %(username)s en %(study)s. Para recuperar el acceso a los resultados protegidos y a los archivos, se necesita una nueva autorización. Las descargas anteriores no se pueden retirar."
+msgid "End the grant for %(username)s in %(study)s. If the study has protected tests, a new grant is required to use those results or open instrument and sponsor files. Earlier downloads cannot be recalled."
+msgstr "Revoque la autorización de %(username)s en %(study)s. Si el estudio tiene pruebas protegidas, se necesita una nueva autorización para usar esos resultados o abrir archivos de instrumentos y del patrocinador. Las descargas anteriores no se pueden retirar."
 
 #: templates/studies/masking_form.html:31
 msgid "This study is locked. You can only revoke access."
@@ -1840,7 +1840,7 @@ msgstr "Este estudio está bloqueado. Solo puede revocar el acceso."
 msgid "The selection or confirmation changed. Review the current settings before making a new decision."
 msgstr "La selección o la confirmación ha cambiado. Revise la configuración actual antes de tomar una nueva decisión."
 
-#: templates/studies/protocol_detail.html:34
+#: actions.py:221 templates/studies/protocol_detail.html:34
 msgid "Protection follows a local test code across versions, even if its letter case changes. Review any new codes for separate protection after publication."
 msgstr "La protección se aplica al mismo código local de prueba en todas las versiones, aunque cambien las mayúsculas o minúsculas. Tras la publicación, revise los códigos nuevos para decidir si requieren protección por separado."
 

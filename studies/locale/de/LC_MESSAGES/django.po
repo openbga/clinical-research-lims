@@ -263,9 +263,9 @@ msgstr "Die Datenverantwortlichen erfassen zu jeder übergebenen Datei die absch
 msgid "Acknowledgements to review"
 msgstr "Zu prüfende Empfangsbestätigungen"
 
-#: closeout_views.py:94
-msgid "Data managers review each comparison with the sponsor. The link lists affected transfers. One transfer can have several comparisons."
-msgstr "Die Datenverantwortlichen prüfen jeden Abgleich mit dem Sponsor. Der Link führt zu den betroffenen Transfers. Zu einem Transfer kann es mehrere Abgleiche geben."
+#: closeout_views.py:96
+msgid "Data managers review each comparison with the sponsor. One transfer can have several comparisons."
+msgstr "Die Datenverantwortlichen prüfen jeden Abgleich mit dem Sponsor. Zu einem Transfer kann es mehrere Abgleiche geben."
 
 #: closeout_views.py:101
 msgid "Releases without acceptance"
@@ -1829,8 +1829,8 @@ msgstr "Die Rollen des Kontos bestimmen weiterhin, welche Aktionen möglich sind
 
 #: templates/studies/masking_form.html:21
 #, python-format
-msgid "End the grant for %(username)s in %(study)s. Restoring access to protected results and files requires a new grant. Earlier downloads cannot be recalled."
-msgstr "Widerrufen Sie die Zugriffsfreigabe für %(username)s in %(study)s. Für erneuten Zugriff auf geschützte Ergebnisse und Dateien ist eine neue Zugriffsfreigabe erforderlich. Frühere Downloads lassen sich nicht zurückholen."
+msgid "End the grant for %(username)s in %(study)s. If the study has protected tests, a new grant is required to use those results or open instrument and sponsor files. Earlier downloads cannot be recalled."
+msgstr "Widerrufen Sie die Zugriffsfreigabe für %(username)s in %(study)s. Wenn die Studie geschützte Tests enthält, ist eine neue Zugriffsfreigabe erforderlich, um deren Ergebnisse zu nutzen oder Geräte- und Sponsordateien zu öffnen. Frühere Downloads lassen sich nicht zurückholen."
 
 #: templates/studies/masking_form.html:31
 msgid "This study is locked. You can only revoke access."
@@ -1840,7 +1840,7 @@ msgstr "Diese Studie ist gesperrt. Sie können nur Zugriff widerrufen."
 msgid "The selection or confirmation changed. Review the current settings before making a new decision."
 msgstr "Die Auswahl oder die Bestätigung hat sich geändert. Prüfen Sie die aktuellen Einstellungen, bevor Sie erneut entscheiden."
 
-#: templates/studies/protocol_detail.html:34
+#: actions.py:221 templates/studies/protocol_detail.html:34
 msgid "Protection follows a local test code across versions, even if its letter case changes. Review any new codes for separate protection after publication."
 msgstr "Der Schutz gilt für denselben lokalen Testcode in allen Versionen, auch bei abweichender Groß- und Kleinschreibung. Prüfen Sie nach der Veröffentlichung, welche neuen Codes separat geschützt werden sollen."
 

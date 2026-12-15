@@ -216,6 +216,12 @@ def protocol_action(request, studies, data, pk):
             "This freezes the schedule. Existing visits keep their original versions.",
             planned,
         ) % {"revision": protocol.revision, "planned": planned}
+        if protocol.number > 1:
+            reminder = _(
+                "Protection follows a local test code across versions, even if its letter case "
+                "changes. Review any new codes for separate protection after publication."
+            )
+            note = f"{note} {reminder}"
     else:
         form = forms.AmendmentForm(data)
         title = _("Start amendment")

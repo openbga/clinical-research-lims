@@ -93,8 +93,8 @@ def _checks(actor, sheet):
             "comparisons",
             _("Acknowledgements to review"),
             _(
-                "Data managers review each comparison with the sponsor. The link lists affected "
-                "transfers. One transfer can have several comparisons."
+                "Data managers review each comparison with the sponsor. "
+                "One transfer can have several comparisons."
             ),
             {"review": "yes"},
         ),

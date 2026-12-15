@@ -18,7 +18,7 @@
     {% endnotice %}
   {% else %}
     {% notice tone="warning" label=_("Revoke access") class="vr-break-anywhere" %}
-      {% blocktranslate with study=study.code username=recipient.username %}End the grant for {{ username }} in {{ study }}. Restoring access to protected results and files requires a new grant. Earlier downloads cannot be recalled.{% endblocktranslate %}
+      {% blocktranslate with study=study.code username=recipient.username %}End the grant for {{ username }} in {{ study }}. If the study has protected tests, a new grant is required to use those results or open instrument and sponsor files. Earlier downloads cannot be recalled.{% endblocktranslate %}
     {% endnotice %}
   {% endif %}
   {% form_page form=form cancel_url=cancel_url submit_label=page_title destructive=destructive %}
