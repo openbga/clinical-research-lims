@@ -104,8 +104,8 @@ access grants.
    every protected test in that study, including historical results and codes protected
    later. A manager who needs access must get approval from another authorized manager.
 3. Under **Published tests**, find the local code, such as `MX1`, and choose **Protect test**
-   beside it. Review the code and warning, give a reason and submit **Protect test**.
-   Confirm your identity when prompted. Protection is permanent and covers historical
+   beside it. Review the code and warning, give a reason and confirm your identity
+   when prompted. Submit **Protect test**. Protection is permanent and covers historical
    results and the same code in past and future protocol versions, regardless of letter
    case. Review genuinely different codes when planning an amendment.
 4. Use an account that already has access to **Results** for the study and has no named
