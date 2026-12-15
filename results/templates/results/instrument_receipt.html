@@ -28,10 +28,13 @@
     {% else %}
       {% translate "One or more lines failed the check." %}
     {% endif %}
+    {% if duplicate %}
+      {% translate "A barcode can appear once per published test. Earlier checks could reject a repeated barcode even when the test codes differed." %}
+    {% endif %}
   {% endnotice %}
 {% else %}
   {% notice tone="info" label=_("First results saved") %}
-    {% translate "This receipt shows the original quality decisions. Passed results need independent review. Open a specimen to see later revisions." %}
+    {% translate "This receipt shows the original quality decisions. Passed results need independent review. Open a test request to see later revisions." %}
   {% endnotice %}
 {% endif %}
 {% record_layout %}
@@ -70,7 +73,13 @@
             <th scope="row">{% blocktranslate with line=item.line context "CSV row" %}Line {{ line }}{% endblocktranslate %}</th>
             <td>{% with state=item.status|instrument_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</td>
             {% if item.result_id %}
-              <td class="text-wrap vr-break-anywhere"><a href="{% url 'result-detail' item.result.specimen_id %}">{{ item.result.specimen.barcode }}</a></td>
+              <td class="text-wrap vr-break-anywhere">
+                {% if item.grouped %}
+                  <a href="{% url 'result-request-detail' item.test_request_id %}">{{ item.result.specimen.barcode }} · {{ item.result.test_code }}</a>
+                {% else %}
+                  <a href="{% url 'result-detail' item.result.specimen_id %}">{{ item.result.specimen.barcode }}</a>
+                {% endif %}
+              </td>
               <td class="text-wrap vr-break-anywhere">{{ item.result.test_code }}</td>
               <td>{% if item.result.qc == "hold" %}{% status label=item.result.get_qc_display tone="hold" plain=True %}{% else %}{% status label=item.result.get_qc_display tone="success" plain=True %}{% endif %}</td>
             {% else %}

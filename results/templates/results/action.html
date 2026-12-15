@@ -1,20 +1,37 @@
 {% extends "base.html" %}
-{% load i18n ui %}
-{% block breadcrumbs %}{% breadcrumbs section=_("Results") section_url=list_url record=specimen.barcode record_url=detail_url current=page_title %}{% endblock %}
+{% load i18n ui result_ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("Results") section_url=list_url record=identifier record_url=detail_url current=page_title %}{% endblock %}
 {% block content %}
+{% if stale %}
+  {% notice tone="warning" label=page_title blocking=True %}
+    {{ stale }}
+    <p><a href="{{ detail_url }}">{% translate "Open test request" %}</a></p>
+  {% endnotice %}
+  {% panel title=_("Submitted text") %}
+    <dl class="vr-facts">
+      {% fact label=_("Specimen") value=specimen.barcode %}
+      {% fact label=_("Test") value=test_request.requirement.test_code %}
+      {% for label, text in submitted %}
+        {% fact label=label class="vr-verbatim" wide=True value=text %}
+      {% endfor %}
+    </dl>
+  {% endpanel %}
+  {% form_actions cancel_url=detail_url no_submit=True %}{% endform_actions %}
+{% else %}
 {% form_page form=form cancel_url=detail_url submit_label=submit_label %}
   <fieldset class="vr-form-section">
-    <legend>{{ specimen.barcode }} · {{ specimen.requirement.test_code }}</legend>
+    <legend class="vr-break-anywhere">{{ specimen.barcode }} · {{ test_request.requirement.test_code }}</legend>
     <dl class="vr-facts">
+      {% fact label=_("Status") %}{% with state=test_request.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}{% endfact %}
       {% fact label=_("Study") value=specimen.visit.participant.study.code %}
       {% fact label=_("Protocol version") value=specimen.visit.plan.protocol.label %}
       {% fact label=_("Visit") value=specimen.visit.label %}
       {% fact label=_("Specimen type") value=specimen.specimen_type %}
-      {% fact label=_("Result format") value=specimen.requirement.get_result_format_display %}
+      {% fact label=_("Result format") value=test_request.requirement.get_result_format_display %}
       {% if latest %}
         {% fact label=_("Revision") value=latest.revision %}
         {% fact label=_("Recorded value") wide=True %}<strong class="vr-verbatim">{{ latest.display_value }}</strong>{% endfact %}
-        {% if review and prior_release %}
+        {% if intent == "review" and prior_release %}
           {% fact label=_("Previous release") class="vr-verbatim" wide=True %}{% blocktranslate with value=prior_release.display_value revision=prior_release.revision %}{{ value }} (revision {{ revision }}){% endblocktranslate %}{% endfact %}
         {% endif %}
         {% fact label=_("QC") value=latest.get_qc_display %}
@@ -25,16 +42,18 @@
           {% fact label=review_reason_label value=latest.review.reason wide=True %}
         {% endif %}
       {% endif %}
+      {% if closure %}{% fact label=_("Closure reason") value=closure.reason wide=True %}{% endif %}
     </dl>
-    {% if latest.released_at %}
+    {% if intent == "close" %}
+      {% notice tone="info" label=page_title %}{% translate "This test will have no result to transfer. Reopen the request to resume work." %}{% endnotice %}
+    {% elif intent == "reopen" %}
+      {% notice tone="info" label=page_title %}{% translate "This test will return to its previous status. The closure and its reason will stay in the history." %}{% endnotice %}
+    {% elif latest.released_at %}
       {% notice tone="warning" label=_("Amendment") %}{% translate "Saving a revision pauses new transfers until someone else reviews and releases it." %}{% endnotice %}
     {% endif %}
-    {{ form.expected_revision }}
-    {% if review %}{{ form.decision.as_field_group }}{% else %}
-      {{ form.value.as_field_group }}
-      {{ form.qc.as_field_group }}
-    {% endif %}
-    {{ form.reason.as_field_group }}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+    {% for field in form.visible_fields %}{{ field.as_field_group }}{% endfor %}
   </fieldset>
 {% endform_page %}
+{% endif %}
 {% endblock %}

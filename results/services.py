@@ -6,6 +6,7 @@ gap before the first revision, including decisions to close and reopen a request
 
 import json
 import re
+from collections import Counter
 from decimal import Decimal
 from uuid import uuid4
 
@@ -229,14 +230,14 @@ def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_se
         or type(expected_sequence) is not int
         or expected_sequence != sequence
     ):
-        raise ValidationError(STALE)
+        raise ValidationError(STALE, code="stale")
     if token is not None and (
         not isinstance(token, str)
         or not constant_time_compare(
             token, _proof(actor, request, study_id, intent, latest, sequence)
         )
     ):
-        raise ValidationError(STALE)
+        raise ValidationError(STALE, code="stale")
     if (action == Disposition.CLOSE) != (intent == Disposition.REOPEN):
         raise ValidationError(_("Check whether this test request is open or closed."))
     return actor, request, latest
@@ -340,6 +341,7 @@ def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
     """The caller holds study scope. Each failed line has one stable code, never an input."""
     candidates = _entry_requests(actor, study_id, rows, lock)
     requests = {(r.specimen.barcode, r.requirement.test_code): r for r in candidates}
+    per_specimen = Counter(r.specimen_id for r in candidates)
     protected = {r.specimen.barcode for r in candidates if r.is_masked}
     awaiting_entry = {
         r.specimen.barcode for r in candidates if r.eligible and r.result_state == State.NEW
@@ -403,7 +405,9 @@ def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
                 )
             else:
                 # Preview renderers need this test's format, which can differ from
-                # the first requirement on the physical specimen.
+                # the first requirement, and its own access record even if the
+                # file omits every other request on this specimen.
+                request.grouped = per_specimen[request.specimen_id] > 1
                 observation.test_request = request
                 entries.append(observation)
                 specimen = request.specimen

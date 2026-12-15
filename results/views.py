@@ -1,10 +1,12 @@
 """Results for assigned laboratory staff. Only the record and action pages display values."""
 
+from collections import defaultdict
 from functools import partial
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Exists, OuterRef
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -25,24 +27,41 @@ from studies.permissions import staff_studies
 from . import csv_entry
 from .forms import (
     ConfirmImportForm,
+    DispositionForm,
     EntryForm,
     ImportForm,
     ReviewForm,
     WorklistFilter,
     discard_uploads,
 )
-from .models import Decision, Quality
+from .models import Decision, Disposition, Quality, TestRequest
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
 from .selectors import State, entry_studies, file_studies, result_worklist
-from .services import confirm_import, preview_import, review_result, submit_result
+from .services import (
+    STALE,
+    confirm_import,
+    confirmation_token,
+    decide_request,
+    preview_import,
+    review_result,
+    submit_result,
+)
 
 COLUMNS = {
-    "specimen": "barcode",
-    "study": "visit__participant__study__code",
+    "specimen": "specimen__barcode",
+    "study": "specimen__visit__participant__study__code",
     "test": "requirement__test_code",
-    "received": "received_at",
+    "received": "specimen__received_at",
     "state": "result_state",
 }
+
+
+def _requests(actor):
+    # A sibling still makes the specimen ambiguous when masked or filtered out.
+    siblings = TestRequest.objects.filter(specimen_id=OuterRef("specimen_id")).exclude(
+        pk=OuterRef("pk")
+    )
+    return result_worklist(actor).annotate(grouped=Exists(siblings))
 
 
 @login_required
@@ -53,12 +72,12 @@ def result_list(request):
     can_enter = bool(effective_roles(actor).intersection(ENTRY_ROLES))
     return list_response(
         request,
-        queryset=result_worklist(actor),
+        queryset=_requests(actor),
         columns=COLUMNS,
         default_sort="received",
         form_class=partial(WorklistFilter, studies=staff_studies(actor)),
-        search_fields=("barcode", "visit__participant__study__code", "requirement__test_code"),
-        filter_fields={"state": "result_state", "study": "visit__participant__study"},
+        search_fields=(COLUMNS["specimen"], COLUMNS["study"], COLUMNS["test"]),
+        filter_fields={"state": "result_state", "study": "specimen__visit__participant__study"},
         template="results/worklist.html",
         title=_("Results"),
         placeholder=_("Barcode, study code or test code"),
@@ -71,85 +90,173 @@ def result_list(request):
 
 
 @sensitive_variables()
-def _record(request, pk):
+def _record(request, pk, *, legacy, intent=None):
     actor = reading_account(request)
-    specimen = get_object_or_404(
-        result_worklist(actor).select_related("visit__plan__protocol"), pk=pk
+    lookup = {"specimen_id": pk, "grouped": False} if legacy else {"pk": pk}
+    row = get_object_or_404(
+        _requests(actor).select_related("specimen__visit__plan__protocol"), **lookup
     )
+    specimen = row.specimen
     context = {
+        "test_request": row,
         "specimen": specimen,
+        "identifier": f"{specimen.barcode} · {row.requirement.test_code}"
+        if row.grouped
+        else specimen.barcode,
         "locked": is_locked(specimen.visit.participant.study_id),
         "list_url": reverse("result-list", query=return_list_params(request, WorklistFilter)),
-        "detail_url": reverse("result-detail", args=[pk]),
+        "detail_url": reverse("result-detail" if legacy else "result-request-detail", args=[pk]),
+        "target": specimen if legacy else row,
+        "legacy": legacy,
     }
-    if specimen.is_masked:
+    if row.is_masked:
+        if intent:
+            raise PermissionDenied
         return context
-    revisions = list(
-        specimen.results.select_related("entered_by", "review__reviewer").order_by("revision")
-    )
-    latest = revisions[-1] if revisions else None
     roles = effective_roles(actor)
-    entry_label = {
-        State.NEW: _("Record result"),
-        State.RELEASED: _("Amend result"),
-        State.RETURNED: _("Correct result"),
-        State.HOLD: _("Update held result"),
-    }.get(specimen.result_state)
+    can_enter = bool(roles.intersection(ENTRY_ROLES))
+    can_review = bool(roles.intersection(REVIEW_ROLES))
+    if intent and not (can_enter if intent == "entry" else can_review):
+        raise PermissionDenied
+    revisions = list(
+        row.results().select_related("entered_by", "review__reviewer").order_by("revision")
+    )
+    is_entrant = any(r.entered_by_id == actor.pk for r in revisions)
+    if intent and intent != "entry" and is_entrant:
+        raise PermissionDenied
+    prior_release = next((r for r in reversed(revisions[:-1]) if r.released_at), None)
+    actions = {}
+    if can_enter:
+        entry = {
+            State.NEW: _("Record result"),
+            State.RELEASED: _("Amend result"),
+            State.RETURNED: _("Correct result"),
+            State.HOLD: _("Update held result"),
+        }.get(row.result_state)
+        if entry:
+            actions["entry"] = entry
+    if can_review and not is_entrant:
+        if row.result_state == State.REVIEW:
+            actions["review"] = _("Review result")
+        elif row.result_state == State.CLOSED:
+            actions["reopen"] = Disposition.REOPEN.label
+        elif not prior_release and row.result_state in (State.NEW, State.HOLD, State.RETURNED):
+            actions["close"] = Disposition.CLOSE.label
     return {
         **context,
-        "latest": latest,
+        "latest": revisions[-1] if revisions else None,
         "revisions": revisions,
-        "prior_release": next((r for r in reversed(revisions[:-1]) if r.released_at), None),
-        "can_enter": bool(roles.intersection(ENTRY_ROLES)),
-        "can_review": bool(roles.intersection(REVIEW_ROLES)),
-        "is_entrant": any(r.entered_by_id == actor.pk for r in revisions),
-        "entry_label": entry_label,
+        "prior_release": prior_release,
+        "is_entrant": is_entrant,
+        "actions": actions,
     }
+
+
+@sensitive_variables()
+def _history(row, revisions):
+    # A decision follows its revision and any review, or precedes the first
+    # entry. Preserve sequence order even if the recorded times coincide.
+    decisions = defaultdict(list)
+    if row.disposition_sequence:
+        for decision in row.dispositions.select_related("actor"):
+            decisions[decision.result_id].append(decision)
+    history = decisions[None]
+    for revision in revisions:
+        history.append(revision)
+        history.extend(decisions[revision.pk])
+    return history
 
 
 @login_required
 @require_safe
 @sensitive_variables()
 @one_reading()
-def result_detail(request, pk):
-    context = _record(request, pk)
-    specimen = context["specimen"]
-    context["page_title"] = _("Result for %(barcode)s") % {"barcode": specimen.barcode}
-    access.note(request, AccessKind.RECORD, target=context.get("latest") or specimen)
-    if context.get("latest"):
-        access.note(request, AccessKind.HISTORY, target=specimen)
+def result_detail(request, pk, *, legacy=False):
+    context = _record(request, pk, legacy=legacy)
+    row = context["test_request"]
+    context["page_title"] = _("Result for %(barcode)s") % {"barcode": context["identifier"]}
+    if not row.is_masked:
+        if not context["locked"]:
+            for action, label in context["actions"].items():
+                if legacy and action in ("entry", "review"):
+                    url = reverse(f"result-{action}", args=[pk])
+                else:
+                    url = reverse(f"result-request-{action}", args=[row.pk])
+                secondary = action == "close" and "entry" in context["actions"]
+                context["secondary" if secondary else "primary"] = {"url": url, "label": label}
+        context["history"] = _history(row, context["revisions"])
+        if row.result_state == State.CLOSED:
+            context["closure"] = context["history"][-1]
+        if context["history"]:
+            access.note(request, AccessKind.HISTORY, target=context["target"])
+    access.note(request, AccessKind.RECORD, target=context.get("latest") or context["target"])
     return render(request, "results/detail.html", context)
 
 
 @sensitive_variables()
-def _action_record(request, pk, review):
-    context = _record(request, pk)
-    if context["specimen"].is_masked:
-        raise PermissionDenied
-    if review:
-        if not context["can_review"] or context["is_entrant"]:
-            raise PermissionDenied
-    elif not context["can_enter"]:
-        raise PermissionDenied
-    return context
+def _action_form(request, context, intent):
+    row = context["test_request"]
+    latest = context["latest"]
+    data = request.POST if request.method == "POST" else None
+    initial = {}
+    if request.method == "GET" and not context["locked"] and intent in context["actions"]:
+        initial = {
+            "expected_revision": latest.revision if latest else 0,
+            "expected_sequence": row.disposition_sequence,
+            "token": confirmation_token(actor=request.user, request_id=row.pk, intent=intent),
+        }
+    legacy_post = (
+        context["legacy"]
+        and data is not None
+        and not row.disposition_sequence
+        and "token" not in data
+        and "expected_sequence" not in data
+    )
+    if intent == "entry":
+        return EntryForm(
+            data,
+            initial=initial,
+            legacy_post=legacy_post,
+            requirement=row.requirement,
+            latest=latest,
+        )
+    if intent == "review":
+        return ReviewForm(data, initial=initial, legacy_post=legacy_post)
+    return DispositionForm(data, initial=initial)
 
 
 @sensitive_variables()
-def _show_action(request, context, form, review, *, locked=False):
+def _show_action(request, context, form, intent, *, locked=False, stale=False):
     latest = context["latest"]
     if locked or context["locked"]:
-        return locked_form(
-            request, form, context["detail_url"], target=latest or context["specimen"]
+        return locked_form(request, form, context["detail_url"], target=latest or context["target"])
+    title = context["actions"].get(intent)
+    if not title and (not form.is_bound or context["legacy"]):
+        messages.warning(request, _("Check the current status before continuing."))
+        return redirect(context["detail_url"])
+    if not title or stale:
+        access.note(request, AccessKind.RECORD, target=context["target"])
+        return render(
+            request,
+            "results/action.html",
+            {
+                **context,
+                "page_title": _("Changes not saved"),
+                "stale": STALE,
+                "submitted": form.submitted_text(),
+            },
         )
-    if latest:
-        access.note(request, AccessKind.RECORD, target=latest)
-        if review and context["prior_release"]:
-            access.note(request, AccessKind.RECORD, target=context["prior_release"])
-    if review:
-        title, submit_label = _("Review result"), _("Record decision")
-    else:
-        title = context["entry_label"] or _("Record result")
-        submit_label = _("Save revision") if latest else _("Save result")
+    access.note(request, AccessKind.RECORD, target=latest or context["target"])
+    if intent == "review" and context["prior_release"]:
+        access.note(request, AccessKind.RECORD, target=context["prior_release"])
+    if intent == Disposition.REOPEN:
+        closure = context["test_request"].dispositions.last()
+        access.note(request, AccessKind.RECORD, target=closure)
+        context["closure"] = closure
+    submit_label = {
+        "entry": _("Save revision") if latest else _("Save result"),
+        "review": _("Record decision"),
+    }.get(intent, title)
     return render(
         request,
         "results/action.html",
@@ -158,8 +265,33 @@ def _show_action(request, context, form, review, *, locked=False):
             "page_title": title,
             "submit_label": submit_label,
             "form": form,
-            "review": review,
+            "intent": intent,
         },
+    )
+
+
+@sensitive_variables()
+def _save_action(actor, row, intent, data, *, legacy):
+    target = {"specimen_id": row.specimen_id} if legacy else {"request_id": row.pk}
+    if intent == "review":
+        decision = review_result(actor=actor, **target, **data)
+        return (
+            _("Result released.")
+            if decision.decision == Decision.RELEASE
+            else _("Result returned for correction.")
+        )
+    if intent == "entry":
+        entry = submit_result(actor=actor, **target, **data)
+        return (
+            _("Result on QC hold.")
+            if entry.qc == Quality.HOLD
+            else _("Result saved for independent review.")
+        )
+    decide_request(actor=actor, request_id=row.pk, action=intent, **data)
+    return (
+        _("Request closed without result.")
+        if intent == Disposition.CLOSE
+        else _("Request reopened.")
     )
 
 
@@ -167,54 +299,34 @@ def _show_action(request, context, form, review, *, locked=False):
 @sensitive_post_parameters()
 @sensitive_variables()
 @require_http_methods(["GET", "HEAD", "POST"])
-def result_action(request, pk, *, review=False):
+def result_action(request, pk, *, intent, legacy=False):
     """Draw from one snapshot, then repeat authorization and state checks at the write."""
-    posted = request.method == "POST"
-    data = request.POST if posted else None
     with one_reading():
-        context = _action_record(request, pk, review)
-        specimen, latest = context["specimen"], context["latest"]
-        if review:
-            available = specimen.result_state == State.REVIEW
-            form = ReviewForm(data, initial={"expected_revision": latest.revision if latest else 0})
-        else:
-            available = bool(context["entry_label"])
-            form = EntryForm(data, specimen=specimen, latest=latest)
-        if context["locked"]:
-            return _show_action(request, context, form, review)
-        if not available:
-            messages.warning(request, _("Check the current status before continuing."))
-            return redirect(context["detail_url"])
-        if not posted:
-            return _show_action(request, context, form, review)
+        context = _record(request, pk, legacy=legacy, intent=intent)
+        form = _action_form(request, context, intent)
+        if context["locked"] or not form.is_bound or intent not in context["actions"]:
+            return _show_action(request, context, form, intent)
     locked = False
+    stale = False
     if form.is_valid():
         try:
-            if review:
-                decision = review_result(actor=request.user, specimen_id=pk, **form.cleaned_data)
-                message = (
-                    _("Result released.")
-                    if decision.decision == Decision.RELEASE
-                    else _("Result returned for correction.")
-                )
-            else:
-                entry = submit_result(actor=request.user, specimen_id=pk, **form.cleaned_data)
-                message = (
-                    _("Result on QC hold.")
-                    if entry.qc == Quality.HOLD
-                    else _("Result saved for independent review.")
-                )
+            message = _save_action(
+                request.user, context["test_request"], intent, form.cleaned_data, legacy=legacy
+            )
         except StudyLocked:
             locked = True
         except ValidationError as exc:
+            stale = getattr(exc, "code", None) == "stale"
             form.add_error(None, exc)
         else:
             messages.success(request, message)
             return redirect(context["detail_url"])
-    # A failed save or validation may have outlived the permission to see even unsaved text.
+    elif any(field.errors for field in form.hidden_fields()):
+        stale = True
+    # Even field validation may have outlived permission to see unsaved text.
     with one_reading():
-        context = _action_record(request, pk, review)
-        return _show_action(request, context, form, review, locked=locked)
+        context = _record(request, pk, legacy=legacy, intent=intent)
+        return _show_action(request, context, form, intent, locked=locked, stale=stale)
 
 
 @login_required
@@ -267,7 +379,8 @@ def result_import(request):
                     form.add_error("file", exc)
                 else:
                     for row in rows:
-                        access.note(request, AccessKind.RECORD, target=row.specimen)
+                        target = row.test_request if row.test_request.grouped else row.specimen
+                        access.note(request, AccessKind.RECORD, target=target)
                     context.update(
                         form=ConfirmImportForm(initial={"preview": token}),
                         study=study,

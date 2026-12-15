@@ -5,6 +5,7 @@ from functools import partial
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Exists, OuterRef, Subquery
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -21,7 +22,7 @@ from studies.locking import LOCKED, is_locked
 
 from . import instruments
 from .forms import ConfirmImportForm, ImportForm, InstrumentFilter, discard_uploads
-from .models import InstrumentStatus, Quality
+from .models import InstrumentReason, InstrumentStatus, Quality, TestRequest
 from .permissions import ENTRY_ROLES
 from .selectors import file_studies, instrument_attempts, instrument_entry_studies
 
@@ -174,7 +175,8 @@ def check(request):
             form.add_error("study", LOCKED)
         elif outcome:
             for row in outcome.rows:
-                access.note(request, AccessKind.RECORD, target=row.specimen)
+                target = row.test_request if row.test_request.grouped else row.specimen
+                access.note(request, AccessKind.RECORD, target=target)
             context.update(
                 form=ConfirmImportForm(initial={"preview": outcome.token}),
                 file=outcome.file,
@@ -192,8 +194,15 @@ def check(request):
 def receipt(request, pk):
     attempts = instrument_attempts(reading_account(request))
     attempt = get_object_or_404(attempts.select_related("study", "actor"), pk=pk)
+    requests = TestRequest.objects.filter(specimen_id=OuterRef("result__specimen_id"))
+    code = OuterRef("result__test_code")
     lines = list(
-        attempt.lines.select_related("result__specimen").only(
+        attempt.lines.annotate(
+            test_request_id=Subquery(requests.filter(requirement__test_code=code).values("pk")),
+            grouped=Exists(requests.exclude(requirement__test_code=code)),
+        )
+        .select_related("result__specimen")
+        .only(
             "attempt",
             "line",
             "status",
@@ -222,6 +231,7 @@ def receipt(request, pk):
             "attempt": attempt,
             "locked": is_locked(attempt.study_id),
             "lines": lines,
+            "duplicate": any(line.reason_code == InstrumentReason.DUPLICATE for line in lines),
             "previous": previous,
             "following": following,
             "exhausted": instruments.EXHAUSTED

@@ -32,8 +32,32 @@ class InstrumentFilter(StudyScopeFilter):
     )
 
 
-class EntryForm(StyledForm, forms.Form):
+class RequestForm(StyledForm, forms.Form):
     expected_revision = forms.IntegerField(min_value=0, widget=forms.HiddenInput)
+    expected_sequence = forms.IntegerField(min_value=0, widget=forms.HiddenInput)
+    token = forms.CharField(widget=forms.HiddenInput, max_length=64, strip=False)
+
+    def __init__(self, *args, legacy_post=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        if legacy_post:
+            # The original singleton form submitted only the revision. The service
+            # still checks that the disposition sequence is zero under lock.
+            del self.fields["expected_sequence"], self.fields["token"]
+
+    @sensitive_variables()
+    def submitted_text(self):
+        """Only the visible input, with the original precision and translated choices."""
+        submitted = []
+        for field in self.visible_fields():
+            text = self.data.get(field.html_name)
+            if text:
+                if isinstance(field.field, forms.ChoiceField):
+                    text = dict(field.field.choices).get(text, text)
+                submitted.append((field.label, text))
+        return submitted
+
+
+class EntryForm(RequestForm):
     value = forms.CharField(
         label=_("Result value"),
         widget=forms.NumberInput,
@@ -55,9 +79,8 @@ class EntryForm(StyledForm, forms.Form):
         help_text=_("Required for a hold or a new revision. Leave out identifying details."),
     )
 
-    def __init__(self, *args, specimen, latest, **kwargs):
+    def __init__(self, *args, requirement, latest, **kwargs):
         super().__init__(*args, **kwargs)
-        requirement = specimen.requirement
         if requirement.result_format == ResultFormat.CODED:
             self.fields["value"] = forms.ChoiceField(
                 label=_("Result value"),
@@ -86,10 +109,9 @@ class EntryForm(StyledForm, forms.Form):
         else:
             self.fields["value"].widget.attrs["unit"] = requirement.unit
         self.fields["reason"].required = latest is not None
-        self.initial["expected_revision"] = latest.revision if latest else 0
 
 
-class ReviewForm(StyledForm, forms.Form):
+class ReviewForm(RequestForm):
     expected_revision = forms.IntegerField(min_value=1, widget=forms.HiddenInput)
     decision = forms.ChoiceField(
         label=_("Decision"),
@@ -102,6 +124,17 @@ class ReviewForm(StyledForm, forms.Form):
         max_length=500,
         widget=forms.Textarea(attrs={"rows": 3}),
         help_text=_("Required when returning a result. Leave out identifying details."),
+    )
+
+
+class DispositionForm(RequestForm):
+    reason = forms.CharField(
+        label=_("Reason"),
+        max_length=500,
+        widget=forms.Textarea(attrs={"rows": 3, "autocomplete": "off", "spellcheck": "false"}),
+        help_text=_(
+            "Explain this decision. Leave out identifying details and treatment assignments."
+        ),
     )
 
 
