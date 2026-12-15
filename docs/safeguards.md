@@ -15,10 +15,10 @@ Keep identifying information out of codes, notes, uploaded files and query respo
 | Boundary | What the application does | What the operator needs to decide |
 | --- | --- | --- |
 | Staff | A role permits an action. An active study assignment narrows the records. Administrators can work across studies. | Who may administer the deployment, assign staff and perform each job. Review access after personnel changes. |
-| Site portal | Requires an active portal grant and an active study link for the site. A grant can expire. Sites can declare dispatches and answer queries. No results or sponsor downloads are exposed through the portal. | Whether a whole organization should have access or only named sites. Each site sees the participant codes for visits within its scope. |
+| Site portal | Requires an active portal grant and an active study link for the site. A grant can expire. Sites can declare dispatches and answer queries. The portal shows planned test codes and physical records within the site's scope. Results, request decisions and sponsor files stay in the staff workspace. | Whether a whole organization should have access or only named sites. Each site sees the participant codes for visits within its scope. |
 | Result masking | A study can protect results for selected local test codes. A current named grant is required in addition to the usual role and study scope. | Choose the codes, authorized managers and recipients under the study's own policy. Keep treatment allocation, identity keys and trial unblinding outside the application. |
-| Visit and receipt | A visit keeps its planned protocol version. The original manifest, physical receipt and custody are separate records. Open discrepancies prevent a specimen moving to results. | Define the acceptable visit windows and the process for resolving an exception. No software decision establishes specimen suitability. |
-| Results | A submitted revision has an author and follows the format in its published requirement. QC holds and returns require a reason. Release requires a different account. A pending correction pauses new exports for that specimen. | Issue personal accounts, protect credentials and assign independent responsibilities. Define local codes and keep identifying details out of qualitative observations. |
+| Visit and receipt | A visit keeps its planned protocol version. The original manifest, physical receipt and custody are separate records. An open discrepancy on a container blocks all of its test requests. | Define the acceptable visit windows and the process for resolving an exception. No software decision establishes specimen suitability. |
+| Results | A submitted revision has an author and follows the format in its published requirement. QC holds and returns require a reason. Release, closure without a result and reopening require an account that has never entered a revision for that request. A pending correction pauses new exports for the affected request. | Issue personal accounts, protect credentials and assign independent responsibilities. Define local codes and keep identifying details out of qualitative observations. |
 | Instrument files | An INS1 receipt records the attempt's digest and line dispositions. A successful import records all observations together and uses the normal release rules. | Keep original uploads and source evidence in the agreed archive. Verify the sender and use the digest to locate the exact file. See the [file agreements](exchanges.md). |
 | Sponsor transfer | A preparation records the file, checksum and exact released revisions. A change blocks a stale preparation. A supervisor can document a verified prior delivery with its actual time, reference and reason. Reissues retain earlier delivery references. | Agree the mapping, delivery channel, retention and reconciliation process. Check the file just before delivery and record the handoff immediately. |
 | Sponsor acknowledgement | A comparison checks the delivered releases and preserves the checksum, findings and review history. Unknown releases are shown by CSV line number. The batch response remains a separate recorded decision. | Verify the acknowledgement's source through the agreed channel. Keep the original file in the agreed archive and check its checksum when following up on a finding. |
@@ -26,11 +26,11 @@ Keep identifying information out of codes, notes, uploaded files and query respo
 
 ## Result masking
 
-Masking protects values and result explanations, including past revisions, from future
-application access without a current grant. Staff who already have access to **Results**
-for the study can still see test status. Protocol definitions, test existence, collection
-and custody history, and operational counts remain visible within their usual access
-rules. Consider what staff could infer from those details when deciding
+Masking protects values, past revisions, review details and request decision reasons
+from future application access without a current grant. It applies separately to each
+test on a shared container. Staff who already have access to **Results** for the study
+can still see test status. Protocol definitions, test existence, collection and custody
+history, and operational counts remain visible within their usual access rules. Consider what staff could infer from those details when deciding
 whether this control suits a study. Keep protected values and explanations out of general
 notes, study or custody identifiers and messages.
 

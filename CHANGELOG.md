@@ -65,6 +65,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Track multiple tests on one container (2026-12-15, Results)
+
+  Group tests on one expected container and decide each request independently. Each container keeps one barcode and custody history.
+
+  <details><summary>Technical notes</summary>
+
+  Back up and rehearse the studies and results migrations on an isolated copy. Apply them in a maintenance window and replace all older processes before using grouping or request decisions. Recheck every pending CSV and INS1 preview and open a fresh closeout checklist. Saved files and receipts are retained. Agree with sponsors on repeated barcodes, per-test corrections and separate absence reporting. Once grouping or request decisions are in use, recover on a version that supports them.
+
+  </details>
+
 - **Added:** Plan visits for a coded study (2026-12-14, Studies)
 
   Create a study and assign its sites and staff. Publish the visit schedule with a window and specimen requirements for each time point. Register participants by code. An amendment changes the schedule for new visits while existing visits keep their protocol version.

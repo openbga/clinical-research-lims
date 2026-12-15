@@ -6,9 +6,9 @@ cover recovery, access controls and the optional public demonstration.
 ## What is protected
 
 PostgreSQL holds all durable records, including account secrets and recovery codes,
-client grants, coded study records, result masking decisions, specimen history, result
-revisions and frozen sponsor files. It also contains the laboratory's logo, uploaded files
-and audit history.
+client grants, coded study records, result masking decisions, specimen history, test
+requests and their decisions, result revisions and frozen sponsor files. It also contains
+the laboratory's logo, uploaded files and audit history.
 The application does not encrypt these values at rest. Encrypt the storage and backups.
 Restrict access and test restores in an isolated environment. The container filesystem
 is disposable. Keep the re-identification key out of this database and its backups.
@@ -75,6 +75,8 @@ supply an isolated restored database.
    union all select 'manifests', count(*) from specimens_shipment
    union all select 'specimens', count(*) from specimens_specimen
    union all select 'discrepancies', count(*) from specimens_discrepancy
+   union all select 'test requests', count(*) from results_testrequest
+   union all select 'request decisions', count(*) from results_requestdisposition
    union all select 'results', count(*) from results_result
    union all select 'decisions', count(*) from results_resultreview
    union all select 'transfers', count(*) from transfers_transfer
@@ -95,11 +97,12 @@ supply an isolated restored database.
    ```
 4. Compare non-internal triggers against the original database and verify the restore
    serves `/ready/`. Sign in and open a known study. Check the visit's original version
-   and the custody events on a specimen. Compare a saved sponsor file's SHA-256 with its
-   pre-backup digest. If the source includes a locked study, confirm that the restored copy
-   shows the lock and its decision history. If a restored study protects results, verify its
-   decision history and test protected result and file access with separate accounts with
-   and without a current grant. Record the result of the drill.
+   and the custody events on a specimen. If the source contains grouped tests, check
+   their separate result and request decision histories. Compare a saved sponsor file's
+   SHA-256 with its pre-backup digest. If the source includes a locked study, confirm that
+   the restored copy shows the lock and its decision history. If a restored study protects
+   results, verify its decision history and test protected result and file access with
+   separate accounts with and without a current grant. Record the result of the drill.
 
 ## Recover production
 
@@ -145,10 +148,11 @@ are required even for studies without protected tests. For a transfer already pr
 use the saved batch or archive with its frozen rows and file bytes. The usual access and
 file checks apply.
 
-For an ordinary result CSV or INS1 preview left open during the upgrade, check the file
-again before confirming a new import if the study now protects a test. On studies without
-protected tests, an existing preview can still be confirmed within its usual expiry time if
-the rows remain eligible.
+For the upgrade that introduces masking alone, check an open result CSV or INS1 preview
+again if the study now protects a test. On an unprotected study, a preview can still be
+confirmed within its usual expiry if the rows remain eligible. If you are also deploying
+multi-test containers, check every pending import preview again. Follow the
+[multi-test upgrade procedure](#deploying-multi-test-containers).
 
 Once any test is protected, older application versions can expose protected results and
 whole files. If recovery involves an older version, take all application traffic offline,
@@ -163,6 +167,36 @@ the account console to give **Can manage study result masking** to an active per
 account with the **Administrator** role. The role provides study scope without a study
 assignment. The designated administrator can revoke access during the lock. Reading
 protected results still requires a separate named grant. Fresh grants require an open study.
+
+## Deploying multi-test containers
+
+1. Back up the database and rehearse the migration on an isolated copy. Measure how long
+   the result revision index build holds its lock and plan a maintenance window.
+2. Migrate with `python manage.py migrate`. Studies migration `0008_requirement_container`
+   adds support for protocol container groups. Results migration `0005_test_requests` adds request and decision
+   records and creates requests for newly recorded expected containers. Results migration
+   `0006_backfill_requests` fills one request per earlier expected container and checks
+   the historical matches. If it stops on a mismatch, investigate the visit plan,
+   specimen type, test code, unit or result format before retrying. Preserve the
+   original history. Migration `0007_request_revisions` builds a uniqueness constraint
+   for revisions by container and test before retiring the old per-container constraint.
+3. Finish replacing older application processes, including readers, writers and workers,
+   before saving any groups or closing requests. Earlier application versions only
+   understand single-test containers. Review the sponsor's study scope and handling of
+   repeated barcodes, per-test correction references and separate absence reporting.
+   See [Sponsor rows for shared barcodes](exchanges.md#sponsor-rows-for-shared-barcodes).
+4. Check every pending ordinary result CSV and INS1 preview again, including previews on
+   unprotected single-test studies. The upgrade expires them all. Open a fresh
+   **Study closeout** checklist before confirming a lock. Existing specimen and result
+   IDs, decision histories, saved INS1 receipts and frozen sponsor archives are
+   preserved. Keep the original uploaded files in the agreed protected archive.
+
+Reverse the migrations only offline before using grouping or recording request decisions,
+while the stored history still fits the single-test model. The reverse migration refuses
+grouped schedules, request decision history or incompatible revisions. Once the feature
+is in use, retain the migrations and records and recover on a version that understands
+them. Continue to enforce [study locking](#deploying-study-closeout) and
+[result masking](#deploying-result-masking) during recovery.
 
 ## Security settings
 

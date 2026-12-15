@@ -7,6 +7,7 @@ The first release follows a coded participant's visit from the study schedule to
 - **Study setup.** Assign staff and investigator sites, publish a protocol schedule and amend it. Each scheduled visit keeps its original version, visit window and specimen requirements. Authorized laboratory staff can cancel a visit before specimen activity or mark it missed once its window opens.
 - **Site portal.** A coordinator can see visits at authorized sites, declare what was sent and answer a laboratory query. A site grant can end on a specified day.
 - **Receiving.** Check each expected container against the dispatch and what arrived. Flag collection times outside the window, record missing and unexpected items, assign discrepancies and keep a history of custody and child aliquots.
+- **Multi-test containers.** Group requested tests on one expected container with a shared barcode and custody history. Review or close each test request separately. See [the multi-test workflow](workflows.md#group-tests-on-one-container).
 - **Results.** Enter results individually or preview up to 100 first results for one study in a CSV. A different account reviews each release, including corrections. A QC hold or an open specimen discrepancy keeps a result out of the sponsor file.
 - **Additional result formats.** Record exact decimals, short qualitative observations and codes from laboratory-defined lists. Each visit keeps its published result format. Sponsor CSVs preserve decimal precision and leading zeros in result codes.
 - **Study-specific masking.** Protect results for selected local test codes and grant access to named staff. Staff who already have access to **Results** for the study can still see test status. See the [masking workflow](workflows.md#mask-selected-study-results).
@@ -27,5 +28,4 @@ The project has yet to select its next priority.
 
 ## Exploring
 
-- **Multi-test containers.** Support more than one requested test per container and let the study team reconcile each request separately.
 - **Submission mappings.** Evaluate an optional export against a sponsor's CDISC implementation guide and controlled terms. The current CSV is a laboratory transfer file.

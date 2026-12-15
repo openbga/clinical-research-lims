@@ -8,7 +8,7 @@ examples below. Use a [local copy](../README.md#try-it-with-docker) for a privat
 ## A missing container
 
 1. Sign in as **Laboratory supervisor**. The dashboard counts work in assigned studies.
-   A transfer count is a number of studies. A result count is a number of specimens.
+   A transfer count is a number of studies. A result count is a number of test requests.
 2. In **Specimens**, find `AUR-006-A` and open `MAN-AUR-006`. Compare the visit
    plan with the declaration and the physical receipts. The unexpected container does
    not fill the missing requirement. The query on `AUR-006-B` already has a site reply.
@@ -50,8 +50,10 @@ correction and its reason. Until an independent reviewer releases the correction
 pending value nor the superseded value is available for a new transfer.
 
 In **Sponsor transfers**, open `AURORA-01` as a data manager. The example sponsor rejected an
-earlier file. Inspect the history and the next preview. A reissue identifies the previous
-transfer and revision. An accepted file stays available with its original bytes.
+earlier file. Inspect the history and the next preview. A reissue sends the same release
+again after the sponsor rejects its batch. A correction sends a later release. Both point to
+the earlier handoff for the same test request. An accepted file stays available with its
+original bytes.
 
 Record a real handoff immediately after sending the same downloaded file. If a release changes
 while the file is still unsent, void the obsolete preparation and prepare again. An obsolete
@@ -78,13 +80,50 @@ An administrator has access across studies. Superuser status alone does not conf
    staff, link the site and enter its sponsor site code.
 3. Add visit plans with study day and calendar windows. On each plan, choose **Add requirement**
    for each expected container. Enter its specimen type and test code, then set the
-   **Result format**. Check the code lists and units on the draft and choose **Publish protocol**.
+   **Result format**. Use the [grouping actions](#group-tests-on-one-container) if tests
+   share a container. Check the draft's expected containers, tests, code lists and units,
+   then choose **Publish protocol**.
 4. Register a participant with a code and reference date. Review the resulting visits.
    Keep the code key at the investigator site. Before any specimen activity, staff can cancel
    a visit with a reason. Marking it missed requires the visit window to have opened.
 5. For a schedule change, create and publish an amendment. Sponsor mappings apply across
    versions. Use distinct local test codes when two versions need different sponsor codes.
    An earlier visit still names the version under which it was scheduled.
+
+## Group tests on one container
+
+In a protocol draft, use **Add requirement** to create a separate expected container
+and its first test. To share it, open **Actions** on the first test and select **Add test**.
+The new test inherits the specimen type and has its own test code and result format.
+The **Container** column identifies the group by its first test code. Edit the specimen
+type on that first test.
+
+Use **Move test** to choose **Separate container** or another container of the same
+specimen type in the same planned visit. Requirements with the same specimen type
+stay on separate containers until you group them. Move or remove any additional tests
+before moving or removing the first test. Give a reason for each saved change. Published groups stay with their scheduled visits. Use a protocol amendment
+to change expectations for newly scheduled visits.
+
+At dispatch and receipt, record one physical line for the container. It carries one
+barcode when supplied and one custody history. Site users with a current grant see the
+local test codes and physical information for their in-scope visits. Results and request
+decisions stay in the laboratory workspace. A hold or open discrepancy on the container
+blocks all its tests. A resolved absence or rejection is handled through specimen
+reconciliation and settles the physical item for all its tests.
+
+In **Results**, select the barcode and test code for the request you are working on.
+Each test has its own entry, revisions and review. Anyone who entered a revision for
+that request is ineligible to review it, even as a supervisor or administrator. Entry
+for another test on the same barcode leaves review eligibility for this test intact.
+
+An authorized reviewer, supervisor or administrator who has never entered a revision
+for an eligible request can choose **Close without result** before entry, on a QC hold
+or after a return. A pending pass requires review first. Any previous release rules
+out closure. Closing requires a **Reason** and prevents entry and import for that
+request. **Reopen request** with a reason restores the earlier state and preserves both
+decisions. To correct a closure reason, reopen the request and close it again with the
+corrected reason. In a locked study, an authorized supervisor or administrator must
+first [reopen the study](#close-a-study).
 
 ## Mask selected study results
 
@@ -110,8 +149,9 @@ access grants.
    case. Review genuinely different codes when planning an amendment.
 4. Use an account that already has access to **Results** for the study and has no named
    grant. It can still see the test and its status. **Masked** identifies protected work.
-   Values, review details and result history require a grant. Compare with an account
-   that has a grant and the relevant action role.
+   Values, review details, result history and closure or reopening reasons require
+   a grant. Another unprotected test on the same barcode follows the usual access rules.
+   Compare with an account that has a grant and the relevant action role.
 
 Use **Revoke access** when a person no longer needs protected results. Give a reason and
 confirm your identity when prompted. Suspension from the study, account deactivation or
@@ -134,16 +174,17 @@ protocol amendment. Use an invented study in a local copy to try all three forma
 
 From **Results**, select **Import results** and **Download CSV template**. Use one
 assigned study and 1 to 100 first results in one UTF-8 CSV up to 128 KiB. Keep the headers
-and their order exactly as shown. Match each barcode and test code. Use the published unit
-for numeric results and an empty unit for the other formats. Use `pass` or `hold` in
-`qc` and give a reason for each hold. The sample rows assume three eligible specimens with
-the indicated test codes and formats.
+and their order exactly as shown. Match each barcode and published test code exactly.
+A barcode can appear once per published test. Repeating the same barcode and test code
+fails the file check. Use the published unit for numeric results and an empty unit for
+the other formats. Use `pass` or `hold` in `qc` and give a reason for each hold. This
+example assumes three requests on one eligible container awaiting first entry.
 
 ```csv
 barcode,test_code,unit,value,qc,reason
 EX-101,MX1,AU,6.250,pass,
-EX-102,MX2,,"Band A, faint",hold,Check source reading
-EX-103,MX3,,007,pass,
+EX-101,MX2,,"Band A, faint",hold,Check source reading
+EX-101,MX3,,007,pass,
 ```
 
 Select the study and file, then choose **Preview results**. Check the format and value
@@ -152,13 +193,15 @@ whole batch from being recorded. A different account reviews passed results befo
 Open an existing result directly to correct it with a reason.
 
 An ordinary CSV can contain first results for unprotected tests even if the study
-protects other codes. If any resolved row targets a test masked to you, the whole file is
-refused. If a change to protection or to your grant invalidates your preview, check your
-access and start a new preview. See [Access to study files](exchanges.md#access-to-study-files).
+protects other codes. The whole file is refused if a row targets a test masked to you
+or gives an unknown test code for a barcode with a test masked to you. If your preview
+becomes stale after a request or access change, check the file again. See [Access to study files](exchanges.md#access-to-study-files).
 
 The sponsor CSV carries the released value in `RESULT` and the unit, when applicable, in
 `UNIT` under the default headings. If a spreadsheet would turn `007` into `7`, import the
-result code column as text. Agree on the meaning of each local code with the sponsor.
+result code column as text. Agree on repeated barcodes, mapped test codes and separate
+absence reporting with the sponsor.
+See [Sponsor rows for shared barcodes](exchanges.md#sponsor-rows-for-shared-barcodes).
 
 ## Try an instrument and EDC file exchange
 
@@ -227,13 +270,14 @@ permits access to the worklist, or ask the team named under **Follow-up**.
 | --- | --- |
 | Visits to reconcile | Account for every scheduled visit. Check visits with no dispatch, expected lines missing from a manifest, containers awaiting receipt and unresolved holds, including holds on unexpected arrivals. Record a missed or cancelled visit where appropriate. |
 | Open discrepancies | Record a laboratory decision for each open question, including those the site has answered. |
-| Results | Enter a result for each eligible specimen. Resolve holds and returns and obtain independent release of the current revision, including corrections. |
+| Results | Settle each eligible test request. Resolve holds and returns, obtain independent release of the current revision including corrections, or record **Close without result** when eligible. The checklist counts requests closed without a result separately. |
 | Sponsor transfers | For each prepared file, record its handoff or void it if unsent. Record the final sponsor response for every delivered file and review outstanding acknowledgement findings separately. Each current release must appear in an accepted batch. Acceptance of an earlier revision leaves the correction outstanding. |
 
 Visits already marked missed or cancelled need no dispatch. Resolved omissions, confirmed missing
 containers and rejected specimens need no result. An unused protocol draft stays on file and closeout
-can proceed with it. A study with no releases needs no sponsor file once all specimen and result
-work is settled. An accepted reissue can satisfy the acceptance check for current releases in
+can proceed with it. Closure without a result stays in the request history and requires
+no sponsor row or acceptance. A study with no releases needs no sponsor file once all
+specimen and result work is settled. An accepted reissue can satisfy the acceptance check for current releases in
 an earlier rejected batch. Outstanding acknowledgement findings still need review.
 
 When the study is **Ready to lock**, check the releases and any draft against your study agreement.

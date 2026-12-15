@@ -18,9 +18,9 @@ a code refers to and keeps that key outside the LIMS.
 
 A **study** has a sponsor, assigned staff and investigator sites. The study manager publishes
 a protocol version with visit plans. Each plan has a relative day, a time point if needed,
-a calendar window and requirements. One requirement represents one expected container with
-one laboratory test and a result format. The requirement specifies the unit for a
-numeric result or the allowed values for a coded result. Day 1 is the participant's
+a calendar window and one or more expected containers. A container can group several
+test requirements. Each requirement specifies one test and its result format, with a unit
+for a numeric result or allowed values for a coded result. Day 1 is the participant's
 reference day. The preceding day is day −1.
 
 A **visit** ties a coded participant to a plan. It retains the original plan after an
@@ -35,13 +35,20 @@ A discrepancy can have a staff owner, a site response and a documented laborator
 Unknown collection time stays unknown. A known collection outside the visit's calendar
 window requires review. The comparison uses the laboratory's configured time zone. Staff
 must explicitly accept or reject an item received on timing hold. A rejected item cannot
-enter the results worklist.
+enter the results worklist. At dispatch, each expected container has one manifest
+line. Its barcode, when supplied, and custody history are shared by all its tests.
+
+A **test request** is the work for one published test on an expected container. Eligible
+requests have independent entry, review and release histories. An authorized independent
+reviewer can close an eligible request without a result and reopen it later. Both
+decisions require a reason.
+See [Group tests on one container](workflows.md#group-tests-on-one-container).
 
 A **result** is an exact decimal, a short qualitative observation or one code from the
 requirement's allowed list. The format and list come from the visit's published protocol.
 All three formats use the same quality decision and independent release. A correction
 leaves the previous revision available for traceability and pauses new exports for that
-specimen until the replacement is released. An instrument file can bring in first
+test request until the replacement is released. An instrument file can bring in first
 observations and record an attributed receipt with the attempt's line dispositions.
 
 A laboratory can opt in to **result masking** by protecting selected published local test
@@ -57,13 +64,14 @@ send the downloaded file through an agreed external channel. They can upload a r
 acknowledgement for comparison with the delivered releases and document follow-up on
 missing, duplicate, unknown or rejected rows. Staff record the sponsor's decision for
 the whole batch separately. The dashboard flags delivered results that differ from the
-current release. A replacement links to the earlier delivery.
+current release. A correction or reissue links to the earlier delivery of the same
+test request. One barcode can appear on several rows with distinct mapped test codes.
 
 A **study lock** makes the laboratory study records read-only under their existing access
-rules. Closeout checks that visit and specimen work is settled, eligible results have
-been released, transfers and acknowledgement reviews are complete, and the sponsor has
-accepted each current release. Decisions record who locked or reopened the study and why.
-See the [closeout workflow](workflows.md#close-a-study).
+rules. Closeout checks that visit and specimen work is settled, each eligible test request
+is released or closed without a result, transfers and acknowledgement reviews are complete,
+and the sponsor has accepted each current release. Decisions record who locked or
+reopened the study and why. See the [closeout workflow](workflows.md#close-a-study).
 
 ## Boundaries of this release
 
@@ -77,12 +85,11 @@ See the [closeout workflow](workflows.md#close-a-study).
   assembly or distribution.
 - The application records laboratory decisions. It does not determine specimen suitability,
   calculate clinical interpretations, recommend treatment or issue diagnostic reports.
-- Each requirement supports one observation and one test per expected container.
-  Record QC holds and missing specimens through their own workflows. Multi-test panels
-  are outside this release.
 - A sponsor CSV can be mapped to a study agreement. Agree on the meaning of local result
-  codes with the sponsor. Staff can try the [INS1 instrument and EDC1 sponsor file exchanges](exchanges.md)
-  with synthetic data and the local receiver. Staff move the files and record the final batch
+  codes, repeated barcodes and separate absence reporting with the sponsor. Closure without
+  a result is recorded in the laboratory's request history. Staff can try the
+  [INS1 instrument and EDC1 sponsor file exchanges](exchanges.md) with synthetic data and
+  the local receiver. Staff move the files and record the final batch
   decision themselves. Direct connections and regulatory submission datasets are outside
   this release.
 - Study closeout applies to the laboratory records in this application. The sponsor's trial

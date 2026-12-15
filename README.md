@@ -17,10 +17,10 @@ a sponsor file?
 
 | Task | What the application records |
 | --- | --- |
-| Set up a study | Staff assignments and site codes, published protocol versions, visit windows and one test per expected container. An amendment leaves scheduled visits linked to their original version. |
+| Set up a study | Staff assignments and site codes, published protocol versions, visit windows and one or more requested tests per expected container. An amendment leaves scheduled visits linked to their original version. |
 | Coordinate with investigator sites | Coded participant visits, dispatch manifests with optional collection time, missing items and site replies to queries. Site users see only the sites their grant covers. |
 | Reconcile receipt | Expected, declared and received containers side by side, barcode history, holds, discrepancy owners, custody and child aliquots. |
-| Review results | Exact decimals, short qualitative observations and codes from the published protocol. Preview a CSV of up to 100 first results for one study. A QC hold prevents release. A different account reviews each release. |
+| Review results | Exact decimals, short qualitative observations and codes from the published protocol. Preview a CSV of up to 100 first results for one study. QC holds prevent release. An independent account reviews each release. Eligible requests can be closed with a reason. |
 | Mask selected results | An authorized manager chooses local test codes for a study and grants access to named staff. Staff who already have access to **Results** for the study can still see test status. See [Result masking](docs/workflows.md#mask-selected-study-results). |
 | Deliver to a sponsor | Versioned CSV headings and test codes, frozen batches, file checksums and handoff references. Compare an incoming acknowledgement with the delivered rows and follow up on findings. Record the batch response separately. Reissues link to the previous file. |
 | Try a file exchange | Import first observations with an instrument receipt, download a frozen EDC package and compare the reply. Try both [synthetic file agreements](docs/exchanges.md) locally. |
@@ -162,7 +162,9 @@ email. To retry notices and remove kept typing on time, run
 ([Scheduled jobs](docs/operations.md#scheduled-jobs)). The process and database health endpoints
 are `/health/` and `/ready/`. Back up PostgreSQL and test a restore before storing study records. For the separate, destructive demo reset job, see [Public demonstration](docs/operations.md#public-demonstration).
 
-Before enabling result masking for a study, follow the [upgrade and recovery procedure](docs/operations.md#deploying-result-masking).
+Before using these features, follow the upgrade and recovery procedures for
+[result masking](docs/operations.md#deploying-result-masking) and
+[multi-test containers](docs/operations.md#deploying-multi-test-containers).
 
 ## Documentation
 

@@ -15,8 +15,10 @@ acknowledgement comparisons. The grant applies to the whole file and its related
 history. Authorized downloads keep the exact archived bytes.
 
 Ordinary first-result CSV import in **Results** checks access row by row. It accepts a
-file for unprotected tests in a protected study under the usual entry rules. If any
-resolved row targets a result masked to the importer, the whole file is refused.
+file for unprotected tests in a protected study under the usual entry rules, including an
+unprotected test on a shared barcode. The whole file is refused before value checking if a
+row targets a test masked to the importer or gives an unknown test code for a barcode with
+a test masked to that account.
 See the [masking workflow](workflows.md#mask-selected-study-results).
 
 ## Upload conventions
@@ -36,8 +38,11 @@ the digest even when all field values are identical.
 ## INS1 instrument input
 
 Assigned analysts and laboratory supervisors can upload files in their open studies.
-Administrators can act across studies. Each specimen must be eligible for a first result
-and match the barcode and the test code and unit from its visit's published protocol.
+Administrators can act across studies. Each row must match an eligible container and
+a test request awaiting first entry. Match the barcode and published test code and unit
+exactly. As in ordinary first-result CSV, a barcode can appear once per published test.
+A repeated barcode and test code pair fails the check. An existing result or closure
+blocks first entry for that request.
 Leave the unit empty for qualitative and coded results. Use a decimal point, preserve
 trailing zeros and keep codes such as `007` as text. Use `pass` or `hold` for `qc` and
 give a reason of up to 500 characters for a hold.
@@ -47,14 +52,14 @@ Repeat `INS1`, the selected study code, source `SIM01`, run and attempt on every
 line. Run is a positive integer of up to nine digits, and attempt is a positive integer
 of up to four digits. Use ASCII digits without leading zeros. Start each run at attempt `1`.
 
-The following file assumes the synthetic study `EXCHANGE-01` has two eligible specimens
-with the specified units and tests. The numeric requirement for `EX-101` uses `AU`. The
-coded requirement for `EX-103` allows `007`. Line 2 deliberately gives the wrong unit.
+The following file assumes the synthetic study `EXCHANGE-01` has two requests on
+container `EX-101` awaiting their first results. The numeric test uses `AU` and the
+coded test allows `007`. Line 2 deliberately gives the wrong unit.
 
 ```csv
 profile,study,source,run,attempt,barcode,test_code,unit,value,qc,reason
 INS1,EXCHANGE-01,SIM01,42,1,EX-101,MX1,ALT,6.250,pass,
-INS1,EXCHANGE-01,SIM01,42,1,EX-103,MX3,,007,pass,
+INS1,EXCHANGE-01,SIM01,42,1,EX-101,MX3,,007,pass,
 ```
 
 Open **Results**, then **Instrument files** and **Check instrument file**. Select the
@@ -65,14 +70,19 @@ is `rejected` with `protocol` and line 3 is `withheld`.
 
 | Receipt outcome | Meaning | Next action |
 | --- | --- | --- |
-| `rejected` | The line repeats a barcode (`duplicate`), lacks an eligible specimen (`unavailable`), mismatches the test or unit (`protocol`), or fails the `value`, `qc` or `reason` check. | After a saved rejection, correct the file and submit all rows with the next attempt number. Here, change `ALT` to `AU` and use attempt `2` on both lines. |
+| `rejected` | The line repeats a barcode and test code pair (`duplicate`), lacks an eligible request for first entry (`unavailable`), mismatches the test or unit (`protocol`), or fails the `value`, `qc` or `reason` check. | After a saved rejection, correct the file and submit all rows with the next attempt number. Here, change `ALT` to `AU` and use attempt `2` on both lines. |
 | `withheld` | The line passed, but another line failed. | Include this line in the corrected file. |
 | `accepted` | The confirmed first observation was recorded, including any QC hold. | Use the usual results workflow to resolve holds, obtain independent release and record any later correction with a reason. |
 
+Receipts display **Repeated barcode** for the `duplicate` reason. Earlier versions
+could reject a repeated barcode even when the test codes differed. Check the date and
+original upload before interpreting a saved rejection.
+
 A clean check opens a preview for 15 minutes. Choose **Confirm import** to record the
-whole file. Confirmation checks that the specimens still qualify. If the preview expires
-or eligibility changes before confirmation, no attempt is consumed. Check the file
-again using the same attempt number.
+whole file. Confirmation checks each request again. If the preview expires or eligibility
+changes before confirmation, no attempt is consumed. Check the file again using the same
+attempt number. See [deployment guidance](operations.md#deploying-multi-test-containers)
+for CSV and INS1 previews left open during the multi-test upgrade.
 
 **Download receipt** returns `source,run,attempt,sha256,line,status,reason_code`. Only
 rejected lines have a reason code. The retry key is the study, source, run and attempt.
@@ -85,6 +95,26 @@ Verify every row of the replacement against the archived input. The application 
 original values for rejected or withheld lines. If attempt `9999` is rejected, retain
 the source evidence and use a fresh run number at attempt `1` with all corrected and
 withheld rows.
+
+## Sponsor rows for shared barcodes
+
+The sponsor CSV and the CSV inside EDC1 carry one row per included release. A barcode
+can appear on several rows with distinct mapped test codes, including across deliveries.
+Use the study and site context in the agreed mapping. Within a batch, distinguish
+observations by the barcode and mapped test code, with a distinct release ID for each row.
+Use that release ID and the delivered transfer for acknowledgement and EDC replies.
+
+The first handoff for a request is `NEW`. When a batch is rejected, sending the same
+release again is `REISSUE`. Sending a later release is `CORRECTION` if that request
+has a prior handoff. Use the previous transfer and release ID carried in the row to
+match the earlier delivery, even when the sponsor test mapping has changed. The
+default columns are `PRIOR_BATCH` and `PRIOR_RELEASE`. A pending correction affects
+only its test request and blocks any unsent preparation containing the earlier release.
+A void preparation creates no delivery history.
+
+Closure without a result stays in the laboratory's request history. It produces no
+observation or sponsor row. Agree with the sponsor on repeated barcodes, use of the
+prior release references for replacements, and a separate way to report absence.
 
 ## EDC1 package and reply
 
