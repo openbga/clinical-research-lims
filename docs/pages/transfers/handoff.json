@@ -5,7 +5,7 @@
   ],
   "title": "Record handoff",
   "purpose": "Confirm an external delivery of a prepared sponsor file.",
-  "summary": "Record the delivery reference immediately after you have handed this exact file to the sponsor through the agreed channel. This form does not transmit the file.",
+  "summary": "After delivering the exact CSV or EDC package through the agreed channel, record its delivery reference here. Delivery takes place outside the application.",
   "tasks": [
     {
       "title": "Confirm delivery",
@@ -19,7 +19,7 @@
       "title": "Leave delivery unconfirmed",
       "steps": [
         "Choose [[Cancel]] if you have the wrong file or delivery has yet to happen.",
-        "On the transfer page, check the status and file checksum before proceeding."
+        "On the transfer page, check the status and SHA-256 for the format you delivered."
       ]
     }
   ],
@@ -33,7 +33,7 @@
       "title": "Before you confirm",
       "paragraphs": [
         "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
-        "Check the file name, study code and sponsor against the external delivery. The file must still be prepared and all included releases must remain eligible.",
+        "Match the CSV or EDC package name, study code and sponsor to the external delivery. The prepared transfer must still have eligible releases, and its frozen CSV must pass the integrity check in either format.",
         "If the file is blocked and delivery has already taken place, keep the reference. A supervisor can choose Record prior delivery on the blocked file and record the actual time and reason."
       ]
     },
@@ -74,6 +74,7 @@
     "transfers/tests/test_changed_deliveries.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "transfers/layout.py"
   ]
 }

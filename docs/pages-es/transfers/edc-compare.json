@@ -1,0 +1,89 @@
+{
+  "title": "Comparar acuse de recibo EDC",
+  "purpose": "Compare el acuse de recibo EDC del patrocinador con un paquete entregado.",
+  "summary": "Compruebe la respuesta del patrocinador con el paquete EDC exacto que se entregó. Haga el seguimiento de liberaciones ausentes, duplicadas, desconocidas o rechazadas.",
+  "tasks": [
+    {
+      "title": "Comprobar un acuse de recibo EDC",
+      "steps": [
+        "Compruebe el número de transferencia, el estudio y el patrocinador en el registro de la entrega.",
+        "Seleccione un archivo en [[CSV del acuse de recibo EDC]].",
+        "Seleccione [[Comparar acuse de recibo EDC]] y consulte las incidencias."
+      ]
+    },
+    {
+      "title": "Investigar un error de archivo",
+      "steps": [
+        "Compruebe la línea indicada en el acuse original. Cuente el encabezado como línea 1.",
+        "Compruebe que la suma del acuse coincida con el SHA-256 de todo el archivo .edc.",
+        "Si necesita un acuse corregido, pida al patrocinador que le asigne un número nuevo y seleccione ese archivo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Conserve el acuse original según el acuerdo de transferencia. Se descartan el archivo cargado, su nombre y los ID de liberación desconocidos.",
+    "Si carga un archivo idéntico, se abre la comparación original. Se rechaza un archivo distinto con el mismo número de acuse para esta transferencia.",
+    "Un reenvío puede repetir los ID de liberación. Cada acuse indica la transferencia y la suma de verificación de su propia entrega.",
+    "Un acuse nuevo deja abiertas las incidencias anteriores. Registre por separado la decisión del patrocinador para todo el archivo."
+  ],
+  "sections": [
+    {
+      "title": "Comparar con el archivo entregado",
+      "items": [
+        {
+          "label": "Transferencia, estudio y patrocinador",
+          "description": "Compruebe el nombre del archivo .edc, el estudio y el patrocinador. La comparación requiere una entrega registrada, incluida una entrega anterior verificada, y un paquete EDC verificable. Puede comparar tras una respuesta final o una corrección posterior mientras el estudio esté abierto."
+        },
+        {
+          "label": "CSV del acuse de recibo EDC",
+          "description": "Seleccione un solo archivo .csv de hasta 128 KiB. Use UTF-8, con una marca de orden de bytes inicial opcional. Empiece con el encabezado exacto profile,transfer,receipt,package_sha256,release,status e incluya de 1 a 500 líneas de datos de seis campos cada una. Omita líneas en blanco, espacios alrededor de los valores, datos de participantes y resultados."
+        }
+      ],
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias."
+      ]
+    },
+    {
+      "title": "Columnas del CSV",
+      "items": [
+        {
+          "label": "profile",
+          "description": "Repita EDC1 en cada línea."
+        },
+        {
+          "label": "transfer",
+          "description": "Repita el número exacto de transferencia en cada línea, por ejemplo TR-000123. Omita la extensión .edc."
+        },
+        {
+          "label": "receipt",
+          "description": "Repita el mismo número positivo en cada línea. Use de 1 a 9 dígitos sin cero inicial. El número identifica un acuse dentro de esta transferencia."
+        },
+        {
+          "label": "package_sha256",
+          "description": "Repita la suma SHA-256 en minúsculas de todo el archivo .edc, incluidos el encabezado EDC1 y el CSV que contiene. Use el SHA-256 del paquete EDC que figura en la transferencia."
+        },
+        {
+          "label": "release",
+          "description": "Use el identificador de liberación del archivo entregado. Introduzca de 1 a 19 dígitos, empezando por un dígito del 1 al 9. El identificador se conserva aunque la especificación use otro encabezado."
+        },
+        {
+          "label": "status",
+          "description": "Use accepted o rejected en minúsculas. Incluya una línea por liberación del archivo entregado."
+        }
+      ]
+    },
+    {
+      "title": "Acciones",
+      "items": [
+        {
+          "label": "Comparar acuse de recibo EDC",
+          "description": "Un error de formato, un paquete que no coincide o un conflicto de número impide guardar. Un archivo nuevo válido registra el número de acuse, la suma de los bytes cargados, la cuenta, la hora, los recuentos y las incidencias. Revise las liberaciones ausentes, repetidas, desconocidas o rechazadas. El bloqueo del estudio impide comparar, incluso si se repite la carga. Consulte las comparaciones registradas en la transferencia."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la transferencia sin guardar una comparación."
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     {
       "title": "Auffälligkeit untersuchen",
       "steps": [
-        "Gleichen Sie die [[SHA-256-Prüfsumme]] mit der ursprünglichen Empfangsbestätigung ab.",
+        "Gleichen Sie die [[SHA-256-Prüfsumme]] mit der ursprünglichen Antwort ab. Prüfen Sie bei einer EDC-Antwort auch die [[EDC-Bestätigungsnummer]].",
         "Folgen Sie unter [[Auffälligkeiten]] einem Link in der Spalte [[Festgeschriebene Freigabe]], um die fixierte Zeile zu prüfen.",
         "Prüfen Sie die Antwort anhand der Spalten [[Zeilen mit Annahme]] und [[Zeilen mit Ablehnung]]. Die Kopfzeile zählt als Zeile 1.",
         "Nutzen Sie die Hinweise unter [[Klärung]], um die einzelnen Punkte mit dem Sponsor zu klären."
@@ -46,8 +46,12 @@
           "description": "Öffnet die gelieferte Datei und den Verlauf. Der Status neben dem Link ergibt sich aus der Übergabe und der abschließenden Antwort des Sponsors. Vergleiche und Prüfungen haben darauf keinen Einfluss."
         },
         {
+          "label": "EDC-Bestätigungsnummer",
+          "description": "Wird bei einem EDC-Vergleich angezeigt. Die Nummer des Sponsors bezeichnet die Empfangsbestätigung für diesen Transfer. Die ACK-Nummer kennzeichnet den gespeicherten Vergleich in der Anwendung."
+        },
+        {
           "label": "SHA-256-Prüfsumme",
-          "description": "Prüfsumme der exakten Bytes der Empfangsbestätigung einschließlich der Zeilenenden. Bewahren Sie das Original außerhalb der Anwendung gemäß Ihrer Transfervereinbarung auf."
+          "description": "Prüfsumme der hochgeladenen Antwort einschließlich Zeilenenden. Bei EDC-Antworten bezieht sie sich auf die CSV-Datei der Empfangsbestätigung. Bewahren Sie das Original gemäß der Transfervereinbarung außerhalb der Anwendung auf."
         },
         {
           "label": "Datenzeilen",

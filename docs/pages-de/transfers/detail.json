@@ -7,7 +7,7 @@
       "title": "Vorbereitete Datei liefern",
       "steps": [
         "Prüfen Sie Transfernummer, Studie und Sponsor. Sehen Sie unter [[Fixierte Ergebnisse]] und [[Dateispezifikation]] nach.",
-        "Wählen Sie [[CSV herunterladen]]. Gleichen Sie die gespeicherte Datei mit der [[SHA-256-Prüfsumme]] ab. Verwenden Sie dazu Ihr gewohntes Prüfwerkzeug.",
+        "Wählen Sie unter [[Transferdatei]] je nach Vereinbarung [[CSV herunterladen]] oder [[EDC-Paket herunterladen]]. Prüfen Sie die SHA-256-Prüfsumme.",
         "Liefern Sie exakt diese Kopie über den vereinbarten Kanal.",
         "Wählen Sie [[Übergabe dokumentieren]] und geben Sie die Lieferreferenz ein."
       ]
@@ -16,7 +16,7 @@
       "title": "Antwort prüfen und Entscheidung dokumentieren",
       "steps": [
         "Gleichen Sie die Transfernummer mit der Antwort des Sponsors ab.",
-        "Wählen Sie für eine CSV-Datei mit Antworten zu einzelnen Zeilen [[Empfangsbestätigung vergleichen]].",
+        "Wählen Sie für eine normale CSV-Datei [[Empfangsbestätigung vergleichen]], für eine EDC-Antwort [[EDC-Empfangsbestätigung vergleichen]].",
         "Öffnen Sie unter [[Empfangsbestätigungen]] einen Vergleich, um Auffälligkeiten zu untersuchen und die Prüfung zu dokumentieren.",
         "Wählen Sie bei [[Antwort ausstehend]] die Aktion [[Antwort dokumentieren]], sobald der Sponsor die Entscheidung für die gesamte Datei bestätigt hat."
       ]
@@ -45,10 +45,10 @@
   ],
   "good_to_know": [
     "Ein Download verändert den Transferstatus nicht. Liefern Sie die Datei außerhalb der Anwendung.",
-    "[[Archiv-CSV herunterladen]] ruft die Datei in der damals vorbereiteten Fassung ab. Sie kann frühere Freigaben enthalten.",
+    "[[Archiv-CSV herunterladen]] und [[Archiviertes EDC-Paket herunterladen]] liefern die ursprünglichen Bytes. Die Datei kann frühere Freigaben enthalten.",
     "[[Historische Ergebnisse]] weist auf mindestens eine geänderte oder zurückgehaltene Freigabe hin. Die ursprüngliche Datei bleibt zum Abgleich verfügbar.",
     "[[Antwort dokumentieren]] gilt für die gesamte Datei. Klären Sie uneinheitliche Antworten zuerst mit dem Sponsor.",
-    "Ein Vergleich prüft die in dieser Datei gelieferten Freigaben. Auch eine vollständige Antwort kann Ablehnungen enthalten."
+    "Bei [[Datei nicht verfügbar]] ist eine Integritätsprüfung fehlgeschlagen. Prüfen Sie den Verlauf und informieren Sie die Laboraufsicht, bevor Sie eine Kopie verwenden."
   ],
   "sections": [
     {
@@ -74,8 +74,24 @@
           "description": "Das Konto, das die Datei vorbereitet hat."
         },
         {
-          "label": "SHA-256-Prüfsumme",
-          "description": "Prüfsumme der exakten Bytes der UTF-8-CSV-Datei einschließlich Überschriften, in Anführungszeichen gesetzter Felder und Zeilenenden. Weicht die Prüfsumme ab, wird der Download verweigert."
+          "label": "EDC-Paket",
+          "description": "Wenn verfügbar, besteht der Paketname aus Transfernummer und .edc. Auf eine EDC1-Kopfzeile mit Transfernummer, Spezifikationsversion, Zeilenzahl und CSV-Prüfsumme folgt die exakte festgeschriebene CSV-Datei. Das Paket unterstützt 1 bis 100 festgeschriebene Zeilen und bis zu 1 MiB."
+        },
+        {
+          "label": "SHA-256-Prüfsumme der CSV-Datei",
+          "description": "Prüfsumme der exakten UTF-8-Bytes der CSV-Datei, einschließlich Spaltenüberschriften, Anführungszeichen und Zeilenenden."
+        },
+        {
+          "label": "SHA-256-Prüfsumme des EDC-Pakets",
+          "description": "Prüfsumme der gesamten .edc-Datei einschließlich EDC1-Kopfzeile. Jede Zeile der Empfangsbestätigung muss diese Prüfsumme wiederholen."
+        },
+        {
+          "label": "CSV herunterladen / EDC-Paket herunterladen",
+          "description": "Laden Sie vor der Lieferung in diesem Bereich das vereinbarte Format herunter. Der Transfer muss vorbereitet und übergabefähig sein und zu einer offenen Studie gehören. Erfüllt die Datei nur die CSV-Anforderungen, steht nur der CSV-Download bereit. Downloads werden protokolliert. Die Lieferung erfolgt außerhalb der Anwendung."
+        },
+        {
+          "label": "Archiv-CSV herunterladen / Archiviertes EDC-Paket herunterladen",
+          "description": "Rufen Sie das geprüfte Archiv eines zugestellten Transfers im gewählten Format ab, auch nach Korrektur, Ablehnung, erneutem Versand oder Studiensperre. Bei einer Sperre können Sie das Archiv und den Verlauf einsehen."
         },
         {
           "label": "Spätere Transfers",
@@ -88,7 +104,7 @@
       "items": [
         {
           "label": "Vorbereitet",
-          "description": "Die Datei ist für die Lieferung gespeichert. „CSV herunterladen“ ruft die Datei ab. „Übergabe dokumentieren“ öffnet das Formular zur Bestätigung der externen Lieferung. „Transfer annullieren“ schließt eine ungesendete Datei und erfordert einen Grund."
+          "description": "Die Datei ist für die Lieferung gespeichert. Übergabe dokumentieren bestätigt die externe Lieferung im vereinbarten Format. Transfer annullieren schließt eine noch nicht versandte Datei ab und erfordert einen Grund."
         },
         {
           "label": "Nicht senden",
@@ -107,8 +123,8 @@
           "description": "Lesen Sie den Grund im Verlauf. Öffnen Sie die Studie und prüfen Sie die Zeilen und die erforderlichen Änderungen, bevor Sie eine Ersatzdatei vorbereiten. Eine neuere freigegebene Revision hat Vorrang vor einer erneuten Übermittlung derselben Freigabe."
         },
         {
-          "label": "Archiv-CSV herunterladen",
-          "description": "Ruft die gespeicherte Kopie einer übergebenen Datei zum Vergleich ab. Der Download wird protokolliert und wirkt sich nicht auf den Status aus. Bei „Studie gesperrt“ können Sie verfügbare Archivdateien weiterhin herunterladen und den Transfer- und Vergleichsverlauf einsehen. Die Sperre verhindert neue Übergaben, Antworten und Vergleiche."
+          "label": "Datei nicht verfügbar",
+          "description": "Falls die erneut erzeugte CSV-Datei die Sicherheits- oder Prüfsummenkontrolle nicht besteht, sind Download und reguläre Übergabe gesperrt. Berechtigte Mitarbeitende können die gespeicherten Zeilen und den Verlauf weiterhin einsehen."
         },
         {
           "label": "Historische Ergebnisse",
@@ -129,7 +145,11 @@
       "items": [
         {
           "label": "Empfangsbestätigung vergleichen",
-          "description": "Nach einer dokumentierten Übergabe, auch bei einer nachträglich belegten Lieferung, können Sie die CSV-Datei des Sponsors mit den fixierten Freigabe-IDs des Transfers abgleichen. Das gilt auch nach einer abschließenden Antwort. Der Vergleich wirkt sich weder auf die gelieferte Datei noch auf die Entscheidung oder die Möglichkeit einer erneuten Übermittlung aus."
+          "description": "Vergleichen Sie nach dokumentierter Lieferung die gewöhnliche dreispaltige CSV-Datei des Sponsors mit den festgeschriebenen Freigabe-IDs dieses Transfers. Bei offener Studie ist dies auch nach der endgültigen Antwort möglich."
+        },
+        {
+          "label": "EDC-Empfangsbestätigung vergleichen",
+          "description": "Vergleichen Sie nach dokumentierter Lieferung die EDC-Empfangsbestätigung des Sponsors mit den festgeschriebenen Freigaben und der Prüfsumme des gesamten Pakets. Dafür sind eine offene Studie und ein prüfbares EDC-Paket erforderlich. Bei beiden Vergleichsarten richten sich Entscheidung und erneuter Versand nach der getrennten Antwort für die gesamte Datei."
         },
         {
           "label": "Zu prüfende Empfangsbestätigungen",
@@ -137,7 +157,7 @@
         },
         {
           "label": "Vergleich",
-          "description": "Wählen Sie die ACK-Nummer, um die Übersicht, die Auffälligkeiten der Zeilen und den Prüfverlauf zu lesen. Wiederholte Uploads derselben Datei mit identischen Bytes erscheinen nur einmal. Pro Seite erscheinen bis zu 20 Vergleiche, die neuesten zuerst."
+          "description": "Wählen Sie die ACK-Nummer aus, um Anzahlen, Auffälligkeiten und Prüfverlauf einzusehen. Bei EDC-Antworten steht unter dem Link die Bestätigungsnummer des Sponsors. Jeder Vergleich erscheint einmal, der neueste zuerst, mit 20 pro Seite."
         },
         {
           "label": "Status",
@@ -185,7 +205,7 @@
         },
         {
           "label": "Lieferung",
-          "description": "„Neu“ kennzeichnet die erste Lieferung. „Erneute Übermittlung“ sendet dieselbe Freigabe erneut, nachdem die Ablehnung der gesamten gelieferten Datei durch den Sponsor erfasst wurde. Eine abgelehnte Zeile in der CSV-Empfangsbestätigung allein reicht für eine erneute Übermittlung nicht aus. „Korrektur“ liefert ein revidiertes Ergebnis. Der Link öffnet die entsprechende Zeile der vorherigen Datei. Darunter stehen die frühere Freigabe-ID und Revision. Eine annullierte Datei zählt nicht als Lieferung."
+          "description": "„Neu“ kennzeichnet die erste Lieferung. „Erneute Übermittlung“ sendet dieselbe Freigabe erneut, nachdem die Ablehnung der gesamten gelieferten Datei durch den Sponsor erfasst wurde. Die Ablehnung einer Zeile in einer Empfangsbestätigung, auch im EDC-Format, ändert daran nichts. „Korrektur“ liefert ein revidiertes Ergebnis. Der Link öffnet die entsprechende Zeile der vorherigen Datei. Darunter stehen die frühere Freigabe-ID und Revision. Eine annullierte Datei zählt nicht als Lieferung."
         },
         {
           "label": "Freigabe geändert",

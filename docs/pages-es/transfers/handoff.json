@@ -1,7 +1,7 @@
 {
   "title": "Registrar entrega",
   "purpose": "Confirme la entrega externa de un archivo preparado para el patrocinador.",
-  "summary": "Registre la referencia en cuanto entregue este mismo archivo al patrocinador por el canal acordado. El formulario solo registra la entrega.",
+  "summary": "Tras entregar el CSV o el paquete EDC exacto por el canal acordado, registre aquí la referencia de entrega. La entrega se realiza fuera de la aplicación.",
   "tasks": [
     {
       "title": "Confirmar la entrega",
@@ -15,7 +15,7 @@
       "title": "Dejar la entrega sin confirmar",
       "steps": [
         "Seleccione [[Cancelar]] si el archivo no corresponde a la entrega o aún no lo ha entregado.",
-        "Compruebe el estado y la suma de verificación del archivo en la página de la transferencia antes de proceder."
+        "En la página de transferencia, compruebe el estado y el SHA-256 del formato entregado."
       ]
     }
   ],
@@ -29,7 +29,7 @@
       "title": "Antes de confirmar",
       "paragraphs": [
         "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias.",
-        "Compruebe que el nombre del archivo, el código del estudio y el patrocinador coincidan con los de la entrega externa. El archivo debe seguir en estado Preparado y todas sus liberaciones deben seguir siendo aptas.",
+        "Compruebe el nombre del CSV o del paquete EDC, el código del estudio y el patrocinador en el registro de la entrega. La transferencia preparada debe seguir teniendo liberaciones aptas y el CSV guardado debe superar la comprobación de integridad en ambos formatos.",
         "Si el archivo está bloqueado y ya se entregó, conserve la referencia. Un supervisor puede seleccionar Registrar entrega anterior en el archivo bloqueado e indicar la fecha y hora reales y el motivo."
       ]
     },

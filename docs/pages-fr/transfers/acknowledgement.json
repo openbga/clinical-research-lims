@@ -6,7 +6,7 @@
     {
       "title": "Examiner un écart",
       "steps": [
-        "Vérifiez que la [[Somme de contrôle SHA-256]] correspond à celle de l’accusé de réception d’origine.",
+        "Comparez la [[Somme de contrôle SHA-256]] à la réponse d’origine. Pour un accusé EDC, vérifiez aussi le [[Numéro d’accusé de réception EDC]].",
         "Sous [[Écarts]], suivez un lien dans [[Libération figée]] pour consulter la ligne enregistrée.",
         "Consultez les [[Lignes d’acceptation]] et les [[Lignes de rejet]] pour contrôler la réponse. L’en-tête compte comme ligne 1.",
         "Utilisez la colonne [[Suivi]] pour clarifier chaque écart avec le promoteur."
@@ -46,8 +46,12 @@
           "description": "Ouvre le fichier livré et son historique. Le statut à côté du lien reflète la remise et la décision finale du promoteur. La comparaison ou la vérification de l’accusé de réception est indépendante de ce statut."
         },
         {
+          "label": "Numéro d’accusé de réception EDC",
+          "description": "Affiché pour une comparaison EDC. Le numéro du promoteur identifie l’accusé de ce transfert. Le numéro ACK identifie la comparaison enregistrée dans l’application."
+        },
+        {
           "label": "Somme de contrôle SHA-256",
-          "description": "Empreinte des octets exacts de l’accusé de réception, fins de ligne comprises. Conservez l’original en dehors de l’application selon votre accord de transfert."
+          "description": "Somme de contrôle des octets importés, y compris les fins de ligne. Pour un accusé EDC, elle porte sur le CSV de l’accusé. Conservez l’original en dehors de l’application selon votre accord de transfert."
         },
         {
           "label": "Lignes de données",

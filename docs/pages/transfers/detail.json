@@ -11,7 +11,7 @@
       "title": "Deliver a prepared file",
       "steps": [
         "Confirm the transfer number, study and sponsor. Check [[Frozen results]] and [[File specification]].",
-        "Choose [[Download CSV]]. Compare the saved file with [[SHA-256 checksum]] using your usual file verification tool.",
+        "In [[Transfer file]], choose [[Download CSV]] or [[Download EDC package]] according to your agreement. Check the file against its SHA-256.",
         "Deliver the exact copy through the agreed channel.",
         "Choose [[Record handoff]] and enter the delivery reference."
       ]
@@ -20,7 +20,7 @@
       "title": "Check a reply and record the decision",
       "steps": [
         "Match the transfer number to the sponsor’s reply.",
-        "For a row-by-row CSV, choose [[Compare acknowledgement]].",
+        "Choose [[Compare acknowledgement]] for an ordinary CSV or [[Compare EDC receipt]] for an EDC reply.",
         "Open a comparison in [[Acknowledgements]] to investigate findings and record a review.",
         "While [[Awaiting response]], choose [[Record response]] when the sponsor confirms a decision for the whole file."
       ]
@@ -49,10 +49,10 @@
   ],
   "good_to_know": [
     "Downloading leaves the file in its current state. No file is transmitted by this application.",
-    "[[Download archive CSV]] retrieves the saved file as it was at preparation. It can contain earlier releases.",
+    "[[Download archive CSV]] and [[Download archived EDC package]] retrieve the original bytes. The file can contain earlier releases.",
     "[[Historical results]] warns that at least one saved release has changed or is on hold. The original file remains available for comparison.",
     "[[Record response]] applies to the whole file. Resolve any mixed reply with the sponsor first.",
-    "A comparison checks the releases delivered in this file. Even a complete reply can include rejections."
+    "If you see [[File unavailable]], the file failed an integrity check. Consult the saved history and alert your supervisor before relying on a copy."
   ],
   "sections": [
     {
@@ -78,8 +78,24 @@
           "description": "The account that prepared the file."
         },
         {
-          "label": "SHA-256 checksum",
-          "description": "The digest of the exact UTF-8 CSV bytes, including headings, quoted fields and line endings. A download is refused if the checksum differs."
+          "label": "EDC package",
+          "description": "When available, the package has the transfer number and .edc extension. It contains an EDC1 line with the transfer number, specification version, row count and CSV digest, followed by the exact frozen CSV. The package supports 1 to 100 frozen rows and up to 1 MiB."
+        },
+        {
+          "label": "CSV SHA-256",
+          "description": "Digest of the exact UTF-8 CSV bytes, including column headings, quoted fields and line endings."
+        },
+        {
+          "label": "EDC package SHA-256",
+          "description": "Digest of the whole .edc file, including the EDC1 line. Each receipt row must repeat this checksum."
+        },
+        {
+          "label": "Download CSV / Download EDC package",
+          "description": "Retrieve the agreed format from this panel before delivery. The transfer must be prepared, eligible for handoff and in an open study. If the file meets only the CSV requirements, only the CSV can be downloaded. Downloads are logged, and delivery takes place outside the application."
+        },
+        {
+          "label": "Download archive CSV / Download archived EDC package",
+          "description": "Retrieve a verified archive of a delivered transfer in the chosen format, even after correction, rejection, reissue or study lock. A study lock allows archive and history reads only."
         },
         {
           "label": "Later transfers",
@@ -92,7 +108,7 @@
       "items": [
         {
           "label": "Prepared",
-          "description": "The file is saved for delivery. Download CSV retrieves the file. Record handoff opens the form to confirm external delivery. Void transfer closes an unsent file and requires a reason."
+          "description": "The file is saved for delivery. Record handoff confirms external delivery in either agreed format. Void transfer closes an unsent file and requires a reason."
         },
         {
           "label": "Do not send",
@@ -111,8 +127,8 @@
           "description": "Read the reason in History. Open the study to check the rows and any necessary changes before preparing a replacement. A newer approved revision takes precedence over a reissue."
         },
         {
-          "label": "Download archive CSV",
-          "description": "Retrieve the saved copy of a handed-off file for comparison. Downloads are logged and leave the state unchanged. When Study locked appears you can still download eligible archives and read the transfer and comparison history. You cannot add handoffs, responses or comparisons."
+          "label": "File unavailable",
+          "description": "If the recreated CSV fails its safety or checksum check, downloads and ordinary handoff are refused. Saved rows and history remain visible to authorized staff."
         },
         {
           "label": "Historical results",
@@ -133,7 +149,11 @@
       "items": [
         {
           "label": "Compare acknowledgement",
-          "description": "After handoff, including a verified prior delivery, compare a sponsor CSV against this transfer’s frozen release IDs. This remains available after a final response. A comparison leaves the delivered file, decision and eligibility for reissue unchanged."
+          "description": "Compare the ordinary three-column sponsor CSV against this transfer’s frozen release IDs after a recorded delivery. This action remains available after a final response in an open study."
+        },
+        {
+          "label": "Compare EDC receipt",
+          "description": "Compare the sponsor’s EDC receipt against this transfer’s frozen releases and full package checksum after a recorded delivery. Requires an open study and a verifiable EDC package. Either kind of comparison leaves the sponsor’s decision and reissue eligibility to the separate whole-file response."
         },
         {
           "label": "Acknowledgements to review",
@@ -141,7 +161,7 @@
         },
         {
           "label": "Comparison",
-          "description": "Select the ACK number to inspect the summary, row findings and review history. Each distinct file appears once, newest first, 20 per page."
+          "description": "Select the ACK number to inspect counts, findings and review history. For EDC replies the sponsor’s receipt number appears below the link. Each distinct comparison appears once, newest first, 20 per page."
         },
         {
           "label": "Status",
@@ -189,7 +209,7 @@
         },
         {
           "label": "Delivery",
-          "description": "New marks a first delivery. Reissue resends the same release after the sponsor’s rejection of the whole delivered file is recorded. A rejected row in an acknowledgement CSV does not make a release eligible for reissue. Correction sends a revised result. A link opens the previous file at the corresponding row. The earlier release ID and revision sit below it. A voided file does not count as a delivery."
+          "description": "New marks a first delivery. Reissue resends the same release after the sponsor’s rejection of the whole file is recorded. A rejection in a row acknowledgement, including an EDC receipt, leaves that eligibility unchanged. Correction sends a revised result. A link opens the previous file at the corresponding row. The earlier release ID and revision sit below it. A voided file does not count as a delivery."
         },
         {
           "label": "Release changed",

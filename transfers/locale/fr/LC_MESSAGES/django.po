@@ -955,3 +955,79 @@ msgstr "Cet accusé de réception ne présente aucun écart en attente."
 
 msgid "Review recorded. The transfer is unchanged."
 msgstr "La vérification a été consignée. Le transfert reste inchangé."
+
+msgid "EDC receipt CSV"
+msgstr "CSV de l’accusé de réception EDC"
+
+#. Keep the profile EDC1 and the CSV values accepted and rejected literal.
+#, python-brace-format
+msgid "Use UTF-8 and 1 to {max_rows} data rows in up to 128 KiB. Repeat EDC1, the transfer ID, the receipt number and the full package SHA-256 on each line. Use one line per frozen release ID with accepted or rejected. Leave out participant details and results."
+msgstr "Utilisez l’UTF-8 et incluez de 1 à {max_rows} lignes de données, dans la limite de 128 Kio. Répétez EDC1, l’identifiant du transfert, le numéro d’accusé de réception et la somme SHA-256 du paquet complet sur chaque ligne. Prévoyez une ligne par identifiant de libération figée, avec accepted ou rejected. Omettez les informations sur les participants et les résultats."
+
+msgid "An EDC package needs 1 to 100 frozen rows."
+msgstr "Un paquet EDC doit contenir de 1 à 100 lignes figées."
+
+msgid "The EDC package exceeds 1 MiB."
+msgstr "Le paquet EDC dépasse 1 Mio."
+
+msgid "Use the EDC receipt header shown on the form."
+msgstr "Utilisez l’en-tête d’accusé de réception EDC affiché dans le formulaire."
+
+#, python-format
+msgid "Line %(line)s needs six fields on a single line."
+msgstr "La ligne %(line)s doit contenir six champs sur une seule ligne."
+
+#. Keep the profile EDC1 literal.
+#, python-format
+msgid "Use EDC1 on line %(line)s."
+msgstr "Utilisez EDC1 à la ligne %(line)s."
+
+#, python-format
+msgid "Check the receipt number on line %(line)s. Use the same 1 to 9 digits on every line, without a leading zero."
+msgstr "Vérifiez le numéro d’accusé de réception à la ligne %(line)s. Utilisez le même numéro de 1 à 9 chiffres sur chaque ligne, sans zéro initial."
+
+#, python-format
+msgid "The checksum on line %(line)s must match the full EDC package."
+msgstr "La somme de contrôle à la ligne %(line)s doit correspondre à celle du paquet EDC complet."
+
+msgid "This receipt number already identifies a different file. Ask the sponsor for a new number for a corrected receipt."
+msgstr "Ce numéro d’accusé de réception identifie déjà un autre fichier. Demandez au promoteur un nouveau numéro pour l’accusé corrigé."
+
+msgid "EDC receipt number"
+msgstr "Numéro d’accusé de réception EDC"
+
+msgid "Compare EDC receipt"
+msgstr "Comparer l’accusé de réception EDC"
+
+msgid "File unavailable"
+msgstr "Fichier indisponible"
+
+msgid "Download archived EDC package"
+msgstr "Télécharger le paquet EDC archivé"
+
+msgid "Download EDC package"
+msgstr "Télécharger le paquet EDC"
+
+msgid "EDC package"
+msgstr "Paquet EDC"
+
+msgid "CSV SHA-256"
+msgstr "SHA-256 du CSV"
+
+msgid "EDC package SHA-256"
+msgstr "SHA-256 du paquet EDC"
+
+msgid "The EDC1 package adds a header to the same CSV. Use the format agreed with the sponsor."
+msgstr "Le paquet EDC1 ajoute un en-tête au même CSV. Utilisez le format convenu avec le promoteur."
+
+#, python-format
+msgid "EDC receipt %(receipt)s"
+msgstr "Accusé de réception EDC %(receipt)s"
+
+#, python-format
+msgid "<strong>%(batch)s.csv</strong> or <strong>%(batch)s.edc</strong>"
+msgstr "<strong>%(batch)s.csv</strong> ou <strong>%(batch)s.edc</strong>"
+
+#, python-format
+msgid "Use the header <strong class=\"text-break\">%(header)s</strong>. Keep the original receipt under your transfer agreement. A corrected receipt needs a new number."
+msgstr "Utilisez l’en-tête <strong class=\"text-break\">%(header)s</strong>. Conservez l’accusé d’origine selon votre accord de transfert. Un accusé corrigé doit porter un nouveau numéro."

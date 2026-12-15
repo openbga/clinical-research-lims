@@ -10,7 +10,7 @@
     {
       "title": "Investigate a finding",
       "steps": [
-        "Match [[SHA-256 checksum]] to the original acknowledgement.",
+        "Match [[SHA-256 checksum]] to the original reply. For an EDC reply, also check the [[EDC receipt number]].",
         "Under [[Findings]], follow a [[Frozen release]] link to check the saved row.",
         "Use [[Accepted lines]] and [[Rejected lines]] to check the reply. The header counts as line 1.",
         "Use [[Follow-up]] to clarify each issue with the sponsor."
@@ -50,8 +50,12 @@
           "description": "Open the delivered file and history. The state beside the link reflects handoff and the final sponsor response. Comparing or reviewing a reply never changes this state."
         },
         {
+          "label": "EDC receipt number",
+          "description": "Shown for an EDC comparison. The sponsor’s number identifies the receipt for this transfer. The ACK number identifies the saved comparison in the application."
+        },
+        {
           "label": "SHA-256 checksum",
-          "description": "Digest of the exact acknowledgement bytes, including line endings. Keep the original externally under your transfer agreement."
+          "description": "Digest of the uploaded reply bytes, including line endings. This covers the receipt CSV for EDC replies. Keep the original externally under your transfer agreement."
         },
         {
           "label": "Data lines",

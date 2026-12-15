@@ -7,7 +7,7 @@
       "title": "Entregar un archivo preparado",
       "steps": [
         "Confirme el número de transferencia, el estudio y el patrocinador. Compruebe [[Resultados congelados]] y [[Especificación del archivo]].",
-        "Seleccione [[Descargar CSV]]. Compruebe el archivo guardado con la [[Suma de verificación SHA-256]] mediante su herramienta habitual de verificación de archivos.",
+        "En [[Archivo de transferencia]], elija [[Descargar CSV]] o [[Descargar paquete EDC]] según el acuerdo. Verifique el SHA-256 del archivo.",
         "Entregue la copia exacta por el canal acordado.",
         "Seleccione [[Registrar entrega]] e introduzca la referencia de entrega."
       ]
@@ -16,7 +16,7 @@
       "title": "Comprobar un acuse y registrar la decisión",
       "steps": [
         "Compruebe que el número de transferencia coincida con el de la respuesta del patrocinador.",
-        "Para comprobar un CSV con respuestas por fila, seleccione [[Comparar acuse de recibo]].",
+        "Elija [[Comparar acuse de recibo]] para un CSV convencional o [[Comparar acuse de recibo EDC]] para un acuse EDC.",
         "Abra una comparación en [[Acuses de recibo]] para investigar las incidencias y registrar la revisión.",
         "Mientras siga [[Pendiente de respuesta]], seleccione [[Registrar respuesta]] cuando el patrocinador confirme una decisión para todo el archivo."
       ]
@@ -45,10 +45,10 @@
   ],
   "good_to_know": [
     "La descarga conserva el estado actual del archivo. La entrega se realiza fuera de la aplicación.",
-    "[[Descargar CSV archivado]] recupera el archivo tal como se preparó. Puede contener liberaciones anteriores.",
+    "[[Descargar CSV archivado]] y [[Descargar paquete EDC archivado]] recuperan los bytes originales. El archivo puede contener liberaciones anteriores.",
     "[[Resultados históricos]] advierte que al menos una liberación guardada cambió o está retenida. El archivo original sigue disponible para comparar.",
     "[[Registrar respuesta]] se aplica a todo el archivo. Si recibió respuestas distintas, aclárelas primero con el patrocinador.",
-    "La comparación comprueba las liberaciones entregadas en este archivo. Un acuse que cubra todas las liberaciones puede contener rechazos."
+    "Si aparece [[Archivo no disponible]], el archivo no pasó una comprobación de integridad. Consulte el historial y avise al supervisor antes de usar una copia."
   ],
   "sections": [
     {
@@ -74,8 +74,24 @@
           "description": "La cuenta que preparó el archivo."
         },
         {
-          "label": "Suma de verificación SHA-256",
-          "description": "Corresponde a los bytes exactos del CSV en UTF-8, incluidos los encabezados, los campos entre comillas y los finales de línea. Si la suma de verificación no coincide, se rechaza la descarga."
+          "label": "Paquete EDC",
+          "description": "Cuando está disponible, el paquete tiene el número de transferencia y la extensión .edc. Contiene una línea EDC1 con el número de transferencia, la versión de la especificación, el número de filas y la suma del CSV, seguida del CSV exacto que se guardó. Admite de 1 a 100 filas guardadas y hasta 1 MiB."
+        },
+        {
+          "label": "SHA-256 del CSV",
+          "description": "Suma de verificación de los bytes exactos del CSV en UTF-8, incluidos los encabezados de columna, los campos entre comillas y los finales de línea."
+        },
+        {
+          "label": "SHA-256 del paquete EDC",
+          "description": "Suma de verificación de todo el archivo .edc, incluida la línea EDC1. Cada fila del acuse debe repetir esta suma."
+        },
+        {
+          "label": "Descargar CSV / Descargar paquete EDC",
+          "description": "Descargue el formato acordado en este panel antes de la entrega. La transferencia debe estar preparada, ser apta para la entrega y pertenecer a un estudio abierto. Si el archivo solo cumple los requisitos del CSV, solo se puede descargar ese formato. Las descargas se registran y la entrega se realiza fuera de la aplicación."
+        },
+        {
+          "label": "Descargar CSV archivado / Descargar paquete EDC archivado",
+          "description": "Recupere el archivo verificado de una transferencia entregada en el formato elegido, incluso tras una corrección, un rechazo, un reenvío o el bloqueo del estudio. Tras el bloqueo, solo se pueden consultar el archivo y el historial."
         },
         {
           "label": "Transferencias posteriores",
@@ -88,7 +104,7 @@
       "items": [
         {
           "label": "Preparado",
-          "description": "El archivo está guardado para su entrega. Descargar CSV recupera el archivo. Registrar entrega abre el formulario para confirmar una entrega externa. Anular transferencia cierra un archivo que aún no se ha enviado y exige un motivo."
+          "description": "El archivo queda guardado para la entrega. Registrar entrega confirma la entrega externa en cualquiera de los formatos acordados. Anular transferencia cierra un archivo aún sin enviar y requiere un motivo."
         },
         {
           "label": "No enviar",
@@ -107,8 +123,8 @@
           "description": "Consulte el motivo en Historial. Abra el estudio para comprobar las filas y los cambios necesarios antes de preparar un reemplazo. Una revisión aprobada más reciente tiene prioridad sobre un reenvío."
         },
         {
-          "label": "Descargar CSV archivado",
-          "description": "Recupera la copia guardada de un archivo entregado para compararla. La descarga queda registrada y conserva el estado. Si el estudio está bloqueado, puede descargar los archivos archivados que estén disponibles y consultar el historial de transferencias y comparaciones. El bloqueo impide añadir entregas, respuestas o comparaciones."
+          "label": "Archivo no disponible",
+          "description": "Si el CSV reconstruido no supera la comprobación de seguridad o de suma de verificación, se impiden las descargas y el registro de entrega habitual. El personal autorizado puede consultar las filas guardadas y el historial."
         },
         {
           "label": "Resultados históricos",
@@ -129,7 +145,11 @@
       "items": [
         {
           "label": "Comparar acuse de recibo",
-          "description": "Después de registrar una entrega, incluida una entrega anterior verificada, compare un CSV del patrocinador con los identificadores de liberación del archivo entregado. La opción sigue disponible después de registrar la respuesta final. La comparación conserva el archivo y la decisión registrados y no cambia qué liberaciones pueden reenviarse."
+          "description": "Compare el CSV convencional de tres columnas del patrocinador con los ID de liberación de esta transferencia después de registrar la entrega. La acción sigue disponible tras la respuesta final mientras el estudio esté abierto."
+        },
+        {
+          "label": "Comparar acuse de recibo EDC",
+          "description": "Compare el acuse EDC del patrocinador con las liberaciones guardadas y la suma del paquete completo después de registrar la entrega. Requiere un estudio abierto y un paquete EDC verificable. Para ambos tipos de comparación, la decisión y la posibilidad de reenvío dependen de la respuesta separada para todo el archivo."
         },
         {
           "label": "Acuses de recibo por revisar",
@@ -137,7 +157,7 @@
         },
         {
           "label": "Comparación",
-          "description": "Seleccione el número ACK para consultar el resumen, las incidencias por fila y el historial de revisión. Cada archivo distinto aparece una vez. Se muestran 20 por página, del más reciente al más antiguo."
+          "description": "Seleccione el número ACK para consultar los recuentos, las incidencias y el historial de revisión. En los acuses EDC, el número asignado por el patrocinador aparece debajo del enlace. Cada comparación aparece una vez, de más reciente a más antigua, 20 por página."
         },
         {
           "label": "Estado",
@@ -185,7 +205,7 @@
         },
         {
           "label": "Entrega",
-          "description": "Nueva indica la primera entrega. Reenvío indica que se vuelve a enviar la misma liberación tras registrar el rechazo del patrocinador para todo el archivo entregado. Un rechazo por fila en el CSV del acuse de recibo no habilita por sí solo el reenvío. Corrección envía un resultado revisado. El enlace abre el archivo anterior en la fila correspondiente. Debajo se muestran el identificador de liberación y la revisión anteriores. Un archivo anulado no cuenta como entrega."
+          "description": "Nueva indica la primera entrega. Reenvío indica que se vuelve a enviar la misma liberación tras registrar el rechazo del patrocinador para todo el archivo entregado. Un rechazo por fila en un acuse de recibo, incluido un acuse EDC, no cambia esta condición. Corrección envía un resultado revisado. El enlace abre el archivo anterior en la fila correspondiente. Debajo se muestran el identificador de liberación y la revisión anteriores. Un archivo anulado no cuenta como entrega."
         },
         {
           "label": "Liberación modificada",

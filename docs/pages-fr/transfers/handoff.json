@@ -1,7 +1,7 @@
 {
   "title": "Consigner la remise",
   "purpose": "Confirmez la livraison externe d’un fichier préparé pour le promoteur.",
-  "summary": "Consignez la référence dès que vous avez remis ce fichier précis au promoteur par le canal convenu. La livraison se fait en dehors de ce formulaire.",
+  "summary": "Après avoir livré le CSV ou le paquet EDC exact par le canal convenu, consignez ici la référence de livraison. La livraison s’effectue hors de l’application.",
   "tasks": [
     {
       "title": "Confirmer la livraison",
@@ -15,7 +15,7 @@
       "title": "Quitter sans confirmer la livraison",
       "steps": [
         "Sélectionnez [[Annuler]] si le fichier est incorrect ou si la livraison reste à faire.",
-        "Sur la page du transfert, vérifiez le statut et la somme de contrôle du fichier avant de poursuivre."
+        "Sur la page du transfert, vérifiez le statut et la somme SHA-256 du format livré."
       ]
     }
   ],
@@ -29,7 +29,7 @@
       "title": "Avant de confirmer",
       "paragraphs": [
         "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts.",
-        "Vérifiez le nom du fichier, le code de l’étude et le promoteur dans le justificatif de livraison externe. Le fichier doit être au statut Préparé et toutes ses libérations doivent rester admissibles.",
+        "Comparez le nom du CSV ou du paquet EDC, le code de l’étude et le promoteur au registre de livraison. Les libérations du transfert préparé doivent toujours être admissibles. Quel que soit le format, le CSV figé doit réussir le contrôle d’intégrité.",
         "Si le fichier est bloqué alors que la livraison a déjà eu lieu, gardez la référence. Un responsable de la supervision du laboratoire peut utiliser Consigner une livraison antérieure sur le fichier bloqué pour indiquer la date et l’heure réelles ainsi que le motif."
       ]
     },

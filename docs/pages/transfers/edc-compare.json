@@ -1,0 +1,110 @@
+{
+  "id": "transfers-edc-compare",
+  "routes": [
+    "transfer-edc-compare"
+  ],
+  "title": "Compare EDC receipt",
+  "purpose": "Compare the sponsor’s EDC receipt with one delivered package.",
+  "summary": "Check the sponsor’s reply against the exact EDC package delivered for this transfer. Follow up on missing, repeated, unknown or rejected releases.",
+  "tasks": [
+    {
+      "title": "Check an EDC receipt",
+      "steps": [
+        "Check the transfer number, study and sponsor against your delivery record.",
+        "Choose one file in [[EDC receipt CSV]].",
+        "Select [[Compare EDC receipt]] and check the findings."
+      ]
+    },
+    {
+      "title": "Investigate a file error",
+      "steps": [
+        "Check the indicated line in the original receipt, counting the header as line 1.",
+        "Match the checksum in the receipt to the SHA-256 of the whole .edc file.",
+        "If you need a corrected receipt, ask the sponsor for one with a new number and choose that file."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Keep the original receipt under your transfer agreement. The uploaded file, its name and unknown release IDs are discarded.",
+    "An identical upload opens the original comparison. A different file with the same receipt number for this transfer is refused.",
+    "A reissue can use the same release IDs. Each receipt names the transfer and checksum for its own delivery.",
+    "A new receipt leaves earlier findings open. Record the sponsor’s decision for the whole file separately."
+  ],
+  "sections": [
+    {
+      "title": "Compare against the delivered file",
+      "items": [
+        {
+          "label": "Transfer, study and sponsor",
+          "description": "Check the .edc file name, study and sponsor. Comparison requires a recorded delivery, including a verified prior delivery, and a verifiable EDC package. A final response or a later correction still allows comparison while the study is open."
+        },
+        {
+          "label": "EDC receipt CSV",
+          "description": "Select one .csv file of at most 128 KiB. Use UTF-8, optionally with an initial byte order mark. Start with the exact header profile,transfer,receipt,package_sha256,release,status and include 1 to 500 data lines of six fields each. Leave out blank lines, spaces around values, participant details and results."
+        }
+      ],
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+      ]
+    },
+    {
+      "title": "CSV columns",
+      "items": [
+        {
+          "label": "profile",
+          "description": "Repeat EDC1 on every line."
+        },
+        {
+          "label": "transfer",
+          "description": "Repeat the exact transfer number on every line, for example TR-000123. Leave out the .edc extension."
+        },
+        {
+          "label": "receipt",
+          "description": "Repeat the same positive number on every line. Use 1 to 9 digits with no leading zero. The number identifies one receipt within this transfer."
+        },
+        {
+          "label": "package_sha256",
+          "description": "Repeat the lowercase SHA-256 digest of the entire .edc file, including its EDC1 header and the CSV it contains. Use the EDC package SHA-256 shown on the transfer."
+        },
+        {
+          "label": "release",
+          "description": "Use the frozen Release ID from the delivered file. Enter 1 to 19 digits, starting with 1 to 9. The ID stays the same if your specification uses a different heading."
+        },
+        {
+          "label": "status",
+          "description": "Use accepted or rejected in lowercase. Supply one line per frozen release."
+        }
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Compare EDC receipt",
+          "description": "A format, package or receipt-number conflict prevents saving. A new valid file records the receipt number, checksum of the uploaded bytes, account, time, counts and findings. Missing, repeated, unknown and rejected releases require review. A study lock prevents new comparisons, including retries. View existing comparisons on the transfer."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the transfer without saving a comparison."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/forms.py",
+    "transfers/permissions.py",
+    "transfers/services.py",
+    "transfers/acknowledgements.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/tests/test_acknowledgements.py",
+    "transfers/templates/transfers/form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/grouped_fields.html",
+    "studies/locking.py",
+    "transfers/layout.py",
+    "transfers/tests/test_edc_languages.py"
+  ]
+}

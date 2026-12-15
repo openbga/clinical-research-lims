@@ -7,7 +7,7 @@
       "title": "Livrer un fichier préparé",
       "steps": [
         "Vérifiez le numéro du transfert, l’étude et le promoteur. Contrôlez les [[Résultats figés]] et la [[Spécification du fichier]].",
-        "Sélectionnez [[Télécharger le CSV]]. Vérifiez la [[Somme de contrôle SHA-256]] du fichier téléchargé avec votre outil de contrôle habituel.",
+        "Dans [[Fichier de transfert]], choisissez [[Télécharger le CSV]] ou [[Télécharger le paquet EDC]] selon l’accord. Vérifiez la somme SHA-256 du fichier.",
         "Livrez la copie exacte par le canal convenu.",
         "Sélectionnez [[Consigner la remise]] et saisissez la référence de livraison."
       ]
@@ -16,7 +16,7 @@
       "title": "Contrôler une réponse et consigner la décision",
       "steps": [
         "Vérifiez que le numéro du transfert correspond à la réponse du promoteur.",
-        "Pour un CSV de réponses par ligne, sélectionnez [[Comparer l’accusé de réception]].",
+        "Choisissez [[Comparer l’accusé de réception]] pour un CSV standard ou [[Comparer l’accusé de réception EDC]] pour un accusé EDC.",
         "Ouvrez une comparaison dans [[Accusés de réception]] pour examiner les écarts et consigner leur vérification.",
         "Au statut [[En attente de réponse]], sélectionnez [[Consigner la réponse]] lorsque le promoteur confirme une décision pour l’ensemble du fichier."
       ]
@@ -45,10 +45,10 @@
   ],
   "good_to_know": [
     "Le téléchargement récupère une copie. Vous livrez le fichier par le canal convenu en dehors de l’application.",
-    "[[Télécharger le CSV archivé]] récupère le fichier tel qu’il a été préparé. Il peut contenir des libérations antérieures.",
+    "[[Télécharger le CSV archivé]] et [[Télécharger le paquet EDC archivé]] restituent les octets d’origine. Le fichier peut contenir des libérations antérieures.",
     "[[Résultats historiques]] signale qu’au moins une libération enregistrée a changé ou est suspendue. Le fichier d’origine reste disponible pour comparaison.",
     "[[Consigner la réponse]] s’applique à l’ensemble du fichier. Clarifiez d’abord avec le promoteur toute réponse divergente.",
-    "La comparaison vérifie les libérations livrées dans ce fichier. Même une réponse complète peut contenir des rejets."
+    "Si [[Fichier indisponible]] s’affiche, le contrôle d’intégrité a échoué. Consultez l’historique et prévenez la personne qui supervise le laboratoire avant d’utiliser une copie."
   ],
   "sections": [
     {
@@ -74,8 +74,24 @@
           "description": "Compte qui a préparé le fichier."
         },
         {
-          "label": "Somme de contrôle SHA-256",
-          "description": "Empreinte des octets exacts du CSV en UTF-8, y compris les en-têtes, les champs entre guillemets et les fins de ligne. Le téléchargement est refusé si la somme de contrôle diffère."
+          "label": "Paquet EDC",
+          "description": "Lorsqu’il est disponible, le paquet porte le numéro du transfert et l’extension .edc. Il contient une ligne EDC1 avec le numéro du transfert, la version de la spécification, le nombre de lignes et la somme de contrôle du CSV, suivie du CSV figé à l’identique. Le paquet accepte de 1 à 100 lignes figées et jusqu’à 1 Mio."
+        },
+        {
+          "label": "SHA-256 du CSV",
+          "description": "Somme de contrôle des octets exacts du CSV en UTF-8, y compris les en-têtes de colonne, les champs entre guillemets et les fins de ligne."
+        },
+        {
+          "label": "SHA-256 du paquet EDC",
+          "description": "Somme de contrôle du fichier .edc complet, y compris la ligne EDC1. Chaque ligne de l’accusé doit répéter cette somme."
+        },
+        {
+          "label": "Télécharger le CSV / Télécharger le paquet EDC",
+          "description": "Téléchargez le format convenu dans ce panneau avant la livraison. Le transfert doit être préparé, admissible à la remise et rattaché à une étude ouverte. Si le fichier satisfait uniquement aux exigences CSV, seul ce format peut être téléchargé. Les téléchargements sont journalisés et la livraison s’effectue hors de l’application."
+        },
+        {
+          "label": "Télécharger le CSV archivé / Télécharger le paquet EDC archivé",
+          "description": "Récupérez l’archive vérifiée d’un transfert livré dans le format choisi, même après une correction, un rejet, un renvoi ou le verrouillage de l’étude. Une fois l’étude verrouillée, l’archive et l’historique restent consultables."
         },
         {
           "label": "Transferts ultérieurs",
@@ -88,7 +104,7 @@
       "items": [
         {
           "label": "Préparé",
-          "description": "Le fichier est enregistré en vue de la livraison. Télécharger le CSV en récupère une copie. Consigner la remise ouvre le formulaire de confirmation de la livraison externe. Annuler le transfert clôt un fichier non envoyé et exige un motif."
+          "description": "Le fichier est enregistré pour la livraison. Consigner la remise confirme la livraison externe dans le format convenu. Annuler le transfert clôt un fichier non envoyé et exige un motif."
         },
         {
           "label": "Ne pas envoyer",
@@ -107,8 +123,8 @@
           "description": "Consultez le motif dans Historique. Ouvrez l’étude, vérifiez les lignes et apportez les modifications nécessaires avant de préparer un remplacement. Une révision plus récente approuvée prime sur la réémission."
         },
         {
-          "label": "Télécharger le CSV archivé",
-          "description": "Récupère la copie enregistrée d’un fichier remis aux fins de comparaison. Les téléchargements sont consignés et indépendants du statut. Quand Étude verrouillée s’affiche, les archives admissibles restent téléchargeables et l’historique des transferts et des comparaisons reste consultable. Les nouvelles remises, réponses et comparaisons sont bloquées."
+          "label": "Fichier indisponible",
+          "description": "Si le CSV reconstitué échoue au contrôle de sécurité ou de somme de contrôle, les téléchargements et la remise ordinaire sont refusés. Le personnel autorisé peut consulter les lignes enregistrées et l’historique."
         },
         {
           "label": "Résultats historiques",
@@ -129,7 +145,11 @@
       "items": [
         {
           "label": "Comparer l’accusé de réception",
-          "description": "Après la remise, y compris une livraison antérieure vérifiée, comparez un CSV du promoteur aux identifiants de libération figés de ce transfert. L’action reste disponible après une réponse finale. La comparaison est indépendante du fichier livré, de la décision finale et de la possibilité de réémettre les libérations."
+          "description": "Après avoir consigné la livraison, comparez le CSV standard à trois colonnes du promoteur aux identifiants des libérations figées de ce transfert. Cette action reste possible après la réponse finale tant que l’étude est ouverte."
+        },
+        {
+          "label": "Comparer l’accusé de réception EDC",
+          "description": "Après avoir consigné la livraison, comparez l’accusé EDC du promoteur aux libérations figées et à la somme de contrôle du paquet complet. L’étude doit être ouverte et le paquet EDC vérifiable. Pour les deux types de comparaison, la décision et la possibilité de renvoi dépendent de la réponse distincte pour l’ensemble du fichier."
         },
         {
           "label": "Accusés de réception à vérifier",
@@ -137,7 +157,7 @@
         },
         {
           "label": "Comparaison",
-          "description": "Sélectionnez le numéro ACK pour consulter le résumé, les écarts par ligne et l’historique de vérification. Chaque fichier distinct apparaît une seule fois, du plus récent au plus ancien, à raison de 20 par page."
+          "description": "Sélectionnez le numéro ACK pour consulter les décomptes, les écarts et l’historique de vérification. Pour les accusés EDC, le numéro du promoteur apparaît sous le lien. Chaque comparaison apparaît une fois, de la plus récente à la plus ancienne, à raison de 20 par page."
         },
         {
           "label": "Statut",
@@ -185,7 +205,7 @@
         },
         {
           "label": "Livraison",
-          "description": "Nouvelle (NEW) indique la première livraison. Réémission (REISSUE) renvoie la même libération après le rejet de son fichier. Correction (CORRECTION) transmet un résultat révisé. Le lien ouvre le fichier précédent à la ligne correspondante. L’identifiant de libération et la révision précédents figurent en dessous. Seuls les fichiers remis comptent comme livraisons."
+          "description": "Nouvelle (NEW) indique la première livraison. Réémission (REISSUE) renvoie la même libération après enregistrement du rejet de l’ensemble du fichier. Le rejet d’une ligne dans un accusé, y compris au format EDC, ne rend pas une libération admissible à la réémission. Correction (CORRECTION) transmet un résultat révisé. Le lien ouvre le fichier précédent à la ligne correspondante. L’identifiant de libération et la révision précédents figurent en dessous. Seuls les fichiers remis comptent comme livraisons."
         },
         {
           "label": "Libération modifiée",

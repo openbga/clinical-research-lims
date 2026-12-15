@@ -1,0 +1,89 @@
+{
+  "title": "Comparer l’accusé de réception EDC",
+  "purpose": "Comparez l’accusé de réception EDC du promoteur à un paquet livré.",
+  "summary": "Vérifiez la réponse du promoteur à partir du paquet EDC exact qui a été livré. Traitez les libérations manquantes, répétées, inconnues ou rejetées.",
+  "tasks": [
+    {
+      "title": "Contrôler un accusé de réception EDC",
+      "steps": [
+        "Vérifiez le numéro du transfert, l’étude et le promoteur dans le registre de livraison.",
+        "Sélectionnez un fichier dans [[CSV de l’accusé de réception EDC]].",
+        "Sélectionnez [[Comparer l’accusé de réception EDC]] et examinez les écarts."
+      ]
+    },
+    {
+      "title": "Examiner une erreur de fichier",
+      "steps": [
+        "Consultez la ligne indiquée dans l’accusé d’origine. L’en-tête compte comme ligne 1.",
+        "Comparez la somme de contrôle de l’accusé à la somme SHA-256 du fichier .edc complet.",
+        "Si une correction est nécessaire, demandez au promoteur un accusé portant un nouveau numéro, puis sélectionnez ce fichier."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Conservez l’accusé d’origine selon votre accord de transfert. Le fichier importé, son nom et les identifiants de libération inconnus sont écartés.",
+    "Un fichier à l’identique ouvre la comparaison d’origine. Un autre fichier portant le même numéro d’accusé pour ce transfert est refusé.",
+    "Un renvoi peut reprendre les mêmes identifiants de libération. Chaque accusé indique le transfert et la somme de contrôle de sa propre livraison.",
+    "Un nouvel accusé laisse les écarts précédents ouverts. Consignez séparément la décision du promoteur pour l’ensemble du fichier."
+  ],
+  "sections": [
+    {
+      "title": "Comparer au fichier livré",
+      "items": [
+        {
+          "label": "Transfert, étude et promoteur",
+          "description": "Vérifiez le nom du fichier .edc, l’étude et le promoteur. La comparaison exige une livraison consignée, y compris une livraison antérieure vérifiée, et un paquet EDC vérifiable. Une réponse finale ou une correction ultérieure permet toujours la comparaison tant que l’étude est ouverte."
+        },
+        {
+          "label": "CSV de l’accusé de réception EDC",
+          "description": "Sélectionnez un seul fichier .csv de 128 Kio maximum. Utilisez l’UTF-8 avec ou sans marque d’ordre des octets au début. Commencez par l’en-tête exact profile,transfer,receipt,package_sha256,release,status, suivi de 1 à 500 lignes de six champs. Omettez les lignes vides, les espaces autour des valeurs, les informations sur les participants et les résultats."
+        }
+      ],
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts."
+      ]
+    },
+    {
+      "title": "Colonnes CSV",
+      "items": [
+        {
+          "label": "profile",
+          "description": "Répétez EDC1 sur chaque ligne."
+        },
+        {
+          "label": "transfer",
+          "description": "Répétez le numéro exact du transfert sur chaque ligne, par exemple TR-000123. Omettez l’extension .edc."
+        },
+        {
+          "label": "receipt",
+          "description": "Répétez le même nombre positif sur chaque ligne. Utilisez de 1 à 9 chiffres sans zéro initial. Ce numéro identifie un accusé pour ce transfert."
+        },
+        {
+          "label": "package_sha256",
+          "description": "Répétez la somme SHA-256 en minuscules du fichier .edc complet, y compris l’en-tête EDC1 et le CSV qu’il contient. Utilisez la valeur SHA-256 du paquet EDC affichée sur le transfert."
+        },
+        {
+          "label": "release",
+          "description": "Utilisez l’identifiant de libération figé du fichier livré. Saisissez de 1 à 19 chiffres, le premier étant compris entre 1 et 9. L’identifiant reste le même quel que soit l’en-tête de la colonne dans votre spécification."
+        },
+        {
+          "label": "status",
+          "description": "Utilisez accepted ou rejected en minuscules. Prévoyez une ligne par libération figée."
+        }
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Comparer l’accusé de réception EDC",
+          "description": "Une erreur de format, un paquet différent ou un conflit de numéro empêche l’enregistrement. Un nouveau fichier valide enregistre le numéro d’accusé, la somme de contrôle des octets importés, le compte, l’heure, les décomptes et les écarts. Les libérations manquantes, répétées, inconnues ou rejetées doivent être vérifiées. Si l’étude est verrouillée, aucune comparaison ni relance n’est possible. Consultez les comparaisons existantes sur le transfert."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au transfert sans enregistrer la comparaison."
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "title": "Übergabe dokumentieren",
   "purpose": "Bestätigen Sie die externe Lieferung einer vorbereiteten Datei an den Sponsor.",
-  "summary": "Erfassen Sie die Lieferreferenz unmittelbar nachdem Sie genau diese Datei über den vereinbarten Kanal an den Sponsor übermittelt haben. Das Formular dokumentiert die Übergabe.",
+  "summary": "Dokumentieren Sie hier die Lieferreferenz, nachdem Sie die exakte CSV-Datei oder das EDC-Paket über den vereinbarten Kanal zugestellt haben. Die Lieferung erfolgt außerhalb der Anwendung.",
   "tasks": [
     {
       "title": "Lieferung bestätigen",
@@ -15,7 +15,7 @@
       "title": "Formular ohne Lieferbestätigung schließen",
       "steps": [
         "Wählen Sie [[Abbrechen]], wenn Sie die falsche Datei geöffnet haben oder die Lieferung noch aussteht.",
-        "Prüfen Sie auf der Transferseite den Status und die Prüfsumme der Datei, bevor Sie fortfahren."
+        "Prüfen Sie auf der Transferseite den Status und die SHA-256-Prüfsumme des gelieferten Formats."
       ]
     }
   ],
@@ -29,7 +29,7 @@
       "title": "Vor der Bestätigung",
       "paragraphs": [
         "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar.",
-        "Gleichen Sie Dateiname, Studiencode und Sponsor mit dem externen Liefernachweis ab. Die Datei muss noch den Status „Vorbereitet“ haben und alle enthaltenen Freigaben müssen weiterhin übermittlungsfähig sein.",
+        "Gleichen Sie den Namen der CSV-Datei oder des EDC-Pakets, den Studiencode und den Sponsor mit der externen Lieferung ab. Die Freigaben der Vorbereitung müssen weiterhin übermittlungsfähig sein. Für beide Formate muss die festgeschriebene CSV-Datei die Integritätsprüfung bestehen.",
         "Ist die Datei blockiert und bereits zugestellt, bewahren Sie die Referenz auf. Die Laboraufsicht kann bei der blockierten Datei „Frühere Lieferung dokumentieren“ wählen und den tatsächlichen Lieferzeitpunkt und den Grund erfassen."
       ]
     },

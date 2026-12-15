@@ -6,7 +6,7 @@
     {
       "title": "Investigar una incidencia",
       "steps": [
-        "Compruebe que la [[Suma de verificación SHA-256]] coincida con la del acuse original.",
+        "Compruebe que la [[Suma de verificación SHA-256]] coincida con la respuesta original. Si es un acuse EDC, compruebe también el [[Número de acuse de recibo EDC]].",
         "En [[Incidencias]], siga un enlace en [[Liberación del archivo entregado]] para comprobar la fila guardada.",
         "Use [[Líneas de aceptación]] y [[Líneas de rechazo]] para comprobar el acuse. El encabezado cuenta como línea 1.",
         "Consulte [[Seguimiento]] para aclarar cada incidencia con el patrocinador."
@@ -46,8 +46,12 @@
           "description": "Abre el archivo entregado y su historial. El estado junto al enlace indica si se registraron la entrega y la respuesta final del patrocinador. La comparación y su revisión no cambian ese estado."
         },
         {
+          "label": "Número de acuse de recibo EDC",
+          "description": "Aparece en una comparación EDC. El número del patrocinador identifica el acuse de esta transferencia. El número ACK identifica la comparación guardada en la aplicación."
+        },
+        {
           "label": "Suma de verificación SHA-256",
-          "description": "Corresponde a los bytes exactos del acuse de recibo, incluidos los finales de línea. Conserve el original fuera de la aplicación según el acuerdo de transferencia."
+          "description": "Suma de verificación de los bytes de la respuesta cargada, incluidos los finales de línea. En un acuse EDC corresponde al CSV del acuse. Conserve el original fuera de la aplicación según el acuerdo de transferencia."
         },
         {
           "label": "Líneas de datos",
