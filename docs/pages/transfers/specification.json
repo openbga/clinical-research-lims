@@ -107,23 +107,23 @@
         },
         {
           "label": "Release ID",
-          "description": "The revision of this test request’s released result."
+          "description": "The identifier of this released result."
         },
         {
           "label": "Result revision",
-          "description": "The revision of this specimen’s result."
+          "description": "The revision of this test request’s released result."
         },
         {
           "label": "Released at (UTC)",
-          "description": "NEW marks the first handoff for this test request. REISSUE resends the same release after the sponsor rejects the whole delivered file. A rejected acknowledgement row alone gives no reissue. CORRECTION sends a newer release for this request after an earlier handoff."
+          "description": "The time the reviewer released the result, in UTC."
         },
         {
           "label": "Delivery type",
-          "description": "The latest file with a recorded handoff for this same test request, even if the sponsor test code has changed. Blank for a first delivery."
+          "description": "NEW marks the first handoff for this test request. REISSUE resends the same release after the sponsor’s rejection of the whole delivered file is recorded. A rejected row in an acknowledgement CSV alone is insufficient for reissue. CORRECTION sends a newer release for this request after an earlier handoff."
         },
         {
           "label": "Previous transfer",
-          "description": "The latest file sent for this specimen, blank for a first delivery."
+          "description": "The latest file with a recorded handoff for this same test request, even if the sponsor test code has changed. Blank for a first delivery."
         },
         {
           "label": "Previous release ID",
