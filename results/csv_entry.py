@@ -37,6 +37,9 @@ class Target(NamedTuple):
     revision: int
     visit_id: int
     requirement_id: int
+    # Pre-masking previews describe only ordinary studies.
+    protection_id: int = 0
+    grant_id: int = 0
 
 
 HEADER = (",".join(Row._fields) + "\r\n").encode("utf-8")

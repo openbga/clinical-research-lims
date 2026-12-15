@@ -73,7 +73,10 @@
       {% translate "Download CSV template" as download_template %}
       <p>{% blocktranslate %}<a href="{{ template_url }}" download>{{ download_template }}</a> for specimens awaiting entry. Match the barcode and test code exactly.{% endblocktranslate %}</p>
       {% if instrument %}
+        <p>{% translate "Instrument files require access to all protected results in the study." %}</p>
         <p>{% translate "Repeat INS1, the selected study code, SIM01, run and attempt on every line." %} {% translate "Start at attempt 1. For a retry, use the identical file. After a rejection, submit the complete corrected file with the next attempt number." %}</p>
+      {% else %}
+        <p>{% translate "A masked test blocks the entire preview. Include only tests you can access." %}</p>
       {% endif %}
       <p>{% translate "Use the protocol unit for numbers. Leave the unit empty for a short qualitative observation or an exact code, including leading zeros. You can mix formats in one file." %}</p>
       <p>{% blocktranslate with passed="pass" held="hold" qc="qc" %}Enter <code>{{ passed }}</code> or <code>{{ held }}</code> in the <code>{{ qc }}</code> column. Give a reason for each hold. Leave out identifying details and treatment assignments.{% endblocktranslate %}</p>

@@ -1,6 +1,7 @@
 from django import forms
 from django.core.validators import FileExtensionValidator
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.debug import sensitive_variables
 
 from core.forms import StyledForm
 from core.lookups import RemoteSelect
@@ -19,6 +20,13 @@ class WorklistFilter(StudyScopeFilter):
 
 
 class InstrumentFilter(StudyScopeFilter):
+    study = forms.ModelChoiceField(
+        label=_("Study"),
+        queryset=Study.objects.none(),
+        required=False,
+        empty_label=_("All studies"),
+        widget=RemoteSelect("instrument-history-studies"),
+    )
     status = forms.ChoiceField(
         label=_("Status"), choices=[("", _("All statuses")), *ATTEMPT_CHOICES], required=False
     )
@@ -114,15 +122,29 @@ class ImportForm(StyledForm, forms.Form):
         help_text=_("Use UTF-8. Include up to 100 result rows in a file of at most 128 KiB."),
     )
 
-    def __init__(self, *args, studies, **kwargs):
+    def __init__(self, *args, studies, instrument=False, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["study"].queryset = studies
+        field = self.fields["study"]
+        if instrument:
+            field.widget = RemoteSelect("instrument-entry-studies", attrs=field.widget.attrs)
+        field.queryset = studies
 
     def clean_file(self):
         if len(self.files.getlist("file")) != 1:
             raise forms.ValidationError(_("Choose one CSV file at a time."))
+        if "study" not in self.cleaned_data:
+            return None
         return self.cleaned_data["file"].read(csv_entry.MAX_BYTES + 1)
 
 
 class ConfirmImportForm(StyledForm, forms.Form):
     preview = forms.CharField(widget=forms.HiddenInput, max_length=csv_entry.MAX_TOKEN)
+
+
+@sensitive_variables()
+def discard_uploads(request):
+    """The exception reporter lists filenames separately from sensitive POST fields."""
+    for _name, uploads in request.FILES.lists():
+        for upload in uploads:
+            upload.close()
+    request.FILES.clear()

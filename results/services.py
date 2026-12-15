@@ -17,8 +17,10 @@ from django.views.decorators.debug import sensitive_variables
 from accounts.acting import hold_actor
 from accounts.roles import require_role
 from core.audit import record_event
+from core.concurrency import one_reading
 from specimens.selectors import eligible_specimens
 from studies.locking import require_open
+from studies.masking import masking_state, require_result_access, with_masking
 from studies.models import ResultFormat, Visit
 from studies.permissions import lock_study, staff_studies
 from studies.validators import validate_export_text
@@ -85,6 +87,7 @@ def _value(requirement, value):
     }
 
 
+@sensitive_variables()
 def _reason(reason, *, required):
     if not isinstance(reason, str) or "\x00" in reason or len(reason.strip()) > 500:
         raise ValidationError({"reason": _("Enter a reason of at most 500 characters.")})
@@ -93,6 +96,7 @@ def _reason(reason, *, required):
     return reason.strip()
 
 
+@sensitive_variables()
 def _lock(actor, specimen_id, roles, expected_revision):
     actor = hold_actor(actor)
     if actor is None:
@@ -118,6 +122,7 @@ def _lock(actor, specimen_id, roles, expected_revision):
     )
     if specimen is None:
         raise ValidationError(_("This specimen is no longer available for testing."))
+    require_result_access(actor, study_id, specimen.requirement.test_code)
     latest = Result.objects.filter(specimen=specimen).order_by("-revision").first()
     if type(expected_revision) is not int or expected_revision != (
         latest.revision if latest else 0
@@ -174,7 +179,7 @@ def submit_result(*, actor, specimen_id, value, qc, expected_revision, reason=""
 
 
 @sensitive_variables()
-def _first_entries(study_id, rows, *, lock=False):
+def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
     """The caller holds study scope. Each failed line has one stable code, never an input.
 
     The current protocol has one test per barcode. Keep resolution of the test and
@@ -200,7 +205,16 @@ def _first_entries(study_id, rows, *, lock=False):
             .values_list("pk", flat=True)
         )
         candidates = candidates.select_for_update(of=("self",))
-    available = {specimen.barcode: specimen for specimen in candidates}
+    available = {item.barcode: item for item in with_masking(actor, candidates)}
+    # Check every resolved request before validating even the first observation.
+    # The uploaded test code is untrusted and cannot identify the protected test.
+    if any(item.is_masked for item in available.values()):
+        raise PermissionDenied
+    state = masking_state(actor, study_id)
+    if expected is not None and any(
+        [target.protection_id, target.grant_id] != state for target in expected
+    ):
+        raise ValidationError(_("Result masking changed. Check the file and preview again."))
     entries, targets, errors = [], [], []
     seen = set()
     for line, row in enumerate(rows, 2):
@@ -249,7 +263,11 @@ def _first_entries(study_id, rows, *, lock=False):
                 entries.append(observation)
                 targets.append(
                     csv_entry.Target(
-                        specimen.pk, specimen.revision, specimen.visit_id, specimen.requirement_id
+                        specimen.pk,
+                        specimen.revision,
+                        specimen.visit_id,
+                        specimen.requirement_id,
+                        *state,
                     )
                 )
         seen.add(row.barcode)
@@ -268,6 +286,7 @@ def _normalized_rows(rows, entries):
 
 
 @sensitive_variables()
+@one_reading()
 def preview_import(*, actor, study_id, content, as_results=False):
     """Return six-column rows, or the unsaved observations for a format-aware preview."""
     require_role(actor, *ENTRY_ROLES)
@@ -275,7 +294,7 @@ def preview_import(*, actor, study_id, content, as_results=False):
         raise PermissionDenied
     require_open(study_id)
     rows = csv_entry.read_rows(content)
-    entries, targets = _first_entries(study_id, rows)
+    entries, targets = _first_entries(actor, study_id, rows)
     rows = _normalized_rows(rows, entries)
     return (entries if as_results else rows), csv_entry.sign(actor, study_id, rows, targets)
 
@@ -287,7 +306,7 @@ def confirm_import(*, actor, token):
     actor = hold_actor(actor)
     study_id, rows, expected = csv_entry.read_preview(actor, token)
     lock_study(actor, study_id, *ENTRY_ROLES)
-    entries, current = _first_entries(study_id, rows, lock=True)
+    entries, current = _first_entries(actor, study_id, rows, lock=True, expected=expected)
     if expected != current:
         raise ValidationError(
             _("A specimen changed after preview. Check the file and preview again.")
@@ -298,6 +317,7 @@ def confirm_import(*, actor, token):
     return len(entries)
 
 
+@sensitive_variables()
 @transaction.atomic
 def review_result(*, actor, specimen_id, expected_revision, decision, reason=""):
     """Decide only on the current QC-passed observation. A return never overwrites the entry."""

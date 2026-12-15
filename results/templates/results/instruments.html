@@ -7,11 +7,17 @@
     <button type="button" class="btn btn-primary" disabled aria-describedby="check-unavailable">{% translate "Check instrument file" %}</button>
   {% endif %}
 {% endblock %}
-{% block page_intro %}{% if not can_check %}<p class="vr-page-intro" id="check-unavailable">{% translate "Checking a file requires access to an open study." %}</p>{% endif %}{% endblock %}
+{% block page_intro %}
+  {% if can_check %}
+    <p class="vr-page-intro">{% translate "Instrument files require access to all protected results in the study." %}</p>
+  {% else %}
+    <p class="vr-page-intro" id="check-unavailable">{% translate "Checking a file requires access to an open study." %}</p>
+  {% endif %}
+{% endblock %}
 {% block content %}
 {% panel title=_("Instrument files") heading_id="instruments-heading" hidden_title=True table=True %}
   {% grid_toolbar label=_("Filter instrument files") grid="results.instruments" %}
-  {% list_results items=page_obj noun=_("attempts") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No instrument receipts yet") empty_body=_("Rejected files and confirmed imports appear here.") %}
+  {% list_results items=page_obj noun=_("attempts") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=empty_title empty_body=empty_body %}
     {% chosen_query_string as list_query %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" data-vr-grid="results.instruments" data-vr-grid-version="1" aria-labelledby="instruments-heading">

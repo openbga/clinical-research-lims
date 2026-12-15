@@ -18,12 +18,12 @@ from django.views.decorators.debug import sensitive_variables
 from accounts.acting import hold_actor
 from core.audit import record_event
 from studies.locking import advance_activity, require_open
+from studies.masking import require_file_access
 from studies.permissions import lock_study_scope
 
 from . import csv_entry
 from .models import InstrumentAttempt, InstrumentLine, InstrumentStatus, Result
 from .permissions import ENTRY_ROLES
-from .selectors import file_studies
 from .services import FirstEntryErrors, _append, _first_entries, _normalized_rows
 
 PROFILE = "INS1"
@@ -89,8 +89,7 @@ def _read_file(study, content):
 def _lock(actor, study_id):
     study = lock_study_scope(actor, study_id, *ENTRY_ROLES)
     # Use the same whole-file scope as history, even on a retry or for an administrator.
-    if not file_studies(actor).filter(pk=study.pk).exists():
-        raise PermissionDenied
+    require_file_access(actor, study.pk)
     require_open(study.pk)
     return study
 
@@ -177,7 +176,7 @@ def check_file(*, actor, study_id, content) -> Preview | Receipt:
     if prior:
         return prior
     try:
-        entries, targets = _first_entries(study.pk, rows, lock=True)
+        entries, targets = _first_entries(actor, study.pk, rows, lock=True)
     except FirstEntryErrors as exc:
         return _record(actor, study, file, len(rows), errors=exc.codes_by_line)
     token = signing.dumps(
@@ -187,10 +186,7 @@ def check_file(*, actor, study_id, content) -> Preview | Receipt:
 
 
 @sensitive_variables()
-@transaction.atomic
-def confirm_file(*, actor, token) -> Receipt:
-    """A stale preview never becomes a rejection. Replays resolve before eligibility."""
-    actor = hold_actor(actor)
+def _read_preview(actor, token):
     if not isinstance(token, str) or len(token) > csv_entry.MAX_TOKEN:
         raise ValidationError(csv_entry.EXPIRED)
     try:
@@ -199,6 +195,21 @@ def confirm_file(*, actor, token) -> Receipt:
         raise ValidationError(csv_entry.EXPIRED) from None
     if actor is None or user_id != actor.pk:
         raise PermissionDenied
+    return study_id, header, rows, targets
+
+
+@sensitive_variables()
+def preview_study_id(actor, token):
+    """Only the signed study reference for reauthorizing a failed confirmation response."""
+    return _read_preview(actor, token)[0]
+
+
+@sensitive_variables()
+@transaction.atomic
+def confirm_file(*, actor, token) -> Receipt:
+    """A stale preview never becomes a rejection. Replays resolve before eligibility."""
+    actor = hold_actor(actor)
+    study_id, header, rows, targets = _read_preview(actor, token)
     study = _lock(actor, study_id)
     file = File(*header)
     if (file.profile, file.study_code, file.source) != (PROFILE, study.code, SOURCE):
@@ -207,13 +218,14 @@ def confirm_file(*, actor, token) -> Receipt:
     if prior:
         return prior
     rows = [csv_entry.Row(*fields) for fields in rows]
+    expected = [csv_entry.Target(*item) for item in targets]
     try:
-        entries, current = _first_entries(study.pk, rows, lock=True)
+        entries, current = _first_entries(actor, study.pk, rows, lock=True, expected=expected)
     except FirstEntryErrors:
         # The checked rows were valid. Never put individual row errors in a
         # confirmation redirect or issue a new receipt for a concurrent change.
         raise ValidationError(STALE) from None
-    if current != [csv_entry.Target(*item) for item in targets]:
+    if current != expected:
         raise ValidationError(STALE)
     return _record(actor, study, file, len(rows), entries=entries)
 

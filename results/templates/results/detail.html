@@ -17,7 +17,9 @@
 {% block content %}
 {% translate "Returned for correction" context "single result" as returned_label %}
 {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
-{% if specimen.result_state == "returned" %}
+{% if specimen.is_masked %}
+  {% notice tone="info" label=_("Masked") %}{% translate "You can see the status of this test. Ask a study manager for access to protected results." %}{% endnotice %}
+{% elif specimen.result_state == "returned" %}
   {% notice tone="warning" label=returned_label %}{{ latest.review.reason }}{% endnotice %}
 {% elif specimen.result_state == "hold" %}
   {% notice tone="hold" label=_("QC hold") %}{{ latest.reason }}{% endnotice %}
@@ -63,6 +65,7 @@
       </dl>
     {% endpanel %}
   {% endfill %}
+  {% if not specimen.is_masked %}
   {% history_panel events=revisions class="vr-break-anywhere" empty_title=_("No entries yet") %}
     {% for entry in revisions %}
       {% history_item title=entry.history_title|result_history_title at=entry.entered_at actor=entry.entered_by by=_("Entered by") reason=entry.reason %}
@@ -75,5 +78,6 @@
       {% endif %}
     {% endfor %}
   {% endhistory_panel %}
+  {% endif %}
 {% endrecord_layout %}
 {% endblock %}

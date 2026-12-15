@@ -8,6 +8,7 @@ from django.utils.translation import gettext_lazy as _
 from accounts.roles import require_role
 from specimens.selectors import eligible_specimens
 from studies.locking import with_lock_state
+from studies.masking import whole_file_studies, with_masking
 from studies.permissions import staff_studies
 
 from .models import Decision, InstrumentAttempt, Quality, Result
@@ -31,17 +32,23 @@ TONES = {
 }
 
 
-def _specimens(user):
-    return eligible_specimens().filter(visit__participant__study__in=staff_studies(user))
-
-
-def file_studies(user):
-    """Entry roles may read complete files, including historical receipts and checksums."""
-    require_role(user, *ENTRY_ROLES)
-    return staff_studies(user)
+def _specimens(studies):
+    return eligible_specimens().filter(visit__participant__study__in=studies)
 
 
 def entry_studies(user):
+    """The ordinary CSV can target unprotected tests in any assigned open study."""
+    require_role(user, *ENTRY_ROLES)
+    return with_lock_state(staff_studies(user)).filter(locked=False)
+
+
+def file_studies(user):
+    """INS1 receipts, even rejected attempts without test links, need whole-study access."""
+    require_role(user, *ENTRY_ROLES)
+    return whole_file_studies(user, staff_studies(user))
+
+
+def instrument_entry_studies(user):
     return with_lock_state(file_studies(user)).filter(locked=False)
 
 
@@ -52,7 +59,8 @@ def instrument_attempts(user):
 def result_worklist(user):
     """One row per eligible specimen, including specimens with no result yet."""
     require_role(user, *READ_ROLES)
-    return with_result_state(_specimens(user)).select_related(
+    specimens = with_masking(user, _specimens(staff_studies(user)))
+    return with_result_state(specimens).select_related(
         "requirement", "visit__participant__study", "visit__plan"
     )
 
@@ -83,7 +91,7 @@ def released_results(user, study=None):
     Existing transfer records refer directly to the revision they contained.
     """
     require_role(user, *EXPORT_ROLES)
-    specimens = _specimens(user)
+    specimens = _specimens(whole_file_studies(user, staff_studies(user)))
     if study is not None:
         specimens = specimens.filter(visit__participant__study=study)
     return _current_releases(specimens).select_related("review")
