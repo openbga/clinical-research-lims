@@ -124,7 +124,7 @@ class LabCertificate(models.Model):
                 | models.Q(valid_until__isnull=True)
                 | models.Q(valid_until__gte=models.F("valid_from")),
                 name="lab_certificate_valid_range",
-                violation_error_message="Valid until cannot be earlier than Valid from.",
+                violation_error_message=_("Valid until cannot be earlier than Valid from."),
             )
         ]
 
@@ -397,13 +397,13 @@ class Announcement(models.Model):
                 | models.Q(show_to_staff=True)
                 | models.Q(show_to_clients=True),
                 name="announcement_has_audience",
-                violation_error_message="Choose at least one place to show this announcement.",
+                violation_error_message=_("Choose at least one place to show this announcement."),
             ),
             models.CheckConstraint(
                 condition=models.Q(ends_at__isnull=True)
                 | models.Q(ends_at__gt=models.F("starts_at")),
                 name="announcement_ends_after_start",
-                violation_error_message="Show until must be later than Show from.",
+                violation_error_message=_("Show until must be later than Show from."),
             ),
         ]
 

@@ -1,8 +1,10 @@
 import re
+from datetime import date
 from html import unescape
 
 import pytest
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.urls import reverse
 from django.utils import timezone, translation
 
@@ -11,7 +13,7 @@ from clients.models import ClientContact
 from core.forms import StaffChoiceField
 from core.grids import GridRequest, PageSizeForm
 from core.management.commands.seed_demo import ACCOUNTS_ANNOUNCEMENT
-from core.models import Announcement
+from core.models import Announcement, AuditEvent, Lab, LabCertificate
 from core.security_settings import duration_text
 
 RELEASE_NOTE = {
@@ -157,3 +159,107 @@ def test_core_text_uses_each_requests_language(client, staff, client_org, portal
         portal = client.get(reverse("portal:home")).content.decode()
         assert f">{home}</a>" in portal
         assert f">{visits}</a>" in portal
+
+
+@pytest.mark.django_db
+def test_configuration_record_constraints_use_current_locale():
+    now = timezone.now()
+    announcement = Announcement(starts_at=now, ends_at=now)
+    certificate = LabCertificate(valid_from=date(2026, 12, 16), valid_until=date(2026, 12, 15))
+    messages = {
+        "es": (
+            "Elija al menos un lugar donde mostrar el anuncio.",
+            "La fecha de fin debe ser posterior a la de inicio.",
+            "La fecha de fin de validez no puede ser anterior a la de inicio.",
+        ),
+        "de": (
+            "Wählen Sie mindestens einen Ort für die Mitteilung aus.",
+            "Das Anzeigeende muss nach dem Anzeigebeginn liegen.",
+            "Das Ende der Gültigkeit darf nicht vor ihrem Beginn liegen.",
+        ),
+        "fr": (
+            "Choisissez au moins un emplacement pour cette annonce.",
+            "La fin d’affichage doit être postérieure au début d’affichage.",
+            "La date de fin de validité ne peut pas précéder la date de début.",
+        ),
+    }
+    for code, (audience_error, time_error, date_error) in messages.items():
+        with translation.override(code):
+            with pytest.raises(ValidationError) as announcement_errors:
+                announcement.validate_constraints()
+            assert announcement_errors.value.messages == [audience_error, time_error]
+            with pytest.raises(ValidationError) as certificate_errors:
+                certificate.validate_constraints()
+            assert certificate_errors.value.messages == [date_error]
+
+
+@pytest.mark.django_db
+def test_security_dialog_headings_success_and_history_are_localized(client, staff):
+    Lab.objects.create(name="Example Reference Laboratory")
+    client.force_login(staff("example-dialog-admin", "admin"))
+    routes = (
+        ("lab-contact-edit", "security"),
+        ("lab-contact-edit", "privacy"),
+        ("lab-contact-edit", "director"),
+        ("session-limits-edit", "staff"),
+        ("session-limits-edit", "portal"),
+    )
+    languages = {
+        "es": (
+            (
+                "Editar contacto de seguridad",
+                "Editar contacto de privacidad",
+                "Editar dirección del laboratorio",
+                "Editar límites de sesión del personal",
+                "Editar límites de sesión del portal de clientes",
+            ),
+            "Se guardó el contacto: Contacto de seguridad.",
+            "Example Security Office, borrado",
+        ),
+        "de": (
+            (
+                "Sicherheitskontakt bearbeiten",
+                "Datenschutzkontakt bearbeiten",
+                "Laborleitung bearbeiten",
+                "Sitzungsgrenzen für Mitarbeitende bearbeiten",
+                "Sitzungsgrenzen für das Kundenportal bearbeiten",
+            ),
+            "Sicherheitskontakt wurde gespeichert.",
+            "Example Security Office, gelöscht",
+        ),
+        "fr": (
+            (
+                "Modifier le contact de sécurité",
+                "Modifier le contact de confidentialité",
+                "Modifier la direction du laboratoire",
+                "Modifier les limites de session du personnel",
+                "Modifier les limites de session du portail client",
+            ),
+            "Contact enregistré : Contact de sécurité.",
+            "Example Security Office, effacé",
+        ),
+    }
+    for index, (code, (headings, success, cleared)) in enumerate(languages.items()):
+        client.cookies[settings.LANGUAGE_COOKIE_NAME] = code
+        for (route, argument), expected in zip(routes, headings, strict=True):
+            dialog = client.get(reverse(route, args=[argument]), HTTP_X_VR_FORM="1")
+            assert dialog.status_code == 200
+            assert expected in dialog.content.decode()
+
+        url = reverse("lab-contact-edit", args=["security"]) + "?from=security"
+        entered_name = "Example Security Office"
+        reason = "Synthetic history reason."
+        saved = client.post(
+            url,
+            {"name": entered_name, "reason": reason, "expected_revision": index * 2},
+            follow=True,
+        )
+        assert success in saved.content.decode()
+        cleared_response = client.post(
+            url, {"name": "", "reason": reason, "expected_revision": index * 2 + 1}, follow=True
+        )
+        assert cleared in cleared_response.content.decode()
+        history = AuditEvent.objects.filter(action="lab.contact_changed").latest("occurred_at")
+        assert history.reason == reason
+        assert history.before["name"] == entered_name
+        assert history.after["kind"] == "security"
