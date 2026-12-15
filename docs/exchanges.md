@@ -1,0 +1,157 @@
+# Instrument and EDC file exchanges
+
+INS1 and EDC1 are file agreements for a synthetic study. INS1 brings first observations
+from a simulated instrument into **Results**. EDC1 packages a frozen sponsor CSV for an
+electronic data capture (EDC) test receiver. Staff move the files and record the handoff
+and final sponsor response in **Sponsor transfers**.
+
+## Upload conventions
+
+| Rule | INS1 input | EDC1 reply |
+| --- | --- | --- |
+| File | UTF-8 CSV, up to 128 KiB, optional initial byte order mark | Same |
+| Data lines | 1–100 | 1–500 |
+| CSV syntax | Commas, double quotes to enclose fields, doubled quotes for a literal quote | Same |
+| Record layout | Exact header and column order. One physical line per record. No blank lines or NUL characters. | Same |
+
+Line 1 is the header. Use the wire values as written, including letter case, in every
+interface language. SHA-256 digests are 64 lowercase hexadecimal characters. Hash the
+exact bytes, including any byte order mark and line endings. A change to either changes
+the digest even when all field values are identical.
+
+## INS1 instrument input
+
+Assigned analysts and laboratory supervisors can upload files in their open studies.
+Administrators can act across studies. Each specimen must be eligible for a first result
+and match the barcode and the test code and unit from its visit's published protocol.
+Leave the unit empty for qualitative and coded results. Use a decimal point, preserve
+trailing zeros and keep codes such as `007` as text. Use `pass` or `hold` for `qc` and
+give a reason of up to 500 characters for a hold.
+The normal [result format rules](workflows.md#enter-results-in-the-published-format) apply.
+
+Repeat `INS1`, the selected study code, source `SIM01`, run and attempt on every data
+line. Run is a positive integer of up to nine digits, and attempt is a positive integer
+of up to four digits. Use ASCII digits without leading zeros. Start each run at attempt `1`.
+
+The following file assumes the synthetic study `EXCHANGE-01` has two eligible specimens
+with the specified units and tests. The numeric requirement for `EX-101` uses `AU`. The
+coded requirement for `EX-103` allows `007`. Line 2 deliberately gives the wrong unit.
+
+```csv
+profile,study,source,run,attempt,barcode,test_code,unit,value,qc,reason
+INS1,EXCHANGE-01,SIM01,42,1,EX-101,MX1,ALT,6.250,pass,
+INS1,EXCHANGE-01,SIM01,42,1,EX-103,MX3,,007,pass,
+```
+
+Open **Results**, then **Instrument files** and **Check instrument file**. Select the
+study and CSV, then **Check file**. A malformed file or inconsistent study, source,
+run or attempt creates no receipt. With a valid envelope, a failing result row saves a
+receipt for a rejected attempt and records zero observations. In this example line 2
+is `rejected` with `protocol` and line 3 is `withheld`.
+
+| Receipt outcome | Meaning | Next action |
+| --- | --- | --- |
+| `rejected` | The line repeats a barcode (`duplicate`), lacks an eligible specimen (`unavailable`), mismatches the test or unit (`protocol`), or fails the `value`, `qc` or `reason` check. | After a saved rejection, correct the file and submit all rows with the next attempt number. Here, change `ALT` to `AU` and use attempt `2` on both lines. |
+| `withheld` | The line passed, but another line failed. | Include this line in the corrected file. |
+| `accepted` | The confirmed first observation was recorded, including any QC hold. | Use the usual results workflow to resolve holds, obtain independent release and record any later correction with a reason. |
+
+A clean check opens a preview for 15 minutes. Choose **Confirm import** to record the
+whole file. Confirmation checks that the specimens still qualify. If the preview expires
+or eligibility changes before confirmation, no attempt is consumed. Check the file
+again using the same attempt number.
+
+**Download receipt** returns `source,run,attempt,sha256,line,status,reason_code`. Only
+rejected lines have a reason code. The retry key is the study, source, run and attempt.
+Resubmit the exact attempt `1` bytes to find its original rejection, even after attempt
+`2` succeeds. Changed bytes with the same key conflict. A confirmed run cannot take a
+new attempt. If the response to a confirmation is lost, upload the original file again
+to retrieve its outcome without entering the observations twice.
+
+Verify every row of the replacement against the archived input. The application has no
+original values for rejected or withheld lines. If attempt `9999` is rejected, retain
+the source evidence and use a fresh run number at attempt `1` with all corrected and
+withheld rows.
+
+## EDC1 package and reply
+
+Assigned data managers and laboratory supervisors can prepare batches in their open studies.
+Administrators can act across studies. Prepare independently released results under the
+study's sponsor mapping. Open the batch in **Sponsor transfers** and select **Download EDC package**.
+After sending the package through the agreed channel, choose **Record handoff**. To simulate
+delivery manually, keep the file local and record the handoff with an invented reference.
+Use **Download archived EDC package** for the same package after handoff. Obsolete,
+unsent preparations require a new preparation. A void batch cannot be sent.
+
+The `.edc` file is at most 1 MiB and contains 1–100 frozen result rows. Its first line
+is ASCII, with five comma-separated fields and a CRLF line ending. The exact frozen
+UTF-8 sponsor CSV, including its header, starts immediately afterward.
+
+```text
+EDC1,<transfer>,<spec_version>,<row_count>,<csv_sha256>
+```
+
+Use the transfer identifier as displayed, for example `TR-000042`. The specification
+version and row count are unpadded integers. The row count excludes the CSV header.
+The first line's `csv_sha256` covers just the CSV. The reply's `package_sha256` covers
+the entire `.edc` file, including the first line and its CRLF.
+
+Under **Compare EDC receipt**, upload a CSV with this exact layout. For a manual exercise,
+replace `PACKAGE_SHA256` with **EDC package SHA-256** from the batch's **Transfer file** panel.
+Use the actual transfer and frozen release IDs from your synthetic batch. `RELEASE` is
+the default heading for release IDs in the frozen CSV. The reply header stays fixed across
+mappings.
+
+```csv
+profile,transfer,receipt,package_sha256,release,status
+EDC1,TR-000042,1,PACKAGE_SHA256,821,accepted
+EDC1,TR-000042,1,PACKAGE_SHA256,822,rejected
+```
+
+Repeat the profile, transfer, receipt number and package digest on every row. Use a
+positive receipt number of up to nine digits and positive release IDs of up to 19 digits,
+with ASCII digits and no leading zeros. Give one lowercase `accepted` or `rejected` per
+frozen release. A malformed reply or a package mismatch produces no comparison.
+
+| Situation | Result and follow-up |
+| --- | --- |
+| The receiver's response was lost | Resend the exact package to the test receiver to recover its reply. If the upload response was lost, upload the exact reply CSV again. The saved comparison opens for the same transfer and receipt number. |
+| Release `822` was rejected | The comparison records a finding. Missing, duplicate and unknown releases also produce findings. Agree how to resolve the discrepancy, then record its review. |
+| The receiver needs to correct receipt `1` | Request a complete reply with a new receipt number, such as `2`. Changed bytes for receipt `1` conflict. Even if receipt `2` clears every row, review the earlier findings before study closeout. |
+| The sponsor rejects the whole batch | Record the sponsor's decision and reason separately. Whole-batch rejection permits a reissue of unchanged releases. A released correction carries its own link to the earlier delivery. |
+
+See [sponsor acknowledgement review](workflows.md#compare-a-sponsor-acknowledgement) for
+follow-up and the separate final batch response. A locked study allows authorized
+historical reads, including receipt and archive downloads. File checks, confirmations
+and reply comparisons, including retries, require an open study.
+
+## Run the synthetic browser test
+
+The receiver runs inside the local browser test. It checks the first line, CSV digest,
+row count and mapping. Repeating the same package returns the same receipt. Changing its
+bytes under the same profile and transfer is refused. Follow the [browser test setup](../CONTRIBUTING.md#browser-journeys)
+for local PostgreSQL, collected static files and Chromium. Then run the focused journey
+from the repository root with an unused test database name.
+
+```sh
+TEST_DATABASE_NAME=test_exchange_local uv run --frozen --group e2e pytest -q -c e2e/pytest.ini e2e/test_exchange.py
+```
+
+## Archive and partner responsibilities
+
+| Record | Where it is kept |
+| --- | --- |
+| Original instrument upload, EDC reply and source or delivery evidence | The laboratory and sponsor keep the exact bytes and evidence in the agreed protected archive. Archive originals before editing and use the application digests to match them to the receipts. |
+| Instrument outcome | The application retains the attributed attempt, digest and line dispositions, with links to accepted results. Rejections keep line numbers and codes instead of uploaded values or explanations. |
+| Outgoing package and reply comparison | The application can reproduce the package from the frozen sponsor file and mapping. It retains the reply's digest and receipt number, comparison findings and review history. |
+
+Use coded study data. Keep identifying details, treatment assignments and the code key
+out of files and free text. The EDC reply needs release IDs and statuses only, in addition
+to the envelope fields. Protect the files and keep study information out of email, logs
+and browser drafts. See [Safeguards](safeguards.md).
+
+The local receiver exercises file handling and retries using synthetic data. For an
+operational exchange, the laboratory and sponsor agree the identifiers, mapping, timing,
+channel, custody, retention, recovery and responsibilities. They validate their intended
+exchange on their own systems, including preservation of precision and codes, interruptions,
+duplicates and reconciliation. Verify the sender through the agreed channel. The digest
+checks byte identity.

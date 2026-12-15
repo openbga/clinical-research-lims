@@ -28,6 +28,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Exchange instrument files and EDC receipts (2026-12-15, Results)
+
+  Check instrument files before import, download frozen EDC packages and compare replies with delivered releases.
+
+  <details><summary>Technical notes</summary>
+
+  Apply the results and transfers migrations before serving this version. They add instrument attempt history and EDC receipt numbers. Try INS1 and EDC1 with synthetic data and the local receiver. Agree the mapping, archive and reconciliation process with each partner before exchanging study files.
+
+  </details>
+
 - **Added:** Record qualitative and coded results (2026-12-15, Results)
 
   Set a result format for each protocol test. Analysts can enter or import numbers, short observations and study-defined codes together.

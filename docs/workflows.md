@@ -120,6 +120,14 @@ The sponsor CSV carries the released value in `RESULT` and the unit, when applic
 `UNIT` under the default headings. If a spreadsheet would turn `007` into `7`, import the
 result code column as text. Agree on the meaning of each local code with the sponsor.
 
+## Try an instrument and EDC file exchange
+
+In a local synthetic study, use **Instrument files** in **Results** to check an INS1 file,
+correct a rejected attempt and confirm the first observations. After independent release,
+prepare the sponsor batch and download its EDC package. Record handoff, compare the local
+receiver's reply and review any findings before closeout. The sponsor's final response is
+a separate step. See the [file agreements and retry examples](exchanges.md).
+
 ## Compare a sponsor acknowledgement
 
 As a **Data manager** or **Laboratory supervisor**, open the delivered batch in

@@ -41,7 +41,8 @@ A **result** is an exact decimal, a short qualitative observation or one code fr
 requirement's allowed list. The format and list come from the visit's published protocol.
 All three formats use the same quality decision and independent release. A correction
 leaves the previous revision available for traceability and pauses new exports for that
-specimen until the replacement is released.
+specimen until the replacement is released. An instrument file can bring in first
+observations and record an attributed receipt with the attempt's line dispositions.
 
 A **transfer** freezes the file and its mapping to the sponsor's column names and test
 codes. Mappings apply across protocol versions. If two versions require different sponsor
@@ -69,11 +70,13 @@ See the [closeout workflow](workflows.md#close-a-study).
 - The application records laboratory decisions. It does not determine specimen suitability,
   calculate clinical interpretations, recommend treatment or issue diagnostic reports.
 - Each requirement supports one observation and one test per expected container.
-  Record QC holds and missing specimens through their own workflows. Instrument ingestion
-  and multi-test panels are outside this release.
+  Record QC holds and missing specimens through their own workflows. Multi-test panels
+  are outside this release.
 - A sponsor CSV can be mapped to a study agreement. Agree on the meaning of local result
-  codes with the sponsor. File exchange and the final batch decision are manual. Direct EDC
-  delivery and regulatory submission datasets are outside this release.
+  codes with the sponsor. Staff can try the [INS1 instrument and EDC1 sponsor file exchanges](exchanges.md)
+  with synthetic data and the local receiver. Staff move the files and record the final batch
+  decision themselves. Direct connections and regulatory submission datasets are outside
+  this release.
 - Study closeout applies to the laboratory records in this application. The sponsor's trial
   approval and final analysis stay in the study's other systems.
 - A deployment needs its own risk assessment, operating procedures, validation and

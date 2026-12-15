@@ -13,8 +13,8 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 | `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules and study closeout |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
 | `specimens` | Manifests, reconciliation, custody, aliquot lineage, discrepancies and the eligible-specimen query |
-| `results` | Result revisions in the published format, signed CSV previews, independent review and the released-revision query |
-| `transfers` | Sponsor layouts, frozen CSV files, handoff and response events, acknowledgement comparisons and reissue references |
+| `results` | Result revisions in the published format, signed CSV previews, instrument attempt receipts, independent review and the released-revision query |
+| `transfers` | Sponsor layouts, frozen CSV files, EDC packages, handoff and response events, acknowledgement comparisons and reissue references |
 | `config` | Runtime settings, URL configuration, logging and the digests the security settings compare |
 | `accounts` | User identities, roles, explicit capabilities and their end dates, authentication and its limits, sessions, sign-in history, the second-factor rule's enforcement, compromised passwords, Confirm it is you (before a change to access or security settings), deactivation records, kept typing, the account administration console and the initial setup command |
 | `core` | Laboratory profile (logo, certificates, privacy, security and laboratory director contacts), the security settings facts (patient information among them), session limits, the second-factor rule and the rule for confirming before the first reveal of patient information, the marking of fields that hold patient information, audit events, access records, sign-offs, record retention statement, navigation, preferences, page help, lists and grids, announcements, What's new and the changelog, shared controls, request logging and limits, security headers, error pages and the demonstration commands |
@@ -57,7 +57,9 @@ A result revision holds one observation in the published format. A numeric revis
 keeps its decimal places and unit. A qualitative or coded revision has an empty unit.
 The independent review is a separate record. A new proposal supersedes the previous
 revision for export eligibility. CSV confirmation rechecks all rows against their published
-requirements before writing in one transaction.
+requirements before writing in one transaction. INS1 records each saved attempt with an
+input digest and immutable line outcomes. An accepted attempt links those lines to the
+first revisions in the same transaction.
 
 Transfer preparation validates its preview against the current layout and released rows.
 The archive reproduces the prepared file from its frozen rows and specification. Handoff
@@ -65,7 +67,8 @@ and final response add events. An acknowledgement compares release IDs within th
 batch, so a later revision or reissue cannot change the comparison. Repeating the same bytes
 for that transfer returns the original comparison. The application retains the file's
 checksum, counts, findings and attributed review, with a row reference for known releases
-and line references for unexpected input. The laboratory keeps the original acknowledgement.
+and line references for unexpected input. EDC1 wraps the frozen CSV in a reproducible file
+and binds a numbered reply to the exact package digest. See the [file agreements](exchanges.md).
 
 Closeout and ordinary study changes share the study row lock. A lock or reopening checks the
 acting account, current study scope and the same checklist state the person reviewed.
