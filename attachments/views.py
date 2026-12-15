@@ -12,6 +12,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
@@ -76,16 +77,17 @@ def withdraw(request, pk):
         except ValidationError as error:
             form.add_error(None, error)
         else:
-            messages.success(request, "File withdrawn. Clients no longer reach it.")
+            messages.success(request, gettext("File withdrawn. Clients no longer reach it."))
             return redirect(back)
+    title = gettext("Withdraw file")
     return render(
         request,
         "attachments/withdraw.html",
         {
-            "page_title": "Withdraw file",
+            "page_title": title,
             "form": form,
             "attachment": attachment,
-            "crumbs": [(str(owner), back), ("Withdraw file", None)],
+            "crumbs": [(str(owner), back), (title, None)],
             "cancel_url": back,
         },
     )

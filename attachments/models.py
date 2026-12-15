@@ -11,12 +11,13 @@ a time.
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import gettext_lazy
 
 from .limits import CEILING_BYTES
 
 
 class ScanStatus(models.TextChoices):
-    NOT_SCANNED = "not_scanned", "Not scanned"
+    NOT_SCANNED = "not_scanned", gettext_lazy("Not scanned")
 
 
 class Attachment(models.Model):

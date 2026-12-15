@@ -1,0 +1,93 @@
+{
+  "title": "Geplante Aufgaben",
+  "purpose": "Prüfen Sie, ob die Hintergrundaufgaben laufen, was beim letzten Lauf geschah und welche E-Mail-Benachrichtigungen fehlgeschlagen sind oder erneut gesendet werden sollen.",
+  "summary": "Hier sehen Sie die letzten Läufe der Hintergrundaufgaben und fehlgeschlagene oder erneut zu sendende E-Mail-Benachrichtigungen. Die Seite steht nur der Rolle „Administrator“ offen und enthält keine Einstellungen.",
+  "tasks": [
+    {
+      "title": "Prüfen, ob der Aufgabenplaner läuft",
+      "steps": [
+        "Suchen Sie oben nach dem Hinweis [[Außer Betrieb]]. Fehlt der Hinweis, wurde in den letzten 30 Minuten eine Aufgabe gestartet.",
+        "Lesen Sie im Bereich [[Aufgaben]] für jede Aufgabe [[Letzter Lauf]] und [[Ergebnis]]."
+      ]
+    },
+    {
+      "title": "Eine unversendete Benachrichtigung finden",
+      "steps": [
+        "Lesen Sie im Bereich [[E-Mail-Benachrichtigungen]] die Zähler und danach die Tabelle darunter.",
+        "Prüfen Sie [[Status]], [[Letzter Fehler]] und [[Nächster Versuch]] der Benachrichtigung."
+      ]
+    },
+    {
+      "title": "Aktivität beim letzten Lauf prüfen",
+      "steps": [
+        "Lesen Sie [[Aktivität beim letzten Lauf]] im Bereich [[Aufgaben]]. Dort steht zum Beispiel, wie viele Benachrichtigungen gesendet wurden."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nur Administratoren können diese Seite öffnen. Sie dient der Übersicht. Der Aufgabenplaner der Installation startet die Aufgaben.",
+    "Die Seite warnt, wenn noch nie eine Aufgabe ausgeführt wurde oder in den letzten 30 Minuten keine gestartet ist.",
+    "Die Tabelle zeigt bis zu 25 fehlgeschlagene oder erneut zu sendende Benachrichtigungen. Die neuesten stehen oben.",
+    "Datensatz und Empfänger sehen Sie nur, wenn Sie den Datensatz öffnen dürfen. Meldungen zu den eigenen Anmeldefaktoren erscheinen als „Kontobenachrichtigung“ ohne Namen."
+  ],
+  "sections": [
+    {
+      "title": "Warnung des Aufgabenplaners",
+      "items": [
+        {
+          "label": "Außer Betrieb",
+          "description": "Die Warnung erscheint, wenn in dieser Installation noch nie eine Aufgabe ausgeführt wurde oder in den letzten 30 Minuten keine gestartet ist. Im zweiten Fall wird der letzte Startzeitpunkt angezeigt. E-Mail-Benachrichtigungen werden weiterhin nach jeder Änderung versendet. Für erneute Sendeversuche und das Löschen zwischengespeicherter Eingaben muss der Aufgabenplaner den Befehl run_scheduled_jobs alle paar Minuten ausführen."
+        }
+      ]
+    },
+    {
+      "title": "Aufgaben",
+      "paragraphs": [
+        "Die in der Anwendung registrierten Aufgaben stehen in Ausführungsreihenfolge. Aufgaben, die Benachrichtigungen erfassen, laufen vor deren Versand. Neu registrierte Aufgaben erscheinen ebenfalls hier."
+      ],
+      "items": [
+        {
+          "label": "Aufgabe, Beschreibung",
+          "description": "„E-Mail-Benachrichtigungen versenden“ sendet ausstehende Benachrichtigungen und wiederholt fehlgeschlagene Sendeversuche. „Zwischengespeicherte Eingaben löschen“ löscht Eingaben 24 Stunden nach der Abmeldung, wenn ein Sitzungslimit die Sitzung beendet hat."
+        },
+        {
+          "label": "Letzter Lauf",
+          "description": "Zeitpunkt, zu dem die Aufgabe zuletzt gestartet wurde. Ohne bisherigen Lauf erscheint „Nie“."
+        },
+        {
+          "label": "Ergebnis",
+          "description": "„Erfolgreich“, „Fehlgeschlagen“ oder „Wird ausgeführt“. Bei einem Fehler erscheint die Fehlerart. Sind mehrere Läufe hintereinander fehlgeschlagen, steht dort auch deren Anzahl. Ein Gedankenstrich bedeutet, dass die Aufgabe noch nie ausgeführt wurde."
+        },
+        {
+          "label": "Aktivität beim letzten Lauf",
+          "description": "Ein erfolgreicher Lauf zeigt die Anzahl gesendeter, erneut zu sendender, fehlgeschlagener oder unversendeter Benachrichtigungen sowie gelöschter zwischengespeicherter Eingaben oder für den nächsten Lauf zurückgestellter Einträge. Wenn alle Zähler auf null stehen, erscheint „Nichts zu erledigen“. Bei einem anderen Ergebnis steht ein Gedankenstrich."
+        }
+      ]
+    },
+    {
+      "title": "E-Mail-Benachrichtigungen",
+      "items": [
+        {
+          "label": "E-Mail-Versand deaktiviert",
+          "description": "Erscheint, wenn der E-Mail-Versand in dieser Installation deaktiviert ist. Benachrichtigungen werden erfasst und bleiben unversendet."
+        },
+        {
+          "label": "Warten auf Versand",
+          "description": "Noch unversendete Benachrichtigungen. Daneben steht, wie viele nach einem früheren Versuch erneut gesendet werden sollen."
+        },
+        {
+          "label": "Fehlgeschlagen",
+          "description": "Benachrichtigungen, deren Versand fehlgeschlagen ist."
+        },
+        {
+          "label": "In den letzten 7 Tagen gesendet / In den letzten 7 Tagen nicht gesendet",
+          "description": "Anzahl gesendeter und unversendeter Benachrichtigungen in den letzten sieben Tagen."
+        },
+        {
+          "label": "Zu prüfende Benachrichtigungen",
+          "description": "Die Tabelle zeigt bis zu 25 fehlgeschlagene oder erneut zu sendende Benachrichtigungen. Die neuesten stehen oben. „Erfasst am“ zeigt den Erfassungszeitpunkt. „Datensatz“ enthält einen Link, sofern Sie den Datensatz öffnen dürfen. Bei eigenen Anmeldefaktoren steht dort „Kontobenachrichtigung“ und in den übrigen Fällen „Für Sie nicht verfügbar“. „An“ zeigt einen Namen, einen Benutzernamen oder einen Gedankenstrich. E-Mail-Adressen werden ausgeblendet. „Hinweis“ nennt den Anlass, etwa „Passwort als kompromittiert gekennzeichnet“, „Authenticator hinzugefügt“, „Authenticator entfernt“ oder „Neue Wiederherstellungscodes“. Unter „Status“ steht „Fehlgeschlagen“ oder „Wartet auf erneuten Versuch“. Dazu kommen „Versuche“, „Letzter Fehler“ und bei ausstehender Wiederholung „Nächster Versuch“. Ist die Tabelle leer, erscheint „Keine Benachrichtigungen zu prüfen“."
+        }
+      ]
+    }
+  ]
+}

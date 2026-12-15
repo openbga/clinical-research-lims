@@ -6,6 +6,7 @@ A notice names its record, and whom it was for, only when the reader may open th
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
+from django.utils.translation import gettext, gettext_lazy, ngettext_lazy, pgettext
 
 from accounts.roles import require_role
 
@@ -13,36 +14,40 @@ from . import selectors
 from .models import JobOutcome, NoticeStatus
 from .outbox import mail_enabled
 
-TITLE = "Scheduled jobs"
+TITLE = gettext_lazy("Scheduled jobs")
 
 # What a notice was about, by event code (the events of accounts.security_notices). Feature work
 # adds the events of its own notice topics.
 EVENT_LABELS = {
-    "password_marked_compromised": "Password marked as compromised",
-    "authenticator_removed": "Authenticator removed",
-    "authenticator_added": "Authenticator added",
-    "recovery_codes_replaced": "New recovery codes",
+    "password_marked_compromised": gettext_lazy("Password marked as compromised"),
+    "authenticator_removed": gettext_lazy("Authenticator removed"),
+    "authenticator_added": gettext_lazy("Authenticator added"),
+    "recovery_codes_replaced": gettext_lazy("New recovery codes"),
 }
 
-# A job's last-run counts in words: key -> (one, many). Keys not listed are left out.
+# A job's last-run counts in words. Keys not listed are left out.
 COUNT_WORDS = {
-    "notices": ("notice recorded", "notices recorded"),
-    "sent": ("notice sent", "notices sent"),
-    "retrying": ("notice to retry", "notices to retry"),
-    "failed": ("notice failed", "notices failed"),
-    "not_sent": ("notice not sent", "notices not sent"),
-    "kept_removed": ("kept copy of typing removed", "kept copies of typing removed"),
-    "busy": ("left for the next run", "left for the next run"),
-    "left_for_next_run": (
-        "notice left for the next run (the mail server failed three times in a row)",
-        "notices left for the next run (the mail server failed three times in a row)",
+    "notices": ngettext_lazy("%(count)s notice recorded", "%(count)s notices recorded", "count"),
+    "sent": ngettext_lazy("%(count)s notice sent", "%(count)s notices sent", "count"),
+    "retrying": ngettext_lazy("%(count)s notice to retry", "%(count)s notices to retry", "count"),
+    "failed": ngettext_lazy("%(count)s notice failed", "%(count)s notices failed", "count"),
+    "not_sent": ngettext_lazy("%(count)s notice not sent", "%(count)s notices not sent", "count"),
+    "kept_removed": ngettext_lazy(
+        "%(count)s kept copy of typing removed", "%(count)s kept copies of typing removed", "count"
+    ),
+    "busy": gettext_lazy("%(count)s left for the next run"),
+    "left_for_next_run": ngettext_lazy(
+        "%(count)s notice left for the next run (the mail server failed three times in a row)",
+        "%(count)s notices left for the next run (the mail server failed three times in a row)",
+        "count",
     ),
 }
 
+
 OUTCOMES = {
-    JobOutcome.SUCCEEDED: ("Succeeded", "success"),
-    JobOutcome.FAILED: ("Failed", "danger"),
-    JobOutcome.RUNNING: ("Running", "progress"),
+    JobOutcome.SUCCEEDED: (gettext_lazy("Succeeded"), "success"),
+    JobOutcome.FAILED: (gettext_lazy("Failed"), "danger"),
+    JobOutcome.RUNNING: (gettext_lazy("Running"), "progress"),
 }
 
 
@@ -52,12 +57,13 @@ def require_admin(user):
 
 def counts_text(counts):
     """'3 notices sent, 1 notice to retry', or 'Nothing to do'."""
+    counts = counts or {}
     parts = []
-    for key, (one, many) in COUNT_WORDS.items():
-        value = int((counts or {}).get(key) or 0)
-        if value:
-            parts.append(f"{value} {one if value == 1 else many}")
-    return ", ".join(parts) or "Nothing to do"
+    for key, label in COUNT_WORDS.items():
+        count = int(counts.get(key) or 0)
+        if count:
+            parts.append(label % {"count": count})
+    return ", ".join(parts) or gettext("Nothing to do")
 
 
 def _job(row):
@@ -84,7 +90,7 @@ def recipient_label(user):
     for label in (user.get_full_name(), user.username):
         if label and "@" not in label:
             return label
-    return f"Account {user.pk}"
+    return gettext("Account %(number)s") % {"number": user.pk}
 
 
 def _notice(notice):
@@ -101,7 +107,10 @@ def _notice(notice):
         "account": notice.topic == ACCOUNT_TOPIC,
         "reference": notice.reference if named else "",
         "recipient": recipient_label(recipient) if named else "",
-        "events": ", ".join(EVENT_LABELS.get(code, "Other") for code in notice.events),
+        "events": ", ".join(
+            str(EVENT_LABELS.get(code) or pgettext("notice event", "Other"))
+            for code in notice.events
+        ),
         "failed": notice.status == NoticeStatus.FAILED,
         "attempts": notice.attempts,
         "last_error": notice.last_error,

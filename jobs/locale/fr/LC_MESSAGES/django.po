@@ -1,0 +1,270 @@
+# OpenBGA Clinical Research LIMS — Scheduled jobs — Français
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Français\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: registry.py:29
+msgid "Send email notices"
+msgstr "Envoyer les avis par e-mail"
+
+#: registry.py:30
+msgid "Sends email notices that are waiting and retries those that could not be sent."
+msgstr "Envoie les avis en attente par e-mail et réessaie les envois qui ont échoué."
+
+#: registry.py:35
+msgid "Remove kept typing"
+msgstr "Effacer les saisies conservées"
+
+#: registry.py:37
+msgid "Removes what people were typing when a session limit signed them out, 24 hours after the sign-out."
+msgstr "Efface, 24 heures après la déconnexion, les saisies en cours à l’expiration de la session."
+
+#: templates/jobs/overview.html:13
+msgid "The jobs that run in the background, and email notices that could not be sent."
+msgstr "Tâches en arrière-plan et avis par e-mail qui n’ont pas pu être envoyés."
+
+#: templates/jobs/overview.html:16 templates/jobs/overview.html:18
+msgid "Not running"
+msgstr "Inactif"
+
+#: templates/jobs/overview.html:16
+#, python-format
+msgid "The scheduled jobs have never run on this deployment. Email notices are still sent right after each change, but retries and the removal of kept typing need a scheduler that runs <code>%(command)s</code> every few minutes. See the operations guide."
+msgstr "Les tâches planifiées n’ont jamais été exécutées sur cette installation. Les avis par e-mail sont toujours envoyés juste après chaque modification. Pour réessayer les envois et effacer les saisies conservées, le planificateur doit exécuter <code>%(command)s</code> toutes les quelques minutes. Consultez le guide d’exploitation."
+
+#: templates/jobs/overview.html:18
+#, python-format
+msgid "No scheduled job has run in the last 30 minutes. The last run started <time datetime=\"%(timestamp)s\">%(started)s</time>. Check that the scheduler still runs <code>%(command)s</code> every few minutes."
+msgstr "Aucune tâche planifiée n’a été exécutée au cours des 30 dernières minutes. Dernier démarrage : <time datetime=\"%(timestamp)s\">%(started)s</time>. Vérifiez que le planificateur exécute toujours <code>%(command)s</code> toutes les quelques minutes."
+
+#: templates/jobs/overview.html:21
+msgid "Jobs"
+msgstr "Tâches"
+
+#: templates/jobs/overview.html:22
+msgid "No scheduled jobs"
+msgstr "Aucune tâche planifiée"
+
+#: templates/jobs/overview.html:25
+msgid "Job"
+msgstr "Tâche"
+
+#: templates/jobs/overview.html:26
+msgid "What it does"
+msgstr "Description"
+
+#: templates/jobs/overview.html:27
+msgid "Last run"
+msgstr "Dernière exécution"
+
+#: templates/jobs/overview.html:28
+msgid "Outcome"
+msgstr "Résultat"
+
+#: templates/jobs/overview.html:29
+msgid "Last run did"
+msgstr "Activité de la dernière exécution"
+
+#: templates/jobs/overview.html:36
+msgid "Never"
+msgstr "Jamais"
+
+#: templates/jobs/overview.html:37
+#, python-format
+msgid ", %(count)s runs in a row"
+msgstr ", %(count)s exécutions consécutives"
+
+#: templates/jobs/overview.html:46
+msgid "Email notices"
+msgstr "Avis par e-mail"
+
+#: templates/jobs/overview.html:48
+msgid "Email is off"
+msgstr "Envoi d’e-mails désactivé"
+
+#: templates/jobs/overview.html:48
+msgid "Email is off on this deployment. Notices are recorded but not sent."
+msgstr "L’envoi d’e-mails est désactivé sur cette installation. Les avis sont enregistrés sans être envoyés."
+
+#: templates/jobs/overview.html:50
+msgid "Waiting to send"
+msgstr "En attente d’envoi"
+
+#: templates/jobs/overview.html:50
+#, python-format
+msgid "(%(count)s to retry)"
+msgstr "(%(count)s à réessayer)"
+
+#: templates/jobs/overview.html:51 templates/jobs/overview.html:75 views.py:49
+msgid "Failed"
+msgstr "En échec"
+
+#: templates/jobs/overview.html:52
+msgid "Sent in the last 7 days"
+msgstr "Envoyés au cours des 7 derniers jours"
+
+#: templates/jobs/overview.html:53
+msgid "Not sent in the last 7 days"
+msgstr "Non envoyés au cours des 7 derniers jours"
+
+#: templates/jobs/overview.html:56
+msgid "Nothing needs attention"
+msgstr "Aucun avis à examiner"
+
+#: templates/jobs/overview.html:56
+msgid "No email notice has failed or is waiting to be retried."
+msgstr "Aucun avis par e-mail n’est en échec ni en attente d’un nouvel essai."
+
+#: templates/jobs/overview.html:57
+msgid "Notices that need attention"
+msgstr "Avis à examiner"
+
+#: templates/jobs/overview.html:59
+msgid "Recorded"
+msgstr "Date d’enregistrement"
+
+#: templates/jobs/overview.html:60
+msgid "Record"
+msgstr "Dossier"
+
+#: templates/jobs/overview.html:61
+msgctxt "notice recipient column"
+msgid "For"
+msgstr "Destinataire"
+
+#: templates/jobs/overview.html:62
+msgid "Notice"
+msgstr "Avis"
+
+#: templates/jobs/overview.html:63
+msgid "Status"
+msgstr "Statut"
+
+#: templates/jobs/overview.html:64
+msgid "Attempts"
+msgstr "Tentatives"
+
+#: templates/jobs/overview.html:65
+msgid "Last error"
+msgstr "Dernière erreur"
+
+#: templates/jobs/overview.html:66
+msgid "Next attempt"
+msgstr "Prochain essai"
+
+#: templates/jobs/overview.html:72
+msgid "Account notice"
+msgstr "Avis relatif au compte"
+
+#: templates/jobs/overview.html:72
+msgid "Not available to you"
+msgstr "Accès indisponible"
+
+#: templates/jobs/overview.html:75
+msgid "Waiting to retry"
+msgstr "En attente d’un nouvel essai"
+
+#: views.py:17
+msgid "Scheduled jobs"
+msgstr "Tâches planifiées"
+
+#: views.py:22
+msgid "Password marked as compromised"
+msgstr "Mot de passe signalé comme compromis"
+
+#: views.py:23
+msgid "Authenticator removed"
+msgstr "Authentificateur supprimé"
+
+#: views.py:24
+msgid "Authenticator added"
+msgstr "Authentificateur ajouté"
+
+#: views.py:25
+msgid "New recovery codes"
+msgstr "Nouveaux codes de récupération"
+
+#: views.py:30
+#, python-format
+msgid "%(count)s notice recorded"
+msgid_plural "%(count)s notices recorded"
+msgstr[0] "%(count)s avis enregistré"
+msgstr[1] "%(count)s avis enregistrés"
+
+#: views.py:31
+#, python-format
+msgid "%(count)s notice sent"
+msgid_plural "%(count)s notices sent"
+msgstr[0] "%(count)s avis envoyé"
+msgstr[1] "%(count)s avis envoyés"
+
+#: views.py:32
+#, python-format
+msgid "%(count)s notice to retry"
+msgid_plural "%(count)s notices to retry"
+msgstr[0] "%(count)s avis à réessayer"
+msgstr[1] "%(count)s avis à réessayer"
+
+#: views.py:33
+#, python-format
+msgid "%(count)s notice failed"
+msgid_plural "%(count)s notices failed"
+msgstr[0] "%(count)s avis en échec"
+msgstr[1] "%(count)s avis en échec"
+
+#: views.py:34
+#, python-format
+msgid "%(count)s notice not sent"
+msgid_plural "%(count)s notices not sent"
+msgstr[0] "%(count)s avis non envoyé"
+msgstr[1] "%(count)s avis non envoyés"
+
+#: views.py:36
+#, python-format
+msgid "%(count)s kept copy of typing removed"
+msgid_plural "%(count)s kept copies of typing removed"
+msgstr[0] "%(count)s saisie conservée effacée"
+msgstr[1] "%(count)s saisies conservées effacées"
+
+#: views.py:38
+#, python-format
+msgid "%(count)s left for the next run"
+msgstr "%(count)s à traiter à la prochaine exécution"
+
+#: views.py:40
+#, python-format
+msgid "%(count)s notice left for the next run (the mail server failed three times in a row)"
+msgid_plural "%(count)s notices left for the next run (the mail server failed three times in a row)"
+msgstr[0] "%(count)s avis reporté à la prochaine exécution (le serveur de messagerie a échoué trois fois de suite)"
+msgstr[1] "%(count)s avis reportés à la prochaine exécution (le serveur de messagerie a échoué trois fois de suite)"
+
+#: views.py:48
+msgid "Succeeded"
+msgstr "Terminée"
+
+#: views.py:50
+msgid "Running"
+msgstr "En cours"
+
+#: views.py:66
+msgid "Nothing to do"
+msgstr "Aucune action"
+
+#: views.py:93
+#, python-format
+msgid "Account %(number)s"
+msgstr "Compte %(number)s"
+
+#: views.py:111
+msgctxt "notice event"
+msgid "Other"
+msgstr "Autre avis"

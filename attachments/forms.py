@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from django import forms
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext, gettext_lazy, ngettext
 
 from .inspection import ACCEPT, ALLOWED_TEXT, clean_name, inspect_upload
 from .limits import human_size, max_entry_bytes, max_file_bytes, max_files
@@ -84,13 +85,15 @@ class AttachmentsField(forms.FileField):
     def __init__(self, *, audience="staff", **kwargs):
         self.audience = audience
         kwargs.setdefault("required", False)
-        kwargs.setdefault("label", "Files")
+        kwargs.setdefault("label", gettext_lazy("Files"))
         kwargs.setdefault(
             "help_text",
-            "Photos, scans and documents. Clients see files on replies; files on notes stay "
-            "internal."
+            gettext_lazy(
+                "Photos, scans and documents. Clients see files on replies; files on notes stay "
+                "internal."
+            )
             if audience == "staff"
-            else "Photos, scans and documents for the laboratory.",
+            else gettext_lazy("Photos, scans and documents for the laboratory."),
         )
         super().__init__(**kwargs)
 
@@ -105,7 +108,9 @@ class AttachmentsField(forms.FileField):
             missing = data.missing_names()
             if missing:
                 raise ValidationError(
-                    "Choose these files again or confirm you want to leave them out: %(names)s.",
+                    gettext(
+                        "Choose these files again or confirm you want to leave them out: %(names)s."
+                    ),
                     params={"names": ", ".join(missing)},
                     code="missing_files",
                 )
@@ -115,19 +120,28 @@ class AttachmentsField(forms.FileField):
             if self.required:
                 raise ValidationError(self.error_messages["required"], code="required")
             return []
-        if len(uploads) > max_files():
+        count_limit = max_files()
+        if len(uploads) > count_limit:
             raise ValidationError(
-                f"Attach at most {max_files()} files at a time. Choose the files again.",
+                ngettext(
+                    "Attach at most %(count)s file at a time. Choose the files again.",
+                    "Attach at most %(count)s files at a time. Choose the files again.",
+                    count_limit,
+                ),
                 code="count",
+                params={"count": count_limit},
             )
         # Declared sizes first, so a batch known to be too large is refused before any file is
         # read into memory. The service checks the real bytes again.
         declared = sum(int(getattr(upload, "size", 0) or 0) for upload in uploads)
         if declared > max_entry_bytes():
             raise ValidationError(
-                f"The files add up to {human_size(declared)}; the limit is "
-                f"{human_size(max_entry_bytes())} at a time. Choose the files again.",
+                gettext(
+                    "The files add up to %(total)s; the limit is %(limit)s at a time. "
+                    "Choose the files again."
+                ),
                 code="total",
+                params={"total": human_size(declared), "limit": human_size(max_entry_bytes())},
             )
         errors, inspected = [], []
         for upload in uploads:
@@ -141,15 +155,19 @@ class AttachmentsField(forms.FileField):
             except ValidationError as error:
                 errors.extend(error.messages)
         if errors:
-            errors.append("Choose the files again: a browser cannot keep them after an error.")
+            errors.append(
+                gettext("Choose the files again: a browser cannot keep them after an error.")
+            )
             raise ValidationError(errors)
         return inspected
 
 
 class WithdrawForm(forms.Form):
     reason = forms.CharField(
-        label="Reason for withdrawal",
-        help_text="Kept with the file's history. Clients no longer reach the file; staff see it "
-        "labelled and only supervisors can still download it.",
+        label=gettext_lazy("Reason for withdrawal"),
+        help_text=gettext_lazy(
+            "Kept with the file's history. Clients no longer reach the file; staff see it "
+            "labelled and only supervisors can still download it."
+        ),
         widget=forms.Textarea(attrs={"rows": 2, "class": "form-control"}),
     )

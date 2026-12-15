@@ -1,0 +1,93 @@
+{
+  "title": "Tareas programadas",
+  "purpose": "Consulte si se ejecutan las tareas en segundo plano, qué hizo cada una en su última ejecución y qué avisos por correo electrónico fallaron o están pendientes de reintento.",
+  "summary": "Consulte la actividad de las tareas en segundo plano y los avisos con errores o pendientes de reintento. Solo los administradores pueden abrir esta página de consulta.",
+  "tasks": [
+    {
+      "title": "Comprobar que el programador está activo",
+      "steps": [
+        "Busque el aviso [[Sin ejecución]] en la parte superior. Si no aparece, alguna tarea se inició en los últimos 30 minutos.",
+        "En el panel [[Tareas]], consulte la [[Última ejecución]] y el [[Resultado]] de cada tarea."
+      ]
+    },
+    {
+      "title": "Buscar un aviso que no se envió",
+      "steps": [
+        "En el panel [[Avisos por correo electrónico]], consulte los recuentos y luego la tabla que aparece debajo.",
+        "Compruebe el [[Estado]], el [[Último error]] y el [[Próximo intento]] del aviso."
+      ]
+    },
+    {
+      "title": "Consultar la actividad de la última ejecución",
+      "steps": [
+        "Consulte [[Actividad de la última ejecución]] en el panel [[Tareas]] para ver, por ejemplo, cuántos avisos se enviaron."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo los administradores pueden abrir esta página de solo lectura. Las tareas las inicia el programador de la instalación.",
+    "La página muestra una advertencia si nunca se ha ejecutado ninguna tarea o si ninguna se ha iniciado en los últimos 30 minutos.",
+    "La tabla muestra hasta 25 avisos con errores o pendientes de reintento, empezando por los más recientes.",
+    "El aviso indica el registro y el destinatario solo si usted puede abrir ese registro. Los avisos sobre factores de inicio de sesión aparecen como «Aviso de cuenta» y omiten el titular."
+  ],
+  "sections": [
+    {
+      "title": "Advertencia del programador",
+      "items": [
+        {
+          "label": "Sin ejecución",
+          "description": "Advierte que las tareas nunca se han ejecutado en esta instalación o que ninguna se ha iniciado en los últimos 30 minutos. En el segundo caso se muestra la hora del último inicio. Los avisos se siguen enviando justo después de cada cambio. Para reintentar los envíos y borrar el texto conservado, el programador debe ejecutar el comando run_scheduled_jobs cada pocos minutos."
+        }
+      ]
+    },
+    {
+      "title": "Tareas",
+      "paragraphs": [
+        "Las tareas registradas por la aplicación aparecen por orden de ejecución. La tarea de envío va después de las que registran avisos. Las tareas nuevas aparecen al incorporarse a la aplicación."
+      ],
+      "items": [
+        {
+          "label": "Tarea, Descripción",
+          "description": "«Enviar avisos por correo electrónico» envía los avisos pendientes y vuelve a intentar los envíos fallidos. «Borrar el texto conservado» borra, 24 horas después del cierre de sesión, el texto que se estaba escribiendo al alcanzarse el límite de la sesión."
+        },
+        {
+          "label": "Última ejecución",
+          "description": "Indica cuándo se inició la última ejecución. Si no hay ninguna, se muestra «Nunca»."
+        },
+        {
+          "label": "Resultado",
+          "description": "Puede indicar «Completada», «Con errores» o «En ejecución». Si una ejecución falla, se muestra el error y, si hubo más de un fallo consecutivo, el número de ejecuciones consecutivas con errores. Un guion indica que la tarea nunca se ha ejecutado."
+        },
+        {
+          "label": "Actividad de la última ejecución",
+          "description": "En una ejecución completada se detallan los recuentos, por ejemplo «3 avisos enviados». También se muestran los avisos por reintentar, con errores o no enviados, las copias de texto que se borraron y lo que quedó pendiente para la próxima ejecución. Cuando todos los recuentos son cero aparece «Nada que hacer». Para otros resultados se muestra un guion."
+        }
+      ]
+    },
+    {
+      "title": "Avisos por correo electrónico",
+      "items": [
+        {
+          "label": "Correo electrónico desactivado",
+          "description": "Se muestra cuando el correo electrónico está desactivado en esta instalación. Los avisos se registran sin enviarse."
+        },
+        {
+          "label": "Pendientes de envío",
+          "description": "Recuento de avisos que aún no se han enviado, con el número pendiente de reintento tras un intento anterior."
+        },
+        {
+          "label": "Con errores",
+          "description": "Recuento de avisos cuyo envío falló."
+        },
+        {
+          "label": "Enviados en los últimos 7 días / No enviados en los últimos 7 días",
+          "description": "Recuentos de avisos enviados y no enviados en los últimos siete días."
+        },
+        {
+          "label": "Avisos que requieren atención",
+          "description": "Tabla de hasta 25 avisos con errores o pendientes de reintento, del más reciente al más antiguo. «Fecha de registro» indica cuándo se registró el aviso. «Registro» enlaza al registro si usted puede abrirlo, o muestra «Aviso de cuenta» para avisos sobre factores de inicio de sesión y «Sin acceso» para los demás. «Destinatario» muestra el nombre, el nombre de usuario o un guion, y omite las direcciones de correo. «Aviso» indica el motivo, por ejemplo «Contraseña marcada como comprometida», «Autenticador añadido», «Autenticador eliminado» o «Nuevos códigos de recuperación». El «Estado» puede ser «Con errores» o «Pendiente de reintento». También se indican los «Intentos», el «Último error» y, para los avisos pendientes de reintento, el «Próximo intento». Si la tabla está vacía, se muestra «No hay avisos que revisar»."
+        }
+      ]
+    }
+  ]
+}

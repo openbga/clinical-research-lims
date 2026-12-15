@@ -12,6 +12,7 @@ selector, attachments.owners) and used by the download view.
 from django.core.exceptions import ObjectDoesNotExist, PermissionDenied, ValidationError
 from django.db import connection
 from django.utils import timezone
+from django.utils.translation import gettext, ngettext
 
 from accounts.acting import acting_change
 from accounts.roles import has_role, require_staff
@@ -41,17 +42,26 @@ def check_batch(files):
     limits in force when it was inspected: each file is inspected again under the current
     limits, and the result is what is stored."""
     files = list(files or ())
-    if len(files) > max_files():
-        raise ValidationError(f"Attach at most {max_files()} files at a time.", code="count")
+    count_limit = max_files()
+    if len(files) > count_limit:
+        raise ValidationError(
+            ngettext(
+                "Attach at most %(count)s file at a time.",
+                "Attach at most %(count)s files at a time.",
+                count_limit,
+            ),
+            code="count",
+            params={"count": count_limit},
+        )
     for item in files:
         if not isinstance(item, Inspected):
             raise TypeError("Pass files through attachments.inspection first.")
     total = sum(len(item.data) for item in files)
     if total > max_entry_bytes():
         raise ValidationError(
-            f"The files add up to {human_size(total)}; the limit is {human_size(max_entry_bytes())}"
-            " at a time.",
+            gettext("The files add up to %(total)s; the limit is %(limit)s at a time."),
             code="total",
+            params={"total": human_size(total), "limit": human_size(max_entry_bytes())},
         )
     return [inspect_bytes(item.name, bytes(item.data)) for item in files]
 
@@ -77,7 +87,7 @@ def attach(*, actor, owner, files):
         return []
     kind = kind_of(label_of(owner))
     if not kind.attachable(actor, owner):
-        raise PermissionDenied("You cannot add files to this record.")
+        raise PermissionDenied(gettext("You cannot add files to this record."))
     stored = []
     for item in files:
         attachment = Attachment.objects.create(
@@ -109,15 +119,15 @@ def withdraw_attachment(*, actor, attachment_id, reason):
     labelled; only supervisors can still download it."""
     require_staff(actor)
     if not may_withdraw(actor):
-        raise PermissionDenied("Only a supervisor can withdraw a file.")
+        raise PermissionDenied(gettext("Only a supervisor can withdraw a file."))
     reason = (reason or "").strip()
     if not reason:
-        raise ValidationError({"reason": "A reason is required."})
+        raise ValidationError({"reason": gettext("A reason is required.")})
     attachment = Attachment.objects.select_for_update().get(pk=attachment_id)
     if not _owner_readable(actor, attachment):
         raise Attachment.DoesNotExist
     if attachment.withdrawn_at is not None:
-        raise ValidationError("This file was already withdrawn.")
+        raise ValidationError(gettext("This file was already withdrawn."))
     attachment.withdrawn_at = timezone.now()
     attachment.withdrawn_by = actor
     attachment.withdrawal_reason = reason
@@ -154,7 +164,9 @@ def readable_attachment(user, attachment_id):
         if is_portal_account(user):
             raise Attachment.DoesNotExist
         if not may_withdraw(user):
-            raise PermissionDenied("This file was withdrawn; only a supervisor can download it.")
+            raise PermissionDenied(
+                gettext("This file was withdrawn; only a supervisor can download it.")
+            )
     return attachment
 
 

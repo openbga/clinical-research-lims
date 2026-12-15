@@ -1,0 +1,228 @@
+# OpenBGA Clinical Research LIMS — Attachments — Français
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Français\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: forms.py:88 templates/attachments/_files.html:9
+msgid "Files"
+msgstr "Fichiers"
+
+#: forms.py:92
+msgid "Photos, scans and documents. Clients see files on replies; files on notes stay internal."
+msgstr "Photos, documents numérisés et autres documents. Les clients voient les fichiers joints aux réponses. Les fichiers joints aux notes restent internes."
+
+#: forms.py:96
+msgid "Photos, scans and documents for the laboratory."
+msgstr "Photos, documents numérisés et autres documents destinés au laboratoire."
+
+#: forms.py:112
+#, python-format
+msgid "Choose these files again or confirm you want to leave them out: %(names)s."
+msgstr "Sélectionnez à nouveau ces fichiers ou confirmez que vous souhaitez les omettre : %(names)s."
+
+#: forms.py:127
+#, python-format
+msgid "Attach at most %(count)s file at a time. Choose the files again."
+msgid_plural "Attach at most %(count)s files at a time. Choose the files again."
+msgstr[0] "Joignez au maximum %(count)s fichier à la fois. Sélectionnez à nouveau les fichiers."
+msgstr[1] "Joignez au maximum %(count)s fichiers à la fois. Sélectionnez à nouveau les fichiers."
+
+#: forms.py:140
+#, python-format
+msgid "The files add up to %(total)s; the limit is %(limit)s at a time. Choose the files again."
+msgstr "La taille totale des fichiers atteint %(total)s. La limite par envoi est de %(limit)s. Sélectionnez à nouveau les fichiers."
+
+#: forms.py:159
+msgid "Choose the files again: a browser cannot keep them after an error."
+msgstr "Sélectionnez à nouveau les fichiers. Le navigateur ne peut pas les conserver après une erreur."
+
+#: forms.py:167
+msgid "Reason for withdrawal"
+msgstr "Motif du retrait"
+
+#: forms.py:169
+msgid "Kept with the file's history. Clients no longer reach the file; staff see it labelled and only supervisors can still download it."
+msgstr "Le motif est conservé dans l’historique du fichier. Les clients perdent l’accès au fichier, le personnel le voit signalé comme retiré et seuls les responsables de la supervision peuvent le télécharger."
+
+#: inspection.py:59
+msgid "PNG image"
+msgstr "image PNG"
+
+#: inspection.py:60 inspection.py:61
+msgid "JPEG image"
+msgstr "image JPEG"
+
+#: inspection.py:62
+msgid "GIF image"
+msgstr "image GIF"
+
+#: inspection.py:63
+msgid "WebP image"
+msgstr "image WebP"
+
+#: inspection.py:64 inspection.py:65
+msgid "TIFF image"
+msgstr "image TIFF"
+
+#: inspection.py:66
+msgctxt "attachment file format"
+msgid "Text"
+msgstr "texte"
+
+#: inspection.py:68
+msgid "Word document"
+msgstr "document Word"
+
+#: inspection.py:69
+msgid "Excel workbook"
+msgstr "classeur Excel"
+
+#. Translators: Keep the document format names and filename extensions literal.
+#: inspection.py:78
+msgid "PDF, PNG, JPEG, GIF, WebP, TIFF, text, CSV, Word (.docx) or Excel (.xlsx)"
+msgstr "PDF, PNG, JPEG, GIF, WebP, TIFF, texte, CSV, Word (.docx) ou Excel (.xlsx)"
+
+#: inspection.py:122
+#, python-format
+msgid "%(name)s: %(problem)s"
+msgstr "%(name)s : %(problem)s"
+
+#: inspection.py:134
+msgid "this is not a PDF file."
+msgstr "ce fichier n’est pas au format PDF."
+
+#: inspection.py:142
+msgid "the PDF file is incomplete or not a document."
+msgstr "le fichier PDF est incomplet ou ne contient pas de document."
+
+#: inspection.py:180 inspection.py:231
+msgid "the image is too large in pixels."
+msgstr "l’image dépasse le nombre de pixels autorisé."
+
+#: inspection.py:192
+#, python-format
+msgid "an image may have at most %(count)s page or frame."
+msgid_plural "an image may have at most %(count)s pages or frames."
+msgstr[0] "une image peut contenir au maximum %(count)s page ou image."
+msgstr[1] "une image peut contenir au maximum %(count)s pages ou images."
+
+#: inspection.py:211 inspection.py:278 inspection.py:347
+#, python-format
+msgid "this is not a %(kind)s, or it is damaged."
+msgstr "le fichier n’est pas de type %(kind)s ou il est endommagé."
+
+#: inspection.py:238 inspection.py:250
+#, python-format
+msgid "this is not a %(kind)s file."
+msgstr "le fichier n’est pas de type %(kind)s."
+
+#: inspection.py:242
+msgid "web page or markup content is not accepted."
+msgstr "les pages web et les contenus balisés ne sont pas acceptés."
+
+#: inspection.py:269 inspection.py:303
+msgid "the document is too complex or protected."
+msgstr "le document est trop complexe ou il est protégé."
+
+#: inspection.py:272 inspection.py:292 inspection.py:311 inspection.py:326
+#: inspection.py:332 inspection.py:339
+#, python-format
+msgid "this is not a %(kind)s."
+msgstr "le fichier n’est pas de type %(kind)s."
+
+#: inspection.py:306
+msgid "documents with macros are not accepted."
+msgstr "les documents avec des macros ne sont pas acceptés."
+
+#: inspection.py:361
+#, python-format
+msgid "this type of file is not accepted. Use %(formats)s."
+msgstr "ce type de fichier n’est pas accepté. Utilisez %(formats)s."
+
+#: inspection.py:366
+msgid "the file is empty."
+msgstr "le fichier est vide."
+
+#: inspection.py:370 inspection.py:391
+#, python-format
+msgid "the file is larger than %(limit)s."
+msgstr "la taille du fichier dépasse %(limit)s."
+
+#: limits.py:27
+#, python-format
+msgid "%(count)s byte"
+msgid_plural "%(count)s bytes"
+msgstr[0] "%(count)s octet"
+msgstr[1] "%(count)s octets"
+
+#: limits.py:29
+#, python-format
+msgid "%(count)s KB"
+msgstr "%(count)s Ko"
+
+#: limits.py:30
+#, python-format
+msgid "%(count)s MB"
+msgstr "%(count)s Mo"
+
+#: models.py:20
+msgid "Not scanned"
+msgstr "Aucune analyse antivirus"
+
+#: services.py:49
+#, python-format
+msgid "Attach at most %(count)s file at a time."
+msgid_plural "Attach at most %(count)s files at a time."
+msgstr[0] "Joignez au maximum %(count)s fichier à la fois."
+msgstr[1] "Joignez au maximum %(count)s fichiers à la fois."
+
+#: services.py:62
+#, python-format
+msgid "The files add up to %(total)s; the limit is %(limit)s at a time."
+msgstr "La taille totale des fichiers atteint %(total)s. La limite par envoi est de %(limit)s."
+
+#: services.py:90
+msgid "You cannot add files to this record."
+msgstr "Vous ne pouvez pas ajouter de fichiers à ce dossier."
+
+#: services.py:122
+msgid "Only a supervisor can withdraw a file."
+msgstr "Seuls les responsables de la supervision peuvent retirer un fichier."
+
+#: services.py:125
+msgid "A reason is required."
+msgstr "Indiquez un motif."
+
+#: services.py:130
+msgid "This file was already withdrawn."
+msgstr "Ce fichier a déjà été retiré."
+
+#: services.py:168
+msgid "This file was withdrawn; only a supervisor can download it."
+msgstr "Ce fichier a été retiré. Seuls les responsables de la supervision peuvent le télécharger."
+
+#: templates/attachments/_files.html:12
+msgid "(download)"
+msgstr "(télécharger)"
+
+#: templates/attachments/_files.html:14
+msgid "Withdrawn"
+msgstr "Retiré"
+
+#: templates/attachments/_files.html:14 templates/attachments/withdraw.html:10
+#: views.py:82
+msgid "Withdraw file"
+msgstr "Retirer le fichier"
+
+#: views.py:80
+msgid "File withdrawn. Clients no longer reach it."
+msgstr "Fichier retiré. Les clients n’y ont plus accès."
