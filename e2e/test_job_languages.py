@@ -16,6 +16,7 @@ def test_french_scheduled_jobs_help(page: Page, sign_in_as, width, theme):
     expect(page.locator("html")).to_have_attribute("lang", "fr")
     if width < 576:
         page.locator('.vr-thumbbar [aria-controls="vr-nav"]').press("Enter")
+        page.locator("#vr-nav.show").wait_for()
     page.locator("#vr-nav").get_by_role("link", name="Tâches planifiées", exact=True).press("Enter")
 
     expect(page.get_by_role("heading", level=1)).to_have_text("Tâches planifiées")

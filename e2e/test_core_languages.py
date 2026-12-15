@@ -99,6 +99,7 @@ def test_core_pages_and_free_entry(
     nav = page.locator("#vr-nav")
     if view.phone:
         page.locator('.vr-thumbbar [aria-controls="vr-nav"]').press("Enter")
+        page.locator("#vr-nav.show").wait_for()
     expect(nav.get_by_role("link", name=dashboard, exact=True)).to_have_attribute(
         "aria-current", "page"
     )
