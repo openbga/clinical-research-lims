@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load i18n ui result_ui %}
+{% block breadcrumbs %}
+  {% url 'result-list' as results_url %}
+  {% breadcrumbs section=_("Results") section_url=results_url record=_("Instrument files") record_url=list_url current=page_title %}
+{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li>{% with state=attempt.status|instrument_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</li>
+    <li>{{ attempt.study.code }}</li>
+    <li>{{ attempt.source }}</li>
+    <li>{% blocktranslate with run=attempt.run %}Run {{ run }}{% endblocktranslate %}</li>
+    <li>{% blocktranslate with number=attempt.attempt %}Attempt {{ number }}{% endblocktranslate %}</li>
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if not locked and attempt.status == "rejected" and not following %}<a class="btn btn-outline-secondary" href="{% url 'instrument-check' %}">{% translate "Check instrument file" %}</a>{% endif %}
+  <a class="btn btn-primary" href="{% url 'instrument-download' attempt.pk %}" download>{% icon name="download" %}{% translate "Download receipt" %}</a>
+{% endblock %}
+{% block content %}
+{% if locked %}{% include "studies/_locked.html" only %}{% endif %}
+{% if attempt.status == "rejected" %}
+  {% notice tone="warning" label=_("No results saved") %}
+    {% if following %}
+      {% translate "A later attempt has its own receipt." %}
+    {% elif not locked %}
+      {% if exhausted %}{{ exhausted }}{% else %}{% translate "Correct the rejected lines and send the complete file again with the next attempt number. Include all withheld lines." %}{% endif %}
+    {% else %}
+      {% translate "One or more lines failed the check." %}
+    {% endif %}
+  {% endnotice %}
+{% else %}
+  {% notice tone="info" label=_("First results saved") %}
+    {% translate "This receipt shows the original quality decisions. Passed results need independent review. Open a specimen to see later revisions." %}
+  {% endnotice %}
+{% endif %}
+{% record_layout %}
+  {% fill lead %}
+    {% panel title=_("Instrument file") heading_id="instrument-heading" %}
+      <dl class="vr-facts">
+        {% fact label=_("Profile") value=attempt.profile %}
+        {% fact label=_("Data lines") value=attempt.line_count %}
+        {% fact label=_("File SHA-256") wide=True %}<span class="text-break">{{ attempt.checksum }}</span>{% endfact %}
+        {% if previous %}{% fact label=_("Previous attempt") %}<a href="{% url 'instrument-receipt' previous.pk %}">{% blocktranslate with number=previous.attempt %}Attempt {{ number }}{% endblocktranslate %}</a>{% endfact %}{% endif %}
+        {% if following %}
+          {% translate "Next attempt" context "instrument receipt" as next_attempt_label %}
+          {% fact label=next_attempt_label %}<a href="{% url 'instrument-receipt' following.pk %}">{% blocktranslate with number=following.attempt %}Attempt {{ number }}{% endblocktranslate %}</a>{% endfact %}
+        {% endif %}
+      </dl>
+    {% endpanel %}
+  {% endfill %}
+  {% panel title=_("Receipt lines") heading_id="receipt-lines-heading" table=True %}
+    <div class="vr-table-wrap">
+      <table class="table vr-table" aria-labelledby="receipt-lines-heading">
+        <thead><tr>
+          <th scope="col">{% translate "Line" context "CSV row" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          {% if attempt.status == 'accepted' %}
+            <th scope="col">{% translate "Specimen" %}</th>
+            <th scope="col">{% translate "Test" %}</th>
+            <th scope="col">{% translate "Quality control" %}</th>
+          {% else %}
+            <th scope="col">{% translate "Reason code" %}</th>
+            <th scope="col">{% translate "Reason" %}</th>
+          {% endif %}
+        </tr></thead>
+        <tbody>
+        {% for item in lines %}
+          <tr>
+            <th scope="row">{% blocktranslate with line=item.line context "CSV row" %}Line {{ line }}{% endblocktranslate %}</th>
+            <td>{% with state=item.status|instrument_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</td>
+            {% if item.result_id %}
+              <td class="text-wrap vr-break-anywhere"><a href="{% url 'result-detail' item.result.specimen_id %}">{{ item.result.specimen.barcode }}</a></td>
+              <td class="text-wrap vr-break-anywhere">{{ item.result.test_code }}</td>
+              <td>{% if item.result.qc == "hold" %}{% status label=item.result.get_qc_display tone="hold" plain=True %}{% else %}{% status label=item.result.get_qc_display tone="success" plain=True %}{% endif %}</td>
+            {% else %}
+              <td>{% if item.reason_code %}<code>{{ item.reason_code }}</code>{% else %}—{% endif %}</td>
+              <td class="vr-wrap">{{ item.get_reason_code_display|default:"—" }}</td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endpanel %}
+  {% history_panel events=attempt %}
+    {% history_item title=attempt.get_status_display at=attempt.recorded_at actor=attempt.actor by=_("Recorded by") %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% capture as identifier %}{{ attempt.study.code }} · {{ attempt.source }} · {{ attempt.run }} · {{ attempt.attempt }}{% endcapture %}{% record_foot identifier=identifier %}{% endblock %}

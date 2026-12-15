@@ -3,6 +3,7 @@
 from django import template
 from django.utils.html import format_html
 
+from results.models import InstrumentStatus
 from results.selectors import TONES, State
 
 register = template.Library()
@@ -11,6 +12,11 @@ register = template.Library()
 @register.filter
 def result_status(state):
     return {"label": State(state).label, "tone": TONES[state]}
+
+
+@register.filter
+def instrument_status(state):
+    return InstrumentStatus(state)
 
 
 @register.filter

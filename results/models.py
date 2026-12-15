@@ -123,3 +123,100 @@ class ResultReview(models.Model):
                 name="result_review_decision",
             )
         ]
+
+
+class InstrumentStatus(models.TextChoices):
+    ACCEPTED = "accepted", pgettext_lazy("instrument receipt", "Accepted")
+    REJECTED = "rejected", pgettext_lazy("instrument receipt", "Rejected")
+    WITHHELD = "withheld", pgettext_lazy("instrument receipt", "Withheld")
+
+    @property
+    def tone(self):
+        return {self.ACCEPTED: "success", self.REJECTED: "danger", self.WITHHELD: "neutral"}[self]
+
+
+class InstrumentReason(models.TextChoices):
+    DUPLICATE = "duplicate", pgettext_lazy("instrument receipt", "Repeated barcode")
+    UNAVAILABLE = "unavailable", pgettext_lazy("instrument receipt", "No specimen awaiting entry")
+    PROTOCOL = "protocol", pgettext_lazy("instrument receipt", "Check the test code and unit")
+    VALUE = "value", pgettext_lazy("instrument receipt", "Check the result value")
+    QC = "qc", pgettext_lazy("instrument receipt", "Use pass or hold")
+    REASON = "reason", pgettext_lazy("instrument receipt", "Check the reason for this result")
+
+
+ATTEMPT_CHOICES = [
+    (status.value, status.label)
+    for status in (InstrumentStatus.ACCEPTED, InstrumentStatus.REJECTED)
+]
+
+
+class InstrumentAttempt(models.Model):
+    """One complete, immutable receipt. The laboratory keeps the original source file."""
+
+    study = models.ForeignKey("studies.Study", on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    profile = models.CharField(max_length=16)
+    source = models.CharField(max_length=16)
+    run = models.PositiveIntegerField()
+    attempt = models.PositiveSmallIntegerField()
+    checksum = models.CharField(max_length=64)
+    status = models.CharField(max_length=8, choices=ATTEMPT_CHOICES)
+    line_count = models.PositiveSmallIntegerField()
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(
+                fields=("study", "source", "run", "attempt"), name="instrument_attempt_key"
+            ),
+            models.UniqueConstraint(
+                fields=("study", "source", "run"),
+                condition=Q(status=InstrumentStatus.ACCEPTED),
+                name="instrument_run_accepted_once",
+            ),
+            models.CheckConstraint(
+                condition=Q(
+                    profile="INS1",
+                    source="SIM01",
+                    run__range=(1, 999999999),
+                    attempt__range=(1, 9999),
+                    checksum__regex=r"^[0-9a-f]{64}$",
+                    line_count__range=(1, 100),
+                    status__in=(InstrumentStatus.ACCEPTED, InstrumentStatus.REJECTED),
+                ),
+                name="instrument_attempt_valid",
+            ),
+        ]
+
+
+class InstrumentLine(models.Model):
+    """No submitted identifiers, values or explanations survive a rejected attempt."""
+
+    attempt = models.ForeignKey(InstrumentAttempt, on_delete=models.PROTECT, related_name="lines")
+    line = models.PositiveSmallIntegerField()
+    status = models.CharField(max_length=8, choices=InstrumentStatus.choices)
+    reason_code = models.CharField(max_length=16, blank=True, choices=InstrumentReason.choices)
+    result = models.OneToOneField(
+        Result, null=True, blank=True, on_delete=models.PROTECT, related_name="instrument_line"
+    )
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("line",)
+        constraints = [
+            models.UniqueConstraint(fields=("attempt", "line"), name="instrument_attempt_line"),
+            models.CheckConstraint(
+                condition=Q(line__range=(2, 101))
+                & (
+                    Q(status=InstrumentStatus.ACCEPTED, result__isnull=False, reason_code="")
+                    | Q(status=InstrumentStatus.WITHHELD, result__isnull=True, reason_code="")
+                    | Q(
+                        status=InstrumentStatus.REJECTED,
+                        result__isnull=True,
+                        reason_code__in=InstrumentReason.values,
+                    )
+                ),
+                name="instrument_line_disposition",
+            ),
+        ]

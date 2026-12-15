@@ -26,7 +26,7 @@ from . import csv_entry
 from .forms import ConfirmImportForm, EntryForm, ImportForm, ReviewForm, WorklistFilter
 from .models import Decision, Quality
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
-from .selectors import State, entry_studies, result_worklist
+from .selectors import State, entry_studies, file_studies, result_worklist
 from .services import confirm_import, preview_import, review_result, submit_result
 
 COLUMNS = {
@@ -43,6 +43,9 @@ COLUMNS = {
 @one_reading()
 def result_list(request):
     actor = reading_account(request)
+    can_files = (
+        bool(effective_roles(actor).intersection(ENTRY_ROLES)) and file_studies(actor).exists()
+    )
     return list_response(
         request,
         queryset=result_worklist(actor),
@@ -56,8 +59,8 @@ def result_list(request):
         placeholder=_("Barcode, study code or test code"),
         inline=("state", "study"),
         extra={
-            "can_enter": bool(effective_roles(actor).intersection(ENTRY_ROLES))
-            and entry_studies(actor).exists()
+            "can_enter": can_files and entry_studies(actor).exists(),
+            "can_files": can_files,
         },
     )
 

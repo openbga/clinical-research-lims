@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n ui result_ui %}
 {% block page_actions %}
+  {% if can_files %}<a class="btn btn-outline-secondary" href="{% url 'instrument-list' %}">{% translate "Instrument files" %}</a>{% endif %}
   {% if can_enter %}<a class="btn btn-primary" href="{% url 'result-import' %}">{% translate "Import results" %}</a>{% endif %}
 {% endblock %}
 {% block content %}

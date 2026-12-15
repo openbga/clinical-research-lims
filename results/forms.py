@@ -8,13 +8,19 @@ from studies.forms import StudyScopeFilter
 from studies.models import ResultFormat, Study
 
 from . import csv_entry
-from .models import MAX_QUALITATIVE, Decision, Quality
+from .models import ATTEMPT_CHOICES, MAX_QUALITATIVE, Decision, Quality
 from .selectors import State
 
 
 class WorklistFilter(StudyScopeFilter):
     state = forms.ChoiceField(
         label=_("Status"), choices=[("", _("All statuses")), *State.choices], required=False
+    )
+
+
+class InstrumentFilter(StudyScopeFilter):
+    status = forms.ChoiceField(
+        label=_("Status"), choices=[("", _("All statuses")), *ATTEMPT_CHOICES], required=False
     )
 
 

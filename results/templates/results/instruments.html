@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n ui result_ui %}
+{% block page_actions %}
+  {% if can_check %}
+    <a class="btn btn-primary" href="{% url 'instrument-check' %}">{% translate "Check instrument file" %}</a>
+  {% else %}
+    <button type="button" class="btn btn-primary" disabled aria-describedby="check-unavailable">{% translate "Check instrument file" %}</button>
+  {% endif %}
+{% endblock %}
+{% block page_intro %}{% if not can_check %}<p class="vr-page-intro" id="check-unavailable">{% translate "Checking a file requires access to an open study." %}</p>{% endif %}{% endblock %}
+{% block content %}
+{% panel title=_("Instrument files") heading_id="instruments-heading" hidden_title=True table=True %}
+  {% grid_toolbar label=_("Filter instrument files") grid="results.instruments" %}
+  {% list_results items=page_obj noun=_("attempts") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No instrument receipts yet") empty_body=_("Rejected files and confirmed imports appear here.") %}
+    {% chosen_query_string as list_query %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" data-vr-grid="results.instruments" data-vr-grid-version="1" aria-labelledby="instruments-heading">
+        <thead><tr>
+          {% sort_header label=_("Run") asc="run" desc="-run" col="run" locked=True %}
+          {% sort_header label=_("Status") asc="status" desc="-status" col="status" %}
+          {% sort_header label=_("Attempt") asc="attempt" desc="-attempt" col="attempt" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Source") asc="source" desc="-source" col="source" priority="low" %}
+          {% translate "Recorded" context "instrument receipt time" as recorded_label %}
+          {% sort_header label=recorded_label asc="recorded" desc="-recorded" col="recorded" first="desc" %}
+          {% sort_header label=_("Recorded by") asc="actor" desc="-actor" col="actor" priority="low" %}
+        </tr></thead>
+        <tbody>
+        {% for item in page_obj %}
+          <tr>
+            <th scope="row"><a class="vr-row-link" href="{% url 'instrument-receipt' item.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{% blocktranslate with run=item.run %}Run {{ run }}{% endblocktranslate %}<span class="visually-hidden"> · {{ item.study.code }} · {% blocktranslate with number=item.attempt %}Attempt {{ number }}{% endblocktranslate %}</span></a></th>
+            <td>{% with state=item.status|instrument_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</td>
+            <td>{{ item.attempt }}</td>
+            <td class="vr-id vr-id-wrap">{{ item.study.code }}</td>
+            <td class="vr-id">{{ item.source }}</td>
+            <td><time datetime="{{ item.recorded_at|date:'c' }}">{{ item.recorded_at|date:"Y-m-d H:i T" }}</time></td>
+            <td class="vr-break-anywhere">{{ item.actor.get_username }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

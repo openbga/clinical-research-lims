@@ -10,7 +10,7 @@ from specimens.selectors import eligible_specimens
 from studies.locking import with_lock_state
 from studies.permissions import staff_studies
 
-from .models import Decision, Quality, Result
+from .models import Decision, InstrumentAttempt, Quality, Result
 from .permissions import ENTRY_ROLES, EXPORT_ROLES, READ_ROLES
 
 
@@ -35,9 +35,18 @@ def _specimens(user):
     return eligible_specimens().filter(visit__participant__study__in=staff_studies(user))
 
 
-def entry_studies(user):
+def file_studies(user):
+    """Entry roles may read complete files, including historical receipts and checksums."""
     require_role(user, *ENTRY_ROLES)
-    return with_lock_state(staff_studies(user)).filter(locked=False)
+    return staff_studies(user)
+
+
+def entry_studies(user):
+    return with_lock_state(file_studies(user)).filter(locked=False)
+
+
+def instrument_attempts(user):
+    return InstrumentAttempt.objects.filter(study__in=file_studies(user))
 
 
 def result_worklist(user):

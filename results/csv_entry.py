@@ -5,6 +5,7 @@ integrity, not secrecy. No upload, filename or draft is retained in the session 
 """
 
 import csv
+import re
 from io import StringIO
 from typing import NamedTuple
 
@@ -40,32 +41,45 @@ class Target(NamedTuple):
 
 HEADER = (",".join(Row._fields) + "\r\n").encode("utf-8")
 
+# csv.reader(strict=True) still treats a quote inside an unquoted field as
+# ordinary text. The instrument agreement only permits doubled quotes inside
+# a quoted field. The original six-column importer keeps its CSV dialect.
+_FIELD = r'(?:"(?:[^"\r\n]++|"")*+"|[^,"\r\n]*+)'
+_RECORD = re.compile(rf"{_FIELD}(?:,{_FIELD})*+")
+
 
 @sensitive_variables()
-def read_rows(content):
-    if len(content) > MAX_BYTES:
+def _physical_records(stream):
+    for line, record in enumerate(stream, 1):
+        if not _RECORD.fullmatch(record.rstrip("\r\n")):
+            raise ValidationError(_("Check the CSV formatting at line %(line)s.") % {"line": line})
+        yield record
+
+
+@sensitive_variables()
+def read_records(content, columns, width_error, *, strict_quotes=False):
+    if not isinstance(content, bytes) or len(content) > MAX_BYTES:
         raise ValidationError(_("Choose a CSV file no larger than 128 KiB."))
     try:
         text = content.decode("utf-8-sig")
     except UnicodeDecodeError:
         raise ValidationError(_("Save the CSV file as UTF-8 and try again.")) from None
-    reader = csv.reader(StringIO(text, newline=""), strict=True)
+    stream = StringIO(text, newline="")
+    reader = csv.reader(_physical_records(stream) if strict_quotes else stream, strict=True)
     rows = []
     try:
-        if next(reader, []) != list(Row._fields):
+        if next(reader, []) != list(columns):
             raise ValidationError(_("Use the column names and order from the CSV template."))
         for line, fields in enumerate(reader, 2):
             if line > MAX_ROWS + 1:
                 raise ValidationError(_("Include at most 100 result rows per file."))
-            if len(fields) != len(Row._fields):
-                raise ValidationError(
-                    _("Line %(line)s needs six fields, including a reason column.") % {"line": line}
-                )
+            if len(fields) != len(columns):
+                raise ValidationError(width_error % {"line": line})
             if reader.line_num != line or any("\x00" in field for field in fields):
                 raise ValidationError(
                     _("Line %(line)s contains a line break or a null character.") % {"line": line}
                 )
-            rows.append(Row(*fields))
+            rows.append(fields)
     except csv.Error:
         raise ValidationError(
             _("Check the CSV formatting at line %(line)s.") % {"line": len(rows) + 2}
@@ -73,6 +87,16 @@ def read_rows(content):
     if not rows:
         raise ValidationError(_("Add at least one row after the header."))
     return rows
+
+
+@sensitive_variables()
+def read_rows(content):
+    records = read_records(
+        content,
+        Row._fields,
+        _("Line %(line)s needs six fields, including a reason column."),
+    )
+    return [Row(*fields) for fields in records]
 
 
 @sensitive_variables()

@@ -29,6 +29,7 @@ from .models import (
     MAX_DIGITS,
     MAX_QUALITATIVE,
     Decision,
+    InstrumentReason,
     Quality,
     Result,
     ResultReview,
@@ -39,6 +40,14 @@ from .permissions import ENTRY_ROLES, REVIEW_ROLES
 # silent rounding by the database. The recorded number of places survives a database read.
 DECIMAL = re.compile(rf"-?[0-9]{{1,{MAX_DIGITS - MAX_DECIMALS}}}(?:\.[0-9]{{1,{MAX_DECIMALS}}})?")
 STALE = gettext_lazy("This result changed. Open the specimen again and check the latest revision.")
+
+
+class FirstEntryErrors(ValidationError):
+    """Only actual data errors, with a stable code for each failed line."""
+
+    @property
+    def codes_by_line(self):
+        return {error.params["line"]: error.code for error in self.error_list}
 
 
 @sensitive_variables()
@@ -141,7 +150,7 @@ def _observation(specimen, value, qc, reason, previous=None):
 
 
 @sensitive_variables()
-def _append(actor, result, *, batch=None, line=None):
+def _append(actor, result, *, batch=None, instrument=None, line=None):
     """Manual and CSV submissions use the same checks, record and audit event."""
     result.entered_by = actor
     result.save(force_insert=True)
@@ -149,6 +158,8 @@ def _append(actor, result, *, batch=None, line=None):
     details = {"revision": result.revision, "qc": result.qc}
     if batch:
         details.update(csv_batch=batch, line=line)
+    if instrument:
+        details.update(instrument_attempt=instrument.pk, line=line)
     record_event(actor=actor, action="result.submitted", obj=result, after=details)
     return result
 
@@ -164,7 +175,11 @@ def submit_result(*, actor, specimen_id, value, qc, expected_revision, reason=""
 
 @sensitive_variables()
 def _first_entries(study_id, rows, *, lock=False):
-    """Both requests check every line. The caller owns the study scope and, on save, locks."""
+    """The caller holds study scope. Each failed line has one stable code, never an input.
+
+    The current protocol has one test per barcode. Keep resolution of the test and
+    the target revision here so both file formats follow the same first-entry rules.
+    """
     candidates = (
         eligible_specimens()
         .filter(
@@ -176,6 +191,14 @@ def _first_entries(study_id, rows, *, lock=False):
         .order_by("pk")
     )
     if lock:
+        # Lock each level in primary key order, independent of file order. The study
+        # row already serializes new results, changes in eligibility and closeout.
+        list(
+            Visit.objects.filter(pk__in=candidates.values("visit_id"))
+            .order_by("pk")
+            .select_for_update(of=("self",))
+            .values_list("pk", flat=True)
+        )
         candidates = candidates.select_for_update(of=("self",))
     available = {specimen.barcode: specimen for specimen in candidates}
     entries, targets, errors = [], [], []
@@ -184,26 +207,43 @@ def _first_entries(study_id, rows, *, lock=False):
         specimen = available.get(row.barcode)
         if row.barcode in seen:
             errors.append(
-                _("Line %(line)s repeats a barcode already in this file.") % {"line": line}
+                ValidationError(
+                    _("Line %(line)s repeats a barcode already in this file."),
+                    code=InstrumentReason.DUPLICATE,
+                    params={"line": line},
+                )
             )
         elif specimen is None:
             errors.append(
-                _("Line %(line)s has no specimen awaiting entry in this study. Check the barcode.")
-                % {"line": line}
+                ValidationError(
+                    _(
+                        "Line %(line)s has no specimen awaiting entry in this study. "
+                        "Check the barcode."
+                    ),
+                    code=InstrumentReason.UNAVAILABLE,
+                    params={"line": line},
+                )
             )
         elif (
             row.test_code != specimen.requirement.test_code or row.unit != specimen.requirement.unit
         ):
             errors.append(
-                _("Line %(line)s must match the protocol test code and unit exactly.")
-                % {"line": line}
+                ValidationError(
+                    _("Line %(line)s must match the protocol test code and unit exactly."),
+                    code=InstrumentReason.PROTOCOL,
+                    params={"line": line},
+                )
             )
         else:
             try:
                 observation = _observation(specimen, row.value, row.qc, row.reason)
             except ValidationError as exc:
                 errors.append(
-                    _("Line %(line)s. %(error)s") % {"line": line, "error": exc.messages[0]}
+                    ValidationError(
+                        _("Line %(line)s. %(error)s"),
+                        code=InstrumentReason(next(iter(exc.error_dict))),
+                        params={"line": line, "error": exc.messages[0]},
+                    )
                 )
             else:
                 entries.append(observation)
@@ -214,8 +254,17 @@ def _first_entries(study_id, rows, *, lock=False):
                 )
         seen.add(row.barcode)
     if errors:
-        raise ValidationError(errors)
+        raise FirstEntryErrors(errors)
     return entries, targets
+
+
+@sensitive_variables()
+def _normalized_rows(rows, entries):
+    """Sign exactly what the preview shows, including precision and a single sign for zero."""
+    return [
+        row._replace(value=entry.value, reason=entry.reason)
+        for row, entry in zip(rows, entries, strict=True)
+    ]
 
 
 @sensitive_variables()
@@ -227,11 +276,7 @@ def preview_import(*, actor, study_id, content, as_results=False):
     require_open(study_id)
     rows = csv_entry.read_rows(content)
     entries, targets = _first_entries(study_id, rows)
-    # Display exactly what will be stored, including precision and a single sign for zero.
-    rows = [
-        row._replace(value=entry.value, reason=entry.reason)
-        for row, entry in zip(rows, entries, strict=True)
-    ]
+    rows = _normalized_rows(rows, entries)
     return (entries if as_results else rows), csv_entry.sign(actor, study_id, rows, targets)
 
 
@@ -242,13 +287,6 @@ def confirm_import(*, actor, token):
     actor = hold_actor(actor)
     study_id, rows, expected = csv_entry.read_preview(actor, token)
     lock_study(actor, study_id, *ENTRY_ROLES)
-    # Lock in primary key order, independent of CSV order. One query per lock level.
-    list(
-        Visit.objects.filter(pk__in={s.visit_id for s in expected}, participant__study_id=study_id)
-        .order_by("pk")
-        .select_for_update(of=("self",))
-        .values_list("pk", flat=True)
-    )
     entries, current = _first_entries(study_id, rows, lock=True)
     if expected != current:
         raise ValidationError(
