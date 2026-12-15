@@ -91,6 +91,7 @@ def test_transfer_comparison_in_each_language(page, sign_in_as, view, language):
     expect(dialog).to_contain_text("transfer,release,status")
     submit = dialog.get_by_role("button", name=compare, exact=True)
     header = "transfer,release,status\r\n"
+    expect(submit).to_be_enabled()
     upload.set_input_files(
         {
             "name": "example.csv",
@@ -101,6 +102,7 @@ def test_transfer_comparison_in_each_language(page, sign_in_as, view, language):
     submit.press("Enter")
     expect(dialog).to_contain_text(error)
     assert not Acknowledgement.objects.exists()
+    expect(submit).to_be_enabled()
     upload.set_input_files(
         {
             "name": "example.csv",
