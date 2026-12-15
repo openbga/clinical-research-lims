@@ -1,0 +1,70 @@
+{
+  "title": "Consigner une livraison antérieure",
+  "purpose": "Consignez la livraison externe d’un fichier désormais bloqué.",
+  "summary": "La consignation est réservée aux responsables de la supervision du laboratoire et aux administrateurs. Vérifiez que ce fichier précis a déjà été livré au promoteur et conservez la référence externe. N’envoyez pas ce fichier.",
+  "tasks": [
+    {
+      "title": "Vérifier la livraison externe",
+      "steps": [
+        "Comparez le nom du fichier, le code de l’étude et le promoteur au justificatif de livraison.",
+        "Vérifiez la date et l’heure de préparation. Sélectionnez [[Annuler]] si vous ne pouvez pas confirmer la livraison."
+      ]
+    },
+    {
+      "title": "Consigner la livraison antérieure",
+      "steps": [
+        "Saisissez les valeurs réelles dans [[Date et heure de livraison]], selon l’heure locale du laboratoire, et dans [[Référence de livraison]].",
+        "Expliquez dans [[Motif]] pourquoi vous consignez cette livraison après coup.",
+        "Cochez [[Je confirme que ce fichier exact a déjà été livré au promoteur]] après avoir vérifié le justificatif.",
+        "Sélectionnez [[Consigner une livraison antérieure]]. Consultez l’historique et convenez du suivi avec le promoteur."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cette exception sert exclusivement à consigner une livraison déjà effectuée.",
+    "[[Date et heure de livraison]] doit être postérieure à la préparation et au plus tard à l’instant présent. L’application conserve aussi l’horodatage de la consignation.",
+    "Si le fichier n’a pas été envoyé, sélectionnez [[Annuler]], puis [[Annuler le transfert]] sur la page du transfert.",
+    "Une fois la livraison consignée, le fichier attend la réponse du promoteur. Toute correction approuvée fait l’objet d’un transfert distinct."
+  ],
+  "sections": [
+    {
+      "title": "Quand ce formulaire est disponible",
+      "paragraphs": [
+        "Seuls les responsables de la supervision du laboratoire affectés à l’étude et les administrateurs peuvent utiliser ce formulaire. Il est réservé aux fichiers préparés puis bloqués parce qu’au moins une libération a changé ou est devenue indisponible. Le blocage empêche le téléchargement et la consignation habituelle de la remise.",
+        "Utilisez la date et l’heure réelles du justificatif externe, indépendamment du moment où la libération a changé. L’avertissement indique la date et l’heure de préparation. Vérifiez que le nom du fichier, le code de l’étude et le promoteur correspondent au justificatif. En cas de doute, annulez et vérifiez les faits avant de poursuivre."
+      ]
+    },
+    {
+      "title": "Justificatif de livraison antérieure",
+      "items": [
+        {
+          "label": "Date et heure de livraison",
+          "description": "Obligatoire. Saisissez la date et l’heure réelles du justificatif externe selon l’heure locale du laboratoire. Elles doivent être postérieures à la préparation et au plus tard à l’instant présent."
+        },
+        {
+          "label": "Référence de livraison",
+          "description": "Obligatoire. Saisissez la référence externe, jusqu’à 120 caractères. Omettez les noms et les informations sur les participants."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire. Expliquez le retard de consignation en 500 caractères au maximum. Omettez les noms, les codes des participants et les résultats."
+        },
+        {
+          "label": "Je confirme que ce fichier exact a déjà été livré au promoteur",
+          "description": "Cochez cette case uniquement si le justificatif confirme la livraison de ce fichier précis."
+        },
+        {
+          "label": "Consigner une livraison antérieure",
+          "description": "Revérifie l’accès à l’étude et le statut du transfert. Si la remise ou l’annulation est consignée entre-temps, l’enregistrement est refusé. Le transfert passe au statut En attente de réponse. L’historique conserve le compte, l’heure de livraison, l’heure d’enregistrement, la référence et le motif. Les résultats restent figés. L’étude doit encore être ouverte au moment de la consignation."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au transfert sans consigner de livraison."
+        }
+      ],
+      "paragraphs": [
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie à titre de référence. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer."
+      ]
+    }
+  ]
+}

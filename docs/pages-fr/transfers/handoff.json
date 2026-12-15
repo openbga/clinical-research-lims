@@ -1,0 +1,57 @@
+{
+  "title": "Consigner la remise",
+  "purpose": "Confirmez la livraison externe d’un fichier préparé pour le promoteur.",
+  "summary": "Consignez la référence dès que vous avez remis ce fichier précis au promoteur par le canal convenu. La livraison se fait en dehors de ce formulaire.",
+  "tasks": [
+    {
+      "title": "Confirmer la livraison",
+      "steps": [
+        "Vérifiez le nom du fichier, l’étude et le promoteur affichés au-dessus du formulaire à l’aide du justificatif de livraison.",
+        "Saisissez le code dans [[Référence de livraison]].",
+        "Sélectionnez [[Consigner la remise]]. Le transfert passe au statut En attente de réponse."
+      ]
+    },
+    {
+      "title": "Quitter sans confirmer la livraison",
+      "steps": [
+        "Sélectionnez [[Annuler]] si le fichier est incorrect ou si la livraison reste à faire.",
+        "Sur la page du transfert, vérifiez le statut et la somme de contrôle du fichier avant de poursuivre."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Saisissez uniquement un code de livraison. Omettez les noms et les informations sur les participants.",
+    "Une libération suspendue ou remplacée bloque la remise à l’enregistrement. Si le fichier a déjà été livré, gardez la référence et prévenez votre responsable de la supervision.",
+    "Une fois la livraison consignée, vous pouvez consigner la réponse du promoteur. L’annulation du fichier devient alors impossible."
+  ],
+  "sections": [
+    {
+      "title": "Avant de confirmer",
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts.",
+        "Vérifiez le nom du fichier, le code de l’étude et le promoteur dans le justificatif de livraison externe. Le fichier doit être au statut Préparé et toutes ses libérations doivent rester admissibles.",
+        "Si le fichier est bloqué alors que la livraison a déjà eu lieu, gardez la référence. Un responsable de la supervision du laboratoire peut utiliser Consigner une livraison antérieure sur le fichier bloqué pour indiquer la date et l’heure réelles ainsi que le motif."
+      ]
+    },
+    {
+      "title": "Enregistrement de la livraison",
+      "items": [
+        {
+          "label": "Référence de livraison",
+          "description": "Obligatoire. Saisissez le code de livraison externe, jusqu’à 120 caractères. Omettez les noms et les informations sur les participants."
+        },
+        {
+          "label": "Consigner la remise",
+          "description": "Consigne la référence, le compte et l’heure d’enregistrement dans l’historique du transfert. Le fichier passe au statut En attente de réponse et vous pouvez en préparer un autre. La remise d’un fichier devenu obsolète ou déjà remis est refusée. L’étude doit être ouverte."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au transfert sans consigner la livraison."
+        }
+      ],
+      "paragraphs": [
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie à titre de référence. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer."
+      ]
+    }
+  ]
+}

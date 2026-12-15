@@ -1,0 +1,129 @@
+{
+  "title": "Comparaison de l’accusé de réception",
+  "purpose": "Repérez les écarts par ligne et faites le suivi auprès du promoteur.",
+  "summary": "Vérifiez la réponse du promoteur par rapport aux libérations exactes d’un transfert livré. Retrouvez les lignes à examiner dans l’accusé de réception d’origine.",
+  "tasks": [
+    {
+      "title": "Examiner un écart",
+      "steps": [
+        "Vérifiez que la [[Somme de contrôle SHA-256]] correspond à celle de l’accusé de réception d’origine.",
+        "Sous [[Écarts]], suivez un lien dans [[Libération figée]] pour consulter la ligne enregistrée.",
+        "Consultez les [[Lignes d’acceptation]] et les [[Lignes de rejet]] pour contrôler la réponse. L’en-tête compte comme ligne 1.",
+        "Utilisez la colonne [[Suivi]] pour clarifier chaque écart avec le promoteur."
+      ]
+    },
+    {
+      "title": "Terminer une vérification",
+      "steps": [
+        "Consultez toutes les pages de la section [[Écarts]].",
+        "Une fois tous les écarts traités, sélectionnez [[Vérifier l’accusé de réception]] et expliquez comment vous les avez résolus."
+      ]
+    },
+    {
+      "title": "Consigner la décision finale du promoteur",
+      "steps": [
+        "Ouvrez le lien sous [[Transfert]].",
+        "Si le statut est toujours [[En attente de réponse]], utilisez [[Consigner la réponse]] lorsque le promoteur confirme sa décision pour l’ensemble du fichier."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une libération citée deux fois compte une seule fois. Les réponses contradictoires restent à traiter jusqu’à la consignation de la vérification.",
+    "L’identifiant inconnu figure dans le fichier d’origine. Retrouvez-le à l’aide des numéros de ligne affichés ici.",
+    "Une réponse par libération peut inclure des rejets. Vérifiez à la fois la couverture et les décisions.",
+    "Une nouvelle comparaison ou la décision finale du promoteur laisse cette vérification ouverte."
+  ],
+  "sections": [
+    {
+      "title": "Comparaison de l’accusé de réception",
+      "items": [
+        {
+          "label": "Numéro de comparaison, transfert, étude et promoteur",
+          "description": "Le numéro ACK identifie une réponse distincte. Le numéro TR identifie la livraison. Vérifiez le code de l’étude et le promoteur avant d’agir."
+        },
+        {
+          "label": "Transfert",
+          "description": "Ouvre le fichier livré et son historique. Le statut à côté du lien reflète la remise et la décision finale du promoteur. La comparaison ou la vérification de l’accusé de réception est indépendante de ce statut."
+        },
+        {
+          "label": "Somme de contrôle SHA-256",
+          "description": "Empreinte des octets exacts de l’accusé de réception, fins de ligne comprises. Conservez l’original en dehors de l’application selon votre accord de transfert."
+        },
+        {
+          "label": "Lignes de données",
+          "description": "Nombre de lignes dans la réponse du promoteur, hors en-tête. Chaque ligne répétée est comptée."
+        },
+        {
+          "label": "Couverture",
+          "description": "Une réponse par libération indique que chaque libération figée figure une seule fois dans la réponse et qu’aucun identifiant supplémentaire n’a été fourni. Contrôler les lignes indique des réponses manquantes, en double ou portant sur des identifiants inconnus."
+        },
+        {
+          "label": "Acceptées et Rejetées",
+          "description": "Chaque compteur indique le nombre de libérations figées ayant reçu une seule réponse de ce type. Un seul rejet exige une vérification, même si la couverture est complète."
+        },
+        {
+          "label": "Sans réponse",
+          "description": "Compte les libérations figées absentes de l’accusé de réception. Demandez au promoteur la décision manquante."
+        },
+        {
+          "label": "Réponses en double",
+          "description": "Une libération figée figure plusieurs fois dans la réponse. Réponses contradictoires indique que les deux décisions y figurent. Confirmez une seule décision avec le promoteur."
+        },
+        {
+          "label": "Libérations inconnues",
+          "description": "Compte une fois chaque identifiant distinct absent du fichier livré, même s’il est répété dans la réponse. Vérifiez le transfert et les lignes avec le promoteur."
+        }
+      ],
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts.",
+        "Chaque libération distincte est classée une seule fois. Les identifiants inconnus restent comptés dans Libérations inconnues, même si les réponses se répètent ou se contredisent."
+      ]
+    },
+    {
+      "title": "Écarts",
+      "items": [
+        {
+          "label": "Libération figée",
+          "description": "Sélectionnez une libération connue pour ouvrir sa ligne dans le transfert. Inconnue indique un identifiant absent de ce transfert. Seuls les numéros de ligne permettent de retrouver cet identifiant dans le CSV d’origine."
+        },
+        {
+          "label": "Écart",
+          "description": "Une ligne par écart. Les identifiants fournis sont triés selon leur première apparition. Les libérations sans réponse suivent dans l’ordre du transfert. Chaque page affiche jusqu’à 25 écarts."
+        },
+        {
+          "label": "Lignes d’acceptation et Lignes de rejet",
+          "description": "Numéros de ligne par décision dans le CSV d’origine. L’en-tête compte comme ligne 1. Un tiret indique l’absence de ligne pour cette décision."
+        },
+        {
+          "label": "Suivi",
+          "description": "Contrôle suggéré pour chaque écart. Les échanges avec le promoteur et toute modification des résultats se font séparément."
+        },
+        {
+          "label": "Aucun écart",
+          "description": "Chaque libération a reçu une seule réponse d’acceptation et aucun identifiant supplémentaire ne figure dans le fichier. La vérification est superflue."
+        }
+      ]
+    },
+    {
+      "title": "Actions et historique",
+      "items": [
+        {
+          "label": "À vérifier",
+          "description": "Cette comparaison comporte des écarts et reste dans la file de vérification. Les nouvelles comparaisons, les réémissions et les réponses finales laissent ces écarts ouverts."
+        },
+        {
+          "label": "Vérifier l’accusé de réception",
+          "description": "Après avoir clarifié tous les écarts, saisissez un motif pour clore cette seule vérification. L’action est possible une seule fois par comparaison comportant des écarts."
+        },
+        {
+          "label": "Vérifiée",
+          "description": "La vérification est terminée. Les décomptes et les écarts d’origine restent visibles."
+        },
+        {
+          "label": "Historique",
+          "description": "Affiche les dates, heures et comptes de la comparaison et de la vérification, ainsi que le motif de vérification s’il a été consigné. Après verrouillage de l’étude, la comparaison et sa vérification restent consultables."
+        }
+      ]
+    }
+  ]
+}

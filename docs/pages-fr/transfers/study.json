@@ -1,0 +1,193 @@
+{
+  "title": "Transferts de l’étude",
+  "purpose": "Vérifiez le prochain fichier destiné au promoteur et retrouvez les transferts précédents de l’étude.",
+  "summary": "Vérifiez les résultats libérés à partir de la spécification du promoteur. Préparez un fichier à partir de l’aperçu ou ouvrez un transfert antérieur pour faire le suivi de la livraison.",
+  "tasks": [
+    {
+      "title": "Vérifier et préparer un fichier",
+      "steps": [
+        "Vérifiez l’étude et le promoteur en haut de la page.",
+        "Examinez les [[Résultats libérés]]. Suivez un code-barres d’échantillon ou un numéro de transfert précédent pour vérifier une ligne.",
+        "Développez [[Spécification du fichier]] pour vérifier les codes d’analyse et les en-têtes de colonne.",
+        "Sélectionnez [[Préparer le transfert]] pour figer ces lignes dans un fichier. Téléchargez-le depuis la page du transfert, puis livrez-le."
+      ]
+    },
+    {
+      "title": "Créer ou modifier une spécification",
+      "steps": [
+        "Sélectionnez [[Nouvelle spécification]] ou [[Réviser la spécification]].",
+        "Vérifiez chaque code d’analyse et chaque en-tête, indiquez un motif et enregistrez la version. Revenez ici pour contrôler l’aperçu."
+      ]
+    },
+    {
+      "title": "Faire le suivi d’un fichier rejeté",
+      "steps": [
+        "Sous [[Transferts]], ouvrez le numéro du transfert rejeté et consultez son historique.",
+        "Revenez à l’étude et vérifiez les lignes proposées en tenant compte de la réponse du promoteur. Traitez les problèmes avant de préparer un remplacement."
+      ]
+    },
+    {
+      "title": "Repérer les fichiers concernés par une libération modifiée",
+      "steps": [
+        "Ouvrez le numéro sous [[Livraisons concernées]] ou sélectionnez [[Afficher les transferts concernés]] pour filtrer l’historique.",
+        "Repérez [[Libération modifiée]] sur la page du transfert et faites le suivi auprès du promoteur. Seule une révision libérée peut figurer dans une correction.",
+        "Dans l’historique de l’étude, sélectionnez [[Afficher tous les transferts]] pour retirer le filtre."
+      ]
+    },
+    {
+      "title": "Faire le suivi d’un accusé de réception",
+      "steps": [
+        "Quand l’avis s’affiche, sélectionnez [[Afficher les transferts à vérifier]] sous [[Accusés de réception à vérifier]].",
+        "Sélectionnez [[Vérifier les écarts]] pour un transfert, puis ouvrez une comparaison pour examiner ses écarts."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "L’aperçu affiche jusqu’à 100 libérations, de la plus ancienne à la plus récente. Après avoir consigné la remise, revenez ici pour consulter les lignes restantes.",
+    "Des résultats plus récents en cours de vérification peuvent exclure une libération antérieure du prochain fichier.",
+    "Un fichier préparé sans remise bloque les modifications de la spécification. Ouvrez le transfert pour consigner la remise ou annulez le fichier s’il n’a pas été envoyé.",
+    "La préparation fige une copie du fichier ici. La livraison s’effectue séparément par le canal convenu.",
+    "Même après la décision finale, l’accusé de réception peut rester à vérifier."
+  ],
+  "sections": [
+    {
+      "title": "Étude et prochain transfert",
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts."
+      ],
+      "items": [
+        {
+          "label": "Étude et promoteur",
+          "description": "L’en-tête indique le code de l’étude, le statut actuel, le destinataire et le numéro de la dernière spécification si elle existe. Dans Prochain transfert, sélectionnez le titre de l’étude pour ouvrir ses protocoles et son calendrier des visites."
+        },
+        {
+          "label": "Configuration requise",
+          "description": "Un responsable de l’étude doit publier un protocole comportant des analyses. Nouvelle spécification ouvre ensuite le formulaire initial."
+        },
+        {
+          "label": "Lignes dans l’aperçu",
+          "description": "Jusqu’à 100 libérations admissibles dans l’ordre de vérification, puis par identifiant de libération. Un message signale les lignes supplémentaires au-delà de l’aperçu."
+        },
+        {
+          "label": "Vérifier les lignes",
+          "description": "Vérifiez le fichier proposé pour le promoteur. Seule la dernière révision libérée admissible peut s’afficher. Elle est exclue si elle figure déjà dans un fichier préparé, en attente de réponse ou accepté. Un rejet ou une annulation rend les lignes admissibles de nouveau disponibles pour la préparation."
+        },
+        {
+          "label": "Aucun nouveau résultat",
+          "description": "Aucune ligne n’est en attente. Une nouvelle libération, une correction ou le rejet d’un fichier peut rendre des lignes disponibles."
+        },
+        {
+          "label": "En attente",
+          "description": "La page indique pourquoi un fichier ne peut pas être préparé. Vérifiez les codes du promoteur manquants, les rattachements à l’étude et au centre, ou le texte source susceptible d’être interprété comme une formule de tableur. Une ligne invalide bloque la préparation. L’application préserve les données source. Si un fichier préparé est bloqué, ouvrez-le. Annulez-le uniquement s’il n’a pas été envoyé. Un responsable de la supervision du laboratoire ou un administrateur peut consigner une livraison déjà effectuée."
+        },
+        {
+          "label": "En attente de remise",
+          "description": "Ouvrez le numéro de transfert affiché pour consigner la remise ou annuler le fichier s’il n’a pas été envoyé. Un seul fichier préparé par étude peut attendre la livraison."
+        },
+        {
+          "label": "Réviser la spécification",
+          "description": "Enregistre une nouvelle version pour les préparations à venir. Les fichiers précédents conservent leur version d’origine."
+        },
+        {
+          "label": "Préparer le transfert",
+          "description": "Enregistre toutes les lignes de l’aperçu dans un fichier avec sa somme de contrôle. Si l’aperçu ou la spécification a changé, vérifiez-les à nouveau. La livraison se fait ensuite par le canal convenu."
+        },
+        {
+          "label": "Livraisons concernées",
+          "description": "La dernière révision livrée pour au moins un échantillon diffère de sa libération actuelle ou aucune libération n’est admissible pour cet échantillon. L’avis ouvre le fichier concerné le plus récent. Seule la consignation d’une livraison ultérieure pour l’échantillon lève le signalement antérieur."
+        },
+        {
+          "label": "Verrouillée et Archives des transferts",
+          "description": "Le verrouillage de l’étude empêche de modifier les spécifications et les transferts au promoteur. Ouvrez un transfert livré pour consulter l’historique et télécharger son archive si elle est disponible."
+        }
+      ]
+    },
+    {
+      "title": "Résultats libérés",
+      "items": [
+        {
+          "label": "Échantillon",
+          "description": "Le code-barres ouvre l’échantillon d’origine. Son type figure en dessous."
+        },
+        {
+          "label": "Centre / participant",
+          "description": "Code du centre dans l’étude et identifiant codé du participant."
+        },
+        {
+          "label": "Visite / point temporel",
+          "description": "Nom de la visite et point temporel s’il est renseigné."
+        },
+        {
+          "label": "Prélèvement (UTC)",
+          "description": "Date et heure de prélèvement enregistrées pour la visite, converties en UTC. Un tiret signale que cette information est indisponible pour ces lignes. Le champ est alors vide dans le CSV."
+        },
+        {
+          "label": "Analyse / résultat",
+          "description": "Le code d’analyse du promoteur figure au-dessus de la mesure numérique, de l’observation qualitative en texte ou du code de résultat du laboratoire libéré. Les mesures conservent leur unité d’origine. L’unité est vide dans le CSV pour les observations qualitatives et les codes. Importez les résultats comme texte pour conserver les espaces, les zéros initiaux des codes et les zéros décimaux finaux des mesures."
+        },
+        {
+          "label": "Libération / révision",
+          "description": "L’identifiant de libération et le numéro de révision figurent au-dessus de la version du protocole."
+        },
+        {
+          "label": "Livraison",
+          "description": "Nouvelle (NEW) indique la première livraison. Réémission (REISSUE) renvoie la même libération après le rejet de son fichier. Correction (CORRECTION) transmet un résultat révisé. Le lien ouvre le fichier précédent à la ligne correspondante. L’identifiant de libération et la révision précédents figurent en dessous. Seuls les fichiers remis comptent comme livraisons."
+        }
+      ]
+    },
+    {
+      "title": "Spécification du fichier",
+      "items": [
+        {
+          "label": "Version, Enregistré par et Date d’enregistrement",
+          "description": "Numéro de version, compte, date et heure d’enregistrement de cette spécification."
+        },
+        {
+          "label": "Motif",
+          "description": "Raison donnée par le responsable des données ou de la supervision du laboratoire lors de l’enregistrement de cette version."
+        },
+        {
+          "label": "Codes d’analyse du promoteur",
+          "description": "Chaque code d’analyse local publié est associé au code du promoteur. Chaque code local est associé à un seul code du promoteur dans toutes les versions du protocole de l’étude. Si un amendement exige un autre code du promoteur, définissez un code local distinct dans cet amendement."
+        },
+        {
+          "label": "En-têtes des colonnes CSV",
+          "description": "Champ d’origine et en-tête enregistré de chaque colonne, dans l’ordre du fichier. Les spécifications existantes conservent leurs en-têtes pour les trois formats de résultat. Le CSV en UTF-8 sépare les valeurs par des virgules et les place entre guillemets. Importez les identifiants et les résultats comme texte pour conserver les espaces ainsi que les zéros initiaux et finaux."
+        }
+      ]
+    },
+    {
+      "title": "Transferts",
+      "items": [
+        {
+          "label": "Transfert",
+          "description": "Ouvrez un numéro de transfert pour vérifier le fichier enregistré et son historique. Les transferts sont affichés du plus récent au plus ancien, à raison de 20 par page."
+        },
+        {
+          "label": "Statut",
+          "description": "Préparé attend la remise ou l’annulation. En attente de réponse indique que la livraison est consignée. Accepté et Rejeté indiquent la décision du promoteur. Annulé clôt un fichier non envoyé."
+        },
+        {
+          "label": "Date de préparation",
+          "description": "Date et heure d’enregistrement du fichier."
+        },
+        {
+          "label": "Spécification et Lignes",
+          "description": "Version de la spécification utilisée et nombre de lignes de résultats enregistrées."
+        },
+        {
+          "label": "Aucun transfert pour le moment",
+          "description": "Aucun fichier n’a été préparé pour cette étude."
+        },
+        {
+          "label": "Afficher les transferts concernés et Afficher tous les transferts",
+          "description": "Basculez entre les fichiers signalés pour une modification et l’historique complet. L’aperçu actuel et la spécification enregistrée restent visibles dans les deux cas. Le signalement est indépendant de la décision du promoteur. Un lien depuis Clôture de l’étude peut limiter le tableau aux statuts Préparé ou En attente de réponse. Sélectionnez Afficher tous les transferts pour retirer ce filtre."
+        },
+        {
+          "label": "Vérification des lignes",
+          "description": "Sous Accusés de réception à vérifier, Afficher les transferts à vérifier limite le tableau aux livraisons dont une comparaison reste ouverte. Sélectionnez Vérifier les écarts sur un transfert pour les consulter. Un tiret indique qu’aucune vérification ne reste ouverte. Sélectionnez Afficher tous les transferts pour consulter l’historique."
+        }
+      ]
+    }
+  ]
+}
