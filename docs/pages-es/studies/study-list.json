@@ -1,0 +1,76 @@
+{
+  "title": "Estudios",
+  "purpose": "Busque un estudio y compruebe si su equipo ha publicado un calendario de visitas.",
+  "summary": "Cada fila muestra la versión del protocolo que se usa para los nuevos registros. Un borrador abierto puede corresponder al primer calendario o a una enmienda en curso.",
+  "tasks": [
+    {
+      "title": "Buscar un estudio",
+      "steps": [
+        "Introduzca un código de estudio, un título o un patrocinador en [[Buscar]] y seleccione [[Aplicar]].",
+        "Seleccione el código del estudio para consultar sus versiones, equipo y centros."
+      ]
+    },
+    {
+      "title": "Buscar calendarios pendientes",
+      "steps": [
+        "Seleccione [[Con borrador]] en [[Borrador abierto]] y seleccione [[Aplicar]].",
+        "Busque [[Sin publicar]] en [[Versión vigente]] para ver los estudios cuya primera publicación está pendiente."
+      ]
+    },
+    {
+      "title": "Configurar un estudio",
+      "steps": [
+        "Si está disponible, seleccione [[Nuevo estudio]] e introduzca los datos del patrocinador.",
+        "Después de guardar, abra el primer borrador para planificar las visitas."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si aparece [[No hay estudios asignados]], pida a un responsable del estudio que compruebe su asignación.",
+    "Para programar visitas se necesita una versión publicada. La última versión publicada sigue vigente durante una enmienda.",
+    "Los estudios sin centros activos siguen visibles para el personal de laboratorio asignado.",
+    "Seleccione [[Bloqueado]] en [[Estado del estudio]] para buscar estudios de solo lectura."
+  ],
+  "sections": [
+    {
+      "title": "Búsqueda y resultados",
+      "items": [
+        {
+          "label": "Buscar",
+          "description": "Encuentra coincidencias parciales en el código, el título del estudio o el patrocinador, sin distinguir mayúsculas y minúsculas. Excluye los códigos de participante."
+        },
+        {
+          "label": "Borrador abierto",
+          "description": "Todos los estudios, Con borrador o Sin borrador. Este filtro se combina con la búsqueda. Con borrador incluye solo los borradores editables. Sin borrador incluye los estudios bloqueados, aunque conserven un borrador sin usar."
+        },
+        {
+          "label": "Estado del estudio",
+          "description": "Seleccione Abierto o Bloqueado, o conserve Todos los estados. Un estudio bloqueado muestra Bloqueado en la columna Borrador abierto. Seleccione su código para consultar los registros."
+        },
+        {
+          "label": "Estudio",
+          "description": "Código permanente del estudio, en orden ascendente de forma predeterminada. Selecciónelo para abrir el estudio. Use el enlace Estudios de la ruta de navegación para volver con los mismos filtros."
+        },
+        {
+          "label": "Versión vigente",
+          "description": "Etiqueta del último protocolo publicado. Sin publicar indica que aún no se ha publicado una versión."
+        },
+        {
+          "label": "Título y Patrocinador",
+          "description": "Título del estudio y organización responsable tal como se registraron."
+        },
+        {
+          "label": "Nuevo estudio",
+          "description": "Disponible para responsables del estudio, supervisores del laboratorio y administradores. Al guardar se crea el primer borrador del protocolo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y controles de la tabla",
+      "paragraphs": [
+        "Los responsables del estudio, supervisores del laboratorio, personal de recepción de muestras y atención al cliente, analistas, revisores y responsables de datos ven los estudios que tienen asignados. Los administradores ven todos los estudios. Las cuentas de facturación y las del portal carecen de acceso a esta página.",
+        "Seleccione el encabezado de una columna para cambiar el orden. La primera columna siempre está visible. Use los controles de la tabla para cambiar las demás columnas. Se muestran 25, 50 o 100 filas por página. Puede guardarse un orden o tamaño de página que sustituya al valor predeterminado."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Visita",
+  "purpose": "Consulte el calendario de una visita, el protocolo de origen y los recipientes previstos antes de conciliar.",
+  "summary": "El intervalo planificado procede del calendario publicado. Puede marcar la visita como no realizada o cancelada antes de que se registre alguna actividad de muestras.",
+  "tasks": [
+    {
+      "title": "Comprobar la planificación",
+      "steps": [
+        "Compruebe el estudio, el código del participante y el centro de investigación en [[Calendario de la visita]].",
+        "Revise el [[Intervalo planificado]] y compare los [[Recipientes previstos]] con los registros del centro."
+      ]
+    },
+    {
+      "title": "Comprobar el avance de la recepción",
+      "steps": [
+        "Para una visita programada, abra [[Conciliar muestras]].",
+        "Compruebe allí el envío o las recepciones registradas."
+      ]
+    },
+    {
+      "title": "Corregir el estado de una visita",
+      "steps": [
+        "Antes de que haya actividad de muestras, use [[Cambiar estado de la visita]] para registrar una visita no realizada o cancelada.",
+        "Para revertir un registro incorrecto, use [[Restablecer visita]] si está disponible."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El intervalo planificado incluye las dos fechas mostradas. Si aparece una sola, el intervalo se limita a ese día.",
+    "Una visita cancelada o no realizada conserva sus recipientes previstos originales y su historial. El envío queda cerrado.",
+    "Un manifiesto o cualquier otra actividad de muestras impide cambiar el estado de la visita."
+  ],
+  "sections": [
+    {
+      "title": "Calendario y recipientes",
+      "items": [
+        {
+          "label": "Calendario de la visita",
+          "description": "El estudio, la versión del protocolo y el participante enlazan con sus registros. El centro de investigación muestra el código del patrocinador y los datos del directorio."
+        },
+        {
+          "label": "Intervalo planificado",
+          "description": "Abarca desde la fecha programada menos los días de adelanto hasta la fecha programada más los días de retraso. El protocolo define ambos márgenes en días naturales."
+        },
+        {
+          "label": "Recipientes previstos",
+          "description": "Una fila por recipiente previsto, con su código de prueba, tipo de muestra y formato del resultado. Numérico muestra la unidad. Cualitativo usa texto breve. Para Codificado, abra la versión del protocolo y consulte la lista de códigos permitidos. La visita conserva su calendario original tras una enmienda."
+        },
+        {
+          "label": "Conciliar muestras",
+          "description": "Abre el área de envío y recepción de una visita programada. Las acciones disponibles dependen de la función del personal."
+        },
+        {
+          "label": "Cambiar estado de la visita y Restablecer visita",
+          "description": "Pueden hacerlo los responsables del estudio, supervisores y personal de recepción de muestras y atención al cliente asignados, así como los administradores, antes de que haya actividad de muestras. Para restablecer una visita, el centro y la organización también deben estar activos."
+        },
+        {
+          "label": "Historial",
+          "description": "Muestra hasta 20 eventos recientes en orden cronológico. Cada entrada identifica la acción, la persona que la hizo, la fecha y hora y el motivo si se registró."
+        },
+        {
+          "label": "Avance de la recepción",
+          "description": "El encabezado muestra cuántos recipientes previstos se han recibido físicamente y cuántos se han aceptado. Los recuentos excluyen las llegadas imprevistas y las alícuotas. El recuento de discrepancias abiertas incluye todas las consultas sin resolver de la visita."
+        }
+      ]
+    },
+    {
+      "title": "Quién puede abrir esta página",
+      "paragraphs": [
+        "Los responsables del estudio, supervisores del laboratorio, personal de recepción de muestras y atención al cliente, analistas, revisores y responsables de datos ven los estudios que tienen asignados. Los administradores ven todos los estudios. Las cuentas de facturación y las del portal carecen de acceso a esta página.",
+        "Cuando aparece Estudio bloqueado, no puede cambiar el estado. Si la visita está programada, seleccione Registros de muestras para consultar el manifiesto y los recipientes."
+      ]
+    }
+  ]
+}

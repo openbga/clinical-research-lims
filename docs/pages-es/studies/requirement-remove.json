@@ -1,0 +1,54 @@
+{
+  "title": "Quitar requisito",
+  "purpose": "Quite un recipiente previsto de una visita del borrador.",
+  "summary": "Compruebe el estudio, la visita planificada y el código de prueba antes de quitar el requisito. El recuento de recipientes previstos en este borrador se reducirá en uno.",
+  "tasks": [
+    {
+      "title": "Comprobar el requisito",
+      "steps": [
+        "Compruebe la visita, el punto temporal y el código de prueba indicados en el formulario.",
+        "Seleccione [[Cancelar]] si quería cambiar el tipo de muestra, el formato del resultado, la unidad o la lista de códigos."
+      ]
+    },
+    {
+      "title": "Quitar el requisito del borrador",
+      "steps": [
+        "Introduzca un [[Motivo]] y seleccione [[Quitar requisito]].",
+        "Compruebe los requisitos restantes en la página del protocolo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Para corregir un requisito, abra su código de prueba en el borrador.",
+    "Si era el último requisito, añada otro o quite la visita vacía antes de publicar.",
+    "Las visitas vinculadas a un calendario publicado se conservan intactas."
+  ],
+  "sections": [
+    {
+      "title": "Eliminación",
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Quitar requisito",
+          "description": "Quita esta fila y registra el cambio en el historial del borrador. Puede añadir un requisito de reemplazo por separado."
+        },
+        {
+          "label": "Si cambia el borrador",
+          "description": "Cualquier cambio en este borrador incrementa su número de revisión. Si alguien lo editó o lo publicó, vuelva a cargar el protocolo y revise su estado antes de intentarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "El bloqueo del estudio impide quitar requisitos del borrador.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

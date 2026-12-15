@@ -1,0 +1,54 @@
+{
+  "title": "Añadir miembro al equipo",
+  "purpose": "Dé a un miembro del personal del laboratorio acceso al estudio según su función actual.",
+  "summary": "La asignación da acceso a los registros existentes y a las nuevas tareas del estudio. Las funciones de laboratorio de la persona siguen determinando qué acciones puede realizar.",
+  "tasks": [
+    {
+      "title": "Elegir a una persona del equipo",
+      "steps": [
+        "Busque en [[Miembro del equipo]] por nombre de usuario, nombre o apellido.",
+        "Compruebe la cuenta seleccionada y el código del estudio."
+      ]
+    },
+    {
+      "title": "Guardar la asignación",
+      "steps": [
+        "Seleccione [[Añadir miembro al equipo]].",
+        "Compruebe que la persona aparezca como Asignado en [[Equipo del estudio]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La lista excluye su propia cuenta, los administradores, las cuentas inactivas, los usuarios del portal y el personal sin una función habilitada para el estudio.",
+    "Los administradores ya tienen acceso a todos los estudios.",
+    "Si la persona ya figura como suspendida, restablezca su asignación."
+  ],
+  "sections": [
+    {
+      "title": "Asignación",
+      "items": [
+        {
+          "label": "Miembro del equipo",
+          "description": "Obligatorio. Puede asignar a responsables del estudio, supervisores, revisores, analistas, responsables de datos y personal de recepción de muestras y atención al cliente. Una función de facturación por sí sola no da acceso."
+        },
+        {
+          "label": "Añadir miembro al equipo",
+          "description": "Registra una asignación para esta cuenta y este estudio. Si la función o el estado de la cuenta cambian antes de guardar, la selección puede dejar de ser válida."
+        },
+        {
+          "label": "Acceso al portal",
+          "description": "Gestione por separado los vínculos con los centros de investigación. Esta asignación del personal no concede permisos en el portal de clientes."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Si se le solicita, confirme su identidad con su contraseña y el código de la aplicación de autenticación o de recuperación que se le pida. Una confirmación reciente en este navegador puede seguir siendo válida.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "Solo puede añadir asignaciones al equipo mientras el estudio esté abierto."
+      ]
+    }
+  ]
+}

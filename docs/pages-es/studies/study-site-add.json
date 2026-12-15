@@ -1,0 +1,59 @@
+{
+  "title": "Añadir centro",
+  "purpose": "Vincule un centro de investigación al estudio mediante el código de centro del patrocinador.",
+  "summary": "Compruebe la organización y el centro. Las cuentas del portal con permiso vigente para ese centro pueden consultar sus visitas del estudio.",
+  "tasks": [
+    {
+      "title": "Buscar el centro correcto",
+      "steps": [
+        "Abra [[Centro de investigación]] y busque por código o nombre del centro, o por organización cliente.",
+        "Compruebe la organización que figura junto al centro antes de seleccionarlo."
+      ]
+    },
+    {
+      "title": "Guardar el vínculo con el estudio",
+      "steps": [
+        "Introduzca el [[Código del centro en el estudio]] permanente.",
+        "Seleccione [[Añadir centro]] y compruebe la fila en [[Centros de investigación]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo están disponibles los centros activos de organizaciones activas.",
+    "Cada centro se puede vincular una vez a cada estudio. Si ya tiene un vínculo suspendido, restablézcalo.",
+    "Añadir un centro se limita a vincularlo con el estudio. Las cuentas de clientes y las asignaciones de personal se gestionan por separado."
+  ],
+  "sections": [
+    {
+      "title": "Datos del centro",
+      "items": [
+        {
+          "label": "Centro de investigación",
+          "description": "Obligatorio. Elija un centro de Organizaciones cliente. Si no aparece el centro, pida al equipo del directorio que lo añada o lo reactive."
+        },
+        {
+          "label": "Código del centro en el estudio",
+          "description": "Código permanente del patrocinador para este centro, único dentro del estudio. Puede ser distinto del código del centro en el directorio."
+        },
+        {
+          "label": "Formato del código",
+          "description": "Empiece por una letra o un dígito. Use hasta 40 letras, dígitos, puntos, guiones, barras o guiones bajos. Dos códigos deben diferir en algo más que sus mayúsculas y minúsculas."
+        },
+        {
+          "label": "Añadir centro",
+          "description": "Vincula el centro con el estudio. Para registrar participantes también hace falta un protocolo publicado. Para ver las visitas en el portal hace falta un permiso vigente para la organización o el centro."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Si se le solicita, confirme su identidad con su contraseña y el código de la aplicación de autenticación o de recuperación que se le pida. Una confirmación reciente en este navegador puede seguir siendo válida.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "Solo puede vincular un centro mientras el estudio esté abierto.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Las contraseñas y los códigos de confirmación siguen ocultos. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

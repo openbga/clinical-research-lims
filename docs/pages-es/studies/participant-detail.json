@@ -1,0 +1,56 @@
+{
+  "title": "Participante",
+  "purpose": "Consulte un registro por código y sus visitas programadas en las distintas versiones del protocolo.",
+  "summary": "El registro conserva la fecha de referencia y el centro de investigación. Cada visita enlaza con la versión que estableció sus recipientes previstos.",
+  "tasks": [
+    {
+      "title": "Revisar una visita",
+      "steps": [
+        "Busque la visita en [[Visitas]] y compruebe su estado y fecha programada.",
+        "Seleccione su nombre para ver el intervalo planificado y los recipientes previstos."
+      ]
+    },
+    {
+      "title": "Revisar un cambio del protocolo",
+      "steps": [
+        "Seleccione la versión que figura junto a la visita para consultar el calendario original.",
+        "Si aparece [[Nuevos puntos temporales]], revise el calendario vigente antes de seleccionar [[Programar visita]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Las visitas anteriores del participante se conservan intactas al publicar una enmienda.",
+    "Si el centro está inactivo, el personal conserva acceso a los registros anteriores. La programación de visitas y el acceso desde el portal del centro quedan suspendidos.",
+    "El recuento de recipientes previstos procede del protocolo. Para saber cuáles llegaron, consulte la recepción."
+  ],
+  "sections": [
+    {
+      "title": "Registro y visitas",
+      "items": [
+        {
+          "label": "Registro",
+          "description": "Compruebe el título del estudio, el día 1, el centro del directorio y la organización. El encabezado muestra el código del participante y el código de centro asignado por el patrocinador."
+        },
+        {
+          "label": "Visitas",
+          "description": "Se ordenan por fecha programada. Programada, No realizada y Cancelada indican el estado de la visita, con independencia del trabajo con las muestras. La etiqueta de versión abre el calendario exacto de origen."
+        },
+        {
+          "label": "Programar visita",
+          "description": "Disponible para coordinadores asignados y administradores si el centro está activo y la versión publicada vigente ofrece una visita o un punto temporal nuevo."
+        },
+        {
+          "label": "Historial",
+          "description": "Muestra hasta 20 eventos recientes en orden cronológico. Cada entrada identifica la acción, la persona que la hizo, la fecha y hora y el motivo si se registró."
+        }
+      ]
+    },
+    {
+      "title": "Quién puede abrir esta página",
+      "paragraphs": [
+        "Los responsables del estudio, supervisores del laboratorio, personal de recepción de muestras y atención al cliente, analistas, revisores y responsables de datos ven los estudios que tienen asignados. Los administradores ven todos los estudios. Las cuentas de facturación y las del portal carecen de acceso a esta página.",
+        "Cuando aparece Estudio bloqueado, puede consultar el registro y las visitas anteriores. La programación de visitas queda bloqueada."
+      ]
+    }
+  ]
+}

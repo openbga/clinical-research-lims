@@ -1,0 +1,76 @@
+{
+  "title": "Añadir o editar visita",
+  "purpose": "Defina el nombre, el punto temporal y los días de una visita en el borrador del calendario.",
+  "summary": "Cada combinación de nombre de visita y punto temporal aparece una sola vez por versión. La fecha planificada se calcula a partir del día 1 del participante.",
+  "tasks": [
+    {
+      "title": "Añadir una visita",
+      "steps": [
+        "Introduzca el [[Nombre de la visita]] y, si corresponde, un [[Punto temporal]].",
+        "Indique el [[Día del estudio]], los [[Días de adelanto]] y los [[Días de retraso]].",
+        "Seleccione [[Añadir visita]] y añada los recipientes previstos en la página del protocolo."
+      ]
+    },
+    {
+      "title": "Cambiar una visita planificada",
+      "steps": [
+        "Compruebe la versión y la visita actual antes de editarla.",
+        "Cambie los campos pertinentes e indique un [[Motivo]].",
+        "Seleccione [[Guardar cambios]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El día 1 es la fecha de referencia. El día −1 es el día anterior. El día cero no existe.",
+    "Use puntos temporales distintos para distinguir visitas planificadas con el mismo nombre.",
+    "Si cambia una visita del borrador, se conservan sus requisitos. Revíselos por separado."
+  ],
+  "sections": [
+    {
+      "title": "Visita e intervalo",
+      "items": [
+        {
+          "label": "Nombre de la visita",
+          "description": "Obligatorio, hasta 80 caracteres. La combinación de nombre y punto temporal debe ser única en la versión, independientemente de las mayúsculas y minúsculas."
+        },
+        {
+          "label": "Punto temporal",
+          "description": "Opcional, hasta 60 caracteres. Use un nombre descriptivo como 30 min antes. Una visita sin punto temporal se distingue de las otras con el mismo nombre."
+        },
+        {
+          "label": "Día del estudio",
+          "description": "Número entero de −36500 a −1 o de 1 a 36500. El día 2 es el día natural siguiente al día 1."
+        },
+        {
+          "label": "Días de adelanto",
+          "description": "Número entero de 0 a 3650. Reste este número de días naturales a la fecha prevista para obtener el primer día del intervalo."
+        },
+        {
+          "label": "Días de retraso",
+          "description": "Número entero de 0 a 3650. Sume este número de días naturales a la fecha prevista para obtener el último día del intervalo. El primer y el último día están incluidos."
+        },
+        {
+          "label": "Texto de transferencia",
+          "description": "Use una sola línea de texto, sin caracteres de control ni signos =, +, - o @ al principio. El laboratorio envía estas etiquetas sin cambios en los datos para el patrocinador."
+        },
+        {
+          "label": "Motivo al editar",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Si cambia el borrador",
+          "description": "Cualquier cambio en este borrador incrementa su número de revisión. Si alguien lo editó o lo publicó, vuelva a cargar el protocolo y revise su estado antes de intentarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "El estudio debe seguir abierto para poder guardar una visita planificada.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

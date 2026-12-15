@@ -1,0 +1,66 @@
+{
+  "title": "Añadir participante",
+  "purpose": "Registre a un participante mediante su código en un centro de investigación y cree las visitas del protocolo vigente.",
+  "summary": "Compruebe el estudio, la versión, el código del participante y el día 1 antes de guardar. El laboratorio usa esos datos para generar el calendario completo de visitas.",
+  "tasks": [
+    {
+      "title": "Comprobar el registro",
+      "steps": [
+        "Seleccione el [[Centro del estudio]] correcto.",
+        "Introduzca el [[Código del participante]] facilitado por el centro y la fecha de referencia en [[Día 1]]."
+      ]
+    },
+    {
+      "title": "Crear y revisar las visitas",
+      "steps": [
+        "Seleccione [[Añadir participante]] cuando los datos coincidan con los registros del estudio.",
+        "Revise las fechas planificadas y la versión en la página del participante."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "No introduzca nombres, números de historia clínica ni claves que permitan identificar a un participante.",
+    "El código debe ser único dentro del estudio, incluso entre centros distintos.",
+    "Todas las visitas se crean con el registro. Si alguna fecha queda fuera del rango admitido, el registro no se guarda."
+  ],
+  "sections": [
+    {
+      "title": "Datos obligatorios",
+      "items": [
+        {
+          "label": "Centro del estudio",
+          "description": "Seleccione un centro de investigación vinculado. El vínculo con el estudio, el centro del directorio y su organización deben estar activos. Las cuentas del portal con un permiso vigente para ese centro pueden consultar sus visitas."
+        },
+        {
+          "label": "Código del participante",
+          "description": "Identificador codificado asignado al participante. Queda fijo junto con el centro y la fecha de referencia."
+        },
+        {
+          "label": "Formato del código",
+          "description": "Empiece por una letra o un dígito. Use hasta 40 letras, dígitos, puntos, guiones, barras o guiones bajos. Dos códigos deben diferir en algo más que sus mayúsculas y minúsculas."
+        },
+        {
+          "label": "Día 1",
+          "description": "Fecha de referencia de este participante. El día −1 es la fecha natural anterior y el día 2, la siguiente. Las fechas planificadas pueden quedar antes o después de la fecha de referencia."
+        },
+        {
+          "label": "Añadir participante",
+          "description": "Programa todas las visitas y puntos temporales de la versión publicada vigente. Cada visita conserva esa versión y sus recipientes previstos."
+        },
+        {
+          "label": "Si se publicó una versión nueva",
+          "description": "Vuelva a cargar el formulario y revise el nuevo calendario antes de registrar al participante. Un formulario abierto con una versión anterior no permite crear el registro."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio, los supervisores del laboratorio y el personal de recepción de muestras y atención al cliente que tengan el estudio asignado. Los administradores pueden trabajar en todos los estudios.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "Registre participantes mientras el estudio esté abierto.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

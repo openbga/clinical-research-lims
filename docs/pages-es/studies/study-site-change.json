@@ -1,0 +1,59 @@
+{
+  "title": "Suspender o restablecer centro",
+  "purpose": "Suspenda o restablezca la programación de visitas y el acceso desde el portal de un centro de investigación en este estudio.",
+  "summary": "Al suspender el centro se conservan las visitas programadas y su historial. Al restablecerlo, las visitas anteriores vuelven a estar visibles para las cuentas del portal con permiso vigente.",
+  "tasks": [
+    {
+      "title": "Suspender un centro",
+      "steps": [
+        "Compruebe el estudio y el centro indicados en el formulario.",
+        "Introduzca un [[Motivo]] y seleccione [[Suspender centro]]."
+      ]
+    },
+    {
+      "title": "Restablecer un centro",
+      "steps": [
+        "Compruebe que el centro del directorio y su organización estén activos.",
+        "Introduzca un [[Motivo]] y seleccione [[Restablecer centro]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La organización y el centro siguen en Organizaciones cliente.",
+    "Los demás estudios que usan este centro conservan su propia configuración.",
+    "La suspensión conserva el código original del centro en el estudio y sus visitas anteriores."
+  ],
+  "sections": [
+    {
+      "title": "Cambio en este estudio",
+      "items": [
+        {
+          "label": "Suspender centro",
+          "description": "Bloquea los nuevos registros y la programación de visitas adicionales en este centro, y oculta sus visitas del estudio en el portal. El personal asignado conserva acceso a los registros."
+        },
+        {
+          "label": "Restablecer centro",
+          "description": "Requiere que el centro y la organización estén activos. Los usuarios del portal siguen necesitando un permiso vigente que cubra ese centro."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Si cambia el estado",
+          "description": "Si el registro cambia mientras el formulario está abierto, vuelva a cargar la página y compare los datos más recientes antes de enviarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Si se le solicita, confirme su identidad con su contraseña y el código de la aplicación de autenticación o de recuperación que se le pida. Una confirmación reciente en este navegador puede seguir siendo válida.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "Puede suspender un vínculo con un centro aunque el estudio esté bloqueado. Para restablecerlo, el estudio debe estar abierto.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Las contraseñas y los códigos de confirmación siguen ocultos. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

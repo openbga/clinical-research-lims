@@ -1,0 +1,65 @@
+{
+  "title": "Participantes",
+  "purpose": "Busque a un participante por su código en un estudio y abra su calendario de visitas.",
+  "summary": "La lista muestra el código de cada participante en el estudio, el centro de investigación, la fecha de referencia y el número de visitas planificadas. Incluye participantes de centros suspendidos.",
+  "tasks": [
+    {
+      "title": "Buscar un participante",
+      "steps": [
+        "Introduzca un código de participante, un centro o una organización en [[Buscar]] y seleccione [[Aplicar]].",
+        "Seleccione el código para revisar su calendario de visitas."
+      ]
+    },
+    {
+      "title": "Registrar un participante",
+      "steps": [
+        "Si está disponible, seleccione [[Añadir participante]].",
+        "Confirme el centro del estudio y la fecha de referencia antes de guardar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use únicamente los códigos de participante asignados en el estudio. Mantenga los nombres y la clave de los códigos fuera del sistema del laboratorio.",
+    "El recuento incluye las visitas no realizadas y las canceladas.",
+    "Para añadir participantes, el estudio debe tener un protocolo publicado y un centro activo."
+  ],
+  "sections": [
+    {
+      "title": "Búsqueda y columnas",
+      "items": [
+        {
+          "label": "Buscar",
+          "description": "Encuentra coincidencias parciales en el código del participante, el nombre del centro o el de la organización, sin distinguir mayúsculas y minúsculas. La búsqueda se limita a este estudio."
+        },
+        {
+          "label": "Participante",
+          "description": "Código dentro de este estudio. De forma predeterminada, se ordena alfabéticamente. Seleccione el código para abrir el registro."
+        },
+        {
+          "label": "Centro y Organización",
+          "description": "Centro de investigación y su organización cliente en el momento del registro. La inactivación de un centro conserva los registros anteriores."
+        },
+        {
+          "label": "Día 1",
+          "description": "Fecha de referencia registrada que se utiliza para calcular las visitas planificadas."
+        },
+        {
+          "label": "Visitas",
+          "description": "Número de visitas programadas en todas las versiones del protocolo, incluidas las añadidas posteriormente, las no realizadas y las canceladas."
+        },
+        {
+          "label": "Añadir participante",
+          "description": "Disponible para responsables del estudio, supervisores y personal de recepción de muestras y atención al cliente que tengan el estudio asignado, así como para administradores, cuando el estudio esté listo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y controles de la tabla",
+      "paragraphs": [
+        "Los responsables del estudio, supervisores del laboratorio, personal de recepción de muestras y atención al cliente, analistas, revisores y responsables de datos ven los estudios que tienen asignados. Los administradores ven todos los estudios. Las cuentas de facturación y las del portal carecen de acceso a esta página.",
+        "Seleccione el encabezado de una columna para cambiar el orden. La primera columna siempre está visible. Use los controles de la tabla para cambiar las demás columnas. Se muestran 25, 50 o 100 filas por página. Puede guardarse un orden o tamaño de página que sustituya al valor predeterminado.",
+        "Cuando aparece Estudio bloqueado, los registros existentes siguen disponibles. Para añadir un participante, primero debe reabrirse el estudio."
+      ]
+    }
+  ]
+}
