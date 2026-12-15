@@ -285,9 +285,12 @@ class ResultFormat(models.TextChoices):
 
 
 class Requirement(models.Model):
-    """Each row represents one expected container with one test code, not a received item."""
+    """One scheduled test. The first test also identifies its expected container."""
 
     plan = models.ForeignKey(VisitPlan, on_delete=models.PROTECT, related_name="requirements")
+    container = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.PROTECT, related_name="additional_tests"
+    )
     specimen_type = models.CharField(max_length=80, validators=[validate_export_text])
     test_code = models.CharField(max_length=40, validators=[validate_code])
     result_format = models.CharField(
@@ -331,6 +334,21 @@ class Requirement(models.Model):
 
     def clean(self):
         errors = {}
+        if self.container_id is not None:
+            try:
+                first = self.container
+            except Requirement.DoesNotExist:
+                first = None
+            if (
+                first is None
+                or first.pk == self.pk
+                or first.container_id is not None
+                or first.plan_id != self.plan_id
+                or first.specimen_type != self.specimen_type
+            ):
+                errors["container"] = _(
+                    "Choose a container of the same specimen type in this planned visit."
+                )
         if self.result_format == ResultFormat.NUMERIC:
             if not self.unit or not self.unit.strip():
                 errors["unit"] = _("Enter the unit for a numeric result.")
@@ -415,4 +433,5 @@ class Visit(models.Model):
         return self.scheduled_on + timedelta(days=self.plan.late_days)
 
     def requirements(self):
-        return self.plan.requirements.all()
+        """One row per expected container. The plan itself lists every test."""
+        return self.plan.requirements.filter(container__isnull=True)

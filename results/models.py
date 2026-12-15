@@ -1,4 +1,4 @@
-"""One protocol test per expected specimen. Entries and decisions are separate, immutable facts."""
+"""Each requested test on a specimen has its own immutable entries and decisions."""
 
 from django.conf import settings
 from django.db import models
@@ -21,6 +21,34 @@ class Quality(models.TextChoices):
 class Decision(models.TextChoices):
     RELEASE = "release", pgettext_lazy("result review decision", "Release")
     RETURN = "return", pgettext_lazy("result review decision", "Return for correction")
+
+
+class Disposition(models.TextChoices):
+    CLOSE = "close", pgettext_lazy("test request", "Close without result")
+    REOPEN = "reopen", pgettext_lazy("test request", "Reopen request")
+
+
+class TestRequest(models.Model):
+    """One published test on an expected specimen, including a line declared absent."""
+
+    specimen = models.ForeignKey(
+        "specimens.Specimen", on_delete=models.PROTECT, related_name="test_requests"
+    )
+    requirement = models.ForeignKey(
+        "studies.Requirement", on_delete=models.PROTECT, related_name="test_requests"
+    )
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(fields=("specimen", "requirement"), name="result_test_request")
+        ]
+
+    def results(self) -> models.QuerySet[Result]:
+        """Use after an access check. The original code is unique in this specimen's plan."""
+        return Result.objects.filter(
+            specimen_id=self.specimen_id, test_code=self.requirement.test_code
+        )
 
 
 class Result(models.Model):
@@ -58,7 +86,9 @@ class Result(models.Model):
     class Meta:
         default_permissions = ()
         constraints = [
-            models.UniqueConstraint(fields=("specimen", "revision"), name="result_revision"),
+            models.UniqueConstraint(
+                fields=("specimen", "test_code", "revision"), name="result_test_revision"
+            ),
             models.CheckConstraint(condition=Q(revision__gte=1), name="result_positive_revision"),
             models.CheckConstraint(
                 condition=Q(decimal_places__lte=MAX_DECIMALS), name="result_places_in_range"
@@ -122,6 +152,33 @@ class ResultReview(models.Model):
                 | (Q(decision=Decision.RETURN) & ~Q(reason="")),
                 name="result_review_decision",
             )
+        ]
+
+
+class RequestDisposition(models.Model):
+    """A reasoned closure or reopening, tied to the latest revision if one exists."""
+
+    request = models.ForeignKey(TestRequest, on_delete=models.PROTECT, related_name="dispositions")
+    sequence = models.PositiveBigIntegerField()
+    action = models.CharField(max_length=6, choices=Disposition.choices)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+    result = models.ForeignKey(
+        Result, null=True, blank=True, on_delete=models.PROTECT, related_name="dispositions"
+    )
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("sequence",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=("request", "sequence"), name="result_disposition_sequence"
+            ),
+            models.CheckConstraint(
+                condition=Q(sequence__gt=0, action__in=Disposition.values, reason__regex=r"\S"),
+                name="result_disposition_evidence",
+            ),
         ]
 
 

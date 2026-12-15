@@ -1,11 +1,14 @@
 """A release through both authorized services, including any requested amendment."""
 
 from django.contrib.auth.models import Group
+from django.utils import timezone
 
 from accounts.models import User
 from results import instruments
-from results.models import Decision, Quality, Result
+from results.models import Decision, Quality
 from results.services import review_result, submit_result
+from studies.models import Protocol, ResultFormat, Study, VisitPlan
+from studies.tests.factories import make_visit
 
 
 def worker(role, name=None):
@@ -21,8 +24,37 @@ def instrument_file(*rows, run=17, attempt=1, study="TRIAL-01"):
     )
 
 
+def make_grouped_visit(*staff_users, site=None, code="GROUP-01"):
+    """Three formats on one container plus a separate container of the same type."""
+    study = Study.objects.create(code=code, title="Example group", sponsor="Example sponsor")
+    protocol = Protocol.objects.create(study=study, number=1, label="Version 1")
+    plan = VisitPlan.objects.create(protocol=protocol, name="Baseline", day=1)
+    first = plan.requirements.create(specimen_type="Matrix A", test_code="MX1", unit="AU")
+    first.additional_tests.create(
+        plan=plan,
+        specimen_type=first.specimen_type,
+        test_code="MX2",
+        result_format=ResultFormat.CODED,
+        allowed_codes=["007", "A-2"],
+    )
+    first.additional_tests.create(
+        plan=plan,
+        specimen_type=first.specimen_type,
+        test_code="MX3",
+        result_format=ResultFormat.QUALITATIVE,
+    )
+    plan.requirements.create(specimen_type=first.specimen_type, test_code="MX4", unit="AU")
+    protocol.published_at = timezone.now()
+    protocol.published_by = (
+        staff_users[0] if staff_users else worker("study_manager", f"publisher{study.pk}")
+    )
+    protocol.save()
+    return make_visit(*staff_users, site=site, study=study)
+
+
 def release_result(specimen, analyst, reviewer, *, value="3.40", reason=""):
-    previous = Result.objects.filter(specimen=specimen).order_by("-revision").first()
+    request = specimen.test_requests.select_related("requirement").get()
+    previous = request.results().order_by("-revision").first()
     entry = submit_result(
         actor=analyst,
         specimen_id=specimen.pk,
