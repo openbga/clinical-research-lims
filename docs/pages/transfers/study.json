@@ -11,7 +11,7 @@
       "title": "Check and prepare a file",
       "steps": [
         "Confirm the study and sponsor at the top of the page.",
-        "Review [[Released results]]. Follow a specimen barcode or earlier transfer number if you need to check a row.",
+        "Review [[Released results]]. If a barcode repeats, compare the mapped test code and release ID on each row.",
         "Expand [[File specification]] to check test codes and column headings.",
         "Choose [[Prepare transfer]] to save these rows as one file. Download and deliver it from the transfer page."
       ]
@@ -48,7 +48,7 @@
   ],
   "good_to_know": [
     "The preview shows up to 100 releases, oldest first. After you record a handoff, check here for any remaining rows.",
-    "Newer results waiting for review can keep an earlier release out of the next file.",
+    "A pending correction pauses new transfers for that test. Other releases on the same barcode can still qualify.",
     "An unsent preparation blocks layout changes. Open that transfer to record delivery or void the unsent copy.",
     "If test protection or your access changes while the preview is open, reopen and check the preview before preparing the file.",
     "A transfer can have a final response and still need a separate review of the acknowledgement."
@@ -74,7 +74,7 @@
         },
         {
           "label": "Review rows",
-          "description": "Check the proposed sponsor file. Only the latest eligible released revision can appear. An outstanding, accepted or delivered file already containing that revision keeps it out. Rejection or voiding frees eligible rows for preparation."
+          "description": "Check the proposed sponsor file. Only the latest eligible released revision can appear. An outstanding, accepted or delivered file already containing that revision keeps it out. Rejection or voiding frees eligible rows for preparation. A pending correction pauses eligibility for that test request. An unsent preparation containing its earlier release is blocked, and eligible releases of other tests can still be used in a later preparation."
         },
         {
           "label": "No new results",
@@ -98,7 +98,7 @@
         },
         {
           "label": "Affected deliveries",
-          "description": "At least one specimen’s last delivered revision differs from its current release or no release is eligible. The notice links to the most recent affected file. Only a later recorded delivery for that specimen clears its earlier flag."
+          "description": "At least one test request’s last delivered revision differs from its current release or has no eligible release. The notice links to the most recent affected file. A later recorded handoff of the current release for that request clears its earlier flag. Use Show affected transfers to check all files with outstanding changes."
         },
         {
           "label": "Locked and Transfer archive",
@@ -111,7 +111,7 @@
       "items": [
         {
           "label": "Specimen",
-          "description": "The barcode opens the source specimen. Its type appears below."
+          "description": "The barcode opens the source specimen. Its type appears below. Several rows may share that barcode, one for each included test release. Identify the observation by the barcode and mapped test code. Use the release ID to reconcile it with the sponsor."
         },
         {
           "label": "Site / participant",
@@ -135,8 +135,11 @@
         },
         {
           "label": "Delivery",
-          "description": "New marks a first delivery. Reissue resends the same release after the sponsor’s rejection of the whole file is recorded. A rejection in a row acknowledgement, including an EDC receipt, leaves that eligibility unchanged. Correction sends a revised result. A link opens the previous file at the corresponding row. The earlier release ID and revision sit below it. A voided file does not count as a delivery."
+          "description": "New marks the first handoff for this test request. Reissue resends the same release after a recorded rejection of the whole delivered file. A rejected acknowledgement row alone gives no reissue. Correction sends a newer release for the same request. The earlier transfer link opens its corresponding row, even when the sponsor test code changed. The prior release ID and revision appear below the link. A voided preparation creates no delivery history."
         }
+      ],
+      "paragraphs": [
+        "A request closed without a result produces no transfer row. Agree with the sponsor how to handle repeated barcodes, prior release references for corrections and separate reporting of missing results."
       ]
     },
     {
@@ -216,6 +219,7 @@
     "transfers/tests/test_acknowledgements.py",
     "studies/closeout_views.py",
     "studies/locking.py",
-    "studies/masking.py"
+    "studies/masking.py",
+    "transfers/tests/test_request_deliveries.py"
   ]
 }

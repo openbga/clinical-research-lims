@@ -108,7 +108,7 @@
         },
         {
           "label": "Ne pas envoyer",
-          "description": "Une libération n’est plus admissible. Le téléchargement et la consignation de la remise sont bloqués. Si le fichier n’a pas été envoyé, supprimez les copies téléchargées et annulez-le avant de retourner à l’étude. S’il a déjà été livré, gardez sa référence et prévenez votre responsable de la supervision du laboratoire."
+          "description": "Une libération n’est plus admissible. Le téléchargement et la consignation de la remise sont bloqués. Si le fichier n’a pas été envoyé, supprimez les copies téléchargées et annulez-le avant de retourner à l’étude. S’il a déjà été livré, gardez sa référence et prévenez votre responsable de la supervision du laboratoire. Une correction en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
         },
         {
           "label": "En attente de réponse",
@@ -181,7 +181,7 @@
       "items": [
         {
           "label": "Échantillon",
-          "description": "Le code-barres ouvre l’échantillon d’origine. Son type figure en dessous."
+          "description": "Le code-barres ouvre l’échantillon source. Son type s’affiche en dessous. Plusieurs lignes peuvent partager le code-barres, une par libération incluse. Identifiez l’observation par le code-barres et le code d’analyse du promoteur. Utilisez l’identifiant de libération pour le rapprochement avec le promoteur."
         },
         {
           "label": "Centre / participant",
@@ -205,11 +205,11 @@
         },
         {
           "label": "Livraison",
-          "description": "Nouvelle (NEW) indique la première livraison. Réémission (REISSUE) renvoie la même libération après enregistrement du rejet de l’ensemble du fichier. Le rejet d’une ligne dans un accusé, y compris au format EDC, ne rend pas une libération admissible à la réémission. Correction (CORRECTION) transmet un résultat révisé. Le lien ouvre le fichier précédent à la ligne correspondante. L’identifiant de libération et la révision précédents figurent en dessous. Seuls les fichiers remis comptent comme livraisons."
+          "description": "Nouvelle indique la première remise pour cette demande d’analyse. Une réémission renvoie la même libération après l’enregistrement du rejet du fichier remis dans son ensemble. Le rejet d’une ligne d’accusé de réception ne suffit pas pour une réémission. Une correction envoie une libération plus récente pour la même demande. Le lien ouvre la ligne correspondante du transfert précédent, même si le code d’analyse du promoteur a changé. L’identifiant et la révision de la libération précédente figurent sous le lien. Une préparation annulée ne crée aucun historique de remise."
         },
         {
           "label": "Libération modifiée",
-          "description": "La libération enregistrée dans le fichier n’est plus la libération actuelle. La valeur d’origine reste visible pour comparaison. Seules les valeurs libérées peuvent s’afficher. L’avertissement peut rester dans une archive même après la livraison d’une correction."
+          "description": "La libération enregistrée dans le fichier n’est plus la libération actuelle. La valeur d’origine reste visible pour comparaison. Seules les valeurs libérées peuvent s’afficher. L’avertissement peut rester dans une archive même après la livraison d’une correction. L’avertissement s’applique à cette demande d’analyse, y compris lorsque le même code-barres figure sur d’autres libérations."
         }
       ]
     },

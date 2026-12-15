@@ -108,7 +108,7 @@
         },
         {
           "label": "Nicht senden",
-          "description": "Mindestens eine Freigabe ist nicht mehr übermittlungsfähig. Download und Übergabe sind blockiert. Ist die Datei noch ungesendet, verwerfen Sie heruntergeladene Kopien und annullieren Sie den Transfer, bevor Sie zur Studie zurückkehren. Wurde sie bereits geliefert, sichern Sie die Referenz und informieren Sie die Laboraufsicht."
+          "description": "Mindestens eine Freigabe ist nicht mehr übermittlungsfähig. Download und Übergabe sind blockiert. Ist die Datei noch ungesendet, verwerfen Sie heruntergeladene Kopien und annullieren Sie den Transfer, bevor Sie zur Studie zurückkehren. Wurde sie bereits geliefert, sichern Sie die Referenz und informieren Sie die Laboraufsicht. Eine ausstehende Korrektur setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
         },
         {
           "label": "Antwort ausstehend",
@@ -181,7 +181,7 @@
       "items": [
         {
           "label": "Probe",
-          "description": "Der Barcode öffnet den ursprünglichen Probendatensatz. Darunter steht die Probenart."
+          "description": "Der Barcode öffnet die Ausgangsprobe. Darunter steht die Probenart. Mehrere Zeilen können denselben Barcode tragen, je eine pro enthaltener Testfreigabe. Verwenden Sie Barcode und zugeordneten Sponsor-Testcode, um das Ergebnis zuzuordnen. Verwenden Sie zur Abstimmung mit dem Sponsor die Freigabe-ID."
         },
         {
           "label": "Prüfzentrum / teilnehmende Person",
@@ -205,11 +205,11 @@
         },
         {
           "label": "Lieferung",
-          "description": "„Neu“ kennzeichnet die erste Lieferung. „Erneute Übermittlung“ sendet dieselbe Freigabe erneut, nachdem die Ablehnung der gesamten gelieferten Datei durch den Sponsor erfasst wurde. Die Ablehnung einer Zeile in einer Empfangsbestätigung, auch im EDC-Format, ändert daran nichts. „Korrektur“ liefert ein revidiertes Ergebnis. Der Link öffnet die entsprechende Zeile der vorherigen Datei. Darunter stehen die frühere Freigabe-ID und Revision. Eine annullierte Datei zählt nicht als Lieferung."
+          "description": "Neu kennzeichnet die erste Übergabe zu diesem Testauftrag. Eine erneute Übermittlung sendet dieselbe Freigabe nach erfasster Ablehnung der gesamten gelieferten Datei erneut. Eine abgelehnte Zeile in der Empfangsbestätigung allein erlaubt keine erneute Übermittlung. Eine Korrektur sendet eine neuere Freigabe desselben Auftrags. Der Link öffnet die entsprechende Zeile im früheren Transfer, auch wenn sich der Sponsor-Testcode geändert hat. Darunter stehen frühere Freigabe-ID und Revision. Eine verworfene Vorbereitung erzeugt keinen Übergabeverlauf."
         },
         {
           "label": "Freigabe geändert",
-          "description": "Diese gespeicherte Freigabe ist nicht mehr aktuell. Der ursprüngliche Wert bleibt zum Vergleich sichtbar. Werte, deren Prüfung noch aussteht, erscheinen hier nie. Ein älteres Archiv kann den Hinweis auch nach Lieferung einer Korrektur weiter anzeigen."
+          "description": "Diese gespeicherte Freigabe ist nicht mehr aktuell. Der ursprüngliche Wert bleibt zum Vergleich sichtbar. Werte, deren Prüfung noch aussteht, erscheinen hier nie. Ein älteres Archiv kann den Hinweis auch nach Lieferung einer Korrektur weiter anzeigen. Der Hinweis gilt für diesen Testauftrag, auch wenn weitere Freigaben denselben Barcode haben."
         }
       ]
     },

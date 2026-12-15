@@ -7,7 +7,7 @@
       "title": "Datei vorbereiten",
       "steps": [
         "Wählen Sie [[CSV-Vorlage herunterladen]] und behalten Sie die ursprüngliche Reihenfolge der Kopfzeile bei.",
-        "Fügen Sie je Probe ohne Ergebnis eine Zeile hinzu. Kopieren Sie Barcode und Testcode unverändert. Geben Sie die Einheit nur bei Zahlen an.",
+        "Verwenden Sie eine Zeile je Test mit ausstehender Ersterfassung. Übernehmen Sie Barcode und Testcode exakt. Geben Sie bei Zahlen die Einheit an.",
         "Geben Sie den Wert ein und setzen Sie qc auf pass oder hold. Begründen Sie jede Sperre.",
         "Speichern Sie die CSV-Datei in UTF-8. Lassen Sie identifizierende Angaben in allen Spalten weg."
       ]
@@ -24,7 +24,7 @@
       "title": "Fehler beheben",
       "steps": [
         "Suchen Sie die betroffenen Zeilen anhand der Zeilennummern. Das erste Ergebnis steht in Zeile 2.",
-        "Prüfen Sie die Probe unter Ergebnisse. Wenn bereits ein Ergebnis vorliegt, öffnen Sie den Datensatz zur Korrektur.",
+        "Suchen Sie den Auftrag unter Ergebnisse anhand von Barcode und Testcode. Prüfen Sie den Status. Öffnen Sie den Auftrag für eine Korrektur.",
         "Korrigieren Sie die Datei, wählen Sie sie erneut aus und wählen Sie [[Ergebnisvorschau öffnen]]."
       ]
     }
@@ -33,7 +33,8 @@
     "Zugewiesene Analysten und die Laboraufsicht können Ergebnisse importieren. Die Administration kann dies in jeder offenen Studie.",
     "Brechen Sie die Vorschau ab, um eine andere Datei auszuwählen. Die Anwendung speichert weder einen Entwurf noch die hochgeladene Datei.",
     "Eine Datei kann numerische, qualitative und kodierte Ersterfassungen enthalten. Eine Sperre verhindert die Prüfung, bis eine neue Revision die Qualitätskontrolle besteht.",
-    "Sie können zugängliche Erstergebnisse auch in einer Studie mit geschützten Tests importieren. Ein einziger maskierter Test blockiert die gesamte Datei."
+    "Sie können zugängliche Erstergebnisse auch in einer Studie mit geschützten Tests importieren. Ein einziger maskierter Test blockiert die gesamte Datei.",
+    "Ein Barcode darf einmal je veröffentlichtem Test erscheinen. Prüfen Sie vor der Bestätigung sowohl den Barcode als auch den Testcode."
   ],
   "sections": [
     {
@@ -46,11 +47,11 @@
       "items": [
         {
           "label": "barcode",
-          "description": "Eine eindeutige Probe ohne Ergebnis in der ausgewählten Studie. Die Probe muss eingegangen und gemäß einer Protokollanforderung angenommen worden sein. Es dürfen keine offenen Abweichungen vorliegen."
+          "description": "Verwenden Sie den Barcode eines eingegangenen und angenommenen Behälters ohne offene Abweichung in der ausgewählten Studie. Derselbe Barcode darf für verschiedene Tests vorkommen."
         },
         {
           "label": "test_code",
-          "description": "Übernehmen Sie den Testcode aus der Protokollanforderung dieser Probe einschließlich Groß- und Kleinschreibung exakt."
+          "description": "Übernehmen Sie den für diesen Behälter veröffentlichten Testcode exakt, einschließlich Groß- und Kleinschreibung. Die Prüfung schlägt fehl, wenn dieselbe Kombination aus Barcode und Testcode mehrfach vorkommt."
         },
         {
           "label": "unit",
@@ -58,7 +59,7 @@
         },
         {
           "label": "value",
-          "description": "Die ursprüngliche Anforderung der Probe legt das Format fest. Ein Ergebnis ist erforderlich. Verwenden Sie für ausstehende Arbeiten keinen Platzhalter."
+          "description": "Die veröffentlichte Anforderung für diesen Auftrag bestimmt das Format. Erfassen Sie ein tatsächlich beobachtetes Ergebnis. Bearbeiten Sie einen Auftrag ohne Ergebnis direkt."
         },
         {
           "label": "Numerisch",
@@ -86,10 +87,12 @@
       "title": "Vorschau und Bestätigung",
       "paragraphs": [
         "Studie zeigt nur offene Studien, für die Sie Zugriff haben. Eine Sperre verhindert Vorschau und Bestätigung, auch wenn Sie die Bestätigung schon vor der Sperre begonnen haben.",
-        "Die Vorschau prüft jede Zeile, ohne Ergebnisse zu speichern. Die Spalte Test zeigt Testcode und Ergebnisformat. Ein nicht verfügbarer Barcode kann auf eine andere Studie, eine Abweichung oder ein bereits vorhandenes Ergebnis hinweisen. Wählen Sie im Uploadformular Abbrechen, um zu Ergebnisse zurückzukehren. Für jeden geeigneten Barcode wird der Zugriff anhand des tatsächlich zugeordneten veröffentlichten Tests geprüft. Ein maskierter Test blockiert die gesamte Vorschau, auch wenn in der Datei ein anderer Testcode steht.",
-        "Unter Vorgeschlagene Ergebnisse zeigt Zeile die Zeilennummer in der Datei. Die erste Datenzeile ist Zeile 2. In der Vorschau führt Abbrechen zurück zum Uploadformular.",
-        "Import bestätigen prüft Ihren Zugriff und jede Probe erneut. Wurde der Testschutz oder Ihre Zugriffsfreigabe geändert, prüfen Sie die Datei und öffnen Sie eine neue Vorschau, sobald Sie auf alle enthaltenen Tests zugreifen können. Der Import speichert sämtliche Werte und QK-Entscheidungen zusammen mit Ihrem Konto und dem Erfassungszeitpunkt. Im Verlauf stehen die gemeinsame Stapelreferenz und die ursprünglichen Zeilennummern.",
-        "Öffnen Sie unter Ergebnisse einen Barcode, um den gespeicherten Eintrag zu prüfen. Eine andere Person muss jedes bestandene Ergebnis freigeben, bevor es in einen Sponsortransfer aufgenommen werden kann."
+        "Ein zugänglicher Test kann auch importiert werden, wenn ein anderer Test mit demselben Barcode geschützt ist. Ein maskierter Test oder ein unbekannter Testcode zu einem Barcode mit maskiertem Test sperrt die gesamte Datei vor der Prüfung der Werte.",
+        "Unter Vorgeschlagene Ergebnisse zeigt Probe den Barcode und bei einem gemeinsamen Behälter auch den Testcode. Zeile bezeichnet die tatsächliche Dateizeile ab Zeile 2. Test zeigt den veröffentlichten Code und das Format dieser Zeile. Ergebniswert zeigt den exakten Wert bei Zahlen mit Einheit. Qualitätskontrolle und Grund zeigen die vorgesehene Entscheidung und eine etwaige Begründung.",
+        "Die Bestätigung prüft erneut Ihren Zugriff, die offene Studie und jeden Auftrag. Wird ein Auftrag geschlossen, eine Erfassung gespeichert oder ändert sich die Studie oder Ihre Berechtigung, prüfen Sie die Datei erneut und öffnen bei weiter bestehendem Zugriff eine neue Vorschau.",
+        "Ein erfolgreicher Import speichert alle Werte und QK-Entscheidungen gemeinsam. Der Auditeintrag enthält die gemeinsame Referenz des Imports und die ursprünglichen Zeilennummern. Öffnen Sie unter Ergebnisse die Zeile des gewünschten Tests. Erfassungen mit bestandener QK brauchen weiterhin eine unabhängige Prüfung.",
+        "Ein geschlossener Auftrag oder ein Auftrag mit früherer Erfassung ist für die Ersterfassung nicht verfügbar. Auch eine nicht geeignete Probe, etwa mit einer offenen Abweichung, verhindert die Erfassung.",
+        "Abbrechen führt von der Vorschau zum Uploadformular und vom Uploadformular zu Ergebnisse. Wenn die Vorschau abläuft oder vor der Umstellung auf mehrere Tests pro Behälter geöffnet wurde, öffnen Sie eine neue Vorschau und bestätigen Sie innerhalb von 15 Minuten."
       ]
     }
   ]

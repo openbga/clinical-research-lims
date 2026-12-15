@@ -41,7 +41,7 @@
       "items": [
         {
           "label": "Sponsorcode für jeden Test",
-          "description": "Geben Sie den Sponsorcode für jeden Test in den veröffentlichten Protokollversionen ein, auch für Tests aus früheren Versionen. Als Vorschlag erscheint der lokale Code. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Verwenden Sie bis zu 40 Buchstaben, Ziffern, Punkte, Bindestriche, Schrägstriche oder Unterstriche. Die Codes müssen unabhängig von der Groß- und Kleinschreibung eindeutig sein. Jedem lokalen Testcode ist pro Studie über alle Protokollversionen hinweg ein Sponsorcode zugeordnet. Benötigt der Sponsor einen eigenen Code, legen Sie in der Protokolländerung einen anderen lokalen Testcode fest."
+          "description": "Geben Sie den Sponsorcode für jeden Test in den veröffentlichten Protokollversionen ein, auch für Tests aus früheren Versionen. Als Vorschlag erscheint der lokale Code. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Verwenden Sie bis zu 40 Buchstaben, Ziffern, Punkte, Bindestriche, Schrägstriche oder Unterstriche. Die Codes müssen unabhängig von der Groß- und Kleinschreibung eindeutig sein. Jedem lokalen Testcode ist pro Studie über alle Protokollversionen hinweg ein Sponsorcode zugeordnet. Benötigt der Sponsor einen eigenen Code, legen Sie in der Protokolländerung einen anderen lokalen Testcode fest. Ordnen Sie jedem veröffentlichten Test einen eigenen Code zu, auch wenn mehrere Tests denselben Behälter nutzen."
         }
       ]
     },
@@ -49,7 +49,8 @@
       "title": "CSV-Spaltenüberschriften",
       "paragraphs": [
         "Jedes Feld braucht eine Überschrift. Beginnen Sie mit einem englischen Buchstaben und verwenden Sie bis zu 40 englische Buchstaben, Ziffern oder Unterstriche. Die Überschriften müssen unabhängig von der Groß- und Kleinschreibung eindeutig sein. Die UTF-8-CSV-Datei verwendet Kommas als Trennzeichen und setzt die Werte in Anführungszeichen. Die Spalten folgen der angezeigten Reihenfolge.",
-        "Numerische Messwerte, qualitative Textbeobachtungen und Laborergebniscodes verwenden dieselben Spalten. Bestehende Spezifikationen behalten ihre gespeicherten Überschriften. Importieren Sie Kennungen und Ergebnisse als Text und behalten Sie Leerzeichen sowie führende und nachgestellte Nullen bei."
+        "Numerische Messwerte, qualitative Textbeobachtungen und Laborergebniscodes verwenden dieselben Spalten. Bestehende Spezifikationen behalten ihre gespeicherten Überschriften. Importieren Sie Kennungen und Ergebnisse als Text und behalten Sie Leerzeichen sowie führende und nachgestellte Nullen bei.",
+        "Ein ohne Ergebnis geschlossener Auftrag erzeugt keine Transferzeile. Vereinbaren Sie mit dem Sponsor den Umgang mit wiederholten Barcodes, die Verweise auf frühere Freigaben bei Korrekturen und die gesonderte Meldung fehlender Ergebnisse."
       ],
       "items": [
         {
@@ -82,7 +83,7 @@
         },
         {
           "label": "Probencode (Barcode)",
-          "description": "Kennung auf der ursprünglichen Probe."
+          "description": "Kennung auf der Ausgangsprobe. In der CSV kann sie in Zeilen mit verschiedenen Sponsor-Testcodes wiederkehren. Beachten Sie Studie und Prüfzentrum in der vereinbarten Zuordnung und identifizieren Sie die gelieferte Freigabe anhand ihrer Freigabe-ID."
         },
         {
           "label": "Probenart",
@@ -102,7 +103,7 @@
         },
         {
           "label": "Freigabe-ID",
-          "description": "Kennung des freigegebenen Ergebnisses."
+          "description": "Revision des freigegebenen Ergebnisses für diesen Testauftrag."
         },
         {
           "label": "Ergebnisrevision",
@@ -110,11 +111,11 @@
         },
         {
           "label": "Freigabezeit (UTC)",
-          "description": "Zeitpunkt der Freigabe durch die prüfende Person, in UTC."
+          "description": "NEW kennzeichnet die erste Übergabe zu diesem Testauftrag. REISSUE sendet dieselbe Freigabe erneut, nachdem der Sponsor die gesamte gelieferte Datei abgelehnt hat. Eine abgelehnte Zeile in der Empfangsbestätigung allein erlaubt keine erneute Übermittlung. CORRECTION sendet eine neuere Freigabe zu diesem Auftrag nach einer früheren Übergabe."
         },
         {
           "label": "Lieferart",
-          "description": "NEW kennzeichnet die erste Lieferung. REISSUE sendet dieselbe Freigabe erneut, nachdem die Ablehnung der gesamten gelieferten Datei durch den Sponsor erfasst wurde. Eine abgelehnte Zeile in der CSV-Empfangsbestätigung allein reicht für eine erneute Übermittlung nicht aus. CORRECTION ersetzt eine zuvor gelieferte Freigabe."
+          "description": "Die letzte Datei mit erfasster Übergabe für denselben Testauftrag, auch wenn sich der Sponsor-Testcode geändert hat. Bei der ersten Übergabe bleibt das Feld leer."
         },
         {
           "label": "Vorheriger Transfer",

@@ -1,0 +1,81 @@
+{
+  "id": "results-close",
+  "routes": [
+    "result-request-close"
+  ],
+  "title": "Close without result",
+  "purpose": "Record an independent decision to close one test request without a release.",
+  "summary": "End work on this test request and record why there is no result to transfer. Earlier entries and decisions stay in the history.",
+  "tasks": [
+    {
+      "title": "Record the closure",
+      "steps": [
+        "Check the barcode, test code and status on the form.",
+        "Explain your decision in [[Reason]].",
+        "Select [[Close without result]]."
+      ]
+    },
+    {
+      "title": "Return to the request",
+      "steps": [
+        "Select [[Cancel]] to leave without recording a decision."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A test that has ever had a release cannot be closed without a result. A passed entry awaiting review must be decided first.",
+    "If you entered any revision for this test request, another authorized person must record the decision.",
+    "If the request changes while you work, open it again and check the status before starting a new decision."
+  ],
+  "sections": [
+    {
+      "title": "Request and access",
+      "paragraphs": [
+        "The form identifies the barcode, test, current status, study, protocol version, visit, specimen type and result format. If there is an earlier entry, check its revision, recorded value, QC decision, author and any entry or review reason.",
+        "Check the test code and barcode together. A decision applies only to the selected request on this container.",
+        "Assigned reviewers and laboratory supervisors can make this decision in an open study. Administrators can act across open studies. A protected test requires a current named grant. Anyone who entered any revision for this request is excluded, including an administrator.",
+        "Closure is available while awaiting first entry, on QC hold or returned for correction, provided the request has never had a release. An entry awaiting independent review must first be released or returned.",
+        "A closed request contributes no sponsor row. Other tests on the container can still be worked on under the usual rules."
+      ],
+      "items": []
+    },
+    {
+      "title": "Decision and history",
+      "paragraphs": [
+        "If this request changes while you work, Changes not saved may show Submitted text for reference. Select Open test request to check the current status before starting again.",
+        "If the reason is missing or invalid, follow the field message and submit again. The form retains any text you already entered while the action is still available. In the dialog, the Reason field receives focus when you open it. Press Escape to close the dialog. If asked, confirm whether to discard your typing."
+      ],
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain why you are making this decision. Leave out identifying details and treatment assignments. Authorized staff can read it in history."
+        },
+        {
+          "label": "Close without result",
+          "description": "Records the closure, the reason, your account and time. The test status becomes Closed without result. Existing observations and decisions stay in the history. To resume work, an authorized person must reopen the request."
+        },
+        {
+          "label": "Cancel",
+          "description": "Returns to the test request without recording a decision."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "results/urls.py",
+    "results/views.py",
+    "results/templates/results/action.html",
+    "results/templates/results/detail.html",
+    "results/forms.py",
+    "results/models.py",
+    "results/permissions.py",
+    "results/services.py",
+    "results/selectors.py",
+    "studies/masking.py",
+    "studies/locking.py",
+    "results/tests/test_request_history.py",
+    "results/tests/test_request_services.py",
+    "results/tests/test_request_views.py",
+    "e2e/test_multi_test_containers.py"
+  ]
+}

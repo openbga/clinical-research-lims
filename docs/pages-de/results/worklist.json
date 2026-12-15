@@ -1,13 +1,13 @@
 {
   "title": "Ergebnisse",
-  "purpose": "Finden Sie angenommene Proben für die Ergebniserfassung, Qualitätskontrolle und unabhängige Prüfung.",
-  "summary": "Finden Sie geeignete Proben und prüfen Sie den Ergebnisstatus. Öffnen Sie einen Barcode, um die für Sie verfügbaren Details und Aktionen zu sehen.",
+  "purpose": "Finden Sie Testaufträge für angenommene Proben und öffnen Sie das jeweilige Ergebnis.",
+  "summary": "Finden Sie Testaufträge und prüfen Sie ihren Status. Tests auf demselben Behälter teilen sich einen Barcode. Wählen Sie die Zeile des gewünschten Tests.",
   "tasks": [
     {
-      "title": "Probe finden",
+      "title": "Einen Testauftrag finden",
       "steps": [
         "Geben Sie einen Barcode, Studiencode oder Testcode unter [[Suchen]] ein und wählen Sie [[Anwenden]].",
-        "Wählen Sie den Barcode aus, um das Ergebnis zu öffnen."
+        "Wählen Sie den Barcode-Link des gewünschten Tests. Bei einem gemeinsamen Behälter enthält der Link auch den Testcode."
       ]
     },
     {
@@ -29,14 +29,14 @@
       "title": "Ergebnisse zur Prüfung finden",
       "steps": [
         "Wählen Sie [[Prüfung ausstehend]] unter [[Status]] und anschließend [[Anwenden]].",
-        "Öffnen Sie den Barcode eines Tests, auf den Sie Zugriff haben, und prüfen Sie das Ergebnis und seinen Verlauf."
+        "Öffnen Sie die Zeile eines Tests mit Zugriff und prüfen Sie Ergebnis und Verlauf."
       ]
     },
     {
       "title": "Ergebnisse für eine neue Erfassung finden",
       "steps": [
         "Wählen Sie [[QK-Sperre]] oder [[Zurückgegeben]] unter [[Status]].",
-        "Wählen Sie [[Anwenden]] und öffnen Sie den Barcode eines Tests, auf den Sie Zugriff haben, um den Grund zu lesen."
+        "Wählen Sie [[Anwenden]] und öffnen Sie die Zeile eines Tests mit Zugriff, um den Grund zu lesen."
       ]
     }
   ],
@@ -44,7 +44,8 @@
     "Sie sehen die Ergebnisse Ihrer zugewiesenen Studien. Die Administration sieht alle Studien. Nutzer des Portals haben keinen Zugriff auf diese Liste.",
     "Fehlt eine erwartete Probe? Prüfen Sie Eingang und offene Abweichungen im Probendatensatz.",
     "Ein Ergebnis mit dem Status [[Freigegeben]] kommt für einen Transfer infrage. Prüfen Sie Zustellung und Annahme im Transferdatensatz.",
-    "Bei [[Maskiert]] bleibt der Ergebnisstatus sichtbar. Bitten Sie die Studienleitung um Zugriff auf geschützte Werte und deren Verlauf. Andere Tests bleiben zugänglich."
+    "Bei [[Maskiert]] bleibt der Ergebnisstatus sichtbar. Bitten Sie die Studienleitung um Zugriff auf geschützte Werte und deren Verlauf. Andere Tests bleiben zugänglich.",
+    "Ein Auftrag mit [[Ohne Ergebnis geschlossen]] bleibt in der Liste. Bei Bedarf kann eine prüfberechtigte Person mit Zugriff ihn wieder öffnen."
   ],
   "sections": [
     {
@@ -52,7 +53,7 @@
       "paragraphs": [
         "Grenzen Sie die Liste mit Studie auf eine zugängliche Studie ein. Kombinieren Sie den Filter mit Status, um einen Punkt des Studienabschlusses zu verfolgen. Statusfilter erfassen auch maskierte Ergebnisse. Eine Studiensperre lässt Ihren aktuellen Lesezugriff bestehen.",
         "Analysten, prüfende Personen und die Laboraufsicht sehen Ergebnisse in den ihnen zugewiesenen Studien. Die Administration hat studienübergreifenden Zugriff. Andere Rollen allein gewähren keinen Zugriff.",
-        "Jede Zeile steht für eine eingegangene und angenommene Probe, die einer Protokollanforderung zugeordnet ist und keine offene Abweichung hat. Aliquote und unerwartete Eingänge erscheinen nicht. Ist die Liste leer, erfüllt keine Probe in Ihrem Zugriffsbereich diese Bedingungen.",
+        "Jede Zeile steht für einen veröffentlichten Testauftrag eines eingegangenen, angenommenen Behälters ohne offene Abweichung. Aliquote und unerwartete Eingänge sind ausgeschlossen. Noch keine Testaufträge bedeutet, dass in Ihrem Bereich kein Auftrag diese Bedingungen erfüllt. Anzahl und Seiteneinteilung beziehen sich auf Aufträge.",
         "Suchen findet beliebige Teile des Barcodes, Studiencodes oder Testcodes ohne Beachtung der Groß- und Kleinschreibung. Status beschränkt die Suche auf den neuesten Status. Anwenden kombiniert alle ausgewählten Bedingungen. Entfernen Sie einzelne Filter über deren Markierung oder wählen Sie Alle zurücksetzen. Ungültige Filter zeigen keine Zeilen. Auf dem Telefon finden Sie die Steuerelemente unter Filtern und sortieren."
       ]
     },
@@ -61,7 +62,7 @@
       "items": [
         {
           "label": "Ergebnisse importieren",
-          "description": "Analysten und die Laboraufsicht können bis zu 100 Ersterfassungen in einer zugewiesenen offenen Studie importieren. Administratoren können in allen offenen Studien importieren. Sie benötigen Zugriff auf den veröffentlichten Test jeder Probe. Für die Freigabe ist weiterhin eine unabhängige Prüfung erforderlich. Die Aktion erscheint, sobald eine offene Studie für Ihre Erfassungen verfügbar ist."
+          "description": "Laboranalysten und Laboraufsicht können bis zu 100 Ersterfassungen für eine zugewiesene offene Studie importieren. Die Administration kann dies für alle offenen Studien tun. Jede Zeile muss einen zugänglichen veröffentlichten Auftrag mit ausstehender Erfassung bezeichnen. Für die Freigabe ist eine unabhängige Prüfung erforderlich. Die Aktion erscheint, wenn Sie in einer offenen Studie Ergebnisse erfassen können."
         },
         {
           "label": "Gerätedateien",
@@ -69,11 +70,11 @@
         },
         {
           "label": "Probe",
-          "description": "Der Barcode öffnet die Ergebnisseite mit Status und Studienvisite. Bei entsprechendem Zugriff sehen Sie auch Werte und Revisionsverlauf. Die Barcodespalte bleibt sichtbar. Maskiert zeigt an, dass der Test und sein Status sichtbar sind und für das Ergebnis eine gültige persönliche Zugriffsfreigabe erforderlich ist."
+          "description": "Öffnet den jeweiligen Testauftrag. Wenn mehrere Aufträge einen Barcode teilen, enthält der Link auch den Testcode. Die Spalte bleibt sichtbar. Maskiert bedeutet, dass Sie eine aktuelle persönliche Zugriffsfreigabe für Werte, Gründe und Verlauf benötigen."
         },
         {
           "label": "Status",
-          "description": "Erfassung ausstehend bedeutet, dass noch keine Beobachtung vorliegt. Bei QK-Sperre muss vor der Prüfung eine neue Revision erfasst werden. Prüfung ausstehend erfordert eine unabhängige Entscheidung. Zurückgegeben erfordert eine Korrektur. Freigegeben bedeutet, dass die aktuelle Revision die Prüfung bestanden hat."
+          "description": "Erfassung ausstehend bedeutet, dass noch keine Beobachtung vorliegt. Bei QK-Sperre muss vor der Prüfung eine neue Revision erfasst werden. Prüfung ausstehend erfordert eine unabhängige Entscheidung. Zurückgegeben erfordert eine Korrektur. Freigegeben bedeutet, dass die aktuelle Revision die Prüfung bestanden hat. Ohne Ergebnis geschlossen bedeutet, dass es zu diesem Auftrag keine Freigabe gibt und die Erfassung bis zur Wiederöffnung durch eine berechtigte Person ausgesetzt ist. Der Status gilt nur für diesen Test."
         },
         {
           "label": "Studie",

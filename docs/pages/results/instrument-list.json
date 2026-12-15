@@ -31,7 +31,8 @@
   "good_to_know": [
     "A valid preview appears here only after confirmation. A failed result line records a rejection receipt immediately.",
     "Receipts remain in a locked study. If the study has protected tests, keep a current named grant to read its receipts, including rejected attempts.",
-    "The same run can have several receipts. Match the study, source and attempt number when choosing one."
+    "The same run can have several receipts. Match the study, source and attempt number when choosing one.",
+    "Open an accepted receipt to find the link for each saved test, including tests that share a barcode."
   ],
   "sections": [
     {
@@ -99,6 +100,8 @@
     "templates/includes/grid_search.html",
     "core/lists.py",
     "core/grids.py",
-    "studies/masking.py"
+    "studies/masking.py",
+    "results/templates/results/instrument_receipt.html",
+    "results/tests/test_request_imports.py"
   ]
 }

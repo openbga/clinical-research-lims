@@ -7,7 +7,7 @@
       "title": "Vérifier et préparer un fichier",
       "steps": [
         "Vérifiez l’étude et le promoteur en haut de la page.",
-        "Examinez les [[Résultats libérés]]. Suivez un code-barres d’échantillon ou un numéro de transfert précédent pour vérifier une ligne.",
+        "Vérifiez les [[Résultats libérés]]. Si un code-barres se répète, vérifiez le code d’analyse du promoteur et l’identifiant de libération de chaque ligne.",
         "Développez [[Spécification du fichier]] pour vérifier les codes d’analyse et les en-têtes de colonne.",
         "Sélectionnez [[Préparer le transfert]] pour figer ces lignes dans un fichier. Téléchargez-le depuis la page du transfert, puis livrez-le."
       ]
@@ -44,7 +44,7 @@
   ],
   "good_to_know": [
     "L’aperçu affiche jusqu’à 100 libérations, de la plus ancienne à la plus récente. Après avoir consigné la remise, revenez ici pour consulter les lignes restantes.",
-    "Des résultats plus récents en cours de vérification peuvent exclure une libération antérieure du prochain fichier.",
+    "Une correction en attente suspend les nouveaux transferts pour cette analyse. Les autres libérations sur le même code-barres peuvent rester admissibles.",
     "Un fichier préparé sans remise bloque les modifications de la spécification. Ouvrez le transfert pour consigner la remise ou annulez le fichier s’il n’a pas été envoyé.",
     "Si la protection des analyses ou votre accès change pendant que l’aperçu est ouvert, rouvrez-le et vérifiez-le avant de préparer le fichier.",
     "Même après la décision finale, l’accusé de réception peut rester à vérifier."
@@ -70,7 +70,7 @@
         },
         {
           "label": "Vérifier les lignes",
-          "description": "Vérifiez le fichier proposé pour le promoteur. Seule la dernière révision libérée admissible peut s’afficher. Elle est exclue si elle figure déjà dans un fichier préparé, en attente de réponse ou accepté. Un rejet ou une annulation rend les lignes admissibles de nouveau disponibles pour la préparation."
+          "description": "Vérifiez le fichier proposé pour le promoteur. Seule la dernière révision libérée admissible peut s’afficher. Elle est exclue si elle figure déjà dans un fichier préparé, en attente de réponse ou accepté. Un rejet ou une annulation rend les lignes admissibles de nouveau disponibles pour la préparation. Une correction en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
         },
         {
           "label": "Aucun nouveau résultat",
@@ -94,7 +94,7 @@
         },
         {
           "label": "Livraisons concernées",
-          "description": "La dernière révision livrée pour au moins un échantillon diffère de sa libération actuelle ou aucune libération n’est admissible pour cet échantillon. L’avis ouvre le fichier concerné le plus récent. Seule la consignation d’une livraison ultérieure pour l’échantillon lève le signalement antérieur."
+          "description": "Pour au moins une demande d’analyse, la dernière révision remise diffère de la libération actuelle, ou aucune libération n’est admissible. L’avis mène au dernier fichier concerné. L’enregistrement d’une remise ultérieure de la libération actuelle pour cette demande lève le signalement précédent. Sélectionnez Afficher les transferts concernés pour consulter tous les fichiers dont les changements restent à traiter."
         },
         {
           "label": "Verrouillée et Archives des transferts",
@@ -107,7 +107,7 @@
       "items": [
         {
           "label": "Échantillon",
-          "description": "Le code-barres ouvre l’échantillon d’origine. Son type figure en dessous."
+          "description": "Le code-barres ouvre l’échantillon source. Son type s’affiche en dessous. Plusieurs lignes peuvent partager le code-barres, une par libération incluse. Identifiez l’observation par le code-barres et le code d’analyse du promoteur. Utilisez l’identifiant de libération pour le rapprochement avec le promoteur."
         },
         {
           "label": "Centre / participant",
@@ -131,8 +131,11 @@
         },
         {
           "label": "Livraison",
-          "description": "Nouvelle (NEW) indique la première livraison. Réémission (REISSUE) renvoie la même libération après enregistrement du rejet de l’ensemble du fichier. Le rejet d’une ligne dans un accusé, y compris au format EDC, ne rend pas une libération admissible à la réémission. Correction (CORRECTION) transmet un résultat révisé. Le lien ouvre le fichier précédent à la ligne correspondante. L’identifiant de libération et la révision précédents figurent en dessous. Seuls les fichiers remis comptent comme livraisons."
+          "description": "Nouvelle indique la première remise pour cette demande d’analyse. Une réémission renvoie la même libération après l’enregistrement du rejet du fichier remis dans son ensemble. Le rejet d’une ligne d’accusé de réception ne suffit pas pour une réémission. Une correction envoie une libération plus récente pour la même demande. Le lien ouvre la ligne correspondante du transfert précédent, même si le code d’analyse du promoteur a changé. L’identifiant et la révision de la libération précédente figurent sous le lien. Une préparation annulée ne crée aucun historique de remise."
         }
+      ],
+      "paragraphs": [
+        "Une demande close sans résultat ne produit aucune ligne de transfert. Convenez avec le promoteur de la gestion des codes-barres répétés, des références aux libérations antérieures pour les corrections et du signalement séparé des résultats absents."
       ]
     },
     {

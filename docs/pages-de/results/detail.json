@@ -1,6 +1,6 @@
 {
   "title": "Ergebnis",
-  "purpose": "Prüfen Sie die aktuelle Beobachtung für eine Probe und die Entscheidungen zu jeder Revision.",
+  "purpose": "Prüfen Sie einen einzelnen Testauftrag mit dem aktuellen Ergebnis und den erfassten Entscheidungen.",
   "summary": "Prüfen Sie Test, Visite und Ergebnisstatus. Wenn Sie Zugriff auf das Ergebnis haben, können Sie den gesamten Verlauf lesen und die nächste Aktion für Ihre Rolle ausführen.",
   "tasks": [
     {
@@ -33,13 +33,22 @@
         "Wählen Sie [[Ergebnis ändern]] und prüfen Sie den bisherigen Wert.",
         "Geben Sie den neuen Wert und die Bewertung der Qualitätskontrolle ein, begründen Sie die Änderung und wählen Sie [[Revision speichern]]."
       ]
+    },
+    {
+      "title": "Einen Testauftrag schließen oder wieder öffnen",
+      "steps": [
+        "Prüfen Sie, ob Barcode und Testcode zum Auftrag gehören, den Sie ändern möchten.",
+        "Wählen Sie [[Ohne Ergebnis schließen]] oder [[Auftrag wieder öffnen]], sofern die Aktion verfügbar ist.",
+        "Geben Sie einen [[Grund]] an und bestätigen Sie die Entscheidung."
+      ]
     }
   ],
   "good_to_know": [
-    "Wer eine Revision dieses Ergebnisses erfasst hat, darf es nicht prüfen. Das gilt auch für die Administration.",
-    "Eine gespeicherte Änderung setzt neue Transfers bis zur unabhängigen Freigabe einer Revision aus. Bereits erstellte Dateien behalten ihren Inhalt.",
+    "Wenn Sie eine Revision dieses Testauftrags erfasst haben, muss eine andere berechtigte Person ihn prüfen, schließen oder wieder öffnen.",
+    "Eine Änderung setzt neue Transfers für diesen Test bis zur unabhängigen Freigabe aus. Eine ungesendete Vorbereitung mit der früheren Freigabe wird gesperrt.",
     "Öffnen Sie den Barcode unter [[Probe]], um den ursprünglichen Eingang zu prüfen, oder den Link unter [[Visite]], um den Zeitplan zu bestätigen.",
-    "Bei [[Maskiert]] können Sie hier den Status prüfen. Bitten Sie die Studienleitung um Zugriff, wenn Sie das geschützte Ergebnis lesen oder bearbeiten müssen."
+    "Bei [[Maskiert]] können Sie hier den Status prüfen. Bitten Sie die Studienleitung um Zugriff, wenn Sie das geschützte Ergebnis lesen oder bearbeiten müssen.",
+    "Mehrere Tests können einen Barcode teilen. Der Abschluss betrifft nur den ausgewählten Auftrag."
   ],
   "sections": [
     {
@@ -63,22 +72,43 @@
         },
         {
           "label": "Verlauf",
-          "description": "Lesen Sie die Einträge vom ältesten zum neuesten. Jede Revision zeigt den erfassten Wert, gegebenenfalls die Einheit, die Qualitätsbewertung, den Zeitpunkt, die erfassende Person und gegebenenfalls den Grund. Leerzeichen innerhalb einer qualitativen Beobachtung bleiben erhalten. Direkt darunter steht, wer die Revision wann und warum freigegeben oder zurückgegeben hat. Frühere Einträge bleiben bei einer Rückgabe oder Änderung erhalten."
+          "description": "Lesen Sie die Einträge vom ältesten zum neuesten. Jede Revision zeigt den erfassten Wert, gegebenenfalls die Einheit, die Qualitätsbewertung, den Zeitpunkt, die erfassende Person und gegebenenfalls den Grund. Leerzeichen innerhalb einer qualitativen Beobachtung bleiben erhalten. Direkt darunter steht, wer die Revision wann und warum freigegeben oder zurückgegeben hat. Frühere Einträge bleiben bei einer Rückgabe oder Änderung erhalten. Abschluss und Wiederöffnung fügen jeweils einen Eintrag mit Konto, Zeitpunkt und Grund hinzu. Bis zur ersten Erfassung oder Entscheidung ist der Verlauf leer."
         },
         {
           "label": "Maskiert",
-          "description": "Mit diesem Hinweis bleiben Probendetails, Ergebnisformat, Visite und Bearbeitungsstatus sichtbar. Werte, Revisionsverlauf, Begründungen, Prüfdetails und frühere Freigaben sind verborgen. Erfassung und Prüfung stehen nicht zur Verfügung."
+          "description": "Probe, Testformat, Visite und Bearbeitungsstatus bleiben sichtbar. Werte, Revisionsverlauf, Gründe für Abschluss und Wiederöffnung, Prüfdetails und frühere Freigaben erfordern eine aktuelle persönliche Zugriffsfreigabe. Aktionen zum Ergebnis oder Auftrag des maskierten Tests sind gesperrt."
         }
       ]
     },
     {
       "title": "Berechtigungen",
       "paragraphs": [
-        "Bei gesperrter Studie bleibt Ihr aktueller Lesezugriff bestehen. Neue Revisionen und Prüfentscheidungen sind gesperrt.",
+        "Bei gesperrter Studie bleibt Ihr aktueller Lesezugriff bestehen. Neue Revisionen, Prüfungen, Abschluss und Wiederöffnung sind nicht möglich.",
         "Analysten, Prüfende und die Laboraufsicht können Ergebnisse zugewiesener Studien öffnen. Administratoren können dies studienübergreifend. Geschützte Beobachtungen und deren Verlauf erfordern für alle eine gültige persönliche Zugriffsfreigabe. Lesezugriffe werden protokolliert.",
         "Analysten und die Laboraufsicht können das erste Ergebnis erfassen, einen gesperrten Eintrag aktualisieren, ein zurückgegebenes Ergebnis korrigieren oder ein freigegebenes Ergebnis ändern. Auf einen eingereichten Eintrag muss vor einer weiteren Erfassung eine Prüfung folgen.",
         "Prüfende Personen und die Laboraufsicht dürfen über eine Beobachtung mit bestandener Qualitätskontrolle entscheiden, wenn sie selbst keine Revision davon erfasst haben. Die Administration darf beide Aufgaben ausüben und ist an dieselbe Unabhängigkeitsregel gebunden. Sie sehen die im aktuellen Status für Sie verfügbaren Aktionen.",
         "Für jede neue Revision ist ein Grund erforderlich. Bei einer Sperre oder Rückgabe steht der Grund oberhalb der Details. Der Änderungshinweis nennt die vorherige Freigabe, solange ihr Ersatz aussteht."
+      ]
+    },
+    {
+      "title": "Entscheidungen zum Testauftrag",
+      "paragraphs": [
+        "Prüfende und Laboraufsicht dürfen diese Entscheidung in einer zugewiesenen offenen Studie treffen. Die Administration darf in allen offenen Studien handeln. Ein geschützter Test erfordert eine aktuelle persönliche Zugriffsfreigabe. Wer eine Revision dieses Auftrags erfasst hat, ist ausgeschlossen, auch als Administratorin oder Administrator.",
+        "Prüfen Sie Testcode und Barcode zusammen. Die Entscheidung gilt nur für den ausgewählten Auftrag auf diesem Behälter."
+      ],
+      "items": [
+        {
+          "label": "Ohne Ergebnis schließen",
+          "description": "Der Abschluss ist vor der Ersterfassung, während einer QK-Sperre oder nach einer Rückgabe zur Korrektur möglich, sofern für den Auftrag noch kein Ergebnis freigegeben wurde. Eine ausstehende unabhängige Prüfung muss zuerst mit einer Freigabe oder Rückgabe abgeschlossen werden."
+        },
+        {
+          "label": "Ohne Ergebnis geschlossen",
+          "description": "Der Bereich Testauftrag zeigt den Grund für den Abschluss und bei einer vorhandenen Erfassung auch „Letzter nicht freigegebener Wert“. Ein geschlossener Auftrag erzeugt keine Zeile für den Sponsor."
+        },
+        {
+          "label": "Auftrag wieder öffnen",
+          "description": "Die Wiederöffnung stellt den vorherigen Status wieder her, einschließlich einer QK-Sperre oder Rückgabe. Der Verlauf bewahrt beide Entscheidungen mit ihren Gründen sowie alle früheren Revisionen und Prüfungen."
+        }
       ]
     }
   ]

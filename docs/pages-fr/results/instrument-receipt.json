@@ -7,7 +7,7 @@
       "title": "Consulter l’issue de la tentative",
       "steps": [
         "Vérifiez l’étude, la source, la série et la tentative en haut du reçu.",
-        "Si le statut est [[Accepté]], sélectionnez un code-barres pour consulter le résultat de l’échantillon et sa révision actuelle.",
+        "Si le reçu indique [[Accepté]], ouvrez le lien du code-barres de la ligne. Il inclut le code d’analyse si plusieurs analyses partagent le code-barres.",
         "Si le statut est [[Rejeté]], repérez les lignes en échec dans [[Lignes du reçu]] et consultez leurs motifs."
       ]
     },
@@ -29,7 +29,8 @@
     "Un fichier rejeté n’enregistre aucun résultat. Une ligne mise de côté n’a pas échoué elle-même et doit figurer dans le fichier corrigé.",
     "L’acceptation enregistre les premiers résultats, y compris ceux bloqués. Les autres restent à vérifier indépendamment. Le reçu reste inchangé après une révision.",
     "Si la tentative 9999 a échoué, conservez les fichiers sources et les reçus. Utilisez un nouveau numéro de série de résultats et la tentative 1 pour le fichier corrigé.",
-    "Après le verrouillage de l’étude, vous pouvez encore consulter et télécharger ce reçu tant que vous avez accès aux fichiers. Si cet accès prend fin, demandez au responsable de l’étude de le vérifier."
+    "Après le verrouillage de l’étude, vous pouvez encore consulter et télécharger ce reçu tant que vous avez accès aux fichiers. Si cet accès prend fin, demandez au responsable de l’étude de le vérifier.",
+    "Dans les anciens reçus, [[Code-barres répété]] pouvait concerner des codes d’analyse différents sur un même code-barres. Vérifiez le fichier d’origine et la date du reçu."
   ],
   "sections": [
     {
@@ -87,11 +88,11 @@
         },
         {
           "label": "Échantillon, Analyse et Contrôle qualité",
-          "description": "Un reçu accepté relie chaque code-barres à la page de son résultat et affiche le code d’analyse et la décision qualité d’origine. Les révisions ultérieures figurent sur la page du résultat."
+          "description": "Un reçu accepté mène à la demande d’analyse et affiche le code d’analyse et la décision de contrôle qualité d’origine. Si le code-barres est partagé, le lien inclut le code d’analyse. Ouvrez la demande pour voir les révisions ou décisions ultérieures."
         },
         {
           "label": "Code du motif et Motif",
-          "description": "Une ligne rejetée affiche un code et sa description. duplicate signale un code-barres répété, unavailable l’absence d’échantillon admissible en attente de saisie, protocol un code d’analyse ou une unité discordante, value une observation invalide, qc une décision autre que pass ou hold, et reason un motif manquant ou invalide. Les lignes acceptées et mises de côté n’ont pas de code du motif."
+          "description": "Une ligne rejetée comporte un code de motif. duplicate (Code-barres répété) indique que la même paire code-barres et code d’analyse figure plusieurs fois. Les anciennes vérifications pouvaient le signaler pour des analyses distinctes sur un même code-barres. unavailable indique qu’aucune demande n’est admissible à une première saisie, par exemple si elle est close ou déjà saisie. protocol signale un code d’analyse ou une unité incorrecte, value une observation invalide, qc une décision autre que pass ou hold et reason une explication manquante ou invalide. Les lignes acceptées ou retenues n’ont pas de code de motif."
         }
       ]
     }

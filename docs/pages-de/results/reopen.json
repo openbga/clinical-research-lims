@@ -1,0 +1,64 @@
+{
+  "title": "Auftrag wieder öffnen",
+  "purpose": "Erfassen Sie, warum ein geschlossener Testauftrag wieder bearbeitet werden soll.",
+  "summary": "Nehmen Sie die Arbeit an einem geschlossenen Testauftrag wieder auf. Der frühere Status gilt wieder, und beide Entscheidungen bleiben im Verlauf.",
+  "tasks": [
+    {
+      "title": "Die Arbeit am Auftrag fortsetzen",
+      "steps": [
+        "Prüfen Sie Barcode, Testcode und Status im Formular. Lesen Sie den [[Grund für den Abschluss]].",
+        "Begründen Sie Ihre Entscheidung unter [[Grund]].",
+        "Wählen Sie [[Auftrag wieder öffnen]]."
+      ]
+    },
+    {
+      "title": "Zum Auftrag zurückkehren",
+      "steps": [
+        "Wählen Sie [[Abbrechen]], um das Formular ohne Entscheidung zu verlassen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine frühere QK-Sperre oder Rückgabe gilt nach der Wiederöffnung weiter. Eine Ersterfassung ist nur möglich, wenn noch kein Wert erfasst wurde.",
+    "Wenn Sie eine Revision dieses Testauftrags erfasst haben, muss eine andere berechtigte Person die Entscheidung erfassen.",
+    "Wenn sich der Auftrag während der Bearbeitung ändert, öffnen Sie ihn erneut und prüfen Sie den Status, bevor Sie eine neue Entscheidung treffen."
+  ],
+  "sections": [
+    {
+      "title": "Auftrag und Zugriff",
+      "paragraphs": [
+        "Das Formular zeigt Barcode, Test, aktuellen Status, Studie, Protokollversion, Visite, Probenart und Ergebnisformat. Prüfen Sie bei einer früheren Erfassung die Revision, den erfassten Wert, die QK-Entscheidung, die erfassende Person sowie etwaige Gründe für die Erfassung oder Prüfung.",
+        "Prüfen Sie Testcode und Barcode zusammen. Die Entscheidung gilt nur für den ausgewählten Auftrag auf diesem Behälter.",
+        "Prüfende und Laboraufsicht dürfen diese Entscheidung in einer zugewiesenen offenen Studie treffen. Die Administration darf in allen offenen Studien handeln. Ein geschützter Test erfordert eine aktuelle persönliche Zugriffsfreigabe. Wer eine Revision dieses Auftrags erfasst hat, ist ausgeschlossen, auch als Administratorin oder Administrator.",
+        "Die Wiederöffnung stellt den vorherigen Status wieder her, einschließlich einer QK-Sperre oder Rückgabe. Der Verlauf bewahrt beide Entscheidungen mit ihren Gründen sowie alle früheren Revisionen und Prüfungen."
+      ],
+      "items": [
+        {
+          "label": "Grund für den Abschluss",
+          "description": "Der beim aktuellen Abschluss erfasste Grund. Lesen Sie ihn, bevor Sie entscheiden, ob die Arbeit fortgesetzt werden soll."
+        }
+      ]
+    },
+    {
+      "title": "Entscheidung und Verlauf",
+      "paragraphs": [
+        "Ändert sich der Auftrag während der Bearbeitung, kann unter Änderungen nicht gespeichert der Übermittelte Text zur Orientierung erscheinen. Wählen Sie Testauftrag öffnen und prüfen Sie vor einem neuen Versuch den aktuellen Status.",
+        "Fehlt der Grund oder ist er ungültig, beachten Sie die Meldung am Feld und senden das Formular erneut ab. Solange die Aktion verfügbar ist, bleibt der eingegebene Text im Formular erhalten. Beim Öffnen des Dialogs erhält Grund den Fokus. Drücken Sie Escape, um den Dialog zu schließen. Bestätigen Sie gegebenenfalls, ob Sie Ihre Eingabe verwerfen möchten."
+      ],
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Begründen Sie Ihre Entscheidung. Lassen Sie identifizierende Angaben und Behandlungszuordnungen weg. Berechtigte Mitarbeitende können den Grund im Verlauf nachlesen."
+        },
+        {
+          "label": "Auftrag wieder öffnen",
+          "description": "Erfasst die Wiederöffnung mit Grund, Ihrem Konto und dem Zeitpunkt. Der frühere Status gilt wieder. Berechtigte Personen können frühere Ergebnisse und Prüfungen weiterhin einsehen."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Testauftrag zurück, ohne eine Entscheidung zu erfassen."
+        }
+      ]
+    }
+  ]
+}

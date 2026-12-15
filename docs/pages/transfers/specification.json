@@ -45,7 +45,7 @@
       "items": [
         {
           "label": "Sponsor code for each test",
-          "description": "Enter the sponsor’s code for every test in published protocol versions, including earlier versions. The initial suggestion is the local code. Start with a letter or digit and use up to 40 letters, digits, periods, hyphens, slashes or underscores. Codes must be unique even when capitalization differs. A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment."
+          "description": "Enter the sponsor’s code for every test in published protocol versions, including earlier versions. The initial suggestion is the local code. Start with a letter or digit and use up to 40 letters, digits, periods, hyphens, slashes or underscores. Codes must be unique even when capitalization differs. A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment. Map each published test separately, even when several tests use the same container."
         }
       ]
     },
@@ -53,7 +53,8 @@
       "title": "CSV column headings",
       "paragraphs": [
         "Every field needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown.",
-        "Numeric measurements, qualitative text observations and laboratory result codes use the same columns. Existing specifications keep their saved headings. Import identifiers and results as text without trimming spaces or dropping leading or trailing zeros."
+        "Numeric measurements, qualitative text observations and laboratory result codes use the same columns. Existing specifications keep their saved headings. Import identifiers and results as text without trimming spaces or dropping leading or trailing zeros.",
+        "A request closed without a result produces no transfer row. Agree with the sponsor how to handle repeated barcodes, prior release references for corrections and separate reporting of missing results."
       ],
       "items": [
         {
@@ -86,7 +87,7 @@
         },
         {
           "label": "Specimen barcode",
-          "description": "The identifier on the source specimen."
+          "description": "The identifier on the source specimen. The CSV may repeat it on rows with distinct mapped test codes. Use the study and site context in the agreed mapping and identify the delivered release by its Release ID."
         },
         {
           "label": "Specimen type",
@@ -106,7 +107,7 @@
         },
         {
           "label": "Release ID",
-          "description": "The identifier of this released result."
+          "description": "The revision of this test request’s released result."
         },
         {
           "label": "Result revision",
@@ -114,11 +115,11 @@
         },
         {
           "label": "Released at (UTC)",
-          "description": "The time the reviewer released the result, in UTC."
+          "description": "NEW marks the first handoff for this test request. REISSUE resends the same release after the sponsor rejects the whole delivered file. A rejected acknowledgement row alone gives no reissue. CORRECTION sends a newer release for this request after an earlier handoff."
         },
         {
           "label": "Delivery type",
-          "description": "NEW marks the first delivery. REISSUE resends the same release after the sponsor’s rejection of the whole delivered file is recorded. A rejected row in an acknowledgement CSV does not make a release eligible for reissue. CORRECTION replaces a previously delivered release."
+          "description": "The latest file with a recorded handoff for this same test request, even if the sponsor test code has changed. Blank for a first delivery."
         },
         {
           "label": "Previous transfer",
@@ -176,6 +177,7 @@
     "studies/locking.py",
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
-    "studies/masking.py"
+    "studies/masking.py",
+    "transfers/tests/test_request_deliveries.py"
   ]
 }

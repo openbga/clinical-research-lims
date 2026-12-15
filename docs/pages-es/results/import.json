@@ -7,7 +7,7 @@
       "title": "Preparar un archivo",
       "steps": [
         "Seleccione [[Descargar plantilla CSV]] y conserve el orden original de las columnas del encabezado.",
-        "Añada una fila por muestra pendiente de registro. Copie exactamente el código de barras y el código de prueba. Incluya la unidad solo para los números.",
+        "Use una fila por prueba pendiente de un primer registro. Haga coincidir exactamente el código de barras y el de prueba. Incluya la unidad en resultados numéricos.",
         "Introduzca el valor y escriba pass o hold en qc. Indique un motivo para cada retención.",
         "Guarde el archivo CSV en UTF-8. Omita los datos identificativos en todas las columnas."
       ]
@@ -24,7 +24,7 @@
       "title": "Resolver un error",
       "steps": [
         "Use los números de línea para localizar las filas afectadas. El primer resultado está en la línea 2.",
-        "Compruebe la muestra en Resultados. Si ya tiene un resultado, abra la ficha para corregirlo.",
+        "En Resultados, busque la solicitud por código de barras y código de prueba. Compruebe su estado. Para corregir un resultado, abra esa solicitud.",
         "Corrija el archivo, vuelva a seleccionarlo y elija [[Vista previa de resultados]]."
       ]
     }
@@ -33,7 +33,8 @@
     "Los analistas y los supervisores del laboratorio asignados pueden importar resultados. Los administradores pueden hacerlo en cualquier estudio abierto.",
     "Cancele la vista previa para elegir otro archivo. La aplicación no guarda borradores ni el archivo cargado.",
     "Puede combinar primeros registros numéricos, cualitativos y codificados. Una retención impide la revisión hasta que una nueva revisión supere el control de calidad.",
-    "Puede importar los primeros resultados a los que tenga acceso en un estudio con pruebas protegidas. Una sola prueba enmascarada bloquea todo el archivo."
+    "Puede importar los primeros resultados a los que tenga acceso en un estudio con pruebas protegidas. Una sola prueba enmascarada bloquea todo el archivo.",
+    "Un código de barras puede aparecer una vez por cada prueba publicada. Compruebe ambos códigos antes de confirmar."
   ],
   "sections": [
     {
@@ -46,11 +47,11 @@
       "items": [
         {
           "label": "barcode",
-          "description": "Una muestra pendiente de registro que figura una sola vez en el estudio elegido. Debe haberse recibido y aceptado conforme a un requisito del protocolo, sin discrepancias pendientes."
+          "description": "Use el código de barras de un recipiente recibido y aceptado en el estudio seleccionado, sin discrepancias abiertas. El mismo código de barras puede aparecer en varias filas si las pruebas son distintas."
         },
         {
           "label": "test_code",
-          "description": "Copie exactamente el código de prueba del requisito del protocolo de la muestra, incluidas las mayúsculas y minúsculas."
+          "description": "Haga coincidir el código de prueba publicado para ese recipiente, respetando mayúsculas y minúsculas. Si se repite la combinación de código de barras y código de prueba, la comprobación falla."
         },
         {
           "label": "unit",
@@ -58,7 +59,7 @@
         },
         {
           "label": "value",
-          "description": "El requisito original de la muestra fija el formato. El resultado es obligatorio. Si el trabajo está pendiente, no introduzca un valor ficticio."
+          "description": "El requisito publicado de la solicitud fija el formato. Introduzca un resultado observado. Si no hay resultado, gestione la solicitud directamente."
         },
         {
           "label": "Numérico",
@@ -86,10 +87,12 @@
       "title": "Vista previa y confirmación",
       "paragraphs": [
         "Estudio solo muestra los estudios abiertos a los que tiene acceso. El bloqueo impide tanto la vista previa como la confirmación, incluso si esta se inició antes del bloqueo.",
-        "La vista previa verifica cada fila sin guardar resultados. La columna Prueba muestra el código de prueba y el formato del resultado. Si un código de barras no está disponible, puede deberse a otro estudio, una discrepancia o un resultado existente. Seleccione Cancelar en el formulario de carga para volver a Resultados. El acceso se comprueba según la prueba publicada que corresponde a cada código de barras apto. Una prueba enmascarada bloquea toda la vista previa, aunque el archivo indique otra prueba.",
-        "En Resultados propuestos, Línea indica el número físico de línea en el archivo. La primera línea de datos es la 2. En la vista previa, Cancelar vuelve al formulario de carga.",
-        "Confirmar importación vuelve a comprobar su acceso y cada muestra. Si cambió la protección de las pruebas o su autorización, compruebe el archivo y vuelva a abrir la vista previa cuando tenga acceso a todas las pruebas que contiene. La importación guarda juntos los valores y las decisiones de control de calidad, con su cuenta y la hora de registro. El historial conserva la referencia común del lote y los números de línea originales.",
-        "Abra un código de barras en Resultados para comprobar el registro guardado. Otra persona debe liberar cada resultado aprobado antes de incluirlo en una transferencia al patrocinador."
+        "Puede importar una prueba accesible aunque otra prueba del mismo código de barras esté protegida. Una prueba enmascarada o un código de prueba desconocido en un código de barras con una prueba enmascarada bloquea todo el archivo antes de comprobar los valores.",
+        "En Resultados propuestos, la columna Muestra indica el código de barras y, en un recipiente compartido, el código de prueba. Línea indica la línea física del archivo a partir de la 2. Prueba muestra el código publicado y el formato de esa fila. Valor del resultado muestra el valor exacto y, si es numérico, la unidad. Control de calidad y Motivo indican la decisión propuesta y su explicación, si la hay.",
+        "La confirmación vuelve a comprobar el acceso, que el estudio siga abierto y cada solicitud. Si se cierra una solicitud, se guarda un registro o cambia el estudio o su autorización, vuelva a comprobar el archivo y genere una nueva vista previa si aún tiene acceso.",
+        "Una importación correcta guarda juntos todos los valores y decisiones de control de calidad. El registro de auditoría conserva la referencia común del lote y los números de línea originales. En Resultados, abra la fila de la prueba que quiera comprobar. Los registros que superaron el control de calidad aún requieren una revisión independiente.",
+        "No se puede hacer un primer registro en una solicitud cerrada o que ya tenga un registro. Una muestra no apta, incluida una con una discrepancia abierta, también impide el registro.",
+        "Cancelar desde la vista previa vuelve al formulario de carga. Cancelar desde el formulario vuelve a Resultados. Si la vista previa caducó o se abrió antes de la actualización para varias pruebas por recipiente, genere otra y confirme en un plazo de 15 minutos."
       ]
     }
   ]

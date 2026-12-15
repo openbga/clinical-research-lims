@@ -7,7 +7,7 @@
       "title": "Datei prüfen und vorbereiten",
       "steps": [
         "Prüfen Sie Studie und Sponsor oben auf der Seite.",
-        "Prüfen Sie [[Freigegebene Ergebnisse]]. Öffnen Sie bei Bedarf den Probencode oder die frühere Transfernummer, um eine Zeile abzugleichen.",
+        "Prüfen Sie [[Freigegebene Ergebnisse]]. Wenn ein Barcode mehrfach vorkommt, vergleichen Sie je Zeile den Sponsor-Testcode und die Freigabe-ID.",
         "Klappen Sie [[Dateispezifikation]] auf, um Testcodes und Spaltenüberschriften zu prüfen.",
         "Wählen Sie [[Transfer vorbereiten]], um diese Zeilen als Datei zu speichern. Laden Sie die Datei auf der Transferseite herunter und liefern Sie sie über den vereinbarten Kanal."
       ]
@@ -44,7 +44,7 @@
   ],
   "good_to_know": [
     "Die Vorschau zeigt bis zu 100 Freigaben, die ältesten zuerst. Prüfen Sie nach der dokumentierten Übergabe, ob noch Zeilen ausstehen.",
-    "Steht die Prüfung eines neueren Ergebnisses aus, kann dies eine frühere Freigabe aus der nächsten Datei ausschließen.",
+    "Eine ausstehende Korrektur setzt neue Transfers für diesen Test aus. Andere Freigaben für denselben Barcode können weiterhin übertragen werden.",
     "Eine ausstehende Übergabe blockiert Änderungen an der Spezifikation. Öffnen Sie den Transfer, um die Übergabe zu dokumentieren oder die ungesendete Datei zu annullieren.",
     "Wenn sich bei geöffneter Vorschau der Testschutz oder Ihr Zugriff ändert, öffnen und prüfen Sie die Vorschau erneut, bevor Sie die Datei vorbereiten.",
     "Auch nach einer abschließenden Antwort kann eine Prüfung der Empfangsbestätigung ausstehen."
@@ -70,7 +70,7 @@
         },
         {
           "label": "Zeilen prüfen",
-          "description": "Prüfen Sie die vorgeschlagene Datei für den Sponsor. Nur die neueste übermittlungsfähige freigegebene Revision kann angezeigt werden. Ist sie bereits in einer vorbereiteten, gelieferten und noch unbeantworteten oder akzeptierten Datei enthalten, wird sie nicht erneut vorgeschlagen. Nach einer Ablehnung oder Annullierung stehen übermittlungsfähige Zeilen wieder zur Vorbereitung bereit."
+          "description": "Prüfen Sie die vorgeschlagene Datei für den Sponsor. Nur die neueste übermittlungsfähige freigegebene Revision kann angezeigt werden. Ist sie bereits in einer vorbereiteten, gelieferten und noch unbeantworteten oder akzeptierten Datei enthalten, wird sie nicht erneut vorgeschlagen. Nach einer Ablehnung oder Annullierung stehen übermittlungsfähige Zeilen wieder zur Vorbereitung bereit. Eine ausstehende Korrektur setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
         },
         {
           "label": "Keine neuen Ergebnisse",
@@ -94,7 +94,7 @@
         },
         {
           "label": "Betroffene Lieferungen",
-          "description": "Bei mindestens einer Probe weicht die zuletzt gelieferte Revision von der aktuellen Freigabe ab oder es gibt keine übermittlungsfähige Freigabe. Der Hinweis verlinkt die jüngste betroffene Datei. Erst eine später dokumentierte Lieferung für dieselbe Probe hebt den früheren Hinweis auf."
+          "description": "Bei mindestens einem Testauftrag weicht die zuletzt gelieferte Revision von der aktuellen Freigabe ab, oder es gibt keine geeignete Freigabe mehr. Der Hinweis verlinkt zur jüngsten betroffenen Datei. Eine später erfasste Übergabe der aktuellen Freigabe für diesen Auftrag hebt die frühere Kennzeichnung auf. Wählen Sie Betroffene Transfers anzeigen, um alle Dateien mit offenen Änderungen zu prüfen."
         },
         {
           "label": "Gesperrt und Transferarchiv",
@@ -107,7 +107,7 @@
       "items": [
         {
           "label": "Probe",
-          "description": "Der Barcode öffnet den ursprünglichen Probendatensatz. Darunter steht die Probenart."
+          "description": "Der Barcode öffnet die Ausgangsprobe. Darunter steht die Probenart. Mehrere Zeilen können denselben Barcode tragen, je eine pro enthaltener Testfreigabe. Verwenden Sie Barcode und zugeordneten Sponsor-Testcode, um das Ergebnis zuzuordnen. Verwenden Sie zur Abstimmung mit dem Sponsor die Freigabe-ID."
         },
         {
           "label": "Prüfzentrum / teilnehmende Person",
@@ -131,8 +131,11 @@
         },
         {
           "label": "Lieferung",
-          "description": "„Neu“ kennzeichnet die erste Lieferung. „Erneute Übermittlung“ sendet dieselbe Freigabe erneut, nachdem die Ablehnung der gesamten gelieferten Datei durch den Sponsor erfasst wurde. Die Ablehnung einer Zeile in einer Empfangsbestätigung, auch im EDC-Format, ändert daran nichts. „Korrektur“ liefert ein revidiertes Ergebnis. Der Link öffnet die entsprechende Zeile der vorherigen Datei. Darunter stehen die frühere Freigabe-ID und Revision. Eine annullierte Datei zählt nicht als Lieferung."
+          "description": "Neu kennzeichnet die erste Übergabe zu diesem Testauftrag. Eine erneute Übermittlung sendet dieselbe Freigabe nach erfasster Ablehnung der gesamten gelieferten Datei erneut. Eine abgelehnte Zeile in der Empfangsbestätigung allein erlaubt keine erneute Übermittlung. Eine Korrektur sendet eine neuere Freigabe desselben Auftrags. Der Link öffnet die entsprechende Zeile im früheren Transfer, auch wenn sich der Sponsor-Testcode geändert hat. Darunter stehen frühere Freigabe-ID und Revision. Eine verworfene Vorbereitung erzeugt keinen Übergabeverlauf."
         }
+      ],
+      "paragraphs": [
+        "Ein ohne Ergebnis geschlossener Auftrag erzeugt keine Transferzeile. Vereinbaren Sie mit dem Sponsor den Umgang mit wiederholten Barcodes, die Verweise auf frühere Freigaben bei Korrekturen und die gesonderte Meldung fehlender Ergebnisse."
       ]
     },
     {

@@ -11,7 +11,7 @@
       "title": "Read the outcome",
       "steps": [
         "Check the study, source, run and attempt at the top of the receipt.",
-        "If it shows [[Accepted]], select a specimen barcode to see its result and current revision.",
+        "If it shows [[Accepted]], open the row’s barcode link. It includes the test code when multiple tests share the barcode.",
         "If it shows [[Rejected]], find the failed lines in [[Receipt lines]] and read their reasons."
       ]
     },
@@ -33,7 +33,8 @@
     "If a file was rejected, no results from it were saved. A withheld line had no failure of its own and belongs in the corrected file.",
     "Acceptance records the first results, including holds. Passed results still need independent review. The receipt stays the same when a result is revised.",
     "If attempt 9999 failed, keep the source files and receipts. Use a new run number and start at attempt 1 for the corrected file.",
-    "You can still read and download this receipt after study lock while you have file access. If you lose access, ask a study manager to check it."
+    "You can still read and download this receipt after study lock while you have file access. If you lose access, ask a study manager to check it.",
+    "Older [[Repeated barcode]] rejections could concern different test codes on one barcode. Check the original file and receipt date."
   ],
   "sections": [
     {
@@ -91,11 +92,11 @@
         },
         {
           "label": "Specimen, Test and Quality control",
-          "description": "An accepted receipt links each barcode to its result page and shows the original test code and quality decision. The result page shows any later revisions."
+          "description": "An accepted receipt links to the test request and shows the original test code and quality decision. When a barcode is shared, the link includes the test code. Open the request to see later revisions or decisions."
         },
         {
           "label": "Reason code and Reason",
-          "description": "A rejected line shows one code and its description. duplicate means a repeated barcode, unavailable means no eligible specimen awaiting entry, protocol means a test code or unit mismatch, value means an invalid observation, qc means a disposition other than pass or hold, and reason means a missing or invalid explanation. Accepted and withheld lines have no reason code."
+          "description": "A rejected line has one reason code. duplicate (Repeated barcode) means the same barcode and test code appear twice. Older checks could report it even for distinct tests on one barcode. unavailable means no eligible request awaiting first entry, including a closed or previously entered request. protocol means a test code or unit mismatch, value means an invalid observation, qc means a disposition other than pass or hold, and reason means a missing or invalid explanation. Accepted and withheld lines have no reason code."
         }
       ]
     }
@@ -114,6 +115,7 @@
     "results/services.py",
     "attachments/downloads.py",
     "core/lists.py",
-    "studies/masking.py"
+    "studies/masking.py",
+    "results/tests/test_request_imports.py"
   ]
 }

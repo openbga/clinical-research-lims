@@ -1,6 +1,6 @@
 {
   "id": "results-review",
-  "routes": ["result-review"],
+  "routes": ["result-review", "result-request-review"],
   "title": "Review result",
   "purpose": "Release an independently reviewed revision for transfer or return it with a reason.",
   "summary": "Review the displayed revision. Your decision applies only to this revision and becomes part of the result history.",
@@ -25,7 +25,8 @@
   "good_to_know": [
     "If you entered any revision of this result, another reviewer must decide on it. For a protected result, that reviewer needs their own current access grant.",
     "Returning a value preserves the observation. The next entry must include a reason and pass through review again.",
-    "Release makes an observation eligible for a new transfer. It does not send a file to the sponsor."
+    "Release makes an observation eligible for a new transfer. It does not send a file to the sponsor.",
+    "Check both the test code and barcode. Other requests on the same container have their own revisions and review decisions."
   ],
   "sections": [
     {
@@ -33,8 +34,9 @@
       "paragraphs": [
         "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
         "Decisions require an open study. Earlier decisions remain available in the result history during a study lock.",
-        "Review is available to reviewers and laboratory supervisors assigned to this study, and to administrators across studies. Anyone who entered a revision of this specimen’s result is excluded. Only the latest QC-passed entry without a decision is eligible. A protected test also requires a current named grant to open the review and to release or return the revision. A grant preserves the independent review requirement.",
-        "The barcode, test code, study, protocol version, visit and specimen type identify the record. Check the revision, QC disposition, entrant and any entry reason. For an amendment, Previous release shows the most recent earlier release and its revision number."
+        "Review is available to assigned reviewers and laboratory supervisors, and to administrators across studies. Anyone who entered a revision of this test request is excluded. Only the latest QC-passed entry awaiting a decision is eligible. A protected test requires a current named grant to review it.",
+        "The barcode, test code, study, protocol version, visit and specimen type identify the record. Check the revision, QC disposition, entrant and any entry reason. For an amendment, Previous release shows the most recent earlier release and its revision number.",
+        "If this request changes while you work, Changes not saved may show Submitted text for reference. Select Open test request to check the current status before starting again."
       ],
       "items": [
         {"label": "Result format and Recorded value", "description": "Compare the number with its recorded precision and unit, the qualitative text or the exact code, including leading zeros. The format follows the visit’s original protocol. Only numeric results have a unit."},
@@ -44,5 +46,5 @@
       ]
     }
   ],
-  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py"]
+  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

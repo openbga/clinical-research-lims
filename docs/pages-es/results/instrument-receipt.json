@@ -7,7 +7,7 @@
       "title": "Consultar el resultado del intento",
       "steps": [
         "Compruebe el estudio, el origen, la serie y el intento en la parte superior del recibo.",
-        "Si aparece [[Aceptado]], seleccione un código de barras para ver el resultado y la revisión actual de la muestra.",
+        "Si aparece [[Aceptado]], abra el enlace del código de barras de la fila. El enlace incluye el código de prueba si varias pruebas comparten el código de barras.",
         "Si aparece [[Rechazado]], busque las líneas que fallaron en [[Líneas del recibo]] y consulte sus motivos."
       ]
     },
@@ -29,7 +29,8 @@
     "Si se rechazó el archivo, no se guardó ningún resultado. Una línea retenida no falló por sí misma y debe incluirse en el archivo corregido.",
     "La aceptación registra los primeros resultados, incluidos los retenidos. Los aprobados aún necesitan revisión independiente. El recibo se conserva si se corrige un resultado.",
     "Si falló el intento 9999, conserve los archivos de origen y los recibos. Use un número de serie nuevo y el intento 1 para el archivo corregido.",
-    "Puede consultar y descargar este recibo tras el bloqueo del estudio mientras conserve acceso a los archivos. Si lo pierde, pida a un responsable del estudio que lo compruebe."
+    "Puede consultar y descargar este recibo tras el bloqueo del estudio mientras conserve acceso a los archivos. Si lo pierde, pida a un responsable del estudio que lo compruebe.",
+    "En recibos antiguos, [[Código de barras repetido]] podía referirse a pruebas distintas del mismo código de barras. Compruebe el archivo original y la fecha del recibo."
   ],
   "sections": [
     {
@@ -87,11 +88,11 @@
         },
         {
           "label": "Muestra, Prueba y Control de calidad",
-          "description": "Un recibo aceptado enlaza cada código de barras con la página del resultado y muestra el código de la prueba y la decisión de calidad originales. Las revisiones posteriores aparecen en la página del resultado."
+          "description": "Un recibo aceptado enlaza con la solicitud y muestra el código de prueba y la decisión de control de calidad originales. Si varias pruebas comparten el código de barras, el enlace incluye el código de prueba. Abra la solicitud para ver revisiones o decisiones posteriores."
         },
         {
           "label": "Código del motivo y Motivo",
-          "description": "Una línea rechazada muestra un código y su descripción. duplicate indica un código de barras repetido, unavailable una muestra no apta o sin registro pendiente, protocol una discrepancia de prueba o unidad, value una observación no válida, qc un valor distinto de pass o hold, y reason un motivo ausente o inválido. Las líneas aceptadas y retenidas carecen de código de motivo."
+          "description": "Una línea rechazada tiene un código de motivo. duplicate (Código de barras repetido) indica que se repiten el código de barras y el código de prueba en la misma combinación. Las comprobaciones antiguas podían indicarlo también para pruebas distintas de un mismo código de barras. unavailable indica que no hay una solicitud apta para el primer registro, por ejemplo porque se cerró o ya tiene un registro. protocol indica un código de prueba o una unidad incorrectos, value un valor no válido, qc una decisión distinta de pass o hold y reason una explicación ausente o no válida. Las líneas aceptadas y retenidas no tienen código de motivo."
         }
       ]
     }

@@ -41,7 +41,7 @@
       "items": [
         {
           "label": "Código del patrocinador para cada prueba",
-          "description": "Introduzca el código del patrocinador para cada prueba de las versiones publicadas del protocolo, incluidas las anteriores. El formulario propone inicialmente el código local. Empiece por una letra o dígito y use hasta 40 letras, dígitos, puntos, guiones, barras o guiones bajos. Los códigos deben ser únicos aunque difieran en mayúsculas o minúsculas. Cada código de prueba local tiene un solo código del patrocinador por estudio en todas las versiones del protocolo. Si el patrocinador necesita un código distinto para una enmienda, defina otro código local en esa enmienda."
+          "description": "Introduzca el código del patrocinador para cada prueba de las versiones publicadas del protocolo, incluidas las anteriores. El formulario propone inicialmente el código local. Empiece por una letra o dígito y use hasta 40 letras, dígitos, puntos, guiones, barras o guiones bajos. Los códigos deben ser únicos aunque difieran en mayúsculas o minúsculas. Cada código de prueba local tiene un solo código del patrocinador por estudio en todas las versiones del protocolo. Si el patrocinador necesita un código distinto para una enmienda, defina otro código local en esa enmienda. Asigne un código a cada prueba publicada, aunque varias utilicen el mismo recipiente."
         }
       ]
     },
@@ -49,7 +49,8 @@
       "title": "Encabezados de las columnas del CSV",
       "paragraphs": [
         "Cada campo requiere un encabezado. Empiece por una letra del alfabeto inglés y use hasta 40 letras de ese alfabeto, dígitos o guiones bajos. Los encabezados deben ser únicos aunque difieran en mayúsculas o minúsculas. El CSV en UTF-8 separa los campos con comas y pone los valores entre comillas en el orden indicado.",
-        "Las mediciones numéricas, las observaciones cualitativas en texto y los códigos de resultados de laboratorio usan las mismas columnas. Las especificaciones existentes conservan sus encabezados. Importe los identificadores y resultados como texto para conservar los espacios y los ceros iniciales y finales."
+        "Las mediciones numéricas, las observaciones cualitativas en texto y los códigos de resultados de laboratorio usan las mismas columnas. Las especificaciones existentes conservan sus encabezados. Importe los identificadores y resultados como texto para conservar los espacios y los ceros iniciales y finales.",
+        "Una solicitud cerrada sin resultado no genera una fila de transferencia. Acuerde con el patrocinador cómo tratar los códigos de barras repetidos, las referencias a liberaciones anteriores para las correcciones y la notificación por separado de resultados ausentes."
       ],
       "items": [
         {
@@ -82,7 +83,7 @@
         },
         {
           "label": "Código de barras de la muestra",
-          "description": "El identificador que figura en la muestra de origen."
+          "description": "Identificador de la muestra de origen. El CSV puede repetirlo en filas con códigos de prueba del patrocinador distintos. Use el contexto de estudio y centro de la asignación acordada e identifique la liberación entregada por su identificador."
         },
         {
           "label": "Tipo de muestra",
@@ -102,7 +103,7 @@
         },
         {
           "label": "Identificador de liberación",
-          "description": "El identificador de este resultado liberado."
+          "description": "Revisión del resultado liberado de esta solicitud de prueba."
         },
         {
           "label": "Revisión del resultado",
@@ -110,11 +111,11 @@
         },
         {
           "label": "Fecha y hora de liberación (UTC)",
-          "description": "La fecha y hora en que el revisor liberó el resultado, en UTC."
+          "description": "NEW identifica la primera entrega de esta solicitud de prueba. REISSUE vuelve a enviar la misma liberación tras el rechazo del archivo entregado completo por el patrocinador. El rechazo de una fila del acuse por sí solo no permite reemitir. CORRECTION envía una liberación posterior de esta solicitud después de una entrega previa."
         },
         {
           "label": "Tipo de entrega",
-          "description": "NEW indica la primera entrega. REISSUE indica que se vuelve a enviar la misma liberación tras registrar el rechazo del patrocinador para todo el archivo entregado. Un rechazo por fila en el CSV del acuse de recibo no habilita por sí solo el reenvío. CORRECTION indica que se sustituye una liberación ya entregada."
+          "description": "El último archivo con una entrega registrada para esta misma solicitud de prueba, aunque haya cambiado el código de prueba del patrocinador. Se deja en blanco en la primera entrega."
         },
         {
           "label": "Transferencia anterior",

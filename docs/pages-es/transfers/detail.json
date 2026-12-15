@@ -108,7 +108,7 @@
         },
         {
           "label": "No enviar",
-          "description": "Una liberación dejó de ser apta. Se bloquean la descarga y el registro habitual de entrega. Si aún no se envió el archivo, deseche las copias descargadas y anúlelo antes de volver al estudio. Si ya se entregó, conserve la referencia y avise a su supervisor."
+          "description": "Una liberación dejó de ser apta. Se bloquean la descarga y el registro habitual de entrega. Si aún no se envió el archivo, deseche las copias descargadas y anúlelo antes de volver al estudio. Si ya se entregó, conserve la referencia y avise a su supervisor. Una corrección pendiente suspende la posibilidad de transferir esa solicitud de prueba. Si una preparación sin enviar contiene la liberación anterior, queda bloqueada. Las liberaciones aptas de otras pruebas pueden incluirse en una preparación posterior."
         },
         {
           "label": "Pendiente de respuesta",
@@ -181,7 +181,7 @@
       "items": [
         {
           "label": "Muestra",
-          "description": "El código de barras abre la muestra de origen. Debajo se muestra su tipo."
+          "description": "El código de barras abre la muestra de origen. Debajo aparece su tipo. Varias filas pueden compartir el código de barras, una por cada liberación incluida. Identifique la observación por los códigos de barras y de prueba del patrocinador. Use el identificador de liberación para conciliarla con el patrocinador."
         },
         {
           "label": "Centro / participante",
@@ -205,11 +205,11 @@
         },
         {
           "label": "Entrega",
-          "description": "Nueva indica la primera entrega. Reenvío indica que se vuelve a enviar la misma liberación tras registrar el rechazo del patrocinador para todo el archivo entregado. Un rechazo por fila en un acuse de recibo, incluido un acuse EDC, no cambia esta condición. Corrección envía un resultado revisado. El enlace abre el archivo anterior en la fila correspondiente. Debajo se muestran el identificador de liberación y la revisión anteriores. Un archivo anulado no cuenta como entrega."
+          "description": "Nueva indica la primera entrega de esta solicitud de prueba. Reenvío indica que se vuelve a enviar la misma liberación tras registrar el rechazo del archivo entregado completo. El rechazo de una fila del acuse de recibo por sí solo no permite reemitir. Corrección indica el envío de una liberación posterior de la misma solicitud. El enlace abre la fila correspondiente de la transferencia anterior, aunque haya cambiado el código de prueba del patrocinador. Debajo figuran el identificador de la liberación anterior y su revisión. Una preparación anulada no genera historial de entrega."
         },
         {
           "label": "Liberación modificada",
-          "description": "La liberación guardada dejó de estar vigente. Puede consultar el valor original para comparar. Los valores que siguen pendientes de revisión quedan fuera. El aviso puede seguir en un archivo anterior aunque ya se haya entregado una corrección."
+          "description": "La liberación guardada dejó de estar vigente. Puede consultar el valor original para comparar. Los valores que siguen pendientes de revisión quedan fuera. El aviso puede seguir en un archivo anterior aunque ya se haya entregado una corrección. El aviso se aplica a esta solicitud de prueba, incluso si hay otras liberaciones para el mismo código de barras."
         }
       ]
     },

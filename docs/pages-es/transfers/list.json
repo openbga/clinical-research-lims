@@ -43,7 +43,7 @@
     "Los indicadores cuentan estudios. Un estudio puede tener varios archivos pendientes de respuesta.",
     "Un archivo preparado impide preparar otro para el mismo estudio hasta que registre la entrega o anule el archivo sin enviar.",
     "[[Revisar filas]] indica que hay resultados liberados que comprobar. La página del estudio señala los códigos que faltan y los datos que no se pueden exportar con seguridad.",
-    "[[Entregas afectadas]] sigue abierto mientras se revisa o se prepara un reemplazo. Registrar su entrega retira el aviso anterior para esa muestra.",
+    "[[Entregas afectadas]] sigue pendiente mientras la corrección espera su liberación o entrega. Al registrar la entrega del reemplazo se elimina el aviso de esa solicitud.",
     "Las incidencias de un acuse siguen abiertas tras la respuesta final del patrocinador. Cada comparación con incidencias requiere su propia revisión."
   ],
   "sections": [
@@ -66,7 +66,7 @@
         },
         {
           "label": "Cola de trabajo",
-          "description": "Todos los estudios quita el filtro de la cola. Resultados por preparar muestra estudios con especificación, filas aptas y ningún archivo preparado en espera de entrega. Pendiente de entrega busca estudios con un archivo preparado. Pendiente de respuesta busca una entrega registrada sin respuesta final. Sin especificación busca estudios abiertos sin una especificación guardada. Entregas afectadas busca estudios donde la última revisión entregada de alguna muestra difiere de su liberación vigente o ya no hay una liberación apta. Acuses de recibo por revisar busca estudios con incidencias por fila pendientes, incluso después de una respuesta final."
+          "description": "Todos los estudios quita el filtro de la cola. Resultados por preparar muestra estudios con especificación, filas aptas y ningún archivo preparado en espera de entrega. Pendiente de entrega busca estudios con un archivo preparado. Pendiente de respuesta busca una entrega registrada sin respuesta final. Sin especificación busca estudios abiertos sin una especificación guardada. Entregas afectadas busca estudios donde la última revisión entregada de alguna solicitud de prueba difiere de su liberación vigente o ya no hay una liberación apta. Acuses de recibo por revisar busca estudios con incidencias por fila pendientes, incluso después de una respuesta final."
         },
         {
           "label": "Aplicar y Borrar todo",
@@ -115,7 +115,7 @@
         },
         {
           "label": "Entregas afectadas",
-          "description": "Comprobar liberaciones indica que la última revisión entregada de al menos una muestra difiere de su liberación vigente o ya no hay una liberación apta. Un guion indica que no hay diferencias pendientes. Los archivos históricos que ya se reemplazaron quedan fuera del recuento."
+          "description": "Comprobar liberaciones indica que la última revisión entregada de al menos una solicitud de prueba difiere de su liberación actual o ya no tiene una liberación apta. El aviso se refiere a esa solicitud aunque otras pruebas compartan su código de barras. Un guion indica que no hay diferencias pendientes. Los archivos anteriores que ya se reemplazaron quedan excluidos."
         },
         {
           "label": "Revisión de filas",

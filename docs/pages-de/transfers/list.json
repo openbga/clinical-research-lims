@@ -43,7 +43,7 @@
     "Die Anzeigen zählen Studien. Bei einer Studie kann für mehr als eine Datei die Antwort ausstehen.",
     "Eine vorbereitete Datei blockiert die nächste Vorbereitung dieser Studie, bis Sie die Übergabe dokumentieren oder die ungesendete Datei annullieren.",
     "[[Zeilen prüfen]] zeigt an, dass freigegebene Ergebnisse zur Prüfung bereitstehen. Die Studienseite weist auf fehlende Zuordnungen oder nicht sicher exportierbare CSV-Daten hin.",
-    "[[Betroffene Lieferungen]] bleibt offen, während ein Ersatz in Prüfung oder nur vorbereitet ist. Erst die dokumentierte Übergabe des Ersatzes hebt den Hinweis für die Probe auf.",
+    "[[Betroffene Lieferungen]] bleibt bei ausstehender Freigabe oder Übergabe offen. Eine erfasste Ersatzübergabe hebt den Hinweis für diesen Testauftrag auf.",
     "Auffälligkeiten bleiben nach der abschließenden Antwort des Sponsors offen. Jeder Vergleich mit Auffälligkeiten erfordert eine eigene Prüfung."
   ],
   "sections": [
@@ -66,7 +66,7 @@
         },
         {
           "label": "Arbeitsliste",
-          "description": "„Alle Studien“ hebt den Arbeitslistenfilter auf. „Vorzubereitende Ergebnisse“ findet Studien mit Spezifikation und übermittlungsfähigen Zeilen, für die keine vorbereitete Datei vorliegt. „Übergabe ausstehend“ findet Studien mit einer vorbereiteten Datei. „Antwort ausstehend“ findet Studien mit einer dokumentierten Lieferung ohne Antwort. „Ohne Spezifikation“ findet offene Studien ohne gespeicherte Zuordnung. „Betroffene Lieferungen“ findet Studien, bei denen die zuletzt gelieferte Revision einer Probe von der aktuellen Freigabe abweicht oder keine Freigabe übermittlungsfähig ist. „Zu prüfende Empfangsbestätigungen“ findet Studien mit offenen Auffälligkeiten in den Zeilen, auch nach einer abschließenden Antwort."
+          "description": "„Alle Studien“ hebt den Arbeitslistenfilter auf. „Vorzubereitende Ergebnisse“ findet Studien mit Spezifikation und übermittlungsfähigen Zeilen, für die keine vorbereitete Datei vorliegt. „Übergabe ausstehend“ findet Studien mit einer vorbereiteten Datei. „Antwort ausstehend“ findet Studien mit einer dokumentierten Lieferung ohne Antwort. „Ohne Spezifikation“ findet offene Studien ohne gespeicherte Zuordnung. „Betroffene Lieferungen“ findet Studien, bei denen die zuletzt gelieferte Revision eines Testauftrags von der aktuellen Freigabe abweicht oder keine Freigabe übermittlungsfähig ist. „Zu prüfende Empfangsbestätigungen“ findet Studien mit offenen Auffälligkeiten in den Zeilen, auch nach einer abschließenden Antwort."
         },
         {
           "label": "Anwenden und Alle zurücksetzen",
@@ -115,7 +115,7 @@
         },
         {
           "label": "Betroffene Lieferungen",
-          "description": "„Freigaben kontrollieren“ bedeutet, dass mindestens eine zuletzt gelieferte Probenrevision von der aktuellen Freigabe abweicht oder keine Freigabe übermittlungsfähig ist. Ein Strich bedeutet, dass keine solche Abweichung offen ist. Bereits ersetzte Archivdateien zählen nicht."
+          "description": "Freigaben kontrollieren bedeutet, dass bei mindestens einem Testauftrag die zuletzt gelieferte Revision von der aktuellen Freigabe abweicht oder keine Freigabe mehr geeignet ist. Der Hinweis betrifft den Auftrag auch dann, wenn andere Tests den Barcode teilen. Ein Strich bedeutet, dass keine solche Abweichung offen ist. Bereits ersetzte Archivdateien zählen nicht."
         },
         {
           "label": "Zeilenprüfung",

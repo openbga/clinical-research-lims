@@ -1,13 +1,13 @@
 {
   "title": "Résultats",
-  "purpose": "Trouvez les échantillons acceptés pour la saisie des résultats, le contrôle qualité et la vérification indépendante.",
-  "summary": "Repérez les échantillons admissibles et consultez le statut de leurs résultats. Ouvrez un code-barres pour voir les détails et les actions à votre disposition.",
+  "purpose": "Recherchez les demandes d’analyse sur les échantillons acceptés et ouvrez le résultat de chaque demande.",
+  "summary": "Recherchez des demandes d’analyse et consultez leur statut. Les analyses d’un même contenant partagent un code-barres. Sélectionnez la ligne de l’analyse à ouvrir.",
   "tasks": [
     {
-      "title": "Trouver un échantillon",
+      "title": "Rechercher une demande d’analyse",
       "steps": [
         "Saisissez un code-barres, un code d’étude ou un code d’analyse dans [[Rechercher]] et sélectionnez [[Appliquer]].",
-        "Sélectionnez le code-barres pour ouvrir le résultat."
+        "Sélectionnez le lien du code-barres pour l’analyse voulue. Si le contenant est partagé, le lien comprend le code d’analyse."
       ]
     },
     {
@@ -29,14 +29,14 @@
       "title": "Trouver les résultats à vérifier",
       "steps": [
         "Choisissez [[En attente de vérification]] sous [[Statut]] et sélectionnez [[Appliquer]].",
-        "Ouvrez le code-barres d’une analyse à laquelle vous avez accès, puis vérifiez le résultat et son historique."
+        "Ouvrez la ligne d’une analyse à laquelle vous avez accès et vérifiez son résultat et son historique."
       ]
     },
     {
       "title": "Trouver les résultats qui nécessitent une nouvelle saisie",
       "steps": [
         "Choisissez [[Bloqué pour contrôle qualité]] ou [[Renvoyé]] sous [[Statut]].",
-        "Sélectionnez [[Appliquer]], puis ouvrez le code-barres d’une analyse à laquelle vous avez accès pour lire le motif."
+        "Sélectionnez [[Appliquer]], puis ouvrez la ligne d’une analyse à laquelle vous avez accès pour lire le motif."
       ]
     }
   ],
@@ -44,7 +44,8 @@
     "Vous voyez le travail des études qui vous sont affectées. Les administrateurs voient toutes les études. Les utilisateurs du portail ne peuvent pas accéder à cette liste.",
     "Un échantillon attendu manque ? Vérifiez la réception et les écarts non résolus dans la fiche de l’échantillon.",
     "Un résultat au statut [[Libéré]] peut être inclus dans un transfert. Consultez la fiche du transfert pour vérifier l’envoi et l’acceptation.",
-    "Avec [[Masqué]], vous pouvez suivre le statut du résultat. Demandez au responsable de l’étude l’accès aux valeurs et à l’historique protégés. Les autres analyses restent accessibles."
+    "Avec [[Masqué]], vous pouvez suivre le statut du résultat. Demandez au responsable de l’étude l’accès aux valeurs et à l’historique protégés. Les autres analyses restent accessibles.",
+    "Une demande [[Close sans résultat]] reste dans la liste. Une personne habilitée disposant de l’accès peut la rouvrir si le travail doit reprendre."
   ],
   "sections": [
     {
@@ -52,7 +53,7 @@
       "paragraphs": [
         "Utilisez Étude pour limiter la liste à une étude accessible. Combinez ce filtre avec Statut pour suivre un point de la clôture. Les filtres par statut incluent les résultats masqués. Le verrouillage de l’étude maintient vos droits de lecture en vigueur.",
         "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire voient les résultats de leurs études attribuées. Les administrateurs y accèdent dans toutes les études. Les autres rôles seuls ne donnent pas accès.",
-        "Chaque ligne représente un échantillon reçu et accepté, rattaché à une exigence du protocole et sans écart ouvert. Les aliquotes et les arrivées imprévues sont exclues. Si la liste est vide, aucun échantillon de votre périmètre ne remplit ces conditions.",
+        "Chaque ligne correspond à une demande d’analyse publiée sur un contenant reçu, accepté et sans écart ouvert. Les aliquotes et les arrivées imprévues sont exclues. Aucune demande d’analyse pour le moment signifie qu’aucune demande accessible ne remplit ces conditions. Les compteurs et la pagination portent sur les demandes.",
         "Rechercher trouve toute partie du code-barres, du code d’étude ou du code d’analyse, sans distinction de casse. Statut limite la recherche au dernier statut. Appliquer combine toutes les conditions sélectionnées. Supprimez un filtre avec son étiquette ou sélectionnez Tout effacer. Les filtres invalides n’affichent aucune ligne. Sur téléphone, ouvrez Filtrer et trier pour accéder aux commandes."
       ]
     },
@@ -61,7 +62,7 @@
       "items": [
         {
           "label": "Importer des résultats",
-          "description": "Les analystes et les responsables de la supervision du laboratoire peuvent importer jusqu’à 100 premières saisies dans une étude ouverte qui leur est attribuée. Les administrateurs peuvent le faire dans toutes les études ouvertes. Vous devez avoir accès à l’analyse publiée de chaque échantillon. La libération exige toujours une vérification indépendante. L’action apparaît quand vous avez accès à une étude ouverte pour la saisie."
+          "description": "Les analystes et les responsables de la supervision du laboratoire peuvent importer jusqu’à 100 premières saisies dans une étude ouverte qui leur est attribuée. L’administration peut le faire dans toutes les études ouvertes. Chaque ligne doit correspondre à une demande publiée, accessible et en attente de saisie. La libération exige une vérification indépendante. L’action apparaît si vous pouvez saisir des résultats dans une étude ouverte."
         },
         {
           "label": "Fichiers d’instrument",
@@ -69,11 +70,11 @@
         },
         {
           "label": "Échantillon",
-          "description": "Le code-barres ouvre la page du résultat. Elle présente le statut et la visite d’étude ainsi que les valeurs et l’historique des révisions si vous y avez accès. La colonne du code-barres reste visible. Masqué indique que vous pouvez voir l’analyse et son statut et qu’une autorisation nominative en cours de validité est nécessaire pour accéder au résultat."
+          "description": "Ouvre la demande pour cette analyse. Le lien comprend le code d’analyse si plusieurs demandes partagent le code-barres. Cette colonne reste visible. Masqué signifie que les valeurs, les motifs et l’historique exigent une autorisation nominative en cours de validité."
         },
         {
           "label": "Statut",
-          "description": "En attente de saisie indique que l’observation reste à saisir. Bloqué pour contrôle qualité exige une nouvelle révision par un analyste avant la vérification. En attente de vérification exige une décision indépendante. Renvoyé exige une correction. Libéré indique que la révision actuelle a passé la vérification."
+          "description": "En attente de saisie indique que l’observation reste à saisir. Bloqué pour contrôle qualité exige une nouvelle révision par un analyste avant la vérification. En attente de vérification exige une décision indépendante. Renvoyé exige une correction. Libéré indique que la révision actuelle a passé la vérification. Close sans résultat indique que la demande n’a aucune libération et que la saisie est suspendue jusqu’à sa réouverture par une personne autorisée. Ce statut concerne uniquement cette analyse."
         },
         {
           "label": "Étude",

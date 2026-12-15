@@ -41,7 +41,7 @@
       "items": [
         {
           "label": "Code du promoteur pour chaque analyse",
-          "description": "Saisissez le code du promoteur pour chaque analyse des versions publiées du protocole, versions antérieures comprises. Le code local est proposé par défaut. Commencez par une lettre ou un chiffre. Utilisez au maximum 40 caractères parmi les lettres, chiffres, points, traits d’union, barres obliques et tirets bas. Les codes doivent être uniques, quelle que soit leur casse. Chaque code local est associé à un seul code du promoteur dans toutes les versions du protocole de l’étude. Si un amendement exige un autre code du promoteur, définissez un code local distinct dans cet amendement."
+          "description": "Saisissez le code du promoteur pour chaque analyse des versions publiées du protocole, versions antérieures comprises. Le code local est proposé par défaut. Commencez par une lettre ou un chiffre. Utilisez au maximum 40 caractères parmi les lettres, chiffres, points, traits d’union, barres obliques et tirets bas. Les codes doivent être uniques, quelle que soit leur casse. Chaque code local est associé à un seul code du promoteur dans toutes les versions du protocole de l’étude. Si un amendement exige un autre code du promoteur, définissez un code local distinct dans cet amendement. Associez un code à chaque analyse publiée, même si plusieurs analyses utilisent le même contenant."
         }
       ]
     },
@@ -49,7 +49,8 @@
       "title": "En-têtes des colonnes CSV",
       "paragraphs": [
         "Chaque champ requiert un en-tête. Commencez par une lettre de l’alphabet anglais et utilisez au maximum 40 lettres de cet alphabet, chiffres ou tirets bas. Les en-têtes doivent être uniques, quelle que soit leur casse. Le CSV en UTF-8 sépare les valeurs par des virgules et les place entre guillemets dans l’ordre affiché.",
-        "Les mesures numériques, les observations qualitatives en texte et les codes de résultat du laboratoire utilisent les mêmes colonnes. Les spécifications existantes conservent leurs en-têtes. Importez les identifiants et les résultats comme texte pour conserver les espaces ainsi que les zéros initiaux et finaux."
+        "Les mesures numériques, les observations qualitatives en texte et les codes de résultat du laboratoire utilisent les mêmes colonnes. Les spécifications existantes conservent leurs en-têtes. Importez les identifiants et les résultats comme texte pour conserver les espaces ainsi que les zéros initiaux et finaux.",
+        "Une demande close sans résultat ne produit aucune ligne de transfert. Convenez avec le promoteur de la gestion des codes-barres répétés, des références aux libérations antérieures pour les corrections et du signalement séparé des résultats absents."
       ],
       "items": [
         {
@@ -82,7 +83,7 @@
         },
         {
           "label": "Code-barres de l’échantillon",
-          "description": "Identifiant porté par l’échantillon d’origine."
+          "description": "Identifiant de l’échantillon source. Le CSV peut le répéter sur des lignes aux codes d’analyse du promoteur distincts. Utilisez le contexte de l’étude et du centre défini dans la correspondance convenue, et identifiez la libération remise par son identifiant."
         },
         {
           "label": "Type d’échantillon",
@@ -102,7 +103,7 @@
         },
         {
           "label": "Identifiant de libération",
-          "description": "Identifiant de la libération de ce résultat."
+          "description": "Révision du résultat libéré pour cette demande d’analyse."
         },
         {
           "label": "Révision du résultat",
@@ -110,11 +111,11 @@
         },
         {
           "label": "Date et heure de libération (UTC)",
-          "description": "Date et heure auxquelles le résultat a été libéré après vérification, en UTC."
+          "description": "NEW indique la première remise pour cette demande d’analyse. REISSUE renvoie la même libération après le rejet du fichier entier par le promoteur. Le rejet d’une ligne d’accusé de réception ne suffit pas pour une réémission. CORRECTION envoie une libération plus récente pour cette demande après une remise antérieure."
         },
         {
           "label": "Type de livraison",
-          "description": "NEW indique une première livraison. REISSUE réémet une libération dont le fichier a été rejeté. CORRECTION remplace une libération déjà livrée par une nouvelle révision libérée."
+          "description": "Dernier fichier avec une remise enregistrée pour cette même demande d’analyse, même si le code d’analyse du promoteur a changé. Le champ est vide pour une première remise."
         },
         {
           "label": "Transfert précédent",

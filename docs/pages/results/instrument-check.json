@@ -12,7 +12,7 @@
       "steps": [
         "Select [[Download CSV template]] and keep the header in its original order.",
         "Repeat INS1, the study code, SIM01, the run and the attempt on each data line. Start at attempt 1.",
-        "Add each specimen's barcode, test code, unit for numbers, value and pass or hold. Give a reason for each hold."
+        "Use one row per requested test. Match the barcode and test code, give the unit for numbers and use pass or hold. Explain every hold."
       ]
     },
     {
@@ -35,14 +35,17 @@
     "A study with protected tests needs a current named grant for INS1, even if your file contains only unprotected tests.",
     "A saved rejection uses the attempt number. A file format error, canceled preview or failed confirmation leaves it available.",
     "Keep the original file in your archive. The app keeps the receipt and its checksum, and saves results only when you confirm a valid preview.",
-    "An accepted run is final. Use the specimen's result history for corrections. Passed results still need independent review."
+    "An accepted run is final. For corrections, open the specific test request. Passed results still need independent review.",
+    "A barcode can appear once per published test. Repeating the same barcode and test code fails the line check."
   ],
   "sections": [
     {
       "title": "File requirements",
       "paragraphs": [
         "Upload one UTF-8 .csv file of up to 128 KiB and 1 to 100 data lines. The header has exactly eleven columns in the template order. Use commas and double quotes, with doubled quotes inside quoted fields. Each record occupies one physical line. Blank lines and null characters are refused. A UTF-8 byte order mark at the start is optional.",
-        "An example data line is INS1,TRIAL-01,SIM01,27,1,EX-123,MX1,AU,5.060,pass, with the last comma for the empty reason. Keep identifying details and treatment assignments out of every field."
+        "An example data line is INS1,TRIAL-01,SIM01,27,1,EX-123,MX1,AU,5.060,pass, with the last comma for the empty reason. Keep identifying details and treatment assignments out of every field.",
+        "A repeated barcode and test code pair fails the check.",
+        "A closed request or one with any earlier entry is unavailable for first entry. An ineligible specimen, including one with an open discrepancy, also blocks entry."
       ],
       "items": [
         {
@@ -55,7 +58,7 @@
         },
         {
           "label": "barcode, test_code, unit",
-          "description": "Use each barcode once. It must identify a primary container received and accepted for a protocol requirement in the selected study. Exclude child aliquot barcodes. The specimen must have no open discrepancy and await its first entry. Match the requirement's test code and numeric unit exactly, including case. Leave the unit completely empty for coded or qualitative results."
+          "description": "Use one row per test request awaiting first entry. Match the barcode and published test code exactly. A barcode may repeat for distinct tests. Use a primary container accepted in the selected study and without open discrepancies. Match the test code and numeric unit exactly. Leave the unit blank for coded and qualitative results."
         },
         {
           "label": "value",
@@ -88,11 +91,11 @@
         },
         {
           "label": "Proposed results",
-          "description": "Specimen identifies the barcode. Line is the original physical line with data starting at 2. Test shows the code and format. Result value shows the exact proposed value and numeric unit. Quality control shows the proposed disposition and Reason shows any explanation."
+          "description": "In Proposed results, the Specimen column shows the barcode and, on a shared container, the test code. Line is the physical line in the file, starting at 2. Test shows the published code and format for that row. Result value shows the exact value with its unit for a number. Quality control and Reason show the proposed decision and any explanation."
         },
         {
           "label": "Confirm import",
-          "description": "The signed preview is valid for 15 minutes and belongs to the checking account. It ties that account to the study, file checksum, proposed values and specimens. Confirmation rechecks access, the study lock, attempt history and specimen eligibility and revisions. A successful confirmation stores all first results and opens their receipt."
+          "description": "The signed preview is valid for 15 minutes and belongs to the checking account. Confirmation rechecks access, the study lock, attempt history and every test request. On success it saves all first results and opens their receipt."
         },
         {
           "label": "Cancel",
@@ -105,7 +108,8 @@
       "paragraphs": [
         "A change in test protection or your access grant invalidates the preview for a new attempt. Check the file again if you still have access to the open study. A changed specimen or study lock can also stop confirmation. A refused confirmation creates no receipt and consumes no attempt. A fresh check can record a rejection if a result line fails.",
         "With current access to the open study, an exact match for a saved study, source, run and attempt returns the original receipt, including after later attempts. Changed bytes for the same attempt are refused. Two confirmations of the same valid preview lead to one receipt and one set of first results. Access is checked before the file is compared with a previous attempt. A refusal of access uses no attempt number.",
-        "After a rejection, submit the complete corrected file with the next attempt number, including all withheld lines. After a rejection at 9999, keep the source files and receipts and choose a new run number with attempt 1. For an accepted run, correct individual results from Results and give a reason."
+        "After a rejection, submit the complete corrected file with the next attempt number, including all withheld lines. After a rejection at 9999, keep the source files and receipts and choose a new run number with attempt 1. For an accepted run, correct individual results from Results and give a reason.",
+        "A new entry, closure or change in authorization can make a preview stale. Open a fresh preview after the multi-test update too. A refused confirmation consumes no attempt number."
       ]
     }
   ],
@@ -127,6 +131,7 @@
     "studies/models.py",
     "studies/validators.py",
     "templates/includes/form_page.html",
-    "studies/masking.py"
+    "studies/masking.py",
+    "results/tests/test_request_imports.py"
   ]
 }

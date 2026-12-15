@@ -8,7 +8,7 @@
       "steps": [
         "Sélectionnez [[Télécharger le modèle CSV]] et conservez l’ordre des colonnes de l’en-tête.",
         "Répétez INS1, le code de l’étude, SIM01, la série de résultats et la tentative sur chaque ligne de données. Commencez à la tentative 1.",
-        "Ajoutez le code-barres, le code de l’analyse, l’unité des nombres, la valeur et pass ou hold. Motivez chaque blocage."
+        "Utilisez une ligne par analyse demandée. Respectez les deux codes, indiquez l’unité pour les nombres et utilisez pass ou hold. Justifiez chaque blocage."
       ]
     },
     {
@@ -31,14 +31,17 @@
     "Pour une étude comportant des analyses protégées, une autorisation nominative en cours de validité est requise pour INS1, même si votre fichier ne contient que des analyses non protégées.",
     "Un rejet enregistré consomme le numéro de tentative. Une erreur de format, un aperçu annulé ou une confirmation en échec le laisse disponible.",
     "Conservez le fichier original dans vos archives. L’application conserve le reçu et sa somme de contrôle, et enregistre les résultats après confirmation d’un aperçu valide.",
-    "Une série acceptée est définitive. Pour corriger un résultat, passez par l’historique de l’échantillon. Les résultats ayant passé le contrôle restent à vérifier indépendamment."
+    "Une série acceptée est définitive. Pour corriger un résultat, ouvrez la demande d’analyse correspondante. Les résultats ayant passé le contrôle qualité exigent une vérification indépendante.",
+    "Un code-barres peut apparaître une fois par analyse publiée. Une paire code-barres et code d’analyse répétée fait échouer la vérification de la ligne."
   ],
   "sections": [
     {
       "title": "Exigences du fichier",
       "paragraphs": [
         "Déposez un seul fichier .csv en UTF-8 de 128 Kio au plus, avec 1 à 100 lignes de données. L’en-tête compte exactement onze colonnes dans l’ordre du modèle. Séparez les champs par des virgules, encadrez-les de guillemets droits doubles au besoin, et doublez les guillemets internes. Chaque enregistrement tient sur une ligne physique. Les lignes vides et les caractères nuls sont refusés. Une marque d’ordre des octets UTF-8 initiale est facultative.",
-        "Une ligne d’exemple est INS1,TRIAL-01,SIM01,27,1,EX-123,MX1,AU,5.060,pass, avec une virgule finale pour le motif vide. Omettez les données identifiantes et les affectations de traitement dans tous les champs."
+        "Une ligne d’exemple est INS1,TRIAL-01,SIM01,27,1,EX-123,MX1,AU,5.060,pass, avec une virgule finale pour le motif vide. Omettez les données identifiantes et les affectations de traitement dans tous les champs.",
+        "La vérification échoue si la même paire code-barres et code d’analyse apparaît plusieurs fois.",
+        "Une demande close ou ayant déjà fait l’objet d’une saisie est indisponible pour une première saisie. Un échantillon non admissible, par exemple avec un écart ouvert, bloque également la saisie."
       ],
       "items": [
         {
@@ -51,7 +54,7 @@
         },
         {
           "label": "barcode, test_code, unit",
-          "description": "Utilisez chaque code-barres une seule fois. Il doit identifier un contenant primaire reçu et accepté pour une exigence du protocole de l’étude sélectionnée. Écartez les codes-barres des aliquotes. L’échantillon doit être sans écart ouvert et attendre sa première saisie. Respectez exactement la casse du code d’analyse et de l’unité numérique. Laissez l’unité entièrement vide pour les résultats codés ou qualitatifs."
+          "description": "Utilisez une ligne par demande d’analyse en attente de première saisie. Respectez exactement le code-barres et le code d’analyse publié. Un même code-barres peut correspondre à plusieurs analyses. Utilisez un contenant primaire accepté dans l’étude sélectionnée, sans écart ouvert. Respectez exactement le code d’analyse et l’unité numérique. Laissez l’unité vide pour les résultats codés et qualitatifs."
         },
         {
           "label": "value",
@@ -84,11 +87,11 @@
         },
         {
           "label": "Résultats proposés",
-          "description": "Échantillon identifie le code-barres. Ligne est le numéro physique d’origine, avec les données à partir de 2. Analyse affiche le code et le format. Valeur du résultat affiche la valeur proposée exacte et l’unité numérique. Contrôle qualité indique la décision proposée, et Motif l’explication éventuelle."
+          "description": "Dans Résultats proposés, Échantillon affiche le code-barres et, pour un contenant partagé, le code d’analyse. Ligne désigne la ligne physique du fichier à partir de la ligne 2. Analyse affiche le code publié et le format de la ligne. Valeur du résultat affiche la valeur exacte et, pour un nombre, son unité. Contrôle qualité et Motif indiquent la décision proposée et son explication éventuelle."
         },
         {
           "label": "Confirmer l’importation",
-          "description": "L’aperçu signé est valide 15 minutes et appartient au compte qui a vérifié le fichier. Il associe ce compte à l’étude, à la somme de contrôle, aux valeurs proposées et aux échantillons. La confirmation vérifie de nouveau l’accès, le verrouillage, l’historique de la tentative, l’admissibilité et les révisions des échantillons. Si elle aboutit, tous les premiers résultats sont enregistrés et le reçu s’ouvre."
+          "description": "L’aperçu signé est valide pendant 15 minutes et appartient au compte qui a vérifié le fichier. La confirmation revérifie l’accès, le verrouillage de l’étude, l’historique des tentatives et chaque demande d’analyse. En cas de succès, elle enregistre tous les premiers résultats et ouvre leur reçu."
         },
         {
           "label": "Annuler",
@@ -101,7 +104,8 @@
       "paragraphs": [
         "Une modification de la protection des analyses ou de votre autorisation invalide l’aperçu d’une nouvelle tentative. Vérifiez à nouveau le fichier si vous avez toujours accès à l’étude ouverte. Une modification d’échantillon ou un verrouillage de l’étude peut aussi empêcher la confirmation. Un refus de confirmation ne crée aucun reçu et ne consomme aucun numéro de tentative. Un nouveau contrôle peut enregistrer un rejet si une ligne de résultat est en erreur.",
         "Avec un accès actif à l’étude ouverte, les octets identiques pour les mêmes étude, source, série et tentative renvoient le reçu d’origine, même après des tentatives ultérieures. Des octets différents sont refusés pour la même tentative. Deux confirmations du même aperçu valide produisent un seul reçu et un seul ensemble de premiers résultats. L’accès est vérifié avant de comparer le fichier à une tentative antérieure. Un refus d’accès ne consomme aucun numéro de tentative.",
-        "Après un rejet, envoyez le fichier corrigé complet avec le numéro de tentative suivant, y compris les lignes mises de côté. Après un rejet à la tentative 9999, conservez les fichiers sources et les reçus, puis utilisez un nouveau numéro de série de résultats à la tentative 1. Pour une série acceptée, corrigez chaque résultat dans Résultats et indiquez un motif."
+        "Après un rejet, envoyez le fichier corrigé complet avec le numéro de tentative suivant, y compris les lignes mises de côté. Après un rejet à la tentative 9999, conservez les fichiers sources et les reçus, puis utilisez un nouveau numéro de série de résultats à la tentative 1. Pour une série acceptée, corrigez chaque résultat dans Résultats et indiquez un motif.",
+        "Une nouvelle saisie, une clôture ou un changement d’autorisation peut invalider l’aperçu. Ouvrez aussi un nouvel aperçu après la mise à jour permettant plusieurs analyses par contenant. Une confirmation refusée ne consomme aucun numéro de tentative."
       ]
     }
   ]

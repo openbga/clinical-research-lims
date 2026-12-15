@@ -47,7 +47,7 @@
     "These indicators count studies. A study may have more than one file waiting for a response.",
     "A prepared file blocks the next preparation for that study until you record a handoff or void the unsent file.",
     "[[Review rows]] means there are released results to check. The study page flags missing mappings and unsafe CSV data.",
-    "[[Affected deliveries]] stays open while a replacement is in review or only prepared. A recorded replacement handoff clears the earlier flag for that specimen.",
+    "[[Affected deliveries]] stays open while a correction awaits release or handoff. A recorded replacement handoff clears the flag for that test request.",
     "Acknowledgement findings stay open after a final sponsor response. Each comparison with findings requires its own review."
   ],
   "sections": [
@@ -70,7 +70,7 @@
         },
         {
           "label": "Queue",
-          "description": "All studies removes the queue restriction. Results to prepare finds mapped studies with eligible rows and no prepared file. Awaiting handoff finds a prepared file. Awaiting response finds a recorded delivery without a reply. No specification finds open studies without a saved mapping. Affected deliveries finds studies where the last delivered revision for a specimen differs from its current release or no release is eligible. Acknowledgements to review finds studies with unresolved row findings, even after a final response."
+          "description": "All studies removes the queue restriction. Results to prepare finds mapped studies with eligible rows and no prepared file. Awaiting handoff finds a prepared file. Awaiting response finds a recorded delivery without a reply. No specification finds open studies without a saved mapping. Affected deliveries finds studies where the last delivered revision for a test request differs from its current release or no release is eligible. Acknowledgements to review finds studies with unresolved row findings, even after a final response."
         },
         {
           "label": "Apply and Clear all",
@@ -119,7 +119,7 @@
         },
         {
           "label": "Affected deliveries",
-          "description": "Check releases means that at least one specimen’s last delivered revision differs from its current release or no release is eligible. A dash means no such difference is outstanding. Older archives already replaced do not count."
+          "description": "Check releases means that at least one test request’s last delivered revision differs from its current release or no release is eligible. The flag follows the test request even if other tests share the barcode. A dash means no such difference is outstanding. Older archives already replaced do not count."
         },
         {
           "label": "Row review",
@@ -145,6 +145,7 @@
     "transfers/acknowledgements.py",
     "transfers/tests/test_acknowledgements.py",
     "studies/locking.py",
-    "studies/masking.py"
+    "studies/masking.py",
+    "transfers/tests/test_request_deliveries.py"
   ]
 }

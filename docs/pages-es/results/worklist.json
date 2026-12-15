@@ -1,13 +1,13 @@
 {
   "title": "Resultados",
-  "purpose": "Localice muestras aceptadas para registrar resultados, realizar el control de calidad y hacer una revisión independiente.",
-  "summary": "Busque muestras aptas y consulte el estado de sus resultados. Abra un código de barras para ver los detalles a los que tiene acceso y continuar.",
+  "purpose": "Busque solicitudes de prueba de muestras aceptadas y abra el resultado de cada solicitud.",
+  "summary": "Busque solicitudes de prueba y consulte su estado. Las pruebas de un mismo recipiente comparten código de barras. Seleccione la fila de la prueba que quiera abrir.",
   "tasks": [
     {
-      "title": "Localizar una muestra",
+      "title": "Buscar una solicitud de prueba",
       "steps": [
         "Introduzca un código de barras, de estudio o de prueba en [[Buscar]] y seleccione [[Aplicar]].",
-        "Seleccione el código de barras para abrir el resultado."
+        "Seleccione el enlace del código de barras de la prueba que corresponda. Si el recipiente es compartido, el enlace incluye el código de prueba."
       ]
     },
     {
@@ -29,14 +29,14 @@
       "title": "Localizar los resultados pendientes de revisión",
       "steps": [
         "Elija [[Pendiente de revisión]] en [[Estado]] y seleccione [[Aplicar]].",
-        "Abra el código de barras de una prueba a la que tenga acceso y consulte el resultado y su historial."
+        "Abra la fila de una prueba a la que tenga acceso y consulte su resultado e historial."
       ]
     },
     {
       "title": "Localizar resultados que requieren otro registro",
       "steps": [
         "Elija [[Retenido por control de calidad]] o [[Devuelto]] en [[Estado]].",
-        "Seleccione [[Aplicar]] y abra el código de barras de una prueba a la que tenga acceso para consultar el motivo."
+        "Seleccione [[Aplicar]] y abra la fila de una prueba a la que tenga acceso para leer el motivo."
       ]
     }
   ],
@@ -44,7 +44,8 @@
     "Puede ver los resultados de sus estudios asignados. Los administradores pueden ver todos los estudios. Los usuarios del portal no tienen acceso a esta lista.",
     "¿Falta una muestra prevista? Compruebe la recepción y las discrepancias pendientes en la ficha de la muestra.",
     "Un resultado marcado como [[Liberado]] puede incluirse en una transferencia. Consulte la entrega y la aceptación en la ficha de la transferencia.",
-    "Con [[Enmascarado]] puede seguir el estado del resultado. Pida a un responsable del estudio acceso a los valores y al historial protegidos. Las demás pruebas siguen disponibles."
+    "Con [[Enmascarado]] puede seguir el estado del resultado. Pida a un responsable del estudio acceso a los valores y al historial protegidos. Las demás pruebas siguen disponibles.",
+    "Una solicitud [[Cerrada sin resultado]] sigue en la lista. Si se debe retomar el trabajo, un revisor con acceso puede reabrirla."
   ],
   "sections": [
     {
@@ -52,7 +53,7 @@
       "paragraphs": [
         "Use Estudio para limitar la lista a un estudio a su alcance. Combínelo con Estado para dar seguimiento a un control de cierre. Los filtros de estado incluyen los resultados enmascarados. El bloqueo del estudio conserva su acceso de lectura vigente.",
         "Los analistas, los revisores y los supervisores del laboratorio ven los resultados de los estudios asignados. Los administradores pueden consultar todos los estudios. Las demás funciones por sí solas no conceden acceso.",
-        "Cada fila representa una muestra recibida y aceptada, vinculada a un requisito del protocolo y sin discrepancias pendientes. Las alícuotas y las llegadas no previstas quedan fuera. Si la lista está vacía, ninguna muestra dentro de su ámbito de acceso cumple estas condiciones.",
+        "Cada fila corresponde a una solicitud de prueba publicada para un recipiente recibido y aceptado sin discrepancias abiertas. Se excluyen las alícuotas y las llegadas imprevistas. Aún no hay solicitudes de prueba indica que ninguna solicitud de su ámbito reúne esas condiciones. El recuento y la paginación se basan en las solicitudes.",
         "Buscar encuentra coincidencias en cualquier parte del código de barras, de estudio o de prueba, sin distinguir mayúsculas y minúsculas. Estado limita la búsqueda al último estado. Aplicar combina todas las condiciones seleccionadas. Quite un filtro con su etiqueta o seleccione Borrar todo. Los filtros no válidos no muestran filas. En el teléfono, abra Filtrar y ordenar para acceder a los controles."
       ]
     },
@@ -61,7 +62,7 @@
       "items": [
         {
           "label": "Importar resultados",
-          "description": "Los analistas y supervisores del laboratorio pueden importar hasta 100 primeros resultados en un estudio abierto que tengan asignado. Los administradores pueden hacerlo en todos los estudios abiertos. Debe tener acceso a la prueba publicada de cada muestra. La liberación sigue requiriendo una revisión independiente. La acción aparece si tiene algún estudio abierto en el que pueda registrar resultados."
+          "description": "Los analistas y supervisores del laboratorio pueden importar hasta 100 registros iniciales en un estudio abierto que tengan asignado. Los administradores pueden hacerlo en cualquier estudio abierto. Cada fila debe corresponder a una solicitud publicada, accesible y pendiente de registro. La liberación requiere una revisión independiente. La acción aparece si puede registrar resultados en algún estudio abierto."
         },
         {
           "label": "Archivos de instrumentos",
@@ -69,11 +70,11 @@
         },
         {
           "label": "Muestra",
-          "description": "El código de barras abre la página del resultado. Muestra el estado y la visita del estudio, además de los valores y el historial de revisiones si tiene acceso. La columna del código de barras permanece visible. Enmascarado indica que puede consultar la prueba y su estado, y que necesita una autorización individual vigente para ver su resultado."
+          "description": "Abre la solicitud de esa prueba. El enlace incluye el código de prueba si varias solicitudes comparten el código de barras. Esta columna siempre está visible. Enmascarado indica que necesita una autorización nominativa vigente para ver valores, motivos e historial."
         },
         {
           "label": "Estado",
-          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto requiere una corrección. Liberado indica que la revisión actual superó la revisión independiente."
+          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto requiere una corrección. Liberado indica que la revisión actual superó la revisión independiente. Cerrada sin resultado indica que la solicitud no tiene un resultado liberado y que el registro queda suspendido hasta que una persona autorizada la reabra. El estado corresponde solo a esta prueba."
         },
         {
           "label": "Estudio",

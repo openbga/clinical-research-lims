@@ -7,7 +7,7 @@
       "title": "Comprobar y preparar un archivo",
       "steps": [
         "Confirme el estudio y el patrocinador que figuran en la parte superior de la página.",
-        "Revise [[Resultados liberados]]. Para comprobar una fila, siga el enlace del código de barras de la muestra o del número de transferencia anterior.",
+        "Revise [[Resultados liberados]]. Si se repite un código de barras, compruebe el código de prueba del patrocinador y el identificador de liberación de cada fila.",
         "Abra [[Especificación del archivo]] para comprobar los códigos de prueba y los encabezados.",
         "Seleccione [[Preparar transferencia]] para guardar las filas en un archivo. Descárguelo desde la transferencia y entréguelo por el canal acordado."
       ]
@@ -44,7 +44,7 @@
   ],
   "good_to_know": [
     "La vista previa muestra hasta 100 liberaciones, de la más antigua a la más reciente. Después de registrar una entrega, compruebe si quedan filas.",
-    "Un resultado más reciente pendiente de revisión puede dejar fuera del siguiente archivo una liberación anterior.",
+    "Una corrección pendiente suspende las nuevas transferencias de esa prueba. Las demás liberaciones del mismo código de barras pueden seguir siendo aptas.",
     "Un archivo preparado sin enviar impide cambiar la especificación. Abra esa transferencia para registrar la entrega o anular la copia sin enviar.",
     "Si cambia la protección de las pruebas o su acceso mientras la vista previa está abierta, vuelva a abrirla y revísela antes de preparar el archivo.",
     "Una transferencia con respuesta final puede tener pendiente una revisión del acuse de recibo."
@@ -70,7 +70,7 @@
         },
         {
           "label": "Revisar filas",
-          "description": "Compruebe las filas propuestas para el patrocinador. Solo puede aparecer la última revisión liberada y apta. Queda fuera si un archivo preparado, entregado o aceptado ya incluye esa revisión. Un rechazo o una anulación permiten volver a preparar las filas aptas."
+          "description": "Compruebe las filas propuestas para el patrocinador. Solo puede aparecer la última revisión liberada y apta. Queda fuera si un archivo preparado, entregado o aceptado ya incluye esa revisión. Un rechazo o una anulación permiten volver a preparar las filas aptas. Una corrección pendiente suspende la posibilidad de transferir esa solicitud de prueba. Si una preparación sin enviar contiene la liberación anterior, queda bloqueada. Las liberaciones aptas de otras pruebas pueden incluirse en una preparación posterior."
         },
         {
           "label": "No hay resultados nuevos",
@@ -94,7 +94,7 @@
         },
         {
           "label": "Entregas afectadas",
-          "description": "La última revisión entregada de al menos una muestra difiere de su liberación vigente o ya no hay una liberación apta. El aviso enlaza al archivo afectado más reciente. El aviso anterior para esa muestra solo se retira al registrar una entrega posterior."
+          "description": "La última revisión entregada de al menos una solicitud de prueba difiere de la liberación actual o no tiene una liberación apta. El aviso enlaza con el archivo afectado más reciente. Registrar una entrega posterior de la liberación actual para esa solicitud elimina el aviso anterior. Use Mostrar transferencias afectadas para consultar todos los archivos con cambios pendientes."
         },
         {
           "label": "Bloqueado y Archivo de transferencias",
@@ -107,7 +107,7 @@
       "items": [
         {
           "label": "Muestra",
-          "description": "El código de barras abre la muestra de origen. Debajo se muestra su tipo."
+          "description": "El código de barras abre la muestra de origen. Debajo aparece su tipo. Varias filas pueden compartir el código de barras, una por cada liberación incluida. Identifique la observación por los códigos de barras y de prueba del patrocinador. Use el identificador de liberación para conciliarla con el patrocinador."
         },
         {
           "label": "Centro / participante",
@@ -131,8 +131,11 @@
         },
         {
           "label": "Entrega",
-          "description": "Nueva indica la primera entrega. Reenvío indica que se vuelve a enviar la misma liberación tras registrar el rechazo del patrocinador para todo el archivo entregado. Un rechazo por fila en un acuse de recibo, incluido un acuse EDC, no cambia esta condición. Corrección envía un resultado revisado. El enlace abre el archivo anterior en la fila correspondiente. Debajo se muestran el identificador de liberación y la revisión anteriores. Un archivo anulado no cuenta como entrega."
+          "description": "Nueva indica la primera entrega de esta solicitud de prueba. Reenvío indica que se vuelve a enviar la misma liberación tras registrar el rechazo del archivo entregado completo. El rechazo de una fila del acuse de recibo por sí solo no permite reemitir. Corrección indica el envío de una liberación posterior de la misma solicitud. El enlace abre la fila correspondiente de la transferencia anterior, aunque haya cambiado el código de prueba del patrocinador. Debajo figuran el identificador de la liberación anterior y su revisión. Una preparación anulada no genera historial de entrega."
         }
+      ],
+      "paragraphs": [
+        "Una solicitud cerrada sin resultado no genera una fila de transferencia. Acuerde con el patrocinador cómo tratar los códigos de barras repetidos, las referencias a liberaciones anteriores para las correcciones y la notificación por separado de resultados ausentes."
       ]
     },
     {

@@ -43,7 +43,7 @@
     "Les indicateurs comptent les études. Une étude peut avoir plusieurs fichiers en attente de réponse.",
     "Un fichier préparé bloque la préparation suivante pour l’étude jusqu’à ce que vous consigniez sa remise ou l’annuliez s’il n’a pas été envoyé.",
     "[[Vérifier les lignes]] signale des résultats libérés à contrôler. La page de l’étude signale les codes du promoteur manquants et les données incompatibles avec un export CSV sûr.",
-    "[[Livraisons concernées]] reste ouvert si le remplacement est en vérification ou seulement préparé. Consigner sa remise lève le signalement antérieur pour l’échantillon.",
+    "[[Livraisons concernées]] reste en attente tant que la correction attend sa libération ou sa remise. Une remise de remplacement enregistrée lève le signalement pour cette demande.",
     "Les écarts dans un accusé de réception restent ouverts après la réponse finale du promoteur. Chaque comparaison comportant des écarts exige sa propre vérification."
   ],
   "sections": [
@@ -66,7 +66,7 @@
         },
         {
           "label": "File de travail",
-          "description": "Toutes les études retire le filtre de file. Résultats à préparer affiche les études avec une spécification et des lignes admissibles, sans fichier préparé. En attente de remise repère les fichiers préparés. En attente de réponse repère les livraisons consignées sans réponse. Sans spécification affiche les études ouvertes sans spécification enregistrée. Livraisons concernées repère les études dont la dernière révision livrée d’un échantillon diffère de sa libération actuelle ou pour lesquelles aucune libération n’est admissible pour cet échantillon. Accusés de réception à vérifier repère les études avec des écarts à traiter, même après une réponse finale."
+          "description": "Toutes les études retire le filtre de file. Résultats à préparer affiche les études avec une spécification et des lignes admissibles, sans fichier préparé. En attente de remise repère les fichiers préparés. En attente de réponse repère les livraisons consignées sans réponse. Sans spécification affiche les études ouvertes sans spécification enregistrée. Livraisons concernées repère les études dont la dernière révision livrée d’une demande d’analyse diffère de sa libération actuelle ou pour lesquelles aucune libération n’est admissible pour cette demande. Accusés de réception à vérifier repère les études avec des écarts à traiter, même après une réponse finale."
         },
         {
           "label": "Appliquer et Tout effacer",
@@ -115,7 +115,7 @@
         },
         {
           "label": "Livraisons concernées",
-          "description": "Contrôler les libérations indique que la dernière révision livrée pour au moins un échantillon diffère de la libération actuelle ou qu’aucune libération n’est admissible pour cet échantillon. Un tiret indique qu’aucune différence ne reste à traiter. Les archives plus anciennes déjà remplacées sont exclues."
+          "description": "Contrôler les libérations signifie que, pour au moins une demande d’analyse, la dernière révision remise diffère de sa libération actuelle ou qu’aucune libération n’est admissible. Le signalement s’applique à cette demande même si d’autres analyses partagent le code-barres. Un tiret indique l’absence d’écart en cours. Les archives déjà remplacées sont exclues."
         },
         {
           "label": "Vérification des lignes",
