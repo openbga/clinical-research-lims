@@ -138,10 +138,31 @@ See the [study closeout workflow](workflows.md#close-a-study).
    sponsor archives require a grant. For authorized staff, check a known archive against
    its original digest.
 
+For each sponsor preview left open across the upgrade, go to **Sponsor transfers**,
+select the study and check the latest rows before choosing **Prepare transfer**.
+The new confirmation checks the study's masking settings and current grant, so fresh previews
+are required even for studies without protected tests. For a transfer already prepared,
+use the saved batch or archive with its frozen rows and file bytes. The usual access and
+file checks apply.
+
+For an ordinary result CSV or INS1 preview left open during the upgrade, check the file
+again before confirming a new import if the study now protects a test. On studies without
+protected tests, an existing preview can still be confirmed within its usual expiry time if
+the rows remain eligible.
+
 Once any test is protected, older application versions can expose protected results and
 whole files. If recovery involves an older version, take all application traffic offline,
 including reads and downloads. Keep it offline until every running instance enforces
 masking against the retained decisions. Preserve the migrations and decision history.
+
+### Continuity on locked studies
+
+If an approver leaves, grants they approved stay in effect for recipients who remain
+eligible. If a locked study has no active masking manager, the deployment owner can use
+the account console to give **Can manage study result masking** to an active personal
+account with the **Administrator** role. The role provides study scope without a study
+assignment. The designated administrator can revoke access during the lock. Reading
+protected results still requires a separate named grant. Fresh grants require an open study.
 
 ## Security settings
 
