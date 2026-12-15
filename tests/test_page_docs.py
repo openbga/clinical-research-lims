@@ -340,18 +340,25 @@ def test_page_without_the_layer_shows_purpose_and_open_reference():
     assert "<dt>Search</dt>" in html
 
 
-def test_every_supplied_translation_preserves_the_source_structure_and_markers():
-    for language, _ in settings.LANGUAGES:
-        if language == "en":
-            continue
-        root = page_docs.CONTENT_ROOT.with_name(f"pages-{language}")
-        for path in sorted(root.rglob("*.json")):
-            source = page_docs.CONTENT_ROOT / path.relative_to(root)
-            assert source.is_file(), path
-            document = json.loads(source.read_text(encoding="utf-8"))
-            translated = read_translation(path, document)
-            for key in ("id", "routes", "match", "sources"):
-                assert translated.get(key) == document.get(key), (path, key)
+@pytest.mark.parametrize("language", [code for code, _ in settings.LANGUAGES if code != "en"])
+def test_help_translations_cover_first_party_pages_and_preserve_structure(language):
+    source_root = page_docs.CONTENT_ROOT
+    root = source_root.with_name(f"pages-{language}")
+    source_paths = {path.relative_to(source_root) for path in source_root.rglob("*.json")}
+    # Django admin help is separate from the staff and portal workspace.
+    required = {path for path in source_paths if path.parts[0] != "admin"}
+    supplied = {path.relative_to(root) for path in root.rglob("*.json")}
+    missing = sorted(path.as_posix() for path in required - supplied)
+    assert not missing, f"Missing overlays in {root.name}: {', '.join(missing)}"
+
+    for relative in sorted(supplied):
+        path = root / relative
+        source = source_root / relative
+        assert source.is_file(), path
+        document = json.loads(source.read_text(encoding="utf-8"))
+        translated = read_translation(path, document)
+        for key in ("id", "routes", "match", "sources"):
+            assert translated.get(key) == document.get(key), (path, key)
 
 
 def test_cached_help_follows_language_including_shared_sections_and_fallback(settings):
