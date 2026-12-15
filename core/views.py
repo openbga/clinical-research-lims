@@ -55,6 +55,7 @@ def _queue(
         "icon": icon,
         "note": note,
         "area": area,
+        "unit": unit,
         "count_label": _queue_count(count, unit),
         "status": status or QUEUE_STATUS[tone],
     }
