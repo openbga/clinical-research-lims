@@ -33,7 +33,7 @@
       ]
     },
     {
-      "title": "Ergebnisse für eine neue Erfassung finden",
+      "title": "Gesperrte oder zurückgegebene Ergebnisse finden",
       "steps": [
         "Wählen Sie [[QK-Sperre]] oder [[Zurückgegeben]] unter [[Status]].",
         "Wählen Sie [[Anwenden]] und öffnen Sie die Zeile eines Tests mit Zugriff, um den Grund zu lesen."
@@ -45,14 +45,14 @@
     "Fehlt eine erwartete Probe? Prüfen Sie Eingang und offene Abweichungen im Probendatensatz.",
     "Ein Ergebnis mit dem Status [[Freigegeben]] kommt für einen Transfer infrage. Prüfen Sie Zustellung und Annahme im Transferdatensatz.",
     "Bei [[Maskiert]] bleibt der Ergebnisstatus sichtbar. Bitten Sie die Studienleitung um Zugriff auf geschützte Werte und deren Verlauf. Andere Tests bleiben zugänglich.",
-    "Ein Auftrag mit [[Ohne Ergebnis geschlossen]] bleibt in der Liste. Bei Bedarf kann eine prüfberechtigte Person mit Zugriff ihn wieder öffnen."
+    "[[Ohne Ergebnis geschlossen]] bleibt gelistet. Unabhängige Prüfende dürfen den Auftrag in offenen Studien mit Grund wieder öffnen. Geschützte Tests brauchen eine gültige persönliche Zugriffsfreigabe."
   ],
   "sections": [
     {
       "title": "Geltungsbereich und Suche",
       "paragraphs": [
         "Grenzen Sie die Liste mit Studie auf eine zugängliche Studie ein. Kombinieren Sie den Filter mit Status, um einen Punkt des Studienabschlusses zu verfolgen. Statusfilter erfassen auch maskierte Ergebnisse. Eine Studiensperre lässt Ihren aktuellen Lesezugriff bestehen.",
-        "Analysten, prüfende Personen und die Laboraufsicht sehen Ergebnisse in den ihnen zugewiesenen Studien. Die Administration hat studienübergreifenden Zugriff. Andere Rollen allein gewähren keinen Zugriff.",
+        "Analysten, prüfende Personen und die Laboraufsicht sehen Ergebnisse in den ihnen zugewiesenen Studien. Die Administration hat studienübergreifenden Zugriff. Andere Rollen allein gewähren keinen Zugriff. Nur zugewiesene Prüfende, die zugewiesene Laboraufsicht oder die Administration können einen Auftrag schließen oder wieder öffnen. Wer eine Revision des Auftrags erfasst hat, ist ausgeschlossen.",
         "Jede Zeile steht für einen veröffentlichten Testauftrag eines eingegangenen, angenommenen Behälters ohne offene Abweichung. Aliquote und unerwartete Eingänge sind ausgeschlossen. Noch keine Testaufträge bedeutet, dass in Ihrem Bereich kein Auftrag diese Bedingungen erfüllt. Anzahl und Seiteneinteilung beziehen sich auf Aufträge.",
         "Suchen findet beliebige Teile des Barcodes, Studiencodes oder Testcodes ohne Beachtung der Groß- und Kleinschreibung. Status beschränkt die Suche auf den neuesten Status. Anwenden kombiniert alle ausgewählten Bedingungen. Entfernen Sie einzelne Filter über deren Markierung oder wählen Sie Alle zurücksetzen. Ungültige Filter zeigen keine Zeilen. Auf dem Telefon finden Sie die Steuerelemente unter Filtern und sortieren."
       ]
@@ -74,7 +74,7 @@
         },
         {
           "label": "Status",
-          "description": "Erfassung ausstehend bedeutet, dass noch keine Beobachtung vorliegt. Bei QK-Sperre muss vor der Prüfung eine neue Revision erfasst werden. Prüfung ausstehend erfordert eine unabhängige Entscheidung. Zurückgegeben erfordert eine Korrektur. Freigegeben bedeutet, dass die aktuelle Revision die Prüfung bestanden hat. Ohne Ergebnis geschlossen bedeutet, dass es zu diesem Auftrag keine Freigabe gibt und die Erfassung bis zur Wiederöffnung durch eine berechtigte Person ausgesetzt ist. Der Status gilt nur für diesen Test."
+          "description": "Erfassung ausstehend bedeutet, dass noch keine Beobachtung vorliegt. Bei QK-Sperre muss vor der Prüfung eine neue Revision erfasst werden. Prüfung ausstehend erfordert eine unabhängige Entscheidung. Bei Zurückgegeben kann eine Korrektur als neue Revision erfasst werden. Wurde für den Auftrag bisher kein Ergebnis freigegeben, können unabhängige Prüfende ihn auch ohne Ergebnis schließen. Freigegeben bedeutet, dass die aktuelle Revision die Prüfung bestanden hat. Ohne Ergebnis geschlossen setzt die Erfassung aus, bis der Auftrag in der Detailansicht wieder geöffnet wird. Der Status gilt nur für diesen Test."
         },
         {
           "label": "Studie",

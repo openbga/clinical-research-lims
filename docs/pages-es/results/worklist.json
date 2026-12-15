@@ -33,7 +33,7 @@
       ]
     },
     {
-      "title": "Localizar resultados que requieren otro registro",
+      "title": "Buscar resultados retenidos o devueltos",
       "steps": [
         "Elija [[Retenido por control de calidad]] o [[Devuelto]] en [[Estado]].",
         "Seleccione [[Aplicar]] y abra la fila de una prueba a la que tenga acceso para leer el motivo."
@@ -45,14 +45,14 @@
     "¿Falta una muestra prevista? Compruebe la recepción y las discrepancias pendientes en la ficha de la muestra.",
     "Un resultado marcado como [[Liberado]] puede incluirse en una transferencia. Consulte la entrega y la aceptación en la ficha de la transferencia.",
     "Con [[Enmascarado]] puede seguir el estado del resultado. Pida a un responsable del estudio acceso a los valores y al historial protegidos. Las demás pruebas siguen disponibles.",
-    "Una solicitud [[Cerrada sin resultado]] sigue en la lista. Si se debe retomar el trabajo, un revisor con acceso puede reabrirla."
+    "Una solicitud [[Cerrada sin resultado]] sigue en la lista. Un revisor independiente puede reabrirla en un estudio abierto con un motivo y autorización nominativa vigente para pruebas protegidas."
   ],
   "sections": [
     {
       "title": "Alcance y búsqueda",
       "paragraphs": [
         "Use Estudio para limitar la lista a un estudio a su alcance. Combínelo con Estado para dar seguimiento a un control de cierre. Los filtros de estado incluyen los resultados enmascarados. El bloqueo del estudio conserva su acceso de lectura vigente.",
-        "Los analistas, los revisores y los supervisores del laboratorio ven los resultados de los estudios asignados. Los administradores pueden consultar todos los estudios. Las demás funciones por sí solas no conceden acceso.",
+        "Los analistas, los revisores y los supervisores del laboratorio ven los resultados de los estudios asignados. Los administradores pueden consultar todos los estudios. Las demás funciones por sí solas no conceden acceso. Solo los revisores y supervisores del laboratorio asignados o los administradores pueden cerrar o reabrir una solicitud. Queda excluida toda persona que haya registrado alguna revisión de la solicitud.",
         "Cada fila corresponde a una solicitud de prueba publicada para un recipiente recibido y aceptado sin discrepancias abiertas. Se excluyen las alícuotas y las llegadas imprevistas. Aún no hay solicitudes de prueba indica que ninguna solicitud de su ámbito reúne esas condiciones. El recuento y la paginación se basan en las solicitudes.",
         "Buscar encuentra coincidencias en cualquier parte del código de barras, de estudio o de prueba, sin distinguir mayúsculas y minúsculas. Estado limita la búsqueda al último estado. Aplicar combina todas las condiciones seleccionadas. Quite un filtro con su etiqueta o seleccione Borrar todo. Los filtros no válidos no muestran filas. En el teléfono, abra Filtrar y ordenar para acceder a los controles."
       ]
@@ -74,7 +74,7 @@
         },
         {
           "label": "Estado",
-          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto requiere una corrección. Liberado indica que la revisión actual superó la revisión independiente. Cerrada sin resultado indica que la solicitud no tiene un resultado liberado y que el registro queda suspendido hasta que una persona autorizada la reabra. El estado corresponde solo a esta prueba."
+          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto permite registrar una corrección como nueva revisión. Si nunca se ha liberado un resultado de la solicitud, un revisor independiente también puede cerrarla sin resultado. Liberado indica que la revisión actual superó la revisión independiente. Cerrada sin resultado suspende el registro hasta que se reabra la solicitud desde su ficha. El estado corresponde solo a esta prueba."
         },
         {
           "label": "Estudio",

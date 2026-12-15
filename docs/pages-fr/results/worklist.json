@@ -33,7 +33,7 @@
       ]
     },
     {
-      "title": "Trouver les résultats qui nécessitent une nouvelle saisie",
+      "title": "Trouver les résultats bloqués ou renvoyés",
       "steps": [
         "Choisissez [[Bloqué pour contrôle qualité]] ou [[Renvoyé]] sous [[Statut]].",
         "Sélectionnez [[Appliquer]], puis ouvrez la ligne d’une analyse à laquelle vous avez accès pour lire le motif."
@@ -45,14 +45,14 @@
     "Un échantillon attendu manque ? Vérifiez la réception et les écarts non résolus dans la fiche de l’échantillon.",
     "Un résultat au statut [[Libéré]] peut être inclus dans un transfert. Consultez la fiche du transfert pour vérifier l’envoi et l’acceptation.",
     "Avec [[Masqué]], vous pouvez suivre le statut du résultat. Demandez au responsable de l’étude l’accès aux valeurs et à l’historique protégés. Les autres analyses restent accessibles.",
-    "Une demande [[Close sans résultat]] reste dans la liste. Une personne habilitée disposant de l’accès peut la rouvrir si le travail doit reprendre."
+    "Une demande [[Close sans résultat]] reste dans la liste. Un vérificateur indépendant peut la rouvrir, avec motif, si l’étude est ouverte. Une analyse protégée exige une autorisation nominative valide."
   ],
   "sections": [
     {
       "title": "Périmètre et recherche",
       "paragraphs": [
         "Utilisez Étude pour limiter la liste à une étude accessible. Combinez ce filtre avec Statut pour suivre un point de la clôture. Les filtres par statut incluent les résultats masqués. Le verrouillage de l’étude maintient vos droits de lecture en vigueur.",
-        "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire voient les résultats de leurs études attribuées. Les administrateurs y accèdent dans toutes les études. Les autres rôles seuls ne donnent pas accès.",
+        "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire voient les résultats de leurs études attribuées. Les administrateurs y accèdent dans toutes les études. Les autres rôles seuls ne donnent pas accès. Seuls les vérificateurs et les responsables de la supervision du laboratoire affectés à l’étude, ou les administrateurs, peuvent clore ou rouvrir une demande. Toute personne ayant saisi une révision de la demande est exclue.",
         "Chaque ligne correspond à une demande d’analyse publiée sur un contenant reçu, accepté et sans écart ouvert. Les aliquotes et les arrivées imprévues sont exclues. Aucune demande d’analyse pour le moment signifie qu’aucune demande accessible ne remplit ces conditions. Les compteurs et la pagination portent sur les demandes.",
         "Rechercher trouve toute partie du code-barres, du code d’étude ou du code d’analyse, sans distinction de casse. Statut limite la recherche au dernier statut. Appliquer combine toutes les conditions sélectionnées. Supprimez un filtre avec son étiquette ou sélectionnez Tout effacer. Les filtres invalides n’affichent aucune ligne. Sur téléphone, ouvrez Filtrer et trier pour accéder aux commandes."
       ]
@@ -74,7 +74,7 @@
         },
         {
           "label": "Statut",
-          "description": "En attente de saisie indique que l’observation reste à saisir. Bloqué pour contrôle qualité exige une nouvelle révision par un analyste avant la vérification. En attente de vérification exige une décision indépendante. Renvoyé exige une correction. Libéré indique que la révision actuelle a passé la vérification. Close sans résultat indique que la demande n’a aucune libération et que la saisie est suspendue jusqu’à sa réouverture par une personne autorisée. Ce statut concerne uniquement cette analyse."
+          "description": "En attente de saisie indique que l’observation reste à saisir. Bloqué pour contrôle qualité exige une nouvelle révision par un analyste avant la vérification. En attente de vérification exige une décision indépendante. Le statut Renvoyé permet de saisir une correction dans une nouvelle révision. Si aucun résultat de la demande n’a été libéré, un vérificateur indépendant peut aussi la clore sans résultat. Libéré indique que la révision actuelle a passé la vérification. Close sans résultat suspend la saisie jusqu’à la réouverture de la demande depuis sa fiche. Ce statut concerne uniquement cette analyse."
         },
         {
           "label": "Étude",
