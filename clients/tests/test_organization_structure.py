@@ -51,6 +51,31 @@ def test_parent_and_type_are_recorded_and_audited(manager):
     assert created.after["parent"] == system.pk
 
 
+@pytest.mark.parametrize(
+    ("language", "parent", "member", "empty"),
+    [
+        ("en", "Parent organization", "Member organizations", "None"),
+        ("es", "Organización matriz", "Organizaciones miembros", "Ninguna"),
+        ("de", "Übergeordnete Organisation", "Mitgliedsorganisationen", "Keine"),
+        ("fr", "Organisme de rattachement", "Organismes membres", "Aucun"),
+    ],
+)
+def test_organization_relationships_render_localized_empty_facts(
+    client, manager, clinic, language, parent, member, empty
+):
+    client.force_login(manager)
+    response = client.get(
+        reverse("clients:client-detail", args=[clinic.pk]), HTTP_ACCEPT_LANGUAGE=language
+    )
+
+    assert response.status_code == 200
+    assert response["Content-Language"] == language
+    for label in (parent, member):
+        assert f'<dt>{label}</dt><dd><span class="vr-muted">{empty}</span></dd>' in (
+            response.content.decode()
+        )
+
+
 def test_organization_cannot_be_its_own_parent(manager):
     org = create_client(actor=manager, name="Example Org")
     with pytest.raises(ValidationError) as exc:

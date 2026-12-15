@@ -29,6 +29,9 @@ LANGUAGES = {
         "No studies assigned",
         "None",
         "Unknown",
+        "Study code, title or sponsor",
+        "No studies match these filters",
+        "Follow-up",
     ),
     "es": (
         "Nueva especificación",
@@ -39,6 +42,9 @@ LANGUAGES = {
         "No hay estudios asignados",
         "Ninguno",
         "Desconocida",
+        "Código, título o patrocinador del estudio",
+        "Ningún estudio coincide con estos filtros",
+        "Seguimiento",
     ),
     "de": (
         "Neue Spezifikation",
@@ -49,6 +55,9 @@ LANGUAGES = {
         "Keine Studien zugewiesen",
         "Keine",
         "Unbekannt",
+        "Studiencode, Titel oder Sponsor",
+        "Keine Studien entsprechen diesen Filtern",
+        "Klärung",
     ),
     "fr": (
         "Nouvelle spécification",
@@ -59,6 +68,9 @@ LANGUAGES = {
         "Aucune étude attribuée",
         "Aucun",
         "Inconnue",
+        "Code, titre ou promoteur de l’étude",
+        "Aucune étude ne correspond à ces filtres",
+        "Suivi",
     ),
 }
 
@@ -85,9 +97,19 @@ def test_localized_forms_and_locked_archive_keep_values_and_scope(language):
         reason="EX-OMISSION",
     )
     scope = {"actor": manager, "study_id": study.pk}
-    title, code_label, row_count, parser_error, archive_title, empty, no_results, unknown = (
-        LANGUAGES[language]
-    )
+    (
+        title,
+        code_label,
+        row_count,
+        parser_error,
+        archive_title,
+        empty,
+        no_results,
+        unknown,
+        search_placeholder,
+        no_matching_studies,
+        follow_up,
+    ) = LANGUAGES[language]
     client = Client(headers={"Accept-Language": language})
     client.force_login(manager)
     mapping_url = reverse("transfer-specification", args=[study.pk])
@@ -121,10 +143,14 @@ def test_localized_forms_and_locked_archive_keep_values_and_scope(language):
     assert b'"ORIGINAL_VALUE"' in delivered and b'"EX-A1","-0.3400"' in delivered
     assert b'"NEW"' in delivered
 
-    queue = client.get(reverse("transfer-list"))
+    queue_url = reverse("transfer-list")
+    queue = client.get(queue_url)
     assert queue.status_code == 200
     assert list(queue.context["page_obj"]) == [study]
     assert queue.content.decode().count(f"<td>{no_results}</td>") == 1
+    assert f'placeholder="{search_placeholder}"' in queue.content.decode()
+    filtered = client.get(queue_url, {"q": "EX-NO-SUCH-STUDY"})
+    assert filtered.status_code == 200 and no_matching_studies in filtered.content.decode()
 
     unknown_id = "9124718529734821"
 
@@ -149,6 +175,7 @@ def test_localized_forms_and_locked_archive_keep_values_and_scope(language):
     assert compared.status_code == 200
     findings_html = compared.content.decode()
     assert findings_html.count(f'<th scope="row">{unknown}</th>') == 1
+    assert f'<th scope="col">{follow_up}</th>' in findings_html
     assert unknown_id not in findings_html
     comparison = Acknowledgement.objects.get()
     assert comparison.rejected == comparison.unknown == 1 and comparison.outstanding
@@ -181,6 +208,12 @@ def test_localized_forms_and_locked_archive_keep_values_and_scope(language):
 
     archive = client.get(reverse("transfer-study", args=[study.pk]))
     assert archive_title in archive.content.decode()
+    if language == "de":
+        closeout = Client(headers={"Accept-Language": language})
+        closeout.force_login(supervisor)
+        checklist = closeout.get(reverse("study-closeout", args=[study.pk]))
+        assert checklist.status_code == 200
+        assert '<th scope="col">Folgemaßnahme</th>' in checklist.content.decode()
     assert compare_url not in client.get(detail_url).content.decode()
     assert client.post(compare_url, reply("accepted")).status_code == 302
     assert (

@@ -23,6 +23,7 @@ panels for the organization's records (submissions, reports) after the lead pane
 {% block page_actions %}<a class="btn btn-outline-secondary" href="{% url 'clients:client-timeline' client.pk %}">{% translate "Timeline" %}</a>{% if can_manage_clients %}<a class="btn btn-outline-secondary" href="{% url 'clients:client-edit' client.pk %}">{% translate "Edit organization" %}</a>{% endif %}{% endblock %}
 {% block content %}
 {% translate "Not recorded" context "client details" as not_recorded %}
+{% translate "None" context "client organization relationships" as no_related_organizations %}
 {% if not client.is_active %}
 {% notice tone="neutral" label=_("Inactive") %}{{ inactive_notice }}{% endnotice %}
 {% endif %}
@@ -33,8 +34,8 @@ panels for the organization's records (submissions, reports) after the lead pane
     <dl class="vr-facts">
       {% fact label=_("Organization type") value=client.get_organization_type_display empty=not_recorded %}
       {% fact label=_("Specialty") value=client.specialty empty=not_recorded %}
-      {% fact label=_("Parent organization") empty=_("None") %}{% if client.parent %}<a href="{% url 'clients:client-detail' client.parent.pk %}">{{ client.parent.name }}</a>{% endif %}{% endfact %}
-      {% fact label=_("Member organizations") empty=_("None") %}{% for child in children %}<a href="{% url 'clients:client-detail' child.pk %}">{{ child.name }}</a>{% if not child.is_active %} <span class="vr-muted">{% translate "(inactive)" %}</span>{% endif %}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% endfact %}
+      {% fact label=_("Parent organization") empty=no_related_organizations %}{% if client.parent %}<a href="{% url 'clients:client-detail' client.parent.pk %}">{{ client.parent.name }}</a>{% endif %}{% endfact %}
+      {% fact label=_("Member organizations") empty=no_related_organizations %}{% for child in children %}<a href="{% url 'clients:client-detail' child.pk %}">{{ child.name }}</a>{% if not child.is_active %} <span class="vr-muted">{% translate "(inactive)" %}</span>{% endif %}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% endfact %}
       {% fact label=_("Account owner") empty=_("Not assigned") %}{% if client.account_owner %}{{ client.account_owner.get_full_name|default:client.account_owner.get_username }}{% endif %}{% endfact %}
       {% fact label=_("General email") %}{% if client.email %}<a href="mailto:{{ client.email }}">{{ client.email }}</a>{% endif %}{% endfact %}
       {% fact label=_("Main phone") class="vr-nowrap" %}{% if client.phone %}<a href="tel:{{ client.phone|cut:' ' }}">{{ client.phone }}</a>{% endif %}{% endfact %}
