@@ -11,11 +11,12 @@ The first release follows a coded participant's visit from the study schedule to
 - **Additional result formats.** Record exact decimals, short qualitative observations and codes from laboratory-defined lists. Each visit keeps its published result format. Sponsor CSVs preserve decimal precision and leading zeros in result codes.
 - **Sponsor delivery.** Version the CSV headings and test code mapping. Prepare a file from released revisions and record the handoff and the sponsor's final batch response. Identify delivered results that differ from the current release. A supervisor can record a verified earlier handoff. A replacement file traces back to the earlier delivery.
 - **Sponsor reconciliation.** Compare an incoming acknowledgement CSV with releases in the delivered batch. Follow up on missing, duplicate, unknown and rejected rows and record a review of the findings separately from the batch response.
+- **Study closeout.** Review unresolved visits, specimen discrepancies, results and sponsor transfers before locking a study. Record an approved reopening for corrections and check the study again before relocking. See the [closeout workflow](workflows.md#close-a-study).
 - **Laboratory operations.** Manage accounts and client organizations, keep an attributed history and open page-specific help. Try the workflow with synthetic data in a daily-reset demo.
 
 ## Next
 
-- **Study closeout.** Give the study manager a checklist for unresolved visits, outstanding queries and final sponsor replies before locking a study.
+The project has yet to select its next priority.
 
 ## Later
 

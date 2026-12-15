@@ -22,6 +22,7 @@ a sponsor file?
 | Reconcile receipt | Expected, declared and received containers side by side, barcode history, holds, discrepancy owners, custody and child aliquots. |
 | Review results | Exact decimals, short qualitative observations and codes from the published protocol. Preview a CSV of up to 100 first results for one study. A QC hold prevents release. A different account reviews each release. |
 | Deliver to a sponsor | Versioned CSV headings and test codes, frozen batches, file checksums and handoff references. Compare an incoming acknowledgement with the delivered rows and follow up on findings. Record the batch response separately. Reissues link to the previous file. |
+| Close a study | Outstanding work across visits, discrepancies, results and sponsor transfers. Attributed decisions preserve the reason for locking and the approval reference for reopening. |
 
 Use participant codes only. Keep names, re-identification keys and treatment allocations outside
 this system. The [scope](docs/product.md) explains the limits, including kit management and

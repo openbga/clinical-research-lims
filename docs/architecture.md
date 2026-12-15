@@ -10,7 +10,7 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 
 | Package | Responsibility |
 | --- | --- |
-| `studies` | Study membership, investigator sites, protocol versions, participant codes and visit schedules |
+| `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules and study closeout |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
 | `specimens` | Manifests, reconciliation, custody, aliquot lineage, discrepancies and the eligible-specimen query |
 | `results` | Result revisions in the published format, signed CSV previews, independent review and the released-revision query |
@@ -66,6 +66,13 @@ batch, so a later revision or reissue cannot change the comparison. Repeating th
 for that transfer returns the original comparison. The application retains the file's
 checksum, counts, findings and attributed review, with a row reference for known releases
 and line references for unexpected input. The laboratory keeps the original acknowledgement.
+
+Closeout and ordinary study changes share the study row lock. A lock or reopening checks the
+acting account, current study scope and the same checklist state the person reviewed.
+Study changes invalidate a pending confirmation even when the counts are unchanged.
+The latest closeout event determines whether study writes are permitted. Each decision adds
+to protected history and commits with its audit event. Access suspension can still take
+effect during a lock. See [Study closeout](workflows.md#close-a-study).
 
 The dashboard uses the same study-scoped queries as the worklists. Counts are computed
 in one database reading and follow the unit of the destination list. The site portal

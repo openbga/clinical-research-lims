@@ -168,5 +168,41 @@ sponsor's final decision and response reference. Give a reason for a batch rejec
 comparison checks release IDs and reply statuses. The parties confirm file contents
 and delivery separately.
 
+## Close a study
+
+Open the study in **Studies** and select **Study closeout**. Study managers and laboratory
+supervisors can check and lock studies where they have an active assignment. Administrators
+can check, lock and reopen any study. The checklist shows counts. Follow its links if your role
+permits access to the worklist, or ask the team named under **Follow-up**.
+
+| Check | What needs to happen before closeout |
+| --- | --- |
+| Visits to reconcile | Account for every scheduled visit. Check visits with no dispatch, expected lines missing from a manifest, containers awaiting receipt and unresolved holds, including holds on unexpected arrivals. Record a missed or cancelled visit where appropriate. |
+| Open discrepancies | Record a laboratory decision for each open question, including those the site has answered. |
+| Results | Enter a result for each eligible specimen. Resolve holds and returns and obtain independent release of the current revision, including corrections. |
+| Sponsor transfers | For each prepared file, record its handoff or void it if unsent. Record the final sponsor response for every delivered file and review outstanding acknowledgement findings separately. Each current release must appear in an accepted batch. Acceptance of an earlier revision leaves the correction outstanding. |
+
+Visits already marked missed or cancelled need no dispatch. Resolved omissions, confirmed missing
+containers and rejected specimens need no result. An unused protocol draft stays on file and closeout
+can proceed with it. A study with no releases needs no sponsor file once all specimen and result
+work is settled. An accepted reissue can satisfy the acceptance check for current releases in
+an earlier rejected batch. Outstanding acknowledgement findings still need review.
+
+When the study is **Ready to lock**, check the releases and any draft against your study agreement.
+Select **Lock study**, enter a **Reason** and confirm. If the study changes before confirmation,
+select **Review current checklist** and check it again before starting a new decision. Once
+locked, authorized laboratory and site users can still read the records their access covers.
+Authorized staff can still download archived sponsor files. Study managers and supervisors
+can suspend staff assignments and site links within their study scope, and administrators
+can do so across studies. Adding or restoring an assignment or link requires an open study.
+
+For an approved correction, an assigned supervisor or administrator selects **Reopen study**
+and enters the **Reason** and **Approval reference**. The team's usual permissions apply. For a
+result correction, record the new revision, obtain independent review and record the sponsor's
+acceptance of the replacement. Review the checklist and record a fresh lock with a reason.
+**History** retains each decision with its author, time and reason, and the approval reference
+for each reopening. Keep identifying details, result values and treatment assignments out
+of closeout reasons and references.
+
 See a page's **Help** panel for its fields and permitted actions. [Operations](operations.md)
 covers laboratory setup, access records and recovery.

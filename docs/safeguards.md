@@ -21,6 +21,7 @@ Keep identifying information out of codes, notes, uploaded files and query respo
 | Results | A submitted revision has an author and follows the format in its published requirement. QC holds and returns require a reason. Release requires a different account. A pending correction pauses new exports for that specimen. | Issue personal accounts, protect credentials and assign independent responsibilities. Define local codes and keep identifying details out of qualitative observations. |
 | Sponsor transfer | A preparation records the file, checksum and exact released revisions. A change blocks a stale preparation. A supervisor can document a verified prior delivery with its actual time, reference and reason. Reissues retain earlier delivery references. | Agree the mapping, delivery channel, retention and reconciliation process. Check the file just before delivery and record the handoff immediately. |
 | Sponsor acknowledgement | A comparison checks the delivered releases and preserves the checksum, findings and review history. Unknown releases are shown by CSV line number. The batch response remains a separate recorded decision. | Verify the acknowledgement's source through the agreed channel. Keep the original file in the agreed archive and check its checksum when following up on a finding. |
+| Study closeout | A lock stops study changes while authorized users retain read access. Managers can still suspend study assignments and site links. Reopening an approved correction requires an assigned supervisor or an administrator, a reason and an approval reference. | Set the local closeout and correction approvals, decide who may record them and verify that access revocations still take effect on locked studies. |
 
 ## Account controls and history
 
@@ -47,7 +48,8 @@ electronic signature or a regulatory certification.
 1. Define who can see coded records, the restrictions on sponsor exports and how the site will
    keep its identity key separate. Test the account and site matrix with synthetic data.
 2. Check protocol amendments, duplicate barcodes, unresolved queries, rejected files and
-   corrections against approved examples. Confirm dates across time zones and verify that
+   corrections against approved examples. Exercise a lock, an approved reopening and a
+   fresh lock after correction. Confirm dates across time zones and verify that
    the receiving system preserves numeric precision and leading zeros in result codes.
 3. Configure the host and backups for encrypted storage. Protect the application signing key,
    mail settings and database credentials. The database contains authentication material.

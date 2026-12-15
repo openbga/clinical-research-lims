@@ -68,6 +68,7 @@ supply an isolated restored database.
    union all select 'sites', count(*) from clients_clientsite
    union all select 'contacts', count(*) from clients_clientcontact
    union all select 'studies', count(*) from studies_study
+   union all select 'closeout decisions', count(*) from studies_studycloseout
    union all select 'protocols', count(*) from studies_protocol
    union all select 'visits', count(*) from studies_visit
    union all select 'manifests', count(*) from specimens_shipment
@@ -94,7 +95,8 @@ supply an isolated restored database.
 4. Compare non-internal triggers against the original database and verify the restore
    serves `/ready/`. Sign in and open a known study. Check the visit's original version
    and the custody events on a specimen. Compare a saved sponsor file's SHA-256 with its
-   pre-backup digest. Record the result of the drill.
+   pre-backup digest. If the source includes a locked study, confirm that the restored copy
+   shows the lock and its decision history. Record the result of the drill.
 
 ## Recover production
 
@@ -105,6 +107,16 @@ For data loss, stop writes and retain the damaged database. Restore to a separat
 verify it and reconcile records created since the backup with the laboratory. Switch the
 application to the verified database. Keep the old copy for the laboratory's recovery and
 retention requirements.
+
+## Deploying study closeout
+
+Apply migrations and finish upgrading every application instance before locking any study.
+Wait for requests and study writes on older workers to finish. Then open a fresh **Study closeout**
+checklist and review it before confirming the lock.
+
+If a rollback would bring back a version that ignores study locks, pause study writes before
+starting the rollback. Keep writes paused until every instance enforces locks again.
+See the [study closeout workflow](workflows.md#close-a-study).
 
 ## Security settings
 

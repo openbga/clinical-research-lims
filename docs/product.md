@@ -52,6 +52,12 @@ missing, duplicate, unknown or rejected rows. Staff record the sponsor's decisio
 the whole batch separately. The dashboard flags delivered results that differ from the
 current release. A replacement links to the earlier delivery.
 
+A **study lock** makes the laboratory study records read-only under their existing access
+rules. Closeout checks that visit and specimen work is settled, eligible results have
+been released, transfers and acknowledgement reviews are complete, and the sponsor has
+accepted each current release. Decisions record who locked or reopened the study and why.
+See the [closeout workflow](workflows.md#close-a-study).
+
 ## Boundaries of this release
 
 - Use coded study data only. Do not enter participant names or identifying details in
@@ -68,6 +74,8 @@ current release. A replacement links to the earlier delivery.
 - A sponsor CSV can be mapped to a study agreement. Agree on the meaning of local result
   codes with the sponsor. File exchange and the final batch decision are manual. Direct EDC
   delivery and regulatory submission datasets are outside this release.
+- Study closeout applies to the laboratory records in this application. The sponsor's trial
+  approval and final analysis stay in the study's other systems.
 - A deployment needs its own risk assessment, operating procedures, validation and
   access review. Review [safeguards](safeguards.md) before evaluating a real study.
 
