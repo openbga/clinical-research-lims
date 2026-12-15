@@ -34,7 +34,7 @@ from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
 from django.utils.translation import gettext as _
-from django.utils.translation import ngettext, pgettext_lazy
+from django.utils.translation import ngettext, pgettext, pgettext_lazy
 
 from core.grids import PageSizeForm, chosen_query
 
@@ -476,8 +476,8 @@ def control_messages():
         "fileLarge": _("%(name)s: larger than %(limit)s."),
         "filesLarge": _("The files add up to %(total)s; the limit is %(limit)s."),
         "fileRetry": _("Choose the listed files again or confirm you want to leave some out."),
-        "remove": _("Remove"),
-        "removeFile": _("Remove %(name)s"),
+        "remove": pgettext("attachment", "Remove"),
+        "removeFile": pgettext("attachment", "Remove %(name)s"),
         "cancel": _("Cancel"),
         "tryAgain": _("Try again"),
         "maximize": _("Maximize"),

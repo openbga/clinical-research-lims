@@ -12,6 +12,7 @@ the account's current site grant and an active study assignment.
 {% block page_actions %}<a class="btn btn-primary" href="{% url 'research-portal' %}">{% icon name="calendar3" %}{% translate "Open study visits" %}</a>{% endblock %}
 {% block page_intro %}<p class="vr-page-intro">{% if lab.name %}{% blocktranslate with laboratory=lab.name %}What {{ laboratory }} has on file for your organization.{% endblocktranslate %}{% else %}{% translate "What the laboratory has on file for your organization." %}{% endif %}</p>{% endblock %}
 {% block content %}
+{% translate "Email" context "client details" as email_label %}
 {% translate "Not recorded" context "client details" as not_recorded %}
 {% translate "Address" context "postal address" as address_label %}
 {% announcements %}
@@ -43,10 +44,10 @@ the account's current site grant and an active study assignment.
     {% panel title=_("Contacts on file") heading_id="portal-contacts-heading" count=contacts|length table=True %}
       {% list_results items=contacts empty_title=_("No contacts on file") empty_body=_("Ask the laboratory to add the people it should contact at your organization.") %}
         <div class="vr-table-wrap"><table class="table vr-table">
-          <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Role" %}</th><th scope="col">{% translate "Email" %}</th><th scope="col">{% translate "Phone" %}</th></tr></thead>
+          <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Role" %}</th><th scope="col">{{ email_label }}</th><th scope="col">{% translate "Phone" %}</th></tr></thead>
           <tbody>
             {% for contact in contacts %}
-            <tr><th scope="row">{{ contact.name }}</th><td>{{ contact.role|default:"—" }}</td><td>{% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% else %}—{% endif %}</td><td class="vr-nowrap">{% if contact.phone %}<a href="tel:{{ contact.phone|cut:' ' }}">{{ contact.phone }}</a>{% else %}—{% endif %}</td></tr>
+            <tr><th scope="row">{{ contact.name }}</th><td>{{ contact.get_role_display|default:"—" }}</td><td>{% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% else %}—{% endif %}</td><td class="vr-nowrap">{% if contact.phone %}<a href="tel:{{ contact.phone|cut:' ' }}">{{ contact.phone }}</a>{% else %}—{% endif %}</td></tr>
             {% endfor %}
           </tbody>
         </table></div>
@@ -59,7 +60,7 @@ the account's current site grant and an active study assignment.
       <dl class="vr-facts">
         {% fact label=_("Laboratory") value=lab.name %}
         {% fact label=_("Phone") class="vr-nowrap" %}{% if lab.phone %}<a href="tel:{{ lab.phone|cut:' ' }}">{{ lab.phone }}</a>{% endif %}{% endfact %}
-        {% fact label=_("Email") %}{% if lab.email %}<a href="mailto:{{ lab.email }}">{{ lab.email }}</a>{% endif %}{% endfact %}
+        {% fact label=email_label %}{% if lab.email %}<a href="mailto:{{ lab.email }}">{{ lab.email }}</a>{% endif %}{% endfact %}
         {% fact label=address_label wide=True empty=not_recorded %}{% for line in lab.address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% endfact %}
       </dl>
     {% endpanel %}

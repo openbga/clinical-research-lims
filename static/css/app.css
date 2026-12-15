@@ -2942,6 +2942,7 @@ a.vr-navlink[aria-current="page"]:hover {
    Columns) and a "Sort by" section open in a bottom sheet (Sheets). From 576px the sheet is plain
    inline content: the toolbar is as before and the button, summary and sort section are not shown. */
 .vr-filter-bar,
+.vr-sort-fallback,
 .vr-sort-section {
   display: none;
 }
@@ -3294,10 +3295,6 @@ fieldset.vr-field > legend {
   color: var(--bs-form-invalid-color);
   font-weight: var(--vr-font-weight-semibold);
   font-size: var(--vr-font-size-3);
-}
-
-.vr-field-errors li::before {
-  content: "Error: ";
 }
 
 .vr-choices .form-check {
@@ -5440,14 +5437,10 @@ details.card:not([open]) > summary.card-header {
     gap: var(--vr-space-2);
   }
 
-  table.vr-table:not(.vr-table-scroll) > thead:has(.vr-sort) > tr::before {
-    content: "Sort by";
-    flex: 1 0 100%;
-    color: var(--vr-text-muted);
-    font-size: var(--vr-font-size-1);
-    font-weight: var(--vr-font-weight-bold);
-    letter-spacing: var(--vr-tracking-label);
-    text-transform: uppercase;
+  /* Only the fallback chips need a heading outside the filter sheet. */
+  .vr-table-card:not([data-vr-sort-sheet]):has(table.vr-table:not(.vr-table-scroll) > thead .vr-sort) .vr-sort-fallback {
+    display: block;
+    margin-inline: var(--vr-space-3);
   }
 
   table.vr-table:not(.vr-table-scroll) > thead:has(.vr-sort) > tr > th:not(:has(.vr-sort)) {

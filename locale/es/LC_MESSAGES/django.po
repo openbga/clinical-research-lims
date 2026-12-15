@@ -45,6 +45,7 @@ msgid "Menu"
 msgstr "Menú"
 
 #: templates/layouts/document.html
+msgctxt "navigation"
 msgid "Primary"
 msgstr "Principal"
 
@@ -98,7 +99,7 @@ msgstr "Sin rol de laboratorio asignado"
 
 #: templates/includes/user_menu.html
 msgid "Shared demonstration account: its password and two-factor settings cannot be changed."
-msgstr "Esta cuenta de demostración es compartida. No se pueden cambiar su contraseña ni sus opciones de autenticación de dos factores."
+msgstr "Esta cuenta de demostración es compartida. No se pueden cambiar su contraseña ni sus opciones de autenticación de doble factor."
 
 #: templates/includes/user_menu.html
 msgid "Change password"
@@ -110,7 +111,7 @@ msgstr "Direcciones de correo electrónico"
 
 #: templates/includes/user_menu.html
 msgid "Two-factor authentication"
-msgstr "Autenticación de dos factores"
+msgstr "Autenticación de doble factor"
 
 #: templates/includes/user_menu.html
 msgid "Where you are signed in"
@@ -614,11 +615,13 @@ msgid "Choose the listed files again or confirm you want to leave some out."
 msgstr "Vuelva a elegir los archivos de la lista o confirme que desea omitir algunos."
 
 #: core/templatetags/ui.py
+msgctxt "attachment"
 msgid "Remove"
 msgstr "Quitar"
 
 #: core/templatetags/ui.py
 #, python-format
+msgctxt "attachment"
 msgid "Remove %(name)s"
 msgstr "Quitar %(name)s"
 
@@ -800,6 +803,11 @@ msgstr "Elija qué columnas mostrar y en qué orden. Los cambios se aplican de i
 #: templates/includes/grid_columns_dialog.html
 msgid "Reset columns"
 msgstr "Restablecer columnas"
+
+#: templates/django/forms/errors/list/ul.html templates/includes/grid_search.html
+msgctxt "field"
+msgid "Error:"
+msgstr "Error:"
 
 #: templates/includes/grid_search.html
 msgid "Search"

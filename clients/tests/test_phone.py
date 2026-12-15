@@ -18,6 +18,7 @@ def test_staff_pages_have_the_thumb_bar_and_the_portal_does_not(client, make_use
     page = client.get(reverse("clients:client-list")).content.decode()
     bar = re.search(r'<nav class="vr-thumbbar" aria-label="Quick actions">(.*?)</nav>', page, re.S)
     assert bar, "staff pages carry the thumb bar"
+    assert '<h3 class="vr-sort-fallback vr-sheet-section-title">Sort by</h3>' in page
     assert 'data-bs-target="#vr-nav"' in bar.group(1)
     # Find (client organizations), the first phone journey.
     assert f'href="{reverse("clients:client-list")}"' in bar.group(1)
@@ -47,7 +48,8 @@ def test_tables_stack_on_phones_unless_they_opt_out():
     assert "table.vr-table:not(.vr-table-scroll) > tbody > tr" in phones
     assert "attr(data-vr-label)" in phones
     # Sorting survives: a sortable header row becomes "Sort by" chips; others are hidden.
-    assert "thead:has(.vr-sort)" in phones and 'content: "Sort by"' in phones
+    assert "thead:has(.vr-sort)" in phones and ".vr-sort-fallback {" in phones
+    assert 'content: "Sort by"' not in phones
     assert "thead:not(:has(.vr-sort))" in phones
     assert "--vr-touch-target: 2.75rem;" in APP_CSS
 

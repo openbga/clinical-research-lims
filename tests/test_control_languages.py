@@ -1,6 +1,7 @@
 """Shared labels use the request language while submitted and displayed values stay literal."""
 
 import json
+import re
 from datetime import UTC, datetime
 
 import pytest
@@ -8,9 +9,11 @@ from django import forms
 from django.core.paginator import Paginator
 from django.template import Context, Template
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.utils import translation
 from django.utils.html import escape
 
+from core.templatetags.ui import control_messages
 from core.widgets import ListOrOtherField
 
 
@@ -142,3 +145,75 @@ def test_browser_messages_and_restored_form_use_active_language(
     assert labels["calendar"]["arrowPrev"]["month"] == calendar
     assert "%(format)s" in labels["dateTimeError"]
     assert "Your input was kept" not in labels["formFailed"]
+
+
+@pytest.mark.parametrize(
+    ("code", "prefix"), [("en", "Error:"), ("es", "Error:"), ("de", "Fehler:"), ("fr", "Erreur :")]
+)
+def test_error_prefix_for_grid_search_and_form_fields(code, prefix):
+    class RequiredForm(forms.Form):
+        text = forms.CharField()
+        confirm = forms.BooleanField()
+        choice = forms.MultipleChoiceField(
+            choices=[("one", "1")], widget=forms.CheckboxSelectMultiple
+        )
+
+    with translation.override(code):
+        form = RequiredForm({})
+        html = Template(
+            '{% load ui %}{% grid_search errors=errors id="directory-search" %}'
+            "{% for field in form %}{{ field.as_field_group }}{% endfor %}"
+        ).render(Context({"errors": ["<Example>"], "form": form}))
+    assert f"<li>{prefix} &lt;Example&gt;</li>" in html
+    assert html.count(f'<span class="vr-error-label">{prefix} </span>') == 3
+    for field_id in ("directory-search", "id_text", "id_confirm", "id_choice"):
+        assert f'aria-describedby="{field_id}_error"' in html
+        assert html.count(f'id="{field_id}_error"') == 1
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("code", "nav", "primary", "remove_email", "remove_file"),
+    [
+        ("en", "Primary", "Primary", "Remove", "Remove"),
+        ("es", "Principal", "Principal", "Eliminar", "Quitar"),
+        ("de", "Hauptnavigation", "Primär", "Entfernen", "Entfernen"),
+        ("fr", "Navigation principale", "Principale", "Enlever", "Retirer"),
+    ],
+)
+def test_shared_control_translations_are_scoped_away_from_email_actions(
+    client, staff, code, nav, primary, remove_email, remove_file
+):
+    from allauth.account.models import EmailAddress
+
+    user = staff("example-mail", "analyst")
+    EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
+    client.force_login(user)
+    page = client.get(reverse("account_email"), HTTP_ACCEPT_LANGUAGE=code)
+    assert page.status_code == 200
+    html = page.content.decode()
+    assert re.search(rf'<nav [^>]*id="vr-nav"[^>]*aria-label="{nav}"', html)
+    assert re.search(rf'<span class="vr-status"[^>]*>\s*{primary}\s*</span>', html)
+    assert re.search(rf'<button [^>]*name="action_remove"[^>]*>\s*{remove_email}\s*</button>', html)
+    with translation.override(code):
+        assert control_messages()["remove"] == remove_file
+
+
+@pytest.mark.django_db
+def test_spanish_menu_and_setup_instructions_match_the_account_heading(client, staff):
+    user = staff("example-mfa", "analyst")
+    client.force_login(user)
+    page = client.get(reverse("mfa_index"), HTTP_ACCEPT_LANGUAGE="es")
+    assert page.status_code == 200
+    html = page.content.decode()
+    heading = "Autenticación de doble factor"
+    assert re.search(rf"<h1[^>]*>\s*{heading}\s*</h1>", html)
+    assert f"{heading}</a>" in html
+    with translation.override("es"):
+        for state in ("unused", "used up"):
+            setup = render_to_string(
+                "accounts/second_factor_required.html",
+                {"user": user, "codes": state},
+                request=page.wsgi_request,
+            )
+            assert f"«{heading}»" in setup

@@ -136,6 +136,15 @@ class ClientContact(models.Model):
     """A person at a client organization the laboratory deals with. A contact is a record the
     laboratory keeps; it is not a sign-in account (portal accounts are accounts.User)."""
 
+    # The free-text field stores a canonical value for suggestions and literal text for Other.
+    ROLE_LABELS = {
+        "Primary contact": _("Primary contact"),
+        "Billing": _("Billing"),
+        "Results and reports": _("Results and reports"),
+        "Ordering and requisitions": _("Ordering and requisitions"),
+        "Technical or quality": _("Technical or quality"),
+    }
+
     client = models.ForeignKey(Client, on_delete=models.PROTECT, related_name="contacts")
     name = models.CharField(max_length=160)
     role = models.CharField(
@@ -174,6 +183,9 @@ class ClientContact(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.client})"
+
+    def get_role_display(self):
+        return self.ROLE_LABELS.get(self.role, self.role)
 
     def get_responsibilities_display(self):
         labels = dict(Responsibility.choices)

@@ -9,6 +9,7 @@ from test_language import choose
 LANGUAGES = {
     "es": {
         "option": "Español",
+        "email": "Correo electrónico",
         "directory": "Organizaciones cliente",
         "new": "Nueva organización",
         "name": "Nombre de la organización",
@@ -25,6 +26,7 @@ LANGUAGES = {
     },
     "de": {
         "option": "Deutsch",
+        "email": "E-Mail",
         "directory": "Kundenorganisationen",
         "new": "Neue Organisation",
         "name": "Name der Organisation",
@@ -41,6 +43,7 @@ LANGUAGES = {
     },
     "fr": {
         "option": "Français",
+        "email": "E-mail",
         "directory": "Organismes clients",
         "new": "Nouvel organisme",
         "name": "Nom de l’organisme",
@@ -77,6 +80,11 @@ def test_client_directory_and_scoped_portal(page: Page, demo, view, code):
     choose(page, ui["option"])
     expect(page.locator("html")).to_have_attribute("lang", code)
     expect(page.get_by_role("heading", level=1)).to_have_text(ui["directory"])
+    directory = page.get_by_role("table", name=ui["directory"], exact=True)
+    expect(directory).to_be_visible()
+    expect(directory.locator('th[data-vr-col="email"]')).to_have_attribute(
+        "data-vr-col-label", ui["email"]
+    )
     check_help(page, ui["directory"], ui["new"])
     assert page.evaluate("document.documentElement.scrollWidth") <= view.viewport["width"]
 
@@ -97,11 +105,13 @@ def test_client_directory_and_scoped_portal(page: Page, demo, view, code):
     contact = "E2E Synthetic Client Contact"
     email = "localized-contact@example.invalid"
     dialog.locator("#id_name").fill(contact)
+    expect(dialog.locator("#id_email")).to_have_accessible_name(ui["email"])
     dialog.locator("#id_email").fill(email)
     pick(field(dialog, ui["role"]), label=ui["primary_contact"])
     dialog.get_by_role("button", name=ui["add_contact"], exact=True).click()
     expect(dialog).to_be_hidden()
     expect(page.get_by_text(ui["contact_saved"], exact=True)).to_be_visible()
+    expect(page.get_by_text(ui["primary_contact"], exact=True)).to_be_visible()
     assert ClientContact.objects.get(email=email).role == "Primary contact"
     page.get_by_role("link", name=ui["timeline"], exact=True).click()
     expect(page.get_by_text(ui["contact_added"], exact=True)).to_be_visible()

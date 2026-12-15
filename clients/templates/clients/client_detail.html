@@ -69,11 +69,11 @@ panels for the organization's records (submissions, reports) after the lead pane
   {% fill actions %}{% if can_manage_clients %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'clients:contact-create' client.pk %}">{% translate "Add contact" %}</a>{% endif %}{% endfill %}
   {% list_results items=contacts empty_title=_("No contacts yet") empty_body=_("Add the people at this organization the laboratory deals with.") %}
     <div class="vr-table-wrap"><table class="table table-hover vr-table">
-      <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Responsibilities" %}</th><th scope="col">{% translate "Sites served" %}</th><th scope="col">{% translate "Email" %}</th><th scope="col">{% translate "Phone" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Responsibilities" %}</th><th scope="col">{% translate "Sites served" %}</th><th scope="col">{% translate "Email" context "client details" %}</th><th scope="col">{% translate "Phone" %}</th></tr></thead>
       <tbody>
         {% for contact in contacts %}
         <tr>
-          <th scope="row">{% if can_manage_clients %}<a class="vr-row-link" href="{% url 'clients:contact-edit' client.pk contact.pk %}">{{ contact.name }}</a>{% else %}{{ contact.name }}{% endif %}{% if not contact.is_active %} {% status label=_("Inactive") tone="neutral" plain=True %}{% endif %}{% if contact.role %}<br><span class="vr-muted small">{{ contact.role }}</span>{% endif %}</th>
+          <th scope="row">{% if can_manage_clients %}<a class="vr-row-link" href="{% url 'clients:contact-edit' client.pk contact.pk %}">{{ contact.name }}</a>{% else %}{{ contact.name }}{% endif %}{% if not contact.is_active %} {% status label=_("Inactive") tone="neutral" plain=True %}{% endif %}{% if contact.role %}<br><span class="vr-muted small">{{ contact.get_role_display }}</span>{% endif %}</th>
           <td>{{ contact.get_responsibilities_display|join:", "|default:"—" }}</td>
           <td>{% for site in contact.sites.all %}{{ site.name }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="vr-muted">{% translate "Whole organization" %}</span>{% endfor %}</td>
           <td>{% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% else %}—{% endif %}</td>

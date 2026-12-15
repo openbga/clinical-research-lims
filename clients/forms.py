@@ -1,21 +1,13 @@
 from django import forms
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from core.forms import REASON_HELP, ActiveFilter, GroupedForm, StaffChoiceField, StyledForm
 from core.lookups import RemoteSelect, role_holders
 from core.widgets import ListOrOtherField, TelInput
 
 from .models import Client, ClientContact, ClientSite, OrganizationType, Responsibility
-
-# Suggestions pair the stored role text with a translated label. "Other" accepts free text.
-CONTACT_ROLES = (
-    ("Primary contact", _("Primary contact")),
-    ("Billing", _("Billing")),
-    ("Results and reports", _("Results and reports")),
-    ("Ordering and requisitions", _("Ordering and requisitions")),
-    ("Technical or quality", _("Technical or quality")),
-)
 
 
 class ParentField(forms.ModelChoiceField):
@@ -171,7 +163,7 @@ class SiteChoices(forms.ModelMultipleChoiceField):
 
 class ContactForm(StyledForm, forms.ModelForm):
     role = ListOrOtherField(
-        [value for value, label in CONTACT_ROLES],
+        ClientContact.ROLE_LABELS.keys(),
         label=_("Role"),
         max_length=80,
         required=False,
@@ -197,14 +189,14 @@ class ContactForm(StyledForm, forms.ModelForm):
         fields = ["name", "role", "email", "phone", "responsibilities"]
         labels = {
             "name": _("Name"),
-            "email": _("Email"),
+            "email": pgettext_lazy("client details", "Email"),
             "phone": _("Phone"),
         }
         widgets = {"phone": TelInput()}
 
     def __init__(self, *args, client, **kwargs):
         super().__init__(*args, **kwargs)
-        role_labels = dict(CONTACT_ROLES)
+        role_labels = ClientContact.ROLE_LABELS
         widget = self.fields["role"].widget
         widget.choices = [(value, role_labels.get(value, label)) for value, label in widget.choices]
         chosen = list(self.instance.sites.values_list("pk", flat=True)) if self.instance.pk else []

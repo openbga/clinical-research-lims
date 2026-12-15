@@ -45,6 +45,7 @@ msgid "Menu"
 msgstr "Menu"
 
 #: templates/layouts/document.html
+msgctxt "navigation"
 msgid "Primary"
 msgstr "Navigation principale"
 
@@ -614,11 +615,13 @@ msgid "Choose the listed files again or confirm you want to leave some out."
 msgstr "Sélectionnez à nouveau les fichiers de la liste ou confirmez que vous souhaitez en omettre certains."
 
 #: core/templatetags/ui.py
+msgctxt "attachment"
 msgid "Remove"
 msgstr "Retirer"
 
 #: core/templatetags/ui.py
 #, python-format
+msgctxt "attachment"
 msgid "Remove %(name)s"
 msgstr "Retirer %(name)s"
 
@@ -800,6 +803,11 @@ msgstr "Choisissez les colonnes à afficher et leur ordre. Les modifications s�
 #: templates/includes/grid_columns_dialog.html
 msgid "Reset columns"
 msgstr "Réinitialiser les colonnes"
+
+#: templates/django/forms/errors/list/ul.html templates/includes/grid_search.html
+msgctxt "field"
+msgid "Error:"
+msgstr "Erreur :"
 
 #: templates/includes/grid_search.html
 msgid "Search"

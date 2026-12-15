@@ -1,10 +1,15 @@
 """Client pages for staff: every staff role reads, the manager roles change."""
 
+import re
+
 import pytest
 from django.urls import reverse
+from django.utils import translation
+from django.utils.html import escape
 
 from clients.models import Client, ClientContact
 from core.models import AuditEvent
+from core.page_docs import document_for_route
 
 from .conftest import MANAGERS, READ_ONLY, READERS
 
@@ -426,3 +431,75 @@ class TestList:
         assert [c.name for c in unknown.context["page_obj"]][0] == "Alpha Clinic"
         assert signed_in.get(url, {"per_page": "9"}).status_code == 400
         assert signed_in.get(url, {"per_page": "50"}).context["page_obj"].paginator.per_page == 50
+
+
+@pytest.mark.parametrize(
+    ("code", "label"),
+    [
+        ("en", "Primary contact"),
+        ("es", "Contacto principal"),
+        ("de", "Hauptkontakt"),
+        ("fr", "Contact principal"),
+    ],
+)
+def test_contact_roles_match_the_form_in_staff_and_portal_views(
+    client, make_user, clinic, code, label
+):
+    actor = make_user("directory", "client_services")
+    client.force_login(actor)
+    add = reverse("clients:contact-create", args=[clinic.pk])
+    page = client.get(add, HTTP_ACCEPT_LANGUAGE=code)
+    assert re.search(rf'<option value="Primary contact"\s*>{label}</option>', page.content.decode())
+    custom = "Primary contact <Example>"
+    for name, role in [
+        ("Example One", {"role": "Primary contact"}),
+        ("Example Two", {"role": "__other__", "role_other": custom}),
+    ]:
+        response = client.post(
+            add, {"name": name, "phone": "555-0100", **role}, HTTP_ACCEPT_LANGUAGE=code
+        )
+        assert response.status_code == 302
+    staff = client.get(
+        reverse("clients:client-detail", args=[clinic.pk]), HTTP_ACCEPT_LANGUAGE=code
+    )
+    client.force_login(make_user("portal", client=clinic))
+    portal = client.get(reverse("portal:home"), HTTP_ACCEPT_LANGUAGE=code)
+    for value in (label, escape(custom)):
+        assert f'<span class="vr-muted small">{value}</span>' in staff.content.decode()
+        assert f"<td>{value}</td>" in portal.content.decode()
+    stored = {"Primary contact", custom}
+    assert set(clinic.contacts.values_list("role", flat=True)) == stored
+    events = AuditEvent.objects.filter(actor=actor, action="client_contact.added")
+    assert {event.after["role"] for event in events} == stored
+
+
+@pytest.mark.parametrize(
+    ("code", "label", "account_label"),
+    [("de", "E-Mail", "E-Mail-Adresse"), ("fr", "E-mail", "Courriel")],
+)
+def test_contact_email_matches_the_directory_guide_without_renaming_account_email(
+    client, make_user, clinic, pat, code, label, account_label
+):
+    from allauth.account.fields import EmailField
+
+    with translation.override(code):
+        assert EmailField().label == account_label
+        for route in ("clients:contact-create", "clients:client-list"):
+            doc = document_for_route(route)
+            assert any(
+                item["label"] == label for section in doc["sections"] for item in section["items"]
+            )
+    client.force_login(make_user("directory-email", "client_services"))
+    pages = urls(clinic, pat)
+
+    def html(path):
+        page = client.get(path, HTTP_ACCEPT_LANGUAGE=code)
+        assert page.status_code == 200
+        return page.content.decode()
+
+    assert f'for="id_email">{label}</label>' in html(pages["contact-create"])
+    assert f'data-vr-col="email" data-vr-col-label="{label}"' in html(pages["list"])
+    header = f'<th scope="col">{label}</th>'
+    assert header in html(pages["detail"])
+    client.force_login(make_user("portal-email", client=clinic))
+    assert header in html(reverse("portal:home"))

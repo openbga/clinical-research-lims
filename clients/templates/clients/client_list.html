@@ -7,19 +7,20 @@ active, placeholder). can_manage_clients comes from the workspace context proces
 {% endcomment %}
 {% block page_actions %}{% if can_manage_clients %}<a class="btn btn-primary" href="{% url 'clients:client-create' %}">{% icon name="plus-lg" %}{% translate "New organization" %}</a>{% endif %}{% endblock %}
 {% block content %}
+{% translate "Email" context "client details" as email_label %}
 {% if can_manage_clients %}{% url 'clients:client-create' as create_url %}{% endif %}
 {% panel title=_("Client organizations") table=True hidden_title=True heading_id="client-organizations-heading" %}
   {% grid_toolbar label=_("Filter client organizations") grid="clients.clients" invalid=filter_form.errors chips=active_filters sort=sort %}
   {% list_results items=page_obj noun=_("organizations") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path error_body=_("Correct the highlighted filter above. No organizations are hidden by an invalid filter.") no_results_title=_("No organizations match these filters") empty_title=_("No client organizations yet") empty_body=_("Add the organizations your laboratory serves, then their contacts and portal accounts.") action_url=create_url action_label=_("New organization") %}
   <div class="vr-table-wrap">
-    <table class="table table-hover vr-table" data-vr-grid="clients.clients" data-vr-grid-version="2" aria-labelledby="clients-heading">
+    <table class="table table-hover vr-table" data-vr-grid="clients.clients" data-vr-grid-version="2" aria-labelledby="client-organizations-heading">
       <thead>
         <tr>
           {% sort_header label=_("Organization") asc="name" desc="-name" col="name" locked=True %}
           {% sort_header label=_("Account code") asc="account_number" desc="-account_number" col="account_number" %}
           {% sort_header label=_("Type") asc="organization_type" desc="-organization_type" col="organization_type" priority="low" %}
           {% sort_header label=_("Status") asc="is_active" desc="-is_active" col="is_active" %}
-          {% sort_header label=_("Email") asc="email" desc="-email" col="email" %}
+          {% sort_header label=email_label asc="email" desc="-email" col="email" %}
           {% sort_header label=_("Phone") asc="phone" desc="-phone" col="phone" %}
           {% sort_header label=_("City") asc="city" desc="-city" col="city" %}
           {% sort_header label=_("Region") asc="region" desc="-region" col="region" %}

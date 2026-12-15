@@ -102,7 +102,7 @@ core/templatetags/navigation.py. Error pages (400/403/404) keep this shell for s
   {% preference "nav.collapsed" as nav_collapsed %}
   <div class="vr-shell{% if session_held %} vr-shell-bare{% elif nav_collapsed %} vr-nav-collapsed{% endif %}">
     {% block sidenav %}{% if not session_held %}
-    <nav class="vr-sidenav offcanvas-lg offcanvas-start" id="vr-nav" tabindex="-1" aria-label="{% translate 'Primary' %}">
+    <nav class="vr-sidenav offcanvas-lg offcanvas-start" id="vr-nav" tabindex="-1" aria-label="{% translate 'Primary' context 'navigation' %}">
       <div class="offcanvas-header d-lg-none">
         <p class="offcanvas-title h5 mb-0">OpenBGA Clinical Research LIMS</p>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#vr-nav" aria-label="{% translate 'Close navigation' %}"></button>

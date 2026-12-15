@@ -1,1 +1,7 @@
-{% comment %}Keeps Django's error_class ("errorlist", "errorlist nonfield") so Django admin styles errors; vr-field-errors styles them in the app.{% endcomment %}{% if errors %}<ul class="{{ error_class }}{% if errors.field_id %} vr-field-errors{% else %} mb-0 ps-3{% endif %}"{% if errors.field_id %} id="{{ errors.field_id }}_error"{% endif %}>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+{% load i18n %}{% comment %}Keep Django's error_class for admin, and the field ID for aria-describedby.{% endcomment %}
+{% if errors %}<ul class="{{ error_class }}{% if errors.field_id %} vr-field-errors{% else %} mb-0 ps-3{% endif %}"{% if errors.field_id %} id="{{ errors.field_id }}_error"{% endif %}>
+  {% for error in errors %}
+    {% if errors.field_id %}<li><span class="vr-error-label">{% translate "Error:" context "field" %} </span><span>{{ error }}</span></li>
+    {% else %}<li>{{ error }}</li>{% endif %}
+  {% endfor %}
+</ul>{% endif %}

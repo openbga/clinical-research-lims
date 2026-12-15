@@ -6,6 +6,7 @@ from datetime import timedelta
 from conftest import View
 from django.db.models.functions import Now
 from django.urls import reverse
+from helpers import sign_in
 from playwright.sync_api import Page, expect
 
 
@@ -29,6 +30,7 @@ def test_translated_controls_and_dialogs(page: Page, sign_in_as, view: View):
     if view.phone:
         page.set_viewport_size({**view.viewport, "width": 360})
         expect(page.locator("[data-vr-sort-state]")).to_contain_text("Sortiert nach")
+        expect(page.locator(".vr-sort-fallback")).to_be_hidden()
         filters = page.get_by_role("button", name="Filtern und sortieren")
         filters.click()
         sheet = page.get_by_role("dialog", name="Filtern und sortieren")
@@ -160,3 +162,41 @@ def test_translated_session_warning_keeps_dialog_input(page: Page, sign_in_as):
     expect(warning).to_be_hidden()
     expect(name).to_have_value("Example und Demo")
     assert not page.console_errors
+
+
+def test_phone_sort_and_validation_without_scripts(browser, live_server, demo):
+    context = browser.new_context(
+        base_url=live_server.url, java_script_enabled=False, viewport={"width": 360, "height": 844}
+    )
+    try:
+        page = context.new_page()
+        sign_in(page, "demo_client_services", demo.password)
+        for code, sort, error in [
+            ("en", "Sort by", "Error:"),
+            ("es", "Ordenar por", "Error:"),
+            ("de", "Sortieren nach", "Fehler:"),
+            ("fr", "Trier par", "Erreur :"),
+        ]:
+            page.set_extra_http_headers({"Accept-Language": code})
+            page.goto(reverse("clients:client-list", query={"sort": "name"}))
+            expect(page.locator("html")).to_have_attribute("lang", code)
+            heading = page.locator(".vr-sort-fallback")
+            expect(heading).to_have_role("heading")
+            expect(heading).to_be_visible()
+            assert heading.text_content() == sort
+            row = page.locator("thead:has(.vr-sort) tr")
+            assert row.evaluate("el => getComputedStyle(el, '::before').content") == "none"
+            first = row.get_by_role("link").first
+            expect(first).to_be_visible()
+            first.press("Enter")
+            expect(page).to_have_url(re.compile(r"[?&]sort=-name\b"))
+            page.goto(reverse("clients:client-create"))
+            page.locator(".vr-form-actions .btn-primary").click()
+            problem = page.locator("#id_name_error li")
+            expect(problem).to_be_visible()
+            assert problem.inner_text().startswith(error + " ")
+            assert problem.evaluate("el => getComputedStyle(el, '::before').content") == "none"
+            expect(page.locator("#id_name")).to_have_accessible_description(problem.inner_text())
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    finally:
+        context.close()
