@@ -1,0 +1,225 @@
+{
+  "title": "Archivo de transferencia",
+  "purpose": "Consulte los resultados exactos guardados para una transferencia y registre lo ocurrido con el archivo.",
+  "summary": "Compruebe un archivo para el patrocinador, registre su entrega, compare los acuses de recibo por fila y registre la respuesta final para todo el archivo.",
+  "tasks": [
+    {
+      "title": "Entregar un archivo preparado",
+      "steps": [
+        "Confirme el número de transferencia, el estudio y el patrocinador. Compruebe [[Resultados congelados]] y [[Especificación del archivo]].",
+        "Seleccione [[Descargar CSV]]. Compruebe el archivo guardado con la [[Suma de verificación SHA-256]] mediante su herramienta habitual de verificación de archivos.",
+        "Entregue la copia exacta por el canal acordado.",
+        "Seleccione [[Registrar entrega]] e introduzca la referencia de entrega."
+      ]
+    },
+    {
+      "title": "Comprobar un acuse y registrar la decisión",
+      "steps": [
+        "Compruebe que el número de transferencia coincida con el de la respuesta del patrocinador.",
+        "Para comprobar un CSV con respuestas por fila, seleccione [[Comparar acuse de recibo]].",
+        "Abra una comparación en [[Acuses de recibo]] para investigar las incidencias y registrar la revisión.",
+        "Mientras siga [[Pendiente de respuesta]], seleccione [[Registrar respuesta]] cuando el patrocinador confirme una decisión para todo el archivo."
+      ]
+    },
+    {
+      "title": "Hacer el seguimiento de una corrección o un rechazo",
+      "steps": [
+        "Consulte las acciones y los motivos en [[Historial]]. Abra el número de transferencia anterior de una fila para comparar las liberaciones.",
+        "Siga un enlace en [[Transferencias posteriores]] si hay un reemplazo preparado. Si no lo hay, vuelva al estudio para comprobar el siguiente archivo."
+      ]
+    },
+    {
+      "title": "Retirar un archivo aún sin enviar",
+      "steps": [
+        "Si aparece [[No enviar]], confirme que el archivo siga sin enviar. Avise a su supervisor si ya se entregó.",
+        "Seleccione [[Anular transferencia]] y explique por qué el archivo quedará sin enviar. Vuelva al estudio para comprobar las liberaciones vigentes."
+      ]
+    },
+    {
+      "title": "Documentar la entrega externa de un archivo bloqueado",
+      "steps": [
+        "Si aparece [[No enviar]] y tiene un justificante de una entrega anterior, conserve la referencia y avise a un supervisor.",
+        "El supervisor puede usar [[Registrar entrega anterior]] para indicar la fecha y hora reales de la entrega, la referencia y el motivo del retraso."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La descarga conserva el estado actual del archivo. La entrega se realiza fuera de la aplicación.",
+    "[[Descargar CSV archivado]] recupera el archivo tal como se preparó. Puede contener liberaciones anteriores.",
+    "[[Resultados históricos]] advierte que al menos una liberación guardada cambió o está retenida. El archivo original sigue disponible para comparar.",
+    "[[Registrar respuesta]] se aplica a todo el archivo. Si recibió respuestas distintas, aclárelas primero con el patrocinador.",
+    "La comparación comprueba las liberaciones entregadas en este archivo. Un acuse que cubra todas las liberaciones puede contener rechazos."
+  ],
+  "sections": [
+    {
+      "title": "Archivo de transferencia",
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias."
+      ],
+      "items": [
+        {
+          "label": "Número de transferencia, estudio, patrocinador y filas",
+          "description": "El encabezado identifica el archivo guardado, su estado actual, el destinatario y el número de filas de resultados."
+        },
+        {
+          "label": "Nombre del archivo",
+          "description": "El número de transferencia seguido de .csv."
+        },
+        {
+          "label": "Especificación",
+          "description": "La versión usada para preparar el archivo."
+        },
+        {
+          "label": "Preparado por",
+          "description": "La cuenta que preparó el archivo."
+        },
+        {
+          "label": "Suma de verificación SHA-256",
+          "description": "Corresponde a los bytes exactos del CSV en UTF-8, incluidos los encabezados, los campos entre comillas y los finales de línea. Si la suma de verificación no coincide, se rechaza la descarga."
+        },
+        {
+          "label": "Transferencias posteriores",
+          "description": "Cada enlace abre un archivo posterior sin anular que contiene un reenvío o una corrección con referencia directa a al menos una de estas filas. Compruebe su estado antes de proceder."
+        }
+      ]
+    },
+    {
+      "title": "Estados y acciones",
+      "items": [
+        {
+          "label": "Preparado",
+          "description": "El archivo está guardado para su entrega. Descargar CSV recupera el archivo. Registrar entrega abre el formulario para confirmar una entrega externa. Anular transferencia cierra un archivo que aún no se ha enviado y exige un motivo."
+        },
+        {
+          "label": "No enviar",
+          "description": "Una liberación dejó de ser apta. Se bloquean la descarga y el registro habitual de entrega. Si aún no se envió el archivo, deseche las copias descargadas y anúlelo antes de volver al estudio. Si ya se entregó, conserve la referencia y avise a su supervisor."
+        },
+        {
+          "label": "Pendiente de respuesta",
+          "description": "La entrega está registrada. Seleccione Registrar respuesta cuando el patrocinador confirme su decisión para todo el archivo."
+        },
+        {
+          "label": "Aceptado",
+          "description": "El patrocinador aceptó este archivo. Las correcciones posteriores se incluyen en otra transferencia."
+        },
+        {
+          "label": "Rechazado",
+          "description": "Consulte el motivo en Historial. Abra el estudio para comprobar las filas y los cambios necesarios antes de preparar un reemplazo. Una revisión aprobada más reciente tiene prioridad sobre un reenvío."
+        },
+        {
+          "label": "Descargar CSV archivado",
+          "description": "Recupera la copia guardada de un archivo entregado para compararla. La descarga queda registrada y conserva el estado. Si el estudio está bloqueado, puede descargar los archivos archivados que estén disponibles y consultar el historial de transferencias y comparaciones. El bloqueo impide añadir entregas, respuestas o comparaciones."
+        },
+        {
+          "label": "Resultados históricos",
+          "description": "Algunas filas ya no cumplen los requisitos de una nueva transferencia. Consulte el estudio vinculado para comprobar las liberaciones vigentes."
+        },
+        {
+          "label": "Anulado",
+          "description": "Este archivo sin enviar queda en el historial y ya no se puede descargar ni registrar como entregado. Deseche las copias y vuelva al estudio."
+        },
+        {
+          "label": "Registrar entrega anterior",
+          "description": "Un supervisor con acceso al estudio puede registrar la entrega externa anterior de un archivo preparado que ahora está bloqueado. La excepción requiere una confirmación expresa, la fecha y hora reales, una referencia y un motivo. Se aplica exclusivamente a entregas ya realizadas."
+        }
+      ]
+    },
+    {
+      "title": "Acuses de recibo",
+      "items": [
+        {
+          "label": "Comparar acuse de recibo",
+          "description": "Después de registrar una entrega, incluida una entrega anterior verificada, compare un CSV del patrocinador con los identificadores de liberación del archivo entregado. La opción sigue disponible después de registrar la respuesta final. La comparación conserva el archivo y la decisión registrados y no cambia qué liberaciones pueden reenviarse."
+        },
+        {
+          "label": "Acuses de recibo por revisar",
+          "description": "Mostrar comparaciones por revisar limita la tabla a los acuses con incidencias pendientes. Mostrar todas las comparaciones restablece el historial completo. Si la tabla está vacía, aún no se han hecho comparaciones o no queda ninguna en la vista seleccionada."
+        },
+        {
+          "label": "Comparación",
+          "description": "Seleccione el número ACK para consultar el resumen, las incidencias por fila y el historial de revisión. Cada archivo distinto aparece una vez. Se muestran 20 por página, del más reciente al más antiguo."
+        },
+        {
+          "label": "Estado",
+          "description": "Pendiente de revisión indica que hay liberaciones sin respuesta, repetidas, desconocidas o rechazadas. Revisada indica que se registró la resolución. Sin incidencias indica que cada liberación del archivo entregado recibió exactamente una respuesta de aceptación."
+        },
+        {
+          "label": "Cobertura",
+          "description": "Una por liberación indica que el CSV contiene una sola respuesta por cada liberación guardada y carece de identificadores adicionales. Comprobar filas indica que hay liberaciones sin respuesta, duplicadas o desconocidas. Compruebe si hubo rechazos en cualquiera de los dos casos."
+        },
+        {
+          "label": "Comparado por y Fecha de comparación",
+          "description": "La cuenta y la fecha y hora de la primera comparación de este archivo. Volver a cargar un archivo idéntico conserva ambos datos."
+        }
+      ]
+    },
+    {
+      "title": "Resultados congelados",
+      "paragraphs": [
+        "Estas filas reflejan el contenido del archivo al prepararlo y se conservan aunque cambie el registro de origen."
+      ],
+      "items": [
+        {
+          "label": "Muestra",
+          "description": "El código de barras abre la muestra de origen. Debajo se muestra su tipo."
+        },
+        {
+          "label": "Centro / participante",
+          "description": "El código del centro en el estudio y el identificador codificado del participante."
+        },
+        {
+          "label": "Visita / punto temporal",
+          "description": "El nombre de la visita y su punto temporal, si se especificó."
+        },
+        {
+          "label": "Toma de muestra (UTC)",
+          "description": "La fecha y hora de toma de muestra registradas para la visita, convertidas a UTC. Si se desconocen, la tabla muestra un guion y el CSV deja vacío el campo."
+        },
+        {
+          "label": "Prueba / resultado",
+          "description": "El código de prueba del patrocinador aparece sobre la medición numérica, la observación cualitativa en texto o el código de resultado de laboratorio guardados en este archivo. Las mediciones conservan sus unidades originales. En el CSV, la unidad queda vacía para las observaciones y los códigos. Importe los resultados como texto para conservar los espacios, los ceros iniciales de los códigos y los ceros decimales finales de las mediciones."
+        },
+        {
+          "label": "Liberación / revisión",
+          "description": "El identificador de liberación y el número de revisión aparecen sobre la versión del protocolo."
+        },
+        {
+          "label": "Entrega",
+          "description": "Nueva indica la primera entrega. Reenvío repite una liberación rechazada. Corrección envía un resultado revisado. El enlace abre el archivo anterior en la fila correspondiente. Debajo se muestran el identificador de liberación y la revisión anteriores. Un archivo anulado no cuenta como entrega."
+        },
+        {
+          "label": "Liberación modificada",
+          "description": "La liberación guardada dejó de estar vigente. Puede consultar el valor original para comparar. Los valores que siguen pendientes de revisión quedan fuera. El aviso puede seguir en un archivo anterior aunque ya se haya entregado una corrección."
+        }
+      ]
+    },
+    {
+      "title": "Especificación del archivo",
+      "items": [
+        {
+          "label": "Versión, Guardado por y Fecha de guardado",
+          "description": "El número de versión, la cuenta y la fecha y hora de guardado de la especificación."
+        },
+        {
+          "label": "Motivo",
+          "description": "La razón por la que el responsable de datos o el supervisor guardó la versión."
+        },
+        {
+          "label": "Códigos de prueba del patrocinador",
+          "description": "Cada código de prueba local publicado se vincula con un código del patrocinador. Cada código local tiene un solo código del patrocinador por estudio en todas las versiones del protocolo. Si una enmienda requiere otro código del patrocinador, defina otro código local en esa enmienda."
+        },
+        {
+          "label": "Encabezados de las columnas del CSV",
+          "description": "El campo de origen y el encabezado guardado para cada columna, en el orden del archivo. Los archivos anteriores conservan los encabezados de su especificación. El CSV en UTF-8 separa los campos con comas y pone los valores entre comillas. Importe los identificadores y resultados como texto para conservar los espacios y los ceros iniciales y finales."
+        }
+      ]
+    },
+    {
+      "title": "Historial",
+      "paragraphs": [
+        "Consulte la cuenta y la fecha y hora de la preparación y de cada acción posterior. La entrega y la respuesta del patrocinador incluyen sus referencias externas. El rechazo y la anulación incluyen el motivo.",
+        "Entrega anterior registrada identifica una entrega externa documentada por un supervisor. El historial muestra cuándo se registró y, junto a Entrega, la fecha y hora que constan en el registro externo."
+      ]
+    }
+  ]
+}

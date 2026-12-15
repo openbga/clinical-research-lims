@@ -1,0 +1,74 @@
+{
+  "title": "Registrar respuesta",
+  "purpose": "Guarde la decisión del patrocinador sobre un archivo entregado.",
+  "summary": "Registre una aceptación o un rechazo de todo el archivo. Antes de guardar, compruebe que el estudio, el patrocinador y el número de transferencia coincidan con los de la respuesta.",
+  "tasks": [
+    {
+      "title": "Registrar la aceptación",
+      "steps": [
+        "Seleccione [[Aceptado]] en [[Decisión del patrocinador]].",
+        "Introduzca la referencia del patrocinador en [[Referencia de respuesta]].",
+        "Seleccione [[Registrar respuesta]]."
+      ]
+    },
+    {
+      "title": "Registrar el rechazo",
+      "steps": [
+        "Seleccione [[Rechazado]] en [[Decisión del patrocinador]].",
+        "Introduzca la [[Referencia de respuesta]] y resuma el problema en [[Motivo]].",
+        "Seleccione [[Registrar respuesta]]. Vuelva al estudio para comprobar los resultados y la correspondencia de códigos antes de preparar un reemplazo."
+      ]
+    },
+    {
+      "title": "Aclarar una respuesta con decisiones distintas",
+      "steps": [
+        "Seleccione [[Cancelar]] y aclare la decisión con el patrocinador.",
+        "Vuelva cuando tenga una sola decisión para todo el archivo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo puede registrar una decisión para un archivo entregado que esté pendiente de respuesta. La decisión guardada es definitiva.",
+    "Un rechazo vuelve a dejar disponibles las liberaciones aptas. El reemplazo se prepara y se envía por separado.",
+    "Omita los nombres, los códigos de participantes y los resultados de las pruebas en la referencia y el motivo.",
+    "La comparación de acuses no registra la decisión final. Al guardar la respuesta, las comparaciones pendientes siguen en la cola de revisión."
+  ],
+  "sections": [
+    {
+      "title": "Antes de guardar",
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias.",
+        "Compruebe el nombre del archivo, el código del estudio y el patrocinador que muestra el formulario. Para registrar una decisión, la entrega debe estar registrada y pendiente de respuesta. Solo se admite una decisión para todo el archivo.",
+        "Las aceptaciones o los rechazos por fila se comparan por separado de la decisión final. El registro de la decisión conserva las incidencias y revisiones de todos los acuses."
+      ]
+    },
+    {
+      "title": "Respuesta del patrocinador",
+      "items": [
+        {
+          "label": "Decisión del patrocinador",
+          "description": "Obligatoria. Aceptado cierra la entrega. Rechazado conserva el archivo original y permite preparar un reemplazo con las liberaciones vigentes y aptas. Las correcciones aprobadas tienen prioridad sobre los valores anteriores."
+        },
+        {
+          "label": "Referencia de respuesta",
+          "description": "Obligatoria. Use el código de referencia del patrocinador, de hasta 120 caracteres. Omita los nombres y los datos de los participantes."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio para un rechazo y opcional para una aceptación. Use hasta 500 caracteres. Omita los nombres, los códigos de participantes y los valores de los resultados."
+        },
+        {
+          "label": "Registrar respuesta",
+          "description": "Guarda la decisión, la cuenta y la fecha y hora en el Historial. Si alguien ya registró una respuesta, consulte el estado actual de la transferencia. Se conserva el archivo original. El estudio debe estar abierto para registrar la respuesta."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la transferencia sin guardar una respuesta."
+        }
+      ],
+      "paragraphs": [
+        "Si el bloqueo impide guardar y usted conserva el acceso, podrá consultar el texto que envió. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

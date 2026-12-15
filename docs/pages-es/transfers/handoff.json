@@ -1,0 +1,57 @@
+{
+  "title": "Registrar entrega",
+  "purpose": "Confirme la entrega externa de un archivo preparado para el patrocinador.",
+  "summary": "Registre la referencia en cuanto entregue este mismo archivo al patrocinador por el canal acordado. El formulario solo registra la entrega.",
+  "tasks": [
+    {
+      "title": "Confirmar la entrega",
+      "steps": [
+        "Compruebe que el nombre del archivo, el estudio y el patrocinador que figuran sobre el formulario coincidan con los del registro de entrega.",
+        "Introduzca el código en [[Referencia de entrega]].",
+        "Seleccione [[Registrar entrega]]. La transferencia pasará a Pendiente de respuesta."
+      ]
+    },
+    {
+      "title": "Dejar la entrega sin confirmar",
+      "steps": [
+        "Seleccione [[Cancelar]] si el archivo no corresponde a la entrega o aún no lo ha entregado.",
+        "Compruebe el estado y la suma de verificación del archivo en la página de la transferencia antes de proceder."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use solo un código de entrega. Omita los nombres y los datos de los participantes en la referencia.",
+    "Al guardar se comprueban de nuevo las liberaciones. Una liberación retenida o sustituida impide registrar la entrega. Si ya entregó el archivo, conserve la referencia y avise a su supervisor.",
+    "Una vez registrada la entrega, puede registrar la respuesta del patrocinador. Un archivo entregado ya no se puede anular."
+  ],
+  "sections": [
+    {
+      "title": "Antes de confirmar",
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias.",
+        "Compruebe que el nombre del archivo, el código del estudio y el patrocinador coincidan con los de la entrega externa. El archivo debe seguir en estado Preparado y todas sus liberaciones deben seguir siendo aptas.",
+        "Si el archivo está bloqueado y ya se entregó, conserve la referencia. Un supervisor puede seleccionar Registrar entrega anterior en el archivo bloqueado e indicar la fecha y hora reales y el motivo."
+      ]
+    },
+    {
+      "title": "Registro de entrega",
+      "items": [
+        {
+          "label": "Referencia de entrega",
+          "description": "Obligatoria. Introduzca el código de entrega externa, de hasta 120 caracteres. Omita los nombres y los datos de los participantes."
+        },
+        {
+          "label": "Registrar entrega",
+          "description": "Guarda la referencia, la cuenta y la fecha y hora del registro en el historial. La transferencia pasa a Pendiente de respuesta y se puede preparar otro archivo. Se rechaza el registro si la preparación ya no está vigente o la entrega ya consta. El estudio debe estar abierto para registrar la entrega."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la transferencia sin registrar la entrega."
+        }
+      ],
+      "paragraphs": [
+        "Si el bloqueo impide guardar y usted conserva el acceso, podrá consultar el texto que envió. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}
