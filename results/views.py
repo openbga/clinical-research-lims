@@ -7,6 +7,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods, require_safe
 
@@ -50,8 +52,8 @@ def result_list(request):
         search_fields=("barcode", "visit__participant__study__code", "requirement__test_code"),
         filter_fields={"state": "result_state", "study": "visit__participant__study"},
         template="results/worklist.html",
-        title="Results",
-        placeholder="Barcode, study code or test code",
+        title=_("Results"),
+        placeholder=_("Barcode, study code or test code"),
         inline=("state", "study"),
         extra={
             "can_enter": bool(effective_roles(actor).intersection(ENTRY_ROLES))
@@ -71,10 +73,10 @@ def _record(request, pk):
     latest = revisions[-1] if revisions else None
     roles = effective_roles(actor)
     entry_label = {
-        State.NEW: "Record result",
-        State.RELEASED: "Amend result",
-        State.RETURNED: "Correct result",
-        State.HOLD: "Update held result",
+        State.NEW: _("Record result"),
+        State.RELEASED: _("Amend result"),
+        State.RETURNED: _("Correct result"),
+        State.HOLD: _("Update held result"),
     }.get(specimen.result_state)
     return {
         "specimen": specimen,
@@ -97,7 +99,7 @@ def _record(request, pk):
 def result_detail(request, pk):
     context = _record(request, pk)
     specimen = context["specimen"]
-    context["page_title"] = f"Result for {specimen.barcode}"
+    context["page_title"] = _("Result for %(barcode)s") % {"barcode": specimen.barcode}
     access.note(request, AccessKind.RECORD, target=context["latest"] or specimen)
     if context["latest"]:
         access.note(request, AccessKind.HISTORY, target=specimen)
@@ -118,36 +120,36 @@ def result_action(request, pk, *, review=False):
             if not context["can_review"] or context["is_entrant"]:
                 raise PermissionDenied
             available = specimen.result_state == State.REVIEW
-            title = "Review result"
+            title = _("Review result")
             form = ReviewForm(data, initial={"expected_revision": latest.revision if latest else 0})
-            submit_label = "Record decision"
+            submit_label = _("Record decision")
         else:
             if not context["can_enter"]:
                 raise PermissionDenied
             available = bool(context["entry_label"])
-            title = context["entry_label"] or "Record result"
+            title = context["entry_label"] or _("Record result")
             form = EntryForm(data, specimen=specimen, latest=latest)
-            submit_label = "Save revision" if latest else "Save result"
+            submit_label = _("Save revision") if latest else _("Save result")
         if context["locked"]:
             return locked_form(request, form, context["detail_url"], target=latest or specimen)
     if not available:
-        messages.warning(request, "Check the current status before continuing.")
+        messages.warning(request, _("Check the current status before continuing."))
         return redirect(context["detail_url"])
     if posted and form.is_valid():
         try:
             if review:
                 decision = review_result(actor=request.user, specimen_id=pk, **form.cleaned_data)
                 message = (
-                    "Result released."
+                    _("Result released.")
                     if decision.decision == Decision.RELEASE
-                    else "Result returned for correction."
+                    else _("Result returned for correction.")
                 )
             else:
                 entry = submit_result(actor=request.user, specimen_id=pk, **form.cleaned_data)
                 message = (
-                    "Result on QC hold."
+                    _("Result on QC hold.")
                     if entry.qc == Quality.HOLD
-                    else "Result saved for independent review."
+                    else _("Result saved for independent review.")
                 )
         except StudyLocked:
             return locked_form(request, form, context["detail_url"], target=latest or specimen)
@@ -202,7 +204,7 @@ def result_import(request):
                 request.FILES if posted else None,
                 studies=entry_studies(actor),
             )
-            context = {"page_title": "Import results", "form": form}
+            context = {"page_title": _("Import results"), "form": form}
             if posted and form.is_valid():
                 study = form.cleaned_data["study"]
                 try:
@@ -225,10 +227,15 @@ def result_import(request):
     try:
         count = confirm_import(actor=actor, token=request.POST["preview"])
     except ValidationError as exc:
-        messages.error(request, f"No results imported. {exc.messages[0]}")
+        messages.error(request, _("No results imported. %(error)s") % {"error": exc.messages[0]})
         return redirect("result-import")
-    noun = "result" if count == 1 else "results"
     messages.success(
-        request, f"Imported {count} {noun}. Each passed result needs independent review."
+        request,
+        ngettext(
+            "Imported %(count)s result. Each passed result needs independent review.",
+            "Imported %(count)s results. Each passed result needs independent review.",
+            count,
+        )
+        % {"count": count},
     )
     return redirect("result-list")

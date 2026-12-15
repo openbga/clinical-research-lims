@@ -1,0 +1,57 @@
+{
+  "title": "Revisar resultado",
+  "purpose": "Libere para transferencia una revisión verificada de forma independiente o devuélvala con un motivo.",
+  "summary": "Compruebe la versión del resultado que aparece en pantalla. Su decisión se aplica solo a esa revisión y queda registrada en el historial del resultado.",
+  "tasks": [
+    {
+      "title": "Liberar una revisión",
+      "steps": [
+        "Compruebe el código de barras, el código de prueba, el estudio y la visita.",
+        "Compruebe el [[Formato del resultado]] y compare el [[Valor registrado]] con su fuente. Si es una modificación, compruebe también la [[Liberación anterior]].",
+        "Elija [[Liberar]] en [[Decisión]] y seleccione [[Registrar decisión]]."
+      ]
+    },
+    {
+      "title": "Solicitar una corrección",
+      "steps": [
+        "Elija [[Devolver para corregir]] en [[Decisión]].",
+        "Explique qué debe corregirse en [[Motivo]].",
+        "Seleccione [[Registrar decisión]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si registró alguna revisión de este resultado, otro revisor debe tomar la decisión.",
+    "Al devolver un valor, la observación se conserva. El próximo registro debe incluir un motivo y volver a pasar por revisión.",
+    "Al liberar una observación, esta puede incluirse en una nueva transferencia. El archivo aún debe enviarse al patrocinador."
+  ],
+  "sections": [
+    {
+      "title": "Revisión independiente",
+      "paragraphs": [
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo. Seleccione Cancelar y, si se le pide, Descartar cambios para salir sin guardar.",
+        "Solo se pueden tomar decisiones en estudios abiertos. Si un estudio está bloqueado, las decisiones anteriores se pueden consultar en el historial del resultado.",
+        "Los revisores y los supervisores del laboratorio asignados al estudio pueden revisar resultados. Los administradores pueden hacerlo en todos los estudios. Quienes registraron alguna revisión del resultado de la muestra quedan excluidos. Solo se puede revisar el último registro que haya superado el control de calidad y esté pendiente de decisión.",
+        "El código de barras, el código de prueba, el estudio, la versión del protocolo, la visita y el tipo de muestra identifican el registro. Compruebe la revisión, el estado del control de calidad, el autor y el motivo del registro, si lo hay. En caso de modificación, Liberación anterior muestra la liberación más reciente antes de la actual y su número de revisión."
+      ],
+      "items": [
+        {
+          "label": "Formato del resultado y Valor registrado",
+          "description": "Compare el número con la precisión registrada y la unidad, el texto cualitativo o el código exacto, incluidos los ceros iniciales. El formato se ajusta al protocolo original de la visita. Solo los resultados numéricos tienen unidad."
+        },
+        {
+          "label": "Decisión",
+          "description": "Obligatoria. Liberar acepta la revisión para transferencia. Devolver para corregir registra una solicitud de nueva revisión. Ambas decisiones conservan el valor original."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio para una devolución y opcional para una liberación. Hasta 500 caracteres. Omita los identificadores personales. El motivo de una devolución aparece encima del resultado y en el historial."
+        },
+        {
+          "label": "Registrar decisión",
+          "description": "Registra su decisión, el motivo, su cuenta y la hora. Si otro revisor ya decidió o la revisión cambió, no se guarda otra decisión. Vuelva a abrir el resultado para comprobar la última revisión. Cancelar vuelve sin registrar una decisión."
+        }
+      ]
+    }
+  ]
+}

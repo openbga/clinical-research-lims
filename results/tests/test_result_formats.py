@@ -233,6 +233,70 @@ def test_import_view_confirms_a_mixed_file_and_preserves_the_signed_values(mixed
     assert len({event.after["csv_batch"] for event in events}) == 1
 
 
+@pytest.mark.parametrize(
+    ("language", "row_error", "success"),
+    [
+        (
+            "es",
+            "Línea 3. Introduzca un código permitido exactamente como figura en la lista "
+            "de la prueba.",
+            "Se importó 1 resultado. Cada resultado aprobado requiere una revisión independiente.",
+        ),
+        (
+            "de",
+            "Zeile 3. Geben Sie einen zulässigen Code genau so ein, wie er für diesen Test "
+            "in der Liste steht.",
+            "1 Ergebnis wurde importiert. Jedes Ergebnis mit bestandener Qualitätskontrolle "
+            "muss unabhängig geprüft werden.",
+        ),
+        (
+            "fr",
+            "Ligne 3. Saisissez un code autorisé exactement tel qu’il figure dans la liste "
+            "de cette analyse.",
+            "1 résultat importé. Chaque résultat conforme nécessite une vérification indépendante.",
+        ),
+    ],
+)
+def test_import_localizes_nested_errors_and_confirms_across_languages(
+    mixed, client, settings, language, row_error, success
+):
+    client.force_login(mixed.analyst)
+    url = reverse("result-import")
+    assert client.get(reverse("result-template")).content == csv_entry.HEADER
+
+    preview = client.post(
+        url,
+        {
+            "study": mixed.study.pk,
+            "file": SimpleUploadedFile("single.csv", b"\r\n".join(MIXED.split(b"\r\n")[:2])),
+        },
+    )
+    token = preview.context["form"]["preview"].value()
+    study_id, rows, targets = csv_entry.read_preview(mixed.analyst, token)
+    assert study_id == mixed.study.pk
+    assert targets[0].requirement_id == mixed.specimen.requirement_id
+    assert rows == [csv_entry.Row("EX-123", "MX1", "AU", "-0.0200", "pass", "")]
+
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
+    invalid = SimpleUploadedFile("mixed.csv", MIXED.replace(b"MX1,,007", b"MX1,,7"))
+    response = client.post(url, {"study": mixed.study.pk, "file": invalid})
+    assert response.context["form"]["file"].errors == [row_error]
+    assert not Result.objects.exists()
+    assert client.get(reverse("result-template")).content == csv_entry.HEADER
+
+    client.force_login(mixed.supervisor)
+    assert client.post(url, {"preview": token}).status_code == 403
+    assert not Result.objects.exists()
+    client.force_login(mixed.analyst)
+    response = client.post(url, {"preview": token}, follow=True)
+    assert response.status_code == 200
+    assert success in response.content.decode()
+    result = Result.objects.get()
+    assert (result.value, result.display_value, result.qc) == ("-0.0200", "-0.0200 AU", "pass")
+    assert result.specimen.requirement == mixed.specimen.requirement
+    assert result.specimen.requirement.plan.protocol.number == 1
+
+
 def test_coded_choice_is_fixed_and_only_authorized_staff_see_observations(mixed, client):
     entry = reverse("result-entry", args=[mixed.coded.pk])
     detail = reverse("result-detail", args=[mixed.text.pk])

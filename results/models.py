@@ -3,6 +3,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import pgettext, pgettext_lazy
 
 from studies.models import validate_code
 from studies.validators import validate_export_text
@@ -13,13 +14,13 @@ MAX_QUALITATIVE = 100
 
 
 class Quality(models.TextChoices):
-    PASS = "pass", "Passed"
-    HOLD = "hold", "On hold"
+    PASS = "pass", pgettext_lazy("result QC disposition", "Passed")
+    HOLD = "hold", pgettext_lazy("result QC disposition", "On hold")
 
 
 class Decision(models.TextChoices):
-    RELEASE = "release", "Release"
-    RETURN = "return", "Return for correction"
+    RELEASE = "release", pgettext_lazy("result review decision", "Release")
+    RETURN = "return", pgettext_lazy("result review decision", "Return for correction")
 
 
 class Result(models.Model):
@@ -90,8 +91,11 @@ class Result(models.Model):
 
     @property
     def history_title(self):
-        qc = self.get_qc_display().lower()
-        return f"Revision {self.revision} · {self.display_value} · QC {qc}"
+        return pgettext("result history", "Revision %(revision)s · %(value)s · QC %(qc)s") % {
+            "revision": self.revision,
+            "value": self.display_value,
+            "qc": self.get_qc_display().lower(),
+        }
 
     @property
     def released_at(self):

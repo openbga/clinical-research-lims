@@ -1,0 +1,77 @@
+{
+  "title": "Registrar resultado",
+  "purpose": "Registre una observación o revise un resultado retenido, devuelto o liberado.",
+  "summary": "Introduzca un número, una observación breve o un código y elija el estado del control de calidad. Un registro posterior añade una revisión y conserva todos los valores anteriores.",
+  "tasks": [
+    {
+      "title": "Registrar un resultado para revisión",
+      "steps": [
+        "Compruebe el código de barras, el estudio, la visita y el código de prueba.",
+        "Compruebe el [[Formato del resultado]] y, a continuación, introduzca o elija el [[Valor del resultado]] que figura en su fuente.",
+        "Elija [[Aprobado]] en [[Control de calidad]] y seleccione [[Guardar resultado]]."
+      ]
+    },
+    {
+      "title": "Retener un resultado",
+      "steps": [
+        "Introduzca el [[Valor del resultado]] y elija [[En espera]] en [[Control de calidad]].",
+        "Explique la retención en [[Motivo]].",
+        "Seleccione [[Guardar resultado]] si es el primer registro o [[Guardar revisión]] si es un registro posterior."
+      ]
+    },
+    {
+      "title": "Revisar un valor anterior",
+      "steps": [
+        "Compruebe el [[Valor registrado]] y el motivo de su devolución, si corresponde.",
+        "Introduzca el [[Valor del resultado]] y vuelva a indicar el estado en [[Control de calidad]].",
+        "Explique el cambio en [[Motivo]] y seleccione [[Guardar revisión]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una retención por control de calidad impide la revisión y las nuevas transferencias hasta que una nueva revisión supere el control de calidad y la revisión independiente.",
+    "Si guarda una revisión de un resultado liberado, se pausan las nuevas transferencias de ese resultado. Otra persona debe liberar la revisión que lo sustituye.",
+    "El protocolo de la visita fija la prueba, el formato y la unidad o lista de códigos si corresponde. Si parece haber un error, cancele y compruebe la muestra."
+  ],
+  "sections": [
+    {
+      "title": "Registro y revisión",
+      "paragraphs": [
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo. Seleccione Cancelar y, si se le pide, Descartar cambios para salir sin guardar.",
+        "El bloqueo de un estudio impide nuevos registros y modificaciones. Si se necesita una corrección, póngase en contacto con un supervisor.",
+        "Los analistas y los supervisores del laboratorio asignados pueden registrar resultados. Los administradores pueden hacerlo en todos los estudios. Registrar resultado inicia la primera observación. Actualizar resultado retenido, Corregir resultado y Modificar resultado añaden una revisión después de una retención, devolución o liberación, respectivamente. El registro no está disponible mientras haya una revisión pendiente.",
+        "El código de barras y el código de prueba identifican la observación. Compruebe el estudio, la versión del protocolo, la visita, el tipo de muestra y el formato. Una revisión muestra el último número de revisión, el valor registrado, la unidad si corresponde, el estado del control de calidad, el autor y cualquier motivo de registro o revisión."
+      ],
+      "items": [
+        {
+          "label": "Valor del resultado",
+          "description": "Obligatorio en todos los formatos. Registre una observación real. Separe las tareas pendientes de las decisiones de control de calidad. Omita los datos identificativos y las asignaciones de tratamiento."
+        },
+        {
+          "label": "Numérico",
+          "description": "Introduzca hasta 12 dígitos antes y 12 después del punto decimal. Use un signo menos delante de los números negativos y un cero inicial en las fracciones menores que uno. Se conservan los ceros finales. No se admiten letras, comas ni exponentes. La unidad es fija."
+        },
+        {
+          "label": "Cualitativo",
+          "description": "Use una sola línea de 1 a 100 caracteres. No empiece con =, +, - ni @. No se admiten caracteres de control ni observaciones vacías. Se recortan los espacios de los extremos. Se conservan los espacios internos y las mayúsculas y minúsculas."
+        },
+        {
+          "label": "Codificado",
+          "description": "Elija un código de la lista publicada de la visita. El laboratorio envía al patrocinador el código exacto, incluidas las mayúsculas, minúsculas y los ceros iniciales. Solo los resultados numéricos tienen unidad."
+        },
+        {
+          "label": "Control de calidad",
+          "description": "Obligatorio para cada revisión. Aprobado envía el registro a revisión independiente. En espera registra el valor y bloquea la revisión hasta que una revisión posterior supere el control. El laboratorio toma esta decisión."
+        },
+        {
+          "label": "Motivo",
+          "description": "Hasta 500 caracteres. Obligatorio en toda retención y en cada revisión después del primer registro. Opcional para un primer registro aprobado. Omita los identificadores personales. El motivo queda visible en el historial."
+        },
+        {
+          "label": "Guardar resultado o Guardar revisión",
+          "description": "Guarda el registro junto con su cuenta y la hora. Una modificación debe cambiar el valor, la precisión numérica o el estado del control de calidad. Si se guardó primero otro registro, vuelva a abrir la ficha y compare la última revisión antes de registrar la suya. Cancelar conserva la ficha sin cambios."
+        }
+      ]
+    }
+  ]
+}

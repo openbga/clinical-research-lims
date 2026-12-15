@@ -1,0 +1,93 @@
+{
+  "title": "Ergebnisse importieren",
+  "purpose": "Erfassen Sie die ersten Ergebnisse für Proben einer einzigen Studie aus einer CSV-Datei.",
+  "summary": "Wählen Sie eine offene zugewiesene Studie. Prüfen Sie jede Zeile der CSV-Datei mit bis zu 100 neuen Ergebnissen. Jeder Fehler stoppt den Import. Bestandene Ergebnisse werden unabhängig geprüft.",
+  "tasks": [
+    {
+      "title": "Datei vorbereiten",
+      "steps": [
+        "Wählen Sie [[CSV-Vorlage herunterladen]] und behalten Sie die ursprüngliche Reihenfolge der Kopfzeile bei.",
+        "Fügen Sie je Probe ohne Ergebnis eine Zeile hinzu. Kopieren Sie Barcode und Testcode unverändert. Geben Sie die Einheit nur bei Zahlen an.",
+        "Geben Sie den Wert ein und setzen Sie qc auf pass oder hold. Begründen Sie jede Sperre.",
+        "Speichern Sie die CSV-Datei in UTF-8. Lassen Sie identifizierende Angaben in allen Spalten weg."
+      ]
+    },
+    {
+      "title": "Ergebnisse prüfen und speichern",
+      "steps": [
+        "Wählen Sie eine [[Studie]] aus. Wählen Sie die [[CSV-Datei]] aus oder ziehen Sie sie in den Uploadbereich.",
+        "Wählen Sie [[Ergebnisvorschau öffnen]]. Vergleichen Sie Studie, Anzahl der Ergebnisse und Anzahl der gesperrten Ergebnisse mit Ihrer Quelle.",
+        "Prüfen Sie Format, Wert, gegebenenfalls Einheit, Qualitätsbewertung und Grund. Wählen Sie innerhalb von 15 Minuten [[Import bestätigen]]."
+      ]
+    },
+    {
+      "title": "Fehler beheben",
+      "steps": [
+        "Suchen Sie die betroffenen Zeilen anhand der Zeilennummern. Das erste Ergebnis steht in Zeile 2.",
+        "Prüfen Sie die Probe unter Ergebnisse. Wenn bereits ein Ergebnis vorliegt, öffnen Sie den Datensatz zur Korrektur.",
+        "Korrigieren Sie die Datei, wählen Sie sie erneut aus und wählen Sie [[Ergebnisvorschau öffnen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Zugewiesene Analysten und die Laboraufsicht können Ergebnisse importieren. Die Administration kann dies in jeder offenen Studie.",
+    "Brechen Sie die Vorschau ab, um eine andere Datei auszuwählen. Die Anwendung speichert weder einen Entwurf noch die hochgeladene Datei.",
+    "Eine Datei kann numerische, qualitative und kodierte Ersterfassungen enthalten. Eine Sperre verhindert die Prüfung, bis eine neue Revision die Qualitätskontrolle besteht."
+  ],
+  "sections": [
+    {
+      "title": "Dateianforderungen",
+      "paragraphs": [
+        "Verwenden Sie eine .csv-Datei mit höchstens 128 KiB und 1 bis 100 Ergebnissen. Trennen Sie die Felder durch Kommas. Setzen Sie Felder mit Kommas in Anführungszeichen und verdoppeln Sie darin vorkommende Anführungszeichen. Platzieren Sie jedes Ergebnis mit allen sechs Feldern auf einer Zeile, auch wenn der Grund fehlt.",
+        "Ein numerisches Beispiel ist EX-123,MX1,AU,5.060,pass, mit einem abschließenden Komma für den leeren Grund. Ein kodiertes Beispiel ist EX-456,MX1,,007,pass, mit leerer Einheit. Lassen Sie identifizierende Angaben und Behandlungszuweisungen in allen Feldern weg."
+      ],
+      "items": [
+        {
+          "label": "barcode",
+          "description": "Eine eindeutige Probe ohne Ergebnis in der ausgewählten Studie. Die Probe muss eingegangen und gemäß einer Protokollanforderung angenommen worden sein. Es dürfen keine offenen Abweichungen vorliegen."
+        },
+        {
+          "label": "test_code",
+          "description": "Übernehmen Sie den Testcode aus der Protokollanforderung dieser Probe einschließlich Groß- und Kleinschreibung exakt."
+        },
+        {
+          "label": "unit",
+          "description": "Übernehmen Sie bei numerischen Ergebnissen die Protokolleinheit exakt. Lassen Sie das Feld bei qualitativen und kodierten Ergebnissen leer. Behalten Sie beide Kommas bei."
+        },
+        {
+          "label": "value",
+          "description": "Die ursprüngliche Anforderung der Probe legt das Format fest. Ein Ergebnis ist erforderlich. Verwenden Sie für ausstehende Arbeiten keinen Platzhalter."
+        },
+        {
+          "label": "Numerisch",
+          "description": "Verwenden Sie einen Dezimalpunkt mit bis zu 12 Stellen auf beiden Seiten. Geben Sie eine führende Null für Brüche und ein Minuszeichen für negative Werte ein. Nachgestellte Dezimalnullen bleiben erhalten. Die Vorschau zeigt die Zahl so, wie sie erfasst wird."
+        },
+        {
+          "label": "Qualitativ",
+          "description": "Geben Sie 1 bis 100 Zeichen in einer Zeile ein, ohne Steuerzeichen und ohne =, +, - oder @ am Anfang. Leere Beobachtungen sind unzulässig. Leerzeichen am Anfang und Ende werden entfernt."
+        },
+        {
+          "label": "Kodiert",
+          "description": "Übernehmen Sie einen zulässigen Code einschließlich Groß- und Kleinschreibung und führender Nullen exakt. Behandeln Sie das Feld in einer Tabellenkalkulation als Text."
+        },
+        {
+          "label": "qc",
+          "description": "Geben Sie pass für ein prüfbereites Ergebnis oder hold zum Sperren der Prüfung ein. Verwenden Sie Kleinbuchstaben."
+        },
+        {
+          "label": "reason",
+          "description": "Bei einer Sperre erforderlich, bei bestandenem Ergebnis optional. Verwenden Sie bis zu 500 Zeichen und lassen Sie alle personenbezogenen Kennungen weg."
+        }
+      ]
+    },
+    {
+      "title": "Vorschau und Bestätigung",
+      "paragraphs": [
+        "Studie zeigt nur offene Studien, für die Sie Zugriff haben. Eine Sperre verhindert Vorschau und Bestätigung, auch wenn Sie die Bestätigung schon vor der Sperre begonnen haben.",
+        "Die Vorschau prüft jede Zeile, ohne Ergebnisse zu speichern. Die Spalte Test zeigt Testcode und Ergebnisformat. Ein nicht verfügbarer Barcode kann auf eine andere Studie, eine Abweichung oder ein bereits vorhandenes Ergebnis hinweisen. Wählen Sie im Uploadformular Abbrechen, um zu Ergebnisse zurückzukehren.",
+        "Import bestätigen prüft Ihren Zugriff und jede Probe erneut. Wenn sich etwas geändert hat, öffnen Sie die Vorschau einer korrigierten Datei. Bei erfolgreichem Import werden Werte und Qualitätsbewertungen gemeinsam mit Ihrem Konto und dem Erfassungszeitpunkt gespeichert. Jeder Audit-Eintrag enthält eine gemeinsame Batch-Referenz und die ursprüngliche Zeilennummer.",
+        "Öffnen Sie unter Ergebnisse einen Barcode, um den gespeicherten Eintrag zu prüfen. Eine andere Person muss jedes bestandene Ergebnis freigeben, bevor es in einen Sponsortransfer aufgenommen werden kann."
+      ]
+    }
+  ]
+}

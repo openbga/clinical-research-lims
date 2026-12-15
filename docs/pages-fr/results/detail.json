@@ -1,0 +1,80 @@
+{
+  "title": "Résultat",
+  "purpose": "Consultez l’observation actuelle d’un échantillon et les décisions prises pour chaque révision.",
+  "summary": "Vérifiez l’analyse et la visite, puis consultez le dernier résultat ou lancez l’action suivante. L’historique conserve chaque saisie et chaque vérification dans l’ordre.",
+  "tasks": [
+    {
+      "title": "Saisir le premier résultat",
+      "steps": [
+        "Vérifiez le code-barres, l’analyse et la [[Visite d’étude]].",
+        "Vérifiez le [[Format du résultat]], sélectionnez [[Saisir un résultat]], puis saisissez ou choisissez la valeur.",
+        "Renseignez le [[Contrôle qualité]], indiquez le motif de tout blocage et sélectionnez [[Enregistrer le résultat]]."
+      ]
+    },
+    {
+      "title": "Vérifier un résultat soumis",
+      "steps": [
+        "Comparez le [[Résultat actuel]] avec l’[[Historique]].",
+        "Sélectionnez [[Vérifier le résultat]], prenez une décision et indiquez un motif en cas de renvoi.",
+        "Sélectionnez [[Enregistrer la décision]]."
+      ]
+    },
+    {
+      "title": "Traiter un blocage ou un renvoi",
+      "steps": [
+        "Lisez le motif affiché au-dessus du résultat.",
+        "Sélectionnez [[Actualiser le résultat bloqué]] ou [[Corriger le résultat]].",
+        "Saisissez une nouvelle observation et un motif, puis sélectionnez [[Enregistrer la révision]]."
+      ]
+    },
+    {
+      "title": "Modifier un résultat libéré",
+      "steps": [
+        "Sélectionnez [[Modifier le résultat]] et vérifiez la valeur précédente.",
+        "Saisissez la nouvelle valeur et la conclusion du contrôle qualité, expliquez la modification et sélectionnez [[Enregistrer la révision]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Toute personne ayant saisi une révision de ce résultat est exclue de sa vérification, même si elle est administratrice.",
+    "Une modification enregistrée suspend les nouveaux transferts jusqu’à la libération d’une révision après vérification indépendante. Les fichiers déjà préparés conservent leur contenu.",
+    "Ouvrez le code-barres sous [[Échantillon]] pour vérifier la réception initiale ou le lien sous [[Visite]] pour confirmer le calendrier."
+  ],
+  "sections": [
+    {
+      "title": "Consulter cette page",
+      "items": [
+        {
+          "label": "Résultats",
+          "description": "Le fil d’Ariane ramène à la liste de travail. La page identifie l’échantillon par son code-barres et affiche le dernier statut, les codes d’étude et d’analyse ainsi que la révision si elle existe."
+        },
+        {
+          "label": "Résultat actuel",
+          "description": "Le lien et le type d’échantillon identifient le matériel reçu. Avant la saisie, vérifiez l’heure de réception et l’unité éventuelle. Après la saisie, la dernière valeur apparaît avec la conclusion du contrôle qualité, la personne qui l’a saisie, la date et l’heure et le motif éventuel. Une révision vérifiée indique également par qui et quand elle l’a été."
+        },
+        {
+          "label": "Format du résultat",
+          "description": "L’exigence d’origine de la visite fixe le format. Numérique affiche la précision saisie et l’unité. Qualitatif affiche le texte saisi. Codé affiche le code exact, y compris les zéros initiaux."
+        },
+        {
+          "label": "Visite d’étude",
+          "description": "Le code d’étude, la version du protocole, le code du participant et la visite identifient le calendrier utilisé. Le lien de la visite ouvre sa fiche."
+        },
+        {
+          "label": "Historique",
+          "description": "Lisez les entrées de la plus ancienne à la plus récente. Chaque révision indique la valeur saisie, l’unité éventuelle, la conclusion du contrôle qualité, la date et l’heure, l’auteur et le motif éventuel. Les espaces internes d’une observation qualitative sont conservés. La vérification figure juste en dessous et indique qui a libéré ou renvoyé la révision, quand et pourquoi. Les entrées précédentes sont conservées en cas de renvoi ou de modification."
+        }
+      ]
+    },
+    {
+      "title": "Qui peut agir",
+      "paragraphs": [
+        "Lorsque Étude verrouillée s’affiche, vous pouvez consulter les résultats et leur historique. Les nouvelles révisions et décisions de vérification sont indisponibles.",
+        "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire peuvent consulter les résultats des études auxquelles ils sont affectés. Les administrateurs peuvent consulter toutes les études. Les accès aux observations et à leur historique sont enregistrés. Le personnel non affecté et les utilisateurs du portail ne peuvent pas ouvrir le résultat.",
+        "Les analystes et les responsables de la supervision du laboratoire peuvent saisir le premier résultat, actualiser une saisie bloquée, corriger un résultat renvoyé ou modifier un résultat libéré. Tout résultat soumis doit passer en vérification avant une nouvelle saisie.",
+        "Les vérificateurs et les responsables de la supervision du laboratoire peuvent statuer sur une observation conforme si toutes les révisions ont été saisies par d’autres personnes. Les administrateurs peuvent exercer les deux rôles selon la même règle d’indépendance. Seules les actions disponibles pour vous dans le statut actuel s’affichent.",
+        "Toute nouvelle révision nécessite un motif. Le motif d’un blocage ou d’un renvoi apparaît au-dessus des détails. L’avis de modification indique la libération précédente tant que son remplacement est en attente."
+      ]
+    }
+  ]
+}

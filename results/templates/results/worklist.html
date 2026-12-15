@@ -1,21 +1,22 @@
 {% extends "base.html" %}
-{% load ui result_ui %}
+{% load i18n ui result_ui %}
 {% block page_actions %}
-  {% if can_enter %}<a class="btn btn-primary" href="{% url 'result-import' %}">Import results</a>{% endif %}
+  {% if can_enter %}<a class="btn btn-primary" href="{% url 'result-import' %}">{% translate "Import results" %}</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% panel title="Results" heading_id="results-heading" hidden_title=True table=True %}
-  {% grid_toolbar label="Filter results" grid="results.worklist" %}
-  {% list_results items=page_obj noun="specimens" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No specimens ready for testing" empty_body="Accepted specimens appear here once any open discrepancies are resolved." %}
+{% panel title=_("Results") heading_id="results-heading" hidden_title=True table=True %}
+  {% grid_toolbar label=_("Filter results") grid="results.worklist" %}
+  {% list_results items=page_obj noun=_("specimens") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No specimens ready for testing") empty_body=_("Accepted specimens appear here once any open discrepancies are resolved.") %}
     {% chosen_query_string as list_query %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" data-vr-grid="results.worklist" data-vr-grid-version="1" aria-labelledby="results-heading">
         <thead><tr>
-          {% sort_header label="Specimen" asc="specimen" desc="-specimen" col="specimen" locked=True %}
-          {% sort_header label="Status" asc="state" desc="-state" col="state" %}
-          {% sort_header label="Study" asc="study" desc="-study" col="study" %}
-          {% sort_header label="Test" asc="test" desc="-test" col="test" %}
-          {% sort_header label="Received" asc="received" desc="-received" col="received" %}
+          {% sort_header label=_("Specimen") asc="specimen" desc="-specimen" col="specimen" locked=True %}
+          {% sort_header label=_("Status") asc="state" desc="-state" col="state" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Test") asc="test" desc="-test" col="test" %}
+          {% translate "Received" context "specimen receipt time" as received_label %}
+          {% sort_header label=received_label asc="received" desc="-received" col="received" %}
         </tr></thead>
         <tbody>
         {% for specimen in page_obj %}

@@ -3,6 +3,7 @@
 from django.db import models
 from django.db.models import Case, Exists, OuterRef, Subquery, Value, When
 from django.db.models.functions import Coalesce
+from django.utils.translation import gettext_lazy as _
 
 from accounts.roles import require_role
 from specimens.selectors import eligible_specimens
@@ -14,11 +15,11 @@ from .permissions import ENTRY_ROLES, EXPORT_ROLES, READ_ROLES
 
 
 class State(models.TextChoices):
-    NEW = "new", "Awaiting entry"
-    HOLD = "hold", "QC hold"
-    REVIEW = "review", "Awaiting review"
-    RETURNED = "returned", "Returned"
-    RELEASED = "released", "Released"
+    NEW = "new", _("Awaiting entry")
+    HOLD = "hold", _("QC hold")
+    REVIEW = "review", _("Awaiting review")
+    RETURNED = "returned", _("Returned")
+    RELEASED = "released", _("Released")
 
 
 TONES = {

@@ -1,0 +1,57 @@
+{
+  "title": "Vérifier le résultat",
+  "purpose": "Libérez une révision vérifiée de manière indépendante en vue de son transfert, ou renvoyez-la avec un motif.",
+  "summary": "Vérifiez la révision affichée. Votre décision s’applique uniquement à cette révision et figure dans l’historique du résultat.",
+  "tasks": [
+    {
+      "title": "Libérer une révision",
+      "steps": [
+        "Vérifiez le code-barres, le code d’analyse, l’étude et la visite.",
+        "Vérifiez le [[Format du résultat]] et comparez la [[Valeur saisie]] avec votre source. Pour une modification, vérifiez aussi la [[Libération précédente]].",
+        "Choisissez [[Libérer]] sous [[Décision]] et sélectionnez [[Enregistrer la décision]]."
+      ]
+    },
+    {
+      "title": "Demander une correction",
+      "steps": [
+        "Choisissez [[Renvoyer pour correction]] sous [[Décision]].",
+        "Expliquez dans [[Motif]] ce qui doit être corrigé.",
+        "Sélectionnez [[Enregistrer la décision]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si vous avez saisi une révision de ce résultat, une autre personne doit prendre la décision.",
+    "Le renvoi d’une valeur conserve l’observation. La saisie suivante doit inclure un motif et faire l’objet d’une nouvelle vérification.",
+    "La libération permet d’inclure l’observation dans un nouveau transfert. Le fichier doit ensuite être envoyé au promoteur."
+  ],
+  "sections": [
+    {
+      "title": "Vérification indépendante",
+      "paragraphs": [
+        "Si un verrouillage empêche l’enregistrement et que vous avez encore accès, Texte soumis affiche votre saisie. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer.",
+        "Les décisions nécessitent une étude ouverte. Lorsqu’une étude est verrouillée, les décisions antérieures restent disponibles dans l’historique du résultat.",
+        "Les vérificateurs et les responsables de la supervision du laboratoire affectés à cette étude peuvent vérifier les résultats, tout comme les administrateurs pour toutes les études. Toute personne ayant saisi une révision du résultat de cet échantillon est exclue. Seule la dernière saisie conforme au contrôle qualité et encore sans décision peut être vérifiée.",
+        "Le code-barres, le code d’analyse, l’étude, la version du protocole, la visite et le type d’échantillon identifient la fiche. Vérifiez la révision, la conclusion du contrôle qualité, la personne qui a saisi le résultat et le motif éventuel de la saisie. Pour une modification, Libération précédente affiche la dernière libération antérieure et son numéro de révision."
+      ],
+      "items": [
+        {
+          "label": "Format du résultat et valeur saisie",
+          "description": "Comparez le nombre avec sa précision et son unité, le texte qualitatif ou le code exact, y compris les zéros initiaux. Le format suit le protocole d’origine de la visite. Seuls les résultats numériques ont une unité."
+        },
+        {
+          "label": "Décision",
+          "description": "Obligatoire. Libérer accepte la révision en vue d’un transfert. Renvoyer pour correction enregistre une demande de nouvelle révision. Les deux décisions préservent la valeur d’origine."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire pour un renvoi et facultatif pour une libération. Jusqu’à 500 caractères. Omettez les identifiants personnels. Le motif d’un renvoi apparaît au-dessus du résultat et dans son historique."
+        },
+        {
+          "label": "Enregistrer la décision",
+          "description": "Enregistre votre décision, le motif, votre compte, la date et l’heure. Si une autre personne a déjà statué ou si la révision a changé, aucune seconde décision n’est enregistrée. Rouvrez le résultat pour vérifier la dernière saisie. Annuler revient à la page précédente sans enregistrer de décision."
+        }
+      ]
+    }
+  ]
+}

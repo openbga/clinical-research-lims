@@ -10,6 +10,8 @@ from typing import NamedTuple
 
 from django.core import signing
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_variables
 
 MAX_ROWS = 100
@@ -17,7 +19,7 @@ MAX_BYTES = 128 * 1024
 # Allow for JSON string escaping and base64 encoding of a full-size upload.
 MAX_TOKEN = 10 * MAX_BYTES
 SALT = "results.csv-entry.v1"
-EXPIRED = "This preview is invalid or expired. Choose the file and preview it again."
+EXPIRED = gettext_lazy("This preview is invalid or expired. Choose the file and preview it again.")
 
 
 class Row(NamedTuple):
@@ -42,28 +44,34 @@ HEADER = (",".join(Row._fields) + "\r\n").encode("utf-8")
 @sensitive_variables()
 def read_rows(content):
     if len(content) > MAX_BYTES:
-        raise ValidationError("Choose a CSV file no larger than 128 KiB.")
+        raise ValidationError(_("Choose a CSV file no larger than 128 KiB."))
     try:
         text = content.decode("utf-8-sig")
     except UnicodeDecodeError:
-        raise ValidationError("Save the CSV file as UTF-8 and try again.") from None
+        raise ValidationError(_("Save the CSV file as UTF-8 and try again.")) from None
     reader = csv.reader(StringIO(text, newline=""), strict=True)
     rows = []
     try:
         if next(reader, []) != list(Row._fields):
-            raise ValidationError("Use the column names and order from the CSV template.")
+            raise ValidationError(_("Use the column names and order from the CSV template."))
         for line, fields in enumerate(reader, 2):
             if line > MAX_ROWS + 1:
-                raise ValidationError("Include at most 100 result rows per file.")
+                raise ValidationError(_("Include at most 100 result rows per file."))
             if len(fields) != len(Row._fields):
-                raise ValidationError(f"Line {line} needs six fields, including a reason column.")
+                raise ValidationError(
+                    _("Line %(line)s needs six fields, including a reason column.") % {"line": line}
+                )
             if reader.line_num != line or any("\x00" in field for field in fields):
-                raise ValidationError(f"Line {line} contains a line break or a null character.")
+                raise ValidationError(
+                    _("Line %(line)s contains a line break or a null character.") % {"line": line}
+                )
             rows.append(Row(*fields))
     except csv.Error:
-        raise ValidationError(f"Check the CSV formatting at line {len(rows) + 2}.") from None
+        raise ValidationError(
+            _("Check the CSV formatting at line %(line)s.") % {"line": len(rows) + 2}
+        ) from None
     if not rows:
-        raise ValidationError("Add at least one row after the header.")
+        raise ValidationError(_("Add at least one row after the header."))
     return rows
 
 

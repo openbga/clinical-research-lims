@@ -1,0 +1,93 @@
+{
+  "title": "Importar resultados",
+  "purpose": "Registre el primer resultado de cada muestra de un único estudio a partir de un archivo CSV.",
+  "summary": "Elija un estudio abierto que tenga asignado. Compruebe cada fila del CSV de hasta 100 resultados antes de confirmar. Cualquier error detiene la importación. Los aprobados requieren revisión independiente.",
+  "tasks": [
+    {
+      "title": "Preparar un archivo",
+      "steps": [
+        "Seleccione [[Descargar plantilla CSV]] y conserve el orden original de las columnas del encabezado.",
+        "Añada una fila por muestra pendiente de registro. Copie exactamente el código de barras y el código de prueba. Incluya la unidad solo para los números.",
+        "Introduzca el valor y escriba pass o hold en qc. Indique un motivo para cada retención.",
+        "Guarde el archivo CSV en UTF-8. Omita los datos identificativos en todas las columnas."
+      ]
+    },
+    {
+      "title": "Comprobar y guardar los resultados",
+      "steps": [
+        "Elija un [[Estudio]] y seleccione o arrastre el [[Archivo CSV]].",
+        "Seleccione [[Vista previa de resultados]]. Compare el estudio, el número de resultados y el número de retenciones con su fuente.",
+        "Compruebe el formato, el valor, la unidad si procede, el control de calidad y el motivo. Seleccione [[Confirmar importación]] en un plazo de 15 minutos."
+      ]
+    },
+    {
+      "title": "Resolver un error",
+      "steps": [
+        "Use los números de línea para localizar las filas afectadas. El primer resultado está en la línea 2.",
+        "Compruebe la muestra en Resultados. Si ya tiene un resultado, abra la ficha para corregirlo.",
+        "Corrija el archivo, vuelva a seleccionarlo y elija [[Vista previa de resultados]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Los analistas y los supervisores del laboratorio asignados pueden importar resultados. Los administradores pueden hacerlo en cualquier estudio abierto.",
+    "Cancele la vista previa para elegir otro archivo. La aplicación no guarda borradores ni el archivo cargado.",
+    "Puede combinar primeros registros numéricos, cualitativos y codificados. Una retención impide la revisión hasta que una nueva revisión supere el control de calidad."
+  ],
+  "sections": [
+    {
+      "title": "Requisitos del archivo",
+      "paragraphs": [
+        "Use un archivo .csv de hasta 128 KiB con entre 1 y 100 resultados. Separe los campos con comas. Ponga entre comillas los campos con comas y duplique las comillas que contengan. Mantenga cada resultado en una sola línea con los seis campos, aunque el motivo esté vacío.",
+        "Un ejemplo numérico es EX-123,MX1,AU,5.060,pass, con una coma final para el motivo vacío. Un ejemplo codificado es EX-456,MX1,,007,pass, con la unidad vacía. Omita los datos identificativos y las asignaciones de tratamiento en todos los campos."
+      ],
+      "items": [
+        {
+          "label": "barcode",
+          "description": "Una muestra pendiente de registro que figura una sola vez en el estudio elegido. Debe haberse recibido y aceptado conforme a un requisito del protocolo, sin discrepancias pendientes."
+        },
+        {
+          "label": "test_code",
+          "description": "Copie exactamente el código de prueba del requisito del protocolo de la muestra, incluidas las mayúsculas y minúsculas."
+        },
+        {
+          "label": "unit",
+          "description": "Para resultados numéricos, copie exactamente la unidad del protocolo. Para resultados cualitativos y codificados, deje el campo vacío. Conserve las dos comas."
+        },
+        {
+          "label": "value",
+          "description": "El requisito original de la muestra fija el formato. El resultado es obligatorio. Si el trabajo está pendiente, no introduzca un valor ficticio."
+        },
+        {
+          "label": "Numérico",
+          "description": "Use un punto decimal con hasta 12 dígitos a cada lado. Incluya un cero inicial en las fracciones y un signo menos para los valores negativos. Se conservan los ceros finales. La vista previa muestra el número tal como se registrará."
+        },
+        {
+          "label": "Cualitativo",
+          "description": "Introduzca de 1 a 100 caracteres en una sola línea, sin caracteres de control y sin =, +, - ni @ como primer carácter. No se admiten observaciones vacías. Se recortan los espacios de los extremos."
+        },
+        {
+          "label": "Codificado",
+          "description": "Copie exactamente un código permitido, incluidas las mayúsculas, minúsculas y los ceros iniciales. En una hoja de cálculo, trate el campo como texto."
+        },
+        {
+          "label": "qc",
+          "description": "Introduzca pass si el resultado está listo para revisión o hold para bloquear la revisión. Use minúsculas."
+        },
+        {
+          "label": "reason",
+          "description": "Obligatorio para una retención y opcional para un resultado aprobado. Use hasta 500 caracteres y omita todos los identificadores personales."
+        }
+      ]
+    },
+    {
+      "title": "Vista previa y confirmación",
+      "paragraphs": [
+        "Estudio solo muestra los estudios abiertos a los que tiene acceso. El bloqueo impide tanto la vista previa como la confirmación, incluso si esta se inició antes del bloqueo.",
+        "La vista previa verifica cada fila sin guardar resultados. La columna Prueba muestra el código de prueba y el formato del resultado. Si un código de barras no está disponible, puede deberse a otro estudio, una discrepancia o un resultado existente. Seleccione Cancelar en el formulario de carga para volver a Resultados.",
+        "Confirmar importación comprueba de nuevo su acceso y cada muestra. Si algo cambió, abra la vista previa de un archivo corregido. Si la importación se completa, se guardan juntos los valores y los estados del control de calidad, con su cuenta y la hora de registro. Cada evento de auditoría incluye una referencia de lote común y su número de línea original.",
+        "Abra un código de barras en Resultados para comprobar el registro guardado. Otra persona debe liberar cada resultado aprobado antes de incluirlo en una transferencia al patrocinador."
+      ]
+    }
+  ]
+}

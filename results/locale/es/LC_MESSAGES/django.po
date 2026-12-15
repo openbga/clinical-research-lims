@@ -1,0 +1,577 @@
+# OpenBGA Clinical Research LIMS — Results — Español
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Español\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: csv_entry.py:22
+msgid "This preview is invalid or expired. Choose the file and preview it again."
+msgstr "La vista previa no es válida o ha caducado. Seleccione el archivo y vuelva a abrir la vista previa."
+
+#: csv_entry.py:47
+msgid "Choose a CSV file no larger than 128 KiB."
+msgstr "Seleccione un archivo CSV de hasta 128 KiB."
+
+#: csv_entry.py:51
+msgid "Save the CSV file as UTF-8 and try again."
+msgstr "Guarde el archivo CSV con codificación UTF-8 y vuelva a intentarlo."
+
+#: csv_entry.py:56
+msgid "Use the column names and order from the CSV template."
+msgstr "Use los nombres y el orden de las columnas de la plantilla CSV."
+
+#: csv_entry.py:59
+msgid "Include at most 100 result rows per file."
+msgstr "Incluya como máximo 100 filas de resultados por archivo."
+
+#: csv_entry.py:62
+#, python-format
+msgid "Line %(line)s needs six fields, including a reason column."
+msgstr "La línea %(line)s debe tener seis campos, incluida la columna del motivo."
+
+#: csv_entry.py:66
+#, python-format
+msgid "Line %(line)s contains a line break or a null character."
+msgstr "La línea %(line)s contiene un salto de línea o un carácter nulo."
+
+#: csv_entry.py:71
+#, python-format
+msgid "Check the CSV formatting at line %(line)s."
+msgstr "Compruebe el formato CSV en la línea %(line)s."
+
+#: csv_entry.py:74
+msgid "Add at least one row after the header."
+msgstr "Añada al menos una fila después del encabezado."
+
+#: forms.py:17 templates/results/worklist.html:15
+msgid "Status"
+msgstr "Estado"
+
+#: forms.py:17
+msgid "All statuses"
+msgstr "Todos los estados"
+
+#: forms.py:24 forms.py:49 forms.py:61 templates/results/detail.html:37
+#: templates/results/import.html:19
+msgid "Result value"
+msgstr "Valor del resultado"
+
+#: forms.py:28
+msgid "Use a decimal point. Include trailing zeros to record the reported precision."
+msgstr "Use un punto decimal. Incluya los ceros finales para conservar la precisión indicada."
+
+#: forms.py:32 templates/results/detail.html:38
+#: templates/results/import.html:19
+msgid "Quality control"
+msgstr "Control de calidad"
+
+#: forms.py:33
+msgid "Choose a disposition"
+msgstr "Seleccione el estado del control"
+
+#: forms.py:34
+msgid "Only a passed result goes to independent review."
+msgstr "Solo los resultados que superan el control pasan a revisión independiente."
+
+#: forms.py:37 forms.py:86 templates/results/import.html:19
+msgid "Reason"
+msgstr "Motivo"
+
+#: forms.py:41
+msgid "Required for a hold or a new revision. Leave out identifying details."
+msgstr "Obligatorio para retener un resultado o guardar una nueva revisión. Omita los datos identificativos."
+
+#: forms.py:52
+msgid "Choose a code"
+msgstr "Seleccione un código"
+
+#: forms.py:55
+msgid "Choose a code from this test’s list."
+msgstr "Seleccione un código de la lista de esta prueba."
+
+#: forms.py:56
+msgid "Choose the exact code from this protocol version."
+msgstr "Seleccione el código exacto de esta versión del protocolo."
+
+#: forms.py:68
+msgid "Use one line of up to 100 characters. Leave out identifying details and treatment assignments. Do not start with =, +, - or @."
+msgstr "Use una sola línea de hasta 100 caracteres. Omita los datos identificativos y las asignaciones de tratamiento. No empiece con =, +, - ni @."
+
+#: forms.py:81
+msgid "Decision"
+msgstr "Decisión"
+
+#: forms.py:82
+msgid "Choose a decision"
+msgstr "Seleccione una decisión"
+
+#: forms.py:83
+msgid "Release makes this revision available for a sponsor transfer."
+msgstr "La liberación permite incluir esta revisión en una transferencia al patrocinador."
+
+#: forms.py:90
+msgid "Required when returning a result. Leave out identifying details."
+msgstr "Obligatorio al devolver un resultado. Omita los datos identificativos."
+
+#: forms.py:96 templates/results/action.html:9 templates/results/detail.html:56
+#: templates/results/worklist.html:16
+msgid "Study"
+msgstr "Estudio"
+
+#: forms.py:98
+msgid "Choose a study"
+msgstr "Seleccione un estudio"
+
+#: forms.py:100
+msgid "Choose an open study. Every specimen in the file must belong to it."
+msgstr "Seleccione un estudio abierto. Todas las muestras del archivo deben pertenecer a ese estudio."
+
+#: forms.py:103
+msgid "CSV file"
+msgstr "Archivo CSV"
+
+#: forms.py:106
+msgid "Choose a file with the .csv extension."
+msgstr "Seleccione un archivo con la extensión .csv."
+
+#: forms.py:108
+msgid "Use UTF-8. Include up to 100 result rows in a file of at most 128 KiB."
+msgstr "Use la codificación UTF-8. Incluya hasta 100 filas de resultados en un archivo de hasta 128 KiB."
+
+#: forms.py:117
+msgid "Choose one CSV file at a time."
+msgstr "Seleccione un solo archivo CSV cada vez."
+
+#: models.py:17
+msgctxt "result QC disposition"
+msgid "Passed"
+msgstr "Aprobado"
+
+#: models.py:18
+msgctxt "result QC disposition"
+msgid "On hold"
+msgstr "En espera"
+
+#: models.py:22
+msgctxt "result review decision"
+msgid "Release"
+msgstr "Liberar"
+
+#: models.py:23
+msgctxt "result review decision"
+msgid "Return for correction"
+msgstr "Devolver para corregir"
+
+#: models.py:94
+#, python-format
+msgctxt "result history"
+msgid "Revision %(revision)s · %(value)s · QC %(qc)s"
+msgstr "Revisión %(revision)s · %(value)s · CC %(qc)s"
+
+#: selectors.py:18
+msgid "Awaiting entry"
+msgstr "Pendiente de registro"
+
+#: selectors.py:19 templates/results/detail.html:22
+msgid "QC hold"
+msgstr "Retenido por control de calidad"
+
+#: selectors.py:20
+msgid "Awaiting review"
+msgstr "Pendiente de revisión"
+
+#: selectors.py:21
+msgid "Returned"
+msgstr "Devuelto"
+
+#: selectors.py:22
+msgid "Released"
+msgstr "Liberado"
+
+#: services.py:41
+msgid "This result changed. Open the specimen again and check the latest revision."
+msgstr "El resultado ha cambiado. Vuelva a abrir la muestra y compruebe la última revisión."
+
+#: services.py:49
+msgid "Use an allowed code exactly as listed for this test."
+msgstr "Introduzca un código permitido exactamente como figura en la lista de la prueba."
+
+#: services.py:54
+msgid "Enter an observation of 1 to 100 characters."
+msgstr "Introduzca una observación de 1 a 100 caracteres."
+
+#: services.py:61
+msgid "Check the result format on the protocol."
+msgstr "Compruebe el formato del resultado en el protocolo."
+
+#: services.py:66
+msgid "Enter a number with up to 12 digits before and 12 after the decimal point."
+msgstr "Introduzca un número con hasta 12 dígitos antes y 12 después del punto decimal."
+
+#: services.py:81
+msgid "Enter a reason of at most 500 characters."
+msgstr "Introduzca un motivo de hasta 500 caracteres."
+
+#: services.py:83
+msgid "Give a reason for this change."
+msgstr "Indique el motivo de este cambio."
+
+#: services.py:111
+msgid "This specimen is no longer available for testing."
+msgstr "Esta muestra ya no está disponible para el análisis."
+
+#: services.py:124
+msgid "An independent reviewer must release or return this revision first."
+msgstr "Un revisor independiente debe liberar o devolver primero esta revisión."
+
+#: services.py:127
+msgid "Choose a quality control disposition."
+msgstr "Seleccione el estado del control de calidad."
+
+#: services.py:139
+msgid "An amendment must change the value, precision or QC disposition."
+msgstr "Una modificación debe cambiar el valor, la precisión o el estado del control de calidad."
+
+#: services.py:187
+#, python-format
+msgid "Line %(line)s repeats a barcode already in this file."
+msgstr "La línea %(line)s repite un código de barras que ya figura en el archivo."
+
+#: services.py:191
+#, python-format
+msgid "Line %(line)s has no specimen awaiting entry in this study. Check the barcode."
+msgstr "La línea %(line)s no corresponde a una muestra pendiente de registro en este estudio. Compruebe el código de barras."
+
+#: services.py:198
+#, python-format
+msgid "Line %(line)s must match the protocol test code and unit exactly."
+msgstr "El código de prueba y la unidad de la línea %(line)s deben coincidir exactamente con los del protocolo."
+
+#: services.py:206
+#, python-format
+msgid "Line %(line)s. %(error)s"
+msgstr "Línea %(line)s. %(error)s"
+
+#: services.py:255
+msgid "A specimen changed after preview. Check the file and preview again."
+msgstr "Una muestra ha cambiado después de la vista previa. Compruebe el archivo y vuelva a abrir la vista previa."
+
+#: services.py:268
+msgid "This specimen has no result awaiting review."
+msgstr "Esta muestra no tiene ningún resultado pendiente de revisión."
+
+#: services.py:270
+msgid "Another person must review this result."
+msgstr "Otra persona debe revisar este resultado."
+
+#: services.py:272
+msgid "Choose a review decision."
+msgstr "Seleccione una decisión de revisión."
+
+#: templates/results/action.html:3 templates/results/detail.html:3
+#: templates/results/import.html:3 templates/results/worklist.html:7
+#: views.py:55
+msgid "Results"
+msgstr "Resultados"
+
+#: templates/results/action.html:10 templates/results/detail.html:57
+msgid "Protocol version"
+msgstr "Versión del protocolo"
+
+#: templates/results/action.html:11 templates/results/detail.html:59
+msgid "Visit"
+msgstr "Visita"
+
+#: templates/results/action.html:12
+msgid "Specimen type"
+msgstr "Tipo de muestra"
+
+#: templates/results/action.html:13 templates/results/detail.html:35
+msgid "Result format"
+msgstr "Formato del resultado"
+
+#: templates/results/action.html:15
+msgid "Revision"
+msgstr "Revisión"
+
+#: templates/results/action.html:16
+msgid "Recorded value"
+msgstr "Valor registrado"
+
+#: templates/results/action.html:18
+msgid "Previous release"
+msgstr "Liberación anterior"
+
+#: templates/results/action.html:18
+#, python-format
+msgid "%(value)s (revision %(revision)s)"
+msgstr "%(value)s (revisión %(revision)s)"
+
+#: templates/results/action.html:20
+msgid "QC"
+msgstr "CC"
+
+#: templates/results/action.html:21 templates/results/detail.html:39
+#: templates/results/detail.html:65
+msgid "Entered by"
+msgstr "Registrado por"
+
+#: templates/results/action.html:22 templates/results/detail.html:41
+msgid "Entry reason"
+msgstr "Motivo del registro"
+
+#: templates/results/action.html:23
+msgid "Review reason"
+msgstr "Motivo de la revisión"
+
+#: templates/results/action.html:27
+msgid "Amendment"
+msgstr "Modificación"
+
+#: templates/results/action.html:27
+msgid "Saving a revision pauses new transfers until someone else reviews and releases it."
+msgstr "Al guardar una revisión, se pausan las nuevas transferencias hasta que otra persona la revise y la libere."
+
+#: templates/results/detail.html:8
+#, python-format
+msgid "Revision %(revision)s"
+msgstr "Revisión %(revision)s"
+
+#: templates/results/detail.html:14 views.py:123
+msgid "Review result"
+msgstr "Revisar resultado"
+
+#: templates/results/detail.html:20 templates/results/detail.html:70
+msgid "Returned for correction"
+msgstr "Devuelto para corrección"
+
+#: templates/results/detail.html:24
+msgid "Independent review"
+msgstr "Revisión independiente"
+
+#: templates/results/detail.html:24
+msgid "You entered a revision of this result. Another person must review it."
+msgstr "Usted registró una revisión de este resultado. Otra persona debe revisarlo."
+
+#: templates/results/detail.html:27
+msgid "Amendment pending"
+msgstr "Modificación pendiente"
+
+#: templates/results/detail.html:27
+#, python-format
+msgid "Revision %(revision)s remains in the history. New transfers must wait for a reviewed amendment."
+msgstr "La revisión %(revision)s permanece en el historial. Para realizar nuevas transferencias, es necesario revisar la modificación."
+
+#: templates/results/detail.html:29 templates/results/detail.html:54
+msgid "Study visit"
+msgstr "Visita del estudio"
+
+#: templates/results/detail.html:31
+msgid "Current result"
+msgstr "Resultado actual"
+
+#: templates/results/detail.html:33 templates/results/import.html:19
+#: templates/results/worklist.html:14
+msgid "Specimen"
+msgstr "Muestra"
+
+#: templates/results/detail.html:34 templates/results/import.html:19
+#: templates/results/worklist.html:17
+msgid "Test"
+msgstr "Prueba"
+
+#: templates/results/detail.html:40
+msgid "Entered"
+msgstr "Registrado"
+
+#: templates/results/detail.html:43 templates/results/detail.html:68
+#: templates/results/detail.html:70
+msgid "Reviewed by"
+msgstr "Revisado por"
+
+#: templates/results/detail.html:44
+msgid "Reviewed"
+msgstr "Revisado"
+
+#: templates/results/detail.html:47
+msgid "Unit"
+msgstr "Unidad"
+
+#: templates/results/detail.html:48 templates/results/worklist.html:18
+msgctxt "specimen receipt time"
+msgid "Received"
+msgstr "Recibido"
+
+#: templates/results/detail.html:58
+msgid "Participant code"
+msgstr "Código del participante"
+
+#: templates/results/detail.html:63
+msgid "No entries yet"
+msgstr "Aún no hay registros"
+
+#: templates/results/detail.html:68
+msgid "Released for transfer"
+msgstr "Liberado para transferencia"
+
+#: templates/results/import.html:6
+msgid "Preview"
+msgstr "Vista previa"
+
+#: templates/results/import.html:8
+#, python-format
+msgid "%(count)s result"
+msgid_plural "%(count)s results"
+msgstr[0] "%(count)s resultado"
+msgstr[1] "%(count)s resultados"
+
+#: templates/results/import.html:9
+#, python-format
+msgid "%(count)s on hold"
+msgid_plural "%(count)s on hold"
+msgstr[0] "%(count)s en espera"
+msgstr[1] "%(count)s en espera"
+
+#: templates/results/import.html:14
+msgid "Check every result"
+msgstr "Compruebe cada resultado"
+
+#: templates/results/import.html:14
+msgid "Nothing has been saved. Confirm within 15 minutes. Passed results will need independent review."
+msgstr "Aún no se ha guardado nada. Confirme en un plazo de 15 minutos. Los resultados aprobados requieren una revisión independiente."
+
+#: templates/results/import.html:15
+msgid "Proposed results"
+msgstr "Resultados propuestos"
+
+#: templates/results/import.html:19
+msgctxt "CSV row"
+msgid "Line"
+msgstr "Línea"
+
+#: templates/results/import.html:37
+msgid "Confirm import"
+msgstr "Confirmar importación"
+
+#: templates/results/import.html:42
+msgid "Preview results"
+msgstr "Vista previa de resultados"
+
+#: templates/results/import.html:44
+msgid "First results only"
+msgstr "Solo primeros resultados"
+
+#: templates/results/import.html:46
+msgid "Download CSV template"
+msgstr "Descargar plantilla CSV"
+
+#: templates/results/import.html:47
+#, python-format
+msgid "<a href=\"%(template_url)s\" download>%(download_template)s</a> for specimens awaiting entry. Match the barcode and test code exactly."
+msgstr "<a href=\"%(template_url)s\" download>%(download_template)s</a> para las muestras pendientes de registro. Copie exactamente el código de barras y el código de prueba."
+
+#: templates/results/import.html:48
+msgid "Use the protocol unit for numbers. Leave the unit empty for a short qualitative observation or an exact code, including leading zeros. You can mix formats in one file."
+msgstr "Use la unidad del protocolo para los números. Si registra una observación cualitativa breve o un código exacto con sus ceros iniciales, deje la unidad en blanco. Puede combinar formatos en un mismo archivo."
+
+#: templates/results/import.html:49
+#, python-format
+msgid "Enter <code>%(passed)s</code> or <code>%(held)s</code> in the <code>%(qc)s</code> column. Give a reason for each hold. Leave out identifying details and treatment assignments."
+msgstr "Introduzca <code>%(passed)s</code> o <code>%(held)s</code> en la columna <code>%(qc)s</code>. Indique un motivo para cada retención. Omita los datos identificativos y las asignaciones de tratamiento."
+
+#: templates/results/worklist.html:4 views.py:207
+msgid "Import results"
+msgstr "Importar resultados"
+
+#: templates/results/worklist.html:8
+msgid "Filter results"
+msgstr "Filtrar resultados"
+
+#: templates/results/worklist.html:9
+msgid "specimens"
+msgstr "muestras"
+
+#: templates/results/worklist.html:9
+msgid "No specimens ready for testing"
+msgstr "No hay muestras listas para el análisis"
+
+#: templates/results/worklist.html:9
+msgid "Accepted specimens appear here once any open discrepancies are resolved."
+msgstr "Las muestras aceptadas aparecen aquí cuando se resuelven todas las discrepancias pendientes."
+
+#: views.py:56
+msgid "Barcode, study code or test code"
+msgstr "Código de barras, de estudio o de prueba"
+
+#: views.py:76 views.py:130
+msgid "Record result"
+msgstr "Registrar resultado"
+
+#: views.py:77
+msgid "Amend result"
+msgstr "Modificar resultado"
+
+#: views.py:78
+msgid "Correct result"
+msgstr "Corregir resultado"
+
+#: views.py:79
+msgid "Update held result"
+msgstr "Actualizar resultado retenido"
+
+#: views.py:102
+#, python-format
+msgid "Result for %(barcode)s"
+msgstr "Resultado de %(barcode)s"
+
+#: views.py:125
+msgid "Record decision"
+msgstr "Registrar decisión"
+
+#: views.py:132
+msgid "Save revision"
+msgstr "Guardar revisión"
+
+#: views.py:132
+msgid "Save result"
+msgstr "Guardar resultado"
+
+#: views.py:136
+msgid "Check the current status before continuing."
+msgstr "Compruebe el estado actual antes de continuar."
+
+#: views.py:143
+msgid "Result released."
+msgstr "Se liberó el resultado."
+
+#: views.py:145
+msgid "Result returned for correction."
+msgstr "Se devolvió el resultado para corregirlo."
+
+#: views.py:150
+msgid "Result on QC hold."
+msgstr "El resultado está retenido por control de calidad."
+
+#: views.py:152
+msgid "Result saved for independent review."
+msgstr "Se guardó el resultado para revisión independiente."
+
+#: views.py:230
+#, python-format
+msgid "No results imported. %(error)s"
+msgstr "No se importó ningún resultado. %(error)s"
+
+#: views.py:235
+#, python-format
+msgid "Imported %(count)s result. Each passed result needs independent review."
+msgid_plural "Imported %(count)s results. Each passed result needs independent review."
+msgstr[0] "Se importó %(count)s resultado. Cada resultado aprobado requiere una revisión independiente."
+msgstr[1] "Se importaron %(count)s resultados. Cada resultado aprobado requiere una revisión independiente."

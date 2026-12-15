@@ -1,0 +1,57 @@
+{
+  "title": "Ergebnis prüfen",
+  "purpose": "Geben Sie eine unabhängig geprüfte Revision für den Transfer frei oder geben Sie sie mit einer Begründung zurück.",
+  "summary": "Prüfen Sie die angezeigte Revision. Ihre Entscheidung gilt nur für diese Revision und wird Teil des Ergebnisverlaufs.",
+  "tasks": [
+    {
+      "title": "Revision freigeben",
+      "steps": [
+        "Prüfen Sie Barcode, Testcode, Studie und Visite.",
+        "Prüfen Sie [[Ergebnisformat]] und gleichen Sie das Feld [[Erfasster Wert]] mit Ihrer Quelle ab. Prüfen Sie bei einer Änderung auch [[Vorherige Freigabe]].",
+        "Wählen Sie [[Freigeben]] unter [[Entscheidung]] und anschließend [[Entscheidung erfassen]]."
+      ]
+    },
+    {
+      "title": "Korrektur anfordern",
+      "steps": [
+        "Wählen Sie [[Zur Korrektur zurückgeben]] unter [[Entscheidung]].",
+        "Beschreiben Sie unter [[Grund]], was zu korrigieren ist.",
+        "Wählen Sie [[Entscheidung erfassen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Wenn Sie eine Revision dieses Ergebnisses erfasst haben, muss eine andere Person darüber entscheiden.",
+    "Bei der Rückgabe bleibt die Beobachtung erhalten. Der nächste Eintrag muss einen Grund enthalten und wird erneut geprüft.",
+    "Eine freigegebene Beobachtung kann in einen neuen Transfer aufgenommen werden. Die Datei muss anschließend an den Sponsor gesendet werden."
+  ],
+  "sections": [
+    {
+      "title": "Unabhängige Prüfung",
+      "paragraphs": [
+        "Wenn eine Sperre das Speichern verhindert und Sie noch Zugriff haben, zeigt Übermittelter Text Ihre Eingaben. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen.",
+        "Entscheidungen setzen eine offene Studie voraus. Während einer Studiensperre bleiben frühere Entscheidungen im Ergebnisverlauf verfügbar.",
+        "Prüfende Personen und die Laboraufsicht der Studie dürfen Ergebnisse prüfen. Die Administration darf dies studienübergreifend. Wer eine Revision des Ergebnisses dieser Probe erfasst hat, ist von der Prüfung ausgeschlossen. Nur der neueste Eintrag mit bestandener Qualitätskontrolle und ohne Entscheidung ist prüfbar.",
+        "Barcode, Testcode, Studie, Protokollversion, Visite und Probenart identifizieren den Datensatz. Prüfen Sie Revision, Bewertung der Qualitätskontrolle, erfassende Person und gegebenenfalls den Grund für die Erfassung. Bei einer Änderung zeigt Vorherige Freigabe die letzte frühere Freigabe und ihre Revisionsnummer."
+      ],
+      "items": [
+        {
+          "label": "Ergebnisformat und erfasster Wert",
+          "description": "Vergleichen Sie die Zahl mit erfasster Genauigkeit und Einheit, den qualitativen Text oder den exakten Code einschließlich führender Nullen. Das Format folgt dem ursprünglichen Protokoll der Visite. Nur numerische Ergebnisse haben eine Einheit."
+        },
+        {
+          "label": "Entscheidung",
+          "description": "Erforderlich. Freigeben akzeptiert die Revision für den Transfer. Zur Korrektur zurückgeben fordert eine neue Revision an. Der ursprüngliche Wert bleibt in beiden Fällen erhalten."
+        },
+        {
+          "label": "Grund",
+          "description": "Bei einer Rückgabe erforderlich, bei einer Freigabe optional. Bis zu 500 Zeichen. Lassen Sie personenbezogene Kennungen weg. Der Rückgabegrund erscheint oberhalb des Ergebnisses und im Verlauf."
+        },
+        {
+          "label": "Entscheidung erfassen",
+          "description": "Erfasst Ihre Entscheidung, den Grund, Ihr Konto und den Zeitpunkt. Wenn bereits eine andere Person entschieden hat oder die Revision geändert wurde, wird keine weitere Entscheidung gespeichert. Öffnen Sie das Ergebnis erneut, um den neuesten Eintrag zu prüfen. Abbrechen führt ohne gespeicherte Entscheidung zurück."
+        }
+      ]
+    }
+  ]
+}

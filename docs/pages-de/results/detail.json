@@ -1,0 +1,80 @@
+{
+  "title": "Ergebnis",
+  "purpose": "Prüfen Sie die aktuelle Beobachtung für eine Probe und die Entscheidungen zu jeder Revision.",
+  "summary": "Prüfen Sie Test und Visite. Lesen Sie dann das aktuelle Ergebnis oder starten Sie den nächsten Schritt. Der Verlauf zeigt alle gespeicherten Einträge und Prüfungen in zeitlicher Reihenfolge.",
+  "tasks": [
+    {
+      "title": "Erstes Ergebnis erfassen",
+      "steps": [
+        "Prüfen Sie Barcode, Test und [[Studienvisite]].",
+        "Prüfen Sie das [[Ergebnisformat]], wählen Sie [[Ergebnis erfassen]] und geben Sie den Wert ein oder wählen Sie ihn aus.",
+        "Geben Sie die Bewertung unter [[Qualitätskontrolle]] an, begründen Sie eine Sperre und wählen Sie [[Ergebnis speichern]]."
+      ]
+    },
+    {
+      "title": "Eingereichtes Ergebnis prüfen",
+      "steps": [
+        "Vergleichen Sie [[Aktuelles Ergebnis]] und [[Verlauf]].",
+        "Wählen Sie [[Ergebnis prüfen]], treffen Sie eine Entscheidung und begründen Sie eine mögliche Rückgabe.",
+        "Wählen Sie [[Entscheidung erfassen]]."
+      ]
+    },
+    {
+      "title": "Sperre oder Rückgabe bearbeiten",
+      "steps": [
+        "Lesen Sie den Grund oberhalb des Ergebnisses.",
+        "Wählen Sie [[Gesperrtes Ergebnis aktualisieren]] oder [[Ergebnis korrigieren]].",
+        "Geben Sie eine neue Beobachtung und einen Grund ein und wählen Sie [[Revision speichern]]."
+      ]
+    },
+    {
+      "title": "Freigegebenes Ergebnis ändern",
+      "steps": [
+        "Wählen Sie [[Ergebnis ändern]] und prüfen Sie den bisherigen Wert.",
+        "Geben Sie den neuen Wert und die Bewertung der Qualitätskontrolle ein, begründen Sie die Änderung und wählen Sie [[Revision speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Wer eine Revision dieses Ergebnisses erfasst hat, darf es nicht prüfen. Das gilt auch für die Administration.",
+    "Eine gespeicherte Änderung setzt neue Transfers bis zur unabhängigen Freigabe einer Revision aus. Bereits erstellte Dateien behalten ihren Inhalt.",
+    "Öffnen Sie den Barcode unter [[Probe]], um den ursprünglichen Eingang zu prüfen, oder den Link unter [[Visite]], um den Zeitplan zu bestätigen."
+  ],
+  "sections": [
+    {
+      "title": "Angaben auf dieser Seite",
+      "items": [
+        {
+          "label": "Ergebnisse",
+          "description": "Die Brotkrumennavigation führt zur Arbeitsliste zurück. Die Seite identifiziert die Probe anhand des Barcodes und zeigt den aktuellen Status, den Studiencode, den Testcode und gegebenenfalls die Revision."
+        },
+        {
+          "label": "Aktuelles Ergebnis",
+          "description": "Der Probenlink und die Probenart bezeichnen das eingegangene Material. Prüfen Sie vor der Erfassung den Eingangszeitpunkt und gegebenenfalls die Einheit. Danach erscheinen der neueste Wert, die Bewertung der Qualitätskontrolle, die erfassende Person, der Zeitpunkt und gegebenenfalls der Grund. Bei einer geprüften Revision sehen Sie zudem, wer sie wann geprüft hat."
+        },
+        {
+          "label": "Ergebnisformat",
+          "description": "Die ursprüngliche Anforderung der Visite legt das Format fest. Numerisch zeigt die erfasste Genauigkeit und Einheit. Qualitativ zeigt den erfassten Text. Kodiert zeigt den exakten Code einschließlich führender Nullen."
+        },
+        {
+          "label": "Studienvisite",
+          "description": "Studiencode, Protokollversion, Teilnehmendencode und Visite identifizieren den gültigen Zeitplan. Der Visitenlink öffnet den Datensatz."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Lesen Sie die Einträge vom ältesten zum neuesten. Jede Revision zeigt den erfassten Wert, gegebenenfalls die Einheit, die Qualitätsbewertung, den Zeitpunkt, die erfassende Person und gegebenenfalls den Grund. Leerzeichen innerhalb einer qualitativen Beobachtung bleiben erhalten. Direkt darunter steht, wer die Revision wann und warum freigegeben oder zurückgegeben hat. Frühere Einträge bleiben bei einer Rückgabe oder Änderung erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Berechtigungen",
+      "paragraphs": [
+        "Bei der Meldung Studie gesperrt können Sie Ergebnisse und ihren Verlauf lesen. Neue Revisionen und Prüfentscheidungen sind gesperrt.",
+        "Analysten, prüfende Personen und die Laboraufsicht dürfen Ergebnisse der ihnen zugewiesenen Studien lesen. Die Administration hat Zugriff auf alle Studien. Der Zugriff auf Beobachtungen und ihren Verlauf wird protokolliert. Nicht zugewiesene Mitarbeitende und Portalnutzer haben keinen Zugriff auf das Ergebnis.",
+        "Analysten und die Laboraufsicht können das erste Ergebnis erfassen, einen gesperrten Eintrag aktualisieren, ein zurückgegebenes Ergebnis korrigieren oder ein freigegebenes Ergebnis ändern. Auf einen eingereichten Eintrag muss vor einer weiteren Erfassung eine Prüfung folgen.",
+        "Prüfende Personen und die Laboraufsicht dürfen über eine Beobachtung mit bestandener Qualitätskontrolle entscheiden, wenn sie selbst keine Revision davon erfasst haben. Die Administration darf beide Aufgaben ausüben und ist an dieselbe Unabhängigkeitsregel gebunden. Sie sehen die im aktuellen Status für Sie verfügbaren Aktionen.",
+        "Für jede neue Revision ist ein Grund erforderlich. Bei einer Sperre oder Rückgabe steht der Grund oberhalb der Details. Der Änderungshinweis nennt die vorherige Freigabe, solange ihr Ersatz aussteht."
+      ]
+    }
+  ]
+}

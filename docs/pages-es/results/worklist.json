@@ -1,0 +1,85 @@
+{
+  "title": "Resultados",
+  "purpose": "Localice muestras aceptadas para registrar resultados, realizar el control de calidad y hacer una revisión independiente.",
+  "summary": "Aquí puede consultar las muestras aptas y el estado de su último resultado. Abra un código de barras para consultar los valores o realizar la siguiente acción según su función.",
+  "tasks": [
+    {
+      "title": "Localizar una muestra",
+      "steps": [
+        "Introduzca un código de barras, de estudio o de prueba en [[Buscar]] y seleccione [[Aplicar]].",
+        "Seleccione el código de barras para abrir el resultado."
+      ]
+    },
+    {
+      "title": "Registrar los primeros resultados de un archivo CSV",
+      "steps": [
+        "Seleccione [[Importar resultados]] y elija un estudio.",
+        "Use [[Descargar plantilla CSV]] para preparar el archivo y seleccione [[Vista previa de resultados]].",
+        "Compruebe todas las filas antes de seleccionar [[Confirmar importación]]."
+      ]
+    },
+    {
+      "title": "Localizar los resultados pendientes de revisión",
+      "steps": [
+        "Elija [[Pendiente de revisión]] en [[Estado]] y seleccione [[Aplicar]].",
+        "Seleccione un código de barras y compruebe el resultado y su historial."
+      ]
+    },
+    {
+      "title": "Localizar resultados que requieren otro registro",
+      "steps": [
+        "Elija [[Retenido por control de calidad]] o [[Devuelto]] en [[Estado]].",
+        "Seleccione [[Aplicar]] y abra un código de barras para consultar el motivo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Puede ver los resultados de sus estudios asignados. Los administradores pueden ver todos los estudios. Los usuarios del portal no tienen acceso a esta lista.",
+    "¿Falta una muestra prevista? Compruebe la recepción y las discrepancias pendientes en la ficha de la muestra.",
+    "Un resultado marcado como [[Liberado]] puede incluirse en una transferencia. Consulte la entrega y la aceptación en la ficha de la transferencia."
+  ],
+  "sections": [
+    {
+      "title": "Alcance y búsqueda",
+      "paragraphs": [
+        "Seleccione Estudio para limitar la lista a un estudio asignado. Combínelo con Estado para dar seguimiento a una comprobación del cierre. Los registros de estudios bloqueados se pueden consultar.",
+        "Los analistas, los revisores y los supervisores del laboratorio ven los resultados de los estudios asignados. Los administradores pueden consultar todos los estudios. Las demás funciones por sí solas no conceden acceso.",
+        "Cada fila representa una muestra recibida y aceptada, vinculada a un requisito del protocolo y sin discrepancias pendientes. Las alícuotas y las llegadas no previstas quedan fuera. Si la lista está vacía, ninguna muestra dentro de su ámbito de acceso cumple estas condiciones.",
+        "Buscar encuentra coincidencias en cualquier parte del código de barras, de estudio o de prueba, sin distinguir mayúsculas y minúsculas. Estado limita la búsqueda al último estado. Aplicar combina todas las condiciones seleccionadas. Quite un filtro con su etiqueta o seleccione Borrar todo. Los filtros no válidos no muestran filas. En el teléfono, abra Filtrar y ordenar para acceder a los controles."
+      ]
+    },
+    {
+      "title": "Columnas y controles",
+      "items": [
+        {
+          "label": "Importar resultados",
+          "description": "Los analistas y los supervisores del laboratorio pueden comprobar y confirmar hasta 100 primeros registros de cualquier formato admitido en un estudio abierto asignado. Los administradores pueden hacerlo en cualquier estudio abierto. La acción solo aparece si tiene acceso a un estudio abierto. La revisión sigue siendo independiente."
+        },
+        {
+          "label": "Muestra",
+          "description": "El código de barras abre la página del resultado, que incluye la visita del estudio y el historial de revisiones. La columna del código de barras permanece visible."
+        },
+        {
+          "label": "Estado",
+          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto requiere una corrección. Liberado indica que la revisión actual superó la revisión independiente."
+        },
+        {
+          "label": "Estudio",
+          "description": "El código del estudio al que pertenece la visita."
+        },
+        {
+          "label": "Prueba",
+          "description": "El código de prueba y el formato del resultado aparecen encima del tipo de muestra. La columna se ordena por código de prueba. Abra el código de barras para consultar los valores registrados."
+        },
+        {
+          "label": "Recibido",
+          "description": "Fecha y hora de recepción en el laboratorio, en la zona horaria indicada. Por defecto se muestra primero la recepción más antigua."
+        },
+        {
+          "label": "Controles de la tabla",
+          "description": "Seleccione un encabezado de columna para ordenar toda la lista filtrada y vuelva a seleccionarlo para invertir el orden. Columnas cambia las columnas visibles y su orden. Elija 25, 50 o 100 filas por página. La aplicación guarda la disposición, el tamaño de página y el orden para su cuenta."
+        }
+      ]
+    }
+  ]
+}

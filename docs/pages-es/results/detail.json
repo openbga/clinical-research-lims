@@ -1,0 +1,80 @@
+{
+  "title": "Resultado",
+  "purpose": "Consulte la observación actual de una muestra y las decisiones de cada revisión.",
+  "summary": "Compruebe la prueba y la visita. Consulte el resultado más reciente o inicie la siguiente acción. El historial guarda todos los registros y revisiones en orden.",
+  "tasks": [
+    {
+      "title": "Registrar el primer resultado",
+      "steps": [
+        "Compruebe el código de barras, la prueba y la [[Visita del estudio]].",
+        "Compruebe el [[Formato del resultado]], seleccione [[Registrar resultado]] e introduzca o elija el valor.",
+        "Indique el estado en [[Control de calidad]], explique cualquier retención y seleccione [[Guardar resultado]]."
+      ]
+    },
+    {
+      "title": "Revisar un resultado enviado",
+      "steps": [
+        "Compare el [[Resultado actual]] con el [[Historial]].",
+        "Seleccione [[Revisar resultado]], tome una decisión e indique el motivo si lo devuelve.",
+        "Seleccione [[Registrar decisión]]."
+      ]
+    },
+    {
+      "title": "Resolver una retención o devolución",
+      "steps": [
+        "Lea el motivo encima del resultado.",
+        "Seleccione [[Actualizar resultado retenido]] o [[Corregir resultado]].",
+        "Introduzca una nueva observación y un motivo y seleccione [[Guardar revisión]]."
+      ]
+    },
+    {
+      "title": "Modificar un resultado liberado",
+      "steps": [
+        "Seleccione [[Modificar resultado]] y compruebe el valor anterior.",
+        "Introduzca el valor y el estado del control de calidad, explique el cambio y seleccione [[Guardar revisión]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La revisión está reservada a quienes no hayan registrado ninguna revisión de este resultado, incluso si son administradores.",
+    "Al guardar una modificación, se pausan las nuevas transferencias hasta que un revisor independiente libere una revisión. Los archivos ya preparados conservan su contenido.",
+    "Abra el código de barras en [[Muestra]] para comprobar la recepción original o el enlace en [[Visita]] para confirmar el calendario."
+  ],
+  "sections": [
+    {
+      "title": "Consultar esta página",
+      "items": [
+        {
+          "label": "Resultados",
+          "description": "La ruta de navegación vuelve a la lista de trabajo. La página identifica la muestra por su código de barras y muestra el estado más reciente, los códigos del estudio y de la prueba y la revisión, si existe."
+        },
+        {
+          "label": "Resultado actual",
+          "description": "El enlace y el tipo de muestra identifican el material recibido. Antes del registro, compruebe la hora de recepción y la unidad, si corresponde. Tras el registro, se muestran el último valor, el estado del control de calidad, el autor, la hora y el motivo si lo hay. En una revisión verificada figuran también quién la revisó y cuándo."
+        },
+        {
+          "label": "Formato del resultado",
+          "description": "El requisito original de la visita determina el formato. Numérico muestra la precisión registrada y la unidad. Cualitativo muestra el texto registrado. Codificado muestra el código exacto, con los ceros iniciales."
+        },
+        {
+          "label": "Visita del estudio",
+          "description": "El código del estudio, la versión del protocolo, el código del participante y la visita identifican el calendario aplicable. El enlace a la visita abre su ficha."
+        },
+        {
+          "label": "Historial",
+          "description": "Lea las revisiones de la más antigua a la más reciente. Cada una muestra el valor registrado, la unidad si corresponde, el estado del control de calidad, la hora, el autor y cualquier motivo. Se conservan los espacios internos de una observación cualitativa. La revisión que figura justo debajo indica quién la liberó o devolvió, cuándo y por qué. Las devoluciones y modificaciones conservan los registros anteriores."
+        }
+      ]
+    },
+    {
+      "title": "Quién puede actuar",
+      "paragraphs": [
+        "Cuando aparece Estudio bloqueado, puede consultar los resultados y su historial. No es posible registrar nuevas revisiones ni decisiones de revisión.",
+        "Los analistas, los revisores y los supervisores del laboratorio pueden leer los resultados en los estudios que tienen asignados. Los administradores pueden consultarlos en todos los estudios. Se registra el acceso a las observaciones y a su historial. Solo el personal autorizado puede abrir el resultado.",
+        "Los analistas y los supervisores del laboratorio pueden registrar el primer resultado, actualizar uno retenido, corregir uno devuelto o modificar uno liberado. Tras enviar un resultado, la revisión debe resolverse antes de volver a registrarlo.",
+        "Los revisores y los supervisores del laboratorio pueden decidir sobre una observación que superó el control si otras personas registraron todas sus revisiones. Los administradores pueden actuar en ambas funciones bajo la misma regla de independencia. Solo se muestran las acciones disponibles para usted en el estado actual.",
+        "Toda nueva revisión requiere un motivo. El motivo de una retención o devolución aparece encima de los detalles. El aviso de modificación identifica la liberación anterior mientras la sustitución sigue pendiente."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Résultats",
+  "purpose": "Trouvez les échantillons acceptés pour la saisie des résultats, le contrôle qualité et la vérification indépendante.",
+  "summary": "La liste affiche les échantillons admissibles et le statut de leur dernier résultat. Ouvrez un code-barres pour consulter les valeurs ou effectuer l’action suivante de votre rôle.",
+  "tasks": [
+    {
+      "title": "Trouver un échantillon",
+      "steps": [
+        "Saisissez un code-barres, un code d’étude ou un code d’analyse dans [[Rechercher]] et sélectionnez [[Appliquer]].",
+        "Sélectionnez le code-barres pour ouvrir le résultat."
+      ]
+    },
+    {
+      "title": "Saisir les premiers résultats d’un fichier CSV",
+      "steps": [
+        "Sélectionnez [[Importer des résultats]], puis choisissez une étude.",
+        "Utilisez [[Télécharger le modèle CSV]] pour préparer le fichier, puis sélectionnez [[Afficher l’aperçu des résultats]].",
+        "Vérifiez chaque ligne avant de sélectionner [[Confirmer l’importation]]."
+      ]
+    },
+    {
+      "title": "Trouver les résultats à vérifier",
+      "steps": [
+        "Choisissez [[En attente de vérification]] sous [[Statut]] et sélectionnez [[Appliquer]].",
+        "Sélectionnez un code-barres et vérifiez le résultat et son historique."
+      ]
+    },
+    {
+      "title": "Trouver les résultats qui nécessitent une nouvelle saisie",
+      "steps": [
+        "Choisissez [[Bloqué pour contrôle qualité]] ou [[Renvoyé]] sous [[Statut]].",
+        "Sélectionnez [[Appliquer]], puis ouvrez un code-barres pour lire le motif."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous voyez le travail des études qui vous sont affectées. Les administrateurs voient toutes les études. Les utilisateurs du portail ne peuvent pas accéder à cette liste.",
+    "Un échantillon attendu manque ? Vérifiez la réception et les écarts non résolus dans la fiche de l’échantillon.",
+    "Un résultat au statut [[Libéré]] peut être inclus dans un transfert. Consultez la fiche du transfert pour vérifier l’envoi et l’acceptation."
+  ],
+  "sections": [
+    {
+      "title": "Périmètre et recherche",
+      "paragraphs": [
+        "Choisissez Étude pour limiter la liste à une étude qui vous est affectée. Combinez ce filtre avec Statut pour suivre un contrôle de clôture. Les fiches des études verrouillées restent consultables.",
+        "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire voient les résultats de leurs études attribuées. Les administrateurs y accèdent dans toutes les études. Les autres rôles seuls ne donnent pas accès.",
+        "Chaque ligne représente un échantillon reçu et accepté, rattaché à une exigence du protocole et sans écart ouvert. Les aliquotes et les arrivées imprévues sont exclues. Si la liste est vide, aucun échantillon de votre périmètre ne remplit ces conditions.",
+        "Rechercher trouve toute partie du code-barres, du code d’étude ou du code d’analyse, sans distinction de casse. Statut limite la recherche au dernier statut. Appliquer combine toutes les conditions sélectionnées. Supprimez un filtre avec son étiquette ou sélectionnez Tout effacer. Les filtres invalides n’affichent aucune ligne. Sur téléphone, ouvrez Filtrer et trier pour accéder aux commandes."
+      ]
+    },
+    {
+      "title": "Colonnes et commandes",
+      "items": [
+        {
+          "label": "Importer des résultats",
+          "description": "Les analystes et les responsables de la supervision du laboratoire peuvent prévisualiser et confirmer jusqu’à 100 premières saisies, dans tous les formats pris en charge, au sein d’une étude ouverte qui leur est affectée. Les administrateurs peuvent le faire dans toute étude ouverte. L’action apparaît uniquement si vous avez accès à une étude ouverte. La vérification reste indépendante."
+        },
+        {
+          "label": "Échantillon",
+          "description": "Le code-barres ouvre la page du résultat, avec la visite d’étude et l’historique des révisions. La colonne du code-barres reste visible."
+        },
+        {
+          "label": "Statut",
+          "description": "En attente de saisie indique que l’observation reste à saisir. Bloqué pour contrôle qualité exige une nouvelle révision par un analyste avant la vérification. En attente de vérification exige une décision indépendante. Renvoyé exige une correction. Libéré indique que la révision actuelle a passé la vérification."
+        },
+        {
+          "label": "Étude",
+          "description": "Le code de l’étude à laquelle appartient la visite."
+        },
+        {
+          "label": "Analyse",
+          "description": "Le code d’analyse et le format du résultat s’affichent au-dessus du type d’échantillon. Le tri utilise le code d’analyse. Ouvrez le code-barres pour consulter les valeurs saisies."
+        },
+        {
+          "label": "Reçu",
+          "description": "Date et heure de réception au laboratoire, dans le fuseau horaire affiché. Par défaut, la réception la plus ancienne s’affiche en premier."
+        },
+        {
+          "label": "Commandes du tableau",
+          "description": "Sélectionnez un en-tête de colonne pour trier toute la liste filtrée, puis sélectionnez-le à nouveau pour inverser l’ordre. Colonnes permet de modifier les colonnes visibles et leur ordre. Choisissez 25, 50 ou 100 lignes par page. L’application mémorise la disposition, la taille des pages et le tri pour votre compte."
+        }
+      ]
+    }
+  ]
+}

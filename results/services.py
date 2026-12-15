@@ -10,6 +10,8 @@ from uuid import uuid4
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_variables
 
 from accounts.acting import hold_actor
@@ -36,28 +38,34 @@ from .permissions import ENTRY_ROLES, REVIEW_ROLES
 # Restrict the syntax before conversion. No floating point or exponent expansion and no
 # silent rounding by the database. The recorded number of places survives a database read.
 DECIMAL = re.compile(rf"-?[0-9]{{1,{MAX_DIGITS - MAX_DECIMALS}}}(?:\.[0-9]{{1,{MAX_DECIMALS}}})?")
-STALE = "This result changed. Open the specimen again and check the latest revision."
+STALE = gettext_lazy("This result changed. Open the specimen again and check the latest revision.")
 
 
 @sensitive_variables()
 def _value(requirement, value):
     if requirement.result_format == ResultFormat.CODED:
         if not isinstance(value, str) or value not in requirement.allowed_codes:
-            raise ValidationError({"value": "Use an allowed code exactly as listed for this test."})
+            raise ValidationError(
+                {"value": _("Use an allowed code exactly as listed for this test.")}
+            )
         return {"code": value}
     if requirement.result_format == ResultFormat.QUALITATIVE:
         if not isinstance(value, str) or not value.strip() or len(value) > MAX_QUALITATIVE:
-            raise ValidationError({"value": "Enter an observation of 1 to 100 characters."})
+            raise ValidationError({"value": _("Enter an observation of 1 to 100 characters.")})
         try:
             validate_export_text(value)
         except ValidationError as exc:
             raise ValidationError({"value": exc}) from exc
         return {"qualitative": value.strip()}
     if requirement.result_format != ResultFormat.NUMERIC:
-        raise ValidationError({"value": "Check the result format on the protocol."})
+        raise ValidationError({"value": _("Check the result format on the protocol.")})
     if not isinstance(value, str) or not DECIMAL.fullmatch(value.strip()):
         raise ValidationError(
-            {"value": "Enter a number with up to 12 digits before and 12 after the decimal point."}
+            {
+                "value": _(
+                    "Enter a number with up to 12 digits before and 12 after the decimal point."
+                )
+            }
         )
     text = value.strip()
     number = Decimal(text)
@@ -70,9 +78,9 @@ def _value(requirement, value):
 
 def _reason(reason, *, required):
     if not isinstance(reason, str) or "\x00" in reason or len(reason.strip()) > 500:
-        raise ValidationError({"reason": "Enter a reason of at most 500 characters."})
+        raise ValidationError({"reason": _("Enter a reason of at most 500 characters.")})
     if required and not reason.strip():
-        raise ValidationError({"reason": "Give a reason for this change."})
+        raise ValidationError({"reason": _("Give a reason for this change.")})
     return reason.strip()
 
 
@@ -100,7 +108,7 @@ def _lock(actor, specimen_id, roles, expected_revision):
         .first()
     )
     if specimen is None:
-        raise ValidationError("This specimen is no longer available for testing.")
+        raise ValidationError(_("This specimen is no longer available for testing."))
     latest = Result.objects.filter(specimen=specimen).order_by("-revision").first()
     if type(expected_revision) is not int or expected_revision != (
         latest.revision if latest else 0
@@ -112,9 +120,11 @@ def _lock(actor, specimen_id, roles, expected_revision):
 @sensitive_variables()
 def _observation(specimen, value, qc, reason, previous=None):
     if previous and previous.qc == Quality.PASS and not hasattr(previous, "review"):
-        raise ValidationError("An independent reviewer must release or return this revision first.")
+        raise ValidationError(
+            _("An independent reviewer must release or return this revision first.")
+        )
     if qc not in Quality.values:
-        raise ValidationError({"qc": "Choose a quality control disposition."})
+        raise ValidationError({"qc": _("Choose a quality control disposition.")})
     requirement = specimen.requirement
     result = Result(
         specimen=specimen,
@@ -126,7 +136,7 @@ def _observation(specimen, value, qc, reason, previous=None):
         reason=_reason(reason, required=previous is not None or qc == Quality.HOLD),
     )
     if previous and previous.released_at and (result.value, qc) == (previous.value, previous.qc):
-        raise ValidationError("An amendment must change the value, precision or QC disposition.")
+        raise ValidationError(_("An amendment must change the value, precision or QC disposition."))
     return result
 
 
@@ -173,20 +183,28 @@ def _first_entries(study_id, rows, *, lock=False):
     for line, row in enumerate(rows, 2):
         specimen = available.get(row.barcode)
         if row.barcode in seen:
-            errors.append(f"Line {line} repeats a barcode already in this file.")
+            errors.append(
+                _("Line %(line)s repeats a barcode already in this file.") % {"line": line}
+            )
         elif specimen is None:
             errors.append(
-                f"Line {line} has no specimen awaiting entry in this study. Check the barcode."
+                _("Line %(line)s has no specimen awaiting entry in this study. Check the barcode.")
+                % {"line": line}
             )
         elif (
             row.test_code != specimen.requirement.test_code or row.unit != specimen.requirement.unit
         ):
-            errors.append(f"Line {line} must match the protocol test code and unit exactly.")
+            errors.append(
+                _("Line %(line)s must match the protocol test code and unit exactly.")
+                % {"line": line}
+            )
         else:
             try:
                 observation = _observation(specimen, row.value, row.qc, row.reason)
             except ValidationError as exc:
-                errors.append(f"Line {line}. {exc.messages[0]}")
+                errors.append(
+                    _("Line %(line)s. %(error)s") % {"line": line, "error": exc.messages[0]}
+                )
             else:
                 entries.append(observation)
                 targets.append(
@@ -233,7 +251,9 @@ def confirm_import(*, actor, token):
     )
     entries, current = _first_entries(study_id, rows, lock=True)
     if expected != current:
-        raise ValidationError("A specimen changed after preview. Check the file and preview again.")
+        raise ValidationError(
+            _("A specimen changed after preview. Check the file and preview again.")
+        )
     batch = uuid4().hex
     for line, observation in enumerate(entries, 2):
         _append(actor, observation, batch=batch, line=line)
@@ -245,11 +265,11 @@ def review_result(*, actor, specimen_id, expected_revision, decision, reason="")
     """Decide only on the current QC-passed observation. A return never overwrites the entry."""
     actor, specimen, result = _lock(actor, specimen_id, REVIEW_ROLES, expected_revision)
     if result is None or result.qc != Quality.PASS or hasattr(result, "review"):
-        raise ValidationError("This specimen has no result awaiting review.")
+        raise ValidationError(_("This specimen has no result awaiting review."))
     if Result.objects.filter(specimen=specimen, entered_by=actor).exists():
-        raise PermissionDenied("Another person must review this result.")
+        raise PermissionDenied(_("Another person must review this result."))
     if decision not in Decision.values:
-        raise ValidationError({"decision": "Choose a review decision."})
+        raise ValidationError({"decision": _("Choose a review decision.")})
     reason = _reason(reason, required=decision == Decision.RETURN)
     review = ResultReview.objects.create(
         result=result, reviewer=actor, decision=decision, reason=reason

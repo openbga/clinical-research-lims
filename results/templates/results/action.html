@@ -1,30 +1,30 @@
 {% extends "base.html" %}
-{% load ui %}
-{% block breadcrumbs %}{% breadcrumbs section="Results" section_url=list_url record=specimen.barcode record_url=detail_url current=page_title %}{% endblock %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("Results") section_url=list_url record=specimen.barcode record_url=detail_url current=page_title %}{% endblock %}
 {% block content %}
 {% form_page form=form cancel_url=detail_url submit_label=submit_label %}
   <fieldset class="vr-form-section">
     <legend>{{ specimen.barcode }} · {{ specimen.requirement.test_code }}</legend>
     <dl class="vr-facts">
-      {% fact label="Study" value=specimen.visit.participant.study.code %}
-      {% fact label="Protocol version" value=specimen.visit.plan.protocol.label %}
-      {% fact label="Visit" value=specimen.visit.label %}
-      {% fact label="Specimen type" value=specimen.specimen_type %}
-      {% fact label="Result format" value=specimen.requirement.get_result_format_display %}
+      {% fact label=_("Study") value=specimen.visit.participant.study.code %}
+      {% fact label=_("Protocol version") value=specimen.visit.plan.protocol.label %}
+      {% fact label=_("Visit") value=specimen.visit.label %}
+      {% fact label=_("Specimen type") value=specimen.specimen_type %}
+      {% fact label=_("Result format") value=specimen.requirement.get_result_format_display %}
       {% if latest %}
-        {% fact label="Revision" value=latest.revision %}
-        {% fact label="Recorded value" wide=True %}<strong class="vr-verbatim">{{ latest.display_value }}</strong>{% endfact %}
+        {% fact label=_("Revision") value=latest.revision %}
+        {% fact label=_("Recorded value") wide=True %}<strong class="vr-verbatim">{{ latest.display_value }}</strong>{% endfact %}
         {% if review and prior_release %}
-          {% fact label="Previous release" class="vr-verbatim" wide=True %}{{ prior_release.display_value }} (revision {{ prior_release.revision }}){% endfact %}
+          {% fact label=_("Previous release") class="vr-verbatim" wide=True %}{% blocktranslate with value=prior_release.display_value revision=prior_release.revision %}{{ value }} (revision {{ revision }}){% endblocktranslate %}{% endfact %}
         {% endif %}
-        {% fact label="QC" value=latest.get_qc_display %}
-        {% fact label="Entered by" %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
-        {% if latest.reason %}{% fact label="Entry reason" value=latest.reason wide=True %}{% endif %}
-        {% if latest.review.reason %}{% fact label="Review reason" value=latest.review.reason wide=True %}{% endif %}
+        {% fact label=_("QC") value=latest.get_qc_display %}
+        {% fact label=_("Entered by") %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
+        {% if latest.reason %}{% fact label=_("Entry reason") value=latest.reason wide=True %}{% endif %}
+        {% if latest.review.reason %}{% fact label=_("Review reason") value=latest.review.reason wide=True %}{% endif %}
       {% endif %}
     </dl>
     {% if latest.released_at %}
-      {% notice tone="warning" label="Amendment" %}Saving a revision pauses new transfers until someone else reviews and releases it.{% endnotice %}
+      {% notice tone="warning" label=_("Amendment") %}{% translate "Saving a revision pauses new transfers until someone else reviews and releases it." %}{% endnotice %}
     {% endif %}
     {{ form.expected_revision }}
     {% if review %}{{ form.decision.as_field_group }}{% else %}
