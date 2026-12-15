@@ -1,0 +1,50 @@
+{
+  "title": "Logo du laboratoire",
+  "purpose": "Téléversez ou remplacez le logo affiché sur le profil du laboratoire et sur l’accueil du portail client.",
+  "summary": "Téléversez un logo PNG ou JPEG, ou remplacez le logo actuel. Seul le rôle Administration donne accès à ce formulaire.",
+  "tasks": [
+    {
+      "title": "Téléverser un logo",
+      "steps": [
+        "Choisissez le fichier dans [[Image du logo]].",
+        "Sélectionnez [[Téléverser un logo]]."
+      ]
+    },
+    {
+      "title": "Remplacer le logo",
+      "steps": [
+        "Choisissez le nouveau fichier dans [[Image du logo]].",
+        "Sélectionnez [[Remplacer le logo]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le logo s’affiche sur le profil du laboratoire et sur l’accueil du portail client.",
+    "Les anciens logos restent conservés et peuvent s’afficher dans l’historique du profil. Téléverser une image déjà utilisée ne crée pas de copie supplémentaire.",
+    "Le fichier est conservé tel qu’il a été téléversé. Une vérification préalable refuse les fichiers endommagés, trop volumineux ou de type non pris en charge et indique le motif.",
+    "Pour arrêter d’afficher un logo, utilisez Retirer sur le profil du laboratoire."
+  ],
+  "sections": [
+    {
+      "title": "Champ et règles",
+      "items": [
+        {
+          "label": "Image du logo",
+          "description": "Obligatoire. Fichier PNG ou JPEG de 512 Kio au maximum, de 32 à 2 000 pixels par côté, en RVB ou en niveaux de gris. Le type est déterminé d’après le contenu de l’image. Si le fichier ne peut pas être lu comme PNG ou JPEG, il est refusé avec le message « Téléversez une image PNG ou JPEG. Ce fichier n’a pas pu être lu. ». Si les dimensions sortent des limites, le message indique la taille en pixels et la plage autorisée. Un fichier vide ou trop volumineux est également refusé."
+        },
+        {
+          "label": "Téléverser un logo / Remplacer le logo",
+          "description": "Le bouton et le titre de la page indiquent Téléverser un logo en l’absence de logo ou Remplacer le logo si un logo existe déjà. Après l’enregistrement, le profil du laboratoire affiche « Le logo a été enregistré. ». Si vous choisissez l’image déjà utilisée, le message « Aucune modification à enregistrer. » s’affiche."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au profil du laboratoire sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si le dossier du laboratoire a changé depuis l’ouverture du formulaire, l’enregistrement est refusé et le formulaire s’affiche à nouveau."
+        }
+      ]
+    }
+  ]
+}

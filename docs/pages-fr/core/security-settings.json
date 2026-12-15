@@ -1,0 +1,171 @@
+{
+  "title": "Paramètres de sécurité",
+  "purpose": "Consultez les protections en vigueur pour la connexion, les sessions, les dossiers et les informations des patients, ainsi que l’origine de chaque paramètre. Le rôle Administration règle ici les limites de session, le second facteur de connexion, la confirmation avant l’affichage des informations des patients et les contacts de sécurité et de confidentialité.",
+  "summary": "Consultez les protections de la connexion, des sessions, des dossiers et des informations des patients dans ce déploiement, et où elles se règlent. Seul le rôle Administration peut accéder à cette page et y modifier les paramètres.",
+  "tasks": [
+    {
+      "title": "Modifier la durée des sessions",
+      "steps": [
+        "Dans le panneau [[Limites de session]], sélectionnez [[Personnel]] ou [[Portail client]].",
+        "Fixez le délai d’inactivité en minutes et la durée maximale de session en heures, indiquez le motif et enregistrez."
+      ]
+    },
+    {
+      "title": "Exiger un second facteur de connexion",
+      "steps": [
+        "Dans le panneau [[Second facteur de connexion]], sélectionnez [[Modifier]].",
+        "Cochez les comptes concernés, indiquez le motif et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Exiger une confirmation avant d’afficher les informations des patients",
+      "steps": [
+        "Dans le panneau [[Afficher les informations des patients]], sélectionnez [[Modifier]].",
+        "Cochez [[Confirmer l’identité avant le premier affichage de la session]], indiquez le motif et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Renseigner le contact de sécurité ou de confidentialité",
+      "steps": [
+        "Dans le panneau des contacts, sélectionnez [[Contact de sécurité]] ou [[Contact de confidentialité]], renseignez les coordonnées et le motif, puis enregistrez."
+      ]
+    },
+    {
+      "title": "Savoir où modifier un paramètre",
+      "steps": [
+        "Cherchez le paramètre dans les panneaux Connexion, Sessions, Dossiers et historique ou Connexion réseau.",
+        "Consultez la colonne [[Défini par]]. Elle indique la page, la configuration ou le paramètre de déploiement qui fixe la valeur."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les valeurs en vigueur sont lues dans l’application à l’ouverture de la page. La page n’évalue ni le déploiement ni le respect de règles.",
+    "Vous pouvez modifier ici les limites de session, la règle du second facteur, la confirmation avant affichage et les deux contacts. Pour le reste, consultez la colonne Défini par.",
+    "Chaque changement demande un motif. Modifier une limite de session ou l’une des deux règles exige de confirmer votre identité si vous ne l’avez pas fait récemment dans ce navigateur.",
+    "Une nouvelle règle de second facteur s’applique à la prochaine connexion de chaque compte. Les sessions auxquelles la règle ne s’appliquait pas à leur ouverture se poursuivent.",
+    "Informations des patients décrit les contrôles des données identifiantes. L’espace de recherche utilise des codes de participants. L’accès dépend des affectations aux études et aux centres."
+  ],
+  "sections": [
+    {
+      "title": "Contacts de sécurité et de confidentialité",
+      "paragraphs": [
+        "Personnes ou services désignés par le laboratoire comme contacts de sécurité et de confidentialité. L’application n’effectue aucune vérification à partir de ces informations et n’accorde aucun droit sur cette base. Si vous ouvrez un contact depuis cette page, l’enregistrement vous ramène ici."
+      ],
+      "items": [
+        {
+          "label": "Contact, Nom ou service, Titre ou fonction, E-mail, Téléphone",
+          "description": "Informations telles qu’elles ont été saisies. Non enregistré s’affiche si le contact n’a jamais été défini. Lorsqu’un laboratoire est configuré, le rôle Administration peut sélectionner l’intitulé du contact pour ouvrir son formulaire."
+        }
+      ]
+    },
+    {
+      "title": "Limites de session",
+      "items": [
+        {
+          "label": "Comptes",
+          "description": "Personnel ou Portail client. Le rôle Administration peut sélectionner le groupe de comptes pour ouvrir le formulaire des limites."
+        },
+        {
+          "label": "Déconnecter après une inactivité de",
+          "description": "De 5 à 60 minutes. La valeur initiale est de 30 minutes jusqu’au premier enregistrement des limites."
+        },
+        {
+          "label": "Durée maximale de la session",
+          "description": "De 1 à 24 heures à compter de la connexion, quelle que soit l’activité. La valeur initiale est de 12 heures jusqu’au premier enregistrement des limites."
+        },
+        {
+          "label": "Note de bas de panneau",
+          "description": "Les pages préviennent 2 minutes avant la déconnexion pour inactivité et proposent Rester connecté. Elles préviennent aussi 5 minutes avant d’atteindre la durée maximale de la session. La console d’administration ne prévient pas."
+        }
+      ]
+    },
+    {
+      "title": "Second facteur de connexion",
+      "items": [
+        {
+          "label": "Comptes / Second facteur",
+          "description": "Le panneau présente une ligne par partie de la règle. Il répertorie Tous les comptes du personnel, Personnel ayant ces rôles (avec les rôles sélectionnés, le cas échéant), Personnel autorisé à consulter les informations des patients, Comptes ayant accès à la console d’administration et Comptes du portail client. Chaque ligne indique Obligatoire ou Facultatif. Aucun compte n’est concerné tant qu’une règle n’a pas été enregistrée."
+        },
+        {
+          "label": "Modifier",
+          "description": "Réservé au rôle Administration. Ouvre le formulaire de la règle du second facteur de connexion."
+        },
+        {
+          "label": "Note de bas de panneau",
+          "description": "Si la règle s’applique à des comptes actifs, indique combien doivent disposer d’un second facteur et combien n’en ont pas encore. Un compte concerné sans second facteur doit le configurer à sa prochaine connexion avant d’accéder aux autres pages."
+        }
+      ]
+    },
+    {
+      "title": "Afficher les informations des patients",
+      "paragraphs": [
+        "Indique si le personnel doit confirmer son identité avant le premier affichage des informations des patients dans chaque session, selon le paramètre en vigueur à l’ouverture de la page. Aucune confirmation n’est demandée avant le premier enregistrement. Modifier ouvre le formulaire. Vous revenez ici après l’enregistrement ou l’annulation. Comme pour les limites de session, l’enregistrement demande de confirmer votre identité.",
+        "Lorsque la confirmation est exigée, la première demande d’affichage des informations d’un patient après la connexion dirige vers Confirmer votre identité. La page demande le mot de passe et, si une application d’authentification est configurée, un code de cette application ou un code de récupération avant tout affichage. Un compte sans mot de passe renseigne seulement le code. La confirmation vaut pour les affichages suivants de la même session. Elle est demandée à nouveau à la connexion suivante. Une confirmation donnée dans cette session pour une autre modification dans les 5 dernières minutes suffit. La connexion seule ne compte pas. Les comptes du portail client ne reçoivent jamais cette demande. Chaque affichage est consigné, avec ou sans confirmation.",
+        "L’espace de recherche utilise des codes de participants. Le paramètre d’affichage n’accorde aucun accès aux études."
+      ],
+      "items": [
+        {
+          "label": "Confirmer l’identité avant le premier affichage de la session",
+          "description": "Demandée une fois par session ou Non demandée. La confirmation reste non demandée jusqu’au premier enregistrement du paramètre."
+        },
+        {
+          "label": "Modifier",
+          "description": "Réservé au rôle Administration. Ouvre le formulaire de ce paramètre."
+        }
+      ]
+    },
+    {
+      "title": "Paramètres en vigueur",
+      "paragraphs": [
+        "Les panneaux Connexion, Sessions, Dossiers et historique, Informations des patients et Connexion réseau présentent les paramètres du déploiement en cours. Chaque tableau contient les colonnes Paramètre, En vigueur, Défini par et Détails. La colonne Défini par peut indiquer Cette version, Configuration de l’application, Paramètre du déploiement (avec le nom du paramètre), Chaque personne, Comptes et rôles ou Pas encore disponible. Elle peut aussi désigner l’un des panneaux modifiables sur cette page (Limites de session, ci-dessus, Second facteur de connexion, ci-dessus, Afficher les informations des patients, ci-dessus). Si le paramètre du déploiement diffère de la configuration de la version, la mention Modifié dans la configuration de l’application s’affiche et indique quoi vérifier."
+      ],
+      "items": [
+        {
+          "label": "Connexion",
+          "description": "Nouveaux comptes, Mots de passe, Second facteur de connexion, Modifier le second facteur, Modifier les accès et les paramètres de sécurité, Échecs de connexion, Connexion avec un code envoyé par e-mail, Journal des connexions et Historique des connexions."
+        },
+        {
+          "label": "Sessions",
+          "description": "Déconnexion après une période d’inactivité, Durée maximale de la session, Fermeture du navigateur, Désactiver un compte, Nouveau mot de passe, Sessions ouvertes, Mettre fin aux sessions d’une personne, Mot de passe marqué comme compromis, Pages conservées par le navigateur, Saisie lors de la déconnexion et Cookie de session."
+        },
+        {
+          "label": "Dossiers et historique",
+          "description": "Historique des modifications, Traces d’accès et Exclues de."
+        },
+        {
+          "label": "Informations des patients",
+          "description": "Peut consulter les informations des patients (nombre de comptes actifs du personnel ayant un rôle et cette autorisation), Champs contenant des informations sur les patients (Aucun dans cette version), Confirmation avant l’affichage (Demandée une fois par session ou Non demandée), Exclues de (E-mails, journaux, détails d’audit et saisie conservée) et Copies du navigateur (Non conservées)."
+        },
+        {
+          "label": "Connexion réseau",
+          "description": "HTTPS et Politique de sécurité du contenu."
+        },
+        {
+          "label": "À propos de cette page",
+          "description": "Rappelle que chaque valeur est lue dans l’application à l’ouverture de la page, explique la colonne Défini par et précise que la page n’évalue ni le déploiement ni le respect de règles ou de normes."
+        }
+      ]
+    },
+    {
+      "title": "Informations des patients et protections",
+      "paragraphs": [
+        "Peut consulter les informations des patients est une autorisation explicite. Aucun rôle ne l’accorde implicitement, y compris Administration. Un superutilisateur peut l’accorder à une personne ou à un groupe de rôles dans la console d’administration. Une autorisation accordée directement peut avoir une date de fin facultative. Le nombre affiché couvre les comptes actifs du personnel ayant un rôle et l’autorisation en cours de validité. La règle du second facteur peut l’exiger de tous les titulaires de cette autorisation.",
+        "Sous Traces d’accès, chaque consultation sensible laisse une trace avec le compte, la date, l’heure et l’identifiant de la requête, sans le contenu affiché. Si la trace ne peut pas être écrite, la page n’est pas envoyée. Comme l’indique Exclues de, une notification contient uniquement le numéro d’un dossier. Les journaux de requêtes et de connexions ne contiennent ni les valeurs des formulaires ni le contenu des dossiers. L’historique indique qu’un champ patient a changé sans en conserver la valeur. La saisie conservée lors d’une déconnexion exclut toujours ces champs. La ligne Copies du navigateur indique que chaque réponse dans une session connectée demande au navigateur de ne pas la conserver. Le navigateur ne garde donc pas de copie de la page après la déconnexion.",
+        "La documentation du dépôt sur les mesures de protection décrit les limites de fonctionnement et les responsabilités. Le laboratoire qui déploie l’application évalue lui-même son usage."
+      ]
+    },
+    {
+      "title": "Historique et navigation",
+      "items": [
+        {
+          "label": "Sur cette page",
+          "description": "Liens directs vers chaque panneau."
+        },
+        {
+          "label": "Historique",
+          "description": "Les 20 dernières modifications des contacts de sécurité et de confidentialité, des limites de session, de la règle du second facteur et de la confirmation avant l’affichage des informations des patients, de la plus récente à la plus ancienne. Chaque entrée indique ce qui a changé, la valeur précédente, la personne, la date et l’heure et le motif. Les modifications de la direction du laboratoire figurent dans le profil du laboratoire. Si l’historique est vide, le panneau affiche Aucune modification enregistrée."
+        }
+      ]
+    }
+  ]
+}

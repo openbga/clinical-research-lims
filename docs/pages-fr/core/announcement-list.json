@@ -1,0 +1,124 @@
+{
+  "title": "Annonces",
+  "purpose": "Consultez les avis publiés par le laboratoire sur la page de connexion, le tableau de bord du personnel et l’accueil du portail client, et retirez ceux dont l’affichage doit cesser.",
+  "summary": "Retrouvez les avis publiés pour la page de connexion, le tableau de bord du personnel et l’accueil du portail client. Seul le rôle Administration donne accès à cette page.",
+  "tasks": [
+    {
+      "title": "Publier une annonce",
+      "steps": [
+        "Sélectionnez [[Nouvelle annonce]].",
+        "Rédigez le titre et le message, choisissez où les afficher et sélectionnez [[Publier l’annonce]]."
+      ]
+    },
+    {
+      "title": "Modifier une annonce",
+      "steps": [
+        "Sélectionnez le titre de l’annonce pour ouvrir son formulaire.",
+        "Apportez vos modifications et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Arrêter l’affichage d’une annonce",
+      "steps": [
+        "Sélectionnez [[Retirer]] sur la ligne de l’annonce.",
+        "Confirmez dans la boîte de dialogue. L’annonce cesse immédiatement de s’afficher partout."
+      ]
+    },
+    {
+      "title": "Trouver une annonce visible ou programmée",
+      "steps": [
+        "Choisissez Visible ou Programmé dans [[Statut]], ou choisissez un emplacement dans [[Affiché sur]], puis sélectionnez [[Appliquer]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seul le rôle Administration peut lire la liste, publier, modifier et retirer des annonces. Les autres comptes voient seulement les annonces en cours qui leur sont destinées.",
+    "Une annonce retirée reste dans la liste avec son historique. Elle ne peut plus être modifiée ni affichée. Publiez-en une nouvelle si nécessaire.",
+    "La page de connexion est publique. Toute personne peut y lire une annonce avant de se connecter. Évitez d’y inclure des informations sur les clients ou des informations confidentielles.",
+    "L’annonce s’affiche à partir de la date et de l’heure d’Afficher à partir du, jusqu’à celles d’Afficher jusqu’au, si elles sont renseignées. Ces valeurs déterminent automatiquement le statut."
+  ],
+  "sections": [
+    {
+      "title": "Recherche et actions",
+      "items": [
+        {
+          "label": "Rechercher",
+          "description": "Recherche dans le titre et dans le texte du message, sans tenir compte de la casse."
+        },
+        {
+          "label": "Statut",
+          "description": "Tous les statuts, Visible (affichage en cours), Programmé (affichage à venir), Terminé (fin d’affichage passée) ou Retiré."
+        },
+        {
+          "label": "Affiché sur",
+          "description": "Tous les emplacements, ou Page de connexion, Personnel ou Portail client. Le filtre retient les annonces destinées à l’emplacement choisi."
+        },
+        {
+          "label": "Nouvelle annonce",
+          "description": "Ouvre le formulaire pour publier une annonce."
+        },
+        {
+          "label": "Lien du titre",
+          "description": "Ouvre le formulaire de l’annonce. Une annonce retirée s’ouvre en lecture seule."
+        },
+        {
+          "label": "Retirer",
+          "description": "Disponible sur chaque ligne dont l’annonce n’a pas été retirée. Ouvre la confirmation Retirer l’annonce, qui précise que l’affichage cesse immédiatement partout et que l’annonce ne pourra plus être modifiée ni affichée. Après confirmation, un message dans la liste indique que l’annonce a été retirée."
+        }
+      ]
+    },
+    {
+      "title": "Colonnes",
+      "items": [
+        {
+          "label": "Titre",
+          "description": "Titre de l’annonce. Toujours affiché. Peut servir au tri."
+        },
+        {
+          "label": "Statut",
+          "description": "Visible, Programmé, Terminé ou Retiré. À l’ouverture de la page, le retrait et les dates et heures des champs Afficher à partir du et Afficher jusqu’au déterminent le statut. Peut servir au tri."
+        },
+        {
+          "label": "Affiché sur",
+          "description": "Indique où l’annonce s’affiche parmi les emplacements Page de connexion, Personnel et Portail client. Cette colonne ne permet pas de trier."
+        },
+        {
+          "label": "Importance",
+          "description": "Avis ou Important. Peut servir au tri."
+        },
+        {
+          "label": "Afficher à partir du",
+          "description": "Début d’affichage, dans le fuseau horaire du laboratoire. Peut servir au tri. Par défaut, les débuts les plus récents apparaissent en premier."
+        },
+        {
+          "label": "Afficher jusqu’au",
+          "description": "Fin d’affichage, ou un tiret si aucune fin n’est prévue. Peut servir au tri."
+        },
+        {
+          "label": "Actions",
+          "description": "Colonne du bouton Retirer. Toujours affichée."
+        }
+      ]
+    },
+    {
+      "title": "Commandes du tableau",
+      "paragraphs": [
+        "Si un filtre est invalide, le tableau reste vide et affiche « Ces filtres ne peuvent pas être appliqués ». Une taille de page invalide laisse aussi le tableau vide jusqu’à sa correction. S’il n’existe aucune annonce, la page propose Nouvelle annonce pour publier un avis, par exemple une fermeture un jour férié ou une maintenance prévue."
+      ],
+      "items": [
+        {
+          "label": "Appliquer, Plus de filtres, Tout effacer",
+          "description": "Appliquer combine la recherche et les filtres et revient à la première page. Tout effacer apparaît dès qu’un filtre est actif. Retirer une pastille efface le critère correspondant et conserve les autres."
+        },
+        {
+          "label": "Colonnes",
+          "description": "Affichez, masquez ou réorganisez les colonnes. Titre et Actions restent affichées. La disposition est enregistrée pour votre compte. Réinitialiser les colonnes rétablit les valeurs par défaut."
+        },
+        {
+          "label": "Lignes par page",
+          "description": "25 par défaut. Choisissez 25, 50 ou 100 et sélectionnez Afficher. Le pied du tableau indique la plage de lignes affichée et le total."
+        }
+      ]
+    }
+  ]
+}

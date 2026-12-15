@@ -1,0 +1,72 @@
+{
+  "title": "Formulaire des limites de session",
+  "purpose": "Fixez le délai de déconnexion pour inactivité et la durée maximale des sessions du personnel ou du portail client. Indiquez le motif.",
+  "summary": "Fixez le délai de déconnexion pour inactivité et la durée maximale des sessions des comptes du personnel ou du portail client. Un motif est obligatoire. Seul le rôle Administration donne accès à ce formulaire.",
+  "tasks": [
+    {
+      "title": "Régler le délai de déconnexion pour inactivité",
+      "steps": [
+        "Dans [[Déconnecter après une inactivité de]], saisissez un nombre de minutes de 5 à 60.",
+        "Indiquez le [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Modifier la durée maximale de la session",
+      "steps": [
+        "Dans [[Durée maximale de la session]], saisissez un nombre d’heures de 1 à 24, indiquez le motif et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Confirmer votre identité",
+      "steps": [
+        "Si le formulaire affiche [[Votre mot de passe]] ou [[Code de l’application d’authentification ou code de récupération]], renseignez les champs demandés avant d’enregistrer."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le formulaire modifie les limites pour un seul groupe de comptes à la fois. Le titre indique s’il s’agit des comptes du personnel ou du portail client.",
+    "Chaque compte concerné est soumis à la nouvelle limite dès sa prochaine requête. Si une session est inactive depuis plus longtemps que la nouvelle limite, elle prend fin à ce moment-là.",
+    "Ouvrir une page, enregistrer ou sélectionner Rester connecté compte comme activité. Lire ou saisir du texte sur une page ne compte pas.",
+    "L’enregistrement demande de confirmer votre identité, sauf si vous l’avez déjà fait dans ce navigateur il y a quelques minutes."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "items": [
+        {
+          "label": "Déconnecter après une inactivité de",
+          "description": "Nombre entier de minutes obligatoire, de 5 à 60. Sinon, le message « Choisissez entre 5 et 60 minutes. » s’affiche. Ouvrir une page, enregistrer ou sélectionner Rester connecté compte comme activité. Lire ou saisir du texte sur une page ne compte pas."
+        },
+        {
+          "label": "Durée maximale de la session",
+          "description": "Nombre entier d’heures obligatoire, de 1 à 24. Sinon, le message « Choisissez entre 1 et 24 heures. » s’affiche. La durée est comptée à partir de la connexion, quelle que soit l’activité."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 2 000 caractères au maximum. Conservé avec la modification dans l’historique de Paramètres de sécurité."
+        },
+        {
+          "label": "Confirmer votre identité",
+          "description": "S’affiche seulement si votre dernière confirmation dans ce navigateur est trop ancienne. Renseignez Votre mot de passe si le compte en possède un qui est utilisable et Code de l’application d’authentification ou code de récupération s’il dispose d’une application d’authentification. Aucun changement n’est validé ni enregistré tant que la confirmation n’est pas acceptée."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement",
+      "items": [
+        {
+          "label": "Enregistrer les modifications",
+          "description": "Enregistre les limites et revient à Paramètres de sécurité avec un message tel que « Les limites de session ont été enregistrées (Personnel). ». Si rien n’a changé, le message « Aucune modification à enregistrer. » s’affiche. L’audit conserve les valeurs précédentes et nouvelles ainsi que le motif."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à Paramètres de sécurité sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si les limites ont changé depuis l’ouverture du formulaire, l’enregistrement est refusé et votre saisie est conservée. Rechargez la page et comparez les limites en vigueur avant de réessayer."
+        }
+      ]
+    }
+  ]
+}

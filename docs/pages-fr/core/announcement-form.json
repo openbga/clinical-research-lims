@@ -1,0 +1,99 @@
+{
+  "title": "Formulaire d’annonce",
+  "purpose": "Publiez un avis sur la page de connexion, le tableau de bord du personnel ou l’accueil du portail client, ou modifiez une annonce qui n’a pas été retirée.",
+  "summary": "Rédigez un avis, choisissez où et quand l’afficher, puis publiez-le. Seul le rôle Administration donne accès à ce formulaire. Une annonce retirée s’ouvre en lecture seule.",
+  "tasks": [
+    {
+      "title": "Publier une annonce",
+      "steps": [
+        "Saisissez un [[Titre]] et un [[Message]], puis choisissez l’[[Importance]].",
+        "Sous [[Afficher sur]], cochez chaque emplacement où l’annonce doit apparaître.",
+        "Gardez l’heure proposée dans [[Afficher à partir du]] pour commencer maintenant, ou indiquez une heure ultérieure pour programmer l’affichage. Sélectionnez [[Publier l’annonce]]."
+      ]
+    },
+    {
+      "title": "Programmer la fin d’une annonce",
+      "steps": [
+        "Renseignez [[Afficher jusqu’au]] avec une date et une heure postérieures à [[Afficher à partir du]]. Laissez le champ vide pour afficher l’annonce jusqu’à son retrait.",
+        "Sélectionnez [[Publier l’annonce]] ou [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Modifier une annonce",
+      "steps": [
+        "Ouvrez l’annonce depuis la liste, apportez vos modifications et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Mettre des mots en évidence",
+      "steps": [
+        "Dans le [[Message]], encadrez les mots de deux astérisques de chaque côté, par exemple **fermé aujourd’hui**. Ils s’afficheront en gras."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La page de connexion est publique. Toute personne peut y lire une annonce avant de se connecter. Évitez d’y inclure des informations sur les clients ou des informations confidentielles.",
+    "À chaque emplacement, seules les annonces en cours pour le public concerné s’affichent, de la plus récente à la plus ancienne.",
+    "Une annonce retirée reste en lecture seule et ne peut plus être affichée. Publiez-en une nouvelle si nécessaire.",
+    "Si l’annonce a changé depuis l’ouverture du formulaire, l’enregistrement est refusé et votre saisie est conservée. Rechargez la page et comparez les valeurs avant de réessayer."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Le titre et le message sont obligatoires. Les espaces en début et en fin de saisie sont supprimés des deux champs avant l’enregistrement."
+      ],
+      "items": [
+        {
+          "label": "Titre",
+          "description": "Obligatoire, 120 caractères au maximum. S’affiche comme titre de l’avis."
+        },
+        {
+          "label": "Message",
+          "description": "Obligatoire, en texte brut, 2 000 caractères au maximum. Les sauts de ligne sont conservés. Les mots encadrés de deux astérisques de chaque côté s’affichent en gras. Les autres marques de mise en forme et les liens s’affichent tels que vous les avez saisis."
+        },
+        {
+          "label": "Importance",
+          "description": "Avis (par défaut) ou Important. Les annonces importantes portent la mention Important et utilisent les couleurs d’avertissement."
+        },
+        {
+          "label": "Afficher sur",
+          "description": "Choisissez au moins un emplacement parmi Page de connexion (accessible au public avant la connexion), Tableau de bord du personnel et Accueil du portail client. Le compte détermine le public. Un utilisateur du portail client ne voit donc jamais une annonce destinée au personnel. Un compte sans accès ne voit aucune annonce."
+        },
+        {
+          "label": "Afficher à partir du",
+          "description": "Début de l’affichage à la minute près, dans le fuseau horaire du laboratoire. Par défaut, une nouvelle annonce s’affiche à l’heure actuelle. Indiquez une heure ultérieure pour la programmer."
+        },
+        {
+          "label": "Afficher jusqu’au",
+          "description": "Facultatif. Fin de l’affichage. La date et l’heure doivent être postérieures à celles d’Afficher à partir du. Laissez le champ vide pour afficher l’annonce jusqu’à son retrait."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement, historique et annonces retirées",
+      "items": [
+        {
+          "label": "Publier l’annonce / Enregistrer les modifications",
+          "description": "Publier l’annonce figure sur le formulaire de création et Enregistrer les modifications sur le formulaire de modification. Les deux ramènent à la liste avec le message « L’annonce a été publiée. » ou « L’annonce a été enregistrée. ». Si rien n’a changé, le message « Aucune modification à enregistrer. » s’affiche. Chaque publication et chaque modification est auditée avec les valeurs précédentes et nouvelles, comme le précise une note sur la page."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à la liste sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si l’annonce a changé depuis l’ouverture du formulaire, un message vous en informe. L’enregistrement est refusé et votre saisie est conservée. Rechargez la page et comparez les valeurs."
+        },
+        {
+          "label": "Retiré",
+          "description": "Une annonce retirée s’ouvre en lecture seule et indique la date et l’heure de son retrait. Le bouton d’enregistrement est absent. Le retrait s’effectue depuis la liste."
+        },
+        {
+          "label": "Historique",
+          "description": "Sur le formulaire de modification, un panneau Historique présente jusqu’aux 20 derniers événements enregistrés (publication, modification, retrait), avec la personne et l’heure, du plus récent au plus ancien."
+        }
+      ]
+    }
+  ]
+}

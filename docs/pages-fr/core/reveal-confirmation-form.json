@@ -1,0 +1,90 @@
+{
+  "title": "Modifier la confirmation avant l’affichage des informations des patients",
+  "purpose": "Indiquez si le personnel doit confirmer son identité avant le premier affichage d’informations sur un patient dans chaque session. Indiquez le motif de la modification.",
+  "summary": "Choisissez si le personnel doit confirmer son identité avant son premier affichage d’informations sur un patient dans chaque session. Seul le rôle Administration peut modifier ce paramètre, avec un motif.",
+  "tasks": [
+    {
+      "title": "Exiger une confirmation avant l’affichage",
+      "steps": [
+        "Cochez [[Confirmer l’identité avant le premier affichage de la session]].",
+        "Expliquez la modification dans [[Motif]].",
+        "Si la section Confirmer votre identité s’affiche, renseignez [[Votre mot de passe]], [[Code de l’application d’authentification ou code de récupération]], ou les deux, selon ce qui est demandé.",
+        "Sélectionnez [[Enregistrer les modifications]]. Vous revenez à Paramètres de sécurité."
+      ]
+    },
+    {
+      "title": "Ne plus demander de confirmation",
+      "steps": [
+        "Décochez la case, indiquez un [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Revenir sans enregistrer",
+      "steps": [
+        "Sélectionnez [[Annuler]]. Le paramètre reste tel quel."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le paramètre s’applique à partir du prochain affichage dans chaque session. Si l’identité a déjà été confirmée dans la session, elle ne sera plus demandée jusqu’à la fin de celle-ci.",
+    "Un compte du personnel sans mot de passe ni application d’authentification ne peut pas confirmer son identité et ne peut donc rien afficher tant que la confirmation est exigée.",
+    "Chaque affichage est consigné. La confirmation ajoute une étape et les autorisations d’affichage restent les mêmes.",
+    "Si ce paramètre a été enregistré depuis l’ouverture du formulaire, votre modification est refusée et votre choix est conservé. Rechargez la page et comparez les valeurs.",
+    "Pour enregistrer, confirmez votre identité avec le mot de passe, un code ou les deux, selon le formulaire. Une confirmation dans ce navigateur au cours des 5 dernières minutes suffit."
+  ],
+  "sections": [
+    {
+      "title": "Accès",
+      "paragraphs": [
+        "Seul le rôle Administration peut ouvrir ce formulaire. L’accès est refusé aux autres rôles du personnel, aux comptes du portail client et aux superutilisateurs sans ce rôle. Le bouton Modifier du panneau Afficher les informations des patients dans Paramètres de sécurité ouvre le formulaire en boîte de dialogue ou en pleine page. Vous revenez ensuite à Paramètres de sécurité. Votre rôle en vigueur est vérifié de nouveau lors de l’enregistrement."
+      ]
+    },
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Confirmer l’identité avant le premier affichage de la session",
+          "description": "Si la case est cochée, le personnel doit confirmer son identité avant le premier affichage d’informations sur un patient après chaque connexion. La page demande le mot de passe et, si une application d’authentification est configurée, un code de cette application ou un code de récupération. Un compte sans mot de passe renseigne uniquement le code. La confirmation vaut pour les affichages suivants de la même session. Une nouvelle connexion la redemande, même avec le même compte et le même navigateur. Si la case est décochée, l’autorisation d’affichage suffit. La case est décochée jusqu’au premier enregistrement du paramètre."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 2 000 caractères au maximum. Conservé avec la modification dans l’historique de Paramètres de sécurité."
+        },
+        {
+          "label": "Votre mot de passe",
+          "description": "Lorsque l’enregistrement exige une confirmation et que votre compte dispose d’un mot de passe, ce champ apparaît après le motif sous Confirmer votre identité. Saisissez votre mot de passe actuel. Si le champ est vide, la page vous demande de saisir votre mot de passe pour enregistrer la modification. En cas de refus, le message « Mot de passe incorrect. » s’affiche. Si le mot de passe est accepté mais que le code est refusé, saisissez de nouveau le mot de passe avec le code. La page ne conserve pas le mot de passe."
+        },
+        {
+          "label": "Code de l’application d’authentification ou code de récupération",
+          "description": "Sous Confirmer votre identité, ce champ s’affiche si votre compte dispose d’une application d’authentification. Saisissez un code de cette application ou un code de récupération inutilisé. Celui-ci ne pourra plus servir après utilisation. Si le champ est vide, la page vous demande de saisir un code pour enregistrer. En cas de refus, le message « Code incorrect. » s’affiche. Le mot de passe est vérifié en premier. S’il est refusé, le code reste utilisable puisqu’il n’a pas été vérifié."
+        },
+        {
+          "label": "Enregistrer les modifications",
+          "description": "Après confirmation de votre identité, enregistre le paramètre dans un événement d’audit avec votre nom, les valeurs précédente et nouvelle et votre motif. Le message « La confirmation avant l’affichage des informations des patients a été enregistrée. » s’affiche. Si la valeur est identique, rien n’est consigné et le message « Aucune modification à enregistrer. » s’affiche."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à Paramètres de sécurité sans enregistrer."
+        }
+      ]
+    },
+    {
+      "title": "Confirmer votre identité",
+      "paragraphs": [
+        "L’enregistrement demande une confirmation de votre identité, sauf si vous l’avez donnée dans ce navigateur au cours des 5 dernières minutes. La section Confirmer votre identité apparaît alors après le motif et l’enregistrement attend que votre saisie soit acceptée. La connexion seule ne vaut pas confirmation, et toute nouvelle connexion efface les confirmations précédentes, même avec le même compte et le même navigateur. Après confirmation, les autres pages qui l’exigent (limites de session, règle du second facteur et administration des comptes pour les superutilisateurs) ne la redemandent pas dans ce navigateur pendant 5 minutes.",
+        "Si la confirmation manque ou est refusée, aucun enregistrement ni événement d’audit ne sont créés. Votre choix et votre motif restent dans le formulaire. Un mot de passe ou un code refusé figure sous « Échec de la réauthentification » dans votre Historique des connexions et compte dans la limite de tentatives infructueuses. Votre saisie sous Confirmer votre identité n’est jamais conservée, consignée dans les journaux ni incluse dans un événement d’audit.",
+        "Un compte sans mot de passe ni application d’authentification doit définir un mot de passe avant de pouvoir confirmer son identité et enregistrer le paramètre."
+      ]
+    },
+    {
+      "title": "Règles et états",
+      "paragraphs": [
+        "Aucune confirmation n’est demandée avant le premier enregistrement. Le paramètre s’applique à partir du prochain affichage dans chaque session. Une session qui a déjà confirmé son identité pour l’affichage conserve la confirmation jusqu’à sa fin, même si le paramètre est désactivé puis réactivé. Dès la désactivation, les sessions peuvent afficher les informations sans confirmation à partir de leur prochaine demande.",
+        "Chaque demande d’affichage lit le paramètre au moment où la décision est prise. L’enregistrement attend la fin des affichages déjà en cours. Une demande d’affichage qui démarre pendant cette attente utilise la valeur enregistrée.",
+        "Le formulaire conserve la version du paramètre présentée à l’ouverture. Si une autre personne a enregistré une modification entre-temps, l’enregistrement est refusé, votre choix est conservé et la page vous invite à recharger puis à comparer. Cette vérification suit la confirmation de votre identité.",
+        "Ni le portail ni les pages d’étude n’affichent de données identifiantes. Conservez la clé qui relie les codes des participants à leur identité hors de l’application.",
+        "Le laboratoire décide s’il active ce paramètre. Il est désactivé par défaut."
+      ]
+    }
+  ]
+}
