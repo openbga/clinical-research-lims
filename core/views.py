@@ -198,6 +198,13 @@ def _research_queues(user, roles, studies):
                 "info",
                 "Studies with a handoff awaiting the sponsor's acceptance or rejection.",
             ),
+            (
+                "acknowledgements",
+                "Acknowledgements to review",
+                "exclamation-triangle",
+                "warning",
+                "Studies with unresolved row findings, even after a final sponsor response.",
+            ),
         ):
             yield _queue(
                 label,

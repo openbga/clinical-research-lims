@@ -20,6 +20,12 @@
 {% endblock %}
 {% block content %}
 {% if warning %}{% notice tone="warning" blocking=True label="Check the next file" %}{{ warning }}{% endnotice %}{% endif %}
+{% if has_reviews %}
+  {% notice tone="warning" label="Acknowledgements to review" %}
+    Check row findings with the sponsor separately from the final response.
+    {% if not reviews_only %}<a href="?review=yes#transfers-heading">Show transfers to review</a>{% endif %}
+  {% endnotice %}
+{% endif %}
 {% if latest_changed %}
   {% notice tone="warning" label="Affected deliveries" %}
     For at least one specimen, the last delivered revision differs from the current release or no release is eligible. Check <a href="{% url 'transfer-detail' latest_changed.pk %}">{{ latest_changed }}</a> and follow up with the sponsor. A correction appears in the preview only after release.
@@ -52,22 +58,25 @@
   {% if plan %}{% include "transfers/_rows.html" with rows=plan.rows title="Released results" only %}{% endif %}
   {% if spec %}{% include "transfers/_specification.html" with mapping=mapping spec=spec only %}{% endif %}
   {% panel title="Transfers" heading_id="transfers-heading" count=batches.paginator.count table=True %}
-    {% fill actions %}{% if changes_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-study' study.pk %}#transfers-heading">Show all transfers</a>{% endif %}{% endfill %}
+    {% fill actions %}{% if changes_only or reviews_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-study' study.pk %}#transfers-heading">Show all transfers</a>{% endif %}{% endfill %}
     {% if changes_only and not latest_changed %}
       <p>No deliveries are still affected.</p>
+    {% elif reviews_only and not has_reviews %}
+      {% empty_state kind="empty" title="No acknowledgements to review" body="Show all transfers to check earlier comparisons." %}
     {% else %}
     {% list_results items=batches paginate=False empty_title="No transfers yet" empty_body="Prepared files and sponsor responses will appear here." %}
       <div class="vr-table-wrap">
         <table class="table table-hover vr-table" aria-labelledby="transfers-heading">
           <thead><tr>
-            <th scope="col">Transfer</th><th scope="col">Status</th><th scope="col">Prepared at</th>
+            <th scope="col">Transfer</th><th scope="col">Status</th><th scope="col">Row review</th><th scope="col">Prepared at</th>
             <th scope="col">Specification</th><th scope="col" class="text-end">Rows</th>
           </tr></thead>
           <tbody>
           {% for batch in batches %}
             <tr>
               <th scope="row"><a class="vr-row-link" href="{% url 'transfer-detail' batch.pk %}">{{ batch }}</a></th>
-              <td>{% status label=batch.label tone=batch.tone plain=True %}{% if batch.changed_since_delivery %}<br>{% status label="Affected deliveries" tone="warning" plain=True %}{% endif %}</td>
+              <td><div>{% status label=batch.label tone=batch.tone plain=True %}{% if batch.changed_since_delivery %}<br>{% status label="Affected deliveries" tone="warning" plain=True %}{% endif %}</div></td>
+              <td>{% if batch.acknowledgements_to_review %}<a href="{% url 'transfer-detail' batch.pk %}?review=yes#acknowledgements-heading">Review findings</a>{% else %}—{% endif %}</td>
               <td><time datetime="{{ batch.prepared_at|date:'c' }}">{{ batch.prepared_at|date:"Y-m-d H:i T" }}</time></td>
               <td>Version {{ batch.specification.version }}</td>
               <td class="text-end">{{ batch.row_count }}</td>

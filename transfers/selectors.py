@@ -10,7 +10,7 @@ from results.selectors import released_results
 from studies.models import Requirement
 
 from .layout import FIELDS, checksum, csv_bytes
-from .models import Specification, State, Transfer, TransferRow
+from .models import Acknowledgement, Specification, State, Transfer, TransferRow
 from .permissions import transfer_studies
 
 BATCH_SIZE = 100
@@ -20,7 +20,22 @@ QUEUES = {
     "sent": {"awaiting_response": True},
     "setup": {"mapping_version__isnull": True},
     "changed": {"changed_since_delivery": True},
+    "acknowledgements": {"acknowledgements_to_review": True},
 }
+
+
+def open_acknowledgements():
+    """For composition within a study scope already authorized by the caller."""
+    return Acknowledgement.objects.filter(review__isnull=True).exclude(
+        missing=0, unknown=0, duplicates=0, rejected=0
+    )
+
+
+def unresolved_acknowledgements(user, study):
+    return open_acknowledgements().filter(
+        transfer__specification__study=study,
+        transfer__specification__study__in=transfer_studies(user),
+    )
 
 
 def study_queue(user):
@@ -36,6 +51,9 @@ def study_queue(user):
         mapping_version=Subquery(specs.values("version")[:1]),
         awaiting_handoff=Exists(batches.filter(state=State.PREPARED)),
         awaiting_response=Exists(batches.filter(state=State.SENT)),
+        acknowledgements_to_review=Exists(
+            open_acknowledgements().filter(transfer__specification__study_id=OuterRef("pk"))
+        ),
     )
 
 
@@ -83,7 +101,12 @@ def delivery_history(user, study):
     return (
         batches_for(study)
         .filter(specification__study__in=transfer_studies(user))
-        .annotate(changed_since_delivery=Exists(changes))
+        .annotate(
+            changed_since_delivery=Exists(changes),
+            acknowledgements_to_review=Exists(
+                open_acknowledgements().filter(transfer_id=OuterRef("pk"))
+            ),
+        )
     )
 
 

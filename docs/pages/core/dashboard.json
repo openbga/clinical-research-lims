@@ -45,7 +45,8 @@
     "Your role determines which queues you see. Study assignments determine which records count. Administrators see all studies.",
     "The queue count is the same number you get when you open its list, so what you see on the dashboard is what you find there.",
     "Client portal accounts do not see this page. They are taken to the portal home page.",
-    "Transfer queues count studies. One study can have more than one file awaiting a response."
+    "Transfer queues count studies. One study can have more than one file awaiting a response.",
+    "[[Acknowledgements to review]] stays open after a final sponsor response until someone reviews each comparison with findings."
   ],
   "sections": [
     {
@@ -150,6 +151,10 @@
           "description": "Studies with a file handed off but no recorded response for that file."
         },
         {
+          "label": "Acknowledgements to review",
+          "description": "Data managers and supervisors see each assigned study with outstanding row findings once. Administrators see all such studies. Open Review findings to investigate missing, unknown, duplicate or rejected releases. Each comparison needs its own review, separate from the final sponsor response."
+        },
+        {
           "label": "Active organizations without an active contact",
           "description": "Counts active client organizations that have no active contact (an organization with no contacts at all counts). Shown to Laboratory supervisors, Accessioning and client services staff and Administrators. With work waiting it is marked Incomplete. Opens the client list with Status set to Active and Contacts set to No active contact. Add the people the laboratory deals with there."
         },
@@ -197,6 +202,8 @@
     "studies/permissions.py",
     "specimens/selectors.py",
     "results/selectors.py",
-    "transfers/selectors.py"
+    "transfers/selectors.py",
+    "transfers/templates/transfers/list.html",
+    "tests/test_research_journey.py"
   ]
 }

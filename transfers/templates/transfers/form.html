@@ -7,11 +7,16 @@
     Use this form only to record a delivery that already happened. The file was prepared at <time datetime="{{ batch.prepared_at|date:'c' }}">{{ batch.prepared_at|date:"Y-m-d H:i:s T" }}</time>. Check the file name and sponsor against the delivery record.
   {% endnotice %}
 {% endif %}
-{% form_page form=form cancel_url=cancel_url submit_label=submit_label destructive=destructive times=prior_delivery %}
+{% form_page form=form cancel_url=cancel_url submit_label=submit_label destructive=destructive times=prior_delivery multipart=form.is_multipart %}
   {% fill note %}
     {% if batch %}<strong>{{ batch }}.csv</strong> · {% endif %}{{ study.code }} · {{ study.sponsor }}
     {% if not batch %}Each local test code has one sponsor code across all protocol versions. Use a different local code in an amendment when the sponsor needs a distinct code.{% endif %}
     {% if destructive %}Void only an unsent file. Discard any downloaded copies.{% endif %}
+    {% if form.is_multipart %}
+      Enter <strong>{{ batch }}</strong> in the transfer column on every line. Keep the original CSV under your transfer agreement. Only the checksum and comparison details are saved here.
+    {% elif comparison %}
+      Review <strong>{{ comparison }}</strong> only after resolving all its findings with the sponsor. The decision for the whole transfer stays separate.
+    {% endif %}
   {% endfill %}
   {% include "includes/grouped_fields.html" %}
 {% endform_page %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}
+{% url 'transfer-list' as list_url %}{% url 'transfer-study' study.pk as study_url %}{% url 'transfer-detail' batch.pk as batch_url %}
+{% breadcrumbs section="Sponsor transfers" section_url=list_url record=study.code record_url=study_url child=batch child_url=batch_url current=page_title %}
+{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li>{% include "transfers/_acknowledgement_status.html" with comparison=comparison only %}</li>
+    <li>{{ batch }}</li><li>{{ study.code }}</li><li>{{ study.sponsor }}</li>
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if comparison.outstanding %}<a class="btn btn-primary" href="{% url 'transfer-review' batch.pk comparison.pk %}">Review acknowledgement</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% if comparison.outstanding %}
+  {% notice tone="warning" label="Follow up with the sponsor" %}
+    Match the checksum to your original acknowledgement. Check all findings before recording a review. A new comparison keeps this one open.
+  {% endnotice %}
+{% endif %}
+{% record_layout %}
+  {% fill lead %}
+    {% panel title="Acknowledgement comparison" %}
+      <dl class="vr-facts">
+        {% fact label="Transfer" %}<a href="{% url 'transfer-detail' batch.pk %}">{{ batch }}</a> · {{ batch.label }}{% endfact %}
+        {% fact label="Data lines" value=comparison.lines %}
+        {% fact label="Coverage" %}{{ comparison.complete|yesno:"One per release,Check rows" }}{% endfact %}
+        {% fact label="SHA-256 checksum" wide=True %}<span class="text-break">{{ comparison.checksum }}</span>{% endfact %}
+      </dl>
+      <dl class="vr-facts">
+        {% fact label="Accepted" value=comparison.accepted %}
+        {% fact label="Rejected" value=comparison.rejected %}
+        {% fact label="Missing" value=comparison.missing %}
+        {% fact label="Duplicate" value=comparison.duplicates %}
+        {% fact label="Unknown" value=comparison.unknown %}
+      </dl>
+      <p>Each release counts once. Only single replies to frozen releases count as accepted or rejected. The final response for the whole transfer is recorded separately.</p>
+    {% endpanel %}
+  {% endfill %}
+  {% panel title="Findings" heading_id="findings-heading" count=findings.paginator.count table=True %}
+    {% list_results items=findings paginate=False empty_title="No findings" empty_body="Every frozen release has one accepted reply." %}
+      <div class="vr-table-wrap">
+        <table class="table table-hover vr-table" aria-labelledby="findings-heading">
+          <thead><tr>
+            <th scope="col">Frozen release</th><th scope="col">Finding</th>
+            <th scope="col">Accepted lines</th><th scope="col">Rejected lines</th>
+            <th scope="col">Follow-up</th>
+          </tr></thead>
+          <tbody>
+          {% for item in findings %}
+            <tr>
+              <th scope="row">{% if item.row_id %}<a class="vr-row-link" href="{% url 'transfer-detail' batch.pk %}#transfer-row-{{ item.row_id }}">Release {{ item.row.cells.release }}</a>{% else %}Unknown{% endif %}</th>
+              <td class="text-wrap">{{ item.label }}</td>
+              <td class="text-wrap">{{ item.accepted_lines|join:", "|default:"—" }}</td>
+              <td class="text-wrap">{{ item.rejected_lines|join:", "|default:"—" }}</td>
+              <td class="vr-wrap">
+                {% if item.kind == "missing" %}Ask for the missing reply.
+                {% elif item.kind == "unknown" %}Check the original lines and confirm the transfer.
+                {% elif item.kind == "duplicate" %}Confirm a single decision for this release.
+                {% else %}Clarify the rejection and any correction needed.{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% pagination page_obj=findings noun="findings" fixed_size=True %}
+    {% endlist_results %}
+  {% endpanel %}
+  {% history_panel events=comparison %}
+    {% history_item title="Acknowledgement compared" at=comparison.compared_at actor=comparison.actor %}
+    {% if comparison.review %}
+      {% history_item title="Acknowledgement reviewed" at=comparison.review.reviewed_at actor=comparison.review.actor reason=comparison.review.reason %}
+    {% endif %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=page_title %}{% endblock %}

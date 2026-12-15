@@ -22,11 +22,18 @@
     {% endif %}
   {% elif batch.state != "void" %}
     <a class="btn btn-outline-secondary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}Download archive CSV</a>
+    <a class="btn btn-outline-secondary" href="{% url 'transfer-compare' batch.pk %}">Compare acknowledgement</a>
     {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">Record response</a>{% endif %}
   {% endif %}
 {% endblock %}
 {% block content %}
 {% if blocked %}{% notice tone="warning" label="Do not send" blocking=True %}{{ warning }}{% endnotice %}{% endif %}
+{% if has_reviews %}
+  {% notice tone="warning" label="Acknowledgements to review" %}
+    Resolve each file’s findings with the sponsor. Recording the final response leaves these reviews open.
+    {% if not reviews_only %}<a href="?review=yes#acknowledgements-heading">Show comparisons to review</a>{% endif %}
+  {% endnotice %}
+{% endif %}
 {% if historical %}
   {% notice tone="warning" label="Historical results" %}
     One or more rows in this archive differ from the current release or have no eligible release. Check <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a> for current releases before preparing another file.
@@ -63,6 +70,37 @@
       {% endif %}
     {% endpanel %}
   {% endfill %}
+  {% if batch.delivered %}
+    {% panel title="Acknowledgements" heading_id="acknowledgements-heading" count=comparisons.paginator.count table=True %}
+      {% fill actions %}{% if reviews_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-detail' batch.pk %}#acknowledgements-heading">Show all comparisons</a>{% endif %}{% endfill %}
+      {% if reviews_only and not has_reviews %}
+        {% empty_state kind="empty" title="No acknowledgements to review" body="Show all comparisons to check the history." %}
+      {% else %}
+        {% list_results items=comparisons paginate=False empty_title="No acknowledgements compared" empty_body="Compare a sponsor CSV to check each release. Record the final response separately." %}
+          <div class="vr-table-wrap">
+            <table class="table table-hover vr-table" aria-labelledby="acknowledgements-heading">
+              <thead><tr>
+                <th scope="col">Comparison</th><th scope="col">Status</th><th scope="col">Coverage</th>
+                <th scope="col">Compared by</th><th scope="col">Compared at</th>
+              </tr></thead>
+              <tbody>
+                {% for comparison in comparisons %}
+                  <tr>
+                    <th scope="row"><a class="vr-row-link" href="{% url 'transfer-acknowledgement' batch.pk comparison.pk %}">{{ comparison }}</a></th>
+                    <td>{% include "transfers/_acknowledgement_status.html" with comparison=comparison plain=True only %}</td>
+                    <td>{{ comparison.complete|yesno:"One per release,Check rows" }}</td>
+                    <td>{{ comparison.actor.get_username }}</td>
+                    <td><time datetime="{{ comparison.compared_at|date:'c' }}">{{ comparison.compared_at|date:"Y-m-d H:i T" }}</time></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% pagination page_obj=comparisons noun="comparisons" fixed_size=True %}
+        {% endlist_results %}
+      {% endif %}
+    {% endpanel %}
+  {% endif %}
   {% include "transfers/_rows.html" with rows=rows title="Frozen results" only %}
   {% include "transfers/_specification.html" with mapping=mapping spec=batch.specification only %}
   {% history_panel events=history heading_id="history-heading" %}

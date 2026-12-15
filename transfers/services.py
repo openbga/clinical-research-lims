@@ -5,12 +5,23 @@ from datetime import datetime
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.views.decorators.debug import sensitive_variables
 
 from accounts.roles import require_role
 from core.audit import record_event
 
-from .layout import FIELDS, validate_mapping
-from .models import Event, Specification, State, Transfer, TransferRow
+from . import acknowledgements
+from .layout import FIELDS, checksum, validate_mapping
+from .models import (
+    Acknowledgement,
+    AcknowledgementFinding,
+    AcknowledgementReview,
+    Event,
+    Specification,
+    State,
+    Transfer,
+    TransferRow,
+)
 from .permissions import PRIOR_DELIVERY_ROLE, hold_study
 from .selectors import batches_for, current_spec, preview, published_codes, stale
 
@@ -158,3 +169,59 @@ def record_prior_delivery(
     if occurred_at > timezone.now():
         raise ValidationError({"occurred_at": "Delivery cannot be in the future."})
     return _append_event(actor, transfer, State.SENT, reference, reason, occurred_at=occurred_at)
+
+
+@sensitive_variables()
+@transaction.atomic
+def compare_acknowledgement(*, actor, study_id, transfer_id, content):
+    """Return the original comparison on a retry, even after its review or a final response."""
+    actor, transfer = _held_transfer(actor, study_id, transfer_id)
+    if not transfer.delivered:
+        raise ValidationError("Only a delivered transfer can have an acknowledgement.")
+    if not isinstance(content, bytes) or len(content) > acknowledgements.MAX_BYTES:
+        raise ValidationError("Choose a CSV file no larger than 128 KiB.")
+    digest = checksum(content)
+    previous = transfer.acknowledgements.filter(checksum=digest).first()
+    if previous:
+        return previous, False
+    # A reissue can repeat release IDs. Use this delivery's frozen IDs alone.
+    expected = transfer.rows.values_list("cells__release", "pk")
+    summary, findings = acknowledgements.compare(content, str(transfer), expected)
+    comparison = Acknowledgement.objects.create(
+        actor=actor, transfer=transfer, checksum=digest, **summary
+    )
+    for finding in findings:
+        finding.acknowledgement = comparison
+    AcknowledgementFinding.objects.bulk_create(findings)
+    record_event(
+        actor=actor,
+        action="transfer.compared",
+        obj=transfer,
+        after={"acknowledgement": comparison.pk, "sha256": digest, **summary},
+    )
+    return comparison, True
+
+
+@sensitive_variables()
+@transaction.atomic
+def review_acknowledgement(*, actor, study_id, transfer_id, acknowledgement_id, reason):
+    actor, transfer = _held_transfer(actor, study_id, transfer_id)
+    comparison = (
+        transfer.acknowledgements.select_related("review").filter(pk=acknowledgement_id).first()
+    )
+    if not comparison:
+        raise PermissionDenied
+    if not comparison.outstanding:
+        raise ValidationError(
+            "This acknowledgement has no outstanding findings. Check its history."
+        )
+    review = AcknowledgementReview.objects.create(
+        actor=actor, acknowledgement=comparison, reason=_text(reason, "reason", 500)
+    )
+    record_event(
+        actor=actor,
+        action="transfer.acknowledgement_reviewed",
+        obj=transfer,
+        after={"acknowledgement": comparison.pk, "review": review.pk},
+    )
+    return review

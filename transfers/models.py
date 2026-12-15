@@ -5,6 +5,7 @@ comes from its latest event. Sending, voiding or rejecting never alters the file
 """
 
 from django.conf import settings
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.db.models import F, OuterRef, Q, Subquery, Value
 from django.db.models.functions import Coalesce
@@ -81,6 +82,10 @@ class Transfer(models.Model):
     def tone(self):
         return TONES[self.state]
 
+    @property
+    def delivered(self):
+        return self.state in (State.SENT, State.ACCEPTED, State.REJECTED)
+
 
 class TransferRow(models.Model):
     transfer = models.ForeignKey(Transfer, on_delete=models.PROTECT, related_name="rows")
@@ -146,3 +151,110 @@ class Event(models.Model):
         if self.occurred_at:
             return "Prior delivery recorded"
         return "Handoff recorded" if self.action == State.SENT else self.get_action_display()
+
+
+class Acknowledgement(models.Model):
+    """One comparison per distinct file. Counts partition the union of release IDs."""
+
+    transfer = models.ForeignKey(
+        Transfer, on_delete=models.PROTECT, related_name="acknowledgements"
+    )
+    checksum = models.CharField(max_length=64)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    compared_at = models.DateTimeField(auto_now_add=True)
+    lines = models.PositiveIntegerField()
+    accepted = models.PositiveIntegerField()
+    rejected = models.PositiveIntegerField()
+    missing = models.PositiveIntegerField()
+    duplicates = models.PositiveIntegerField()
+    unknown = models.PositiveIntegerField()
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("-pk",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=("transfer", "checksum"), name="transfer_unique_acknowledgement"
+            ),
+            models.CheckConstraint(
+                condition=Q(lines__gt=0)
+                & Q(lines__gte=F("accepted") + F("rejected") + 2 * F("duplicates") + F("unknown")),
+                name="transfer_acknowledgement_lines",
+            ),
+        ]
+
+    def __str__(self):
+        return f"ACK-{self.pk:06d}"
+
+    @property
+    def complete(self):
+        return not (self.missing or self.duplicates or self.unknown)
+
+    @property
+    def outstanding(self):
+        return (not self.complete or self.rejected > 0) and not hasattr(self, "review")
+
+    @property
+    def label(self):
+        if self.outstanding:
+            return "Needs review"
+        return "Reviewed" if hasattr(self, "review") else "No findings"
+
+
+class FindingKind(models.TextChoices):
+    MISSING = "missing", "Missing"
+    UNKNOWN = "unknown", "Unknown release"
+    DUPLICATE = "duplicate", "Duplicate"
+    REJECTED = "rejected", "Rejected"
+
+
+class AcknowledgementFinding(models.Model):
+    """One group per exception. Unknown release IDs never leave the parser."""
+
+    acknowledgement = models.ForeignKey(
+        Acknowledgement, on_delete=models.PROTECT, related_name="findings"
+    )
+    row = models.ForeignKey(TransferRow, on_delete=models.PROTECT, null=True)
+    kind = models.CharField(max_length=10, choices=FindingKind)
+    accepted_lines = ArrayField(models.PositiveIntegerField())
+    rejected_lines = ArrayField(models.PositiveIntegerField())
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("pk",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=("acknowledgement", "row"), name="transfer_unique_finding"
+            ),
+            models.CheckConstraint(
+                condition=Q(kind=FindingKind.UNKNOWN, row__isnull=True)
+                | Q(
+                    kind__in=(FindingKind.MISSING, FindingKind.DUPLICATE, FindingKind.REJECTED),
+                    row__isnull=False,
+                ),
+                name="transfer_finding_reference",
+            ),
+        ]
+
+    @property
+    def label(self):
+        if len(self.accepted_lines) + len(self.rejected_lines) > 1:
+            conflict = self.accepted_lines and self.rejected_lines
+            label = "Conflicting duplicate" if conflict else "Duplicate"
+            return label if self.row_id else f"Unknown release · {label}"
+        return self.get_kind_display()
+
+
+class AcknowledgementReview(models.Model):
+    acknowledgement = models.OneToOneField(
+        Acknowledgement, on_delete=models.PROTECT, related_name="review"
+    )
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    reviewed_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.CheckConstraint(condition=~Q(reason=""), name="transfer_acknowledgement_reason")
+        ]

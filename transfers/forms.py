@@ -1,10 +1,13 @@
 """A mapping per published test and fixed, named source columns."""
 
 from django import forms
+from django.core.validators import FileExtensionValidator
+from django.views.decorators.debug import sensitive_variables
 
 from core.forms import GroupedForm, SearchFilter, StyledForm
 from studies.models import validate_code
 
+from .acknowledgements import MAX_BYTES, MAX_ROWS
 from .layout import DEFAULT_HEADERS, FIELDS, validate_header
 from .models import State
 
@@ -23,6 +26,7 @@ class QueueFilter(SearchFilter):
             ("sent", "Awaiting response"),
             ("setup", "No specification"),
             ("changed", "Affected deliveries"),
+            ("acknowledgements", "Acknowledgements to review"),
         ),
     )
 
@@ -158,3 +162,38 @@ class VoidForm(GroupedForm, StyledForm, forms.Form):
         label="Reason", max_length=500, widget=forms.Textarea(attrs={"rows": 3}), help_text=REASON
     )
     groups = (("Void an unsent preparation", (("reason", "col-12"),)),)
+
+
+class CompareAcknowledgementForm(GroupedForm, StyledForm, forms.Form):
+    file = forms.FileField(
+        label="Acknowledgement CSV",
+        widget=forms.FileInput(attrs={"accept": ".csv"}),
+        validators=[
+            FileExtensionValidator(["csv"], message="Choose a file with the .csv extension.")
+        ],
+        help_text=(
+            f"Use UTF-8 and the header transfer,release,status. Include 1 to {MAX_ROWS} data "
+            "rows in up to 128 KiB. Use one line per frozen release ID and the status "
+            "accepted or rejected. Leave out participant details and result values."
+        ),
+    )
+    groups = (("Compare against the delivered file", (("file", "col-12"),)),)
+
+    @sensitive_variables()
+    def clean_file(self):
+        if list(self.files) != ["file"] or len(self.files.getlist("file")) != 1:
+            raise forms.ValidationError("Choose one CSV file at a time.")
+        return self.cleaned_data["file"].read(MAX_BYTES + 1)
+
+
+class AcknowledgementReviewForm(GroupedForm, StyledForm, forms.Form):
+    reason = forms.CharField(
+        label="Review reason",
+        max_length=500,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        help_text=(
+            "Explain how you resolved these findings. Leave out names, file names, "
+            "release IDs, participant details and results."
+        ),
+    )
+    groups = (("Review this comparison", (("reason", "col-12"),)),)

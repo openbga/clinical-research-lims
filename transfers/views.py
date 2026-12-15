@@ -8,7 +8,7 @@ from django.db.models import Count
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.debug import sensitive_post_parameters
+from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from accounts.roles import has_role, require_role
@@ -20,6 +20,8 @@ from core.models import AccessKind
 
 from . import services
 from .forms import (
+    AcknowledgementReviewForm,
+    CompareAcknowledgementForm,
     HandoffForm,
     PriorDeliveryForm,
     QueueFilter,
@@ -40,6 +42,7 @@ from .selectors import (
     published_codes,
     stale,
     study_queue,
+    unresolved_acknowledgements,
 )
 
 TITLE = "Sponsor transfers"
@@ -66,6 +69,7 @@ def transfer_list(request):
                     "awaiting_handoff",
                     "awaiting_response",
                     "changed_since_delivery",
+                    "acknowledgements_to_review",
                 )
             },
             default_sort="code",
@@ -100,8 +104,11 @@ def study_detail(request, pk):
         prepared = batches.filter(state=State.PREPARED).first()
         changed = batches.filter(changed_since_delivery=True)
         latest_changed = changed.first()
-        changes_only = request.GET.get("changed") == "yes"
-        page = Paginator(changed if changes_only else batches, 20).get_page(request.GET.get("page"))
+        to_review = batches.filter(acknowledgements_to_review=True)
+        reviews_only = request.GET.get("review") == "yes"
+        changes_only = not reviews_only and request.GET.get("changed") == "yes"
+        visible = to_review if reviews_only else changed if changes_only else batches
+        page = Paginator(visible, 20).get_page(request.GET.get("page"))
         plan = None
         warning = ""
         if spec and not prepared:
@@ -128,6 +135,8 @@ def study_detail(request, pk):
                 "prepared_blocked": prepared and stale(actor, prepared),
                 "latest_changed": latest_changed,
                 "changes_only": changes_only,
+                "reviews_only": reviews_only,
+                "has_reviews": to_review.exists(),
                 "batches": page,
                 "plan": plan,
                 "warning": warning,
@@ -141,13 +150,19 @@ def study_detail(request, pk):
         )
 
 
-def _form_response(request, *, title, study, form, label, batch=None, destructive=False):
+def _form_response(
+    request, *, title, study, form, label, batch=None, destructive=False, comparison=None
+):
     crumbs = [
         (TITLE, reverse("transfer-list")),
         (study.code, reverse("transfer-study", args=[study.pk])),
     ]
     if batch:
         crumbs.append((str(batch), reverse("transfer-detail", args=[batch.pk])))
+    if comparison:
+        crumbs.append(
+            (str(comparison), reverse("transfer-acknowledgement", args=[batch.pk, comparison.pk]))
+        )
     cancel = crumbs[-1][1]
     return render(
         request,
@@ -159,6 +174,7 @@ def _form_response(request, *, title, study, form, label, batch=None, destructiv
             "batch": batch,
             "destructive": destructive,
             "prior_delivery": isinstance(form, PriorDeliveryForm),
+            "comparison": comparison,
             "submit_label": label,
             "cancel_url": cancel,
             "crumbs": [*crumbs, (title, None)],
@@ -242,6 +258,20 @@ def detail(request, pk):
             .exclude(state=State.VOID)
             .distinct()
         )
+        reviews_only = request.GET.get("review") == "yes"
+        comparisons = None
+        has_reviews = False
+        toc = [("file-heading", "Transfer file")]
+        if batch.delivered:
+            toc.append(("acknowledgements-heading", "Acknowledgements"))
+            pending = unresolved_acknowledgements(actor, batch.specification.study).filter(
+                transfer=batch
+            )
+            has_reviews = pending.exists()
+            records = pending if reviews_only else batch.acknowledgements.all()
+            comparisons = Paginator(records.select_related("actor", "review"), 20).get_page(
+                request.GET.get("page")
+            )
         access.note(request, AccessKind.RECORD, target=batch)
         access.note(request, AccessKind.HISTORY, target=batch)
         return render(
@@ -259,8 +289,11 @@ def detail(request, pk):
                 "later": later,
                 "warning": services.STALE_BATCH if blocked else "",
                 "history": [batch, *batch.events.select_related("actor")],
+                "has_reviews": has_reviews,
+                "reviews_only": reviews_only,
+                "comparisons": comparisons,
                 "toc": [
-                    ("file-heading", "Transfer file"),
+                    *toc,
                     ("transfer-rows-heading", "Frozen results"),
                     ("specification-heading", "File specification"),
                     ("history-heading", "History"),
@@ -345,4 +378,126 @@ def transition(request, pk, step):
         label=title,
         batch=batch,
         destructive=step == "void",
+    )
+
+
+@login_required
+@sensitive_post_parameters()
+@sensitive_variables()
+@require_http_methods(["GET", "HEAD", "POST"])
+def compare(request, pk):
+    with one_reading():
+        actor = reading_account(request)
+        batch = _transfer(actor, pk)
+    if not batch.delivered:
+        messages.warning(request, "Only a delivered transfer can have an acknowledgement.")
+        return redirect("transfer-detail", pk=pk)
+    posted = request.method == "POST"
+    form = CompareAcknowledgementForm(
+        request.POST if posted else None, request.FILES if posted else None
+    )
+    try:
+        valid = form.is_valid()
+    finally:
+        # Django's exception reporter lists request.FILES separately from the
+        # sensitive POST fields. Drop the original names as soon as validation ends.
+        if posted:
+            for _, uploads in request.FILES.lists():
+                for upload in uploads:
+                    upload.close()
+            request.FILES.clear()
+    if valid:
+        try:
+            comparison, created = services.compare_acknowledgement(
+                actor=actor,
+                study_id=batch.specification.study_id,
+                transfer_id=pk,
+                content=form.cleaned_data["file"],
+            )
+        except ValidationError as exc:
+            form.add_error("file", exc)
+        else:
+            if created:
+                messages.success(request, "Acknowledgement compared. The transfer is unchanged.")
+            else:
+                messages.info(
+                    request, "This file was already compared. Showing the original comparison."
+                )
+            return redirect("transfer-acknowledgement", pk=pk, ack_pk=comparison.pk)
+    access.note(request, AccessKind.RECORD, target=batch)
+    return _form_response(
+        request,
+        title="Compare acknowledgement",
+        study=batch.specification.study,
+        batch=batch,
+        form=form,
+        label="Compare acknowledgement",
+    )
+
+
+def _comparison(batch, ack_pk):
+    return get_object_or_404(
+        batch.acknowledgements.select_related("actor", "review__actor"), pk=ack_pk
+    )
+
+
+@login_required
+@require_safe
+def acknowledgement(request, pk, ack_pk):
+    with one_reading():
+        batch = _transfer(reading_account(request), pk)
+        comparison = _comparison(batch, ack_pk)
+        findings = comparison.findings.select_related("row")
+        page = Paginator(findings, 25).get_page(request.GET.get("page"))
+        access.note(request, AccessKind.RECORD, target=comparison)
+        access.note(request, AccessKind.HISTORY, target=comparison)
+        return render(
+            request,
+            "transfers/acknowledgement.html",
+            {
+                "page_title": str(comparison),
+                "study": batch.specification.study,
+                "batch": batch,
+                "comparison": comparison,
+                "findings": page,
+            },
+        )
+
+
+@login_required
+@sensitive_post_parameters()
+@sensitive_variables()
+@require_http_methods(["GET", "HEAD", "POST"])
+def review(request, pk, ack_pk):
+    with one_reading():
+        actor = reading_account(request)
+        batch = _transfer(actor, pk)
+        comparison = _comparison(batch, ack_pk)
+    if not comparison.outstanding:
+        messages.warning(request, "This acknowledgement has no outstanding findings.")
+        return redirect("transfer-acknowledgement", pk=pk, ack_pk=ack_pk)
+    form = AcknowledgementReviewForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        try:
+            services.review_acknowledgement(
+                actor=actor,
+                study_id=batch.specification.study_id,
+                transfer_id=pk,
+                acknowledgement_id=ack_pk,
+                reason=form.cleaned_data["reason"],
+            )
+        except ValidationError as exc:
+            form.add_error(None, exc)
+        else:
+            messages.success(request, "Review recorded. The transfer is unchanged.")
+            return redirect("transfer-acknowledgement", pk=pk, ack_pk=ack_pk)
+    access.note(request, AccessKind.RECORD, target=comparison)
+    return _form_response(
+        request,
+        title="Review acknowledgement",
+        study=batch.specification.study,
+        batch=batch,
+        comparison=comparison,
+        form=form,
+        label="Review acknowledgement",
     )

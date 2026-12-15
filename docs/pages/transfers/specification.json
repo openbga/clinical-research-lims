@@ -52,7 +52,8 @@
     {
       "title": "CSV column headings",
       "paragraphs": [
-        "Every field needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown."
+        "Every field needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown.",
+        "Numeric measurements, qualitative text observations and laboratory result codes use the same columns. Existing specifications keep their saved headings. Import identifiers and results as text without trimming spaces or dropping leading or trailing zeros."
       ],
       "items": [
         {
@@ -97,11 +98,11 @@
         },
         {
           "label": "Original result",
-          "description": "The exact released value, including trailing decimal zeros."
+          "description": "The exact released value, including trailing decimal zeros in a measurement, spacing in a qualitative observation or leading zeros in a laboratory result code. The sponsor test code mapping applies only to the test."
         },
         {
           "label": "Original unit",
-          "description": "The unit recorded with the result. No conversion is applied."
+          "description": "The original unit for a numeric measurement, without conversion. This field is blank for both qualitative observations and laboratory result codes."
         },
         {
           "label": "Release ID",

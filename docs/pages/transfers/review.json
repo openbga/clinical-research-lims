@@ -1,0 +1,71 @@
+{
+  "id": "transfers-review",
+  "routes": [
+    "transfer-review"
+  ],
+  "title": "Review acknowledgement",
+  "purpose": "Document the resolution of all findings in one comparison.",
+  "summary": "Record how you resolved this acknowledgement with the sponsor. This clears only the selected comparison from the review queue.",
+  "tasks": [
+    {
+      "title": "Record the resolution",
+      "steps": [
+        "Check the comparison number, transfer, study and sponsor.",
+        "Enter the resolution in [[Review reason]].",
+        "Select [[Review acknowledgement]]. Check the saved reason in [[History]] on the comparison page."
+      ]
+    },
+    {
+      "title": "Leave unresolved items open",
+      "steps": [
+        "Choose [[Cancel]] to return to the findings.",
+        "Clarify the remaining issues with the sponsor before recording a review."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "One review covers all findings in this comparison. It cannot be replaced.",
+    "The original findings remain available after review.",
+    "Reviewing a reply leaves the final decision and replacement eligibility unchanged."
+  ],
+  "sections": [
+    {
+      "title": "Review this comparison",
+      "items": [
+        {
+          "label": "Transfer, study, sponsor and comparison",
+          "description": "Check that the TR file and ACK number match the reply you investigated. Only an outstanding comparison with findings is eligible."
+        },
+        {
+          "label": "Review reason",
+          "description": "Required. Explain the resolution in up to 500 characters. Omit names, file names, release IDs, identifying details and results. The reason stays in the comparison history."
+        },
+        {
+          "label": "Review acknowledgement",
+          "description": "Records your account, the time and your reason. Clears this comparison only. If someone else already recorded the review, check the saved history. Other comparisons and the delivered file stay unchanged."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the comparison without recording a review."
+        }
+      ],
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/forms.py",
+    "transfers/permissions.py",
+    "transfers/services.py",
+    "transfers/acknowledgements.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/tests/test_acknowledgements.py",
+    "transfers/templates/transfers/form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/grouped_fields.html"
+  ]
+}

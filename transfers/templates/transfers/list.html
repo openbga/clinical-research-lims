@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load ui %}
-{% block page_intro %}Select a study to check released results, prepare a CSV or record the sponsor’s response.{% endblock %}
+{% block page_intro %}Open a study to prepare a file or record a response, or go to <a href="{% url 'transfer-list' %}?queue=acknowledgements">Acknowledgements to review</a>.{% endblock %}
 {% block content %}
 {% panel title="Sponsor transfers" table=True hidden_title=True %}
   {% grid_toolbar label="Filter studies" grid="transfers.studies" invalid=filter_form.errors chips=active_filters sort=sort %}
@@ -15,6 +15,7 @@
           {% sort_header label="Handoff" asc="awaiting_handoff" desc="-awaiting_handoff" col="awaiting_handoff" %}
           {% sort_header label="Affected deliveries" asc="changed_since_delivery" desc="-changed_since_delivery" col="changed_since_delivery" %}
           {% sort_header label="Response" asc="awaiting_response" desc="-awaiting_response" col="awaiting_response" %}
+          {% sort_header label="Row review" asc="acknowledgements_to_review" desc="-acknowledgements_to_review" col="acknowledgements_to_review" %}
         </tr></thead>
         <tbody>
         {% for study in page_obj %}
@@ -26,6 +27,7 @@
             <td>{% if study.awaiting_handoff %}{% status label="Prepared" tone="progress" plain=True %}{% else %}—{% endif %}</td>
             <td>{% if study.changed_since_delivery %}{% status label="Check releases" tone="warning" plain=True %}{% else %}—{% endif %}</td>
             <td>{% if study.awaiting_response %}{% status label="Awaiting response" tone="warning" plain=True %}{% else %}—{% endif %}</td>
+            <td>{% if study.acknowledgements_to_review %}<a href="{% url 'transfer-study' study.pk %}?review=yes#transfers-heading">Review findings</a>{% else %}—{% endif %}</td>
           </tr>
         {% endfor %}
         </tbody>

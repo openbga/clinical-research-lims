@@ -8,6 +8,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### High impact
 
+- **Added:** Compare sponsor acknowledgements with delivered transfers (2026-12-15, Sponsor transfers)
+
+  Data managers and supervisors can find missing, unknown, duplicate and rejected releases and record how they resolved each comparison.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before serving this version. The transfers migration 0004 adds append-only comparisons, findings and reviews. Agree on the UTF-8 CSV header `transfer,release,status` with the sponsor. Include one reply per delivered release, up to 500 rows and 128 KiB. Keep the original acknowledgement externally. A comparison records a checksum and findings and leaves the final transfer response separate.
+
+  </details>
+
 - **Added:** Record qualitative and coded results (2026-12-15, Results)
 
   Set a result format for each protocol test. Analysts can enter or import numbers, short observations and study-defined codes together.

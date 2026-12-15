@@ -17,5 +17,16 @@ urlpatterns = [
         name="transfer-prior-delivery",
     ),
     path("<int:pk>/response/", views.transition, {"step": "response"}, name="transfer-response"),
+    path("<int:pk>/compare/", views.compare, name="transfer-compare"),
+    path(
+        "<int:pk>/acknowledgements/<int:ack_pk>/",
+        views.acknowledgement,
+        name="transfer-acknowledgement",
+    ),
+    path(
+        "<int:pk>/acknowledgements/<int:ack_pk>/review/",
+        views.review,
+        name="transfer-review",
+    ),
     path("<int:pk>/void/", views.transition, {"step": "void"}, name="transfer-void"),
 ]

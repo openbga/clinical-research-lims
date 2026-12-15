@@ -302,7 +302,7 @@ def _research_dialog_paths():
     from studies.models import Study, Visit
     from transfers.models import State
     from transfers.selectors import batches_for, preview
-    from transfers.services import prepare
+    from transfers.services import compare_acknowledgement, prepare
 
     aurora = Study.objects.get(code="AURORA-01")
     orbit = Study.objects.get(code="ORBIT-02")
@@ -320,6 +320,12 @@ def _research_dialog_paths():
     sent = batches_for(orbit).get(state=State.SENT)
     manager = User.objects.get(username="demo_data_manager")
     prepared = prepare(actor=manager, study_id=aurora.pk, token=preview(manager, aurora).token)
+    comparison, _ = compare_acknowledgement(
+        actor=manager,
+        study_id=orbit.pk,
+        transfer_id=sent.pk,
+        content=f"transfer,release,status\n{sent},{sent.rows.first().cells['release']},rejected\n".encode(),
+    )
     staff_targets = {
         "study-create": [],
         "study-site-add": [orbit.pk],
@@ -351,6 +357,8 @@ def _research_dialog_paths():
         "transfer-specification": [orbit.pk],
         "transfer-handoff": [prepared.pk],
         "transfer-response": [sent.pk],
+        "transfer-compare": [sent.pk],
+        "transfer-review": [sent.pk, comparison.pk],
         "transfer-void": [prepared.pk],
         # Check normal handoff first. Prior delivery needs a superseded preparation.
         "transfer-prior-delivery": [prepared.pk],

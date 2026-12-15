@@ -5,7 +5,7 @@
   ],
   "title": "Transfer file",
   "purpose": "Inspect the exact results saved for a transfer and record what happened to the file.",
-  "summary": "Check one sponsor file and its history. Download the prepared CSV for delivery through your agreed channel, then record the handoff and the sponsor’s reply.",
+  "summary": "Check a sponsor file, record its delivery, compare row acknowledgements and record the final response for the whole file.",
   "tasks": [
     {
       "title": "Deliver a prepared file",
@@ -17,10 +17,12 @@
       ]
     },
     {
-      "title": "Record the reply",
+      "title": "Check a reply and record the decision",
       "steps": [
-        "When the file shows [[Awaiting response]], match its number to the sponsor’s response.",
-        "Choose [[Record response]]. Record the decision for the whole file, the reference and any required reason."
+        "Match the transfer number to the sponsor’s reply.",
+        "For a row-by-row CSV, choose [[Compare acknowledgement]].",
+        "Open a comparison in [[Acknowledgements]] to investigate findings and record a review.",
+        "While [[Awaiting response]], choose [[Record response]] when the sponsor confirms a decision for the whole file."
       ]
     },
     {
@@ -49,7 +51,8 @@
     "Downloading leaves the file in its current state. No file is transmitted by this application.",
     "[[Download archive CSV]] retrieves the saved file as it was at preparation. It can contain earlier releases.",
     "[[Historical results]] warns that at least one saved release has changed or is on hold. The original file remains available for comparison.",
-    "[[Record response]] applies to the whole file. Resolve any mixed reply with the sponsor first."
+    "[[Record response]] applies to the whole file. Resolve any mixed reply with the sponsor first.",
+    "A comparison checks the releases delivered in this file. Even a complete reply can include rejections."
   ],
   "sections": [
     {
@@ -126,6 +129,35 @@
       ]
     },
     {
+      "title": "Acknowledgements",
+      "items": [
+        {
+          "label": "Compare acknowledgement",
+          "description": "After handoff, including a verified prior delivery, compare a sponsor CSV against this transfer’s frozen release IDs. This remains available after a final response. A comparison leaves the delivered file, decision and eligibility for reissue unchanged."
+        },
+        {
+          "label": "Acknowledgements to review",
+          "description": "Show comparisons to review filters the table to files with unresolved findings. Show all comparisons restores the full history. An empty table means no comparisons have been made or none remain in the selected view."
+        },
+        {
+          "label": "Comparison",
+          "description": "Select the ACK number to inspect the summary, row findings and review history. Each distinct file appears once, newest first, 20 per page."
+        },
+        {
+          "label": "Status",
+          "description": "Needs review identifies missing, repeated, unknown or rejected releases. Reviewed means someone recorded a resolution. No findings means every frozen release received exactly one accepted reply."
+        },
+        {
+          "label": "Coverage",
+          "description": "One per release means the CSV contains exactly one reply for every saved release with no extras. Check rows means there are missing, duplicate or unknown IDs. Check the comparison for rejected releases in either case."
+        },
+        {
+          "label": "Compared by and Compared at",
+          "description": "Account and time of the first comparison of this file. Repeating an identical upload preserves both."
+        }
+      ]
+    },
+    {
       "title": "Frozen results",
       "paragraphs": [
         "These rows reflect the file at preparation. Later changes to the source record leave them intact."
@@ -149,7 +181,7 @@
         },
         {
           "label": "Test / result",
-          "description": "The sponsor’s test code above the exact released value and original unit."
+          "description": "The sponsor’s test code appears above the frozen numeric measurement, qualitative text observation or laboratory result code. Measurements keep their original units. The CSV unit is blank for qualitative and coded results. Import results as text to preserve exact spacing, leading zeros in codes and trailing decimal zeros in measurements."
         },
         {
           "label": "Release / revision",
@@ -182,7 +214,7 @@
         },
         {
           "label": "CSV column headings",
-          "description": "The source field and saved heading for each column in file order. The file is UTF-8 with quoted fields and commas. Import identifiers and result values as text to preserve zeros."
+          "description": "The source field and saved heading for each column in file order. Earlier files keep the headings saved with their specification. The UTF-8 CSV uses commas and quoted values. Import identifiers and results as text without trimming spaces or dropping leading or trailing zeros."
         }
       ]
     },
@@ -213,6 +245,9 @@
     "specimens/models.py",
     "attachments/downloads.py",
     "transfers/tests/test_changed_deliveries.py",
-    "transfers/templates/transfers/_delivery_time.html"
+    "transfers/templates/transfers/_delivery_time.html",
+    "transfers/templates/transfers/_acknowledgement_status.html",
+    "transfers/acknowledgements.py",
+    "transfers/tests/test_acknowledgements.py"
   ]
 }

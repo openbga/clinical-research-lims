@@ -5,7 +5,7 @@
   ],
   "title": "Sponsor transfers",
   "purpose": "Find a study to prepare a sponsor file or record a delivery or response.",
-  "summary": "Each row shows one study. Check which studies need a file specification, have results waiting for delivery or need a sponsor response.",
+  "summary": "Find studies with results to deliver, acknowledgements to review or a final sponsor response to record.",
   "tasks": [
     {
       "title": "Find the next file to prepare",
@@ -34,13 +34,21 @@
         "Under [[Queue]], select [[Affected deliveries]] and choose [[Apply]].",
         "Open a study with [[Check releases]]. Follow the affected file link and check the saved rows before contacting the sponsor."
       ]
+    },
+    {
+      "title": "Find acknowledgements that need follow-up",
+      "steps": [
+        "Choose [[Acknowledgements to review]] at the top of the list.",
+        "Choose [[Review findings]] to see only transfers with unresolved comparisons for that study."
+      ]
     }
   ],
   "good_to_know": [
     "These indicators count studies. A study may have more than one file waiting for a response.",
     "A prepared file blocks the next preparation for that study until you record a handoff or void the unsent file.",
     "[[Review rows]] means there are released results to check. The study page flags missing mappings and unsafe CSV data.",
-    "[[Affected deliveries]] stays open while a replacement is in review or only prepared. A recorded replacement handoff clears the earlier flag for that specimen."
+    "[[Affected deliveries]] stays open while a replacement is in review or only prepared. A recorded replacement handoff clears the earlier flag for that specimen.",
+    "Acknowledgement findings stay open after a final sponsor response. Each comparison with findings requires its own review."
   ],
   "sections": [
     {
@@ -53,12 +61,16 @@
       "title": "Find a study",
       "items": [
         {
+          "label": "Acknowledgements to review",
+          "description": "The link above the list opens all assigned studies with unresolved findings and clears the current search. To combine this queue with a search, use Queue and Apply instead."
+        },
+        {
           "label": "Search",
           "description": "Enter part of the study code, title or sponsor name. Only assigned studies are searched unless you have administrator access."
         },
         {
           "label": "Queue",
-          "description": "All studies removes the queue restriction. Results to prepare finds mapped studies with eligible rows and no prepared file. Awaiting handoff finds a prepared file. Awaiting response finds a recorded delivery without a reply. No specification finds studies without a saved mapping. Affected deliveries finds studies where the last delivered revision for a specimen differs from its current release or no release is eligible."
+          "description": "All studies removes the queue restriction. Results to prepare finds mapped studies with eligible rows and no prepared file. Awaiting handoff finds a prepared file. Awaiting response finds a recorded delivery without a reply. No specification finds studies without a saved mapping. Affected deliveries finds studies where the last delivered revision for a specimen differs from its current release or no release is eligible. Acknowledgements to review finds studies with unresolved row findings, even after a final response."
         },
         {
           "label": "Apply and Clear all",
@@ -108,6 +120,10 @@
         {
           "label": "Affected deliveries",
           "description": "Check releases means that at least one specimen’s last delivered revision differs from its current release or no release is eligible. A dash means no such difference is outstanding. Older archives already replaced do not count."
+        },
+        {
+          "label": "Row review",
+          "description": "Review findings opens transfers with an outstanding comparison. A missing, unknown, repeated or rejected release requires review. A dash means nothing is outstanding."
         }
       ]
     }
@@ -125,6 +141,8 @@
     "transfers/templates/transfers/list.html",
     "templates/includes/grid_toolbar.html",
     "core/lists.py",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "transfers/acknowledgements.py",
+    "transfers/tests/test_acknowledgements.py"
   ]
 }

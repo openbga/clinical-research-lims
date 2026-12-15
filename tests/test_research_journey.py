@@ -9,7 +9,8 @@ from results.models import Result
 from specimens.models import Specimen
 from studies.models import Study, Visit
 from studies.services import change_member
-from transfers.models import Transfer
+from transfers.models import State, Transfer
+from transfers.services import compare_acknowledgement, record_step, review_acknowledgement
 
 pytestmark = pytest.mark.django_db
 
@@ -40,6 +41,7 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
         "Results to prepare": 1,
         "Prepared files to review": 0,
         "Awaiting sponsor response": 1,
+        "Acknowledgements to review": 0,
     }
     for queue in queues:
         page = client.get(queue["url"])
@@ -68,6 +70,7 @@ def test_each_staff_role_gets_its_own_actions_and_worklist(client, team):
             "Results to prepare",
             "Prepared files to review",
             "Awaiting sponsor response",
+            "Acknowledgements to review",
         },
         "billing": set(),
     }
@@ -161,6 +164,59 @@ def test_new_layout_and_changed_delivery_cannot_look_clear_to_the_data_manager(c
     assert b"6.240" not in dashboard.content
 
 
+def test_final_response_does_not_clear_the_last_acknowledgement_queue(client, team):
+    manager = team["data_manager"]
+    aurora = Study.objects.get(code="AURORA-01")
+    orbit = Study.objects.get(code="ORBIT-02")
+    # Limit the manager to ORBIT, leaving an outstanding comparison on both studies.
+    change_member(
+        actor=team["study_manager"],
+        study_id=aurora.pk,
+        user_id=manager.pk,
+        expected_revision=aurora.members.get(user=manager).revision,
+        reason="Transfer responsibility reassigned",
+    )
+
+    def compare(study, decision):
+        batch = Transfer.objects.get(specification__study=study)
+        release = batch.rows.first().cells["release"]
+        comparison, _ = compare_acknowledgement(
+            actor=team["supervisor"],
+            study_id=study.pk,
+            transfer_id=batch.pk,
+            content=f"transfer,release,status\n{batch},{release},{decision}\n".encode(),
+        )
+        return comparison
+
+    compare(aurora, "rejected")
+    first = compare(orbit, "rejected")
+    second = compare(orbit, "accepted")  # ORBIT has a second release missing from this file.
+    target = dict(actor=manager, study_id=orbit.pk, transfer_id=first.transfer_id)
+    record_step(**target, action=State.ACCEPTED, reference="EX-FINAL")
+    label = "Acknowledgements to review"
+    clear = b'role="status">Nothing is waiting for you right now.'
+
+    def queue(response):
+        return next(q for q in response.context["queues"] if q["label"] == label)
+
+    client.force_login(team["supervisor"])
+    assert queue(client.get("/"))["count"] == 2
+    client.force_login(manager)
+    for comparison in (first, second):
+        dashboard = client.get("/")
+        assert not dashboard.context["queues_clear"]
+        assert clear not in dashboard.content
+        pending = queue(dashboard)
+        assert pending["count"] == 1 and pending["unit"] == "study"
+        assert list(client.get(pending["url"]).context["page_obj"]) == [orbit]
+        review_acknowledgement(
+            **target, acknowledgement_id=comparison.pk, reason="Sponsor clarified the reply"
+        )
+    dashboard = client.get("/")
+    assert queue(dashboard)["count"] == 0 and dashboard.context["queues_clear"]
+    assert clear in dashboard.content
+
+
 @pytest.mark.django_db(transaction=True)
 def test_role_prefetch_lives_only_for_the_current_page_snapshot(team, django_assert_num_queries):
     from types import SimpleNamespace
@@ -194,4 +250,4 @@ def test_supervisor_dashboard_bounded_in_a_real_page_read(
     client.get("/")
     with django_assert_max_num_queries(25):
         response = client.get("/")
-    assert response.status_code == 200 and len(response.context["queues"]) == 13
+    assert response.status_code == 200 and len(response.context["queues"]) == 14

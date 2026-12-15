@@ -37,13 +37,21 @@
         "Look for [[Release changed]] on the file page. Follow up with the sponsor. Only an approved revision can enter a correction.",
         "Choose [[Show all transfers]] in the study history to leave the filter."
       ]
+    },
+    {
+      "title": "Follow up on an acknowledgement",
+      "steps": [
+        "Choose [[Show transfers to review]] under [[Acknowledgements to review]] when the notice appears.",
+        "Choose [[Review findings]] for a transfer, then open a comparison to investigate its findings."
+      ]
     }
   ],
   "good_to_know": [
     "The preview shows up to 100 releases, oldest first. After you record a handoff, check here for any remaining rows.",
     "Newer results waiting for review can keep an earlier release out of the next file.",
     "An unsent preparation blocks layout changes. Open that transfer to record delivery or void the unsent copy.",
-    "Preparing the file saves a copy here. Delivery through the agreed channel is a separate step."
+    "Preparing the file saves a copy here. Delivery through the agreed channel is a separate step.",
+    "A transfer can have a final response and still need a separate review of the acknowledgement."
   ],
   "sections": [
     {
@@ -115,7 +123,7 @@
         },
         {
           "label": "Test / result",
-          "description": "The sponsor’s test code above the exact released value and original unit."
+          "description": "The sponsor’s test code appears above the released numeric measurement, qualitative text observation or laboratory result code. Measurements keep their original units. The CSV unit is blank for qualitative and coded results. Import results as text to preserve exact spacing, leading zeros in codes and trailing decimal zeros in measurements."
         },
         {
           "label": "Release / revision",
@@ -144,7 +152,7 @@
         },
         {
           "label": "CSV column headings",
-          "description": "The source field and saved heading for each column in file order. The file is UTF-8 with quoted fields and commas. Import identifiers and result values as text to preserve zeros."
+          "description": "The source field and saved heading for each column in file order. Existing specifications keep their headings for all three result formats. The UTF-8 CSV uses commas and quoted values. Import identifiers and results as text without trimming spaces or dropping leading or trailing zeros."
         }
       ]
     },
@@ -174,6 +182,10 @@
         {
           "label": "Show affected transfers and Show all transfers",
           "description": "Switch between files with an outstanding change and all files. The current preview and saved specification remain visible with either selection. A flag on a file is separate from the sponsor’s decision."
+        },
+        {
+          "label": "Row review",
+          "description": "Under Acknowledgements to review, Show transfers to review limits the table to deliveries with unresolved comparisons. Select Review findings on a transfer to see them. A dash means none remain. Choose Show all transfers to see the history."
         }
       ]
     }
@@ -195,6 +207,8 @@
     "transfers/templates/transfers/_specification.html",
     "results/selectors.py",
     "specimens/models.py",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "transfers/acknowledgements.py",
+    "transfers/tests/test_acknowledgements.py"
   ]
 }
