@@ -9,7 +9,7 @@ from django.views.decorators.debug import sensitive_variables
 from core.forms import GroupedForm, SearchFilter, StyledForm
 from studies.models import validate_code
 
-from .acknowledgements import MAX_BYTES, MAX_ROWS
+from .acknowledgements import EDC_HEADER, MAX_BYTES, MAX_ROWS
 from .layout import DEFAULT_HEADERS, FIELDS, validate_header
 from .models import State
 
@@ -200,6 +200,22 @@ class CompareAcknowledgementForm(GroupedForm, StyledForm, forms.Form):
         ),
     )
     groups = ((_("Compare against the delivered file"), (("file", "col-12"),)),)
+
+    def __init__(self, *args, edc=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.edc_header = ",".join(EDC_HEADER) if edc else ""
+        if edc:
+            self.fields["file"].label = _("EDC receipt CSV")
+            # Translators: Keep EDC1, accepted and rejected literal.
+            self.fields["file"].help_text = format_lazy(
+                _(
+                    "Use UTF-8 and 1 to {max_rows} data rows in up to 128 KiB. Repeat EDC1, "
+                    "the transfer ID, the receipt number and the full package SHA-256 on each "
+                    "line. Use one line per frozen release ID with accepted or rejected. "
+                    "Leave out participant details and results."
+                ),
+                max_rows=MAX_ROWS,
+            )
 
     @sensitive_variables()
     def clean_file(self):

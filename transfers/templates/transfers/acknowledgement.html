@@ -26,6 +26,7 @@
     {% panel title=_("Acknowledgement comparison") heading_id="acknowledgement-comparison-heading" %}
       <dl class="vr-facts">
         {% fact label=_("Transfer") %}<a href="{% url 'transfer-detail' batch.pk %}">{{ batch }}</a> · {{ batch.label }}{% endfact %}
+        {% if comparison.edc_receipt %}{% fact label=_("EDC receipt number") value=comparison.edc_receipt %}{% endif %}
         {% fact label=_("Data lines") value=comparison.lines %}
         {% fact label=_("Coverage") %}{% if comparison.complete %}{% translate "One per release" %}{% else %}{% translate "Check rows" %}{% endif %}{% endfact %}
         {% fact label=_("SHA-256 checksum") wide=True %}<span class="text-break">{{ comparison.checksum }}</span>{% endfact %}

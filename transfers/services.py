@@ -14,7 +14,7 @@ from core.audit import record_event
 from studies.locking import advance_activity
 
 from . import acknowledgements
-from .layout import FIELDS, checksum, validate_mapping
+from .layout import EDC_PROFILE, FIELDS, checksum, edc_bytes, validate_mapping, verified_csv
 from .models import (
     Acknowledgement,
     AcknowledgementFinding,
@@ -26,7 +26,7 @@ from .models import (
     TransferRow,
 )
 from .permissions import PRIOR_DELIVERY_ROLE, hold_study
-from .selectors import batches_for, current_spec, preview, published_codes, stale
+from .selectors import batches_for, current_spec, preview, published_codes, stale, transfer_files
 
 STALE_PREVIEW = gettext_lazy("The transfer changed. Check the latest rows before preparing a file.")
 STALE_BATCH = gettext_lazy(
@@ -109,7 +109,10 @@ def _held_transfer(actor, study_id, transfer_id, *, comparing=False):
     # Re-read state after that lock so a concurrent void or delivery takes effect.
     actor, study = hold_study(actor, study_id, comparing=comparing)
     transfer = (
-        batches_for(study).select_related("specification__study").filter(pk=transfer_id).first()
+        transfer_files(actor)
+        .select_related("specification__study")
+        .filter(pk=transfer_id, specification__study=study)
+        .first()
     )
     if not transfer:
         raise PermissionDenied
@@ -153,8 +156,10 @@ def record_step(*, actor, study_id, transfer_id, action, reference="", reason=""
         raise ValidationError(_("Choose a handoff, response or void."))
     if transfer.state != required:
         raise ValidationError(_("The transfer is no longer at this step. Check its history."))
-    if action == State.SENT and stale(actor, transfer):
-        raise ValidationError(STALE_BATCH)
+    if action == State.SENT:
+        if stale(actor, transfer):
+            raise ValidationError(STALE_BATCH)
+        verified_csv(transfer, transfer.rows.all())
     return _append_event(actor, transfer, action, reference, reason)
 
 
@@ -182,7 +187,7 @@ def record_prior_delivery(
 
 @sensitive_variables()
 @transaction.atomic
-def compare_acknowledgement(*, actor, study_id, transfer_id, content):
+def compare_acknowledgement(*, actor, study_id, transfer_id, content, edc=False):
     """Return the original comparison on a retry, even after its review or a final response."""
     actor, transfer = _held_transfer(actor, study_id, transfer_id, comparing=True)
     if not transfer.delivered:
@@ -190,24 +195,48 @@ def compare_acknowledgement(*, actor, study_id, transfer_id, content):
     if not isinstance(content, bytes) or len(content) > acknowledgements.MAX_BYTES:
         raise ValidationError(_("Choose a CSV file no larger than 128 KiB."))
     digest = checksum(content)
-    previous = transfer.acknowledgements.filter(checksum=digest).first()
+    # Verify the complete package even for a replay. Use the same frozen rows
+    # for its header, checksum and comparison, including after a reissue.
+    if edc:
+        rows = transfer.rows.all()
+        package_sha256 = checksum(edc_bytes(transfer, rows))
+        expected = ((row.cells["release"], row.pk) for row in rows)
+    else:
+        package_sha256 = None
+        expected = transfer.rows.values_list("cells__release", "pk")
+    # A file seen through one form must still fail validation in the other.
+    previous = transfer.acknowledgements.filter(
+        checksum=digest, edc_receipt__isnull=not edc
+    ).first()
     if previous:
         return previous, False
+    summary, findings = acknowledgements.compare(
+        content, str(transfer), expected, package_sha256=package_sha256
+    )
+    # Keep the sponsor's reference on the scoped acknowledgement, outside audit details.
+    receipt = summary.pop("edc_receipt", None)
+    if receipt is not None and transfer.acknowledgements.filter(edc_receipt=receipt).exists():
+        raise ValidationError(
+            _(
+                "This receipt number already identifies a different file. "
+                "Ask the sponsor for a new number for a corrected receipt."
+            )
+        )
     advance_activity(transfer.specification.study_id)
-    # A reissue can repeat release IDs. Use this delivery's frozen IDs alone.
-    expected = transfer.rows.values_list("cells__release", "pk")
-    summary, findings = acknowledgements.compare(content, str(transfer), expected)
     comparison = Acknowledgement.objects.create(
-        actor=actor, transfer=transfer, checksum=digest, **summary
+        actor=actor, transfer=transfer, checksum=digest, edc_receipt=receipt, **summary
     )
     for finding in findings:
         finding.acknowledgement = comparison
     AcknowledgementFinding.objects.bulk_create(findings)
+    after = {"acknowledgement": comparison.pk, "sha256": digest, **summary}
+    if edc:
+        after["profile"] = EDC_PROFILE
     record_event(
         actor=actor,
         action="transfer.compared",
         obj=transfer,
-        after={"acknowledgement": comparison.pk, "sha256": digest, **summary},
+        after=after,
     )
     return comparison, True
 

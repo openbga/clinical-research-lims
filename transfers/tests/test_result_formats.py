@@ -28,6 +28,12 @@ def test_mixed_formats_preserve_original_csv_bytes_and_correction_links(prepared
         assert (
             response.status_code == 200 and sha256(response.content).hexdigest() == batch.checksum
         )
+        package = client.get(
+            reverse("transfer-edc-download", args=[batch.pk]), headers={"Accept-Language": language}
+        )
+        count = len(response.content.splitlines()) - 1
+        header = f"EDC1,{batch},{batch.specification.version},{count},{batch.checksum}\r\n"
+        assert package.status_code == 200 and package.content == header.encode() + response.content
         return response.content
 
     old = download(t.batch)

@@ -16,22 +16,20 @@
     <a class="btn btn-outline-danger" href="{% url 'transfer-void' batch.pk %}">{% translate "Void transfer" %}</a>
     {% if can_record_prior %}
       <a class="btn btn-outline-secondary" href="{% url 'transfer-prior-delivery' batch.pk %}">{% translate "Record prior delivery" %}</a>
-    {% elif not blocked %}
-      <a class="btn btn-outline-secondary" href="{% url 'transfer-handoff' batch.pk %}">{% translate "Record handoff" %}</a>
-      <a class="btn btn-primary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}{% translate "Download CSV" %}</a>
+    {% elif downloadable %}
+      <a class="btn btn-primary" href="{% url 'transfer-handoff' batch.pk %}">{% translate "Record handoff" %}</a>
     {% endif %}
-  {% elif batch.state != "void" %}
-    <a class="btn btn-outline-secondary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}{% translate "Download archive CSV" %}</a>
-    {% if not locked %}
-      <a class="btn btn-outline-secondary" href="{% url 'transfer-compare' batch.pk %}">{% translate "Compare acknowledgement" %}</a>
-      {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">{% translate "Record response" %}</a>{% endif %}
-    {% endif %}
+  {% elif batch.delivered and not locked %}
+    <a class="btn btn-outline-secondary" href="{% url 'transfer-compare' batch.pk %}">{% translate "Compare acknowledgement" %}</a>
+    {% if package_checksum %}<a class="btn btn-outline-secondary" href="{% url 'transfer-edc-compare' batch.pk %}">{% translate "Compare EDC receipt" %}</a>{% endif %}
+    {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">{% translate "Record response" %}</a>{% endif %}
   {% endif %}
 {% endblock %}
 {% block content %}
 {% url 'transfer-study' study.pk as study_url %}
 {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
 {% if blocked %}{% notice tone="warning" label=_("Do not send") blocking=True %}{{ warning }}{% endnotice %}{% endif %}
+{% if file_error %}{% notice tone="warning" label=_("File unavailable") blocking=True %}{{ file_error }}{% endnotice %}{% endif %}
 {% if has_reviews %}
   {% notice tone="warning" label=_("Acknowledgements to review") %}
     {% translate "Resolve each file’s findings with the sponsor. Recording the final response leaves these reviews open." %}
@@ -47,15 +45,29 @@
 {% record_layout %}
   {% fill lead %}
     {% panel title=_("Transfer file") heading_id="file-heading" %}
+      {% fill actions %}
+        {% if downloadable %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}{% if batch.delivered %}{% translate "Download archive CSV" %}{% else %}{% translate "Download CSV" %}{% endif %}</a>
+          {% if package_checksum %}
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-edc-download' batch.pk %}" download>{% icon name="download" %}{% if batch.delivered %}{% translate "Download archived EDC package" %}{% else %}{% translate "Download EDC package" %}{% endif %}</a>
+          {% endif %}
+        {% endif %}
+      {% endfill %}
       <dl class="vr-facts">
         {% fact label=_("File name") %}{{ batch }}.csv{% endfact %}
         {% fact label=_("Specification") %}{% blocktranslate with version=batch.specification.version %}Version {{ version }}{% endblocktranslate %}{% endfact %}
         {% fact label=_("Prepared by") value=batch.prepared_by.get_username %}
-        {% fact label=_("SHA-256 checksum") wide=True %}<span class="text-break">{{ batch.checksum }}</span>{% endfact %}
+        {% if package_checksum %}{% fact label=_("EDC package") %}{{ batch }}.edc{% endfact %}{% endif %}
       </dl>
+      <dl class="vr-facts">
+        {% fact label=_("CSV SHA-256") wide=True %}<span class="text-break">{{ batch.checksum }}</span>{% endfact %}
+        {% if package_checksum %}{% fact label=_("EDC package SHA-256") wide=True %}<span class="text-break">{{ package_checksum }}</span>{% endfact %}{% endif %}
+      </dl>
+      {% if package_warning %}<p>{{ package_warning }}</p>{% endif %}
+      {% if package_checksum %}<p>{% translate "The EDC1 package adds a header to the same CSV. Use the format agreed with the sponsor." %}</p>{% endif %}
       {% if locked %}
         <p>{% translate "This file’s original status and history stay on record." %}</p>
-      {% elif batch.state == "prepared" and not blocked %}
+      {% elif batch.state == "prepared" and downloadable %}
         <p>{% blocktranslate with sponsor=study.sponsor %}Deliver this file to {{ sponsor }} through your agreed channel. Record the handoff here immediately after delivery. Downloading does not send it.{% endblocktranslate %}</p>
       {% elif batch.state == "sent" %}
         <p>{% translate "Record the sponsor’s response for the whole file. The archive copy contains exactly the rows prepared at the time." %}</p>
@@ -94,7 +106,7 @@
               <tbody>
                 {% for comparison in comparisons %}
                   <tr>
-                    <th scope="row"><a class="vr-row-link" href="{% url 'transfer-acknowledgement' batch.pk comparison.pk %}">{{ comparison }}</a></th>
+                    <th scope="row"><a class="vr-row-link" href="{% url 'transfer-acknowledgement' batch.pk comparison.pk %}">{{ comparison }}</a>{% if comparison.edc_receipt %}<br>{% blocktranslate with receipt=comparison.edc_receipt %}EDC receipt {{ receipt }}{% endblocktranslate %}{% endif %}</th>
                     <td>{% include "transfers/_acknowledgement_status.html" with comparison=comparison plain=True only %}</td>
                     <td>{% if comparison.complete %}{% translate "One per release" %}{% else %}{% translate "Check rows" %}{% endif %}</td>
                     <td>{{ comparison.actor.get_username }}</td>

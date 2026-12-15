@@ -33,10 +33,14 @@ def open_acknowledgements():
     )
 
 
+def transfer_files(user):
+    """Whole-file scope, shared by detail, history, downloads and locked comparisons."""
+    return Transfer.objects.with_state().filter(specification__study__in=transfer_studies(user))
+
+
 def unresolved_acknowledgements(user, study):
     return open_acknowledgements().filter(
-        transfer__specification__study=study,
-        transfer__specification__study__in=transfer_studies(user),
+        transfer__in=transfer_files(user).filter(specification__study=study)
     )
 
 
@@ -101,8 +105,8 @@ def _changed_rows(user):
 def delivery_history(user, study):
     changes = _changed_rows(user).filter(transfer_id=OuterRef("pk"))
     return (
-        batches_for(study)
-        .filter(specification__study__in=transfer_studies(user))
+        transfer_files(user)
+        .filter(specification__study=study)
         .annotate(
             changed_since_delivery=Exists(changes),
             acknowledgements_to_review=Exists(

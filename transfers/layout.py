@@ -9,10 +9,11 @@ import io
 import re
 from hashlib import sha256
 
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.validators import RegexValidator
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
+from django.views.decorators.debug import sensitive_variables
 
 from studies.models import validate_code
 from studies.validators import validate_export_text
@@ -40,6 +41,8 @@ FIELDS = {
     "prior_revision": gettext_lazy("Previous result revision"),
 }
 DEFAULT_HEADERS = {key: key.upper() for key in FIELDS}
+EDC_PROFILE = "EDC1"
+EDC_MAX_BYTES = 1024 * 1024
 validate_header = RegexValidator(
     r"\A[A-Za-z][A-Za-z0-9_]{0,39}\Z",
     gettext_lazy("Start with a letter. Use up to 40 English letters, digits or underscores."),
@@ -98,3 +101,33 @@ def csv_bytes(spec, rows):
 
 def checksum(content):
     return sha256(content).hexdigest()
+
+
+class FrozenFileMismatch(PermissionDenied):
+    """Refuse distribution of a file without preventing authorized history reads."""
+
+
+@sensitive_variables()
+def verified_csv(transfer, rows):
+    """Refuse to distribute or reconcile bytes different from the frozen file."""
+    try:
+        content = csv_bytes(transfer.specification, rows)
+    except ValidationError as exc:
+        raise FrozenFileMismatch(exc.messages[0]) from None
+    if checksum(content) != transfer.checksum:
+        raise FrozenFileMismatch(_("The file checksum does not match the frozen transfer."))
+    return content
+
+
+@sensitive_variables()
+def edc_bytes(transfer, rows):
+    """The EDC1 envelope and its CSV are one checksum-bound file."""
+    content = verified_csv(transfer, rows)
+    if not 1 <= len(rows) <= 100:
+        raise ValidationError(_("An EDC package needs 1 to 100 frozen rows."))
+    header = (
+        f"{EDC_PROFILE},{transfer},{transfer.specification.version},{len(rows)},{transfer.checksum}\r\n"
+    ).encode("ascii")
+    if len(header) + len(content) > EDC_MAX_BYTES:
+        raise ValidationError(_("The EDC package exceeds 1 MiB."))
+    return header + content

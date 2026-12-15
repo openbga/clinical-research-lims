@@ -9,10 +9,16 @@
 {% endif %}
 {% form_page form=form cancel_url=cancel_url submit_label=submit_label destructive=destructive times=prior_delivery multipart=form.is_multipart %}
   {% fill note %}
-    {% if batch %}<strong>{{ batch }}.csv</strong> · {% endif %}{{ study.code }} · {{ study.sponsor }}
+    {% if batch %}
+      {% if form.edc_header or comparison.edc_receipt %}<strong>{{ batch }}.edc</strong>
+      {% elif form.is_multipart or comparison %}<strong>{{ batch }}.csv</strong>
+      {% else %}{% blocktranslate %}<strong>{{ batch }}.csv</strong> or <strong>{{ batch }}.edc</strong>{% endblocktranslate %}{% endif %} ·
+    {% endif %}{{ study.code }} · {{ study.sponsor }}
     {% if not batch %}{% translate "Each local test code has one sponsor code across all protocol versions. Use a different local code in an amendment when the sponsor needs a distinct code." %}{% endif %}
     {% if destructive %}{% translate "Void only an unsent file. Discard any downloaded copies." %}{% endif %}
-    {% if form.is_multipart %}
+    {% if form.edc_header %}
+      {% blocktranslate with header=form.edc_header %}Use the header <strong class="text-break">{{ header }}</strong>. Keep the original receipt under your transfer agreement. A corrected receipt needs a new number.{% endblocktranslate %}
+    {% elif form.is_multipart %}
       {# Translators: The CSV column name transfer is literal. #}
       {% blocktranslate %}Enter <strong>{{ batch }}</strong> in the transfer column on every line. Keep the original CSV under your transfer agreement. Only the checksum and comparison details are saved here.{% endblocktranslate %}
     {% elif comparison %}

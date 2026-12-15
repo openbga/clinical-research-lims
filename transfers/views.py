@@ -2,7 +2,7 @@
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db.models import Count
 from django.http import Http404
@@ -33,8 +33,8 @@ from .forms import (
     SpecificationForm,
     VoidForm,
 )
-from .layout import FIELDS, checksum, csv_bytes
-from .models import State, Transfer
+from .layout import FIELDS, FrozenFileMismatch, checksum, edc_bytes, verified_csv
+from .models import State
 from .permissions import PRIOR_DELIVERY_ROLE, transfer_studies
 from .selectors import (
     QUEUES,
@@ -46,6 +46,7 @@ from .selectors import (
     published_codes,
     stale,
     study_queue,
+    transfer_files,
     unresolved_acknowledgements,
 )
 
@@ -253,9 +254,9 @@ def prepare(request, pk):
 
 def _transfer(actor, pk):
     return get_object_or_404(
-        Transfer.objects.with_state()
-        .select_related("specification__study", "specification__created_by", "prepared_by")
-        .filter(specification__study__in=transfer_studies(actor)),
+        transfer_files(actor).select_related(
+            "specification__study", "specification__created_by", "prepared_by"
+        ),
         pk=pk,
     )
 
@@ -269,9 +270,22 @@ def detail(request, pk):
         rows = list(frozen_rows(actor, batch).select_related("result", "previous"))
         superseded = batch.state != State.VOID and any(row.release_changed for row in rows)
         blocked = batch.state == State.PREPARED and superseded
+        locked = is_locked(batch.specification.study_id)
+        downloadable = batch.delivered or (
+            batch.state == State.PREPARED and not (blocked or locked)
+        )
+        package_checksum = package_warning = file_error = ""
+        if downloadable:
+            try:
+                package_checksum = checksum(edc_bytes(batch, rows))
+            except FrozenFileMismatch as exc:
+                downloadable = False
+                file_error = str(exc)
+            except ValidationError as exc:
+                package_warning = exc.messages[0]
         later = (
-            batches_for(batch.specification.study)
-            .filter(rows__previous__transfer=batch)
+            transfer_files(actor)
+            .filter(specification__study=batch.specification.study, rows__previous__transfer=batch)
             .exclude(state=State.VOID)
             .distinct()
         )
@@ -296,12 +310,16 @@ def detail(request, pk):
             "transfers/detail.html",
             {
                 "page_title": str(batch),
-                "locked": is_locked(batch.specification.study_id),
+                "locked": locked,
                 "batch": batch,
                 "study": batch.specification.study,
                 "rows": rows,
                 "mapping": _mapping(batch.specification),
                 "blocked": blocked,
+                "downloadable": downloadable,
+                "file_error": file_error,
+                "package_checksum": package_checksum,
+                "package_warning": package_warning,
                 "can_record_prior": blocked and has_role(actor, PRIOR_DELIVERY_ROLE),
                 "historical": superseded and not blocked,
                 "later": later,
@@ -321,25 +339,32 @@ def detail(request, pk):
 
 
 @login_required
+@sensitive_variables()
 @require_safe
-def download(request, pk):
+def download(request, pk, edc=False):
     with one_reading():
         actor = reading_account(request)
         batch = _transfer(actor, pk)
         if batch.state == State.VOID:
             raise Http404
+        if batch.state == State.PREPARED and is_locked(batch.specification.study_id):
+            messages.warning(request, LOCKED)
+            return redirect("transfer-detail", pk=pk)
         if batch.state == State.PREPARED and stale(actor, batch):
             messages.error(request, services.STALE_BATCH)
             return redirect("transfer-detail", pk=pk)
-        content = csv_bytes(batch.specification, batch.rows.all())
-        if checksum(content) != batch.checksum:
-            raise PermissionDenied(_("The file checksum does not match the frozen transfer."))
+        render_file = edc_bytes if edc else verified_csv
+        try:
+            content = render_file(batch, batch.rows.all())
+        except ValidationError as exc:
+            messages.error(request, exc.messages[0])
+            return redirect("transfer-detail", pk=pk)
         access.note(request, AccessKind.FILE, target=batch)
         return file_response(
             content,
-            content_type="text/csv; charset=utf-8",
+            content_type="application/octet-stream" if edc else "text/csv; charset=utf-8",
             size=len(content),
-            filename=f"{batch}.csv",
+            filename=f"{batch}.edc" if edc else f"{batch}.csv",
         )
 
 
@@ -374,6 +399,11 @@ def transition(request, pk, step):
         available = batch.state == required
         if available and fixed == State.SENT:
             available = stale(actor, batch) == prior
+            if available and not prior:
+                try:
+                    verified_csv(batch, batch.rows.all())
+                except FrozenFileMismatch:
+                    return redirect("transfer-detail", pk=pk)
     if not available:
         messages.warning(request, _("Check the latest transfer state before continuing."))
         return redirect("transfer-detail", pk=pk)
@@ -413,21 +443,21 @@ def transition(request, pk, step):
 @sensitive_post_parameters()
 @sensitive_variables()
 @require_http_methods(["GET", "HEAD", "POST"])
-def compare(request, pk):
-    with one_reading():
-        actor = reading_account(request)
-        batch = _transfer(actor, pk)
-        if is_locked(batch.specification.study_id):
-            messages.warning(request, LOCKED)
-            return redirect("transfer-detail", pk=pk)
-    if not batch.delivered:
-        messages.warning(request, _("Only a delivered transfer can have an acknowledgement."))
-        return redirect("transfer-detail", pk=pk)
+def compare(request, pk, edc=False):
     posted = request.method == "POST"
-    form = CompareAcknowledgementForm(
-        request.POST if posted else None, request.FILES if posted else None
-    )
     try:
+        with one_reading():
+            actor = reading_account(request)
+            batch = _transfer(actor, pk)
+            if is_locked(batch.specification.study_id):
+                messages.warning(request, LOCKED)
+                return redirect("transfer-detail", pk=pk)
+        if not batch.delivered:
+            messages.warning(request, _("Only a delivered transfer can have an acknowledgement."))
+            return redirect("transfer-detail", pk=pk)
+        form = CompareAcknowledgementForm(
+            request.POST if posted else None, request.FILES if posted else None, edc=edc
+        )
         valid = form.is_valid()
     finally:
         # Django's exception reporter lists request.FILES separately from the
@@ -444,6 +474,7 @@ def compare(request, pk):
                 study_id=batch.specification.study_id,
                 transfer_id=pk,
                 content=form.cleaned_data["file"],
+                edc=edc,
             )
         except ValidationError as exc:
             form.add_error("file", exc)
@@ -455,14 +486,15 @@ def compare(request, pk):
                     request, _("This file was already compared. Showing the original comparison.")
                 )
             return redirect("transfer-acknowledgement", pk=pk, ack_pk=comparison.pk)
+    title = _("Compare EDC receipt") if edc else _("Compare acknowledgement")
     access.note(request, AccessKind.RECORD, target=batch)
     return _form_response(
         request,
-        title=_("Compare acknowledgement"),
+        title=title,
         study=batch.specification.study,
         batch=batch,
         form=form,
-        label=_("Compare acknowledgement"),
+        label=title,
     )
 
 

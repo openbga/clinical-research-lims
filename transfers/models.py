@@ -174,6 +174,8 @@ class Acknowledgement(models.Model):
         Transfer, on_delete=models.PROTECT, related_name="acknowledgements"
     )
     checksum = models.CharField(max_length=64)
+    # Only an EDC1 reply has a receipt number. The original three-column CSV has none.
+    edc_receipt = models.PositiveIntegerField(null=True)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     compared_at = models.DateTimeField(auto_now_add=True)
     lines = models.PositiveIntegerField()
@@ -189,6 +191,15 @@ class Acknowledgement(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=("transfer", "checksum"), name="transfer_unique_acknowledgement"
+            ),
+            models.UniqueConstraint(
+                fields=("transfer", "edc_receipt"),
+                condition=Q(edc_receipt__isnull=False),
+                name="transfer_unique_edc_receipt",
+            ),
+            models.CheckConstraint(
+                condition=Q(edc_receipt__range=(1, 999_999_999)),
+                name="transfer_edc_receipt_range",
             ),
             models.CheckConstraint(
                 condition=Q(lines__gt=0)

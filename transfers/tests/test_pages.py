@@ -213,6 +213,8 @@ def test_new_columns_require_a_new_version_without_changing_the_archive(client, 
         batch = prepare(**t.scope, token=preview(t.manager, t.study).token)
         record_step(**t.scope, transfer_id=batch.pk, action=State.SENT, reference="EX-OLD")
         original = client.get(url("download", batch)).content
+        wrapped = client.get(url("edc-download", batch)).content
+        assert wrapped == f"EDC1,{batch},1,1,{batch.checksum}\r\n".encode() + original
     assert tuple(FIELDS) == field_order
     assert b"COLLECTED_AT" not in original
     assert b"confirm the updated file columns" in client.get(url("study", t.study)).content
@@ -224,3 +226,4 @@ def test_new_columns_require_a_new_version_without_changing_the_archive(client, 
     assert client.post(spec_url, data).status_code == 302
     assert Specification.objects.count() == 2
     assert client.get(url("download", batch)).content == original
+    assert client.get(url("edc-download", batch)).content == wrapped
