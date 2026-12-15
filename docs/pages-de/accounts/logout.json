@@ -1,0 +1,48 @@
+{
+  "title": "Abmelden",
+  "purpose": "Bestätigen Sie, dass Sie die aktuelle Sitzung beenden möchten.",
+  "summary": "Bestätigen Sie, dass Sie sich in diesem Browser abmelden möchten.",
+  "tasks": [
+    {
+      "title": "Abmelden",
+      "steps": [
+        "Wählen Sie [[Abmelden]]. Die Sitzung endet, und Sie kehren zur Anmeldung zurück."
+      ]
+    },
+    {
+      "title": "Angemeldet bleiben",
+      "steps": [
+        "Verlassen Sie die Seite über die normale Navigation. Beim Öffnen dieser Seite bleiben Sie angemeldet."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "„Abmelden“ im Kontomenü beendet die Sitzung sofort und überspringt diese Bestätigung.",
+    "Ihre Einstellungen für Farbschema, Tabellenspalten und den Hilfebereich bleiben gespeichert.",
+    "Eine begonnene Anmeldung in diesem Browser wird beim Abmelden ebenfalls beendet."
+  ],
+  "sections": [
+    {
+      "title": "Aktion",
+      "items": [
+        {
+          "label": "Abmelden",
+          "description": "Bestätigt die Abmeldung und beendet die Sitzung in diesem Browser samt eventuell laufendem Anmeldeschritt. Anschließend erscheint die Anmeldeseite. Beim reinen Öffnen dieser Seite bleiben Sie angemeldet. „Abmelden“ im Kontomenü führt dieselbe Aktion ohne Bestätigungsseite aus."
+        }
+      ]
+    },
+    {
+      "title": "Navigation und gespeicherte Einstellungen",
+      "paragraphs": [
+        "Das Bestätigungsformular hat keine Schaltfläche zum Zurückgehen oder Abbrechen. Bleiben Sie angemeldet, indem Sie die Seite über einen üblichen Navigationslink verlassen. Die Einstellungen für Farbschema, Tabellenspalten und Hilfebereich bleiben beim Abmelden gespeichert. Die Administration hat eine eigene Schaltfläche zur sofortigen Abmeldung."
+      ]
+    },
+    {
+      "title": "Abmeldeaktivität",
+      "paragraphs": [
+        "Beim Beenden einer angemeldeten Sitzung wird die Abmeldung mit dem gespeicherten Anmeldenamen im Anwendungsprotokoll der Installation erfasst. Das Öffnen dieser Bestätigungsseite und der Abbruch einer begonnenen Anmeldung im abgemeldeten Zustand erzeugen keinen solchen Eintrag. Die Installation legt die Aufbewahrungsdauer dieser Protokolle fest. Sie bleiben bei einem Zurücksetzen der Datenbank erhalten. Der Ablauf eines Browser-Cookies und das Zurücksetzen der Datenbank gelten nicht als ausdrückliche Abmeldung und erzeugen dieses Ereignis nicht.",
+        "Das Sitzungsende erscheint auch im Anmeldeverlauf als „Abgemeldet“ mit dem Grund „Mit ‚Abmelden‘“, zusammen mit Browser und Adresse, die bei der Anmeldung gemeldet wurden."
+      ]
+    }
+  ]
+}

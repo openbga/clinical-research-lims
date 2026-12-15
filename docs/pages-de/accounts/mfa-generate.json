@@ -1,0 +1,47 @@
+{
+  "title": "Wiederherstellungscodes generieren",
+  "purpose": "Ersetzen Sie die Ersatzcodes für Ihre Zwei-Faktor-Authentifizierung.",
+  "summary": "Ersetzen Sie Ihre Wiederherstellungscodes durch zehn neue Codes. Die bisherigen Codes werden ungültig.",
+  "tasks": [
+    {
+      "title": "Neuen Satz Wiederherstellungscodes erhalten",
+      "steps": [
+        "Wählen Sie [[Generieren]]. Die neuen Codes erscheinen unter „Wiederherstellungs-Codes“.",
+        "Bewahren Sie die neuen Codes sicher auf."
+      ]
+    },
+    {
+      "title": "Aktuelle Codes behalten",
+      "steps": [
+        "Verlassen Sie die Seite über die normale Kontonavigation, ohne „Generieren“ zu wählen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Neue Codes machen alle bisherigen Codes ungültig, auch unbenutzte.",
+    "Ihre Authenticator-App funktioniert weiter.",
+    "Beim erneuten Generieren wird der Satz wieder ersetzt. Bewahren Sie nur den neuesten Satz auf.",
+    "Wenn Ihr Labor E-Mails versendet, erhalten Sie bei dieser Änderung eine Nachricht. So würden Sie bemerken, wenn jemand anderes sie vornimmt."
+  ],
+  "sections": [
+    {
+      "title": "Bestätigung",
+      "items": [
+        {
+          "label": "Warnung zu vorhandenen Codes",
+          "description": "Sind noch unbenutzte Codes vorhanden, weist die Seite darauf hin, dass sie durch das Generieren ungültig werden. Es gibt keine bearbeitbaren Felder."
+        },
+        {
+          "label": "Generieren",
+          "description": "Erfordert die Anmeldung, eine erneute Identitätsbestätigung und einen eingerichteten Faktor zusätzlich zu den Wiederherstellungscodes. Sperrt während der Änderung den Zugriff auf die betreffenden Kontodaten, ersetzt den Codesatz durch zehn achtstellige Einmalcodes und macht den bisherigen Satz ungültig. Danach öffnet sich „Wiederherstellungs-Codes“. Bei aktivem E-Mail-Versand erhält die Konto-E-Mail-Adresse eine Nachricht, dass neue Codes ausgestellt wurden und die bisherigen nicht mehr funktionieren. Die Änderung wird mit Kennungen, Art und Zeitpunkten als Audit-Ereignis erfasst."
+        }
+      ]
+    },
+    {
+      "title": "Navigation und Grenzen",
+      "paragraphs": [
+        "Die Bestätigung bietet keine Schaltflächen zum Zurückgehen oder Abbrechen. Wenn Sie die Codes behalten möchten, verlassen Sie die Seite über die normale Kontonavigation, ohne das Formular abzusenden. Die App bleibt beim Generieren aktiv. Jede erfolgreiche Generierung ersetzt den Satz erneut. Bewahren Sie nur den neuesten Satz auf und behandeln Sie die Codes vertraulich."
+      ]
+    }
+  ]
+}

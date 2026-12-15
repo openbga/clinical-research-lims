@@ -1,0 +1,55 @@
+{
+  "title": "E-Mail-Adresse bestätigen",
+  "purpose": "Bestätigen Sie die E-Mail-Adresse, auf die sich der Link bezieht.",
+  "summary": "Bestätigen Sie über den Link in der E-Mail, dass die Adresse zu Ihrem Konto gehört.",
+  "tasks": [
+    {
+      "title": "Adresse bestätigen",
+      "steps": [
+        "Prüfen Sie die angezeigte Adresse und das zugehörige Konto.",
+        "Wählen Sie [[Bestätigen]]. Das Öffnen des Links allein bestätigt die Adresse noch nicht."
+      ]
+    },
+    {
+      "title": "Nach Ablauf einen neuen Link anfordern",
+      "steps": [
+        "Wählen Sie [[Bestätigungs-Mail]], um „E-Mail-Adressen“ zu öffnen.",
+        "Fordern Sie dort einen neuen Link an und verwenden Sie ihn innerhalb von drei Tagen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Öffnen Sie den Link eines anderen Kontos, wird das gerade verwendete Konto abgemeldet.",
+    "Hat ein anderes Konto diese Adresse bereits bestätigt, meldet die Seite, dass die Bestätigung nicht möglich ist. Es wird keine Bestätigung gespeichert.",
+    "Die Bestätigung einer Adresse legt kein Konto an und erteilt keinen Laborzugriff."
+  ],
+  "sections": [
+    {
+      "title": "Angezeigte Adresse und Aktion",
+      "items": [
+        {
+          "label": "E-Mail-Adresse und Konto",
+          "description": "Die Seite zeigt die E-Mail-Adresse und den Anzeigenamen des Kontos aus dem signierten Link an. Die Angaben sind schreibgeschützt. Die Adresse ist mit dem E-Mail-Programm verknüpft."
+        },
+        {
+          "label": "Bestätigen",
+          "description": "Erscheint nur bei einem gültigen Link für eine Adresse, die Sie bestätigen können. Erst diese Aktion speichert die Bestätigung. Danach kehren Sie zur Anwendung oder zur Anmeldung zurück."
+        },
+        {
+          "label": "Bestätigungs-Mail",
+          "description": "Erscheint bei ungültigen oder abgelaufenen Links und führt zur Seite „E-Mail-Adressen“, bei Bedarf über die Anmeldung. Ein Link läuft üblicherweise nach drei Tagen ab."
+        },
+        {
+          "label": "Bestätigung nicht möglich",
+          "description": "Wenn ein anderes Konto dieselbe Adresse bereits bestätigt hat, erscheint ein Hinweis ohne die Aktion „Bestätigen“. Es wird keine Bestätigung gespeichert."
+        }
+      ]
+    },
+    {
+      "title": "Kontogrenzen",
+      "paragraphs": [
+        "Öffnen Sie einen gültigen Bestätigungslink für ein anderes Konto, endet Ihre aktuelle Sitzung. Durch die Bestätigung einer E-Mail-Adresse entstehen weder ein Konto noch Laborrollen oder Zugriff auf die Datensätze anderer Kunden. Die öffentliche Registrierung bleibt geschlossen."
+      ]
+    }
+  ]
+}

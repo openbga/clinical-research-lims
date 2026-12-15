@@ -1,0 +1,143 @@
+{
+  "title": "Anmeldeverlauf",
+  "purpose": "Sehen Sie, wann Ihr Konto an- und abgemeldet wurde und welche Versuche fehlgeschlagen sind oder verweigert wurden. So können Sie Unbekanntes erkennen.",
+  "summary": "Hier sehen Sie An- und Abmeldungen der vergangenen 90 Tage sowie fehlgeschlagene und verweigerte Versuche. Achten Sie auf Vorgänge, die Sie nicht wiedererkennen.",
+  "tasks": [
+    {
+      "title": "Auf unbekannte Anmeldungen prüfen",
+      "steps": [
+        "Öffnen Sie im Kontomenü den [[Anmeldeverlauf]].",
+        "Prüfen Sie Zeit, Browser und Adresse bei jedem Eintrag [[Angemeldet]]. [[Dieser Browser]] kennzeichnet die Anmeldung Ihrer aktuellen Sitzung.",
+        "Eine fremde Sitzung beenden Sie unter [[Aktive Sitzungen]]. Ändern Sie danach Ihr Passwort. Bei einem gemeinsam genutzten Demokonto sind fremde Anmeldungen zu erwarten."
+      ]
+    },
+    {
+      "title": "Fehlgeschlagene Versuche prüfen",
+      "steps": [
+        "Prüfen Sie [[Anmeldung fehlgeschlagen]], [[Zu viele fehlgeschlagene Versuche]], [[Anmeldung verweigert]] und [[Erneute Authentifizierung fehlgeschlagen]] mit den jeweiligen [[Details]].",
+        "Ändern Sie bei fremden Versuchen das Passwort. Informieren Sie die Ansprechperson für Sicherheit im Labor, im Kundenportal das Labor selbst. Ein gemeinsames Demopasswort ist unveränderlich."
+      ]
+    },
+    {
+      "title": "Grund einer Abmeldung ermitteln",
+      "steps": [
+        "Suchen Sie zu diesem Zeitpunkt den Eintrag [[Abgemeldet]]. Die [[Details]] nennen den Grund, etwa „Keine Aktivität“, „Neues Passwort“ oder „Durch die Administration beendet“."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nur Sie sehen den Verlauf Ihres Kontos. Ein falsches Passwort mit einem Anmeldenamen, der keinem oder mehreren Konten zugeordnet ist, erscheint in keinem Verlauf.",
+    "Der Verlauf speichert weder eingegebene Passwörter noch Codes, Anmeldenamen oder E-Mail-Adressen.",
+    "Browser und Adresse wurden vom Browser und Netzwerk gemeldet und können fehlerhaft sein.",
+    "Einträge werden weder geändert noch gelöscht.",
+    "Bei einem gemeinsam genutzten Demokonto erscheinen auch Ereignisse anderer Besucher. Für deren Browser und Adresse steht dort „Nicht angezeigt“."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff auf diese Seite",
+      "paragraphs": [
+        "Alle angemeldeten Konten im Laborbereich und Kundenportal öffnen die Seite über „Anmeldeverlauf“ im Kontomenü oder über den Link unter „Aktive Sitzungen“. Die Anwendung zeigt Ihnen nur die Einträge Ihres eigenen Kontos. Andere Personen haben selbst mit Administrations- oder Superuser-Rechten keinen Zugriff darauf.",
+        "Müssen Sie in dieser Sitzung einen zweiten Faktor einrichten oder ein als kompromittiert markiertes Passwort ersetzen, wird die Seite im Menü nicht angeboten. Ein direkter Aufruf führt zum vorgeschriebenen Schritt zurück.",
+        "Die Seite ist schreibgeschützt. Verwenden Sie „Aktive Sitzungen“, um eine Sitzung zu beenden."
+      ]
+    },
+    {
+      "title": "Spalten",
+      "items": [
+        {
+          "label": "Zeitpunkt",
+          "description": "Datum und Uhrzeit des Eintrags nach der Uhr der Datenbank, dargestellt in der Zeitzone des Labors. Endete die Sitzung wegen eines Sitzungslimits, steht hier der Zeitpunkt, zu dem das Limit erreicht wurde. Die Abmeldung selbst kann erst später eingetragen worden sein. Siehe „Regeln und Protokollierung“."
+        },
+        {
+          "label": "Ereignis",
+          "description": "Was geschehen ist. Siehe „Ereignisse und Details“. „Anmeldung fehlgeschlagen“, „Anmeldung verweigert“, „Zu viele fehlgeschlagene Versuche“ und „Erneute Authentifizierung fehlgeschlagen“ werden als Warnung angezeigt. „Dieser Browser“ kennzeichnet nur den Eintrag „Angemeldet“ der aktuell verwendeten Sitzung."
+        },
+        {
+          "label": "Details",
+          "description": "Bei einer Anmeldung stehen hier die bestätigten Faktoren, bei einem Fehlversuch die abgelehnten Angaben und bei einer Ablehnung oder Abmeldung der Grund. Ist der Grund unbekannt, steht „Nicht aufgezeichnet“."
+        },
+        {
+          "label": "Browser",
+          "description": "Browser und Betriebssystem, etwa „Firefox unter Windows“, anhand der vom Browser gemeldeten Angaben. „Unbekannter Browser“ erscheint, wenn kein Browser erkannt wurde. Bei einer Abmeldung erscheint der bei der Anmeldung der betroffenen Sitzung gemeldete Browser. Bei einem gemeinsam genutzten Demokonto steht bei Einträgen anderer Sitzungen „Nicht angezeigt“."
+        },
+        {
+          "label": "Adresse",
+          "description": "Vom System gemeldete Netzwerkadresse, von der die Anfrage kam. Bei Verwendung eines Proxys muss konfiguriert sein, welchem Proxy die Installation vertraut. Andernfalls zeigen alle Einträge die Proxyadresse. Bei einer Abmeldung steht hier die bei der Anmeldung der betroffenen Sitzung gemeldete Adresse. Erhielt das System keine Adresse, steht „Nicht aufgezeichnet“. Bei einem gemeinsam genutzten Demokonto steht bei Einträgen anderer Sitzungen „Nicht angezeigt“."
+        },
+        {
+          "label": "Letzte Aktivitäten",
+          "description": "Überschrift des Bereichs. Die Zahl daneben gibt die Anzahl der Einträge in der Liste an."
+        },
+        {
+          "label": "Fehlgeschlagene Versuche prüfen",
+          "description": "Eine Warnung erscheint über der Liste, wenn sie „Anmeldung fehlgeschlagen“, „Anmeldung verweigert“, „Zu viele fehlgeschlagene Versuche“ oder „Erneute Authentifizierung fehlgeschlagen“ enthält. Sie nennt die Zahl und erklärt, was bei unbekannten Versuchen zu tun ist. Gemeinsam genutzte Demokonten sehen diese Warnung nicht."
+        },
+        {
+          "label": "Noch keine Aktivität aufgezeichnet",
+          "description": "Erscheint, wenn für Ihr Konto in den letzten 90 Tagen nichts erfasst wurde, etwa wenn Sie sich so lange nicht angemeldet haben."
+        }
+      ]
+    },
+    {
+      "title": "Ereignisse und Details",
+      "items": [
+        {
+          "label": "Angemeldet",
+          "description": "Eine Sitzung wurde begonnen. Mögliche Details sind „Passwort“, „Passwort und Authenticator-App“, „Passwort und Wiederherstellungscode“, „Code per E-Mail“, „Code per E-Mail und Authenticator-App“ und „Code per E-Mail und Wiederherstellungscode“. Wenn die Anmeldeschritte unbekannt sind, erscheint „Nicht aufgezeichnet“, etwa wenn während einer Aktualisierung noch ein Prozess der vorherigen Version die Sitzung gestartet hat."
+        },
+        {
+          "label": "Anmeldung verweigert",
+          "description": "Das Passwort oder der per E-Mail gesendete Code wurde akzeptiert, die Anmeldung aber verweigert. „Passwort als kompromittiert gekennzeichnet“ bedeutet, dass nur das Passwort angegeben wurde, nachdem es von einem Superuser markiert worden war. Die Sitzung endete unmittelbar nach dem Start. „Konto deaktiviert“ bedeutet, dass für ein deaktiviertes Konto das richtige Passwort oder ein gültiger E-Mail-Code vorlag oder das Konto während der Anmeldung deaktiviert wurde. Es kam keine nutzbare Sitzung zustande. Der Eintrag gehört zu dem Konto, für das Passwort oder Code akzeptiert wurde."
+        },
+        {
+          "label": "Anmeldung fehlgeschlagen",
+          "description": "Ein Anmeldeversuch wurde abgelehnt. Mögliche Details sind „Passwort nicht akzeptiert“, „Code aus der Authenticator-App oder Wiederherstellungscode nicht akzeptiert“ (zweiter Schritt, der beide Codearten annimmt) und „Code per E-Mail nicht akzeptiert“."
+        },
+        {
+          "label": "Zu viele fehlgeschlagene Versuche",
+          "description": "Das Versuchslimit hat die Eingabe vor der Prüfung des Passworts oder Codes verweigert, bei der Anmeldung oder einer erneuten Abfrage. Die Details lauten „Vor der Passwortprüfung verweigert“ oder „Vor der Codeprüfung verweigert“. Ein Eintrag erscheint höchstens einmal pro Minute für denselben Schritt und dieselbe Adresse. Weitere verweigerte Versuche in derselben Minute erzeugen keinen zusätzlichen Eintrag."
+        },
+        {
+          "label": "Erneute Authentifizierung fehlgeschlagen",
+          "description": "Während Ihrer Anmeldung hat eine Seite erneut nach dem Passwort oder einem Code gefragt und die Eingabe abgelehnt. Dazu gehören die Bestätigung vor dem Hinzufügen oder Entfernen einer Authenticator-App, „Identität bestätigen“ vor Änderungen an Konten oder Rollen in der Administrationskonsole, Änderungen der Sitzungsgrenzen oder der Regel für den zweiten Anmeldefaktor in den Sicherheitseinstellungen und die Abfrage des aktuellen Passworts bei „Passwort ändern“, auch in der Administrationskonsole. Die Details lauten „Passwort nicht akzeptiert“ oder „Code aus der Authenticator-App oder Wiederherstellungscode nicht akzeptiert“."
+        },
+        {
+          "label": "Abgemeldet",
+          "description": "Eine Sitzung wurde beendet. In den Details finden Sie den jeweiligen Grund, etwa „Mit ‚Abmelden‘“ über das Kontomenü oder die Administrationskonsole, „Keine Aktivität“, „Maximale Sitzungsdauer erreicht“, „Konto deaktiviert“, „Neues Passwort“, „Erneute Anmeldung im selben Browser“, „Von einer anderen Sitzung aus abgemeldet“ über „Aktive Sitzungen“, „Durch die Administration beendet“, „Passwort als kompromittiert gekennzeichnet“ oder „Sitzungslimit bei einer Änderung festgestellt“. Im letzten Fall wurde beim Speichern festgestellt, dass ein Limit erreicht war, und der Browser wurde abgemeldet."
+        }
+      ]
+    },
+    {
+      "title": "Erfasste und ausgelassene Ereignisse",
+      "paragraphs": [
+        "Beginn und Ende jeder Sitzung werden unabhängig vom Grund erfasst. Ein fehlgeschlagener oder durch das Versuchslimit verweigerter Versuch erscheint nur, wenn der eingegebene Anmeldename oder die E-Mail-Adresse genau einem Konto zugeordnet ist. Groß- und Kleinschreibung spielt dabei keine Rolle. Passt die Eingabe zu keinem oder zu mehreren Konten, bleibt der Versuch nur im Anmeldeprotokoll der Installation. Eine verweigerte Anmeldung wird für das Konto erfasst, dessen Passwort oder E-Mail-Code akzeptiert wurde. Abgelehnte Codes und Fehler bei der erneuten Bestätigung gehören zu dem Konto, das in diesem Schritt bereits feststand.",
+        "Kein Eintrag enthält ein Passwort, einen Code oder den eingegebenen Anmeldenamen oder die eingegebene E-Mail-Adresse.",
+        "Im Verlauf fehlen Versuche, die vor dem Lesen des Formulars am Anfragelimit pro Adresse scheitern, sowie Identitätsbestätigungen, die wegen zu vieler Versuche des Kontos innerhalb einer Minute verweigert werden. Auch eine leere Eingabe im Formular für den E-Mail-Code, Codes nach Ablauf ihrer Anmeldung per E-Mail, Anforderungen eines E-Mail-Codes und Versuche, die während einer Aktualisierung noch von Prozessen der vorherigen Version verarbeitet werden, erscheinen nicht. Bei den Prozessen der vorherigen Version werden Beginn und Ende der Sitzungen weiterhin erfasst.",
+        "Browser und Adresse stammen aus den gemeldeten Angaben der Anfrage. Sie weisen auf die vermutete Herkunft der Anfrage hin und reichen als Nachweis nicht aus."
+      ]
+    },
+    {
+      "title": "Gemeinsam genutzte Demokonten",
+      "paragraphs": [
+        "Ein gemeinsam genutztes Demokonto, dessen Passwort die Installation auf der Anmeldeseite veröffentlicht, wird auch von anderen Besuchern genutzt. Deren Einträge stehen ebenfalls im Anmeldeverlauf. Browser und Adresse sind nur für die von Ihnen gerade genutzte Sitzung sichtbar. Bei allen anderen Einträgen steht „Nicht angezeigt“. Die Seite erklärt das in einem Hinweis und unterdrückt die Warnung zu Fehlversuchen. Anmeldungen und Fehlversuche anderer Besucher sind hier zu erwarten. Das Passwort lässt sich nicht ändern, und die Sitzungen anderer Besucher können von diesem Konto aus nicht beendet werden."
+      ]
+    },
+    {
+      "title": "Regeln und Protokollierung",
+      "paragraphs": [
+        "Die Liste zeigt nach der Uhr der Datenbank die letzten 90 Tage in absteigender Reihenfolge, höchstens die 100 neuesten Einträge.",
+        "Die Datenbank verweigert Änderungen und Löschungen von Einträgen. Die Anwendung deaktiviert Konten. Auch wenn ein Konto auf anderem Wege gelöscht wird, bleibt sein Verlauf erhalten. Die Anwendung sieht keine Aufbewahrungsfrist vor und behält die Einträge.",
+        "Die Datenbank erfasst An- und Abmeldung im selben Schritt, in dem sie die Sitzung eröffnet oder beendet. Erreicht eine Sitzung ein Limit, gilt sie zum Zeitpunkt des Erreichens als abgemeldet. Das gilt auch, wenn es erst später festgestellt wird, etwa bei der nächsten Anmeldung des Kontos oder beim nächsten Seitenaufruf der betroffenen Sitzung.",
+        "Das Anmeldeprotokoll der Installation ist ein separates Betriebsprotokoll und erfasst Anmeldungen ebenfalls."
+      ]
+    },
+    {
+      "title": "Bei einem unbekannten Eintrag",
+      "paragraphs": [
+        "Wenn Sie eine Anmeldung nicht wiedererkennen, beenden Sie die Sitzung unter „Aktive Sitzungen“ und ändern Sie Ihr Passwort im Kontomenü. Dadurch enden auch Ihre anderen Sitzungen. Informieren Sie Ihre Ansprechperson für Sicherheit im Labor oder, wenn Sie das Kundenportal nutzen, das Labor. Bei gemeinsam genutzten Demokonten entfällt dieses Vorgehen.",
+        "Erkennen Sie Fehlversuche nicht wieder, könnte jemand Ihren Anmeldenamen oder Ihre E-Mail-Adresse ausprobieren. Ändern Sie das Passwort, wenn es jemand kennen könnte, und informieren Sie dieselbe Ansprechperson. Richten Sie unter „Zwei-Faktor-Authentifizierung“ eine Authenticator-App ein, damit der Zugang auch bei bekanntem Passwort einen zweiten Faktor erfordert. Bei einem gemeinsam genutzten Demokonto lassen sich Passwort und Zwei-Faktor-Einstellungen nicht ändern. Fehlversuche anderer Besucher sind dort zu erwarten.",
+        "Prüfen Sie zuerst die Zeitzone und die angezeigten Uhrzeiten. Eine Sitzung, die Sie in einem Browser offen gelassen haben, endet mit „Keine Aktivität“ oder „Maximale Sitzungsdauer erreicht“."
+      ]
+    }
+  ]
+}

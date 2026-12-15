@@ -1,0 +1,60 @@
+{
+  "title": "Neues Passwort wählen",
+  "purpose": "Ersetzen Sie das Kontopasswort über den Link zur Wiederherstellung.",
+  "summary": "Wählen Sie über den Link zur Wiederherstellung ein neues Passwort.",
+  "tasks": [
+    {
+      "title": "Neues Passwort festlegen",
+      "steps": [
+        "Geben Sie es in [[Neues Passwort]] ein und wiederholen Sie es unter [[Neues Passwort (Wiederholung)]].",
+        "Wählen Sie [[Passwort ändern]]. Melden Sie sich anschließend mit dem neuen Passwort an."
+      ]
+    },
+    {
+      "title": "Bei einem ungültigen Link einen neuen anfordern",
+      "steps": [
+        "Meldet die Seite einen ungültigen Link, wählen Sie [[zurücksetzen]], um einen neuen anzufordern."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bleiben Sie in dem Browser, in dem Sie den Link geöffnet haben.",
+    "Ein bereits verwendeter, ungültiger oder abgelaufener Link kann das Passwort nicht ändern.",
+    "Die Zwei-Faktor-Authentifizierung und Ihre Laborberechtigungen bleiben beim Zurücksetzen erhalten.",
+    "Öffnen Sie den Link für ein anderes Konto, wird das derzeit angemeldete Konto abgemeldet.",
+    "Ein neues Passwort braucht mindestens 15 Zeichen. Schreibt Ihr Labor für Ihr Konto einen zweiten Anmeldefaktor vor, genügen 8 Zeichen. Die für Sie geltende Mindestlänge steht im Formular."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Neues Passwort",
+          "description": "Pflichtfeld. Unter dem Feld steht die Mindestlänge für Ihr Konto. Sie wird beim Speichern erneut geprüft und beträgt 15 Zeichen oder 8, wenn Ihr Labor einen zweiten Anmeldefaktor vorschreibt. Häufig verwendete Passwörter werden abgelehnt. Hat ein solches Passwort mindestens vier Buchstaben, sind auch Varianten gesperrt, bei denen nur Ziffern, Sonderzeichen, Leerzeichen oder Groß- und Kleinschreibung verändert wurden. Solche Varianten des Labor-, Anwendungs- oder Kontonamens werden ebenfalls abgelehnt. Abgelehnt werden auch Wiederholungen eines einzelnen Zeichens oder einer Zeichenfolge mit weniger als 15 Zeichen, Reihen wie 123456789 oder qwertyuiop und Passwörter, die dem Anmeldenamen, einem Namen oder der E-Mail-Adresse zu ähnlich sind. Geprüft wird das vollständige Passwort. Eine Passphrase darf daher ein häufiges Wort enthalten. Buchstaben jeder Sprache, Ziffern, Sonderzeichen und Leerzeichen zählen mit. Das Nullzeichen ist unzulässig. Es gibt weder eine Höchstlänge noch vorgeschriebene Zeichentypen. Die Wiederholung muss genau übereinstimmen. Bei Fehlern bleibt das Formular offen. Gegebenenfalls müssen Sie die Passwortfelder erneut ausfüllen."
+        },
+        {
+          "label": "Neues Passwort (Wiederholung)",
+          "description": "Wiederholen Sie das neue Passwort genau. Das Feld ist erforderlich."
+        },
+        {
+          "label": "Passwort ändern",
+          "description": "Speichert nur mit einem gültigen, noch nicht abgelaufenen Wiederherstellungslink. Bei Erfolg bestätigt eine Seite die Änderung. Nach dem Zurücksetzen müssen Sie sich in dieser Installation erneut anmelden."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Im gültigen Formular bricht diese Aktion den laufenden Schritt durch Abmelden ab und führt zur Anmeldung zurück."
+        },
+        {
+          "label": "zurücksetzen",
+          "description": "Wenn die Seite „Falsches Token“ anzeigt, fehlt das Passwortformular. Über diesen Link fordern Sie ein erneutes Zurücksetzen an. Bereits verwendete, ungültige oder abgelaufene Links können das Konto nicht ändern."
+        }
+      ]
+    },
+    {
+      "title": "Regeln für Link und Sitzung",
+      "paragraphs": [
+        "Bevor das Formular erscheint, wird der per E-Mail erhaltene Schlüssel in die Sitzung dieses Browsers übernommen. Fahren Sie in derselben Browsersitzung fort. Öffnen Sie den Link eines anderen Kontos, wird das derzeit angemeldete Konto abgemeldet. Durch die Linkanforderung bleiben die Zwei-Faktor-Authentifizierung und die Laborberechtigungen erhalten. Nach einem Validierungsfehler können die Passwortfelder leer sein."
+      ]
+    }
+  ]
+}

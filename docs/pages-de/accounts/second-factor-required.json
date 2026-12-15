@@ -1,0 +1,60 @@
+{
+  "title": "Zweiten Anmeldefaktor einrichten",
+  "purpose": "Richten Sie die Authenticator-App ein, die Ihr Labor für dieses Konto verlangt. Erst danach können Sie weiterarbeiten.",
+  "summary": "Ihr Labor verlangt einen zweiten Anmeldefaktor für Ihr Konto. Richten Sie eine Authenticator-App ein. Bis dahin stehen in dieser Sitzung nur die Seiten zur Einrichtung zur Verfügung.",
+  "tasks": [
+    {
+      "title": "Authenticator-App einrichten",
+      "steps": [
+        "Wählen Sie [[Authenticator-App einrichten]]. Geben Sie Ihr Passwort erneut ein, falls Sie danach gefragt werden.",
+        "Scannen Sie den angezeigten Code mit Ihrer Authenticator-App. Geben Sie den sechsstelligen Code aus der App ein und wählen Sie [[Aktivieren]].",
+        "Bewahren Sie die neuen Wiederherstellungscodes sicher auf und wählen Sie [[Fortfahren]]. Vorhandene Codes bleiben gültig, und es öffnet sich in diesem Fall „Zwei-Faktor-Authentifizierung“."
+      ]
+    },
+    {
+      "title": "Ohne Einrichtung verlassen",
+      "steps": [
+        "Wählen Sie [[Abmelden]]. Bei der nächsten Anmeldung werden Sie erneut zur Einrichtung aufgefordert."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bis eine Authenticator-App für Ihr Konto eingerichtet ist, führen alle anderen Seiten, Formulare und die Administrationskonsole hierher zurück.",
+    "„Fortfahren“ öffnet die Seite, die Sie beim Anmelden aufgerufen haben, oder die Startseite. Das ursprüngliche Ziel wird anschließend verworfen.",
+    "Ein gemeinsam genutztes Demokonto kann keine App hinzufügen. Melden Sie sich ab und verwenden Sie ein anderes Konto.",
+    "Bei Verlust Ihres Telefons können Sie sich mit einem Wiederherstellungscode einmal anmelden. Sind alle verbraucht, erzeugen Sie nach der Einrichtung unter „Zwei-Faktor-Authentifizierung“ neue."
+  ],
+  "sections": [
+    {
+      "title": "Grund für diese Seite",
+      "paragraphs": [
+        "Die Laboradministration legt in den Sicherheitseinstellungen fest, für welche Konten ein zweiter Anmeldefaktor erforderlich ist. Mögliche Gruppen sind alle Konten von Mitarbeitenden, Mitarbeitende mit ausgewählten Rollen, Konten mit Zugriff auf die Administrationskonsole und Kundenportalkonten. „Warum das nötig ist“ zeigt an, welche Vorgaben aktuell für Ihr Konto gelten.",
+        "Bei der Anmeldung wird geprüft, ob die Vorgabe Ihr Konto erfasst. Erfasst sie die Sitzung bei der Anmeldung nicht, wird sie frühestens bei der nächsten Anmeldung angewendet. Erfasst die Vorgabe die Sitzung, gelangen Sie auf diese Seite, sobald Ihr Konto keine App hat und die Vorgabe weiterhin für Ihr Konto gilt."
+      ]
+    },
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Authenticator-App einrichten",
+          "description": "Öffnet die Einrichtung der Authenticator-App. Möglicherweise müssen Sie zuerst Ihre Identität bestätigen. Verwenden Sie dafür Ihr Passwort, bei einem Konto ohne Passwort einen Wiederherstellungscode. Die Abfrage entfällt, wenn Sie sich in den vergangenen fünf Minuten bereits bestätigt haben oder weder ein Passwort noch Wiederherstellungscodes haben. Gemeinsam genutzte Demokonten sehen diese Aktion nicht."
+        },
+        {
+          "label": "Abmelden",
+          "description": "Beendet die aktuelle Sitzung, ohne etwas einzurichten. Bei der nächsten Anmeldung gelangen Sie wieder hierher."
+        },
+        {
+          "label": "Fortfahren",
+          "description": "Erscheint nach der App-Einrichtung auf der Seite mit den Wiederherstellungscodes oder unter „Zwei-Faktor-Authentifizierung“. Öffnet die erste nach der Anmeldung in diesem Fenster aufgerufene Seite und verwirft danach dieses Ziel. War die erste Seite die Einrichtung, öffnet sich die Startseite. Die anderen Zwei-Faktor-Seiten werden übersprungen. Wählen zwei Tabs gleichzeitig „Fortfahren“, können beide dasselbe Ziel öffnen. Endet die Einrichtung in einem anderen Browser, erscheint die Aktion nach dem Neuladen."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff in dieser Sitzung",
+      "paragraphs": [
+        "Bis eine Authenticator-App eingerichtet ist, stehen diese Seite, „Zwei-Faktor-Authentifizierung“ mit der App-Einrichtung, das Anzeigen und Herunterladen vorhandener Wiederherstellungscodes, die Identitätsbestätigung für die Einrichtung und die An- und Abmeldung zur Verfügung. Das Erzeugen neuer Codes setzt eine App voraus. Jede andere Seite, jedes Formular, jeder Dialog und jede Datei leiten hierher zurück. Das Menü, „Neuigkeiten“ und andere Kontoseiten bleiben ausgeblendet. Wiederherstellungscodes allein erfüllen die Vorgabe für den zweiten Faktor nicht.",
+        "Nach der Einrichtung können Sie wieder alles öffnen, wofür Ihre Rollen berechtigt sind. Wird die App später entfernt, kehrt jede bei der Anmeldung von der Vorgabe erfasste Sitzung bei ihrer nächsten Anfrage hierher zurück, sofern die Vorgabe weiterhin gilt. Gilt sie vorübergehend nicht mehr für Ihr Konto, etwa nach Entzug einer Rolle oder einer Regeländerung, läuft diese Sitzung so lange ohne App weiter."
+      ]
+    }
+  ]
+}

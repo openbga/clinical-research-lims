@@ -1,0 +1,72 @@
+{
+  "title": "E-Mail-Adressen",
+  "purpose": "Verwalten Sie die E-Mail-Adressen Ihres eigenen Kontos.",
+  "summary": "Öffnen Sie im Kontomenü „E-Mail-Adressen“, um Ihre Anmeldeadressen zu verwalten und zu sehen, welche bestätigt sind.",
+  "tasks": [
+    {
+      "title": "E-Mail-Adresse hinzufügen",
+      "steps": [
+        "Geben Sie die Adresse unter „E-Mail-Adresse hinzufügen“ in [[E-Mail-Adresse]] ein.",
+        "Wählen Sie [[E-Mail hinzufügen]]. Ein Bestätigungslink wird an diese Adresse gesendet."
+      ]
+    },
+    {
+      "title": "Primäre Adresse festlegen",
+      "steps": [
+        "Wählen Sie die Adresse in der Liste aus.",
+        "Wählen Sie [[Als primäre Adresse festlegen]]. Ist bereits eine Adresse bestätigt, muss auch die neue primäre Adresse bestätigt sein."
+      ]
+    },
+    {
+      "title": "Adresse bestätigen oder entfernen",
+      "steps": [
+        "Wählen Sie die Adresse und dann [[Bestätigungs-Mail nochmal verschicken]] für einen neuen Link oder [[Entfernen]], um sie zu löschen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein erneuter Versand bestätigt die Adresse noch nicht. Bestätigen Sie die Adresse über den Link.",
+    "Solange weitere Adressen vorhanden sind, können Sie die primäre Adresse erst entfernen, wenn Sie eine andere als primär festgelegt haben.",
+    "Die Bestätigung ist optional. Sie können eine Authenticator-App auch mit einer unbestätigten Adresse hinzufügen.",
+    "Änderungen betreffen nur Ihr Anmeldekonto. Die Adressen von Kundenkontakten bleiben erhalten."
+  ],
+  "sections": [
+    {
+      "title": "Einträge und Auswahl",
+      "paragraphs": [
+        "Die Seite setzt eine Anmeldung voraus und listet nur die Anmeldeadressen dieses Kontos, sortiert nach E-Mail-Adresse. Pro Zeile stehen die Adresse, „Bestätigt“ oder „Unbestätigt“ und gegebenenfalls „Primär“. Die primäre oder einzige Adresse ist vorausgewählt. Ohne Auswahl bleibt die Liste bei einer Aktion unverändert. Beim Öffnen übernimmt die Seite eine in der Administration hinterlegte Konto-E-Mail-Adresse als unbestätigten Eintrag, falls sie noch fehlt. Adressen für die Berichterstattung an Kunden werden separat geführt."
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "items": [
+        {
+          "label": "Als primäre Adresse festlegen",
+          "description": "Macht die ausgewählte Adresse zur primären und übernimmt sie in das E-Mail-Feld des Kontos. Eine unbestätigte Adresse kommt nur infrage, solange das Konto keine bestätigte Adresse hat. Gibt es eine bestätigte Adresse, wählen Sie eine solche aus. Die bisherige primäre Adresse verliert diese Kennzeichnung. Auch die eindeutige Zuordnung einer Konto-E-Mail-Adresse kann die Änderung verhindern."
+        },
+        {
+          "label": "Bestätigungs-Mail nochmal verschicken",
+          "description": "Fordert einen weiteren Bestätigungslink für die ausgewählte unbestätigte Adresse an. Es gelten die Versandkonfiguration und die Begrenzung der Anfragen. Die Anforderung allein bestätigt die Adresse noch nicht."
+        },
+        {
+          "label": "Entfernen",
+          "description": "Mit JavaScript fragt der Browser vor dem Entfernen nach. Solange andere Adressen vorhanden sind, müssen Sie zuerst eine davon als primär festlegen. Da die Anmeldung auch mit dem Anmeldenamen möglich ist, lässt sich gegebenenfalls die letzte Adresse entfernen. Ohne JavaScript erfolgt das Entfernen ohne separate Bestätigungsseite."
+        },
+        {
+          "label": "E-Mail-Adresse",
+          "description": "Gültige neue Adresse als Pflichtfeld unter „E-Mail-Adresse hinzufügen“. Die Adresse wird kleingeschrieben gespeichert. Bereits auf diesem Konto vorhandene Adressen werden abgelehnt."
+        },
+        {
+          "label": "E-Mail hinzufügen",
+          "description": "Fügt die Adresse als unbestätigt hinzu und fordert einen Bestätigungslink an. Diese Installation hat standardmäßig keine Höchstzahl an Adressen, sodass das Formular zum Hinzufügen wegen der Anzahl nicht ausgeblendet wird."
+        }
+      ]
+    },
+    {
+      "title": "Leere Liste und Regeln",
+      "paragraphs": [
+        "Fehlen Adressen, weist die Seite darauf hin, dass für Benachrichtigungen und zum Zurücksetzen des Passworts eine E-Mail-Adresse erforderlich ist, und bietet das Formular zum Hinzufügen an. Für die normale Anmeldung ist die Bestätigung optional. Eine unbestätigte Adresse verhindert das Hinzufügen einer Authenticator-App in dieser Installation nicht. Aktionen betreffen nur die Adressen des angemeldeten Kontos. Kundenkontakte bleiben unverändert. In der ausgelieferten Konfiguration erfordert die normale Adressverwaltung keine erneute Bestätigung der Identität."
+      ]
+    }
+  ]
+}

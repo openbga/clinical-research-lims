@@ -1,0 +1,97 @@
+{
+  "title": "Anmelden",
+  "purpose": "Beginnen Sie eine Sitzung mit dem Konto, das Ihnen Ihr Labor eingerichtet hat.",
+  "summary": "Melden Sie sich mit dem Konto an, das Ihnen Ihr Labor eingerichtet hat. Konten von Mitarbeitenden und Kundenkonten nutzen dieselbe Seite.",
+  "tasks": [
+    {
+      "title": "Mit Passwort anmelden",
+      "steps": [
+        "Geben Sie unter [[Anmeldung]] Ihren Anmeldenamen oder Ihre E-Mail-Adresse und unter [[Passwort]] Ihr Passwort ein.",
+        "Aktivieren Sie [[Angemeldet bleiben]], um nach dem Schließen des Browsers angemeldet zu bleiben.",
+        "Wählen Sie [[Anmelden]]. Falls vorhanden, wird der Code Ihrer Authenticator-App abgefragt. Verlangt das Labor eine App, die noch nicht eingerichtet ist, folgt die Einrichtung."
+      ]
+    },
+    {
+      "title": "Mit einem Code per E-Mail anmelden",
+      "steps": [
+        "Wählen Sie [[Anmeldecode per E-Mail erhalten]] und geben Sie die E-Mail-Adresse Ihres Kontos ein.",
+        "Geben Sie den Code aus der E-Mail innerhalb von fünf Minuten im selben Browser ein."
+      ]
+    },
+    {
+      "title": "Vergessenes Passwort wiederherstellen",
+      "steps": [
+        "Wählen Sie [[Passwort vergessen?]] und folgen Sie der Anleitung zur Wiederherstellung."
+      ]
+    },
+    {
+      "title": "Öffentliche Demo ausprobieren",
+      "steps": [
+        "Wählen Sie ein [[Demokonto]] zum Ausfüllen des Formulars oder übernehmen Sie die gemeinsamen Zugangsdaten aus der Mitteilung. Für einen Überblick wählen Sie „Laboraufsicht“.",
+        "Wählen Sie [[Anmelden]]. Alle können diese Datensätze verwenden. Geben Sie ausschließlich synthetische Daten ein."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Das Labor vergibt die Konten. Die öffentliche Registrierung ist geschlossen.",
+    "Die Mitteilungen am Formular stammen vom Labor und sind für alle Personen gleich, die die Seite öffnen.",
+    "Die Zahl der Fehlversuche ist begrenzt. Die Anmeldung vergibt keine Rollen und keinen Zugriff auf Datensätze anderer Kunden.",
+    "Die Administrationskonsole verwendet dieselbe Anmeldung und denselben zweiten Faktor.",
+    "Nach einer automatischen Abmeldung nennt die Seite den Grund. Nach erneuter Anmeldung kehren Sie zur vorherigen Seite zurück."
+  ],
+  "sections": [
+    {
+      "title": "Mitteilungen",
+      "paragraphs": [
+        "Mitteilungen des Labors können auf breiten Bildschirmen neben dem Anmeldeformular und auf schmaleren darunter stehen. Die neuesten stehen zuerst. Jede hat die Kennzeichnung „Hinweis“ oder „Wichtig“, eine Überschrift und einen Text ohne Formatierung. Sie sind vor der Anmeldung für alle Personen sichtbar, die die Seite öffnen. Die Laboradministration veröffentlicht und zieht sie zurück. Gibt es keine aktuelle Mitteilung, erscheint der Bereich nicht. Mitarbeitende und Kundennutzer können nach der Anmeldung weitere Mitteilungen in der Übersicht oder auf der Startseite des Kundenportals sehen.",
+        "Neben dem Formular ist der Bereich immer so hoch wie das Formular. Ist der Text länger, scrollen Sie darin mit Maus oder Trackpad oder drücken Sie nach „Anmelden“ die Tabulatortaste, um den Bereich zu erreichen und mit den Pfeiltasten zu scrollen. Steht der Bereich unter dem Formular, zeigt er den gesamten Text an.",
+        "Eine öffentliche Demo kann hier in einer Mitteilung gemeinsam genutzte Konten und ihr Passwort bekannt geben. Diese Konten können nach der Anmeldung weder Passwort noch E-Mail-Adressen oder Zwei-Faktor-Einstellungen ändern."
+      ]
+    },
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Demokonto",
+          "description": "Nur in der öffentlichen Demo, wenn Konten angekündigt wurden. Wählen Sie eine Rolle, um den öffentlichen Anmeldenamen und das Passwort auszufüllen. Wählen Sie danach „Anmelden“. Die Demo versendet keine E-Mails. Verwenden Sie ausschließlich synthetische Daten."
+        },
+        {
+          "label": "Anmeldung",
+          "description": "Geben Sie Ihren Anmeldenamen oder Ihre E-Mail-Adresse ein. Das Feld ist erforderlich und zeigt den Platzhalter „Anmeldename oder E-Mail“. Nach einer verweigerten Anmeldung erscheint Ihre Eingabe erneut, damit Sie Tippfehler korrigieren können. Geben Sie hier kein Passwort ein. Konten von Mitarbeitenden und Kundenkonten nutzen dieselbe Seite. Die Kontozuordnung bestimmt das Ziel und die Datensätze, auf die das Konto zugreifen darf."
+        },
+        {
+          "label": "Passwort",
+          "description": "Geben Sie das Passwort Ihres Kontos ein. Das Feld ist erforderlich. „Passwort vergessen?“ steht neben „Angemeldet bleiben“ unter dem Feld und öffnet die Wiederherstellung per E-Mail. Ist der E-Mail-Versand deaktiviert, verweist die Anleitung auf die Laboradministration."
+        },
+        {
+          "label": "Angemeldet bleiben",
+          "description": "Optional und zunächst abgewählt. Wenn Sie das Kontrollkästchen aktivieren, bleibt das Sitzungscookie nach Schließen des Browsers bis zu 24 Stunden nach dem letzten Speichern der Sitzung erhalten. Ohne Auswahl endet es mit der Browsersitzung. In beiden Fällen beendet die Laborvorgabe die Sitzung nach einer festgelegten Zeit ohne Aktivität oder nach Ablauf der ab Anmeldung berechneten maximalen Sitzungsdauer."
+        },
+        {
+          "label": "Anmelden",
+          "description": "Prüft Zugangsdaten und den aktiven Status des Kontos. Ist ein zweiter Faktor eingerichtet, wird er anschließend abgefragt. Ein gültiges gewünschtes Ziel hat Vorrang. Sonst öffnet die Anmeldung die Übersicht, die Kundenkonten zu ihrem Portal weiterleitet."
+        },
+        {
+          "label": "Anmeldecode per E-Mail erhalten",
+          "description": "Öffnet die Anforderung eines E-Mail-Codes als Alternative zur Eingabe des Passworts. Geben Sie dort die E-Mail-Adresse Ihres Laborkontos ein. Geben Sie den Code innerhalb von fünf Minuten im Browser ein, in dem Sie ihn angefordert haben. Die Aktion erscheint bei aktivem E-Mail-Versand. Ihre Verfügbarkeit bestätigt keine Zustellung. Ein eingerichteter zweiter Faktor bleibt erforderlich."
+        }
+      ]
+    },
+    {
+      "title": "Verfügbare Funktionen",
+      "paragraphs": [
+        "Die öffentliche Registrierung ist geschlossen. Das Labor vergibt Konten über die Administration. Die Passwortanmeldung per Anmeldename oder E-Mail-Adresse benötigt keinen E-Mail-Code. Die Anmeldung per Passkey steht nicht zur Verfügung. Eine unbestätigte Adresse ist bei der Passwortanmeldung zulässig, bestätigt aber weder, dass Ihnen die Adresse gehört, noch erfüllt sie Voraussetzungen für die Einrichtung der Zwei-Faktor-Authentifizierung. Die erfolgreiche Anmeldung per E-Mail-Code bestätigt die Konto-E-Mail-Adresse. Die Zahl der Fehlversuche ist begrenzt. Die Anmeldung vergibt weder Laborrollen noch Zugriff auf Datensätze anderer Kunden. Von dieser Seite werden keine Einladungen versendet.",
+        "Die Administrationskonsole verwendet dieselbe Anmeldung. Wer sie im abgemeldeten Zustand öffnet, gelangt hierher. Das gleiche Versuchslimit und der eingerichtete zweite Faktor gelten auch für diesen Ablauf. Danach öffnet sich die angeforderte Administrationsseite. Ein bereits angemeldetes Konto ohne den Status für Mitarbeitende erhält dort keinen Zugriff.",
+        "Die Administration kann in den Sicherheitseinstellungen für ausgewählte Konten einen zweiten Anmeldefaktor vorschreiben. Fehlt für ein betroffenes Konto eine Authenticator-App, öffnet sich nach der Anmeldung per Passwort oder E-Mail-Code „Zweiten Anmeldefaktor einrichten“. Der übrige Zugriff bleibt bis zur Einrichtung der App gesperrt. „Fortfahren“ öffnet dann die beim Anmelden aufgerufene Seite.",
+        "Jemand mit Superuser-Rechten kann das Passwort eines Kontos in der Administrationskonsole als kompromittiert markieren. Es reicht dann allein nicht mehr zur Anmeldung. Ein Versuch nur mit diesem Passwort endet sofort mit der Abmeldung, und diese Seite erklärt das weitere Vorgehen. Mit einem Authenticator-Code oder einem Anmeldecode per E-Mail öffnet sich ausschließlich „Neues Passwort wählen“, bis Sie ein neues gespeichert haben. Fehlt noch ein vom Labor verlangter zweiter Faktor, erscheint vorher „Zweiten Anmeldefaktor einrichten“. Über „Passwort vergessen?“ können Sie ebenfalls ein neues Passwort setzen und die Markierung aufheben."
+      ]
+    },
+    {
+      "title": "Anmeldeaktivität",
+      "paragraphs": [
+        "Abgeschlossene Anmeldungen, abgelehnte Passwörter einschließlich durch das Versuchslimit verweigerter Eingaben, abgelehnte Anmeldecodes und ausdrückliche Abmeldungen stehen im Anwendungsprotokoll der Installation. Eine Anmeldung wird erst nach erfolgreicher Prüfung eines eingerichteten zweiten Faktors als abgeschlossen erfasst. Schreibt das Labor den zweiten Faktor für ein Konto vor, das noch keinen hat, wird die Passwort- oder Codeanmeldung erfasst. Die Sitzung erlaubt dann nur die Einrichtungsseiten, bis eine Authenticator-App hinzugefügt wurde. Dieser Einrichtungsschritt erscheint nicht im Anmeldeprotokoll. Eine Anmeldung allein mit einem als kompromittiert markierten Passwort wird als Abmeldung mit diesem Grund erfasst. Das Protokoll nennt den gespeicherten Anmeldenamen, sofern ein Konto bestimmt werden kann. Unbekannte oder mehrdeutige Angaben werden als unbekannt erfasst. Passwörter und Codes werden nie protokolliert. Es gelten die Aufbewahrungsregeln der Installation. Ein Zurücksetzen der Datenbank entfernt das Protokoll nicht. Die Änderungshistorie der Labordatensätze wird separat geführt.",
+        "Anmeldungen, Abmeldungen sowie fehlgeschlagene und verweigerte Versuche für ein Konto werden auch in der Datenbank erfasst und sind im Kontomenü unter „Anmeldeverlauf“ für das eigene Konto sichtbar. Ein korrektes Passwort für ein deaktiviertes Konto wird für dieses Konto unabhängig von anderen Übereinstimmungen im Feld „Anmeldung“ als „Anmeldung verweigert“ erfasst. Das gilt auch für ein allein angegebenes kompromittiertes Passwort. Ein falsches Passwort oder eine durch das Versuchslimit vor der Prüfung verweigerte Eingabe erscheint nur dann im Anmeldeverlauf, wenn Anmeldename oder E-Mail-Adresse genau einem Konto zugeordnet sind. Groß- und Kleinschreibung spielt dabei keine Rolle. Passt die Eingabe zu keinem oder zu mehreren Konten, erscheint der Versuch nur im Anwendungsprotokoll. Das Versuchslimit erzeugt höchstens einen Eintrag pro Minute für dieselbe Adresse. Abgeschlossene Anmeldungen nennen die geprüften Faktoren, etwa „Passwort und Authenticator-App“. Der Verlauf enthält weder das Passwort noch die Eingabe im Feld „Anmeldung“. Ein wegen des Anfragelimits pro Adresse vor dem Lesen des Formulars gestoppter Versuch erscheint dort nicht."
+      ]
+    }
+  ]
+}

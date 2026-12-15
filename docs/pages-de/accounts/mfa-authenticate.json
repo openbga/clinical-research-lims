@@ -1,0 +1,72 @@
+{
+  "title": "Zwei-Faktor-Authentifizierung bestätigen",
+  "purpose": "Bestätigen Sie mit einem eingerichteten Faktor eine Anmeldung oder eine sensible Kontoaktion.",
+  "summary": "Geben Sie einen Code aus Ihrer Authenticator-App oder einen Wiederherstellungscode ein, um die Anmeldung abzuschließen oder eine sensible Kontoaktion zu bestätigen.",
+  "tasks": [
+    {
+      "title": "Anmeldung abschließen",
+      "steps": [
+        "Geben Sie den sechsstelligen App-Code oder einen unbenutzten achtstelligen Wiederherstellungscode in [[Code aus der Authenticator-App oder Wiederherstellungscode]] ein.",
+        "Wählen Sie [[Anmeldung]]. Mit [[Abbrechen]] kehren Sie zur Anmeldung zurück."
+      ]
+    },
+    {
+      "title": "Sensible Aktion bestätigen",
+      "steps": [
+        "Geben Sie den [[Code aus der Authenticator-App oder Wiederherstellungscode]] ein und wählen Sie [[Bestätigen]]. Die begonnene Aktion wird fortgesetzt."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein Wiederherstellungscode funktioniert nur einmal.",
+    "Ein bereits akzeptierter App-Code kann nicht erneut verwendet werden. Warten Sie auf den nächsten Code.",
+    "Die Zahl der fehlgeschlagenen Codeversuche ist begrenzt.",
+    "Ein bestätigter Code gilt fünf Minuten als aktuell."
+  ],
+  "sections": [
+    {
+      "title": "Seitenvarianten",
+      "paragraphs": [
+        "Die Variante zur Anmeldung setzt voraus, dass für ein Konto mit aktiviertem Hauptfaktor noch ein Zwei-Faktor-Anmeldeschritt aussteht. Andernfalls führt die Seite zur Anmeldung zurück. Die Variante zur erneuten Identitätsbestätigung setzt eine Anmeldung und eine eingerichtete Codemethode voraus. Sie kann auch ohne vorgemerkte Aktion geöffnet werden. Beide Seiten prüfen bereits eingerichtete Faktoren. Zum Einrichten oder Zurücksetzen dienen andere Seiten."
+      ]
+    },
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Code aus der Authenticator-App oder Wiederherstellungscode",
+          "description": "Erforderlich ist der aktuelle sechsstellige Code aus der App oder ein unbenutzter achtstelliger Wiederherstellungscode. Ein akzeptierter Wiederherstellungscode ist damit verbraucht. Zeitbasierte App-Codes wechseln standardmäßig alle 30 Sekunden. Ein bereits akzeptierter aktueller Code lässt sich nicht wiederverwenden. Die Zahl der Fehlversuche ist begrenzt."
+        },
+        {
+          "label": "Anmeldung",
+          "description": "In der Anmeldevariante prüft diese Aktion den Faktor, erfasst seine Verwendung und schließt den ausstehenden Anmeldeschritt ab."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Nur in der Anmeldevariante. Meldet ab, beendet den begonnenen Schritt und führt zur Anmeldung zurück. Das Formular zur erneuten Bestätigung enthält diese Schaltfläche nicht."
+        },
+        {
+          "label": "Bestätigen",
+          "description": "In der Variante zur erneuten Bestätigung erfasst diese Aktion eine aktuelle Faktorprüfung und setzt dann die geschützte Aktion fort oder führt zum vorgesehenen Ziel in der Anwendung."
+        },
+        {
+          "label": "Alternative Optionen",
+          "description": "Bei der erneuten Bestätigung erscheint „Verwenden Sie Ihr Passwort“, wenn das Konto ein verwendbares Passwort hat. Die ausgelieferte Faktorkonfiguration bietet keine Sicherheitsschlüssel als Alternative an."
+        }
+      ]
+    },
+    {
+      "title": "Grenzen",
+      "paragraphs": [
+        "Ein gültiger Code bestätigt den für dieses Konto eingerichteten Faktor. Laborqualifikationen und Rollen werden separat verwaltet. Die ausgelieferte Konfiguration bietet keine Möglichkeit, die Codeprüfung in einem vertrauenswürdigen Browser zu überspringen. Eine erneute Bestätigung gilt fünf Minuten als aktuell. Für die gewöhnliche Anmeldung und für sensible Aktionen gelten jeweils eigene Regeln."
+      ]
+    },
+    {
+      "title": "Anmeldeaktivität",
+      "paragraphs": [
+        "Bei der Anmeldung erzeugt ein abgelehnter Code einen Eintrag über die fehlgeschlagene Anmeldung im Anwendungsprotokoll der Installation. Erst wenn alle nötigen Anmeldeschritte beendet sind, wird eine erfolgreiche Anmeldung erfasst. Das Protokoll enthält den gespeicherten Anmeldenamen. Der Code wird nie protokolliert. Das Abbrechen einer noch nicht abgeschlossenen Anmeldung erzeugt keine Abmeldung für eine authentifizierte Sitzung. Die Installation legt die Aufbewahrungsdauer der Protokolle fest. Ein Zurücksetzen der Datenbank entfernt sie nicht. Die erneute Bestätigung erzeugt weder eine neue An- noch eine Abmeldung.",
+        "Beide Varianten erfassen abgelehnte Codes und durch das Versuchslimit vor der Prüfung verweigerte Versuche im Anmeldeverlauf. Je nach Variante erscheint „Anmeldung fehlgeschlagen“ oder „Erneute Authentifizierung fehlgeschlagen“ mit dem Grund „Code aus der Authenticator-App oder Wiederherstellungscode nicht akzeptiert“. Greift das Limit, erscheint „Zu viele fehlgeschlagene Versuche“ mit dem Grund „Vor der Codeprüfung verweigert“, höchstens einmal pro Minute für dieselbe Adresse. Der Code wird nie gespeichert. Bei einer abgeschlossenen Anmeldung zeigt der Verlauf die geprüften Faktoren an, etwa „Passwort und Wiederherstellungscode“."
+      ]
+    }
+  ]
+}

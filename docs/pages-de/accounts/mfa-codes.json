@@ -1,0 +1,64 @@
+{
+  "title": "Wiederherstellungs-Codes",
+  "purpose": "Rufen Sie die unbenutzten Ersatzcodes für Ihre Zwei-Faktor-Authentifizierung ab.",
+  "summary": "Sehen Sie die unbenutzten Wiederherstellungscodes Ihrer Zwei-Faktor-Authentifizierung. Wenn Sie Ihre App verlieren, können Sie sich mit jedem Code einmal anmelden.",
+  "tasks": [
+    {
+      "title": "Wiederherstellungscodes sichern",
+      "steps": [
+        "Kopieren Sie die unbenutzten Codes oder wählen Sie [[Codes herunterladen]], um sie als Textdatei zu speichern.",
+        "Bewahren Sie die Codes sicher und getrennt von Laborunterlagen auf."
+      ]
+    },
+    {
+      "title": "Codes ersetzen",
+      "steps": [
+        "Wählen Sie [[Neue Codes generieren]] und bestätigen Sie. Die bisherigen Codes werden ungültig."
+      ]
+    },
+    {
+      "title": "Nach Einrichtung eines vorgeschriebenen Faktors fortfahren",
+      "steps": [
+        "Wählen Sie nach dem Speichern der Codes [[Fortfahren]]. Es öffnet sich die Seite, die Sie beim Anmelden aufgerufen haben."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Jeder Wiederherstellungscode funktioniert einmal. Die Anzeige zeigt, wie viele der zehn Codes noch verfügbar sind.",
+    "Sie können die Codes später erneut ansehen. Beim Öffnen der Seite wird kein Code verbraucht.",
+    "Wenn Sie sowohl die App als auch die Codes verlieren, gibt es keine automatische Wiederherstellung des Kontos."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Verfügbare Anzahl",
+          "description": "Anzahl der unbenutzten Codes von insgesamt zehn. Bei einer erfolgreichen Bestätigung per Wiederherstellungscode wird ein Code verbraucht."
+        },
+        {
+          "label": "Unbenutzte Codes",
+          "description": "Schreibgeschütztes Textfeld mit den noch unbenutzten achtstelligen Codes. Sie können die Codes in dieser Installation mehrfach ansehen. Das Kontrollkästchen „Ich habe meine Wiederherstellungscodes gespeichert“ wird nur beim einmaligen Anzeigen angeboten, das hier deaktiviert ist."
+        },
+        {
+          "label": "Codes herunterladen",
+          "description": "Erscheint nur, solange unbenutzte Codes vorhanden sind. Lädt die Datei recovery-codes.txt mit den unbenutzten Codes herunter. Für den Download selbst gibt es keine separate Hilfeseite."
+        },
+        {
+          "label": "Neue Codes generieren",
+          "description": "Öffnet die Bestätigung zum Ersetzen der Codes. Diese Installation erlaubt standardmäßig das mehrfache Anzeigen und den Ersatz. Zum Erzeugen neuer Codes muss zusätzlich zu den Wiederherstellungscodes ein anderer Authentifizierungsfaktor vorhanden sein."
+        },
+        {
+          "label": "Fortfahren",
+          "description": "Erscheint, wenn diese Sitzung zur Einrichtung eines vom Labor verlangten zweiten Anmeldefaktors umgeleitet wurde. Öffnet einmal die beim Anmelden aufgerufene Seite oder die Startseite."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Status",
+      "paragraphs": [
+        "Erfordert die Anmeldung, einen vorhandenen Satz Wiederherstellungscodes und eine erneute Bestätigung, in der Regel innerhalb der letzten fünf Minuten. Fehlt der Codesatz, ist die Seite nicht verfügbar. Sind alle Codes verbraucht, zeigt die Seite die Anzahl und eine leere Liste an und bietet das Erzeugen neuer Codes an. Der Download entfällt. Der Abruf wird als Anzeige des Satzes erfasst und verbraucht keinen Code. Bewahren Sie die Codes sicher und außerhalb der Laborunterlagen auf. Wenn Sie sämtliche Faktoren verlieren, bietet diese Seite keine automatische Wiederherstellung Ihres Kontos."
+      ]
+    }
+  ]
+}
