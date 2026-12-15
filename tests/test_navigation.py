@@ -33,6 +33,7 @@ from core.templatetags.navigation import (
     STAFF_NAV,
     STAFF_SECTIONS,
 )
+from studies.models import Study
 
 pytestmark = pytest.mark.django_db
 
@@ -57,8 +58,11 @@ ENTRANCE_ROUTES = {
 # Not pages: POST-only actions that redirect, and downloads, PDFs, archives and probes.
 NON_PAGE_ROUTES = {
     "result-template",
+    "instrument-template",
+    "instrument-download",
     "transfer-prepare",
     "transfer-download",
+    "transfer-edc-download",
     "announcement-withdraw",
     "lab-logo-remove",
     "lab-logo-image",
@@ -329,6 +333,8 @@ def test_staff_menu_respects_account_boundaries(staff, kind):
 
 
 def test_pages_without_arguments_mark_their_declared_item(client, admin_user, client_user):
+    # Instrument checks require access to an open study before the form can render.
+    Study.objects.create(code="NAV-01", title="Example navigation study", sponsor="Example sponsor")
     rendered = 0
     for name, key in ROUTE_ITEMS.items():
         url = no_argument_url(name) if not name.startswith("admin:") else None
@@ -342,6 +348,36 @@ def test_pages_without_arguments_mark_their_declared_item(client, admin_user, cl
         assert current == [ITEMS[key].label], (name, current)
         rendered += 1
     assert rendered >= 8  # every list, overview and create form; fewer means routes went missing
+
+
+def test_instrument_navigation_respects_entry_role_and_open_study_access(client, staff):
+    list_url = reverse("instrument-list")
+    check_url = reverse("instrument-check")
+    analyst = staff("instrument-navigation-analyst", "analyst")
+    client.force_login(analyst)
+    listing = client.get(list_url)
+    assert listing.status_code == 200
+    assert sidebar_current(listing) == ["Results"]
+    assert check_url not in listing.content.decode()
+    assert client.get(check_url).headers["Location"] == list_url
+
+    study = Study.objects.create(
+        code="NAV-01", title="Example instrument study", sponsor="Example sponsor"
+    )
+    study.members.create(user=analyst)
+    assert check_url in client.get(list_url).content.decode()
+    check_page = client.get(check_url)
+    assert check_page.status_code == 200
+    assert sidebar_current(check_page) == ["Results"]
+
+    reviewer = staff("instrument-navigation-reviewer", "reviewer")
+    study.members.create(user=reviewer)
+    client.force_login(reviewer)
+    results = client.get(reverse("result-list"))
+    assert sidebar_current(results) == ["Results"]
+    assert list_url not in results.content.decode()
+    assert client.get(list_url).status_code == 403
+    assert client.get(check_url).status_code == 403
 
 
 def test_item_labels_equal_their_page_titles(client, admin_user, client_user):

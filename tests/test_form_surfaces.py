@@ -54,6 +54,8 @@ def test_every_registered_form_resolves_and_matches_browser_pattern(view_name, s
         "/clients/",
         "/clients/17/",
         "/portal/",
+        reverse("result-import"),
+        reverse("instrument-check"),
         "/lab/profile/",
         "/lab/profile/logo/remove/",
         "/lab/profile/certificates/17/remove/",

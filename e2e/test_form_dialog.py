@@ -295,6 +295,46 @@ def test_edit_dialog_from_the_record_page_reopens_on_error_and_saves_with_a_reas
     assert page.console_errors == []
 
 
+def test_instrument_check_opens_as_a_page_from_the_keyboard(page: Page, sign_in_as):
+    sign_in_as("analyst")
+    page.goto(reverse("instrument-list"))
+    check = page.get_by_role("link", name="Check instrument file", exact=True)
+    check.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(re.compile(re.escape(reverse("instrument-check")) + r"$"))
+    expect(page.get_by_role("heading", name="Check instrument file", level=1)).to_be_visible()
+    expect(page.locator("#vr-form-dialog")).to_be_hidden()
+    assert page.console_errors == []
+
+
+def test_edc_receipt_dialog_opens_from_transfer_and_returns_keyboard_focus(page: Page, sign_in_as):
+    from studies.models import Study
+    from transfers.models import State
+    from transfers.selectors import batches_for
+
+    orbit = Study.objects.get(code="ORBIT-02")
+    sent = batches_for(orbit).get(state=State.SENT)
+    sign_in_as("data_manager")
+    page.goto(reverse("transfer-detail", args=[sent.pk]))
+    origin = page.url
+    trigger = page.get_by_role("link", name="Compare EDC receipt", exact=True)
+    trigger.focus()
+    page.keyboard.press("Enter")
+
+    dialog = page.get_by_role("dialog", name="Compare EDC receipt")
+    expect(dialog).to_be_visible()
+    expect(page).to_have_url(origin)
+    expect(dialog.locator(".modal-dialog")).to_have_class(re.compile(r"\bmodal-lg\b"))
+    expect(field(dialog, "EDC receipt CSV")).to_be_focused()
+    page.keyboard.press("Tab")
+    assert dialog.evaluate("el => el.contains(document.activeElement)")
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    expect(page).to_have_url(origin)
+    expect(trigger).to_be_focused()
+    assert page.console_errors == []
+
+
 def _research_dialog_paths():
     """Use the real demo records at the stages where each form is available."""
     from accounts.models import User
@@ -358,6 +398,7 @@ def _research_dialog_paths():
         "transfer-handoff": [prepared.pk],
         "transfer-response": [sent.pk],
         "transfer-compare": [sent.pk],
+        "transfer-edc-compare": [sent.pk],
         "transfer-review": [sent.pk, comparison.pk],
         "transfer-void": [prepared.pk],
         # Check normal handoff first. Prior delivery needs a superseded preparation.

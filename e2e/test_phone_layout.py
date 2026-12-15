@@ -22,6 +22,8 @@ STAFF = [
     "/specimens/discrepancies/",
     "/results/",
     "/results/import/",
+    "/results/instruments/",
+    "/results/instruments/check/",
     "/transfers/",
     "/clients/",
     "/clients/?active=yes&contacts=none",
@@ -149,6 +151,7 @@ LISTS = [
     "/specimens/",
     "/specimens/discrepancies/",
     "/results/",
+    "/results/instruments/",
     "/transfers/",
 ]
 THUMBBAR = 64  # the phone bottom bar, --vr-thumbbar-height
@@ -187,12 +190,28 @@ def post_announcement():
     )
 
 
+def record_instrument_rejection():
+    from accounts.models import User
+    from results.instruments import HEADER, check_file
+    from results.models import InstrumentStatus
+    from studies.models import Study
+
+    study = Study.objects.get(code="ORBIT-02")
+    receipt = check_file(
+        actor=User.objects.get(username="demo_admin"),
+        study_id=study.pk,
+        content=HEADER + b"INS1,ORBIT-02,SIM01,1,1,UNKNOWN,MX1,U,5,pass,\r\n",
+    )
+    assert receipt.attempt.status == InstrumentStatus.REJECTED
+
+
 @pytest.mark.parametrize("phone", PHONES, ids=lambda size: f"{size['width']}px")
 def test_list_rows_come_first_behind_one_filter_and_sort_button(page: Page, demo: Lab, phone):
     """Owner requirement: on a phone the rows come first. The toolbar and the sort row collapse
     behind one "Filter and sort" button that opens a bottom sheet holding the whole toolbar and
     the sort links."""
     post_announcement()
+    record_instrument_rejection()
     page.set_viewport_size(phone)
     signed_in = None
     problems = []

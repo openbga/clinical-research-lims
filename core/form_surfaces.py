@@ -42,6 +42,7 @@ FORM_SURFACES = {
     "transfer-prior-delivery": "lg",
     "transfer-response": "lg",
     "transfer-compare": "lg",
+    "transfer-edc-compare": "lg",
     "transfer-review": "lg",
     "transfer-void": "lg",
     "clients:client-create": "lg",
