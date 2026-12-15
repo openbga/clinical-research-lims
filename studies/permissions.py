@@ -43,7 +43,7 @@ def lock_study_scope(actor, study_id, *roles):
 
 
 def lock_study(actor, study_id, *roles):
-    """Ordinary study writes. Only closeout and access suspension can change a locked study."""
+    """Only closeout, access suspension and revoking result access can change a locked study."""
     study = lock_study_scope(actor, study_id, *roles)
     begin_change(study.pk)
     return study

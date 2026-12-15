@@ -91,6 +91,62 @@ class StudyCloseout(models.Model):
         ]
 
 
+class ProtectedTest(models.Model):
+    """A permanent study-wide selection across published versions of a local code."""
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="protected_tests")
+    test_code = models.CharField(max_length=40, validators=[validate_code])
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(F("study"), Upper("test_code"), name="study_protected_test"),
+            models.CheckConstraint(
+                condition=~Q(reason="") & ~Q(test_code=""), name="study_protection_evidence"
+            ),
+        ]
+
+
+class ResultAccessDecision(models.Model):
+    """Only the latest decision for a person can grant access to a study's protected results."""
+
+    study = models.ForeignKey(
+        Study, on_delete=models.PROTECT, related_name="result_access_decisions"
+    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    revision = models.PositiveBigIntegerField()
+    granted = models.BooleanField()
+    # Grant markers are historical IDs. Removing a role must leave its membership ID here.
+    member_revision = models.PositiveIntegerField(default=0)
+    deactivation_id = models.PositiveBigIntegerField(default=0)
+    role_memberships = ArrayField(models.PositiveBigIntegerField(), default=list, blank=True)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(
+                fields=("study", "user", "revision"), name="study_result_access_revision"
+            ),
+            models.CheckConstraint(
+                condition=~Q(reason="")
+                & Q(revision__gt=0)
+                & (
+                    Q(granted=True, role_memberships__len__gt=0) & ~Q(actor=F("user"))
+                    | Q(
+                        granted=False, role_memberships__len=0, member_revision=0, deactivation_id=0
+                    )
+                ),
+                name="study_result_access_evidence",
+            ),
+        ]
+
+
 class StudyMember(models.Model):
     """An assignment narrows a laboratory role. It never gives anyone a role."""
 

@@ -48,8 +48,10 @@ CAPABILITIES = {
     # confirm it is them before the first reveal in a session (core.reveal_confirmation). No
     # role implies it, the admin role included: the laboratory names who holds it.
     "view_patient_information": gettext_noop("Can view patient information"),
+    "manage_result_masking": gettext_noop("Can manage study result masking"),
 }
 PATIENT_CAPABILITY = "view_patient_information"
+MASKING_CAPABILITY = "manage_result_masking"
 
 
 def role_label(name):
