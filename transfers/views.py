@@ -8,6 +8,8 @@ from django.db.models import Count
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
@@ -47,7 +49,7 @@ from .selectors import (
     unresolved_acknowledgements,
 )
 
-TITLE = "Sponsor transfers"
+TITLE = gettext_lazy("Sponsor transfers")
 
 
 def _refine(queryset, cleaned):
@@ -82,7 +84,7 @@ def transfer_list(request):
             refine=_refine,
             template="transfers/list.html",
             title=TITLE,
-            placeholder="Study code, title or sponsor",
+            placeholder=_("Study code, title or sponsor"),
         )
 
 
@@ -149,10 +151,10 @@ def study_detail(request, pk):
                 "plan": plan,
                 "warning": warning,
                 "toc": [
-                    ("next-transfer-heading", "Next transfer"),
-                    ("transfer-rows-heading", "Released results"),
-                    ("specification-heading", "File specification"),
-                    ("transfers-heading", "Transfers"),
+                    ("next-transfer-heading", _("Next transfer")),
+                    ("transfer-rows-heading", _("Released results")),
+                    ("specification-heading", _("File specification")),
+                    ("transfers-heading", _("Transfers")),
                 ],
             },
         )
@@ -208,7 +210,7 @@ def specification(request, pk):
         outstanding = batches_for(study).filter(state=State.PREPARED).exists()
     if not codes or outstanding:
         messages.warning(
-            request, services.OUTSTANDING if codes else "Publish a protocol with tests first."
+            request, services.OUTSTANDING if codes else _("Publish a protocol with tests first.")
         )
         return redirect("transfer-study", pk=pk)
     if form.is_valid():
@@ -220,7 +222,7 @@ def specification(request, pk):
             form.add_error(None, exc)
         else:
             messages.success(
-                request, "Specification saved. Check the next file before preparing it."
+                request, _("Specification saved. Check the next file before preparing it.")
             )
             return redirect("transfer-study", pk=pk)
     if current:
@@ -229,8 +231,8 @@ def specification(request, pk):
         request,
         study=study,
         form=form,
-        title="Revise specification" if current else "New specification",
-        label="Save specification",
+        title=_("Revise specification") if current else _("New specification"),
+        label=_("Save specification"),
     )
 
 
@@ -243,7 +245,9 @@ def prepare(request, pk):
     except ValidationError as exc:
         messages.error(request, exc.messages[0])
         return redirect("transfer-study", pk=pk)
-    messages.success(request, "File prepared. Download and deliver it through your agreed channel.")
+    messages.success(
+        request, _("File prepared. Download and deliver it through your agreed channel.")
+    )
     return redirect("transfer-detail", pk=batch.pk)
 
 
@@ -274,9 +278,9 @@ def detail(request, pk):
         reviews_only = request.GET.get("review") == "yes"
         comparisons = None
         has_reviews = False
-        toc = [("file-heading", "Transfer file")]
+        toc = [("file-heading", _("Transfer file"))]
         if batch.delivered:
-            toc.append(("acknowledgements-heading", "Acknowledgements"))
+            toc.append(("acknowledgements-heading", _("Acknowledgements")))
             pending = unresolved_acknowledgements(actor, batch.specification.study).filter(
                 transfer=batch
             )
@@ -308,9 +312,9 @@ def detail(request, pk):
                 "comparisons": comparisons,
                 "toc": [
                     *toc,
-                    ("transfer-rows-heading", "Frozen results"),
-                    ("specification-heading", "File specification"),
-                    ("history-heading", "History"),
+                    ("transfer-rows-heading", _("Frozen results")),
+                    ("specification-heading", _("File specification")),
+                    ("history-heading", _("History")),
                 ],
             },
         )
@@ -329,7 +333,7 @@ def download(request, pk):
             return redirect("transfer-detail", pk=pk)
         content = csv_bytes(batch.specification, batch.rows.all())
         if checksum(content) != batch.checksum:
-            raise PermissionDenied("The file checksum does not match the frozen transfer.")
+            raise PermissionDenied(_("The file checksum does not match the frozen transfer."))
         access.note(request, AccessKind.FILE, target=batch)
         return file_response(
             content,
@@ -340,10 +344,15 @@ def download(request, pk):
 
 
 _STEPS = {
-    "handoff": (HandoffForm, State.PREPARED, "Record handoff", State.SENT),
-    "prior-delivery": (PriorDeliveryForm, State.PREPARED, "Record prior delivery", State.SENT),
-    "response": (ResponseForm, State.SENT, "Record response", None),
-    "void": (VoidForm, State.PREPARED, "Void transfer", State.VOID),
+    "handoff": (HandoffForm, State.PREPARED, gettext_lazy("Record handoff"), State.SENT),
+    "prior-delivery": (
+        PriorDeliveryForm,
+        State.PREPARED,
+        gettext_lazy("Record prior delivery"),
+        State.SENT,
+    ),
+    "response": (ResponseForm, State.SENT, gettext_lazy("Record response"), None),
+    "void": (VoidForm, State.PREPARED, gettext_lazy("Void transfer"), State.VOID),
 }
 
 
@@ -366,7 +375,7 @@ def transition(request, pk, step):
         if available and fixed == State.SENT:
             available = stale(actor, batch) == prior
     if not available:
-        messages.warning(request, "Check the latest transfer state before continuing.")
+        messages.warning(request, _("Check the latest transfer state before continuing."))
         return redirect("transfer-detail", pk=pk)
     study = batch.specification.study
     if form.is_valid():
@@ -412,7 +421,7 @@ def compare(request, pk):
             messages.warning(request, LOCKED)
             return redirect("transfer-detail", pk=pk)
     if not batch.delivered:
-        messages.warning(request, "Only a delivered transfer can have an acknowledgement.")
+        messages.warning(request, _("Only a delivered transfer can have an acknowledgement."))
         return redirect("transfer-detail", pk=pk)
     posted = request.method == "POST"
     form = CompareAcknowledgementForm(
@@ -424,7 +433,7 @@ def compare(request, pk):
         # Django's exception reporter lists request.FILES separately from the
         # sensitive POST fields. Drop the original names as soon as validation ends.
         if posted:
-            for _, uploads in request.FILES.lists():
+            for _field_name, uploads in request.FILES.lists():
                 for upload in uploads:
                     upload.close()
             request.FILES.clear()
@@ -440,20 +449,20 @@ def compare(request, pk):
             form.add_error("file", exc)
         else:
             if created:
-                messages.success(request, "Acknowledgement compared. The transfer is unchanged.")
+                messages.success(request, _("Acknowledgement compared. The transfer is unchanged."))
             else:
                 messages.info(
-                    request, "This file was already compared. Showing the original comparison."
+                    request, _("This file was already compared. Showing the original comparison.")
                 )
             return redirect("transfer-acknowledgement", pk=pk, ack_pk=comparison.pk)
     access.note(request, AccessKind.RECORD, target=batch)
     return _form_response(
         request,
-        title="Compare acknowledgement",
+        title=_("Compare acknowledgement"),
         study=batch.specification.study,
         batch=batch,
         form=form,
-        label="Compare acknowledgement",
+        label=_("Compare acknowledgement"),
     )
 
 
@@ -501,7 +510,7 @@ def review(request, pk, ack_pk):
         if is_locked(batch.specification.study_id):
             return locked_form(request, form, back, target=comparison)
     if not comparison.outstanding:
-        messages.warning(request, "This acknowledgement has no outstanding findings.")
+        messages.warning(request, _("This acknowledgement has no outstanding findings."))
         return redirect("transfer-acknowledgement", pk=pk, ack_pk=ack_pk)
     if form.is_valid():
         try:
@@ -517,15 +526,15 @@ def review(request, pk, ack_pk):
         except ValidationError as exc:
             form.add_error(None, exc)
         else:
-            messages.success(request, "Review recorded. The transfer is unchanged.")
+            messages.success(request, _("Review recorded. The transfer is unchanged."))
             return redirect("transfer-acknowledgement", pk=pk, ack_pk=ack_pk)
     access.note(request, AccessKind.RECORD, target=comparison)
     return _form_response(
         request,
-        title="Review acknowledgement",
+        title=_("Review acknowledgement"),
         study=batch.specification.study,
         batch=batch,
         comparison=comparison,
         form=form,
-        label="Review acknowledgement",
+        label=_("Review acknowledgement"),
     )

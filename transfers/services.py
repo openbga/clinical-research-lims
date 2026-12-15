@@ -5,6 +5,8 @@ from datetime import datetime
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_variables
 
 from accounts.roles import require_role
@@ -26,19 +28,21 @@ from .models import (
 from .permissions import PRIOR_DELIVERY_ROLE, hold_study
 from .selectors import batches_for, current_spec, preview, published_codes, stale
 
-STALE_PREVIEW = "The transfer changed. Check the latest rows before preparing a file."
-STALE_BATCH = (
+STALE_PREVIEW = gettext_lazy("The transfer changed. Check the latest rows before preparing a file.")
+STALE_BATCH = gettext_lazy(
     "A release has changed. Void this preparation only if it is still unsent. "
     "If delivery already took place, a supervisor can record it with the delivery reference."
 )
-OUTSTANDING = "Record the handoff or void the prepared transfer before revising the specification."
+OUTSTANDING = gettext_lazy(
+    "Record the handoff or void the prepared transfer before revising the specification."
+)
 
 
 def _text(value, name, limit, required=True):
     if not isinstance(value, str) or "\x00" in value or len(value.strip()) > limit:
-        raise ValidationError({name: f"Use up to {limit} characters."})
+        raise ValidationError({name: _("Use up to %(limit)s characters.") % {"limit": limit}})
     if required and not value.strip():
-        raise ValidationError({name: "This field is required."})
+        raise ValidationError({name: _("This field is required.")})
     return value.strip()
 
 
@@ -47,13 +51,15 @@ def save_specification(*, actor, study_id, expected_version, headers, test_codes
     actor, study = hold_study(actor, study_id)
     latest = current_spec(study)
     if type(expected_version) is not int or expected_version != (latest.version if latest else 0):
-        raise ValidationError("The specification changed. Reload and compare the current version.")
+        raise ValidationError(
+            _("The specification changed. Reload and compare the current version.")
+        )
     if batches_for(study).filter(state=State.PREPARED).exists():
         raise ValidationError(OUTSTANDING)
     validate_mapping(headers, test_codes, required_codes=published_codes(study))
     columns = [[key, headers[key]] for key in FIELDS]
     if latest and columns == latest.columns and test_codes == latest.test_codes:
-        raise ValidationError("Change a column heading or a test code to save a new version.")
+        raise ValidationError(_("Change a column heading or a test code to save a new version."))
     spec = Specification.objects.create(
         study=study,
         version=expected_version + 1,
@@ -144,9 +150,9 @@ def record_step(*, actor, study_id, transfer_id, action, reference="", reason=""
     elif action in (State.ACCEPTED, State.REJECTED):
         required = State.SENT
     else:
-        raise ValidationError("Choose a handoff, response or void.")
+        raise ValidationError(_("Choose a handoff, response or void."))
     if transfer.state != required:
-        raise ValidationError("The transfer is no longer at this step. Check its history.")
+        raise ValidationError(_("The transfer is no longer at this step. Check its history."))
     if action == State.SENT and stale(actor, transfer):
         raise ValidationError(STALE_BATCH)
     return _append_event(actor, transfer, action, reference, reason)
@@ -160,15 +166,17 @@ def record_prior_delivery(
     actor, transfer = _held_transfer(actor, study_id, transfer_id)
     require_role(actor, PRIOR_DELIVERY_ROLE)
     if transfer.state != State.PREPARED or not stale(actor, transfer):
-        raise ValidationError("Only a blocked preparation can have a prior delivery recorded.")
+        raise ValidationError(_("Only a blocked preparation can have a prior delivery recorded."))
     if confirmed is not True:
-        raise ValidationError({"confirmed": "Confirm that this exact file was already delivered."})
+        raise ValidationError(
+            {"confirmed": _("Confirm that this exact file was already delivered.")}
+        )
     if not isinstance(occurred_at, datetime) or timezone.is_naive(occurred_at):
-        raise ValidationError({"occurred_at": "Enter the date and time of the delivery."})
+        raise ValidationError({"occurred_at": _("Enter the date and time of the delivery.")})
     if occurred_at <= transfer.prepared_at:
-        raise ValidationError({"occurred_at": "Delivery must be after the file was prepared."})
+        raise ValidationError({"occurred_at": _("Delivery must be after the file was prepared.")})
     if occurred_at > timezone.now():
-        raise ValidationError({"occurred_at": "Delivery cannot be in the future."})
+        raise ValidationError({"occurred_at": _("Delivery cannot be in the future.")})
     return _append_event(actor, transfer, State.SENT, reference, reason, occurred_at=occurred_at)
 
 
@@ -178,9 +186,9 @@ def compare_acknowledgement(*, actor, study_id, transfer_id, content):
     """Return the original comparison on a retry, even after its review or a final response."""
     actor, transfer = _held_transfer(actor, study_id, transfer_id, comparing=True)
     if not transfer.delivered:
-        raise ValidationError("Only a delivered transfer can have an acknowledgement.")
+        raise ValidationError(_("Only a delivered transfer can have an acknowledgement."))
     if not isinstance(content, bytes) or len(content) > acknowledgements.MAX_BYTES:
-        raise ValidationError("Choose a CSV file no larger than 128 KiB.")
+        raise ValidationError(_("Choose a CSV file no larger than 128 KiB."))
     digest = checksum(content)
     previous = transfer.acknowledgements.filter(checksum=digest).first()
     if previous:
@@ -215,7 +223,7 @@ def review_acknowledgement(*, actor, study_id, transfer_id, acknowledgement_id, 
         raise PermissionDenied
     if not comparison.outstanding:
         raise ValidationError(
-            "This acknowledgement has no outstanding findings. Check its history."
+            _("This acknowledgement has no outstanding findings. Check its history.")
         )
     review = AcknowledgementReview.objects.create(
         actor=actor, acknowledgement=comparison, reason=_text(reason, "reason", 500)

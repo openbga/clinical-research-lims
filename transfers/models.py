@@ -9,6 +9,8 @@ from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.db.models import F, OuterRef, Q, Subquery, Value
 from django.db.models.functions import Coalesce
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, pgettext_lazy
 
 
 class Specification(models.Model):
@@ -35,11 +37,11 @@ class Specification(models.Model):
 
 
 class State(models.TextChoices):
-    PREPARED = "prepared", "Prepared"
-    SENT = "sent", "Awaiting response"
-    ACCEPTED = "accepted", "Accepted"
-    REJECTED = "rejected", "Rejected"
-    VOID = "void", "Voided"
+    PREPARED = "prepared", gettext_lazy("Prepared")
+    SENT = "sent", gettext_lazy("Awaiting response")
+    ACCEPTED = "accepted", gettext_lazy("Accepted")
+    REJECTED = "rejected", gettext_lazy("Rejected")
+    VOID = "void", gettext_lazy("Voided")
 
 
 TONES = {
@@ -103,6 +105,18 @@ class TransferRow(models.Model):
             models.UniqueConstraint(fields=("transfer", "ordinal"), name="transfer_unique_row"),
         ]
 
+    @property
+    def delivery_label(self):
+        change = self.cells.get("change", "")
+        return DELIVERY_LABELS.get(change, change.title())
+
+
+DELIVERY_LABELS = {
+    "NEW": pgettext_lazy("sponsor delivery type", "New"),
+    "REISSUE": gettext_lazy("Reissue"),
+    "CORRECTION": gettext_lazy("Correction"),
+}
+
 
 class Event(models.Model):
     transfer = models.ForeignKey(Transfer, on_delete=models.PROTECT, related_name="events")
@@ -149,8 +163,8 @@ class Event(models.Model):
     @property
     def label(self):
         if self.occurred_at:
-            return "Prior delivery recorded"
-        return "Handoff recorded" if self.action == State.SENT else self.get_action_display()
+            return _("Prior delivery recorded")
+        return _("Handoff recorded") if self.action == State.SENT else self.get_action_display()
 
 
 class Acknowledgement(models.Model):
@@ -197,15 +211,15 @@ class Acknowledgement(models.Model):
     @property
     def label(self):
         if self.outstanding:
-            return "Needs review"
-        return "Reviewed" if hasattr(self, "review") else "No findings"
+            return _("Needs review")
+        return _("Reviewed") if hasattr(self, "review") else _("No findings")
 
 
 class FindingKind(models.TextChoices):
-    MISSING = "missing", "Missing"
-    UNKNOWN = "unknown", "Unknown release"
-    DUPLICATE = "duplicate", "Duplicate"
-    REJECTED = "rejected", "Rejected"
+    MISSING = "missing", gettext_lazy("Missing")
+    UNKNOWN = "unknown", gettext_lazy("Unknown release")
+    DUPLICATE = "duplicate", gettext_lazy("Duplicate")
+    REJECTED = "rejected", gettext_lazy("Rejected")
 
 
 class AcknowledgementFinding(models.Model):
@@ -240,8 +254,8 @@ class AcknowledgementFinding(models.Model):
     def label(self):
         if len(self.accepted_lines) + len(self.rejected_lines) > 1:
             conflict = self.accepted_lines and self.rejected_lines
-            label = "Conflicting duplicate" if conflict else "Duplicate"
-            return label if self.row_id else f"Unknown release · {label}"
+            label = _("Conflicting duplicate") if conflict else _("Duplicate")
+            return label if self.row_id else _("Unknown release · %(label)s") % {"label": label}
         return self.get_kind_display()
 
 

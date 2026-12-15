@@ -20,8 +20,11 @@ def test_mixed_formats_preserve_original_csv_bytes_and_correction_links(prepared
     t = prepared
     client.force_login(t.manager)
 
-    def download(batch):
-        response = client.get(reverse("transfer-download", args=[batch.pk]))
+    def download(batch, language="en"):
+        response = client.get(
+            reverse("transfer-download", args=[batch.pk]), headers={"Accept-Language": language}
+        )
+        assert response.headers["Content-Language"] == language
         assert (
             response.status_code == 200 and sha256(response.content).hexdigest() == batch.checksum
         )
@@ -50,6 +53,9 @@ def test_mixed_formats_preserve_original_csv_bytes_and_correction_links(prepared
         assert b'<span class="vr-verbatim">007</span>' in page.content
     saved = download(batch)
     assert saved == csv_bytes(plan.specification, plan.rows)
+    for language in ("es", "de", "fr"):
+        assert download(batch, language) == saved
+        assert download(t.batch, language) == old
     reader = csv.DictReader(io.StringIO(saved.decode()))
     assert reader.fieldnames == list(DEFAULT_HEADERS.values())
     assert {row["SPECIMEN"]: (row["RESULT"], row["UNIT"]) for row in reader} == {

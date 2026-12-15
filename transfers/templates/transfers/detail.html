@@ -1,72 +1,73 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load i18n ui %}
 {% block breadcrumbs %}
 {% url 'transfer-list' as list_url %}{% url 'transfer-study' study.pk as study_url %}
-{% breadcrumbs section="Sponsor transfers" section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% breadcrumbs section=_("Sponsor transfers") section_url=list_url record=study.code record_url=study_url current=page_title %}
 {% endblock %}
 {% block page_meta %}
 {% page_meta %}
   <li>{% status label=batch.label tone=batch.tone %}</li>
   <li>{{ study.code }}</li><li>{{ study.sponsor }}</li>
-  <li>{{ rows|length }} row{{ rows|length|pluralize }}</li>
+  <li>{% blocktranslate count count=rows|length %}{{ count }} row{% plural %}{{ count }} rows{% endblocktranslate %}</li>
 {% endpage_meta %}
 {% endblock %}
 {% block page_actions %}
   {% if batch.state == "prepared" and not locked %}
-    <a class="btn btn-outline-danger" href="{% url 'transfer-void' batch.pk %}">Void transfer</a>
+    <a class="btn btn-outline-danger" href="{% url 'transfer-void' batch.pk %}">{% translate "Void transfer" %}</a>
     {% if can_record_prior %}
-      <a class="btn btn-outline-secondary" href="{% url 'transfer-prior-delivery' batch.pk %}">Record prior delivery</a>
+      <a class="btn btn-outline-secondary" href="{% url 'transfer-prior-delivery' batch.pk %}">{% translate "Record prior delivery" %}</a>
     {% elif not blocked %}
-      <a class="btn btn-outline-secondary" href="{% url 'transfer-handoff' batch.pk %}">Record handoff</a>
-      <a class="btn btn-primary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}Download CSV</a>
+      <a class="btn btn-outline-secondary" href="{% url 'transfer-handoff' batch.pk %}">{% translate "Record handoff" %}</a>
+      <a class="btn btn-primary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}{% translate "Download CSV" %}</a>
     {% endif %}
   {% elif batch.state != "void" %}
-    <a class="btn btn-outline-secondary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}Download archive CSV</a>
+    <a class="btn btn-outline-secondary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}{% translate "Download archive CSV" %}</a>
     {% if not locked %}
-      <a class="btn btn-outline-secondary" href="{% url 'transfer-compare' batch.pk %}">Compare acknowledgement</a>
-      {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">Record response</a>{% endif %}
+      <a class="btn btn-outline-secondary" href="{% url 'transfer-compare' batch.pk %}">{% translate "Compare acknowledgement" %}</a>
+      {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">{% translate "Record response" %}</a>{% endif %}
     {% endif %}
   {% endif %}
 {% endblock %}
 {% block content %}
+{% url 'transfer-study' study.pk as study_url %}
 {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
-{% if blocked %}{% notice tone="warning" label="Do not send" blocking=True %}{{ warning }}{% endnotice %}{% endif %}
+{% if blocked %}{% notice tone="warning" label=_("Do not send") blocking=True %}{{ warning }}{% endnotice %}{% endif %}
 {% if has_reviews %}
-  {% notice tone="warning" label="Acknowledgements to review" %}
-    Resolve each file’s findings with the sponsor. Recording the final response leaves these reviews open.
-    {% if not reviews_only %}<a href="?review=yes#acknowledgements-heading">Show comparisons to review</a>{% endif %}
+  {% notice tone="warning" label=_("Acknowledgements to review") %}
+    {% translate "Resolve each file’s findings with the sponsor. Recording the final response leaves these reviews open." %}
+    {% if not reviews_only %}<a href="?review=yes#acknowledgements-heading">{% translate "Show comparisons to review" %}</a>{% endif %}
   {% endnotice %}
 {% endif %}
 {% if historical %}
-  {% notice tone="warning" label="Historical results" %}
-    One or more rows in this archive differ from the current release or have no eligible release. {% if locked %}Review the <a href="{% url 'transfer-study' study.pk %}">transfer archive</a> for later deliveries.{% else %}Check <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a> for current releases before preparing another file.{% endif %}
+  {% notice tone="warning" label=_("Historical results") %}
+    {% translate "One or more rows in this archive differ from the current release or have no eligible release." %} {% if locked %}{% blocktranslate %}Review the <a href="{{ study_url }}">transfer archive</a> for later deliveries.{% endblocktranslate %}{% else %}{% blocktranslate with code=study.code %}Check <a href="{{ study_url }}">{{ code }}</a> for current releases before preparing another file.{% endblocktranslate %}{% endif %}
   {% endnotice %}
 {% endif %}
 {% page_toc items=toc %}
 {% record_layout %}
   {% fill lead %}
-    {% panel title="Transfer file" heading_id="file-heading" %}
+    {% panel title=_("Transfer file") heading_id="file-heading" %}
       <dl class="vr-facts">
-        {% fact label="File name" %}{{ batch }}.csv{% endfact %}
-        {% fact label="Specification" %}Version {{ batch.specification.version }}{% endfact %}
-        {% fact label="Prepared by" value=batch.prepared_by.get_username %}
-        {% fact label="SHA-256 checksum" wide=True %}<span class="text-break">{{ batch.checksum }}</span>{% endfact %}
+        {% fact label=_("File name") %}{{ batch }}.csv{% endfact %}
+        {% fact label=_("Specification") %}{% blocktranslate with version=batch.specification.version %}Version {{ version }}{% endblocktranslate %}{% endfact %}
+        {% fact label=_("Prepared by") value=batch.prepared_by.get_username %}
+        {% fact label=_("SHA-256 checksum") wide=True %}<span class="text-break">{{ batch.checksum }}</span>{% endfact %}
       </dl>
       {% if locked %}
-        <p>This file’s original status and history stay on record.</p>
+        <p>{% translate "This file’s original status and history stay on record." %}</p>
       {% elif batch.state == "prepared" and not blocked %}
-        <p>Deliver this file to {{ study.sponsor }} through your agreed channel. Record the handoff here immediately after delivery. Downloading does not send it.</p>
+        <p>{% blocktranslate with sponsor=study.sponsor %}Deliver this file to {{ sponsor }} through your agreed channel. Record the handoff here immediately after delivery. Downloading does not send it.{% endblocktranslate %}</p>
       {% elif batch.state == "sent" %}
-        <p>Record the sponsor’s response for the whole file. The archive copy contains exactly the rows prepared at the time.</p>
+        <p>{% translate "Record the sponsor’s response for the whole file. The archive copy contains exactly the rows prepared at the time." %}</p>
       {% elif batch.state == "rejected" %}
-        <p>Check the reason in History. Review any changes on <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a> before preparing a replacement.</p>
+        <p>{% blocktranslate with code=study.code %}Check the reason in History. Review any changes on <a href="{{ study_url }}">{{ code }}</a> before preparing a replacement.{% endblocktranslate %}</p>
       {% elif batch.state == "void" %}
-        <p>This preparation cannot be downloaded or handed off. Discard any copies and return to <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a>.</p>
+        <p>{% blocktranslate with code=study.code %}This preparation cannot be downloaded or handed off. Discard any copies and return to <a href="{{ study_url }}">{{ code }}</a>.{% endblocktranslate %}</p>
       {% elif batch.state == "accepted" %}
-        <p>This file is the accepted archive. Later corrections appear in separate transfers.</p>
+        <p>{% translate "This file is the accepted archive. Later corrections appear in separate transfers." %}</p>
       {% endif %}
       {% if later %}
-        <h3 class="h6">Later transfers</h3>
+        <h3 class="h6">{% translate "Later transfers" %}</h3>
         <ul>
           {% for version in later %}
             <li><a href="{% url 'transfer-detail' version.pk %}">{{ version }}</a> · {{ version.label }}</li>
@@ -76,26 +77,26 @@
     {% endpanel %}
   {% endfill %}
   {% if batch.delivered %}
-    {% panel title="Acknowledgements" heading_id="acknowledgements-heading" count=comparisons.paginator.count table=True %}
-      {% fill actions %}{% if reviews_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-detail' batch.pk %}#acknowledgements-heading">Show all comparisons</a>{% endif %}{% endfill %}
+    {% panel title=_("Acknowledgements") heading_id="acknowledgements-heading" count=comparisons.paginator.count table=True %}
+      {% fill actions %}{% if reviews_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-detail' batch.pk %}#acknowledgements-heading">{% translate "Show all comparisons" %}</a>{% endif %}{% endfill %}
       {% if locked and not comparisons %}
-        {% empty_state kind="empty" title="No matching comparisons" body="The sponsor’s final batch response is recorded in History." %}
+        {% empty_state kind="empty" title=_("No matching comparisons") body=_("The sponsor’s final batch response is recorded in History.") %}
       {% elif reviews_only and not has_reviews %}
-        {% empty_state kind="empty" title="No acknowledgements to review" body="Show all comparisons to check the history." %}
+        {% empty_state kind="empty" title=_("No acknowledgements to review") body=_("Show all comparisons to check the history.") %}
       {% else %}
-        {% list_results items=comparisons paginate=False empty_title="No acknowledgements compared" empty_body="Compare a sponsor CSV to check each release. Record the final response separately." %}
+        {% list_results items=comparisons paginate=False empty_title=_("No acknowledgements compared") empty_body=_("Compare a sponsor CSV to check each release. Record the final response separately.") %}
           <div class="vr-table-wrap">
             <table class="table table-hover vr-table" aria-labelledby="acknowledgements-heading">
               <thead><tr>
-                <th scope="col">Comparison</th><th scope="col">Status</th><th scope="col">Coverage</th>
-                <th scope="col">Compared by</th><th scope="col">Compared at</th>
+                <th scope="col">{% translate "Comparison" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Coverage" %}</th>
+                <th scope="col">{% translate "Compared by" %}</th><th scope="col">{% translate "Compared at" %}</th>
               </tr></thead>
               <tbody>
                 {% for comparison in comparisons %}
                   <tr>
                     <th scope="row"><a class="vr-row-link" href="{% url 'transfer-acknowledgement' batch.pk comparison.pk %}">{{ comparison }}</a></th>
                     <td>{% include "transfers/_acknowledgement_status.html" with comparison=comparison plain=True only %}</td>
-                    <td>{{ comparison.complete|yesno:"One per release,Check rows" }}</td>
+                    <td>{% if comparison.complete %}{% translate "One per release" %}{% else %}{% translate "Check rows" %}{% endif %}</td>
                     <td>{{ comparison.actor.get_username }}</td>
                     <td><time datetime="{{ comparison.compared_at|date:'c' }}">{{ comparison.compared_at|date:"Y-m-d H:i T" }}</time></td>
                   </tr>
@@ -103,18 +104,18 @@
               </tbody>
             </table>
           </div>
-          {% pagination page_obj=comparisons noun="comparisons" fixed_size=True %}
+          {% pagination page_obj=comparisons noun=_("comparisons") fixed_size=True %}
         {% endlist_results %}
       {% endif %}
     {% endpanel %}
   {% endif %}
-  {% include "transfers/_rows.html" with rows=rows title="Frozen results" only %}
+  {% include "transfers/_rows.html" with rows=rows title=_("Frozen results") only %}
   {% include "transfers/_specification.html" with mapping=mapping spec=batch.specification only %}
   {% history_panel events=history heading_id="history-heading" %}
-    {% history_item title="File prepared" at=batch.prepared_at actor=batch.prepared_by %}
+    {% history_item title=_("File prepared") at=batch.prepared_at actor=batch.prepared_by %}
     {% for event in history|slice:"1:" %}
       {% if event.occurred_at %}
-        {% history_item title=event.label at=event.recorded_at actor=event.actor by="Recorded by" reason=event.reason detail=event.reference extra="transfers/_delivery_time.html" %}
+        {% history_item title=event.label at=event.recorded_at actor=event.actor by=_("Recorded by") reason=event.reason detail=event.reference extra="transfers/_delivery_time.html" %}
       {% else %}
         {% history_item title=event.label at=event.recorded_at actor=event.actor reason=event.reason detail=event.reference %}
       {% endif %}

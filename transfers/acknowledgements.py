@@ -8,6 +8,7 @@ from collections import Counter
 from io import StringIO
 
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_variables
 
 from .models import AcknowledgementFinding, FindingKind, State
@@ -22,31 +23,45 @@ def _read(content, batch):
     try:
         text = content.decode("utf-8-sig")
     except UnicodeDecodeError:
-        raise ValidationError("Save the CSV as UTF-8 and try again.") from None
+        raise ValidationError(_("Save the CSV as UTF-8 and try again.")) from None
 
     reader = csv.reader(StringIO(text, newline=""), strict=True)
     groups = {}
     try:
         if next(reader, []) != HEADER:
-            raise ValidationError("Use the header transfer,release,status in that order.")
+            # Translators: Keep the CSV header transfer,release,status literal.
+            raise ValidationError(_("Use the header transfer,release,status in that order."))
         for line, fields in enumerate(reader, 2):
             if line > MAX_ROWS + 1:
-                raise ValidationError(f"Include at most {MAX_ROWS} rows after the header.")
+                raise ValidationError(
+                    _("Include at most %(max_rows)s rows after the header.")
+                    % {"max_rows": MAX_ROWS}
+                )
             if reader.line_num != line or len(fields) != 3:
-                raise ValidationError(f"Line {line} needs three fields on a single line.")
+                raise ValidationError(
+                    _("Line %(line)s needs three fields on a single line.") % {"line": line}
+                )
             transfer, release, status = fields
             if transfer != batch:
-                raise ValidationError(f"Line {line} must name the selected transfer {batch}.")
+                raise ValidationError(
+                    _("Line %(line)s must name the selected transfer %(batch)s.")
+                    % {"line": line, "batch": batch}
+                )
             if not re.fullmatch("[1-9][0-9]{0,18}", release):
-                raise ValidationError(f"Check the release ID on line {line}.")
+                raise ValidationError(_("Check the release ID on line %(line)s.") % {"line": line})
             if status not in (State.ACCEPTED, State.REJECTED):
-                raise ValidationError(f"Use accepted or rejected on line {line}.")
+                # Translators: Keep the CSV values accepted and rejected literal.
+                raise ValidationError(
+                    _("Use accepted or rejected on line %(line)s.") % {"line": line}
+                )
             accepted, rejected = groups.setdefault(release, ([], []))
             (accepted if status == State.ACCEPTED else rejected).append(line)
     except csv.Error:
-        raise ValidationError(f"Check the CSV formatting near line {reader.line_num}.") from None
+        raise ValidationError(
+            _("Check the CSV formatting near line %(line)s.") % {"line": reader.line_num}
+        ) from None
     if not groups:
-        raise ValidationError("Add at least one row after the header.")
+        raise ValidationError(_("Add at least one row after the header."))
     return groups, reader.line_num - 1
 
 

@@ -5,6 +5,7 @@ from datetime import UTC
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import Exists, OuterRef, Subquery
+from django.utils.translation import gettext as _
 
 from results.selectors import released_results
 from studies.locking import with_lock_state
@@ -152,9 +153,11 @@ def _row(spec, sites, result, previous, ordinal):
     plan = specimen.visit.plan
     shipment = getattr(specimen.visit, "shipment", None)
     if participant.site_id not in sites or plan.protocol.study_id != spec.study_id:
-        raise ValidationError(f"Row {ordinal}: Check its study and site assignment.")
+        raise ValidationError(
+            _("Row %(ordinal)s: Check its study and site assignment.") % {"ordinal": ordinal}
+        )
     if result.test_code not in spec.test_codes:
-        raise ValidationError("A released test has no sponsor code. Revise the specification.")
+        raise ValidationError(_("A released test has no sponsor code. Revise the specification."))
     cells = {
         "study": spec.study.code,
         "protocol": plan.protocol.label,
@@ -217,7 +220,7 @@ def preview(user, study):
     # A new source field requires explicit sign-off. Frozen files always use
     # the exact column list saved with their original specification.
     if list(dict(spec.columns)) != list(FIELDS):
-        raise ValidationError("Revise the specification to confirm the updated file columns.")
+        raise ValidationError(_("Revise the specification to confirm the updated file columns."))
     results = list(_next_results(user, study)[: BATCH_SIZE + 1])
     if not results:
         return None
