@@ -1,0 +1,70 @@
+{
+  "title": "Masquage des résultats",
+  "purpose": "Choisissez les codes d’analyse locaux à protéger et consignez les accès aux résultats protégés de cette étude.",
+  "summary": "Protégez des résultats d’analyse et gérez les accès individuels. Cette page est réservée aux responsables et superviseurs affectés à l’étude et aux administrateurs qui ont la permission de gérer le masquage.",
+  "tasks": [
+    {
+      "title": "Protéger une analyse",
+      "steps": [
+        "Vérifiez qui peut saisir les résultats, les vérifier de manière indépendante et gérer les fichiers pour le promoteur.",
+        "Repérez le code local dans [[Analyses publiées]] et sélectionnez [[Protéger l’analyse]]. Vérifiez les conséquences avant d’enregistrer."
+      ]
+    },
+    {
+      "title": "Donner accès à une personne",
+      "steps": [
+        "Vérifiez le compte et ses rôles dans [[Comptes admissibles]]. Sélectionnez [[Accorder l’accès]] en regard du compte.",
+        "Justifiez la décision et confirmez votre identité si demandé. Pour votre propre accès, sollicitez un autre responsable autorisé."
+      ]
+    },
+    {
+      "title": "Retirer un accès",
+      "steps": [
+        "Repérez le compte dans [[Décisions d’accès]] et sélectionnez [[Révoquer l’accès]].",
+        "Vérifiez le compte, indiquez le motif et enregistrez. Retrouvez la décision dans [[Historique des décisions]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La protection est permanente et suit le même code local dans toutes les versions du protocole, même si la casse change.",
+    "L’autorisation couvre tous les résultats protégés de l’étude, y compris les résultats antérieurs et les analyses protégées par la suite. Chaque action exige toujours le rôle prévu.",
+    "La protection d’une analyse restreint l’accès à tous les fichiers d’instrument et du promoteur de l’étude, archives comprises. Les téléchargements antérieurs ne peuvent pas être rappelés.",
+    "La suspension, la désactivation ou la perte d’un rôle admissible détenu lors de l’approbation met fin à l’accès. Une nouvelle autorisation est nécessaire quand le compte redevient admissible.",
+    "Les autorisations en vigueur restent valides pendant le verrouillage et peuvent être révoquées. Pour protéger une analyse ou accorder un accès, l’étude doit être ouverte."
+  ],
+  "sections": [
+    {
+      "title": "Étude et accès",
+      "paragraphs": [
+        "Vérifiez le code de l’étude. Ouverte ou Verrouillée indique son état de clôture. Les compteurs indiquent tous les codes protégés et les autorisations en vigueur, y compris celles accordées avant la première protection. Clôture de l’étude ouvre la liste de contrôle et l’historique des verrouillages.",
+        "Il faut un compte personnel actif du laboratoire, l’accès en cours à l’étude et la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et superviseurs de laboratoire doivent avoir une affectation active. Les administrateurs accèdent à l’étude par leur rôle. La permission peut être accordée au compte ou à un groupe.",
+        "Avant de protéger une analyse, vous pouvez accorder l’accès aux personnes qui en auront besoin. L’avis Aucune autorisation active indique que personne ne peut traiter les résultats protégés ni ouvrir les fichiers d’instrument ou du promoteur de l’étude. Quand l’étude est verrouillée, seule la révocation reste possible."
+      ]
+    },
+    {
+      "title": "Analyses protégées et Analyses publiées",
+      "paragraphs": [
+        "Analyses protégées indique le Code d’analyse, Protégée le et Protégée par, avec le nom ou l’identifiant de la personne qui l’a appliquée. Le code garde la graphie choisie. En l’absence d’analyses protégées, les permissions habituelles sur les résultats et fichiers s’appliquent.",
+        "Analyses publiées affiche une ligne par Code d’analyse local non protégé issu d’une version publiée, même antérieure. Dans Action, Protéger l’analyse ouvre la confirmation. Si la liste est vide, publiez une version qui contient un code non protégé avant de réessayer. Cette section est masquée pendant le verrouillage.",
+        "La protection couvre les valeurs et explications de toutes les révisions du code choisi dans l’étude. Les définitions d’analyse, le travail sur les échantillons et leur statut restent visibles selon les permissions habituelles. Gardez les données protégées hors des autres notes. Les affectations de traitement et la levée de l’aveugle restent en dehors de l’application."
+      ]
+    },
+    {
+      "title": "Décisions d’accès et Comptes admissibles",
+      "paragraphs": [
+        "Décisions d’accès affiche la dernière décision par compte. Compte indique l’identifiant et le nom, s’il est renseigné. Les autres colonnes indiquent la date et l’auteur de la décision.",
+        "Actif indique une autorisation en vigueur. Révoqué indique que la dernière décision a mis fin à l’accès. Nouvelle autorisation requise indique que la dernière autorisation a perdu son effet. Compte inactif apparaît séparément. Sous Action, Révoquer l’accès reste possible pour la dernière autorisation, même devenue sans effet ou si le compte est inactif.",
+        "Comptes admissibles liste les autres comptes personnels actifs sans autorisation en vigueur. Il faut une affectation active ou le rôle d’administrateur et au moins un de ces rôles admissibles : Analyste, Responsable de la vérification, Responsable de la supervision du laboratoire, Responsable des données ou Administration. Les comptes de démonstration partagés et du portail sont exclus.",
+        "La colonne Rôles ouvrant droit à l’accès présente les rôles en cours qui répondent aux critères. Accorder l’accès dans Action ouvre la vérification du compte. Une liste vide signifie qu’aucun compte ne remplit les conditions. Cette section est masquée pendant le verrouillage.",
+        "L’ajout d’un rôle ne met pas fin à l’autorisation si les rôles admissibles précédents sont conservés. Après une révocation, un changement d’affectation, une désactivation ou le retrait d’un rôle admissible détenu lors de l’approbation, une nouvelle autorisation est nécessaire. Le retour à un état de verrouillage antérieur ne rétablit pas l’accès."
+      ]
+    },
+    {
+      "title": "Historique des décisions et navigation",
+      "paragraphs": [
+        "Historique des décisions conserve chaque protection, autorisation et révocation avec la date, l’heure, l’auteur, le code ou l’identifiant du compte destinataire et le motif. Les décisions antérieures sont conservées. Un historique vide signifie qu’aucune décision n’a été enregistrée.",
+        "Les liens de section permettent d’atteindre les titres. Chaque liste affiche dix entrées par page et dispose de ses propres commandes de première page, page précédente, page suivante et dernière page. Les analyses sont triées par code et les comptes admissibles par identifiant. Les premières pages des décisions et de l’historique contiennent les entrées les plus récentes. Chaque page d’historique présente ses événements par ordre chronologique."
+      ]
+    }
+  ]
+}

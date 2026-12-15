@@ -46,7 +46,7 @@
         },
         {
           "label": "Comprobación, Pendientes y Seguimiento",
-          "description": "Cada fila cuenta los elementos indicados en este estudio. Cero indica que no hay pendientes. Un registro puede afectar a varias comprobaciones. Si su función lo permite, siga el enlace para ver las tareas correspondientes. La lista no muestra observaciones ni códigos de participante."
+          "description": "Cada fila cuenta los elementos indicados en este estudio. Cero indica que no hay pendientes. Un registro puede afectar a varias comprobaciones. Si su función lo permite, siga el enlace para ver las tareas correspondientes. La lista no muestra observaciones ni códigos de participante. La lista incluye el estado de los resultados enmascarados y todas las transferencias pertinentes. Los enlaces a transferencias requieren el rol habitual de exportación y, si hay pruebas protegidas, una autorización personal vigente. Una tarea pendiente bloquea el cierre aunque sus registros no estén disponibles para usted."
         },
         {
           "label": "Visitas por conciliar",
@@ -70,7 +70,7 @@
         },
         {
           "label": "Acuses de recibo por revisar",
-          "description": "Cuenta las comparaciones con incidencias sin resolver. El enlace muestra las transferencias afectadas. Una transferencia puede tener varias comparaciones por revisar. Los responsables de datos o supervisores hacen seguimiento de cada comparación y registran su revisión por separado de la respuesta del lote."
+          "description": "Cuenta las comparaciones con incidencias sin resolver. El enlace muestra las transferencias afectadas si tiene el rol de exportación, acceso vigente al estudio y, si hay pruebas protegidas, una autorización personal vigente. Una transferencia puede tener varias comparaciones por revisar. Los responsables de datos o supervisores hacen seguimiento de cada comparación y registran su revisión por separado de la respuesta del lote."
         },
         {
           "label": "Resultados liberados sin aceptación",
@@ -91,11 +91,15 @@
         },
         {
           "label": "Bloquear estudio",
-          "description": "Impide cambiar la configuración del estudio, los calendarios, los envíos, la recepción, la custodia, las consultas, los resultados y las transferencias al patrocinador. Los permisos vigentes siguen rigiendo el acceso a los registros y la descarga de archivos. Los responsables pueden suspender las asignaciones y los vínculos con centros. Para añadirlos o restablecerlos, el estudio debe estar abierto."
+          "description": "Impide cambiar la configuración del estudio, los calendarios, los envíos, la recepción, la custodia, las consultas, los resultados y las transferencias al patrocinador. Los permisos vigentes siguen rigiendo el acceso a los registros y la descarga de archivos. Los responsables pueden suspender las asignaciones y los vínculos con centros. Para añadirlos o restablecerlos, el estudio debe estar abierto. Las autorizaciones personales vigentes se mantienen durante el bloqueo. Quienes gestionan el enmascaramiento pueden seguir revocando el acceso."
         },
         {
           "label": "Bloqueado y Reabrir estudio",
           "description": "Un supervisor asignado o un administrador puede reabrir el estudio para una corrección aprobada. Los registros y decisiones anteriores se conservan. Se vuelven a aplicar los permisos habituales del equipo. Revise la lista y registre un nuevo bloqueo después de corregir los datos."
+        },
+        {
+          "label": "Enmascaramiento de resultados",
+          "description": "Consulte los códigos protegidos y las decisiones de acceso personal. Durante el bloqueo, puede revocar el acceso. Para proteger otro código o conceder acceso, el estudio debe estar abierto. Toda persona que use esta configuración necesita el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y supervisores del laboratorio necesitan una asignación activa. Los administradores acceden por su rol."
         },
         {
           "label": "Motivo y Referencia de aprobación",

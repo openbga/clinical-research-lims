@@ -1,0 +1,84 @@
+{
+  "id": "studies-study-masking-grant",
+  "routes": [
+    "study-masking-grant"
+  ],
+  "title": "Grant access",
+  "purpose": "Approve one named account to use protected results in this study.",
+  "summary": "Give an eligible staff account access to all protected results in this study. The account keeps its current role limits.",
+  "tasks": [
+    {
+      "title": "Approve a named account",
+      "steps": [
+        "Check the study code, username, name and qualifying roles shown.",
+        "Enter a [[Reason]] for giving this account access.",
+        "If asked, confirm it is you.",
+        "Select [[Grant access]]."
+      ]
+    },
+    {
+      "title": "Leave without saving",
+      "steps": [
+        "Select [[Cancel]].",
+        "If prompted, select [[Discard changes]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Another authorized manager must approve your own access.",
+    "A grant covers earlier results and tests protected later in this study. The person still needs the usual role for each action.",
+    "Suspension, deactivation or loss of a qualifying role held at approval ends access. Grant it again after eligibility returns."
+  ],
+  "sections": [
+    {
+      "title": "Result masking",
+      "items": [
+        {
+          "label": "Study-wide access",
+          "description": "The form shows the study code, the recipient’s username and name when available, and qualifying roles. The recipient must be a different active personal staff account with an active assignment or Administrator role and a qualifying result or export role."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Enter a reason for the decision. It stays in Decision history with your account and the time. Leave out identifying details, results and treatment assignments."
+        },
+        {
+          "label": "Grant access",
+          "description": "Saves a named grant in an open study. An effective grant already in place prevents a duplicate. The recipient needs their usual role for result entry, independent review, instrument files or sponsor transfers, including archives."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "You need an active personal staff account and Can manage study result masking. Study managers and laboratory supervisors also need an active study assignment. Administrators have study access through their role. If asked, complete Confirm it is you with the requested password, authenticator code or recovery code.",
+        "You can grant access before protecting the first code. A lock preserves a valid grant but prevents new ones. An earlier revoked or ineffective grant stays in the history."
+      ],
+      "items": [
+        {
+          "label": "Decision not saved",
+          "description": "A change to the selection, access or study state can invalidate this decision. If refused, select Review current settings and open the action again. Your unsaved reason can appear for reference. Correct field errors on the form if it remains available."
+        },
+        {
+          "label": "Cancel",
+          "description": "Cancel returns to Result masking without saving. Confirm Discard changes if asked."
+        },
+        {
+          "label": "Changes saved.",
+          "description": "A successful save returns to Result masking and records the decision. Earlier decisions stay on file."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/masking_views.py",
+    "studies/masking.py",
+    "studies/templates/studies/masking_form.html",
+    "studies/forms.py",
+    "studies/permissions.py",
+    "studies/tests/test_masking.py",
+    "accounts/confirmation.py",
+    "templates/includes/form_actions.html",
+    "templates/includes/form_sections.html"
+  ]
+}

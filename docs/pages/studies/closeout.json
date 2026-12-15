@@ -48,7 +48,7 @@
         },
         {
           "label": "Check, Outstanding and Follow-up",
-          "description": "Each row counts the named items in this study. Zero means that check is clear. A record can affect several checks. Follow a link to see the relevant work when your role allows it. The checklist shows no observations or participant codes."
+          "description": "Each row counts the named items in this study. Zero means that check is clear. A record can affect several checks. Follow a link to see the relevant work when your role allows it. The checklist shows no observations or participant codes. The checklist includes masked result states and all relevant transfers. The transfer links require the usual export role and, for a study with protected tests, an effective named grant. An outstanding item still blocks the lock when its records are unavailable to you."
         },
         {
           "label": "Visits to reconcile",
@@ -72,7 +72,7 @@
         },
         {
           "label": "Acknowledgements to review",
-          "description": "Counts comparisons with unresolved findings. The link lists affected transfers. A single transfer can have several comparisons to review. Data managers or supervisors follow up on each comparison and record its review separately from the batch response."
+          "description": "Counts comparisons with unresolved findings. The link lists affected transfers if you have the export role, current study access and, for a study with protected tests, an effective named grant. A single transfer can have several comparisons to review. Data managers or supervisors follow up on each comparison and record its review separately from the batch response."
         },
         {
           "label": "Releases without acceptance",
@@ -93,11 +93,15 @@
         },
         {
           "label": "Lock study",
-          "description": "Stops changes to study setup, schedules, dispatches, receiving, custody, queries, results and sponsor transfers. Existing permissions still govern access to records and archive downloads. Managers can suspend study assignments and site links. Adding or restoring them requires an open study."
+          "description": "Stops changes to study setup, schedules, dispatches, receiving, custody, queries, results and sponsor transfers. Existing permissions still govern access to records and archive downloads. Managers can suspend study assignments and site links. Adding or restoring them requires an open study. Existing named grants stay in force during a lock. Authorized masking managers can still revoke access."
         },
         {
           "label": "Locked and Reopen study",
           "description": "An assigned supervisor or administrator can reopen the study for an approved correction. Earlier records and decisions stay in place. The team's usual permissions apply again. Review the checklist and record a fresh lock after corrections."
+        },
+        {
+          "label": "Result masking",
+          "description": "Open the protected codes and named access decisions. While locked, you can revoke named access. Protecting another code or granting access requires an open study. Can manage study result masking is required for everyone who uses these settings. Study managers and laboratory supervisors need an active study assignment. Administrators have study access through their role."
         },
         {
           "label": "Reason and Approval reference",
@@ -128,6 +132,7 @@
     "specimens/selectors.py",
     "results/selectors.py",
     "transfers/selectors.py",
-    "studies/tests/test_closeout.py"
+    "studies/tests/test_closeout.py",
+    "studies/masking.py"
   ]
 }

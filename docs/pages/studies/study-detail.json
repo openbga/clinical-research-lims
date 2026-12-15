@@ -26,7 +26,8 @@
       "title": "Review access",
       "steps": [
         "Check [[Investigator sites]] for suspended or inactive entries.",
-        "Check [[Study team]] before using [[Add team member]] or changing an assignment."
+        "Check [[Study team]] before using [[Add team member]] or changing an assignment.",
+        "If you manage result masking, open [[Result masking]] to review protected codes and named access."
       ]
     },
     {
@@ -53,11 +54,15 @@
         },
         {
           "label": "Study transfers",
-          "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace."
+          "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace. When the study has protected tests, this link also requires an effective named grant for the study."
         },
         {
           "label": "Study closeout",
           "description": "Assigned study managers and laboratory supervisors can review outstanding work, record a lock and read the decision history. An assigned supervisor can reopen a locked study for an approved correction. Administrators can do both."
+        },
+        {
+          "label": "Result masking",
+          "description": "Open the protection and access decisions for this study. Can manage study result masking is required for everyone who uses these settings. Study managers and laboratory supervisors need an active study assignment. Administrators have study access through their role."
         },
         {
           "label": "Protocol versions",
@@ -86,7 +91,7 @@
         },
         {
           "label": "Study team",
-          "description": "An active assignment is needed in addition to a laboratory role. Administrators have access through their role. Another manager must change your own assignment."
+          "description": "An active assignment is needed in addition to a laboratory role. Administrators have access through their role. Another manager must change your own assignment. A team assignment gives study scope. Access to protected results still requires a named grant and the usual result or export role."
         },
         {
           "label": "Suspend and Restore",
@@ -121,6 +126,8 @@
     "studies/tests/test_views.py",
     "studies/tests/test_permissions.py",
     "studies/closeout_views.py",
-    "studies/closeout.py"
+    "studies/closeout.py",
+    "studies/masking.py",
+    "studies/selectors.py"
   ]
 }

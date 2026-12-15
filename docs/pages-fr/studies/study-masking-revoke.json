@@ -1,0 +1,68 @@
+{
+  "title": "Révoquer l’accès",
+  "purpose": "Mettez fin à l’accès d’un compte nominatif aux résultats protégés de cette étude.",
+  "summary": "Retirez l’accès au compte sélectionné. Vous pouvez révoquer sa dernière autorisation même si l’étude est verrouillée ou le compte inactif.",
+  "tasks": [
+    {
+      "title": "Retirer une autorisation nominative",
+      "steps": [
+        "Vérifiez le code d’étude et l’identifiant du compte.",
+        "Indiquez dans [[Motif]] pourquoi vous retirez l’accès.",
+        "Confirmez votre identité si demandé.",
+        "Sélectionnez [[Révoquer l’accès]]."
+      ]
+    },
+    {
+      "title": "Quitter sans enregistrer",
+      "steps": [
+        "Sélectionnez [[Annuler]].",
+        "Si demandé, sélectionnez [[Ignorer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous pouvez révoquer la dernière autorisation même si elle a déjà perdu son effet.",
+    "Le compte a besoin d’une nouvelle autorisation pour retrouver l’accès. La réouverture de l’étude laisse la révocation en vigueur.",
+    "La révocation prend effet dans l’application. Les téléchargements antérieurs ne peuvent pas être rappelés."
+  ],
+  "sections": [
+    {
+      "title": "Masquage des résultats",
+      "items": [
+        {
+          "label": "Compte et étude",
+          "description": "Le formulaire indique le code d’étude, l’identifiant du destinataire et le nom si renseigné. Compte inactif apparaît si nécessaire. La révocation est possible quand la dernière décision pour ce compte est une autorisation."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. Indiquez le motif de la décision. Il reste dans Historique des décisions avec votre compte et l’heure. Écartez les données d’identification, les résultats et les affectations de traitement."
+        },
+        {
+          "label": "Révoquer l’accès",
+          "description": "Consigne la révocation en conservant les rôles et l’affectation. Le compte perd l’accès aux résultats protégés et aux fichiers d’instrument et du promoteur de l’étude. Les autorisations des autres comptes restent en vigueur."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Vous devez avoir un compte personnel actif du laboratoire et la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et de la supervision du laboratoire doivent aussi être affectés à l’étude. Les administrateurs accèdent à l’étude par leur rôle. Si demandé, confirmez votre identité avec le mot de passe, le code d’authentification ou le code de récupération demandé.",
+        "La révocation est possible pendant le verrouillage. Si la personne a de nouveau besoin d’un accès, accordez une nouvelle autorisation dans une étude ouverte dès que les conditions sont remplies."
+      ],
+      "items": [
+        {
+          "label": "Décision non enregistrée",
+          "description": "Une modification de la sélection, de l’accès ou de l’état de l’étude peut invalider la décision. En cas de refus, sélectionnez Vérifier les paramètres actuels et ouvrez de nouveau l’action. Le motif sans enregistrement peut rester visible. Corrigez les erreurs de champ si le formulaire reste disponible."
+        },
+        {
+          "label": "Annuler",
+          "description": "Annuler revient à Masquage des résultats sans enregistrer. Confirmez avec Ignorer les modifications si demandé."
+        },
+        {
+          "label": "Les modifications ont été enregistrées.",
+          "description": "Après enregistrement, la décision est consignée et la page Masquage des résultats s’ouvre. Les décisions antérieures restent dans l’historique."
+        }
+      ]
+    }
+  ]
+}

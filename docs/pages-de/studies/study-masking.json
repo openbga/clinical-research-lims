@@ -1,0 +1,70 @@
+{
+  "title": "Ergebnismaskierung",
+  "purpose": "Legen Sie fest, welche lokalen Testcodes geschützt sind und wer geschützte Ergebnisse dieser Studie verwenden darf.",
+  "summary": "Schützen Sie Testergebnisse und verwalten Sie persönliche Zugriffsfreigaben. Die Seite steht zugewiesener Studienleitung und Laboraufsicht sowie der Administration mit der Berechtigung zur Ergebnismaskierung zur Verfügung.",
+  "tasks": [
+    {
+      "title": "Einen Test schützen",
+      "steps": [
+        "Prüfen Sie, wer Ergebnisse erfassen, unabhängig prüfen und Dateien für den Sponsor bearbeiten kann.",
+        "Suchen Sie den lokalen Code in [[Veröffentlichte Tests]] und wählen Sie [[Test schützen]]. Prüfen Sie vor dem Speichern die Auswirkungen."
+      ]
+    },
+    {
+      "title": "Einer Person Zugriff gewähren",
+      "steps": [
+        "Prüfen Sie Konto und Rollen unter [[Geeignete Konten]]. Wählen Sie beim gewünschten Konto [[Zugriff gewähren]].",
+        "Begründen Sie die Entscheidung und bestätigen Sie bei Aufforderung Ihre Identität. Bitten Sie für Ihren Zugriff eine andere berechtigte Leitungsperson."
+      ]
+    },
+    {
+      "title": "Zugriff beenden",
+      "steps": [
+        "Suchen Sie das Konto unter [[Zugriffsentscheidungen]] und wählen Sie [[Zugriff widerrufen]].",
+        "Prüfen Sie das Konto, geben Sie den Grund an und speichern Sie. Die Entscheidung steht im [[Entscheidungsverlauf]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Der Schutz gilt dauerhaft für denselben lokalen Code in allen Protokollversionen, auch wenn sich die Groß- oder Kleinschreibung ändert.",
+    "Die Zugriffsfreigabe gilt für alle geschützten Ergebnisse der Studie, auch frühere Ergebnisse und später geschützte Tests. Jede Aktion erfordert weiterhin die zuständige Rolle.",
+    "Schon ein geschützter Test beschränkt den Zugriff auf alle Geräte- und Sponsordateien der Studie, auch im Archiv. Frühere Downloads lassen sich nicht zurückholen.",
+    "Bei Aussetzung, Deaktivierung oder Verlust einer bei der Freigabe vorhandenen berechtigenden Rolle endet der Zugriff. Sobald die Person wieder geeignet ist, braucht sie eine neue Zugriffsfreigabe.",
+    "Gültige Zugriffsfreigaben bleiben bei einer Studiensperre bestehen und können widerrufen werden. Testschutz und neue Zugriffsfreigaben erfordern eine offene Studie."
+  ],
+  "sections": [
+    {
+      "title": "Studie und Zugriff",
+      "paragraphs": [
+        "Prüfen Sie den Studiencode. Offen oder Gesperrt zeigt den aktuellen Abschlussstatus. Die Anzahlen umfassen alle geschützten Codes und wirksamen Zugriffsfreigaben, auch Freigaben vor dem ersten Testschutz. Studienabschluss öffnet die Prüfliste und den Verlauf der Sperrentscheidungen.",
+        "Entscheidungen erfordern ein aktives persönliches Laborkonto, aktuellen Studienzugriff und die Berechtigung Darf die Ergebnismaskierung einer Studie verwalten. Studienleitung und Laboraufsicht brauchen eine aktive Zuweisung. Die Administration hat den Studienzugriff über ihre Rolle. Die Berechtigung kann direkt oder über eine Gruppe erteilt werden.",
+        "Vor dem Schutz eines Tests können Sie die Zugriffsfreigaben für die zuständigen Personen erteilen. Der Hinweis Keine aktiven Zugriffsfreigaben bedeutet, dass niemand geschützte Ergebnisse bearbeiten oder Geräte- und Sponsordateien der Studie öffnen kann. Bei gesperrter Studie bleibt nur der Widerruf möglich."
+      ]
+    },
+    {
+      "title": "Geschützte Tests und Veröffentlichte Tests",
+      "paragraphs": [
+        "Geschützte Tests zeigt Testcode, Geschützt am und Geschützt von, mit Namen oder Benutzernamen der verantwortlichen Person. Der Testcode steht in der bei der Auswahl verwendeten Schreibweise. Gibt es keine geschützten Tests, gelten die üblichen Berechtigungen für Ergebnisse und Dateien.",
+        "Veröffentlichte Tests zeigt je ungeschütztem lokalem Testcode eine Zeile aus einer veröffentlichten Version, auch aus früheren Versionen. Unter Aktion öffnet Test schützen die Bestätigung. Ist die Liste leer, veröffentlichen Sie zuerst eine Version mit einem ungeschützten Code. Bei Sperre ist der Abschnitt ausgeblendet.",
+        "Der Schutz umfasst Werte und Erläuterungen aller Revisionen des gewählten Codes in dieser Studie. Testdefinitionen, Probenbearbeitung und Bearbeitungsstatus bleiben im Rahmen des üblichen Zugriffs sichtbar. Halten Sie geschützte Angaben aus anderen Notizen heraus. Behandlungszuweisungen und Entblindung bleiben außerhalb der Anwendung."
+      ]
+    },
+    {
+      "title": "Zugriffsentscheidungen und Geeignete Konten",
+      "paragraphs": [
+        "Zugriffsentscheidungen zeigt die jüngste Entscheidung je Konto. Konto zeigt den Benutzernamen und, falls vorhanden, den Namen. Weitere Spalten zeigen Zeitpunkt und Urheber der Entscheidung.",
+        "Aktiv bedeutet, dass die Zugriffsfreigabe weiter gilt. Widerrufen bedeutet, dass die jüngste Entscheidung den Zugriff beendet hat. Neue Zugriffsfreigabe erforderlich zeigt eine unwirksame letzte Zugriffsfreigabe. Konto inaktiv erscheint gesondert. Unter Aktion können Sie die letzte Freigabe auch bei unwirksamer Freigabe oder inaktivem Konto mit Zugriff widerrufen beenden.",
+        "Geeignete Konten zeigt andere aktive persönliche Laborkonten ohne wirksame Zugriffsfreigabe. Voraussetzung sind eine aktive Studienzuweisung oder die Administratorrolle und mindestens eine dieser Rollen: Analyse, Prüfung, Laboraufsicht, Datenmanagement oder Administration. Gemeinsame Demokonten und Portalkonten sind ausgeschlossen.",
+        "Die Spalte Rollen, die den Zugriff ermöglichen, führt die aktuellen berechtigenden Rollen auf. Zugriff gewähren in der Spalte Aktion öffnet die Überprüfung des Kontos. Eine leere Liste bedeutet, dass kein Konto die Voraussetzungen erfüllt. Bei Sperre ist der Abschnitt ausgeblendet.",
+        "Eine zusätzliche Rolle lässt die Zugriffsfreigabe bestehen, wenn die bisherigen berechtigenden Rollen erhalten bleiben. Nach Widerruf, Änderung der Teamzuweisung, Deaktivierung oder Entzug einer bei der Freigabe vorhandenen berechtigenden Rolle ist eine neue Zugriffsfreigabe nötig. Ein früherer Sperrstatus stellt den Zugriff nicht wieder her."
+      ]
+    },
+    {
+      "title": "Entscheidungsverlauf und Seitennavigation",
+      "paragraphs": [
+        "Der Entscheidungsverlauf bewahrt jeden Testschutz, jede Zugriffsfreigabe und jeden Widerruf mit Datum, Uhrzeit, Urheber, Code oder Benutzername des Empfängers und Grund auf. Frühere Entscheidungen bleiben erhalten. Ein leerer Verlauf bedeutet, dass noch keine Entscheidung erfasst wurde.",
+        "Die Abschnittslinks führen zu den Überschriften. Jede Liste zeigt zehn Einträge pro Seite und hat eigene Steuerelemente für die erste, vorige, nächste und letzte Seite. Testlisten sind nach Code sortiert, geeignete Konten nach Benutzernamen. Die ersten Seiten der Zugriffsentscheidungen und des Verlaufs enthalten die neuesten Einträge. Jede Verlaufsseite zeigt ihre Ereignisse in zeitlicher Reihenfolge."
+      ]
+    }
+  ]
+}

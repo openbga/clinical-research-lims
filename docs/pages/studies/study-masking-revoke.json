@@ -1,0 +1,84 @@
+{
+  "id": "studies-study-masking-revoke",
+  "routes": [
+    "study-masking-revoke"
+  ],
+  "title": "Revoke access",
+  "purpose": "End a named account’s access to protected results in this study.",
+  "summary": "End access for the selected account. You can revoke its latest grant while the study is locked or the account is inactive.",
+  "tasks": [
+    {
+      "title": "Withdraw a named grant",
+      "steps": [
+        "Check the study code and username.",
+        "Enter a [[Reason]] for taking away access.",
+        "If asked, confirm it is you.",
+        "Select [[Revoke access]]."
+      ]
+    },
+    {
+      "title": "Leave without saving",
+      "steps": [
+        "Select [[Cancel]].",
+        "If prompted, select [[Discard changes]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can revoke the latest grant even if it already stopped giving access.",
+    "The account needs a new grant to regain access. Reopening the study leaves the revocation in force.",
+    "Revocation takes effect in the application. It cannot recall earlier downloads."
+  ],
+  "sections": [
+    {
+      "title": "Result masking",
+      "items": [
+        {
+          "label": "Account and study",
+          "description": "The form shows the fixed study code, recipient username and name when available, and Account inactive when applicable. Revocation is available only when the latest decision for the account is a grant."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Enter a reason for the decision. It stays in Decision history with your account and the time. Leave out identifying details, results and treatment assignments."
+        },
+        {
+          "label": "Revoke access",
+          "description": "Records a revocation without changing the account’s roles or study assignment. Protected results and access to the study’s instrument and sponsor files are withdrawn for this account. A different account’s grant stays in force."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "You need an active personal staff account and Can manage study result masking. Study managers and laboratory supervisors also need an active study assignment. Administrators have study access through their role. If asked, complete Confirm it is you with the requested password, authenticator code or recovery code.",
+        "Revocation remains possible during a lock. If personnel later need access again, grant it separately in an open study after they meet the eligibility requirements."
+      ],
+      "items": [
+        {
+          "label": "Decision not saved",
+          "description": "A change to the selection, access or study state can invalidate this decision. If refused, select Review current settings and open the action again. Your unsaved reason can appear for reference. Correct field errors on the form if it remains available."
+        },
+        {
+          "label": "Cancel",
+          "description": "Cancel returns to Result masking without saving. Confirm Discard changes if asked."
+        },
+        {
+          "label": "Changes saved.",
+          "description": "A successful save returns to Result masking and records the decision. Earlier decisions stay on file."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/masking_views.py",
+    "studies/masking.py",
+    "studies/templates/studies/masking_form.html",
+    "studies/forms.py",
+    "studies/permissions.py",
+    "studies/tests/test_masking.py",
+    "accounts/confirmation.py",
+    "templates/includes/form_actions.html",
+    "templates/includes/form_sections.html"
+  ]
+}

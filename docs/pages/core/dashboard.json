@@ -45,7 +45,7 @@
     "Your role determines which queues you see. Study assignments determine which records count. Administrators see all studies.",
     "The queue count is the same number you get when you open its list, so what you see on the dashboard is what you find there.",
     "Client portal accounts do not see this page. They are taken to the portal home page.",
-    "Transfer queues count studies. One study can have more than one file awaiting a response.",
+    "Result queues include masked work status. Sponsor transfer queues exclude protected studies unless you have an effective named grant.",
     "[[Acknowledgements to review]] stays open after a final sponsor response until someone reviews each comparison with findings."
   ],
   "sections": [
@@ -99,7 +99,8 @@
     {
       "title": "Your work queues",
       "paragraphs": [
-        "The panel appears only when your role has at least one queue. Each queue is a link to the list that holds its records, filtered the same way, with the number of records. A queue at zero is shown in a neutral tone and listed after queues that carry work. When every queue is at zero the panel says Nothing is waiting for you right now."
+        "The panel appears only when your role has at least one queue. Each queue is a link to the list that holds its records, filtered the same way, with the number of records. A queue at zero is shown in a neutral tone and listed after queues that carry work. When every queue is at zero the panel says Nothing is waiting for you right now.",
+        "Result queues include the status of masked tests within your study scope. Open the worklist to see which tests are masked. Sponsor transfer queues count only the studies where you have access to the whole files. For a study with protected tests, that also requires an effective named grant."
       ],
       "items": [
         {
@@ -205,6 +206,8 @@
     "transfers/selectors.py",
     "transfers/templates/transfers/list.html",
     "tests/test_research_journey.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/masking.py",
+    "transfers/permissions.py"
   ]
 }

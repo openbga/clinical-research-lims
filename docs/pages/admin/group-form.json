@@ -32,7 +32,7 @@
   "good_to_know": [
     "Members are added on each account's page, not on this form.",
     "The names of the eight role groups are read only. A new group is never a laboratory role.",
-    "A capability is an explicit permission. Choosing Can view patient information here gives it to every active staff member of the group; no role implies it.",
+    "A group can give a capability to its active staff members. Can manage study result masking lets eligible managers make masking decisions. They still need a named grant to use protected results.",
     "Saving asks you to confirm it is you (your password, a code, or both) unless you did in this browser in the last 5 minutes.",
     "Groups cannot be deleted. Each save is recorded as an audit event, and a later save by someone else replaces yours."
   ],
@@ -49,7 +49,7 @@
         },
         {
           "label": "Permissions",
-          "description": "Optional. Django model permissions, listed as Available permissions and Chosen permissions with a filter box. They grant the group's members those permissions. The accounts permission Can view patient information is the one capability: it lets active staff members of the group see patient information once records that hold it exist, and no role grants it by itself. Every other permission opens nothing in the application, which is by role and by capability. Removing a permission waits for changes the group's members are saving at that moment."
+          "description": "Optional. Django model permissions, listed as Available permissions and Chosen permissions with a filter box. The accounts capabilities are Can view patient information and Can manage study result masking. The first lets active staff members see patient information once records that hold it exist. The second lets study managers, laboratory supervisors and administrators with current study access manage protection and named grants. Each still needs a named grant and the usual role to use protected results. Removing a permission waits for changes the group’s members are saving at that moment."
         }
       ]
     },
@@ -124,6 +124,7 @@
     "accounts/roles.py",
     "accounts/confirmation.py",
     "templates/admin/auth/group/change_form.html",
-    "templates/admin/includes/confirm_identity.html"
+    "templates/admin/includes/confirm_identity.html",
+    "studies/masking.py"
   ]
 }

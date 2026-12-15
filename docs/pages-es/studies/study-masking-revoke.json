@@ -1,0 +1,68 @@
+{
+  "title": "Revocar acceso",
+  "purpose": "Ponga fin al acceso de una cuenta personal a los resultados protegidos del estudio.",
+  "summary": "Retire el acceso a la cuenta seleccionada. Puede revocar su autorización más reciente aunque el estudio esté bloqueado o la cuenta esté inactiva.",
+  "tasks": [
+    {
+      "title": "Retirar una autorización personal",
+      "steps": [
+        "Compruebe el código del estudio y el usuario.",
+        "Explique en [[Motivo]] por qué retira el acceso.",
+        "Confirme su identidad si se le solicita.",
+        "Seleccione [[Revocar acceso]]."
+      ]
+    },
+    {
+      "title": "Salir sin guardar",
+      "steps": [
+        "Seleccione [[Cancelar]].",
+        "Si se le solicita, seleccione [[Descartar cambios]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Puede revocar la autorización más reciente aunque ya no dé acceso.",
+    "Para volver a tener acceso, la cuenta necesita otra autorización. Reabrir el estudio mantiene la revocación.",
+    "La revocación se aplica dentro de la aplicación. No recupera descargas anteriores."
+  ],
+  "sections": [
+    {
+      "title": "Enmascaramiento de resultados",
+      "items": [
+        {
+          "label": "Cuenta y estudio",
+          "description": "El formulario muestra el código del estudio, el usuario destinatario y el nombre si está disponible. Cuenta inactiva aparece cuando corresponde. La revocación está disponible si la decisión más reciente de la cuenta fue una autorización."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique el motivo de la decisión. Queda en Historial de decisiones con su cuenta y la hora. Omita datos identificativos, resultados y asignaciones de tratamiento."
+        },
+        {
+          "label": "Revocar acceso",
+          "description": "Registra una revocación y conserva los roles y la asignación al estudio. Retira el acceso de la cuenta a los resultados protegidos y a los archivos de instrumentos y del patrocinador del estudio. Las autorizaciones de otras cuentas siguen vigentes."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Necesita una cuenta personal activa de laboratorio y el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y los supervisores del laboratorio necesitan también una asignación activa. Los administradores tienen acceso al estudio por su rol. Si se le solicita, confirme su identidad con la contraseña o el código de autenticación o recuperación que se le pida.",
+        "Puede revocar durante el bloqueo. Si la persona vuelve a necesitar acceso, concédaselo en un estudio abierto una vez que reúna los requisitos."
+      ],
+      "items": [
+        {
+          "label": "Decisión sin guardar",
+          "description": "Un cambio en la selección, el acceso o el estado del estudio puede invalidar la decisión. Si se rechaza, seleccione Revisar la configuración actual y vuelva a abrir la acción. El motivo sin guardar puede aparecer como referencia. Corrija los errores de los campos si el formulario sigue disponible."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Cancelar vuelve a Enmascaramiento de resultados sin guardar. Confirme con Descartar cambios si se le solicita."
+        },
+        {
+          "label": "Se guardaron los cambios.",
+          "description": "Al guardar se registra la decisión y se vuelve a Enmascaramiento de resultados. Las decisiones anteriores se conservan."
+        }
+      ]
+    }
+  ]
+}

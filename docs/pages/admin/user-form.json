@@ -17,10 +17,10 @@
       ]
     },
     {
-      "title": "Give or remove a role or patient access",
+      "title": "Give or remove a role or capability",
       "steps": [
-        "Under [[Groups]], choose the role groups the person should hold. For patient information, move [[Can view patient information]] to Chosen under [[User permissions]].",
-        "Select [[Save]] and confirm it is you if asked. No role gives patient access: it needs the permission itself."
+        "Under [[Groups]], choose the person’s roles. Under [[User permissions]], choose [[Can view patient information]] or [[Can manage study result masking]] as needed.",
+        "Select [[Save]] and confirm it is you if asked. A masking manager still needs study access and an eligible role."
       ]
     },
     {
@@ -102,7 +102,7 @@
         },
         {
           "label": "Groups",
-          "description": "Choose the role groups the account holds: admin (Administrator), supervisor (Laboratory supervisor), reviewer (Reviewer), study_manager (Study manager), analyst (Analyst), data_manager (Data manager), client_services (Accessioning and client services), billing (Billing). The admin role also does the work of every other role. A group that is not a role grants no role. A group can carry the capability Can view patient information (see the group's page), which also brings its members under the second sign-in factor rule for staff who can view patient information. Removing a role waits for a change the person is saving at that moment, which is kept; a change they start afterwards no longer has the role. A role, or that group, can bring the account under the laboratory's second sign-in factor rule on Security settings from its next sign-in."
+          "description": "Choose the role groups the account holds: admin (Administrator), supervisor (Laboratory supervisor), reviewer (Reviewer), study_manager (Study manager), analyst (Analyst), data_manager (Data manager), client_services (Accessioning and client services), billing (Billing). The admin role also does the work of every other role. A group that is not a role grants no role. A group can carry the capability Can view patient information (see the group's page), which also brings its members under the second sign-in factor rule for staff who can view patient information. Removing a role waits for a change the person is saving at that moment, which is kept; a change they start afterwards no longer has the role. A role, or that group, can bring the account under the laboratory's second sign-in factor rule on Security settings from its next sign-in. Removing a qualifying role this person held when a study granted protected-result access ends that grant. Re-adding the role requires a new study grant."
         },
         {
           "label": "Deactivation",
@@ -110,7 +110,7 @@
         },
         {
           "label": "Active",
-          "description": "Account page only. Whether the account may sign in. Deactivate, or clear this, instead of deleting an account. Clearing it records what the account held just before the save, including roles removed in the same save, without a reason, and ends every session of the account. Ticking it again makes the account active with the roles, capabilities and portal access it kept, apart from a grant whose last day has passed. Sessions that ended stay ended."
+          "description": "Account page only. Whether the account may sign in. Deactivate, or clear this, instead of deleting an account. Clearing it records what the account held just before the save, including roles removed in the same save, without a reason, and ends every session of the account. Ticking it again makes the account active with the roles, capabilities and portal access it kept, apart from a grant whose last day has passed. Sessions that ended stay ended. Deactivation ends all named grants to protected results. Once reactivated, each study requires a fresh grant if the account needs access again."
         },
         {
           "label": "Staff status",
@@ -122,11 +122,15 @@
         },
         {
           "label": "User permissions",
-          "description": "Account page only. Django model permissions, listed as Available and Chosen with a filter box. The accounts permission Can view patient information is the capability that lets this staff member see patient information, once records that hold it exist; no role gives it, the admin role and Superuser status included. Nobody holds it until it is given here or through a group. Every other permission opens nothing in the application. A portal account cannot hold any."
+          "description": "Account page only. Choose explicit capabilities in Available and Chosen. Can view patient information lets staff see patient information once records that hold it exist. Can manage study result masking lets study managers, laboratory supervisors and administrators with current study access protect codes and decide who may work with protected results. These capabilities can also come from a group. To use protected results, a staff member needs a named grant recorded in the study and the usual action role. No role or Superuser status grants a capability by itself. Portal accounts cannot hold capabilities."
         },
         {
           "label": "Last day of “Can view patient information”",
           "description": "Change only, under Capability end dates; optional. It applies only to the capability given to the account directly (ticked under User permissions); a capability given through a role or group has no end date. A day for a capability not given directly is refused: Give this capability to the account directly (under User permissions), or clear its last day. A newly chosen day must be today or later: Choose today or a later day. To end it now, remove it instead. It must also be within the next 100 years: Choose a day within the next 100 years, or leave it empty for no end. A day left as the page showed it, even one already past, is never refused and keeps the end as saved, even if the laboratory's time zone changed after the page opened. From the start of the next day in the laboratory's time zone the grant gives nothing, by the database's clock at every check, and stays on the account until you remove it or set a later day. Its field's help then starts with Ended."
+        },
+        {
+          "label": "Last day of “Can manage study result masking”",
+          "description": "Account page only, under Capability end dates. Optional for a direct masking capability. The date follows the same rules as the patient information capability’s last day. After that day, the direct permission to manage masking ends. A capability held through a group stays in force. Decisions already recorded and effective named grants to use protected results remain in force."
         }
       ]
     },
@@ -241,6 +245,7 @@
     "config/settings.py",
     "clients/services.py",
     "clients/portal.py",
-    "studies/permissions.py"
+    "studies/permissions.py",
+    "studies/masking.py"
   ]
 }

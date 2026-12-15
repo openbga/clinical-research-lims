@@ -46,7 +46,7 @@
         },
         {
           "label": "Point à vérifier, En attente et Suivi",
-          "description": "Chaque ligne compte les éléments indiqués dans cette étude. Zéro signifie qu’il ne reste rien à traiter pour ce point. Un même dossier peut affecter plusieurs points. Si votre rôle vous le permet, suivez le lien pour consulter le travail correspondant. La liste ne présente ni observations ni codes de participants."
+          "description": "Chaque ligne compte les éléments indiqués dans cette étude. Zéro signifie qu’il ne reste rien à traiter pour ce point. Un même dossier peut affecter plusieurs points. Si votre rôle vous le permet, suivez le lien pour consulter le travail correspondant. La liste ne présente ni observations ni codes de participants. La liste de contrôle inclut le statut des résultats masqués et tous les transferts pertinents. Les liens de transfert exigent le rôle d’exportation habituel et, si des analyses sont protégées, une autorisation nominative en vigueur. Un élément en attente empêche le verrouillage même si vous ne pouvez pas ouvrir ses dossiers."
         },
         {
           "label": "Visites à rapprocher",
@@ -70,7 +70,7 @@
         },
         {
           "label": "Accusés de réception à vérifier",
-          "description": "Compte les comparaisons dont les constats restent à traiter. Le lien affiche les transferts concernés. Plusieurs comparaisons peuvent être à vérifier pour un même transfert. Les responsables des données ou de la supervision traitent chaque comparaison et enregistrent sa vérification séparément de la réponse au lot."
+          "description": "Compte les comparaisons dont les constats restent à traiter. Le lien affiche les transferts concernés si vous avez le rôle d’exportation, l’accès en cours à l’étude et, en présence d’analyses protégées, une autorisation nominative en vigueur. Plusieurs comparaisons peuvent être à vérifier pour un même transfert. Les responsables des données ou de la supervision traitent chaque comparaison et enregistrent sa vérification séparément de la réponse au lot."
         },
         {
           "label": "Résultats libérés sans acceptation",
@@ -91,11 +91,15 @@
         },
         {
           "label": "Verrouiller l’étude",
-          "description": "Bloque les modifications de la configuration, du calendrier, des expéditions, des réceptions, du suivi de la chaîne de possession, des questions, des résultats et des transferts au promoteur. Les droits existants régissent la consultation des dossiers et le téléchargement des archives. Les responsables peuvent suspendre les affectations à l’étude et les rattachements des centres. Pour les ajouter ou les rétablir, l’étude doit être ouverte."
+          "description": "Bloque les modifications de la configuration, du calendrier, des expéditions, des réceptions, du suivi de la chaîne de possession, des questions, des résultats et des transferts au promoteur. Les droits existants régissent la consultation des dossiers et le téléchargement des archives. Les responsables peuvent suspendre les affectations à l’étude et les rattachements des centres. Pour les ajouter ou les rétablir, l’étude doit être ouverte. Les autorisations nominatives en vigueur restent valides pendant le verrouillage. Les responsables habilités à gérer le masquage peuvent toujours révoquer l’accès."
         },
         {
           "label": "Verrouillée et Rouvrir l’étude",
           "description": "Un responsable de la supervision affecté à l’étude ou un administrateur peut la rouvrir pour une correction approuvée. Les dossiers et les décisions antérieurs sont conservés. L’équipe retrouve ses droits habituels. Après les corrections, vérifiez la liste et enregistrez un nouveau verrouillage."
+        },
+        {
+          "label": "Masquage des résultats",
+          "description": "Consultez les codes protégés et les accès nominatifs. Pendant le verrouillage, vous pouvez révoquer un accès. L’étude doit être ouverte pour protéger un code ou accorder un accès. Toute personne qui utilise ces paramètres doit avoir la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et de la supervision du laboratoire doivent être affectés à l’étude. Les administrateurs y accèdent par leur rôle."
         },
         {
           "label": "Motif et Référence d’approbation",

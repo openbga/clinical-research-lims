@@ -46,7 +46,7 @@
         },
         {
           "label": "Prüfpunkt, Offen und Folgemaßnahme",
-          "description": "Jede Zeile zählt die genannten Einträge dieser Studie. Null bedeutet, dass dieser Prüfpunkt erledigt ist. Ein Datensatz kann mehrere Prüfpunkte betreffen. Wenn Ihre Rolle den Zugriff erlaubt, führt der Link zu den betroffenen Arbeiten. Die Checkliste zeigt weder Beobachtungen noch Teilnehmendencodes."
+          "description": "Jede Zeile zählt die genannten Einträge dieser Studie. Null bedeutet, dass dieser Prüfpunkt erledigt ist. Ein Datensatz kann mehrere Prüfpunkte betreffen. Wenn Ihre Rolle den Zugriff erlaubt, führt der Link zu den betroffenen Arbeiten. Die Checkliste zeigt weder Beobachtungen noch Teilnehmendencodes. Die Prüfliste enthält den Status maskierter Ergebnisse und alle relevanten Übermittlungen. Übermittlungslinks erfordern die übliche Exportrolle und bei geschützten Tests eine wirksame persönliche Zugriffsfreigabe. Offene Aufgaben verhindern die Sperre auch dann, wenn Sie die zugehörigen Datensätze nicht öffnen können."
         },
         {
           "label": "Abzugleichende Visiten",
@@ -70,7 +70,7 @@
         },
         {
           "label": "Zu prüfende Empfangsbestätigungen",
-          "description": "Zählt Abgleiche mit ungeklärten Befunden. Der Link führt zu den betroffenen Transfers. Zu einem Transfer kann es mehrere Abgleiche geben. Datenmanagement oder Laboraufsicht klären jeden Abgleich und erfassen dessen Prüfung getrennt von der Rückmeldung zur Datei."
+          "description": "Zählt Abgleiche mit ungeklärten Befunden. Der Link führt zu den betroffenen Transfers, wenn Sie die Exportrolle und Studienzugriff haben und bei geschützten Tests eine wirksame persönliche Zugriffsfreigabe besitzen. Zu einem Transfer kann es mehrere Abgleiche geben. Datenmanagement oder Laboraufsicht klären jeden Abgleich und erfassen dessen Prüfung getrennt von der Rückmeldung zur Datei."
         },
         {
           "label": "Freigaben ohne Annahme",
@@ -91,11 +91,15 @@
         },
         {
           "label": "Studie sperren",
-          "description": "Blockiert Änderungen an Studieneinrichtung, Visitenplan, Versand, Probeneingang, Probenverbleib, Rückfragen, Ergebnissen und Sponsortransfers. Datensätze und Archivdownloads bleiben gemäß den bestehenden Berechtigungen zugänglich. Berechtigte Personen können Studienzuweisungen und Prüfzentrumverknüpfungen weiterhin aussetzen. Hinzufügen oder Wiederherstellen ist erst bei offener Studie möglich."
+          "description": "Blockiert Änderungen an Studieneinrichtung, Visitenplan, Versand, Probeneingang, Probenverbleib, Rückfragen, Ergebnissen und Sponsortransfers. Datensätze und Archivdownloads bleiben gemäß den bestehenden Berechtigungen zugänglich. Berechtigte Personen können Studienzuweisungen und Prüfzentrumverknüpfungen weiterhin aussetzen. Hinzufügen oder Wiederherstellen ist erst bei offener Studie möglich. Wirksame persönliche Zugriffsfreigaben bleiben bei Studiensperre bestehen. Berechtigte Personen können den Zugriff weiterhin widerrufen."
         },
         {
           "label": "Gesperrt und Studie wiedereröffnen",
           "description": "Die zugewiesene Laboraufsicht oder die Administration kann die Studie für eine genehmigte Korrektur wiedereröffnen. Frühere Datensätze und Entscheidungen bleiben erhalten. Für das Team gelten wieder die üblichen Berechtigungen. Prüfen Sie die Checkliste nach der Korrektur und erfassen Sie eine neue Sperre."
+        },
+        {
+          "label": "Ergebnismaskierung",
+          "description": "Hier prüfen Sie geschützte Codes und persönliche Zugriffsentscheidungen. Bei einer Sperre können Sie Zugriffe widerrufen. Testschutz und neue Zugriffsfreigaben erfordern eine offene Studie. Alle Personen, die diese Einstellungen nutzen, brauchen die Berechtigung Darf die Ergebnismaskierung einer Studie verwalten. Studienleitung und Laboraufsicht brauchen eine aktive Zuweisung. Die Administration hat den Studienzugriff über ihre Rolle."
         },
         {
           "label": "Grund und Genehmigungsreferenz",

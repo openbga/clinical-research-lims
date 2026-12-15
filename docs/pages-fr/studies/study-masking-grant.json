@@ -1,0 +1,68 @@
+{
+  "title": "Accorder l’accès",
+  "purpose": "Autorisez un compte nominatif à utiliser les résultats protégés de cette étude.",
+  "summary": "Accordez à un compte admissible un accès à tous les résultats protégés de l’étude. Ses rôles actuels déterminent les actions permises.",
+  "tasks": [
+    {
+      "title": "Autoriser un compte nominatif",
+      "steps": [
+        "Vérifiez le code d’étude, l’identifiant, le nom et les rôles ouvrant droit à l’accès.",
+        "Indiquez dans [[Motif]] pourquoi vous accordez l’accès à ce compte.",
+        "Confirmez votre identité si demandé.",
+        "Sélectionnez [[Accorder l’accès]]."
+      ]
+    },
+    {
+      "title": "Quitter sans enregistrer",
+      "steps": [
+        "Sélectionnez [[Annuler]].",
+        "Si demandé, sélectionnez [[Ignorer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un autre responsable autorisé doit approuver votre propre accès.",
+    "L’autorisation couvre les résultats antérieurs et les analyses protégées par la suite. Chaque action exige toujours le rôle prévu.",
+    "La suspension, la désactivation ou la perte d’un rôle admissible détenu lors de l’approbation met fin à l’accès. Accordez-le à nouveau quand le compte redevient admissible."
+  ],
+  "sections": [
+    {
+      "title": "Masquage des résultats",
+      "items": [
+        {
+          "label": "Accès à l’échelle de l’étude",
+          "description": "Le formulaire indique le code d’étude, l’identifiant et le nom s’il est renseigné, ainsi que les rôles admissibles. Le compte doit être un autre compte personnel actif du laboratoire, avec une affectation active ou le rôle d’administrateur et un rôle admissible pour les résultats ou l’exportation."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. Indiquez le motif de la décision. Il reste dans Historique des décisions avec votre compte et l’heure. Écartez les données d’identification, les résultats et les affectations de traitement."
+        },
+        {
+          "label": "Accorder l’accès",
+          "description": "Enregistre une autorisation nominative dans une étude ouverte. Une autorisation en vigueur empêche les doublons. Il faut toujours le rôle prévu pour la saisie des résultats, la vérification indépendante ou l’accès aux fichiers d’instrument ou du promoteur, y compris les archives."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Vous devez avoir un compte personnel actif du laboratoire et la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et de la supervision du laboratoire doivent aussi être affectés à l’étude. Les administrateurs accèdent à l’étude par leur rôle. Si demandé, confirmez votre identité avec le mot de passe, le code d’authentification ou le code de récupération demandé.",
+        "Vous pouvez accorder l’accès avant de protéger le premier code. Un verrouillage préserve les autorisations en vigueur et empêche d’en créer de nouvelles. Une autorisation révoquée ou devenue sans effet reste dans l’historique."
+      ],
+      "items": [
+        {
+          "label": "Décision non enregistrée",
+          "description": "Une modification de la sélection, de l’accès ou de l’état de l’étude peut invalider la décision. En cas de refus, sélectionnez Vérifier les paramètres actuels et ouvrez de nouveau l’action. Le motif sans enregistrement peut rester visible. Corrigez les erreurs de champ si le formulaire reste disponible."
+        },
+        {
+          "label": "Annuler",
+          "description": "Annuler revient à Masquage des résultats sans enregistrer. Confirmez avec Ignorer les modifications si demandé."
+        },
+        {
+          "label": "Les modifications ont été enregistrées.",
+          "description": "Après enregistrement, la décision est consignée et la page Masquage des résultats s’ouvre. Les décisions antérieures restent dans l’historique."
+        }
+      ]
+    }
+  ]
+}

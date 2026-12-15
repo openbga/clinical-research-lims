@@ -1,0 +1,70 @@
+{
+  "title": "Enmascaramiento de resultados",
+  "purpose": "Elija los códigos de prueba locales que desea proteger y registre quién puede usar los resultados protegidos de este estudio.",
+  "summary": "Proteja resultados de pruebas y gestione accesos personales. Use esta página si es responsable del estudio o supervisor de laboratorio asignado, o administrador, y tiene el permiso de enmascaramiento.",
+  "tasks": [
+    {
+      "title": "Proteger una prueba",
+      "steps": [
+        "Compruebe que haya personal para registrar y revisar resultados de forma independiente, y gestionar los archivos para el patrocinador.",
+        "Busque el código local en [[Pruebas publicadas]] y seleccione [[Proteger prueba]]. Revise las consecuencias antes de guardar."
+      ]
+    },
+    {
+      "title": "Dar acceso a una persona",
+      "steps": [
+        "En [[Cuentas aptas]], compruebe la cuenta y sus roles. Seleccione [[Conceder acceso]] junto a ella.",
+        "Explique la decisión y confirme su identidad si se le solicita. Pida a otro responsable autorizado que le conceda su propio acceso."
+      ]
+    },
+    {
+      "title": "Retirar el acceso",
+      "steps": [
+        "Busque la cuenta en [[Decisiones de acceso]] y seleccione [[Revocar acceso]].",
+        "Compruebe la cuenta, explique el motivo y guarde. Consulte la decisión registrada en [[Historial de decisiones]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La protección es permanente y se aplica al mismo código local en todas las versiones del protocolo, aunque cambien las mayúsculas o minúsculas.",
+    "La autorización abarca todos los resultados protegidos del estudio, incluidos los anteriores y las pruebas que se protejan después. Cada acción sigue requiriendo su rol habitual.",
+    "Proteger una prueba restringe todos los archivos de instrumentos y del patrocinador del estudio, incluidos los archivados. Las descargas anteriores no se pueden recuperar.",
+    "La suspensión, la desactivación o la pérdida de un rol habilitante que tenía al aprobarse ponen fin a la autorización. Cuando la cuenta vuelva a reunir los requisitos, autorícela de nuevo.",
+    "Las autorizaciones vigentes se mantienen durante el bloqueo y pueden revocarse. Para proteger un código o conceder acceso, el estudio debe estar abierto."
+  ],
+  "sections": [
+    {
+      "title": "Estudio y acceso",
+      "paragraphs": [
+        "Compruebe el código del estudio. Abierto o Bloqueado indica el estado actual del cierre. Los recuentos incluyen todos los códigos protegidos y las autorizaciones vigentes, incluso las otorgadas antes de proteger la primera prueba. Cierre del estudio abre la lista de comprobación y el historial de bloqueo.",
+        "Las decisiones requieren una cuenta personal de personal activo, acceso vigente al estudio y el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y supervisores de laboratorio necesitan una asignación activa. Los administradores tienen acceso al estudio por su rol. El permiso puede proceder de la cuenta o de un grupo.",
+        "Antes de proteger una prueba recuerde autorizar al personal que necesitará acceso. El aviso No hay autorizaciones activas indica que nadie puede trabajar con los resultados protegidos ni abrir los archivos del estudio de instrumentos o del patrocinador. Estudio bloqueado indica que solo se puede revocar el acceso."
+      ]
+    },
+    {
+      "title": "Pruebas protegidas y Pruebas publicadas",
+      "paragraphs": [
+        "Pruebas protegidas muestra el Código de prueba, Fecha de protección y Protegida por, con el nombre o usuario de quien la registró. Conserva la escritura del código elegido. Si no hay pruebas protegidas, se aplican los permisos habituales para resultados y archivos.",
+        "Pruebas publicadas muestra una fila por cada Código de prueba local sin protección de cualquier versión publicada, incluidas las anteriores. En Acción, Proteger prueba abre la confirmación para ese código. Si la lista está vacía, publique una versión con un código sin protección antes de volver a intentarlo. La sección se oculta durante el bloqueo.",
+        "La protección abarca los valores y explicaciones de todas las revisiones del código elegido en el estudio. Las definiciones de pruebas, el trabajo con muestras y el estado siguen visibles con los permisos habituales. Evite incluir datos protegidos en notas ajenas al resultado. Gestione la asignación de tratamientos y la apertura del ciego fuera de la aplicación."
+      ]
+    },
+    {
+      "title": "Decisiones de acceso y Cuentas aptas",
+      "paragraphs": [
+        "Decisiones de acceso muestra la decisión más reciente de cada cuenta. Cuenta indica el usuario y el nombre si está disponible. También muestra cuándo se registró la decisión y quién la tomó.",
+        "Activo indica que la autorización sigue vigente. Revocado indica que la última decisión puso fin al acceso. Se requiere una nueva autorización indica que la última decisión concedió un acceso que ya no está vigente. Cuenta inactiva se muestra por separado. En Acción, puede usar Revocar acceso sobre la última autorización, aunque ya no esté vigente o la cuenta esté inactiva.",
+        "Cuentas aptas muestra otras cuentas personales de personal activo sin autorización vigente. Se requiere una asignación activa o el rol de Administrador y, al menos, uno de estos roles habilitantes: Analista, Revisor, Supervisor del laboratorio, Responsable de datos o Administrador. Se excluyen las cuentas compartidas de demostración y las del portal.",
+        "Roles requeridos para el acceso muestra los roles vigentes que cumplen los requisitos. Conceder acceso en Acción abre la revisión de esa cuenta. Una lista vacía indica que ninguna cuenta cumple las condiciones. La sección se oculta durante el bloqueo.",
+        "Añadir un rol sin retirar ninguno de los roles habilitantes anteriores conserva la autorización. Tras revocar el acceso, cambiar la asignación al equipo, desactivar la cuenta o retirar un rol habilitante que tenía al aprobarse, se requiere una nueva autorización. Volver a un estado de bloqueo anterior no restablece el acceso."
+      ]
+    },
+    {
+      "title": "Historial de decisiones y navegación",
+      "paragraphs": [
+        "Historial de decisiones conserva cada protección, autorización y revocación con su fecha, hora, autor, código o usuario destinatario y motivo. Las decisiones anteriores quedan archivadas. Si el historial está vacío, aún no se ha registrado ninguna decisión.",
+        "Use los enlaces a los encabezados para saltar entre secciones. Cada lista muestra diez registros por página y tiene sus propios controles de primera página, anterior, siguiente y última. Las pruebas se ordenan por código y las cuentas aptas por usuario. Las primeras páginas de decisiones y del historial contienen los registros más recientes. Cada página del historial los muestra en orden cronológico."
+      ]
+    }
+  ]
+}

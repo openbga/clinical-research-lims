@@ -25,7 +25,8 @@
   "good_to_know": [
     "Each study may have only one open draft.",
     "A version label cannot repeat an earlier label, even with different capitalization.",
-    "If the current version changed while the form was open, return to the study and review the new one."
+    "If the current version changed while the form was open, return to the study and review the new one.",
+    "Protection follows the local test code, even if capitalization changes. After publication, review genuinely new codes for separate protection."
   ],
   "sections": [
     {
@@ -72,6 +73,8 @@
     "studies/tests/test_result_formats.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py",
+    "studies/templates/studies/protocol_detail.html"
   ]
 }

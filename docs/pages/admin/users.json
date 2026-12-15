@@ -31,7 +31,7 @@
   "good_to_know": [
     "Accounts are never deleted. Deactivate an account instead, so its name stays on the records it touched.",
     "Roles shows each group name as stored, such as analyst. The admin group also does the work of every other role. A portal account shows Client portal and holds no role.",
-    "Capabilities names Can view patient information for an account that holds it, directly or through a group, and shows a dash otherwise. Neither Superuser status nor the admin role gives it.",
+    "Capabilities lists permissions the account holds directly or through a group. Can manage study result masking covers study decisions. Named grants to use protected results are managed in each study.",
     "A portal account (one with a client organization) cannot be staff or hold roles, and it stays a portal account for life."
   ],
   "sections": [
@@ -62,7 +62,7 @@
         },
         {
           "label": "Capabilities",
-          "description": "The capability names an active staff account holds through its own permissions or a group (Can view patient information), or a dash. A capability given directly whose last day has passed is left out: it gives nothing. Not sortable."
+          "description": "The effective capability names for the staff account, including Can view patient information and Can manage study result masking, or a dash. A capability can be held through the account’s own permissions or a group. A direct capability whose last day has passed is omitted unless the account also holds it through a group. The column does not support sorting."
         },
         {
           "label": "Client organization",
@@ -121,6 +121,7 @@
     "accounts/roles.py",
     "jobs/actor.py",
     "templates/admin/base_site.html",
-    "accounts/confirmation.py"
+    "accounts/confirmation.py",
+    "studies/masking.py"
   ]
 }

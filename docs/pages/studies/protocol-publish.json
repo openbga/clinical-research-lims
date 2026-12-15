@@ -25,7 +25,8 @@
   "good_to_know": [
     "Publication requires at least one visit and one expected container for every visit.",
     "Visits already scheduled keep their original requirements, including the result formats and any allowed codes.",
-    "A published version can only be revised by starting an amendment."
+    "A published version can only be revised by starting an amendment.",
+    "Existing protection follows its local test code into the new version. Check any different codes after publication if they should be protected."
   ],
   "sections": [
     {
@@ -41,7 +42,7 @@
         },
         {
           "label": "Publish protocol",
-          "description": "Checks each requirement’s result format and any unit or code list, records who published it and when, then freezes the schedule. An active linked site is needed for registration."
+          "description": "Checks each requirement’s result format and any unit or code list, records who published it and when, then freezes the schedule. An active linked site is needed for registration. When publishing an amendment, the confirmation reminds you that protection follows each local test code, even if its letter case changes. Review new codes for separate protection after publication."
         },
         {
           "label": "Existing participants",
@@ -76,6 +77,8 @@
     "studies/tests/test_result_formats.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py",
+    "studies/templates/studies/protocol_detail.html"
   ]
 }

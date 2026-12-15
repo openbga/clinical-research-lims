@@ -22,7 +22,8 @@
       "title": "Vérifier les accès",
       "steps": [
         "Dans [[Centres investigateurs]], repérez les centres suspendus ou inactifs.",
-        "Vérifiez l’[[Équipe de l’étude]] avant de sélectionner [[Ajouter un membre à l’équipe]] ou de modifier une affectation."
+        "Vérifiez l’[[Équipe de l’étude]] avant de sélectionner [[Ajouter un membre à l’équipe]] ou de modifier une affectation.",
+        "Si vous gérez le masquage, ouvrez [[Masquage des résultats]] pour vérifier les codes protégés et les autorisations nominatives."
       ]
     },
     {
@@ -49,11 +50,15 @@
         },
         {
           "label": "Transferts de l’étude",
-          "description": "Ouvre l’espace de transfert au promoteur de cette étude. Accessible aux responsables des données et de la supervision affectés à l’étude ainsi qu’aux administrateurs."
+          "description": "Ouvre l’espace de transfert au promoteur de cette étude. Accessible aux responsables des données et de la supervision affectés à l’étude ainsi qu’aux administrateurs. Si l’étude comprend des analyses protégées, ce lien exige aussi une autorisation nominative en vigueur pour l’étude."
         },
         {
           "label": "Clôture de l’étude",
           "description": "Les responsables de l’étude et de la supervision du laboratoire qui y sont affectés peuvent vérifier le travail en attente, enregistrer un verrouillage et consulter l’historique des décisions. Un responsable de la supervision affecté peut rouvrir une étude verrouillée pour une correction approuvée. Les administrateurs peuvent verrouiller et rouvrir l’étude."
+        },
+        {
+          "label": "Masquage des résultats",
+          "description": "Consultez les protections et les décisions d’accès de l’étude. Toute personne qui utilise ces paramètres doit avoir la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et de la supervision du laboratoire doivent être affectés à l’étude. Les administrateurs y accèdent par leur rôle."
         },
         {
           "label": "Versions du protocole",
@@ -82,7 +87,7 @@
         },
         {
           "label": "Équipe de l’étude",
-          "description": "Une affectation active est nécessaire en plus d’un rôle au laboratoire. Les administrateurs ont accès par leur rôle. Adressez-vous à un autre responsable pour modifier votre propre affectation."
+          "description": "Une affectation active est nécessaire en plus d’un rôle au laboratoire. Les administrateurs ont accès par leur rôle. Adressez-vous à un autre responsable pour modifier votre propre affectation. Une affectation donne accès à l’étude. L’accès aux résultats protégés exige aussi une autorisation nominative et le rôle habituel pour les résultats ou l’exportation."
         },
         {
           "label": "Suspendre et Rétablir",

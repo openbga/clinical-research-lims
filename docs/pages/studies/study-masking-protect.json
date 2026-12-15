@@ -1,0 +1,84 @@
+{
+  "id": "studies-study-masking-protect",
+  "routes": [
+    "study-masking-protect"
+  ],
+  "title": "Protect test",
+  "purpose": "Record permanent protection for one published local test code.",
+  "summary": "Protect the selected local code in this study. Every result for that code, past or future, will require a named grant.",
+  "tasks": [
+    {
+      "title": "Confirm permanent protection",
+      "steps": [
+        "Check the study and local test code.",
+        "Enter a [[Reason]] for permanently protecting this test.",
+        "If asked, confirm it is you.",
+        "Select [[Protect test]]."
+      ]
+    },
+    {
+      "title": "Leave without saving",
+      "steps": [
+        "Select [[Cancel]].",
+        "If prompted, select [[Discard changes]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The same code is protected in every protocol version, even with different capitalization.",
+    "The first protection limits access to every instrument and sponsor file for the study. Check that the right people have grants.",
+    "Protection has no undo action. Earlier downloads remain outside the application’s control."
+  ],
+  "sections": [
+    {
+      "title": "Result masking",
+      "items": [
+        {
+          "label": "Permanent protection",
+          "description": "The study code and published test code are fixed on this form. Works on a previously unprotected code from any published version. All existing and future revisions of this code are protected, including different letter cases. A genuinely different code needs its own protection."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Enter a reason for the decision. It stays in Decision history with your account and the time. Leave out identifying details, results and treatment assignments."
+        },
+        {
+          "label": "Protect test",
+          "description": "Saves permanent protection in an open study. The same grant covers this code and any other protected codes in the study. The grant and appropriate action role are required for all study instrument and sponsor files, even archives and files without this code. Test names and work status remain visible within ordinary access."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "You need an active personal staff account and Can manage study result masking. Study managers and laboratory supervisors also need an active study assignment. Administrators have study access through their role. If asked, complete Confirm it is you with the requested password, authenticator code or recovery code.",
+        "A lock stops the save. After the study reopens, review the current protection and grants before making a new decision."
+      ],
+      "items": [
+        {
+          "label": "Decision not saved",
+          "description": "A change to the selection, access or study state can invalidate this decision. If refused, select Review current settings and open the action again. Your unsaved reason can appear for reference. Correct field errors on the form if it remains available."
+        },
+        {
+          "label": "Cancel",
+          "description": "Cancel returns to Result masking without saving. Confirm Discard changes if asked."
+        },
+        {
+          "label": "Changes saved.",
+          "description": "A successful save returns to Result masking and records the decision. Earlier decisions stay on file."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/masking_views.py",
+    "studies/masking.py",
+    "studies/templates/studies/masking_form.html",
+    "studies/forms.py",
+    "studies/permissions.py",
+    "studies/tests/test_masking.py",
+    "accounts/confirmation.py",
+    "templates/includes/form_actions.html",
+    "templates/includes/form_sections.html"
+  ]
+}
