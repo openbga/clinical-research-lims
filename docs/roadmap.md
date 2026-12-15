@@ -13,6 +13,7 @@ The first release follows a coded participant's visit from the study schedule to
 - **Sponsor reconciliation.** Compare an incoming acknowledgement CSV with releases in the delivered batch. Follow up on missing, duplicate, unknown and rejected rows and record a review of the findings separately from the batch response.
 - **Study closeout.** Review unresolved visits, specimen discrepancies, results and sponsor transfers before locking a study. Record an approved reopening for corrections and check the study again before relocking. See the [closeout workflow](workflows.md#close-a-study).
 - **Laboratory operations.** Manage accounts and client organizations, keep an attributed history and open page-specific help. Try the workflow with synthetic data in a daily-reset demo.
+- **Multiple languages.** Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site portal. See [interface languages](../README.md#interface-languages).
 
 ## Next
 
@@ -20,7 +21,6 @@ The project has yet to select its next priority.
 
 ## Later
 
-- **Multiple languages.** Translate the staff workspace and site portal while keeping study codes and sponsor column names stable.
 - **Instrument and EDC connections.** Work with a laboratory and a sponsor to define an exchange, handle rejected records and verify retries end to end.
 - **Study-specific masking.** Define separately authorized views for a study that requires different access to particular tests or values. Today access is controlled by role, study assignment and site scope. Keep treatment allocations outside the system.
 

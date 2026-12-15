@@ -46,15 +46,17 @@ uv run python tools/catalogs.py --check
 ```
 
 Use `.` in place of `clients` to build only the shared catalog or omit it to build all catalogs.
-Include the edited `.po` files and the resulting `.mo` files together. The release check verifies
-their messages and formats.
+Include the edited `.po` files and the resulting `.mo` files together. Run
+`uv run pytest tests/test_translation_catalogs.py` to check that Django loads the compiled
+translations correctly when it combines catalogs.
 
 Translate operator help from `docs/pages/<app>/<page>.json` into `docs/pages-es/`, `docs/pages-de/`
 and `docs/pages-fr/` at the same relative path. Omit `id`, `routes`, `match` and `sources` from
 translations. The English file owns this metadata. Preserve the remaining keys, list lengths
 and each `[[label]]` marker, using the exact translated label. Check with
 `uv run pytest tests/test_page_docs.py`. A missing or incomplete translation falls back to the
-English guide.
+English guide. When an interface label changes, update every guide that uses the label and
+check the page and its help in each affected language.
 
 ### Release notes
 
@@ -76,6 +78,13 @@ Use `added`, `changed`, `fixed`, `removed`, `deprecated` or `security` for the t
 Use `high` for new workflows, security fixes or required operator action, `medium` for a
 noticeable improvement and `low` for small fixes. Run `uv run python manage.py changelog` and
 include the generated file with your entry.
+
+For the staff **What's new** page, add or update the exact English title, summary and any
+technical notes as `release note` context entries in `core/locale/<language>/LC_MESSAGES/django.po`
+for `es`, `de` and `fr`. Add or update any new area label with the `release note label` context.
+These entries come from `changelog.d/` at runtime, so keep them active when rerunning message
+extraction. Rebuild them with `uv run python tools/catalogs.py core` and check the entry on
+**What's new** in each language. The generated `CHANGELOG.md` stays in English.
 
 ## Verify your change
 

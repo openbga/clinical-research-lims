@@ -29,6 +29,20 @@ this system. The [scope](docs/product.md) explains the limits, including kit man
 direct electronic data capture (EDC) connections. Evaluate the
 [safeguards](docs/safeguards.md) and validate the intended use before relying on it for a study.
 
+## Interface languages
+
+Use the language menu at sign-in or in the top bar of the staff workspace or site portal.
+Choose **English**, **Español**, **Deutsch** or **Français**. A cookie remembers your choice
+in that browser for up to a year, including across sign-ins. With no saved choice, the
+application uses a supported language from the browser's preferences or defaults to English.
+Any message or page guide without a translation appears in English. If you have unsaved
+entries, the form stays open and the next page uses the new language.
+
+Use `YYYY-MM-DD` for dates and a decimal point for values such as `6.250` in every language.
+Times use the laboratory's time zone. Study codes, barcodes and other stored values keep
+their original text. Sponsor CSV headings and codes follow the study's mapping, and a
+prepared file downloads with identical bytes in every language.
+
 ## Hosted demo
 
 Choose a **Demo account** on the [sign-in page](https://openbga-clinical-research-lims.onrender.com/)
