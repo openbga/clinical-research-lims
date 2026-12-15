@@ -854,3 +854,162 @@ msgstr "Ein maskierter Test blockiert die gesamte Vorschau. Nehmen Sie nur Tests
 #: results/instrument_views.py:65
 msgid "Ask a study manager to check your study assignment and access to protected results."
 msgstr "Bitten Sie die Studienleitung, Ihre Studienzuweisung und Ihren Zugriff auf die geschützten Ergebnisse zu prüfen."
+
+#: results/forms.py:136
+msgid "Explain this decision. Leave out identifying details and treatment assignments."
+msgstr ""
+"Begründen Sie diese Entscheidung. Lassen Sie identifizierende Angaben und "
+"Behandlungszuordnungen weg."
+
+#: results/models.py:27
+msgctxt "test request"
+msgid "Close without result"
+msgstr "Ohne Ergebnis schließen"
+
+#: results/models.py:28
+msgctxt "test request"
+msgid "Reopen request"
+msgstr "Auftrag wieder öffnen"
+
+#: results/selectors.py:32 results/templates/results/detail.html:72
+msgid "Closed without result"
+msgstr "Ohne Ergebnis geschlossen"
+
+#: results/services.py:56
+msgid "This result changed. Open the test request again and check its status."
+msgstr ""
+"Dieses Ergebnis wurde geändert. Öffnen Sie den Testauftrag erneut und prüfen Sie seinen "
+"Status."
+
+#: results/services.py:116
+msgid "Choose a test request action."
+msgstr "Wählen Sie eine Aktion für den Testauftrag aus."
+
+#: results/services.py:188 results/services.py:200
+msgid "Choose one test request."
+msgstr "Wählen Sie genau einen Testauftrag aus."
+
+#: results/services.py:242
+msgid "Check whether this test request is open or closed."
+msgstr "Prüfen Sie, ob dieser Testauftrag offen oder geschlossen ist."
+
+#: results/services.py:369
+#, python-format
+msgid "Line %(line)s repeats a barcode and test code already in this file."
+msgstr ""
+"Zeile %(line)s wiederholt eine Kombination aus Barcode und Testcode, die bereits in dieser "
+"Datei vorkommt."
+
+#: results/services.py:380
+#, python-format
+msgid "Line %(line)s has no specimen awaiting entry in this study. Check the barcode and test code."
+msgstr ""
+"Für Zeile %(line)s gibt es in dieser Studie keine Probe mit ausstehender Ergebniserfassung. "
+"Prüfen Sie den Barcode und den Testcode."
+
+#: results/services.py:493
+msgid "This test request has no result awaiting review."
+msgstr "Für diesen Testauftrag steht keine Ergebnisprüfung aus."
+
+#: results/services.py:516
+msgid "Choose whether to close or reopen this request."
+msgstr "Wählen Sie, ob Sie diesen Auftrag schließen oder wieder öffnen möchten."
+
+#: results/services.py:523
+msgid "A test with a previous release cannot be closed without a result."
+msgstr ""
+"Ein Testauftrag mit einem bereits freigegebenen Ergebnis kann nicht ohne Ergebnis "
+"geschlossen werden."
+
+#: results/templates/results/action.html:8
+msgid "Open test request"
+msgstr "Testauftrag öffnen"
+
+#: results/templates/results/action.html:10
+msgid "Submitted text"
+msgstr "Übermittelter Text"
+
+#: results/templates/results/action.html:45 results/templates/results/detail.html:37
+msgid "Closure reason"
+msgstr "Grund für den Abschluss"
+
+#: results/templates/results/action.html:48
+msgid "This test will have no result to transfer. Reopen the request to resume work."
+msgstr ""
+"Für diesen Test wird es kein Ergebnis zum Übertragen geben. Öffnen Sie den Auftrag wieder, "
+"um die Bearbeitung fortzusetzen."
+
+#: results/templates/results/action.html:50
+msgid ""
+"This test will return to its previous status. The closure and its reason will stay in the "
+"history."
+msgstr ""
+"Der Test kehrt zu seinem vorherigen Status zurück. Der Abschluss und seine Begründung "
+"bleiben im Verlauf erhalten."
+
+#: results/templates/results/detail.html:31
+msgid "Test request"
+msgstr "Testauftrag"
+
+#: results/templates/results/detail.html:39
+msgid "Last unreleased value"
+msgstr "Letzter nicht freigegebener Wert"
+
+#: results/templates/results/detail.html:72
+msgid "Request reopened"
+msgstr "Auftrag wieder geöffnet"
+
+#: results/templates/results/import.html:24 results/templates/results/import.html:77
+msgid "A barcode can appear once per published test."
+msgstr "Ein Barcode darf einmal pro veröffentlichtem Test vorkommen."
+
+#: results/templates/results/import.html:77
+#, python-format
+msgid ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> for tests awaiting entry. "
+"Match the barcode and test code exactly."
+msgstr ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> für Tests mit ausstehender "
+"Ergebniserfassung. Geben Sie Barcode und Testcode exakt an."
+
+#: results/templates/results/instrument_receipt.html:32
+msgid ""
+"A barcode can appear once per published test. Earlier checks could reject a repeated barcode "
+"even when the test codes differed."
+msgstr ""
+"Ein Barcode darf einmal pro veröffentlichtem Test vorkommen. Bei früheren Prüfungen konnte "
+"ein wiederholter Barcode auch bei unterschiedlichen Testcodes zur Ablehnung führen."
+
+#: results/templates/results/instrument_receipt.html:37
+msgid ""
+"This receipt shows the original quality decisions. Passed results need independent review. "
+"Open a test request to see later revisions."
+msgstr ""
+"Dieser Beleg zeigt die ursprünglichen Entscheidungen zur Qualitätskontrolle. Ergebnisse mit "
+"bestandener Qualitätskontrolle müssen unabhängig geprüft werden. Öffnen Sie einen "
+"Testauftrag, um spätere Revisionen einzusehen."
+
+#: results/templates/results/worklist.html:10
+msgid "test requests"
+msgstr "Testaufträge"
+
+#: results/templates/results/worklist.html:10
+msgid "No test requests yet"
+msgstr "Noch keine Testaufträge"
+
+#: results/templates/results/worklist.html:10
+msgid "Tests on accepted specimens appear here once any open discrepancies are resolved."
+msgstr ""
+"Tests für angenommene Proben erscheinen hier, sobald alle offenen Abweichungen geklärt sind."
+
+#: results/views.py:244
+msgid "Changes not saved"
+msgstr "Änderungen nicht gespeichert"
+
+#: results/views.py:292
+msgid "Request closed without result."
+msgstr "Der Auftrag wurde ohne Ergebnis geschlossen."
+
+#: results/views.py:294
+msgid "Request reopened."
+msgstr "Der Auftrag wurde wieder geöffnet."

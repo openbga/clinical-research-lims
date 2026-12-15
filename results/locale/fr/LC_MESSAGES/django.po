@@ -854,3 +854,161 @@ msgstr "Une analyse masquée bloque tout l’aperçu. Incluez uniquement les ana
 #: results/instrument_views.py:65
 msgid "Ask a study manager to check your study assignment and access to protected results."
 msgstr "Demandez à un responsable de l’étude de vérifier votre affectation et votre accès aux résultats protégés."
+
+#: results/forms.py:136
+msgid "Explain this decision. Leave out identifying details and treatment assignments."
+msgstr ""
+"Expliquez cette décision. Omettez les éléments identifiants et les attributions de "
+"traitement."
+
+#: results/models.py:27
+msgctxt "test request"
+msgid "Close without result"
+msgstr "Clore sans résultat"
+
+#: results/models.py:28
+msgctxt "test request"
+msgid "Reopen request"
+msgstr "Rouvrir la demande"
+
+#: results/selectors.py:32 results/templates/results/detail.html:72
+msgid "Closed without result"
+msgstr "Close sans résultat"
+
+#: results/services.py:56
+msgid "This result changed. Open the test request again and check its status."
+msgstr "Ce résultat a changé. Ouvrez de nouveau la demande d’analyse et vérifiez son statut."
+
+#: results/services.py:116
+msgid "Choose a test request action."
+msgstr "Choisissez une action pour la demande d’analyse."
+
+#: results/services.py:188 results/services.py:200
+msgid "Choose one test request."
+msgstr "Sélectionnez une seule demande d’analyse."
+
+#: results/services.py:242
+msgid "Check whether this test request is open or closed."
+msgstr "Vérifiez si cette demande d’analyse est ouverte ou close."
+
+#: results/services.py:369
+#, python-format
+msgid "Line %(line)s repeats a barcode and test code already in this file."
+msgstr ""
+"La ligne %(line)s reprend une combinaison de code-barres et de code d’analyse déjà présente "
+"dans ce fichier."
+
+#: results/services.py:380
+#, python-format
+msgid "Line %(line)s has no specimen awaiting entry in this study. Check the barcode and test code."
+msgstr ""
+"La ligne %(line)s ne correspond à aucun échantillon en attente de saisie dans cette étude. "
+"Vérifiez le code-barres et le code d’analyse."
+
+#: results/services.py:493
+msgid "This test request has no result awaiting review."
+msgstr "Aucun résultat de cette demande d’analyse n’est en attente de vérification."
+
+#: results/services.py:516
+msgid "Choose whether to close or reopen this request."
+msgstr "Choisissez de clore ou de rouvrir cette demande."
+
+#: results/services.py:523
+msgid "A test with a previous release cannot be closed without a result."
+msgstr ""
+"Une demande d’analyse dont un résultat a déjà été libéré ne peut pas être close sans "
+"résultat."
+
+#: results/templates/results/action.html:8
+msgid "Open test request"
+msgstr "Ouvrir la demande d’analyse"
+
+#: results/templates/results/action.html:10
+msgid "Submitted text"
+msgstr "Texte soumis"
+
+#: results/templates/results/action.html:45 results/templates/results/detail.html:37
+msgid "Closure reason"
+msgstr "Motif de clôture"
+
+#: results/templates/results/action.html:48
+msgid "This test will have no result to transfer. Reopen the request to resume work."
+msgstr ""
+"Cette analyse n’aura aucun résultat à transférer. Rouvrez la demande pour reprendre le "
+"travail."
+
+#: results/templates/results/action.html:50
+msgid ""
+"This test will return to its previous status. The closure and its reason will stay in the "
+"history."
+msgstr ""
+"Cette analyse retrouvera son statut précédent. La clôture et son motif resteront dans "
+"l’historique."
+
+#: results/templates/results/detail.html:31
+msgid "Test request"
+msgstr "Demande d’analyse"
+
+#: results/templates/results/detail.html:39
+msgid "Last unreleased value"
+msgstr "Dernière valeur non libérée"
+
+#: results/templates/results/detail.html:72
+msgid "Request reopened"
+msgstr "Demande rouverte"
+
+#: results/templates/results/import.html:24 results/templates/results/import.html:77
+msgid "A barcode can appear once per published test."
+msgstr "Un code-barres peut figurer une fois par analyse publiée."
+
+#: results/templates/results/import.html:77
+#, python-format
+msgid ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> for tests awaiting entry. "
+"Match the barcode and test code exactly."
+msgstr ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> pour les analyses en attente "
+"de saisie. Reproduisez exactement le code-barres et le code d’analyse."
+
+#: results/templates/results/instrument_receipt.html:32
+msgid ""
+"A barcode can appear once per published test. Earlier checks could reject a repeated barcode "
+"even when the test codes differed."
+msgstr ""
+"Un code-barres peut figurer une fois par analyse publiée. Les vérifications antérieures "
+"pouvaient rejeter un code-barres répété même si les codes d’analyse différaient."
+
+#: results/templates/results/instrument_receipt.html:37
+msgid ""
+"This receipt shows the original quality decisions. Passed results need independent review. "
+"Open a test request to see later revisions."
+msgstr ""
+"Ce reçu présente les décisions initiales du contrôle qualité. Les résultats conformes "
+"nécessitent une vérification indépendante. Ouvrez une demande d’analyse pour consulter les "
+"révisions ultérieures."
+
+#: results/templates/results/worklist.html:10
+msgid "test requests"
+msgstr "demandes d’analyse"
+
+#: results/templates/results/worklist.html:10
+msgid "No test requests yet"
+msgstr "Aucune demande d’analyse pour le moment"
+
+#: results/templates/results/worklist.html:10
+msgid "Tests on accepted specimens appear here once any open discrepancies are resolved."
+msgstr ""
+"Les analyses des échantillons acceptés apparaissent ici une fois tous les écarts ouverts "
+"résolus."
+
+#: results/views.py:244
+msgid "Changes not saved"
+msgstr "Modifications non enregistrées"
+
+#: results/views.py:292
+msgid "Request closed without result."
+msgstr "La demande a été close sans résultat."
+
+#: results/views.py:294
+msgid "Request reopened."
+msgstr "La demande a été rouverte."

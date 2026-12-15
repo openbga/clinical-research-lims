@@ -1893,3 +1893,171 @@ msgid "%(count)s active grant"
 msgid_plural "%(count)s active grants"
 msgstr[0] "%(count)s autorización activa"
 msgstr[1] "%(count)s autorizaciones activas"
+
+#: studies/actions.py:260 studies/templates/studies/protocol_detail.html:78
+msgid "Add test"
+msgstr "Añadir prueba"
+
+#: studies/actions.py:262 studies/templates/studies/protocol_detail.html:81
+#: studies/templates/studies/protocol_detail.html:86
+#: studies/templates/studies/protocol_detail.html:88
+msgid "Move test"
+msgstr "Mover prueba"
+
+#: studies/actions.py:323 studies/views.py:57
+#, python-format
+msgid "Container %(code)s"
+msgstr "Recipiente %(code)s"
+
+#: studies/closeout_views.py:61
+msgid "Analysts enter the first result for each requested test."
+msgstr "Los analistas registran el primer resultado de cada prueba solicitada."
+
+#: studies/forms.py:252
+msgid "A new requirement starts a separate container, even for the same type."
+msgstr "Cada requisito nuevo crea un recipiente separado, aunque sea del mismo tipo."
+
+#: studies/forms.py:256
+msgid ""
+"Use a unique code for each test at this time point. Sponsor mappings apply across versions. "
+"Use a new local code if the sponsor code must differ."
+msgstr ""
+"Use un código único para cada prueba en este punto temporal. Las correspondencias con "
+"los códigos del patrocinador se aplican a todas las versiones. Use un código local nuevo si "
+"el código del patrocinador debe ser distinto."
+
+#: studies/forms.py:274
+#, python-format
+msgid ""
+"This test shares a container with %(code)s. Edit that first test to change the specimen "
+"type."
+msgstr ""
+"Esta prueba comparte recipiente con %(code)s. Edite esa primera prueba para cambiar el tipo "
+"de muestra."
+
+#: studies/forms.py:279
+msgid "Changing the specimen type updates every test on this container."
+msgstr "Al cambiar el tipo de muestra, se actualizan todas las pruebas de este recipiente."
+
+#: studies/forms.py:311
+msgid "Destination container"
+msgstr "Recipiente de destino"
+
+#: studies/forms.py:314
+msgid ""
+"The first test code identifies each container. Only other containers of the same type in "
+"this visit are listed."
+msgstr ""
+"El código de la primera prueba identifica cada recipiente. Solo se muestran otros "
+"recipientes del mismo tipo en esta visita."
+
+#: studies/forms.py:319
+msgid "This destination is unavailable. Reload the draft and choose again."
+msgstr "Este destino no está disponible. Vuelva a cargar el borrador y elija de nuevo."
+
+#: studies/forms.py:328
+msgid "Separate container"
+msgstr "Recipiente separado"
+
+#: studies/forms.py:334
+msgid "Choose a container"
+msgstr "Seleccionar un recipiente"
+
+#: studies/models.py:350
+msgid "Choose a container of the same specimen type in this planned visit."
+msgstr "Seleccione un recipiente con el mismo tipo de muestra en esta visita planificada."
+
+#: studies/protocols.py:215
+msgid "Use Move test to change the container."
+msgstr "Use «Mover prueba» para cambiar el recipiente."
+
+#: studies/protocols.py:221
+msgid "Add a test to the first test on the container."
+msgstr "Añada la prueba desde la primera prueba del recipiente."
+
+#: studies/protocols.py:233
+msgid "Edit the specimen type on the container’s first test."
+msgstr "Edite el tipo de muestra en la primera prueba del recipiente."
+
+#: studies/protocols.py:236
+msgid "Enter a specimen type."
+msgstr "Introduzca un tipo de muestra."
+
+#: studies/protocols.py:238
+msgid "Enter a test code."
+msgstr "Introduzca un código de prueba."
+
+#: studies/protocols.py:258 studies/templates/studies/protocol_detail.html:83
+msgid "Move or remove the additional tests before moving or removing the first test."
+msgstr "Mueva o quite las pruebas adicionales antes de mover o quitar la primera prueba."
+
+#: studies/protocols.py:290
+msgid "This test already has its own container."
+msgstr "Esta prueba ya tiene su propio recipiente."
+
+#: studies/protocols.py:296
+msgid "Choose another container of the same type in this visit."
+msgstr "Seleccione otro recipiente del mismo tipo en esta visita."
+
+#: studies/templates/studies/_closeout_summary.html:5
+#: studies/templates/studies/closeout.html:12
+#, python-format
+msgid "%(count)s request closed without a result"
+msgid_plural "%(count)s requests closed without a result"
+msgstr[0] "%(count)s solicitud cerrada sin resultado"
+msgstr[1] "%(count)s solicitudes cerradas sin resultado"
+
+#: studies/templates/studies/closeout.html:53
+msgid ""
+"Checks can overlap. Each visit counts once. Each eligible test request needs sponsor "
+"acceptance of its current release or an independent reviewer’s decision to close it without "
+"a result. Each delivered file needs a final response."
+msgstr ""
+"Las comprobaciones pueden coincidir. Cada visita se cuenta una vez. Para cada solicitud de "
+"prueba apta, el patrocinador debe aceptar el resultado liberado vigente o un revisor "
+"independiente debe decidir cerrarla sin resultado. Cada archivo entregado requiere una "
+"respuesta definitiva."
+
+#: studies/templates/studies/protocol_detail.html:67
+#: studies/templates/studies/visit_detail.html:40
+msgid "Container"
+msgstr "Recipiente"
+
+#: studies/templates/studies/protocol_detail.html:67
+#: studies/templates/studies/protocol_detail.html:75
+msgid "Actions"
+msgstr "Acciones"
+
+#: studies/templates/studies/protocol_detail.html:75
+#, python-format
+msgid " for %(code)s in %(plan)s"
+msgstr " para %(code)s en %(plan)s"
+
+#: studies/templates/studies/protocol_detail.html:89
+msgid "There is no other container of this type in this visit."
+msgstr "No hay otro recipiente de este tipo en esta visita."
+
+#: studies/templates/studies/protocol_detail.html:100
+#, python-format
+msgid "%(count)s expected container"
+msgid_plural "%(count)s expected containers"
+msgstr[0] "%(count)s recipiente previsto"
+msgstr[1] "%(count)s recipientes previstos"
+
+#: studies/templates/studies/protocol_detail.html:101
+msgid "The first test code identifies the container. Tests on the same container share one barcode."
+msgstr ""
+"El código de la primera prueba identifica el recipiente. Las pruebas de un mismo recipiente "
+"comparten un código de barras."
+
+#: studies/templates/studies/visit_detail.html:40
+msgid "Requested tests and result formats"
+msgstr "Pruebas solicitadas y formatos de resultado"
+
+#: studies/templatetags/study_history.py:30
+msgid "Test added to container"
+msgstr "Se añadió la prueba al recipiente"
+
+#: studies/templatetags/study_history.py:31
+msgid "Test moved"
+msgstr "Se movió la prueba"

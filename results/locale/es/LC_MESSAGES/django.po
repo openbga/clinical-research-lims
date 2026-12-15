@@ -854,3 +854,156 @@ msgstr "Una prueba enmascarada bloquea toda la vista previa. Incluya solo las pr
 #: results/instrument_views.py:65
 msgid "Ask a study manager to check your study assignment and access to protected results."
 msgstr "Pida a un responsable del estudio que compruebe su asignación al estudio y su acceso a los resultados protegidos."
+
+#: results/forms.py:136
+msgid "Explain this decision. Leave out identifying details and treatment assignments."
+msgstr "Explique esta decisión. Omita los datos identificativos y las asignaciones de tratamiento."
+
+#: results/models.py:27
+msgctxt "test request"
+msgid "Close without result"
+msgstr "Cerrar sin resultado"
+
+#: results/models.py:28
+msgctxt "test request"
+msgid "Reopen request"
+msgstr "Reabrir solicitud"
+
+#: results/selectors.py:32 results/templates/results/detail.html:72
+msgid "Closed without result"
+msgstr "Cerrada sin resultado"
+
+#: results/services.py:56
+msgid "This result changed. Open the test request again and check its status."
+msgstr "Este resultado ha cambiado. Abra de nuevo la solicitud de prueba y compruebe su estado."
+
+#: results/services.py:116
+msgid "Choose a test request action."
+msgstr "Seleccione una acción para la solicitud de prueba."
+
+#: results/services.py:188 results/services.py:200
+msgid "Choose one test request."
+msgstr "Seleccione una sola solicitud de prueba."
+
+#: results/services.py:242
+msgid "Check whether this test request is open or closed."
+msgstr "Compruebe si esta solicitud de prueba está abierta o cerrada."
+
+#: results/services.py:369
+#, python-format
+msgid "Line %(line)s repeats a barcode and test code already in this file."
+msgstr ""
+"La línea %(line)s repite un par de código de barras y código de prueba que ya figura en este "
+"archivo."
+
+#: results/services.py:380
+#, python-format
+msgid "Line %(line)s has no specimen awaiting entry in this study. Check the barcode and test code."
+msgstr ""
+"La línea %(line)s no corresponde a ninguna muestra pendiente de registro en este estudio. "
+"Compruebe el código de barras y el código de prueba."
+
+#: results/services.py:493
+msgid "This test request has no result awaiting review."
+msgstr "Esta solicitud de prueba no tiene ningún resultado pendiente de revisión."
+
+#: results/services.py:516
+msgid "Choose whether to close or reopen this request."
+msgstr "Elija si desea cerrar o reabrir esta solicitud."
+
+#: results/services.py:523
+msgid "A test with a previous release cannot be closed without a result."
+msgstr "No se puede cerrar sin resultado una solicitud de prueba que ya tuvo un resultado liberado."
+
+#: results/templates/results/action.html:8
+msgid "Open test request"
+msgstr "Abrir solicitud de prueba"
+
+#: results/templates/results/action.html:10
+msgid "Submitted text"
+msgstr "Texto enviado"
+
+#: results/templates/results/action.html:45 results/templates/results/detail.html:37
+msgid "Closure reason"
+msgstr "Motivo del cierre"
+
+#: results/templates/results/action.html:48
+msgid "This test will have no result to transfer. Reopen the request to resume work."
+msgstr ""
+"Esta prueba no tendrá ningún resultado para transferir. Reabra la solicitud para reanudar el "
+"trabajo."
+
+#: results/templates/results/action.html:50
+msgid ""
+"This test will return to its previous status. The closure and its reason will stay in the "
+"history."
+msgstr "Esta prueba volverá a su estado anterior. El cierre y su motivo quedarán en el historial."
+
+#: results/templates/results/detail.html:31
+msgid "Test request"
+msgstr "Solicitud de prueba"
+
+#: results/templates/results/detail.html:39
+msgid "Last unreleased value"
+msgstr "Último valor sin liberar"
+
+#: results/templates/results/detail.html:72
+msgid "Request reopened"
+msgstr "Solicitud reabierta"
+
+#: results/templates/results/import.html:24 results/templates/results/import.html:77
+msgid "A barcode can appear once per published test."
+msgstr "Un código de barras puede aparecer una vez por cada prueba publicada."
+
+#: results/templates/results/import.html:77
+#, python-format
+msgid ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> for tests awaiting entry. "
+"Match the barcode and test code exactly."
+msgstr ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> para las pruebas pendientes de "
+"registro. Introduzca exactamente el código de barras y el código de prueba."
+
+#: results/templates/results/instrument_receipt.html:32
+msgid ""
+"A barcode can appear once per published test. Earlier checks could reject a repeated barcode "
+"even when the test codes differed."
+msgstr ""
+"Un código de barras puede aparecer una vez por cada prueba publicada. En comprobaciones "
+"anteriores, un código de barras repetido podía causar un rechazo aunque los códigos de "
+"prueba fueran distintos."
+
+#: results/templates/results/instrument_receipt.html:37
+msgid ""
+"This receipt shows the original quality decisions. Passed results need independent review. "
+"Open a test request to see later revisions."
+msgstr ""
+"Este recibo muestra las decisiones originales del control de calidad. Los resultados que "
+"superaron el control requieren una revisión independiente. Abra una solicitud de prueba para "
+"consultar las revisiones posteriores."
+
+#: results/templates/results/worklist.html:10
+msgid "test requests"
+msgstr "solicitudes de prueba"
+
+#: results/templates/results/worklist.html:10
+msgid "No test requests yet"
+msgstr "Aún no hay solicitudes de prueba"
+
+#: results/templates/results/worklist.html:10
+msgid "Tests on accepted specimens appear here once any open discrepancies are resolved."
+msgstr ""
+"Las pruebas de las muestras aceptadas aparecen aquí cuando se han resuelto todas las "
+"discrepancias abiertas."
+
+#: results/views.py:244
+msgid "Changes not saved"
+msgstr "Cambios sin guardar"
+
+#: results/views.py:292
+msgid "Request closed without result."
+msgstr "Se cerró la solicitud sin resultado."
+
+#: results/views.py:294
+msgid "Request reopened."
+msgstr "Se reabrió la solicitud."

@@ -3130,3 +3130,49 @@ msgstr ""
 "instances de l’application avant d’activer le masquage des résultats. Dès qu’une analyse "
 "est protégée, gardez l’application hors service pendant la reprise jusqu’à ce que toutes "
 "les instances en cours d’exécution appliquent le masquage. Conservez l’historique des décisions."
+
+#: core/views.py:70
+#, python-format
+msgid "%(count)s test request"
+msgid_plural "%(count)s test requests"
+msgstr[0] "%(count)s demande d’analyse"
+msgstr[1] "%(count)s demandes d’analyse"
+
+#: core/views.py:139
+msgid "Enter a result for each requested test."
+msgstr "Saisissez un résultat pour chaque analyse demandée."
+
+#: changelog.d/2026-12-15-multi-test-containers.md
+msgctxt "release note"
+msgid "Track multiple tests on one container"
+msgstr "Suivre plusieurs analyses sur un contenant"
+
+#: changelog.d/2026-12-15-multi-test-containers.md
+msgctxt "release note"
+msgid ""
+"Group tests on one expected container and decide each request independently. Each container "
+"keeps one barcode and custody history."
+msgstr ""
+"Regroupez les analyses sur un même contenant attendu et prenez une décision indépendante "
+"pour chaque demande. Chaque contenant conserve un seul code-barres et un historique de "
+"traçabilité unique."
+
+#: changelog.d/2026-12-15-multi-test-containers.md
+msgctxt "release note"
+msgid ""
+"Back up and rehearse the studies and results migrations on an isolated copy. Apply them in a "
+"maintenance window and replace all older processes before using grouping or request "
+"decisions. Recheck every pending CSV and INS1 preview and open a fresh closeout checklist. "
+"Saved files and receipts are retained. Agree with sponsors on repeated barcodes, per-test "
+"corrections and separate absence reporting. Once grouping or request decisions are in use, "
+"recover on a version that supports them."
+msgstr ""
+"Effectuez une sauvegarde et répétez les migrations des études et des résultats sur une copie "
+"isolée. Lancez les migrations pendant une fenêtre de maintenance et remplacez tous les "
+"processus des anciennes versions avant de regrouper des analyses ou de prendre des décisions "
+"sur les demandes. Vérifiez de nouveau tous les aperçus CSV et INS1 en attente et ouvrez une "
+"nouvelle liste de contrôle de clôture d’étude. Les fichiers et reçus enregistrés sont "
+"conservés. Convenez avec les promoteurs de la gestion des codes-barres répétés, des "
+"corrections par analyse et du signalement distinct des absences de résultats. Dès que vous "
+"utilisez le regroupement ou consignez des décisions sur les demandes, utilisez une version "
+"compatible pour toute restauration."

@@ -3105,3 +3105,49 @@ msgstr ""
 "ist, lassen Sie die Anwendung bei einer Wiederherstellung erst wieder Anfragen annehmen, "
 "wenn alle laufenden Instanzen die Ergebnismaskierung durchsetzen. Bewahren Sie den "
 "Entscheidungsverlauf auf."
+
+#: core/views.py:70
+#, python-format
+msgid "%(count)s test request"
+msgid_plural "%(count)s test requests"
+msgstr[0] "%(count)s Testauftrag"
+msgstr[1] "%(count)s Testaufträge"
+
+#: core/views.py:139
+msgid "Enter a result for each requested test."
+msgstr "Erfassen Sie für jeden angeforderten Test ein Ergebnis."
+
+#: changelog.d/2026-12-15-multi-test-containers.md
+msgctxt "release note"
+msgid "Track multiple tests on one container"
+msgstr "Mehrere Tests pro Behälter verfolgen"
+
+#: changelog.d/2026-12-15-multi-test-containers.md
+msgctxt "release note"
+msgid ""
+"Group tests on one expected container and decide each request independently. Each container "
+"keeps one barcode and custody history."
+msgstr ""
+"Gruppieren Sie Tests auf einem erwarteten Behälter und entscheiden Sie über jeden Auftrag "
+"unabhängig. Jeder Behälter behält einen eigenen Barcode und einen gemeinsamen "
+"Verwahrungsverlauf."
+
+#: changelog.d/2026-12-15-multi-test-containers.md
+msgctxt "release note"
+msgid ""
+"Back up and rehearse the studies and results migrations on an isolated copy. Apply them in a "
+"maintenance window and replace all older processes before using grouping or request "
+"decisions. Recheck every pending CSV and INS1 preview and open a fresh closeout checklist. "
+"Saved files and receipts are retained. Agree with sponsors on repeated barcodes, per-test "
+"corrections and separate absence reporting. Once grouping or request decisions are in use, "
+"recover on a version that supports them."
+msgstr ""
+"Erstellen Sie eine Sicherung und erproben Sie die Migrationen für Studien und Ergebnisse auf "
+"einer isolierten Kopie. Führen Sie die Migrationen in einem Wartungsfenster durch und "
+"ersetzen Sie alle Prozesse älterer Versionen, bevor Sie Tests gruppieren oder über Aufträge "
+"entscheiden. Prüfen Sie alle ausstehenden CSV- und INS1-Vorschauen erneut und öffnen Sie "
+"eine neue Checkliste für den Studienabschluss. Gespeicherte Dateien und Belege bleiben "
+"erhalten. Stimmen Sie sich mit den Sponsoren über wiederholte Barcodes, Korrekturen je Test "
+"und die gesonderte Meldung fehlender Ergebnisse ab. Sobald Sie Tests gruppieren oder "
+"Entscheidungen über Aufträge erfassen, verwenden Sie für die Wiederherstellung eine Version, "
+"die diese Funktionen unterstützt."
