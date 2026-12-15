@@ -81,7 +81,7 @@
         },
         {
           "label": "Versand erfassen",
-          "description": "Öffnet die Versandmeldung, solange die Visite geplant ist und kein Manifest vorliegt. Bei einer versäumten oder abgesagten Visite muss das Labor den Planungsstatus wiederherstellen, bevor die Aktion erneut verfügbar ist."
+          "description": "Öffnet die Versandmeldung, wenn die Studie nicht gesperrt ist, die Visite geplant ist und noch kein Manifest vorliegt. Bei einer versäumten oder abgesagten Visite muss das Labor den Planungsstatus wiederherstellen, bevor die Aktion erneut verfügbar ist."
         },
         {
           "label": "Versandmanifest",
@@ -126,15 +126,15 @@
         },
         {
           "label": "Status",
-          "description": "„Antwort erforderlich“ gibt an, dass das Prüfzentrum antworten kann. Bei „Prüfzentrum hat geantwortet“ steht die Prüfung durch das Labor aus. „Gelöst“ zeigt, wann das Labor die Rückfrage mit oder ohne Antwort geschlossen hat."
+          "description": "„Antwort erforderlich“ kennzeichnet eine offene Rückfrage ohne Antwort des Prüfzentrums. Bei „Prüfzentrum hat geantwortet“ steht die Prüfung durch das Labor aus. „Gelöst“ zeigt, wann das Labor die Rückfrage mit oder ohne Antwort geschlossen hat."
         },
         {
           "label": "Antwort des Prüfzentrums",
-          "description": "Die erfasste Antwort mit Zeitpunkt. „Keine Antwort“ erscheint, wenn das Labor die Rückfrage ohne Antwort geschlossen hat oder wenn die Studie gesperrt ist und noch keine Antwort vorliegt."
+          "description": "Die erfasste Antwort mit Zeitpunkt. „Keine Antwort“ erscheint, wenn noch keine Antwort vorliegt und die Rückfrage geschlossen oder die Studie gesperrt ist."
         },
         {
           "label": "Rückfrage beantworten",
-          "description": "Senden Sie im Namen des Prüfzentrums eine Antwort zu dieser Rückfrage. Weitere Rückfragen zum selben Behälter können eigene Antworten erfordern. Die Aktion steht bei offener Studie für offene, unbeantwortete Rückfragen zur Verfügung. Laden Sie die Visite neu, falls jemand bereits geantwortet oder das Labor die Rückfrage geschlossen hat."
+          "description": "Senden Sie im Namen des Prüfzentrums eine Antwort zu dieser Rückfrage. Weitere Rückfragen zum selben Behälter können eigene Antworten erfordern. Die Aktion steht für offene, unbeantwortete Rückfragen zur Verfügung, solange die Studie nicht gesperrt ist. Laden Sie die Visite neu, falls jemand bereits geantwortet oder das Labor die Rückfrage geschlossen hat."
         }
       ]
     }

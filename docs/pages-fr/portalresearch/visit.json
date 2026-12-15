@@ -81,7 +81,7 @@
         },
         {
           "label": "Enregistrer l’expédition",
-          "description": "Ouvre la déclaration si la visite est planifiée et n’a pas de manifeste. Le laboratoire doit rétablir toute visite manquée ou annulée avant que l’action soit de nouveau disponible."
+          "description": "Ouvre la déclaration si l’étude est déverrouillée et que la visite est planifiée sans manifeste. Le laboratoire doit rétablir toute visite manquée ou annulée avant que l’action soit de nouveau disponible."
         },
         {
           "label": "Manifeste d’expédition",
@@ -126,15 +126,15 @@
         },
         {
           "label": "Statut",
-          "description": "Réponse requise signifie que le centre peut encore répondre. Le centre a répondu indique que la demande est en attente de vérification par le laboratoire. Résolu indique quand le laboratoire a clos la demande, avec ou sans réponse du centre."
+          "description": "Réponse requise indique qu’une demande ouverte attend une réponse du centre. Le centre a répondu indique que la demande est en attente de vérification par le laboratoire. Résolu indique quand le laboratoire a clos la demande, avec ou sans réponse du centre."
         },
         {
           "label": "Réponse du centre",
-          "description": "Réponse enregistrée et son heure, ou Sans réponse si le laboratoire a clos la demande sans réponse du centre."
+          "description": "La réponse enregistrée et son heure. Sans réponse s’affiche si aucune réponse n’a été donnée et que la demande est close ou l’étude verrouillée."
         },
         {
           "label": "Répondre à la demande",
-          "description": "Envoie une seule réponse au nom du centre pour la demande. Plusieurs demandes sur le même contenant peuvent nécessiter des réponses distinctes. Cette action est disponible uniquement pour les demandes ouvertes sans réponse. Rechargez la visite si quelqu’un a déjà répondu ou si le laboratoire a clos la demande."
+          "description": "Envoie une seule réponse au nom du centre pour la demande. Plusieurs demandes sur le même contenant peuvent nécessiter des réponses distinctes. Cette action est réservée aux demandes ouvertes sans réponse tant que l’étude est déverrouillée. Rechargez la visite si quelqu’un a déjà répondu ou si le laboratoire a clos la demande."
         }
       ]
     }

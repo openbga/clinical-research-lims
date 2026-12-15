@@ -85,7 +85,7 @@
         },
         {
           "label": "Record dispatch",
-          "description": "Open the declaration while the visit is scheduled and has no manifest. The laboratory must restore a missed or cancelled visit before the action becomes available again."
+          "description": "Open the declaration if the study is unlocked and the visit is scheduled with no manifest. The laboratory must restore a missed or cancelled visit before the action becomes available again."
         },
         {
           "label": "Dispatch manifest",
@@ -130,15 +130,15 @@
         },
         {
           "label": "Status",
-          "description": "Reply needed is open to a site response. Site replied awaits laboratory review. Resolved shows when the laboratory closed the question, with or without a site reply."
+          "description": "Reply needed indicates an open question with no site reply. Site replied awaits laboratory review. Resolved shows when the laboratory closed the question, with or without a site reply."
         },
         {
           "label": "Site reply",
-          "description": "The recorded answer and time, or No reply if the laboratory closed the question without an answer."
+          "description": "The recorded answer and time. No reply appears if there is no answer and the question is closed or the study is locked."
         },
         {
           "label": "Answer query",
-          "description": "Send one reply for this question on behalf of the site. Questions about the same container may need separate replies. Only open, unanswered questions offer this action. Reload the visit if someone else already responded or the laboratory closed it."
+          "description": "Send one reply for this question on behalf of the site. Questions about the same container may need separate replies. This action is available for open, unanswered questions while the study is unlocked. Reload the visit if someone else already responded or the laboratory closed it."
         }
       ]
     }

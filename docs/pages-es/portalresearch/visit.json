@@ -81,7 +81,7 @@
         },
         {
           "label": "Registrar envío",
-          "description": "Abre la declaración si la visita está programada y aún no tiene manifiesto. El laboratorio debe restablecer una visita no realizada o cancelada antes de que la acción vuelva a estar disponible."
+          "description": "Abre la declaración si la visita está programada, aún no tiene manifiesto y el estudio está desbloqueado. El laboratorio debe restablecer una visita no realizada o cancelada antes de que la acción vuelva a estar disponible."
         },
         {
           "label": "Manifiesto de envío",
@@ -126,15 +126,15 @@
         },
         {
           "label": "Estado",
-          "description": "Pendiente de respuesta indica que el centro puede responder. El centro respondió indica que la consulta está pendiente de revisión por el laboratorio. Resuelta muestra cuándo la cerró el laboratorio, haya o no respuesta del centro."
+          "description": "Pendiente de respuesta indica que hay una consulta abierta sin respuesta. El centro respondió indica que la consulta está pendiente de revisión por el laboratorio. Resuelta muestra cuándo la cerró el laboratorio, haya o no respuesta del centro."
         },
         {
           "label": "Respuesta del centro",
-          "description": "Muestra la respuesta registrada y su hora, o Sin respuesta si el laboratorio cerró la consulta sin una respuesta."
+          "description": "Muestra la respuesta registrada y su hora. Si aún no hay respuesta y la consulta está cerrada o el estudio está bloqueado, aparece Sin respuesta."
         },
         {
           "label": "Responder consulta",
-          "description": "Envíe una respuesta en nombre de su centro para esta consulta. Las consultas sobre el mismo recipiente pueden requerir respuestas separadas. Solo puede responder a consultas abiertas sin respuesta. Vuelva a cargar la visita si alguien ya respondió o si el laboratorio cerró la consulta."
+          "description": "Envíe una respuesta en nombre de su centro para esta consulta. Las consultas sobre el mismo recipiente pueden requerir respuestas separadas. Solo puede responder a consultas abiertas sin respuesta mientras el estudio esté desbloqueado. Vuelva a cargar la visita si alguien ya respondió o si el laboratorio cerró la consulta."
         }
       ]
     }

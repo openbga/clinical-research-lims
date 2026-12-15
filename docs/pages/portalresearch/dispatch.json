@@ -28,7 +28,7 @@
     {
       "title": "Correct a problem before saving",
       "steps": [
-        "Review the highlighted fields. Check an unavailable barcode against the printed code and ask the laboratory about any mismatch.",
+        "Review the highlighted fields. Correct any typo in the barcode. If the printed code is entered correctly and still unavailable, contact the laboratory.",
         "If the visit details are wrong, select [[Cancel]] and open the correct visit."
       ]
     }
@@ -86,7 +86,7 @@
         },
         {
           "label": "Record dispatch",
-          "description": "Save the entire declaration and return to the visit. Each entered barcode starts at Awaiting receipt. Each confirmed blank appears as Not sent. You cannot revise the manifest after saving. Contact the laboratory about corrections. A study lock prevents dispatch."
+          "description": "Save the entire declaration and return to the visit. Each entered barcode starts at Awaiting receipt. Each confirmed blank appears as Not sent. You cannot revise the manifest after saving. Contact the laboratory about corrections. A study lock prevents recording the dispatch in the portal."
         },
         {
           "label": "Cancel",
@@ -95,7 +95,7 @@
       ],
       "paragraphs": [
         "A duplicate barcode or unconfirmed omission stops the whole declaration. Correct any errors before trying again. If the visit changed while the form was open, reload it to check the current requirements or existing manifest. Contact the laboratory if the visit is no longer available.",
-        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
+        "If a lock stops your save and you still have access, Submitted text shows any nonblank values the form can display. If there are none, you return to the record. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
