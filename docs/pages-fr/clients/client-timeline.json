@@ -1,0 +1,109 @@
+{
+  "title": "Chronologie d’un organisme client",
+  "purpose": "Consultez toutes les modifications consignées pour un organisme client, ses centres, ses contacts et les accès de ses comptes au portail, de la plus récente à la plus ancienne.",
+  "summary": "Retrouvez les modifications consignées pour un organisme, ses centres, ses contacts et l’accès au portail, de la plus récente à la plus ancienne. Filtrez-les par type de modification ou par centre.",
+  "tasks": [
+    {
+      "title": "Vérifier ce qui a changé et pourquoi",
+      "steps": [
+        "Lisez les événements en commençant par le haut. Chacun indique ce qui s’est passé, quand, qui a effectué l’action et le motif indiqué."
+      ]
+    },
+    {
+      "title": "Afficher un seul type de modification",
+      "steps": [
+        "Choisissez un [[Type]], par exemple Contacts ou Accès au portail, et sélectionnez [[Appliquer]]."
+      ]
+    },
+    {
+      "title": "Suivre les modifications d’un centre",
+      "steps": [
+        "Choisissez le [[Centre]] et sélectionnez [[Appliquer]]. Vous voyez les modifications de ce centre et des contacts qui le desservent."
+      ]
+    },
+    {
+      "title": "Revenir à l’organisme",
+      "steps": [
+        "Sélectionnez le nom de l’organisme dans le fil d’Ariane en haut de la page."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Tous les rôles du personnel peuvent consulter cette page. Elle est en lecture seule.",
+    "Les événements sont conservés tels qu’ils ont été enregistrés. Une correction apparaît comme un nouvel événement.",
+    "Le choix d’un centre exclut les modifications apportées à l’organisme et à l’accès au portail, car elles ne sont pas liées à un seul centre.",
+    "Les événements indiquent le titre, l’heure, la personne et le motif. Les valeurs précises qui ont changé ne figurent pas ici."
+  ],
+  "sections": [
+    {
+      "title": "Filtres",
+      "items": [
+        {
+          "label": "Type",
+          "description": "Tous les types, Organisme pour les modifications des données propres à l’organisme, Centres, Contacts ou Accès au portail pour les modifications des droits de consultation d’un compte du portail de cet organisme."
+        },
+        {
+          "label": "Centre",
+          "description": "Tous les centres ou un centre de cet organisme, y compris les centres inactifs. Si un centre est choisi, seuls ses changements et ceux des contacts qui le desservent sont visibles. Les modifications de l’organisme et des accès au portail sont exclues."
+        },
+        {
+          "label": "Appliquer",
+          "description": "Applique les deux filtres et revient à la première page."
+        },
+        {
+          "label": "Tout effacer / pastilles de filtres",
+          "description": "Tout effacer rétablit la chronologie sans filtre. Enlever une pastille supprime uniquement ce filtre. Cette page ne propose pas de recherche."
+        },
+        {
+          "label": "Filtrer et trier (téléphones)",
+          "description": "Sur un écran étroit, le bouton Filtrer et trier regroupe les filtres pour laisser les événements au premier plan."
+        }
+      ]
+    },
+    {
+      "title": "Événements",
+      "paragraphs": [
+        "Un événement pour chaque modification consignée, du plus récent au plus ancien. Les événements ayant la même heure gardent un ordre stable d’une page à l’autre. Les données proviennent de l’historique de l’organisme, de ses centres, de ses contacts et des accès au portail de ses comptes."
+      ],
+      "items": [
+        {
+          "label": "Titre de l’événement",
+          "description": "Décrit ce qui s’est passé à partir du code de modification, par exemple Organisme créé, Organisme modifié, Centre créé, Centre modifié, Contact de l’organisme ajouté, Contact de l’organisme modifié ou Accès au portail configuré."
+        },
+        {
+          "label": "Heure",
+          "description": "Date et heure de la modification, avec le fuseau horaire."
+        },
+        {
+          "label": "Motif",
+          "description": "Motif saisi lors de la modification. La création d’un organisme ou d’un contact ne demande pas de motif. Il peut donc être absent pour ces événements."
+        },
+        {
+          "label": "Personne",
+          "description": "Membre du personnel qui a effectué la modification."
+        },
+        {
+          "label": "Pagination",
+          "description": "25 événements par page. La taille de page n’est pas modifiable ici. Première page, Page précédente, Page suivante et Dernière page conservent les filtres. Le bas de la page indique la plage affichée, le total et, s’il y a lieu, l’application de filtres."
+        }
+      ]
+    },
+    {
+      "title": "États",
+      "items": [
+        {
+          "label": "Aucun événement enregistré",
+          "description": "Aucune modification n’a été consignée pour cet organisme."
+        },
+        {
+          "label": "Aucun événement ne correspond à ces filtres",
+          "description": "Aucun événement ne correspond aux filtres choisis. Effacez les filtres pour tous les afficher."
+        },
+        {
+          "label": "Ces filtres ne peuvent pas être appliqués",
+          "description": "Une valeur de filtre ne figure pas dans les choix, par exemple un centre appartenant à un autre organisme. Aucun événement n’apparaît tant que le filtre n’est pas corrigé ou effacé."
+        }
+      ]
+    }
+  ]
+}

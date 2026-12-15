@@ -10,6 +10,7 @@ pagination stable when items share a timestamp.
 from django.core.paginator import Paginator
 from django.db.models import CharField, Q
 from django.db.models.functions import Cast
+from django.utils.translation import gettext_lazy as _
 
 from core.models import AuditEvent
 
@@ -18,10 +19,10 @@ from .models import ClientContact, ClientSite, PortalAccess
 PAGE_SIZE = 25
 
 KINDS = (
-    ("organization", "Organization"),
-    ("sites", "Sites"),
-    ("contacts", "Contacts"),
-    ("portal", "Portal access"),
+    ("organization", _("Organization")),
+    ("sites", _("Sites")),
+    ("contacts", _("Contacts")),
+    ("portal", _("Portal access")),
 )
 KIND_LABELS = dict(KINDS)
 OBJECT_KINDS = {

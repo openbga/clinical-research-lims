@@ -1,5 +1,5 @@
 {% extends "layouts/portal.html" %}
-{% load announcements ui %}
+{% load announcements ui i18n %}
 {% comment %}
 Client portal home: the account's own organization as the laboratory has it on file, the sites it
 may see, the contacts on file, and how to reach the laboratory. Context (clients.portal.home):
@@ -8,28 +8,30 @@ access (its portal access in force, or None), contacts (clients.portal.portal_co
 laboratory's current logo facts, or None); lab from the workspace context. Study visits use
 the account's current site grant and an active study assignment.
 {% endcomment %}
-{% block page_meta %}{% page_meta %}{% if client.account_number %}<li>Account <span class="vr-id">{{ client.account_number }}</span></li>{% endif %}<li>{% if access and access.whole_organization %}Whole organization{% elif access %}{{ sites|length }} site{{ sites|length|pluralize }}{% else %}No current site access{% endif %}</li>{% endpage_meta %}{% endblock %}
-{% block page_actions %}<a class="btn btn-primary" href="{% url 'research-portal' %}">{% icon name="calendar3" %}Open study visits</a>{% endblock %}
-{% block page_intro %}<p class="vr-page-intro">What {{ lab.name|default:"the laboratory" }} has on file for your organization.</p>{% endblock %}
+{% block page_meta %}{% page_meta %}{% if client.account_number %}<li>{% blocktranslate with code=client.account_number %}Account <span class="vr-id">{{ code }}</span>{% endblocktranslate %}</li>{% endif %}<li>{% if access and access.whole_organization %}{% translate "Whole organization" %}{% elif access %}{% blocktranslate count count=sites|length %}{{ count }} site{% plural %}{{ count }} sites{% endblocktranslate %}{% else %}{% translate "No current site access" %}{% endif %}</li>{% endpage_meta %}{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{% url 'research-portal' %}">{% icon name="calendar3" %}{% translate "Open study visits" %}</a>{% endblock %}
+{% block page_intro %}<p class="vr-page-intro">{% if lab.name %}{% blocktranslate with laboratory=lab.name %}What {{ laboratory }} has on file for your organization.{% endblocktranslate %}{% else %}{% translate "What the laboratory has on file for your organization." %}{% endif %}</p>{% endblock %}
 {% block content %}
+{% translate "Not recorded" context "client details" as not_recorded %}
+{% translate "Address" context "postal address" as address_label %}
 {% announcements %}
 {% if not access %}
-  {% notice tone="info" label="Site access required" %}You can still see your organization and contacts who serve it as a whole. Ask the laboratory for access to study visits, including manifests you recorded.{% endnotice %}
+  {% notice tone="info" label=_("Site access required") %}{% translate "You can still see your organization and contacts who serve it as a whole. Ask the laboratory for access to study visits, including manifests you recorded." %}{% endnotice %}
 {% endif %}
 <div class="row g-3">
   <div class="col-lg-7">
-    {% panel title="Your organization" heading_id="portal-organization-heading" class="mb-3" %}
+    {% panel title=_("Your organization") heading_id="portal-organization-heading" class="mb-3" %}
       <dl class="vr-facts">
-        {% fact label="Organization" value=client.name %}
-        {% fact label="General email" %}{% if client.email %}<a href="mailto:{{ client.email }}">{{ client.email }}</a>{% endif %}{% endfact %}
-        {% fact label="Main phone" class="vr-nowrap" %}{% if client.phone %}<a href="tel:{{ client.phone|cut:' ' }}">{{ client.phone }}</a>{% endif %}{% endfact %}
-        {% fact label="Mailing address" wide=True empty="Not recorded" %}{% for line in client.address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% endfact %}
+        {% fact label=_("Organization") value=client.name %}
+        {% fact label=_("General email") %}{% if client.email %}<a href="mailto:{{ client.email }}">{{ client.email }}</a>{% endif %}{% endfact %}
+        {% fact label=_("Main phone") class="vr-nowrap" %}{% if client.phone %}<a href="tel:{{ client.phone|cut:' ' }}">{{ client.phone }}</a>{% endif %}{% endfact %}
+        {% fact label=_("Mailing address") wide=True empty=not_recorded %}{% for line in client.address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% endfact %}
       </dl>
     {% endpanel %}
-    {% panel title="Sites" heading_id="portal-sites-heading" count=sites|length table=True class="mb-3" %}
-      {% list_results items=sites empty_title="No sites to show" empty_body="No active sites are available to your account. Ask the laboratory to check your site access." %}
+    {% panel title=_("Sites") heading_id="portal-sites-heading" count=sites|length table=True class="mb-3" %}
+      {% list_results items=sites empty_title=_("No sites to show") empty_body=_("No active sites are available to your account. Ask the laboratory to check your site access.") %}
         <div class="vr-table-wrap"><table class="table vr-table">
-          <thead><tr><th scope="col">Site</th><th scope="col">Kind</th><th scope="col">Phone</th></tr></thead>
+          <thead><tr><th scope="col">{% translate "Site" %}</th><th scope="col">{% translate "Kind" %}</th><th scope="col">{% translate "Phone" %}</th></tr></thead>
           <tbody>
             {% for site in sites %}
             <tr><th scope="row">{{ site.name }}{% if site.code %} <span class="vr-id vr-muted">{{ site.code }}</span>{% endif %}</th><td>{{ site.get_kind_display }}</td><td class="vr-nowrap">{% if site.phone %}<a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a>{% else %}—{% endif %}</td></tr>
@@ -38,10 +40,10 @@ the account's current site grant and an active study assignment.
         </table></div>
       {% endlist_results %}
     {% endpanel %}
-    {% panel title="Contacts on file" heading_id="portal-contacts-heading" count=contacts|length table=True %}
-      {% list_results items=contacts empty_title="No contacts on file" empty_body="Ask the laboratory to add the people it should contact at your organization." %}
+    {% panel title=_("Contacts on file") heading_id="portal-contacts-heading" count=contacts|length table=True %}
+      {% list_results items=contacts empty_title=_("No contacts on file") empty_body=_("Ask the laboratory to add the people it should contact at your organization.") %}
         <div class="vr-table-wrap"><table class="table vr-table">
-          <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Email</th><th scope="col">Phone</th></tr></thead>
+          <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Role" %}</th><th scope="col">{% translate "Email" %}</th><th scope="col">{% translate "Phone" %}</th></tr></thead>
           <tbody>
             {% for contact in contacts %}
             <tr><th scope="row">{{ contact.name }}</th><td>{{ contact.role|default:"—" }}</td><td>{% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% else %}—{% endif %}</td><td class="vr-nowrap">{% if contact.phone %}<a href="tel:{{ contact.phone|cut:' ' }}">{{ contact.phone }}</a>{% else %}—{% endif %}</td></tr>
@@ -52,13 +54,13 @@ the account's current site grant and an active study assignment.
     {% endpanel %}
   </div>
   <div class="col-lg-5">
-    {% panel title="Your laboratory" heading_id="portal-lab-heading" %}
-      {% if logo %}<img class="vr-lab-logo" src="{% url 'lab-logo-image' logo.sha256 %}" alt="{{ lab.name }} logo" width="{{ logo.width }}" height="{{ logo.height }}">{% endif %}
+    {% panel title=_("Your laboratory") heading_id="portal-lab-heading" %}
+      {% if logo %}<img class="vr-lab-logo" src="{% url 'lab-logo-image' logo.sha256 %}" alt="{% blocktranslate with laboratory=lab.name %}{{ laboratory }} logo{% endblocktranslate %}" width="{{ logo.width }}" height="{{ logo.height }}">{% endif %}
       <dl class="vr-facts">
-        {% fact label="Laboratory" value=lab.name %}
-        {% fact label="Phone" class="vr-nowrap" %}{% if lab.phone %}<a href="tel:{{ lab.phone|cut:' ' }}">{{ lab.phone }}</a>{% endif %}{% endfact %}
-        {% fact label="Email" %}{% if lab.email %}<a href="mailto:{{ lab.email }}">{{ lab.email }}</a>{% endif %}{% endfact %}
-        {% fact label="Address" wide=True empty="Not recorded" %}{% for line in lab.address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% endfact %}
+        {% fact label=_("Laboratory") value=lab.name %}
+        {% fact label=_("Phone") class="vr-nowrap" %}{% if lab.phone %}<a href="tel:{{ lab.phone|cut:' ' }}">{{ lab.phone }}</a>{% endif %}{% endfact %}
+        {% fact label=_("Email") %}{% if lab.email %}<a href="mailto:{{ lab.email }}">{{ lab.email }}</a>{% endif %}{% endfact %}
+        {% fact label=address_label wide=True empty=not_recorded %}{% for line in lab.address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% endfact %}
       </dl>
     {% endpanel %}
   </div>

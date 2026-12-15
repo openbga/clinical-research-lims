@@ -1,0 +1,134 @@
+{
+  "title": "Formulario de organización cliente",
+  "purpose": "Cree una organización cliente o modifique su nombre, código de cuenta, tipo, especialidad, organización matriz, responsable de cuenta, datos de contacto, dirección postal y notas internas. Al editar puede cambiar si está activa.",
+  "summary": "Cree o modifique una organización cliente, incluidos su tipo, especialidad, organización matriz y responsable de cuenta. La edición requiere un motivo y permite desactivar la organización.",
+  "tasks": [
+    {
+      "title": "Crear una organización",
+      "steps": [
+        "Indique el [[Nombre de la organización]]. Los demás campos son opcionales.",
+        "Seleccione [[Crear organización]]. Se abre la página de la organización, donde puede añadir sus centros y contactos."
+      ]
+    },
+    {
+      "title": "Modificar una organización",
+      "steps": [
+        "Modifique los datos y escriba el [[Motivo del cambio]].",
+        "Seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Vincular una organización a su matriz",
+      "steps": [
+        "Seleccione la [[Organización matriz]], por ejemplo el sistema de salud o grupo médico al que pertenece, y el [[Tipo de organización]].",
+        "Al editar, indique el [[Motivo del cambio]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Designar a quien gestiona la cuenta",
+      "steps": [
+        "Seleccione el [[Responsable de cuenta]] entre el personal del laboratorio. Si está editando, indique un motivo. Después, guarde."
+      ]
+    },
+    {
+      "title": "Dejar de trabajar con una organización",
+      "steps": [
+        "Desmarque [[Activo]], indique el motivo y guarde. Se mantienen disponibles sus registros y su historial."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración pueden abrir este formulario.",
+    "Una organización no puede ser su propia matriz ni depender de ninguna de sus organizaciones miembros. El formulario rechaza esas selecciones.",
+    "El responsable de cuenta debe tener una cuenta activa de personal del laboratorio con un rol asignado. El código de cuenta, si se indica, debe ser único.",
+    "Para guardar una modificación, cambie al menos un dato e indique el motivo. Ambos quedan registrados en el historial.",
+    "Si la organización cambió después de abrir el formulario, la aplicación rechaza el guardado y conserva su entrada. Vuelva a cargar la página y revise el registro."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "El formulario se agrupa en Organización, Datos de contacto de la organización, Dirección postal y Notas. Al editar se añaden Estado y Registro del cambio. Se eliminan los espacios iniciales y finales del nombre, código de cuenta, teléfono, ciudad y código postal antes de guardar. Conserve solo los datos de contacto necesarios para el trabajo, ya que un contacto es una persona."
+      ],
+      "items": [
+        {
+          "label": "Nombre de la organización",
+          "description": "Obligatorio, hasta 160 caracteres."
+        },
+        {
+          "label": "Código de cuenta",
+          "description": "Opcional, hasta 40 caracteres. Código corto que el laboratorio asigna a la organización. Si otra organización usa el mismo código, incluso si alguien lo asignó al mismo tiempo que usted guardaba, se rechaza el guardado con «Otra organización cliente ya usa este código de cuenta»."
+        },
+        {
+          "label": "Tipo de organización",
+          "description": "Opcional. Indica el tipo: Consulta médica o de especialidad, Clínica o centro de salud, Centro de cirugía ambulatoria, Hospital o sistema de salud, Laboratorio remitente, Institución de investigación o académica, Organismo de salud pública o gubernamental, Departamento interno u Otro. Aparece en la ficha de la organización y en la lista de clientes, donde también sirve como filtro."
+        },
+        {
+          "label": "Especialidad",
+          "description": "Opcional, texto libre de hasta 80 caracteres. Especialidad clínica para la que la organización envía principalmente trabajo, si corresponde. Algunos ejemplos son dermatología, gastroenterología, urología y salud de la mujer. Aparece en la ficha de la organización y en la lista de clientes, cuya búsqueda también la tiene en cuenta. El laboratorio usa sus propios términos sin validarlos contra una lista."
+        },
+        {
+          "label": "Organización matriz",
+          "description": "Opcional. Si no corresponde, elija Sin organización matriz. Es el sistema de salud, grupo médico o red a la que pertenece la organización. Escriba parte de un nombre para elegir una organización existente. No se puede elegir la propia organización ni ninguna de sus organizaciones miembros, ni siquiera a varios niveles. Si la selección crearía un ciclo, se rechaza el guardado con un aviso. Al editar, la organización actual no se ofrece como opción. La matriz se comprueba al asignarla o cambiarla."
+        },
+        {
+          "label": "Responsable de cuenta",
+          "description": "Opcional. Si no corresponde, elija Sin responsable de cuenta. Es la persona del laboratorio que gestiona la relación. Su cuenta debe estar activa y tener uno de los ocho roles de personal. Si está inactiva o pertenece al portal, se muestra «Seleccione una cuenta activa del personal del laboratorio como responsable de la cuenta». Al asignar o cambiar al responsable, se comprueba el estado de la cuenta al guardar. Si la persona se ha marchado, se sigue mostrando como inactiva y se conserva al guardar otros cambios. Para sustituirla, se ofrecen solo cuentas activas con un rol de personal."
+        },
+        {
+          "label": "Correo electrónico general",
+          "description": "Opcional. Dirección de correo electrónico compartida de la organización. Debe ser válida."
+        },
+        {
+          "label": "Teléfono principal",
+          "description": "Opcional, hasta 40 caracteres. Se muestra tal como se introdujo."
+        },
+        {
+          "label": "Dirección y oficina, edificio o apartado postal",
+          "description": "Opcionales, hasta 160 caracteres cada uno."
+        },
+        {
+          "label": "Ciudad, Estado, provincia o región, Código postal y País",
+          "description": "Opcionales. La dirección es internacional y se escribe en texto libre. Ciudad, Estado, provincia o región y País admiten hasta 80 caracteres cada uno. Código postal admite hasta 20. No se elige de una lista ni se valida un formato específico. Deje País en blanco si corresponde al país del laboratorio."
+        },
+        {
+          "label": "Notas internas",
+          "description": "Opcional. Notas para el personal del laboratorio. El cliente no las ve."
+        },
+        {
+          "label": "Activo",
+          "description": "Solo al editar. Si lo desmarca, los registros y el historial se conservan, pero sus visitas dejan de estar disponibles en el portal. Las cuentas del portal conservan su propio estado Activo. Las personas que pueden iniciar sesión conservan acceso al directorio de la organización en Inicio."
+        },
+        {
+          "label": "Motivo del cambio",
+          "description": "Obligatorio al editar. Se conserva con la modificación en el historial de la organización."
+        }
+      ]
+    },
+    {
+      "title": "Guardado",
+      "items": [
+        {
+          "label": "Crear organización / Guardar cambios",
+          "description": "El formulario de creación muestra Crear organización y el de edición, Guardar cambios. Ambos guardan y abren la ficha de la organización. La auditoría registra quién y cuándo creó o modificó el registro. En las modificaciones también se registran los valores anteriores y posteriores, incluidos el tipo, la matriz y el responsable de cuenta. Si no cambia ningún dato, aparece «Cambie al menos un dato antes de guardar». Si pierde el rol que le permite gestionar organizaciones cliente mientras guarda, se rechaza la operación."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la lista de clientes si está creando una organización, o a su ficha si está editando, sin guardar."
+        },
+        {
+          "label": "Texto conservado al cerrarse la sesión",
+          "description": "Si un límite de sesión cierra su sesión, el formulario de nueva organización conserva su entrada en este navegador y solo para su cuenta. Cuando vuelva a iniciar sesión, la devuelve una sola vez en el mismo formulario. Se conserva durante 24 horas. El formulario de edición no conserva la entrada. No se conservan archivos, contraseñas ni campos con información de pacientes."
+        },
+        {
+          "label": "Modificación por otra persona",
+          "description": "Si la organización cambió después de abrir el formulario, el guardado se rechaza con el mensaje «Esta organización cliente cambió. Vuelva a cargar la página y revise el registro actual». Esto también ocurre si un valor que no cambió dejó de ofrecerse, por ejemplo si otra persona sustituyó y desactivó al responsable de cuenta."
+        },
+        {
+          "label": "Aviso de organización inactiva",
+          "description": "Mientras la organización esté registrada como inactiva, el formulario de edición avisa de que sus registros y su historial siguen disponibles."
+        }
+      ]
+    }
+  ]
+}

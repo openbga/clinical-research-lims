@@ -1,0 +1,111 @@
+{
+  "title": "Formulario de centro",
+  "purpose": "Añada un centro de una organización cliente, como una clínica, un departamento hospitalario, un centro quirúrgico o un centro de recogida de muestras. También puede modificar sus datos, sus instrucciones internas y su estado.",
+  "summary": "Añada o modifique un centro de una organización cliente. Los centros permiten limitar el acceso de las cuentas del portal e indicar a qué centros atiende cada contacto.",
+  "tasks": [
+    {
+      "title": "Añadir un centro",
+      "steps": [
+        "Escriba el [[Nombre del centro]] y elija su [[Tipo]].",
+        "Añada la dirección y el teléfono si dispone de ellos y seleccione [[Añadir centro]]."
+      ]
+    },
+    {
+      "title": "Modificar un centro",
+      "steps": [
+        "Abra la organización y seleccione el nombre del centro en el panel [[Centros]].",
+        "Modifique los datos, indique el [[Motivo del cambio]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Dejar instrucciones para el personal",
+      "steps": [
+        "Escriba en [[Instrucciones internas]] las indicaciones, como el horario de atención o dónde dejar los recipientes de muestras, y guarde los cambios."
+      ]
+    },
+    {
+      "title": "Dejar de usar un centro",
+      "steps": [
+        "Desmarque [[Activo]], indique el motivo y seleccione [[Guardar cambios]]. El centro y su historial se conservan."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración pueden abrir este formulario.",
+    "Las instrucciones internas son para el personal del laboratorio. El cliente no las ve.",
+    "Un centro inactivo deja de ofrecerse al configurar el acceso al portal o seleccionar los centros de un contacto. Las selecciones anteriores se conservan.",
+    "Si se indica un código del centro, debe ser único dentro de la organización, sin distinción entre mayúsculas y minúsculas.",
+    "Si alguien modificó el centro después de abrir el formulario, se rechaza el guardado. Vuelva a cargar la página y revise el registro."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "El formulario se agrupa en Centro, Dirección y teléfono e Instrucciones. Al editar se añaden Estado y Registro del cambio. Antes de guardar se quitan los espacios iniciales y finales del código, el nombre, el teléfono, la ciudad y el código postal."
+      ],
+      "items": [
+        {
+          "label": "Nombre del centro",
+          "description": "Obligatorio, hasta 160 caracteres."
+        },
+        {
+          "label": "Código del centro",
+          "description": "Opcional, hasta 40 caracteres. Es el código corto que el laboratorio asigna al centro. Dos centros de la misma organización no pueden usar el mismo código, sin distinción de mayúsculas y minúsculas. Si ya existe, el mensaje indica «Otro centro de esta organización ya usa este código». Otras organizaciones sí pueden usar el mismo código."
+        },
+        {
+          "label": "Tipo",
+          "description": "Consulta médica o clínica, Hospital o departamento hospitalario, Centro quirúrgico, Laboratorio, Centro de recogida de muestras, Oficina administrativa o de facturación u Otro. La opción inicial es Consulta médica o clínica."
+        },
+        {
+          "label": "Dirección y oficina, edificio o apartado postal",
+          "description": "Opcionales, hasta 160 caracteres cada uno."
+        },
+        {
+          "label": "Ciudad, Estado, provincia o región, Código postal y País",
+          "description": "Opcionales. La dirección admite texto libre en un formato internacional. Ciudad, Estado, provincia o región y País admiten hasta 80 caracteres cada uno. Código postal admite hasta 20. No se seleccionan de una lista."
+        },
+        {
+          "label": "Teléfono",
+          "description": "Opcional, hasta 40 caracteres, y se muestra tal como se introduce. En un dispositivo telefónico, el enlace de la página de la organización inicia una llamada."
+        },
+        {
+          "label": "Instrucciones internas",
+          "description": "Opcional. Para el personal del laboratorio, por ejemplo, acceso, horarios y dónde dejar los recipientes de muestras. El cliente no ve esta información."
+        },
+        {
+          "label": "Activo",
+          "description": "Solo al editar. Si desmarca la opción, se conservan los registros y el historial, pero el centro y sus visitas dejan de mostrarse en el portal. Las selecciones existentes se mantienen. No se puede conceder un nuevo acceso a un centro inactivo."
+        },
+        {
+          "label": "Motivo del cambio",
+          "description": "Obligatorio al editar. Se conserva con el cambio en el historial del centro."
+        }
+      ]
+    },
+    {
+      "title": "Guardado e historial",
+      "items": [
+        {
+          "label": "Añadir centro / Guardar cambios",
+          "description": "El formulario nuevo muestra Añadir centro y el de edición muestra Guardar cambios. Ambos vuelven a la página de la organización con el mensaje «Se guardó el centro». La creación queda registrada en la auditoría. Para cada modificación se registran el motivo y los valores anteriores y posteriores. Si no se modifica ningún dato, se muestra «Cambie al menos un dato antes de guardar»."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la página de la organización sin guardar."
+        },
+        {
+          "label": "Aviso de centro inactivo",
+          "description": "Mientras el centro esté registrado como inactivo, el formulario de edición indica que se conservan sus registros y su historial."
+        },
+        {
+          "label": "Modificación por otra persona",
+          "description": "Si el centro cambió después de abrir el formulario, se rechaza el guardado con el mensaje «Este centro cambió. Vuelva a cargar la página y revise el registro actual»."
+        },
+        {
+          "label": "Historial",
+          "description": "Al editar, el panel Historial que figura bajo el formulario muestra los cambios registrados del más antiguo al más reciente, con su autor, la hora y el motivo. Los centros nuevos todavía no tienen historial."
+        }
+      ]
+    }
+  ]
+}

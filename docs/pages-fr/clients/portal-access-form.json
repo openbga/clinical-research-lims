@@ -1,0 +1,101 @@
+{
+  "title": "Accès au portail",
+  "purpose": "Associez un contact à un compte du portail client, définissez ce que le compte peut consulter sur son organisme et fixez le dernier jour de cet accès.",
+  "summary": "Choisissez les centres accessibles au compte et la date de fin de cet accès. La sélection détermine les visites d’étude accessibles, y compris les manifestes d’expédition enregistrés par le compte.",
+  "tasks": [
+    {
+      "title": "Configurer l’accès d’un nouveau compte du portail",
+      "steps": [
+        "Sélectionnez le [[Contact associé]] si le compte appartient à l’un des contacts de l’organisme.",
+        "Dans [[Informations visibles pour ce compte]], choisissez [[Tout l’organisme]] ou [[Centres sélectionnés uniquement]]. Cochez les centres voulus dans [[Centres sélectionnés]].",
+        "Sélectionnez [[Enregistrer l’accès]]."
+      ]
+    },
+    {
+      "title": "Modifier ce qu’un compte peut consulter",
+      "steps": [
+        "Modifiez le contact ou le périmètre, indiquez le [[Motif de la modification]] et sélectionnez [[Enregistrer l’accès]]."
+      ]
+    },
+    {
+      "title": "Donner accès jusqu’à une date donnée",
+      "steps": [
+        "Dans [[Dernier jour d’accès (facultatif)]], choisissez aujourd’hui ou une date ultérieure. Laissez le champ vide pour un accès sans échéance.",
+        "Si l’accès a déjà été enregistré, indiquez le [[Motif de la modification]]. Sélectionnez ensuite [[Enregistrer l’accès]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si [[Accès non configuré]] s’affiche, l’accueil montre les données de l’organisme et les contacts actifs qui interviennent pour l’ensemble de celui-ci. Les visites d’étude sont indisponibles.",
+    "Seuls la supervision du laboratoire, la réception des échantillons et le service aux clients, et l’administration peuvent ouvrir le formulaire. Chaque compte figure uniquement sous son organisme.",
+    "La modification d’un accès existant exige un motif. Si l’accès a changé depuis l’ouverture du formulaire, la saisie est conservée et l’enregistrement est refusé.",
+    "L’accès aux centres prend fin après le dernier jour dans le fuseau horaire du laboratoire. Le compte perd également l’accès aux manifestes et réponses antérieurs.",
+    "Ce formulaire définit ce que le compte peut voir. La création, la désactivation et les modifications du compte se gèrent séparément."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Le titre identifie le compte du portail de l’organisme. Les comptes du personnel du laboratoire ne disposent pas d’accès au portail. L’accès est configuré une première fois pour chaque compte, puis modifié selon les besoins."
+      ],
+      "items": [
+        {
+          "label": "Contact associé",
+          "description": "Facultatif. Sélectionnez le contact de l’organisme auquel le compte appartient ou laissez Aucun contact associé. Le choix comprend les contacts actifs et le contact déjà associé, même s’il est devenu inactif. Associer un contact ne donne aucun accès aux centres."
+        },
+        {
+          "label": "Informations visibles pour ce compte",
+          "description": "Obligatoire. Tout l’organisme inclut tous les centres et contacts actifs de cet organisme. Centres sélectionnés uniquement limite l’accès aux centres cochés et aux contacts qui les desservent, ainsi qu’aux contacts de tout l’organisme."
+        },
+        {
+          "label": "Centres sélectionnés",
+          "description": "Avec Centres sélectionnés uniquement, cochez au moins un centre. Vous pouvez choisir les centres actifs de l’organisme et conserver les centres déjà sélectionnés qui sont devenus inactifs. Les centres inactifs ne présentent plus de visites d’étude accessibles. Tout l’organisme efface la sélection."
+        },
+        {
+          "label": "Dernier jour d’accès (facultatif)",
+          "description": "Dernier jour de validité de l’accès. L’accès prend fin au début du jour suivant dans le fuseau horaire du laboratoire au moment de l’enregistrement. Un changement ultérieur de fuseau ne déplace pas l’échéance. Une nouvelle date doit être aujourd’hui ou plus tard, sans dépasser les 100 prochaines années. La date affichée peut être conservée même si elle est passée. Laissez le champ vide pour un accès sans échéance. La modification du seul dernier jour d’un accès existant exige aussi un motif."
+        },
+        {
+          "label": "Motif de la modification",
+          "description": "Ce champ s’affiche et devient obligatoire dès que l’accès a déjà été enregistré. Le motif est conservé avec la modification dans l’historique de l’accès. Aucun motif n’est demandé pour le premier enregistrement."
+        }
+      ]
+    },
+    {
+      "title": "Accès aux études",
+      "paragraphs": [
+        "Une visite exige un accès en cours de validité à son centre. L’organisme, le centre et l’association du centre à l’étude doivent être actifs. Le contrôle s’applique à l’ouverture d’une visite ou d’un manifeste, à l’enregistrement d’une expédition et à la réponse à une demande.",
+        "Si le compte perd l’accès à un centre, les visites, manifestes et réponses antérieurs de ce centre ne sont plus accessibles à ce compte. Le laboratoire en conserve l’historique. Le portail n’affiche ni résultats de laboratoire ni notes du personnel."
+      ]
+    },
+    {
+      "title": "Avis et enregistrement",
+      "items": [
+        {
+          "label": "Accès non configuré",
+          "description": "Aucun accès n’a été enregistré pour cet organisme, le compte a été transféré vers celui-ci ou l’accès actuel ne couvre aucun centre. L’accueil affiche toujours l’organisme et ses contacts généraux. Enregistrez une sélection de centres ou un accès à tout l’organisme pour rendre les visites d’étude admissibles accessibles."
+        },
+        {
+          "label": "Accès expiré",
+          "description": "Le dernier jour est passé. Les visites, manifestes et demandes antérieurs sont indisponibles, même si ce compte les a enregistrés. Pour rétablir l’accès, choisissez aujourd’hui ou une date ultérieure ou effacez la date, puis enregistrez en indiquant un motif."
+        },
+        {
+          "label": "Enregistrer l’accès",
+          "description": "Enregistre et renvoie à la page de l’organisme avec le message « L’accès au portail a été enregistré. » L’audit consigne le compte, le contact, le périmètre, les centres, l’échéance et le motif. En l’absence de changement, le message « Modifiez au moins une information avant d’enregistrer. » s’affiche."
+        },
+        {
+          "label": "Annuler",
+          "description": "Renvoie à la page de l’organisme sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si l’accès a changé depuis l’ouverture du formulaire, l’enregistrement est refusé avec le message « L’accès au portail de ce compte a été modifié. Rechargez la page et vérifiez les droits d’accès actuels. » Si le compte a été transféré à un autre organisme, le message demande de recharger le compte et de configurer son accès dans cet organisme."
+        },
+        {
+          "label": "Historique",
+          "description": "Dès que l’accès est configuré, le panneau Historique sous le formulaire présente les changements consignés du plus ancien au plus récent, avec leur auteur, l’heure et le motif."
+        }
+      ]
+    }
+  ]
+}

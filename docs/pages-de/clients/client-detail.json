@@ -1,0 +1,238 @@
+{
+  "title": "Kundenorganisation",
+  "purpose": "Öffnen Sie eine Kundenorganisation mit ihren Angaben, der übergeordneten Organisation, den Mitgliedsorganisationen, Prüfzentren, Kontakten, Portalkonten und jüngsten Änderungen.",
+  "summary": "Hier stehen die Kontaktdaten, Prüfzentren, Kontakte, Portalkonten und letzten Änderungen einer Kundenorganisation. Die Laboraufsicht und die Kundenbetreuung können diese Angaben bearbeiten.",
+  "tasks": [
+    {
+      "title": "Telefonnummer oder E-Mail-Adresse eines Kontakts finden",
+      "steps": [
+        "Suchen Sie die Person im Bereich [[Kontakte]].",
+        "Wählen Sie die E-Mail-Adresse oder die Telefonnummer. Auf einem Telefon startet die Nummer einen Anruf."
+      ]
+    },
+    {
+      "title": "Kontakt hinzufügen",
+      "steps": [
+        "Wählen Sie im Bereich [[Kontakte]] die Aktion [[Kontakt hinzufügen]].",
+        "Geben Sie den Namen und eine E-Mail-Adresse oder Telefonnummer ein und wählen Sie [[Kontakt hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Prüfzentrum hinzufügen",
+      "steps": [
+        "Wählen Sie im Bereich [[Prüfzentren]] die Aktion [[Prüfzentrum hinzufügen]].",
+        "Geben Sie den Namen des Prüfzentrums ein und wählen Sie [[Prüfzentrum hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Zugriff eines Portalkontos festlegen",
+      "steps": [
+        "Wählen Sie im Bereich [[Portalkonten]] in der Zeile des Kontos [[Zugriff festlegen]].",
+        "Wählen Sie die gesamte Organisation oder bestimmte Prüfzentren und anschließend [[Zugriff speichern]]."
+      ]
+    },
+    {
+      "title": "Angaben zur Organisation ändern",
+      "steps": [
+        "Wählen Sie [[Organisation bearbeiten]], ändern Sie die Angaben und geben Sie den Grund ein.",
+        "Wählen Sie [[Änderungen speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Alle Personalrollen können die Seite lesen. Laboraufsicht, Probenannahme und Kundenbetreuung sowie Administration können Einträge bearbeiten, hinzufügen und Zugriffe festlegen.",
+    "Kontakte sind Datensätze des Labors. Portalkonten für die Anmeldung stehen in einer eigenen Liste.",
+    "Eine inaktive Organisation, ein inaktives Prüfzentrum oder ein inaktiver Kontakt bleibt mit Datensätzen und Verlauf in der Liste.",
+    "Interne Notizen und Anweisungen für Prüfzentren richten sich an das Personal. Kunden sehen sie nicht.",
+    "Der Bereich [[Verlauf]] zeigt die acht jüngsten Änderungen an der Organisation. Unter [[Chronik]] stehen auch Änderungen an Prüfzentren, Kontakten und Zugriffsrechten."
+  ],
+  "sections": [
+    {
+      "title": "Seitenkopf",
+      "items": [
+        {
+          "label": "Aktiv / Inaktiv",
+          "description": "Zeigt an, ob das Labor mit der Organisation arbeitet. Ist die Organisation inaktiv, erscheint zudem der Hinweis, dass ihre Datensätze und ihr Verlauf einsehbar bleiben."
+        },
+        {
+          "label": "Konto",
+          "description": "Kontocode des Labors, sofern er erfasst ist."
+        },
+        {
+          "label": "Organisationstyp",
+          "description": "Wird im Seitenkopf angezeigt, wenn ein Typ erfasst ist, zum Beispiel Krankenhaus oder Gesundheitsverbund."
+        },
+        {
+          "label": "Fachgebiet",
+          "description": "Wird im Seitenkopf angezeigt, wenn ein Fachgebiet erfasst ist, zum Beispiel Dermatologie."
+        },
+        {
+          "label": "Anzahl der Kontakte",
+          "description": "Anzahl der unten aufgeführten Kontakte, aktive und inaktive."
+        },
+        {
+          "label": "Chronik",
+          "description": "Öffnet die Chronik der Organisation. Die Schaltfläche ist für alle Personalrollen sichtbar."
+        },
+        {
+          "label": "Organisation bearbeiten",
+          "description": "Öffnet das Bearbeitungsformular. Nur für die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration."
+        },
+        {
+          "label": "Auf dieser Seite",
+          "description": "Links zu Organisation, Prüfzentren, Kontakte, Portalkonten und Verlauf. Die Anzahl der Einträge der jeweiligen Liste steht in Klammern."
+        },
+        {
+          "label": "Kundenorganisationen",
+          "description": "Über die Pfadnavigation kehren Sie zur Liste zurück. Wenn Sie den Datensatz aus der Liste geöffnet haben, werden Suche, Filter, Sortierung und Seite wiederhergestellt."
+        }
+      ]
+    },
+    {
+      "title": "Organisation",
+      "items": [
+        {
+          "label": "Organisationstyp",
+          "description": "Art der Organisation oder Nicht erfasst."
+        },
+        {
+          "label": "Fachgebiet",
+          "description": "Klinisches Fachgebiet, aus dem die Organisation überwiegend Aufträge einsendet, oder Nicht erfasst."
+        },
+        {
+          "label": "Übergeordnete Organisation",
+          "description": "Übergeordnete Organisation mit einem Link auf ihre Seite, oder Keine."
+        },
+        {
+          "label": "Mitgliedsorganisationen",
+          "description": "Organisationen, denen diese Organisation übergeordnet ist. Aktive Mitgliedsorganisationen stehen zuerst, dann folgt die Sortierung nach Namen. Jede ist verlinkt. Inaktive Mitglieder sind mit «(inaktiv)» markiert. Gibt es keine, erscheint Keine."
+        },
+        {
+          "label": "Kontobetreuung",
+          "description": "Die Person im Labor, die diese Organisation betreut, oder Nicht zugewiesen."
+        },
+        {
+          "label": "Allgemeine E-Mail-Adresse",
+          "description": "Gemeinsame E-Mail-Adresse der Organisation. Der Link öffnet Ihr E-Mail-Programm. Diese Seite verschickt keine E-Mails."
+        },
+        {
+          "label": "Zentrale Telefonnummer",
+          "description": "Zentrale Telefonnummer der Organisation. Tippen Sie auf einem Telefon darauf, um anzurufen."
+        },
+        {
+          "label": "Postanschrift",
+          "description": "Straße und Hausnummer, Adresszusatz, Gebäude oder Postfach, dann Ort, Bundesland, Provinz oder Region und Postleitzahl, dann Land. Fehlen alle Angaben, steht dort Nicht erfasst."
+        },
+        {
+          "label": "Interne Notizen",
+          "description": "Notizen für das Laborpersonal oder Nicht erfasst. Kunden sehen sie nicht und das Portal zeigt sie nicht an."
+        }
+      ]
+    },
+    {
+      "title": "Prüfzentren",
+      "paragraphs": [
+        "Praxen, Kliniken, Krankenhausabteilungen, Operationszentren, Labore, Probenentnahmestellen und Verwaltungsstellen der Organisation. Aktive Prüfzentren stehen zuerst, dann folgt die Sortierung nach Namen. Der Portalzugriff kann auf bestimmte Prüfzentren beschränkt werden."
+      ],
+      "items": [
+        {
+          "label": "Prüfzentrum, Code, Art, Telefon und Anschrift",
+          "description": "Name des Prüfzentrums, bei Deaktivierung mit Inaktiv markiert, sowie Code, Art, Telefonnummer, Straße und Ort. Die Art ist Arztpraxis oder Klinik, Krankenhaus oder Krankenhausabteilung, Operationszentrum, Labor, Probenentnahmestelle, Verwaltungs- oder Abrechnungsstelle oder Sonstige. Die Telefonnummer startet auf einem Telefon einen Anruf. Fehlende Werte erscheinen als Strich. Für Laboraufsicht, Probenannahme und Kundenbetreuung sowie Administration öffnet der Name das Formular für das Prüfzentrum. Für andere Personalrollen ist der Name einfacher Text."
+        },
+        {
+          "label": "Prüfzentrum hinzufügen",
+          "description": "Öffnet das Formular zum Anlegen eines Prüfzentrums. Verfügbar für die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration."
+        },
+        {
+          "label": "Keine Prüfzentren",
+          "description": "Meldung, wenn die Organisation keine Prüfzentren hat."
+        }
+      ]
+    },
+    {
+      "title": "Kontakte",
+      "paragraphs": [
+        "Ansprechpersonen der Organisation für das Labor. Aktive Kontakte stehen zuerst, dann folgt die Sortierung nach Namen. Der Kontakt ist in dieser Liste einsehbar. Für berechtigte Personen öffnet der Name das Kontaktformular."
+      ],
+      "items": [
+        {
+          "label": "Name, E-Mail und Telefon",
+          "description": "Der Kontaktname, bei Deaktivierung mit Inaktiv markiert, und darunter die Funktion, für die das Labor die Person anspricht. Daneben stehen E-Mail-Adresse und Telefonnummer. Fehlende Werte werden durch einen Strich angezeigt. Die E-Mail-Adresse öffnet Ihr E-Mail-Programm. Auf einem Telefon startet der Telefonnummernlink einen Anruf."
+        },
+        {
+          "label": "Zuständigkeiten",
+          "description": "Zuständigkeiten des Kontakts, etwa Abrechnung oder Ergebnisse und Berichte, sonst ein Strich. Zuständigkeiten helfen bei der Weiterleitung von Aufgaben und geben keine Berechtigung zum Empfang von Ergebnissen an."
+        },
+        {
+          "label": "Betreute Prüfzentren",
+          "description": "Prüfzentren, die der Kontakt betreut. Wenn keine aufgeführt sind, erscheint Gesamte Organisation."
+        },
+        {
+          "label": "Kontakt hinzufügen",
+          "description": "Öffnet das Formular zum Hinzufügen eines Kontakts. Verfügbar für die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration."
+        },
+        {
+          "label": "Noch keine Kontakte",
+          "description": "Meldung, wenn die Organisation keine Kontakte hat."
+        }
+      ]
+    },
+    {
+      "title": "Portalkonten",
+      "paragraphs": [
+        "Portalkonten gehören zu dieser Organisation. Die Tabelle zeigt aktive Konten zuerst und sortiert dann nach E-Mail-Adresse. Die Startseite zeigt die Angaben der Organisation und ihre aktiven organisationsweiten Kontakte, auch ohne aktuellen Zugriff auf Prüfzentren.",
+        "Für Visiten, Versandlisten und Rückfragen ist ein aktueller Zugriff auf das Prüfzentrum erforderlich. Organisation, Prüfzentrum und Studienzuordnung müssen aktiv sein. Nach Ablauf des Zugriffs kann das Konto keine Datensätze dieses Prüfzentrums mehr öffnen, auch keine selbst erfassten Sendungen."
+      ],
+      "items": [
+        {
+          "label": "Name",
+          "description": "Name der Person, der das Konto gehört. Ist kein Name erfasst, erscheint der Benutzername. Darunter steht die E-Mail-Adresse."
+        },
+        {
+          "label": "Sichtbare Informationen",
+          "description": "Gesamte Organisation umfasst alle aktiven Prüfzentren. Andernfalls stehen die ausgewählten Prüfzentren namentlich in der Tabelle. Letzter Tag zeigt den letzten Tag eines befristeten Zugriffs an. Kein Zugriff auf Prüfzentren (nicht festgelegt) bedeutet, dass kein Zugriff für diese Organisation gespeichert wurde. Mit Ablaufdatum bedeutet Kein Zugriff auf Prüfzentren, dass der letzte Tag verstrichen ist. Ohne Zusatz bedeutet es, dass die gespeicherte Auswahl keine Prüfzentren umfasst."
+        },
+        {
+          "label": "Verknüpfter Kontakt",
+          "description": "Der Kontakt, dem dieses Konto zugeordnet ist, oder ein Strich."
+        },
+        {
+          "label": "Status",
+          "description": "Aktiv oder Inaktiv, die eigene Einstellung des Kontos unabhängig vom Status der Organisation."
+        },
+        {
+          "label": "Letzte Anmeldung",
+          "description": "Zeitpunkt der letzten Anmeldung des Kontos oder Noch nie angemeldet."
+        },
+        {
+          "label": "Zugriff festlegen",
+          "description": "Nur Laboraufsicht, Probenannahme und Kundenbetreuung sowie Administration sehen diese Spalte. Der Link öffnet das Formular zum Festlegen des Portalzugriffs für dieses Konto."
+        },
+        {
+          "label": "Portalkonto hinzufügen",
+          "description": "Nur für Superuser sichtbar. Öffnet das Formular für ein neues Konto in der Administrationskonsole mit vorausgewählter Organisation. Alle anderen erhalten einen Hinweis im Bereich, dass die Administration Portalkonten anlegt."
+        },
+        {
+          "label": "Keine Portalkonten",
+          "description": "Meldung, solange sich niemand aus dieser Organisation anmelden kann."
+        }
+      ]
+    },
+    {
+      "title": "Verlauf",
+      "paragraphs": [
+        "Die jüngsten acht Änderungen der eigenen Angaben der Organisation, älteste davon zuerst. Jeder Eintrag zeigt, was wann geändert wurde, wer die Änderung vorgenommen hat und aus welchem Grund. Änderungen an Prüfzentren, Kontakten und Portalzugriffen stehen in der Chronik."
+      ],
+      "items": [
+        {
+          "label": "Keine Änderungen erfasst",
+          "description": "Meldung, wenn für die Organisation noch keine Änderung erfasst wurde."
+        },
+        {
+          "label": "Seitenfuß",
+          "description": "Zeigt den Namen des Datensatzes, die Zeit der Seitenerstellung und wer die Seite aufgerufen hat. Er erscheint auch im Ausdruck."
+        }
+      ]
+    }
+  ]
+}

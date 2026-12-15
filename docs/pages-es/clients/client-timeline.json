@@ -1,0 +1,109 @@
+{
+  "title": "Cronología de una organización cliente",
+  "purpose": "Consulte todos los cambios registrados en una organización cliente, sus centros, sus contactos y el acceso a sus cuentas del portal, del más reciente al más antiguo.",
+  "summary": "Aquí están los cambios registrados en una organización, sus centros, sus contactos y el acceso al portal, del más reciente al más antiguo. Puede filtrarlos por tipo de cambio o por centro.",
+  "tasks": [
+    {
+      "title": "Consultar qué cambió y por qué",
+      "steps": [
+        "Lea los eventos desde arriba. Cada entrada indica qué pasó, cuándo, quién lo hizo y qué motivo indicó."
+      ]
+    },
+    {
+      "title": "Ver solo un tipo de cambio",
+      "steps": [
+        "Elija un [[Tipo]], por ejemplo Contactos o Acceso al portal, y seleccione [[Aplicar]]."
+      ]
+    },
+    {
+      "title": "Consultar los cambios de un centro",
+      "steps": [
+        "Elija el [[Centro]] y seleccione [[Aplicar]]. Verá los cambios del centro y de los contactos que lo atienden."
+      ]
+    },
+    {
+      "title": "Volver a la organización",
+      "steps": [
+        "Seleccione el nombre de la organización en la ruta de navegación que aparece en la parte superior de la página."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Todo el personal puede consultar esta página independientemente de su rol. Es de solo lectura.",
+    "Las entradas de esta página se conservan tal como se registraron. Cada corrección aparece como una entrada nueva.",
+    "Si elige un centro, quedan fuera los cambios de la organización y del acceso al portal, ya que no corresponden a un único centro.",
+    "Cada entrada muestra el título, la hora, la persona y el motivo. Los valores concretos modificados no aparecen aquí."
+  ],
+  "sections": [
+    {
+      "title": "Filtros",
+      "items": [
+        {
+          "label": "Tipo",
+          "description": "Elija Todos los tipos, Organización para los cambios en sus datos, Centros, Contactos o Acceso al portal para los cambios en lo que puede ver una cuenta del portal de la organización."
+        },
+        {
+          "label": "Centro",
+          "description": "Elija Todos los centros o un centro de la organización, incluso si está inactivo. Al seleccionar un centro, solo se muestran sus cambios y los de los contactos que lo atienden. Se excluyen las modificaciones de la organización y del acceso al portal."
+        },
+        {
+          "label": "Aplicar",
+          "description": "Aplica ambos filtros y vuelve a la primera página."
+        },
+        {
+          "label": "Borrar todo / indicadores de filtros",
+          "description": "Borrar todo restablece la cronología sin filtros. Al quitar un indicador se elimina ese filtro y se conserva el otro. Esta página no incluye buscador."
+        },
+        {
+          "label": "Filtrar y ordenar (teléfonos)",
+          "description": "En una pantalla estrecha, el botón Filtrar y ordenar reúne los filtros para dejar los eventos en primer lugar."
+        }
+      ]
+    },
+    {
+      "title": "Eventos",
+      "paragraphs": [
+        "Una entrada por cada cambio registrado, del más reciente al más antiguo. Los eventos con la misma hora mantienen un orden estable entre páginas. La lista toma los datos del historial de cambios de la organización, sus centros, sus contactos y el acceso de sus cuentas del portal."
+      ],
+      "items": [
+        {
+          "label": "Título de la entrada",
+          "description": "Indica qué pasó, según el código de cambio. Por ejemplo, Organización creada, Organización actualizada, Centro creado, Centro actualizado, Contacto de la organización añadido, Contacto de la organización actualizado o Acceso al portal configurado."
+        },
+        {
+          "label": "Hora",
+          "description": "Fecha y hora del cambio, incluida la zona horaria."
+        },
+        {
+          "label": "Motivo",
+          "description": "Motivo indicado con el cambio. Al crear una organización o un contacto no es obligatorio, por lo que estas entradas pueden no mostrar motivo."
+        },
+        {
+          "label": "Persona",
+          "description": "Miembro del personal que realizó el cambio."
+        },
+        {
+          "label": "Paginación",
+          "description": "25 entradas por página. El tamaño no se puede cambiar aquí. Primera página, Página anterior, Página siguiente y Última página conservan los filtros. El pie muestra el intervalo y el total, con una indicación si los filtros están activos."
+        }
+      ]
+    },
+    {
+      "title": "Estados",
+      "items": [
+        {
+          "label": "Aún no hay eventos registrados",
+          "description": "No hay cambios registrados en la organización."
+        },
+        {
+          "label": "Ningún evento coincide con estos filtros",
+          "description": "Ningún evento coincide con los filtros seleccionados. Bórrelos para ver todos los eventos."
+        },
+        {
+          "label": "No se pueden aplicar estos filtros",
+          "description": "Un valor de filtro no está entre las opciones, por ejemplo un centro de otra organización. No se muestran entradas hasta corregir o quitar el filtro."
+        }
+      ]
+    }
+  ]
+}

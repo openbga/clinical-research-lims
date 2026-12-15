@@ -1,0 +1,238 @@
+{
+  "title": "Organización cliente",
+  "purpose": "Consulte una organización cliente, sus datos, su organización matriz, sus organizaciones miembros, sus centros, sus contactos, sus cuentas del portal y su historial reciente.",
+  "summary": "Consulte cómo contactar con una organización cliente, qué centros, contactos y cuentas del portal tiene y qué ha cambiado recientemente. La supervisión y atención al cliente pueden actualizar estos datos.",
+  "tasks": [
+    {
+      "title": "Encontrar el teléfono o correo de un contacto",
+      "steps": [
+        "Busque a la persona en el panel [[Contactos]].",
+        "Seleccione su correo electrónico o teléfono. En un dispositivo telefónico, el enlace del número inicia una llamada."
+      ]
+    },
+    {
+      "title": "Añadir un contacto",
+      "steps": [
+        "En el panel [[Contactos]], seleccione [[Añadir contacto]].",
+        "Introduzca el nombre y un correo electrónico o un teléfono, y seleccione [[Añadir contacto]]."
+      ]
+    },
+    {
+      "title": "Añadir un centro",
+      "steps": [
+        "En el panel [[Centros]], seleccione [[Añadir centro]].",
+        "Introduzca el nombre del centro y seleccione [[Añadir centro]]."
+      ]
+    },
+    {
+      "title": "Decidir qué puede consultar una cuenta del portal",
+      "steps": [
+        "En el panel [[Cuentas del portal]], seleccione [[Configurar acceso]] en la fila de la cuenta.",
+        "Elija toda la organización o los centros seleccionados y seleccione [[Guardar acceso]]."
+      ]
+    },
+    {
+      "title": "Modificar los datos de la organización",
+      "steps": [
+        "Seleccione [[Editar organización]], modifique los datos y escriba el motivo.",
+        "Seleccione [[Guardar cambios]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Todo el personal puede consultar la página. La supervisión del laboratorio, recepción de muestras y atención al cliente y la administración pueden editar, añadir y configurar el acceso.",
+    "Los contactos son registros del laboratorio. Las cuentas para iniciar sesión en el portal aparecen por separado.",
+    "Una organización, un centro o un contacto inactivo se mantiene en la lista con sus registros y su historial.",
+    "Las notas internas y las instrucciones de los centros son para el personal del laboratorio. El cliente no las ve.",
+    "El panel [[Historial]] muestra los ocho cambios más recientes de la organización. Seleccione [[Cronología]] para ver todos, incluidos los de centros, contactos y acceso al portal."
+  ],
+  "sections": [
+    {
+      "title": "Encabezado",
+      "items": [
+        {
+          "label": "Activo / Inactivo",
+          "description": "Indica si el laboratorio trabaja con la organización. Si está inactiva, un aviso señala que se pueden seguir consultando sus registros y su historial."
+        },
+        {
+          "label": "Cuenta",
+          "description": "Código de cuenta asignado por el laboratorio, mostrado solo si se registró."
+        },
+        {
+          "label": "Tipo de organización",
+          "description": "Aparece en el encabezado si hay un tipo registrado, por ejemplo Hospital o sistema de salud."
+        },
+        {
+          "label": "Especialidad",
+          "description": "Aparece en el encabezado si hay una especialidad registrada, por ejemplo dermatología."
+        },
+        {
+          "label": "Número de contactos",
+          "description": "Cantidad de contactos en la lista de abajo, activos e inactivos."
+        },
+        {
+          "label": "Cronología",
+          "description": "Abre la cronología de la organización. Todo el personal tiene acceso al botón."
+        },
+        {
+          "label": "Editar organización",
+          "description": "Solo para la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración. Abre el formulario de edición."
+        },
+        {
+          "label": "En esta página",
+          "description": "Enlaces a Organización, Centros, Contactos, Cuentas del portal e Historial. El número de elementos de cada lista figura entre paréntesis."
+        },
+        {
+          "label": "Organizaciones cliente",
+          "description": "La ruta de navegación vuelve a la lista. Si abrió el registro desde ella, se restauran la búsqueda, los filtros, el orden y la página."
+        }
+      ]
+    },
+    {
+      "title": "Organización",
+      "items": [
+        {
+          "label": "Tipo de organización",
+          "description": "Tipo de organización. Si no se indicó, muestra Sin registrar."
+        },
+        {
+          "label": "Especialidad",
+          "description": "Especialidad clínica para la que la organización envía principalmente trabajo. Si no se indicó, muestra Sin registrar."
+        },
+        {
+          "label": "Organización matriz",
+          "description": "Organización a la que pertenece esta, con un enlace a su página. Si no hay matriz, aparece Ninguno."
+        },
+        {
+          "label": "Organizaciones miembros",
+          "description": "Organizaciones que tienen a esta como matriz, con las activas primero y luego por nombre. Cada una tiene su enlace. Las organizaciones miembros inactivas se señalan con «(inactivo)». Si no hay ninguna, aparece Ninguno."
+        },
+        {
+          "label": "Responsable de cuenta",
+          "description": "Miembro del personal del laboratorio responsable de la relación con la organización. Si no hay responsable, aparece Sin asignar."
+        },
+        {
+          "label": "Correo electrónico general",
+          "description": "Dirección de correo electrónico compartida de la organización. Al seleccionar el enlace se abre su aplicación de correo electrónico. Esta página no envía mensajes."
+        },
+        {
+          "label": "Teléfono principal",
+          "description": "Teléfono principal de la organización. En un dispositivo telefónico, toque el número para llamar."
+        },
+        {
+          "label": "Dirección postal",
+          "description": "Dirección, oficina, edificio o apartado postal, seguidos de ciudad, estado, provincia o región, código postal y país. Si no se introdujo ningún dato, aparece Sin registrar."
+        },
+        {
+          "label": "Notas internas",
+          "description": "Notas para el personal del laboratorio, o Sin registrar. El cliente no las ve y no se muestran en el portal."
+        }
+      ]
+    },
+    {
+      "title": "Centros",
+      "paragraphs": [
+        "Consultas, clínicas, departamentos hospitalarios, centros quirúrgicos, laboratorios, centros de recogida de muestras y oficinas administrativas de la organización. Los centros activos aparecen primero y después se ordenan por nombre. El acceso al portal puede limitarse a determinados centros."
+      ],
+      "items": [
+        {
+          "label": "Centro, Código, Tipo, Teléfono y Dirección",
+          "description": "Nombre del centro, marcado Inactivo si se ha desactivado, su código, tipo, teléfono, dirección y ciudad. Los tipos son Consulta médica o clínica, Hospital o departamento hospitalario, Centro quirúrgico, Laboratorio, Centro de recogida de muestras, Oficina administrativa o de facturación y Otro. El teléfono permite llamar y los datos vacíos aparecen como guion. El nombre abre el formulario de centro para la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración. El resto del personal ve el nombre como texto."
+        },
+        {
+          "label": "Añadir centro",
+          "description": "Abre el formulario de nuevo centro. Disponible para la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración."
+        },
+        {
+          "label": "Sin centros",
+          "description": "Mensaje que aparece cuando la organización no tiene centros."
+        }
+      ]
+    },
+    {
+      "title": "Contactos",
+      "paragraphs": [
+        "Personas de la organización con las que trata el laboratorio. Los contactos activos aparecen primero y después se ordenan por nombre. El contacto se consulta en esta lista. Para quienes pueden modificar contactos, el nombre abre el formulario."
+      ],
+      "items": [
+        {
+          "label": "Nombre, Correo electrónico y Teléfono",
+          "description": "Nombre del contacto, marcado Inactivo cuando se desactiva, con su función debajo. También muestra el correo y el teléfono. Un guion señala un dato que falta. El correo abre su aplicación de correo y el número permite llamar en un dispositivo telefónico."
+        },
+        {
+          "label": "Responsabilidades",
+          "description": "De qué se ocupa el contacto, por ejemplo Facturación o Resultados e informes. Si el dato falta, aparece un guion. Las responsabilidades permiten derivar tareas. No establecen quién puede recibir resultados."
+        },
+        {
+          "label": "Centros que atiende",
+          "description": "Centros que atiende el contacto. Si no se indica ninguno, aparece Toda la organización."
+        },
+        {
+          "label": "Añadir contacto",
+          "description": "Abre el formulario para añadir un contacto. Disponible para la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración."
+        },
+        {
+          "label": "Aún no hay contactos",
+          "description": "Mensaje que aparece cuando la organización no tiene contactos."
+        }
+      ]
+    },
+    {
+      "title": "Cuentas del portal",
+      "paragraphs": [
+        "Las cuentas del portal pertenecen a esta organización. La tabla muestra primero las activas y después las ordena por correo electrónico. Inicio muestra los datos de la organización y los contactos activos que la atienden en su conjunto, aunque no haya acceso vigente a centros.",
+        "Las visitas, los manifiestos de envío y las consultas requieren acceso vigente al centro. La organización, el centro y la asignación al estudio deben estar activos. Si termina el acceso, la cuenta no puede volver a abrir los registros de ese centro, incluidos los envíos que registró."
+      ],
+      "items": [
+        {
+          "label": "Nombre",
+          "description": "Nombre de la persona titular de la cuenta o nombre de usuario si no se registró el nombre. Debajo figura su correo electrónico."
+        },
+        {
+          "label": "Puede ver",
+          "description": "Toda la organización cubre todos sus centros activos. De lo contrario, la tabla muestra por nombre los centros seleccionados. Último día indica el fin de un acceso con fecha. Sin acceso a centros (sin configurar) significa que no se ha concedido acceso a esta organización. Sin acceso a centros con fecha de finalización significa que el último día ya pasó. Sin acceso a centros, sin más indicaciones, significa que la selección guardada no concede acceso a ningún centro."
+        },
+        {
+          "label": "Contacto vinculado",
+          "description": "Contacto vinculado a la cuenta, o un guion si no lo hay."
+        },
+        {
+          "label": "Estado",
+          "description": "Activo o Inactivo es el estado propio de la cuenta, independiente del estado de la organización."
+        },
+        {
+          "label": "Último inicio de sesión",
+          "description": "Fecha del último inicio de sesión de la cuenta, o Nunca ha iniciado sesión."
+        },
+        {
+          "label": "Configurar acceso",
+          "description": "Columna solo para la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración. Abre el formulario de acceso al portal de la cuenta."
+        },
+        {
+          "label": "Añadir cuenta del portal",
+          "description": "Solo se muestra a un superusuario. Abre el formulario de nueva cuenta en la consola de administración con esta organización seleccionada. Para el resto del personal, la nota del panel indica que un administrador crea las cuentas."
+        },
+        {
+          "label": "Sin cuentas del portal",
+          "description": "Mensaje que aparece cuando nadie de esta organización puede iniciar sesión todavía."
+        }
+      ]
+    },
+    {
+      "title": "Historial",
+      "paragraphs": [
+        "Muestra los últimos ocho cambios registrados en los datos de la organización, del más antiguo al más reciente. Cada entrada indica qué pasó, cuándo, quién hizo el cambio y el motivo. Los cambios de centros, contactos y accesos al portal se consultan en la cronología."
+      ],
+      "items": [
+        {
+          "label": "No hay cambios registrados",
+          "description": "Mensaje que aparece cuando no se ha registrado ningún cambio en la organización."
+        },
+        {
+          "label": "Pie de página",
+          "description": "Indica el nombre del registro, cuándo se generó la página y quién la consultó. También aparece al imprimirla."
+        }
+      ]
+    }
+  ]
+}

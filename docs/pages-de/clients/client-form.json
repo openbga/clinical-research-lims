@@ -1,0 +1,134 @@
+{
+  "title": "Formular für Kundenorganisationen",
+  "purpose": "Legen Sie eine Kundenorganisation an oder ändern Sie Namen, Kontocode, Typ, Fachgebiet, übergeordnete Organisation, Kontobetreuung, Kontaktdaten, Postanschrift und interne Notizen. Beim Bearbeiten können Sie auch den Aktivstatus ändern.",
+  "summary": "Legen Sie eine Kundenorganisation an oder ändern Sie ihre Daten wie Typ, Fachgebiet, übergeordnete Organisation und Kontobetreuung. Änderungen erfordern einen Grund und können die Organisation deaktivieren.",
+  "tasks": [
+    {
+      "title": "Organisation anlegen",
+      "steps": [
+        "Geben Sie den [[Name der Organisation]] ein. Alle anderen Felder sind optional.",
+        "Wählen Sie [[Organisation anlegen]]. Die Seite der Organisation öffnet sich. Dort können Sie Prüfzentren und Kontakte hinzufügen."
+      ]
+    },
+    {
+      "title": "Organisation ändern",
+      "steps": [
+        "Ändern Sie die Angaben und tragen Sie den [[Änderungsgrund]] ein.",
+        "Wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Organisation einer anderen unterordnen",
+      "steps": [
+        "Wählen Sie die [[Übergeordnete Organisation]], zum Beispiel einen Gesundheitsverbund oder eine Praxisgruppe, und den [[Organisationstyp]].",
+        "Beim Bearbeiten geben Sie den [[Änderungsgrund]] ein und wählen [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Kontobetreuung zuweisen",
+      "steps": [
+        "Wählen Sie unter [[Kontobetreuung]] eine Person aus dem Laborpersonal. Geben Sie beim Bearbeiten den Grund an und speichern Sie."
+      ]
+    },
+    {
+      "title": "Zusammenarbeit mit einer Organisation beenden",
+      "steps": [
+        "Deaktivieren Sie [[Aktiv]], geben Sie den Grund ein und speichern Sie. Ihre Datensätze und ihr Verlauf bleiben einsehbar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nur die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration dürfen das Formular öffnen.",
+    "Eine Organisation kann weder sich selbst noch einer eigenen Mitgliedsorganisation untergeordnet werden. Eine solche Auswahl wird abgelehnt.",
+    "Die Kontobetreuung braucht ein aktives Laborkonto mit einer Personalrolle. Ein angegebener Kontocode muss eindeutig sein.",
+    "Zum Speichern müssen Sie mindestens eine Angabe ändern und einen Grund angeben. Beides erscheint im Verlauf der Organisation.",
+    "Wurde die Organisation seit dem Öffnen des Formulars geändert, wird das Speichern abgelehnt und Ihre Eingaben bleiben erhalten. Laden Sie die Seite neu und prüfen Sie den Datensatz."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Das Formular ist in Organisation, Kontaktdaten der Organisation, Postanschrift und Notizen gegliedert. Beim Bearbeiten kommen Status und Änderungsvermerk hinzu. Leerzeichen am Anfang und Ende von Name, Kontocode, Telefonnummer, Ort und Postleitzahl werden vor dem Speichern entfernt. Erfassen Sie nur die benötigten Kontaktdaten, da sich diese auf eine Person beziehen."
+      ],
+      "items": [
+        {
+          "label": "Name der Organisation",
+          "description": "Pflichtfeld mit bis zu 160 Zeichen."
+        },
+        {
+          "label": "Kontocode",
+          "description": "Optional, bis zu 40 Zeichen. Kurzcode des Labors für die Organisation. Das Speichern wird mit «Eine andere Kundenorganisation verwendet diesen Kontocode bereits.» abgelehnt, wenn eine andere Organisation denselben Code hat, auch wenn er gleichzeitig vergeben wurde."
+        },
+        {
+          "label": "Organisationstyp",
+          "description": "Optional. Arzt- oder Facharztpraxis, Klinik oder Gesundheitszentrum, Ambulantes Operationszentrum, Krankenhaus oder Gesundheitsverbund, Einsendendes Labor, Forschungs- oder Hochschuleinrichtung, Gesundheitsamt oder öffentliche Einrichtung, Interne Abteilung oder Sonstige. Der Typ erscheint auf der Organisationsseite und in der Kundenliste und dient dort auch als Filter."
+        },
+        {
+          "label": "Fachgebiet",
+          "description": "Optionaler Freitext mit bis zu 80 Zeichen. Klinisches Fachgebiet, aus dem die Organisation überwiegend Aufträge einsendet, sofern zutreffend. Beispiele sind Dermatologie, Gastroenterologie, Urologie und Frauenheilkunde. Die Organisationsseite und Kundenliste zeigen das Fachgebiet an. Die Suche in der Liste berücksichtigt es. Das Labor verwendet eigene Begriffe ohne Abgleich mit einer Liste."
+        },
+        {
+          "label": "Übergeordnete Organisation",
+          "description": "Optional. Wählen Sie Keine übergeordnete Organisation, wenn es keine gibt. Gemeint ist der Gesundheitsverbund, die Praxisgruppe oder das Netzwerk, dem die Organisation angehört. Geben Sie einen Teil des Namens ein, um eine bestehende Organisation auszuwählen. Die Organisation kann weder sich selbst noch einer eigenen Mitgliedsorganisation auf irgendeiner Ebene untergeordnet werden. Eine solche Schleife führt beim Speichern zu einer Fehlermeldung. Beim Bearbeiten steht die bearbeitete Organisation selbst nicht zur Auswahl. Die übergeordnete Organisation wird beim Festlegen oder Ändern geprüft."
+        },
+        {
+          "label": "Kontobetreuung",
+          "description": "Optional. Wählen Sie Keine Kontobetreuung, wenn keine Person zugewiesen werden soll. Die Kontobetreuung pflegt die Beziehung zur Organisation. Sie erfordert ein aktives Laborkonto mit einer der acht Personalrollen. Portalkonten und inaktive Konten werden mit «Wählen Sie ein aktives Konto des Laborpersonals für die Kontobetreuung aus.» abgelehnt. Beim Festlegen oder Ändern wird der aktuelle Status beim Speichern geprüft. Eine ausgeschiedene Person bleibt als inaktiv markiert und bleibt beim Speichern anderer Änderungen zugewiesen. Als Ersatz werden nur aktive Konten mit Personalrolle angeboten."
+        },
+        {
+          "label": "Allgemeine E-Mail-Adresse",
+          "description": "Optional. Gemeinsame E-Mail-Adresse der Organisation. Die Adresse muss gültig sein."
+        },
+        {
+          "label": "Zentrale Telefonnummer",
+          "description": "Optional, bis zu 40 Zeichen. Die Nummer wird wie eingegeben angezeigt."
+        },
+        {
+          "label": "Straße und Hausnummer sowie Adresszusatz, Gebäude oder Postfach",
+          "description": "Optional, jeweils bis zu 160 Zeichen."
+        },
+        {
+          "label": "Ort, Bundesland, Provinz oder Region, Postleitzahl und Land",
+          "description": "Optional. Die internationale Adresse wird als Freitext erfasst. Ort, Bundesland, Provinz oder Region und Land fassen je bis zu 80 Zeichen, Postleitzahl bis zu 20 Zeichen. Es gibt keine Auswahlliste oder Prüfung auf ein bestimmtes Format. Lassen Sie Land leer, wenn es sich um das Land des Labors handelt."
+        },
+        {
+          "label": "Interne Notizen",
+          "description": "Optional. Interne Notizen für das Laborpersonal. Kunden sehen sie nicht."
+        },
+        {
+          "label": "Aktiv",
+          "description": "Nur beim Bearbeiten. Die Deaktivierung behält Datensätze und Verlauf der Organisation bei und macht ihre Studienvisiten im Portal unverfügbar. Die einzelnen Portalkonten behalten ihren Status Aktiv. Wer sich anmelden kann, behält auf der Startseite Zugriff auf das Organisationsverzeichnis."
+        },
+        {
+          "label": "Änderungsgrund",
+          "description": "Pflichtfeld beim Bearbeiten. Der Grund wird mit der Änderung im Organisationsverlauf gespeichert."
+        }
+      ]
+    },
+    {
+      "title": "Speichern",
+      "items": [
+        {
+          "label": "Organisation anlegen / Änderungen speichern",
+          "description": "Zum Anlegen gibt es Organisation anlegen, zum Bearbeiten Änderungen speichern. Beide speichern und öffnen die Organisationsseite. Das Protokoll erfasst bei Anlage und Änderung die Person sowie die Zeit. Bei Änderungen speichert es auch die Werte vorher und nachher, einschließlich Typ, übergeordneter Organisation und Kontobetreuung. Ohne Änderung erscheint «Ändern Sie vor dem Speichern mindestens eine Angabe.» Bei Entzug der zur Verwaltung nötigen Rolle während des Speicherns wird das Speichern abgelehnt."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zur Kundenliste zurück, wenn Sie eine Organisation anlegen, und zur Organisationsseite, wenn Sie sie bearbeiten."
+        },
+        {
+          "label": "Eingaben bei automatischer Abmeldung behalten",
+          "description": "Wird Ihre Sitzung wegen eines Zeitlimits beendet, behält das Formular für neue Organisationen Ihre Eingaben in diesem Browser nur für Ihr Konto. Wenn Sie sich wieder anmelden, werden sie einmal im selben Formular wiederhergestellt. Die Eingaben bleiben 24 Stunden erhalten. Das Bearbeitungsformular speichert keine Eingaben. Dateien, Passwörter und Felder mit Patienteninformationen werden nie gespeichert."
+        },
+        {
+          "label": "Änderung durch eine andere Person",
+          "description": "Wurde die Organisation seit dem Öffnen des Formulars geändert, wird das Speichern mit «Diese Kundenorganisation wurde geändert. Laden Sie die Seite neu und prüfen Sie den aktuellen Datensatz.» abgelehnt. Das gilt auch, wenn ein unveränderter Wert nicht mehr angeboten wird, etwa nach Austausch und Deaktivierung der zuvor zugewiesenen Kontobetreuung."
+        },
+        {
+          "label": "Hinweis bei Inaktivität",
+          "description": "Solange die Organisation als inaktiv gespeichert ist, weist das Bearbeitungsformular darauf hin, dass Datensätze und Verlauf einsehbar bleiben."
+        }
+      ]
+    }
+  ]
+}

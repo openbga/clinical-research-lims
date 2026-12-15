@@ -1,0 +1,172 @@
+{
+  "title": "Organismes clients",
+  "purpose": "Trouvez les organismes auxquels le laboratoire fournit ses services et ouvrez leurs centres, contacts et comptes du portail.",
+  "summary": "Retrouvez les organismes servis par le laboratoire, comme les cabinets, cliniques, hôpitaux et laboratoires adresseurs. Ouvrez-en un pour voir ses centres, ses contacts et ses comptes du portail.",
+  "tasks": [
+    {
+      "title": "Trouver un organisme",
+      "steps": [
+        "Saisissez un nom, un code de compte, un e-mail, un téléphone ou une ville dans [[Rechercher]], puis sélectionnez [[Appliquer]].",
+        "Sélectionnez le nom de l’organisme pour ouvrir sa page."
+      ]
+    },
+    {
+      "title": "Ajouter un organisme",
+      "steps": [
+        "Sélectionnez [[Nouvel organisme]], indiquez au moins le nom de l’organisme, puis sélectionnez [[Créer l’organisme]].",
+        "Sur la page de l’organisme, ajoutez ses centres et ses contacts."
+      ]
+    },
+    {
+      "title": "Trouver les organismes sans contact actif",
+      "steps": [
+        "Sélectionnez [[Plus de filtres]], choisissez Aucun contact actif dans [[Contacts]] et sélectionnez [[Appliquer]]."
+      ]
+    },
+    {
+      "title": "Lister les organismes d’un type ou d’une région",
+      "steps": [
+        "Sélectionnez [[Plus de filtres]], choisissez un [[Type d’organisme]] ou saisissez un [[État, province ou région]], puis sélectionnez [[Appliquer]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Tout le personnel peut consulter la liste. L’ajout et la modification sont réservés à la supervision du laboratoire, à la réception des échantillons et au service aux clients, et à l’administration.",
+    "Un organisme inactif reste dans la liste avec ses dossiers et son historique. Choisissez Actif dans [[Statut]] pour le masquer.",
+    "La recherche ne couvre pas les noms des contacts, les lignes d’adresse, les codes postaux, les pays ni les notes internes.",
+    "Sélectionner une adresse e-mail ouvre votre messagerie. Cette page n’envoie aucun message."
+  ],
+  "sections": [
+    {
+      "title": "Recherche et actions",
+      "items": [
+        {
+          "label": "Rechercher",
+          "description": "Recherche le nom de l’organisme, le code de compte, la spécialité, l’adresse e-mail générale, le téléphone principal, la ville ou la région, sans distinction de casse. La recherche ne couvre ni les contacts, ni les lignes d’adresse, ni le code postal, ni le pays, ni les notes."
+        },
+        {
+          "label": "Statut",
+          "description": "Se trouve à côté de la recherche. Tous les statuts et Tous incluent les organismes actifs et inactifs. Actif ou Inactif conserve uniquement les organismes au statut choisi."
+        },
+        {
+          "label": "Type d’organisme",
+          "description": "Dans Plus de filtres, choisissez Tous les types ou sélectionnez Cabinet médical ou spécialisé, Clinique ou centre de santé, Centre de chirurgie ambulatoire, Hôpital ou réseau de santé, Laboratoire adresseur, Établissement de recherche ou d’enseignement supérieur, Organisme de santé publique ou organisme gouvernemental, Service interne ou Autre. Si vous choisissez un type, les organismes dont le type est inconnu sont exclus."
+        },
+        {
+          "label": "État, province ou région",
+          "description": "Dans Plus de filtres. Se saisit en texte libre. Affiche les organismes dont le champ État, province ou région correspond exactement à votre saisie, sans distinction de casse. Saisissez la région telle qu’elle a été enregistrée. Les organismes sans région sont exclus."
+        },
+        {
+          "label": "Contacts",
+          "description": "Dans Plus de filtres. Choisissez Tous les contacts ou Aucun contact actif. La seconde option affiche seulement les organismes dépourvus de contact actif, y compris ceux qui n’ont aucun contact. Ajoutez le statut Actif pour exclure les organismes inactifs."
+        },
+        {
+          "label": "Nouvel organisme",
+          "description": "La supervision du laboratoire, la réception des échantillons et le service aux clients, et l’administration peuvent créer un organisme ici. Le bouton est masqué pour les autres rôles et le serveur refuse leurs demandes. La liste vide propose la même action."
+        },
+        {
+          "label": "Lien vers l’organisme",
+          "description": "Le nom ouvre la page de l’organisme. Le lien Organismes clients dans le fil d’Ariane permet de retrouver la recherche, les filtres, le tri et la page en cours."
+        },
+        {
+          "label": "Lien e-mail",
+          "description": "Ouvre votre messagerie. Cette page n’envoie aucun message."
+        }
+      ]
+    },
+    {
+      "title": "Colonnes",
+      "items": [
+        {
+          "label": "Organisme",
+          "description": "Nom de l’organisme. Trié par nom dans l’ordre croissant par défaut. Cette colonne apparaît toujours."
+        },
+        {
+          "label": "Code de compte",
+          "description": "Code court de l’organisme attribué par le laboratoire, ou un tiret s’il n’est pas renseigné. Permet de trier la liste."
+        },
+        {
+          "label": "Type",
+          "description": "Type d’organisme ou un tiret. La spécialité figure en dessous si elle est renseignée, suivie le cas échéant de Rattaché à et du nom de l’organisme de rattachement. Permet de trier la liste. Sur les écrans de moins de 1366 pixels, la colonne reste masquée tant que vous ne l’affichez pas dans Colonnes."
+        },
+        {
+          "label": "Statut",
+          "description": "Actif ou Inactif. Permet de trier la liste."
+        },
+        {
+          "label": "E-mail",
+          "description": "Adresse e-mail générale, ou un tiret. Permet de trier la liste."
+        },
+        {
+          "label": "Téléphone",
+          "description": "Téléphone principal, ou un tiret. Permet de trier la liste."
+        },
+        {
+          "label": "Ville et Région",
+          "description": "Deux colonnes de l’adresse postale. Un tiret représente une valeur manquante. Les deux colonnes permettent de trier la liste."
+        }
+      ]
+    },
+    {
+      "title": "Commandes du tableau",
+      "paragraphs": [
+        "Le personnel actif peut consulter la liste. Les comptes du portail client sont refusés. Un filtre non valide ne présente aucune ligne et affiche « Ces filtres ne peuvent pas être appliqués ». Des messages distincts indiquent quoi faire lorsque la recherche ne donne aucun résultat ou lorsque la liste est vide. Une taille de page non prise en charge affiche une erreur. Un tri non pris en charge rétablit le tri par défaut."
+      ],
+      "items": [
+        {
+          "label": "Filtrer et trier (téléphones)",
+          "description": "Sur un écran étroit, le bouton Filtrer et trier regroupe la recherche, les filtres, Appliquer, Tout effacer, Colonnes et les liens de tri afin de présenter les lignes en premier. Le bouton affiche le nombre de filtres en cours. Une ligne à côté résume ces filtres et le tri actuel."
+        },
+        {
+          "label": "Appliquer",
+          "description": "Combine la recherche et les filtres sélectionnés pour l’ensemble des organismes et revient à la première page."
+        },
+        {
+          "label": "Plus de filtres",
+          "description": "Ouvre les filtres Type d’organisme, État, province ou région et Contacts. Le panneau reste ouvert tant que l’un de ces filtres est actif ou non valide."
+        },
+        {
+          "label": "Tout effacer / pastilles de filtres",
+          "description": "Tout effacer s’affiche si une recherche ou un filtre est actif et rétablit l’adresse sans filtre. Supprimer une pastille enlève uniquement ce critère, conserve les autres et revient à la première page."
+        },
+        {
+          "label": "En-têtes de colonnes",
+          "description": "Les en-têtes comportant un lien trient tous les dossiers correspondants, sur toutes les pages."
+        },
+        {
+          "label": "Colonnes",
+          "description": "Affichez, masquez ou déplacez les colonnes. La colonne Organisme reste visible. La disposition est enregistrée pour votre compte et s’applique à vos autres postes. Les données, la recherche et le tri sont conservés. Réinitialiser les colonnes rétablit la disposition par défaut."
+        },
+        {
+          "label": "Lignes par page",
+          "description": "25 par défaut. Choisissez 25, 50 ou 100 et sélectionnez Afficher. Modifier la taille de page renvoie à la première page. Vos choix de taille et de tri sont mémorisés pour votre compte."
+        },
+        {
+          "label": "Pagination",
+          "description": "Première page, Page précédente, Page suivante et Dernière page conservent les filtres et le tri. Le bas de la page indique la plage affichée, le total et, s’il y a lieu, l’application de filtres."
+        }
+      ]
+    },
+    {
+      "title": "Boîte de dialogue de disposition des colonnes",
+      "items": [
+        {
+          "label": "Cases des colonnes",
+          "description": "Les modifications s’appliquent immédiatement. Cochez une colonne pour l’afficher ou décochez-la pour la masquer. Les colonnes toujours visibles sont fixes."
+        },
+        {
+          "label": "Monter ou descendre une colonne",
+          "description": "Déplace la colonne dans l’ordre affiché. Vous pouvez aussi faire glisser les en-têtes des colonnes déplaçables."
+        },
+        {
+          "label": "Réinitialiser les colonnes",
+          "description": "Rétablit pour votre compte l’ordre et la visibilité par défaut des colonnes de ce tableau."
+        },
+        {
+          "label": "Terminé / Fermer",
+          "description": "Ferme la boîte de dialogue. Les modifications de disposition ont déjà été appliquées et enregistrées. Aucun dossier n’est modifié."
+        }
+      ]
+    }
+  ]
+}
