@@ -1,4 +1,4 @@
-{% load ui %}{% comment %}
+{% load i18n ui %}{% comment %}
 One navigation item, rendered by the {% nav_item %} and {% portal_nav_item %} tags
 (core/templatetags/navigation.py), which declare every item and the routes that mark it current.
 Parameters:
@@ -19,7 +19,7 @@ Usage: {% load navigation %}<ul class="vr-nav-list">{% nav_item "clients" %}</ul
     {% if icon %}{% icon name=icon %}{% endif %}<span>{{ label }}</span>{% if count %}<span class="vr-navlink-count">{{ count }}</span>{% endif %}
   </a>
   {% else %}
-  <span class="vr-navlink is-unavailable">{% if icon %}{% icon name=icon %}{% endif %}<span>{{ label }}</span> <span class="vr-navlink-note">Planned</span></span>
+  <span class="vr-navlink is-unavailable">{% if icon %}{% icon name=icon %}{% endif %}<span>{{ label }}</span> <span class="vr-navlink-note">{% translate "Planned" %}</span></span>
   {% endif %}
 </li>
 {% endif %}

@@ -3,6 +3,8 @@
 (function () {
   "use strict";
 
+  var uiText = window.vrUi.text;
+
   function init() {
     var element = document.getElementById("vr-form-dialog");
     var registry = document.getElementById("vr-form-routes");
@@ -184,7 +186,7 @@
       text.replaceChildren(document.createTextNode(message));
       errorRegion.hidden = false;
       if (retry) {
-        var button = window.vrUi.button("Try again", "secondary", true);
+        var button = window.vrUi.button(uiText("tryAgain"), "secondary", true);
         button.classList.add("ms-2");
         button.setAttribute("data-vr-form-retry", "");
         text.after(button);
@@ -306,7 +308,7 @@
         active = true;
         needsFocus = true;
         dialog.classList.remove("modal-fullscreen");
-        maximize.textContent = "Maximize";
+        maximize.textContent = uiText("maximize");
         maximize.setAttribute("aria-pressed", "false");
         modal.show(source);
         setBusy();
@@ -331,9 +333,9 @@
         content.replaceChildren();
         var status = document.createElement("p");
         status.setAttribute("role", "status");
-        status.textContent = "Loading form…";
+        status.textContent = uiText("loading");
         content.append(status);
-        title.textContent = "Loading form";
+        title.textContent = uiText("loadingTitle");
       }
       // HTMX owns transport, CSRF inheritance, submitter values, and script execution.
       window.htmx.ajax("GET", url, {
@@ -360,7 +362,7 @@
         });
       }
       var heading = page.querySelector(".vr-page-header h1, h1");
-      title.textContent = heading ? heading.textContent.trim() : "Form";
+      title.textContent = heading ? heading.textContent.trim() : uiText("form");
       setSize(page.getAttribute("data-vr-form-size"));
       // Query-only sort/pager links belong to the form URL, while the document stays
       // on its background record. Resolve them once so modified clicks work too.
@@ -418,12 +420,12 @@
       }
       form.dataset.vrLocalReady = "true";
       form.action = form.getAttribute("action") ? new URL(form.getAttribute("action"), window.location.href).href : window.location.href;
-      var button = window.vrUi.button(form.getAttribute("data-vr-local-form") || "Open form", "secondary");
+      var button = window.vrUi.button(form.getAttribute("data-vr-local-form") || uiText("openForm"), "secondary");
       form.before(button);
       form.hidden = true;
       form.remove(); // Keep field IDs out of the background while another form is open.
       if (!form.querySelector("[data-vr-form-close], .vr-form-actions .btn-link")) {
-        var cancel = window.vrUi.button("Cancel", "quiet");
+        var cancel = window.vrUi.button(uiText("cancel"), "quiet");
         cancel.setAttribute("data-vr-form-close", "");
         var actions = form.querySelector(".vr-form-actions") || form;
         actions.insertBefore(cancel, actions.querySelector("button[type=submit]"));
@@ -466,7 +468,7 @@
       }
       event.preventDefault();
       event.stopPropagation();
-      var cancel = inside && (link.hasAttribute("data-vr-form-close") || link.textContent.trim() === "Cancel");
+      var cancel = inside && (link.hasAttribute("data-vr-form-close") || link.hasAttribute("data-vr-form-cancel"));
       confirmLeave(function () {
         dirty = false;
         if (cancel) {
@@ -493,7 +495,7 @@
         confirmLeave(close);
       } else if (target.hasAttribute("data-vr-form-maximize")) {
         var full = dialog.classList.toggle("modal-fullscreen");
-        target.textContent = full ? "Restore size" : "Maximize";
+        target.textContent = full ? uiText("restore") : uiText("maximize");
         target.setAttribute("aria-pressed", full ? "true" : "false");
         modal.handleUpdate();
       } else if (target.hasAttribute("data-vr-form-retry") && retryUrl) {
@@ -720,8 +722,8 @@
         window.location.assign(discarded);
       } else {
         detail.shouldSwap = false;
-        showError(status === 403 ? "You do not have permission for this action. Your input was kept." :
-          "The form could not be loaded or saved. Your input was kept; try again.", Boolean(retryUrl));
+        showError(status === 403 ? uiText("formDenied") :
+          uiText("formFailed"), Boolean(retryUrl));
       }
     });
     document.addEventListener("htmx:afterSwap", function (event) {
@@ -752,15 +754,15 @@
         }
         if (isDialogRequest(event) && !nativeLeaving) {
           showError(name === "htmx:responseError" && event.detail.xhr.status === 403 ?
-            "You do not have permission for this action. Your input was kept." :
-            "The request could not be completed. Your input was kept; check the connection and try again.", Boolean(retryUrl));
+            uiText("formDenied") :
+            uiText("formOffline"), Boolean(retryUrl));
         }
       });
     });
 
     var dedicated = document.querySelector("main[data-vr-form-page]");
     if (dedicated) {
-      var cancel = Array.from(dedicated.querySelectorAll("a[href]")).find(function (link) { return link.textContent.trim() === "Cancel"; });
+      var cancel = dedicated.querySelector("a[data-vr-form-cancel]");
       var crumbs = Array.from(dedicated.querySelectorAll(".breadcrumb a[href]"));
       directDestination = cancel ? cancel.href : (crumbs.length ? crumbs[crumbs.length - 1].href : "/");
       begin();

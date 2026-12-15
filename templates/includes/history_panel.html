@@ -20,10 +20,10 @@ Usage:
     {% for event in schedule_events|dictsort:"occurred_at" %}{% history_item title="Delivery target changed" at=event.occurred_at actor=event.actor reason=event.reason %}{% endfor %}
   {% endhistory_panel %}
 {% endcomment %}{% if not form_dialog %}
-{% load ui %}{% with items=body %}{% panel title=title heading_id=heading_id class=class|add:" vr-page-only" count=slots.count|default:count %}
+{% load i18n ui %}{% with items=body %}{% panel title=title heading_id=heading_id class=class|add:" vr-page-only" count=slots.count|default:count %}
 {% if events %}
 <ol class="vr-timeline">
   {% if items %}{{ items }}{% else %}{% for event in events %}{% history_item title=event.action|action_label at=event.occurred_at actor=event.actor reason=event.reason detail=event.detail by=None changes=None extra=None %}{% endfor %}{% endif %}
 </ol>
-{% else %}{% empty_state kind="empty" title=empty_title|default:"No recorded changes yet" body=empty_body action_url=None clear_url=None %}{% endif %}
+{% else %}{% empty_state kind="empty" title=empty_title|default:_("No recorded changes yet") body=empty_body action_url=None clear_url=None %}{% endif %}
 {% endpanel %}{% endwith %}{% endif %}

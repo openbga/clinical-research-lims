@@ -17,6 +17,8 @@
     return; // Fragment extra_js may load this file again.
   }
 
+  var uiText = window.vrUi.text;
+  var language = document.documentElement.lang;
   var LONG_LIST = 8; // more options than this: the menu gets a search box
   var GAP = 4; // px between a control and its floating menu
   var MARGIN = 8; // px a floating menu keeps from the viewport edge
@@ -266,6 +268,7 @@
       text = select.getAttribute("aria-label") || "";
     }
     text = text.replace(/\*/g, "").replace(/\s+/g, " ").trim();
+    if (language !== "en") { return text; }
     // Lower-case the first letter unless the word is an abbreviation ("ZIP code", "PO box").
     return /^[A-Z][A-Z0-9]/.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1);
   }
@@ -292,7 +295,10 @@
     }
     var form = select.form;
     var filter = form && (form.getAttribute("method") || "get").toLowerCase() === "get";
-    empty.text = filter ? "Any " + thing : ["Choose", article(thing), thing].filter(Boolean).join(" ");
+    if (!filter && language === "en") {
+      thing = [article(thing), thing].filter(Boolean).join(" ");
+    }
+    empty.text = uiText(filter ? "any" : "choose", { label: thing });
   }
 
   // A select that may be empty (an "Any …" filter, an optional field, a multi-select) gets a clear
@@ -307,7 +313,7 @@
     var button = document.createElement("button");
     button.type = "button";
     button.className = "vr-ts-clear";
-    button.setAttribute("aria-label", "Clear " + (label || "selection"));
+    button.setAttribute("aria-label", label ? uiText("clearField", { label: label }) : uiText("clearSelection"));
     button.append(fragment(icon("x")));
     picker.wrapper.classList.add("vr-clearable");
     picker.wrapper.append(button);
@@ -375,7 +381,7 @@
       hideSelected: multiple,
       closeAfterSelect: !multiple,
       refreshThrottle: 0,
-      placeholder: multiple ? "Type to search" : empty ? empty.text : "",
+      placeholder: multiple ? uiText("searchHint") : empty ? empty.text : "",
       render: {
         // The chosen option carries a tick (shown by CSS on .selected), as well as its weight.
         option: function (data, escape) {
@@ -383,10 +389,10 @@
             '<span class="vr-ts-check">' + icon("check2") + "</span></div>";
         },
         no_results: function (data, escape) {
-          return '<div class="no-results">No matches for “' + escape(data.input) + "”.</div>";
+          return '<div class="no-results">' + escape(uiText("noMatches", { query: data.input })) + "</div>";
         },
-        loading_more: function () {
-          return '<div class="loading-more-results">Loading more…</div>';
+        loading_more: function (data, escape) {
+          return '<div class="loading-more-results">' + escape(uiText("loadMore")) + "</div>";
         },
         no_more_results: function () {
           return "";
@@ -424,8 +430,8 @@
     if (!searchable) {
       typeAhead(picker);
     } else if (!multiple) {
-      picker.control_input.setAttribute("placeholder", "Type to filter");
-      picker.control_input.setAttribute("aria-label", "Filter options");
+      picker.control_input.setAttribute("placeholder", uiText("filterHint"));
+      picker.control_input.setAttribute("aria-label", uiText("filterOptions"));
       picker.control_input.classList.add("form-control", "form-control-sm");
       picker.control_input.before(fragment(icon("search")));
     }
@@ -464,7 +470,7 @@
           return "<div>" + escape(data.text) + (data.note ? ' <span class="vr-ts-meta">· ' + escape(data.note) + "</span>" : "") + "</div>";
         },
         option_create: function (data, escape) {
-          return '<div class="create">Use “' + escape(data.input) + "”</div>";
+          return '<div class="create">' + escape(uiText("useInput", { value: data.input })) + "</div>";
         },
         no_results: null,
       },
@@ -516,9 +522,9 @@
       if (offset === "UTC") {
         offset = "UTC±00:00";
       }
-      return "Laboratory time, " + short + (offset.indexOf(short) === -1 ? " (" + offset + ")" : "");
+      return uiText("labTimeZone", { zone: short + (offset.indexOf(short) === -1 ? " (" + offset + ")" : "") });
     } catch (error) {
-      return "Laboratory time";
+      return uiText("labTime");
     }
   }
 
@@ -610,7 +616,7 @@
     hint.id = id + "_format";
     var keys = document.createElement("span");
     keys.className = "visually-hidden";
-    keys.textContent = "Format " + format + (datetime ? ", 24-hour. " : ". ") + "Alt+Down opens the calendar. ";
+    keys.textContent = uiText(datetime ? "dateTimeHint" : "dateHint", { format: format }) + " ";
     hint.append(keys, datetime ? zoneLabel(this.zone) : "");
     var error = document.createElement("div");
     error.className = "invalid-feedback vr-date-error";
@@ -715,17 +721,17 @@
     var value = this.parse(text);
     if (!value) {
       this.setNative(text);
-      this.setError("Enter " + (this.datetime ? "a date and time" : "a date") + " as " + this.format + ".");
+      this.setError(uiText(this.datetime ? "dateTimeError" : "dateError", { format: this.format }));
       return false;
     }
     this.setNative(value);
     this.input.value = this.display(value);
     if (this.min && value < this.min) {
-      this.setError("Enter " + this.display(this.min) + " or later.");
+      this.setError(uiText("minimum", { minimum: this.display(this.min) }));
       return false;
     }
     if (this.max && value > this.max) {
-      this.setError("Enter " + this.display(this.max) + " or earlier.");
+      this.setError(uiText("maximum", { maximum: this.display(this.max) }));
       return false;
     }
     this.setError("");
@@ -748,7 +754,7 @@
     var popover = document.createElement("div");
     popover.className = "vr-popover vr-datepicker vr-floating" + (this.datetime ? " vr-datetime" : "");
     popover.setAttribute("role", "dialog");
-    popover.setAttribute("aria-label", this.datetime ? "Choose a date and time" : "Choose a date");
+    popover.setAttribute("aria-label", uiText(this.datetime ? "chooseDateTime" : "chooseDate"));
     popover.hidden = true;
     var host = document.createElement("div");
     host.className = "vr-cal-host";
@@ -765,7 +771,7 @@
       time.autocomplete = "off";
       time.setAttribute("inputmode", "numeric");
       label.htmlFor = time.id;
-      label.textContent = "Time";
+      label.textContent = uiText("time");
       var zone = document.createElement("span");
       zone.className = "vr-tz";
       zone.textContent = zoneLabel(this.zone);
@@ -789,30 +795,30 @@
       return button;
     }
     if (this.datetime) {
-      shortcut("Now", "secondary", function () {
+      shortcut(uiText("now"), "secondary", function () {
         var now = labClock(self.zone);
         self.set(now.date, now.time + (self.seconds ? ":" + now.second : ""));
         self.close(true);
       });
-      shortcut("Today", "secondary", function () {
+      shortcut(uiText("today"), "secondary", function () {
         self.pickDate(labClock(self.zone).date, self.parts().time);
       });
     } else {
-      shortcut("Today", "secondary", function () {
+      shortcut(uiText("today"), "secondary", function () {
         self.set(labClock(self.zone).date);
         self.close(true);
       });
-      shortcut("Yesterday", "secondary", function () {
+      shortcut(uiText("yesterday"), "secondary", function () {
         self.set(shiftDate(labClock(self.zone).date, -1));
         self.close(true);
       });
     }
-    shortcut("Clear", "quiet", function () {
+    shortcut(uiText("clear"), "quiet", function () {
       self.set("");
       self.close(true);
     }).classList.add("ms-auto");
     if (this.datetime) {
-      shortcut("Done", "primary", function () { self.applyTime(true); });
+      shortcut(uiText("done"), "primary", function () { self.applyTime(true); });
     }
     popover.append(shortcuts);
     popover.addEventListener("keydown", function (event) {
@@ -887,8 +893,9 @@
     var shown = parts.date || today;
     this.pending = parts.date;
     this.calendar = new window.VanillaCalendarPro.Calendar(this.host, {
-      firstWeekday: 0, // United States: weeks start on Sunday.
-      locale: "en-US",
+      firstWeekday: 0, // Keep Sunday first in every language.
+      locale: language === "en" ? "en-US" : language,
+      labels: window.vrUi.calendarLabels,
       dateToday: today,
       dateMin: this.min ? this.min.slice(0, 10) : "1900-01-01",
       dateMax: this.max ? this.max.slice(0, 10) : "2099-12-31",
@@ -993,14 +1000,7 @@
 
   // ---------------------------------------------------------------- files
 
-  function sizeText(bytes) {
-    if (bytes < 1024) {
-      return bytes + " bytes";
-    }
-    return bytes < 1048576 ? Math.round(bytes / 1024) + " KB" : (bytes / 1048576).toFixed(1) + " MB";
-  }
-
-  var FILE_TYPES = { "application/pdf": "PDF", "image/png": "PNG", "image/jpeg": "JPEG", "text/csv": "CSV", "image/*": "images" };
+  var FILE_TYPES = { "application/pdf": "PDF", "image/png": "PNG", "image/jpeg": "JPEG", "text/csv": "CSV", "image/*": uiText("images") };
 
   // "image/png,image/jpeg" -> "PNG or JPEG"; the drop zone's hint and the input's description.
   function acceptText(accept) {
@@ -1012,7 +1012,7 @@
         names.push(name);
       }
     });
-    return names.length > 1 ? names.slice(0, -1).join(", ") + " or " + names[names.length - 1] : names[0] || "";
+    return new Intl.ListFormat(language === "en" ? "en-GB" : language, { type: "disjunction" }).format(names);
   }
 
   function initFile(zone) {
@@ -1026,13 +1026,13 @@
     function show() {
       var files = Array.prototype.slice.call(input.files || []);
       name.textContent = files.length ? files.map(function (file) {
-        return file.name + " (" + sizeText(file.size) + ")";
+        return file.name + " (" + window.vrUi.fileSize(file.size) + ")";
       }).join(", ") : name.getAttribute("data-vr-file-empty");
       zone.classList.toggle("vr-file-chosen", files.length > 0);
     }
     var hint = zone.querySelector(".vr-drop-hint");
     if (hint && input.accept) {
-      hint.textContent = acceptText(input.accept) + " files";
+      hint.textContent = uiText("fileTypes", { types: acceptText(input.accept) });
       hint.id = input.id + "_accept";
       input.setAttribute("aria-describedby", [input.getAttribute("aria-describedby"), hint.id].filter(Boolean).join(" "));
     }
@@ -1072,7 +1072,7 @@
     var button = document.createElement("button");
     button.type = "button";
     button.className = "vr-search-clear";
-    button.setAttribute("aria-label", "Clear text");
+    button.setAttribute("aria-label", uiText("clearText"));
     button.append(fragment(icon("x")));
     function sync() {
       button.hidden = !input.value || input.disabled;

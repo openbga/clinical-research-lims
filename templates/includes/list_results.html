@@ -22,8 +22,8 @@ Usage:
     <div class="vr-table-wrap"><table class="table table-hover vr-table">...</table></div>
   {% endlist_results %}
 {% endcomment %}
-{% load ui %}{% if has_rows %}{{ body }}
+{% load i18n ui %}{% if has_rows %}{{ body }}
 {% if paginated %}{% pagination page_obj=items noun=noun filtered=filtered post_name=post_name page_parameter=page_parameter %}{% endif %}
-{% elif invalid %}{% empty_state kind="error" title="These filters cannot be applied" body=error_body|default:"Correct the highlighted filter above. No results are shown until every filter is valid." clear_url=clear_url %}
-{% elif filtered %}{% firstof noun "records" as plural %}{% firstof no_results_title "No "|add:plural|add:" match these filters" as nr_title %}{% empty_state kind="no-results" title=nr_title body=no_results_body|default:"Check the spelling or clear the filters." clear_url=clear_url invalid=False %}
+{% elif invalid %}{% empty_state kind="error" title=_("These filters cannot be applied") body=error_body|default:_("Correct the highlighted filter above. No results are shown until every filter is valid.") clear_url=clear_url %}
+{% elif filtered %}{% blocktranslate with noun=noun|default:_("records") asvar default_title %}No {{ noun }} match these filters{% endblocktranslate %}{% empty_state kind="no-results" title=no_results_title|default:default_title body=no_results_body|default:_("Check the spelling or clear the filters.") clear_url=clear_url invalid=False %}
 {% else %}{% empty_state kind="empty" title=empty_title body=empty_body action_url=action_url action_label=action_label clear_url=None %}{% endif %}

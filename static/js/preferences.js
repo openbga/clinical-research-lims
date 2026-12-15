@@ -84,15 +84,9 @@
   // been saved. Say so where Django messages appear, as for any failed background request
   // (app.js, docs/ui-standards.md section 8).
   var NOT_SAVED = {
-    full:
-      "Your display setting applies to this page only: your account already keeps as many " +
-      "saved list settings and layouts as it can.",
-    refused:
-      "Your display setting could not be saved and applies to this page only. Reload the page " +
-      "and try again.",
-    unknown:
-      "Your display setting may not have been saved: the server did not confirm it. Reload the " +
-      "page to see what is saved.",
+    full: window.vrUi.text("preferencesFull"),
+    refused: window.vrUi.text("preferencesRefused"),
+    unknown: window.vrUi.text("preferencesUnknown"),
   };
 
   function notSaved(outcome) {

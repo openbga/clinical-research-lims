@@ -11,7 +11,26 @@
     destructive: "btn btn-outline-danger",
   };
 
+  // Read once before any dialog can rename the background page's ids. Only the fixed
+  // message is formatted. A label or typed query stays text, including any % placeholders.
+  var messages = JSON.parse(document.getElementById("vr-control-messages").textContent);
+  var plural = new Intl.PluralRules(document.documentElement.lang);
+  function uiText(key, values) {
+    return values ? messages[key].replace(/%\((\w+)\)s/g, function (_, name) {
+      return values[name];
+    }) : messages[key];
+  }
+
   window.vrUi = {
+    text: uiText,
+    calendarLabels: messages.calendar,
+    fileSize: function (bytes) {
+      if (bytes < 1024) {
+        return uiText(plural.select(bytes) === "one" ? "byte" : "bytes", { count: bytes });
+      }
+      return bytes < 1048576 ? uiText("kilobytes", { count: Math.round(bytes / 1024) }) :
+        uiText("megabytes", { count: (bytes / 1048576).toFixed(1) });
+    },
     // Decorative sprite icon as markup (for innerHTML and Tom Select render strings).
     icon: function (name) {
       var sprite = document.body.getAttribute("data-vr-icons") || "";
@@ -115,7 +134,7 @@
       master.indeterminate = checked > 0 && checked < eligible.length;
       master.disabled = eligible.length === 0;
       selectionScope(master).querySelectorAll('[data-vr-select-count="' + name + '"]').forEach(function (counter) {
-        counter.textContent = checked + " of " + eligible.length + " selected";
+        counter.textContent = uiText("selection", { count: checked, total: eligible.length });
       });
     });
     // Optional "select only ready" shortcut (includes/select_all.html with ready_label).
@@ -180,14 +199,15 @@
       return;
     }
     var legend = list.closest("fieldset") && list.closest("fieldset").querySelector("legend");
-    var name = legend ? legend.textContent.replace(/\*/g, "").trim().toLowerCase() : "options";
+    var name = legend ? legend.textContent.replace(/\*/g, "").trim() : "";
+    if (document.documentElement.lang === "en") { name = name.toLowerCase(); }
     var wrap = document.createElement("div");
     wrap.className = "vr-choice-filter";
     var input = document.createElement("input");
     input.type = "search";
     input.className = "form-control form-control-sm";
-    input.placeholder = "Filter " + name;
-    input.setAttribute("aria-label", "Filter " + name);
+    input.placeholder = name ? uiText("filter", { label: name }) : uiText("filterOptions");
+    input.setAttribute("aria-label", input.placeholder);
     input.autocomplete = "off";
     var status = document.createElement("span");
     status.className = "form-text";
@@ -203,7 +223,7 @@
         option.hidden = !match;
         shown += match ? 1 : 0;
       });
-      status.textContent = terms.length ? shown + " of " + options.length + " shown; selections are kept." : "";
+      status.textContent = terms.length ? uiText("shown", { count: shown, total: options.length }) : "";
     });
   }
 
@@ -339,15 +359,15 @@
         link.setAttribute("data-vr-sort-direction", direction);
         var note = document.createElement("span");
         note.className = "visually-hidden";
-        note.textContent = ", sorted " + direction;
+        note.textContent = uiText(direction === "ascending" ? "sortAscending" : "sortDescending");
         link.append(note);
         if (state) {
           var label = (th.getAttribute("data-vr-col-label") || link.textContent).replace(/\s+/g, " ").trim();
-          state.append(document.createTextNode(" \u00b7 Sorted by " + label + " "));
+          state.append(document.createTextNode(" \u00b7 " + uiText("sortedBy", { column: label }) + " "));
           state.insertAdjacentHTML("beforeend", window.vrUi.icon(direction === "ascending" ? "arrow-up" : "arrow-down"));
           var spoken = document.createElement("span");
           spoken.className = "visually-hidden";
-          spoken.textContent = direction;
+          spoken.textContent = uiText(direction === "ascending" ? "ascending" : "descending");
           state.append(spoken);
         }
       }
@@ -482,7 +502,7 @@
         var status = document.createElement("span");
         status.className = "visually-hidden vr-busy-mark";
         status.setAttribute("role", "status");
-        status.textContent = "Working. Please wait.";
+        status.textContent = uiText("working");
         form.append(status);
       }
     }, 0);
@@ -648,8 +668,8 @@
     }
     var status = event.detail.xhr ? event.detail.xhr.status : "";
     var message = status === 403
-      ? "You do not have permission for that action. Nothing was changed."
-      : "The server could not complete the request (" + status + "). Your input was kept; try again.";
+      ? uiText("denied")
+      : uiText("serverFailed", { status: status });
     showRequestError(message);
   });
 
@@ -664,6 +684,6 @@
     if (event.detail.target && event.detail.target.closest("#vr-form-dialog")) {
       return;
     }
-    showRequestError("The server could not be reached. Check the connection and try again.");
+    showRequestError(uiText("offline"));
   });
 })();

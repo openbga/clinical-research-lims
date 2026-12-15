@@ -148,6 +148,7 @@ core/templatetags/navigation.py. Error pages (400/403/404) keep this shell for s
   {% block documentation_panel %}{% include "documentation/panel.html" %}{% endblock %}
   <template id="vr-request-error">{% notice tone="danger" blocking=True dismissible=True hook="vr-request-error" %}<span data-vr-notice-text></span>{% endnotice %}</template>
   {% include "includes/grid_columns_dialog.html" %}
+  {% control_messages as browser_messages %}{{ browser_messages|json_script:"vr-control-messages" }}
   {{ form_route_patterns|json_script:"vr-form-routes" }}
   {% include "includes/form_dialog.html" %}
   {% if account_session %}{% include "includes/session_warning.html" %}{% endif %}

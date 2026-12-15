@@ -33,6 +33,8 @@ from django.template.base import token_kwargs
 from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext, pgettext_lazy
 
 from core.grids import PageSizeForm, chosen_query
 
@@ -41,13 +43,13 @@ register = template.Library()
 # The one mapping from a status tone (includes/status.html) to a Bootstrap alert variant and the
 # label a notice opens with when the caller gives none.
 NOTICE_TONES = {
-    "neutral": ("secondary", "Note"),
-    "info": ("info", "Note"),
-    "progress": ("progress", "In progress"),
-    "success": ("success", "Done"),
-    "warning": ("warning", "Warning"),
-    "danger": ("danger", "Error"),
-    "hold": ("hold", "On hold"),
+    "neutral": ("secondary", pgettext_lazy("notice", "Note")),
+    "info": ("info", pgettext_lazy("notice", "Note")),
+    "progress": ("progress", pgettext_lazy("notice", "In progress")),
+    "success": ("success", pgettext_lazy("notice", "Done")),
+    "warning": ("warning", pgettext_lazy("notice", "Warning")),
+    "danger": ("danger", pgettext_lazy("notice", "Error")),
+    "hold": ("hold", pgettext_lazy("notice", "On hold")),
 }
 
 # Page variables every component may read.
@@ -192,14 +194,15 @@ def notice_values(values, body, slots, has_body):
 
 
 def history_panel_values(values, body, slots, has_body):
-    title = values["title"] or "History"
+    title = values["title"] or _("History")
     events = values["events"] or []
     if values["newest_first"]:
         events = list(reversed(list(events)))
     return {
         "title": title,
         "events": events,
-        "heading_id": values["heading_id"] or f"{slugify(title)}-heading",
+        # The default is also a target of links in record tables of contents.
+        "heading_id": values["heading_id"] or f"{slugify(values['title'] or 'history')}-heading",
     }
 
 
@@ -232,7 +235,7 @@ def grid_toolbar_values(values, body, slots, has_body):
     if not hasattr(errors, "keys"):  # not the form's errors: read them from the form
         errors = getattr(values["filter_form"], "errors", None) or {}
     if errors:  # a list with a refused filter applies none of them, the search included
-        return {"filter_count": 0, "filter_summary": "No filters"}
+        return {"filter_count": 0, "filter_summary": _("No filters")}
     chips = values["chips"] or values["active_filters"] or []
     parts = [f"{chip['label']}: {chip['value']}" for chip in chips]
     search = str(values["q"] or "").strip()
@@ -242,8 +245,8 @@ def grid_toolbar_values(values, body, slots, has_body):
         for chip in chips
     )
     if search and not searched:
-        parts.append(f"Search: {search}")
-    return {"filter_count": len(parts), "filter_summary": " · ".join(parts) or "No filters"}
+        parts.append(_("Search: %(query)s") % {"query": search})
+    return {"filter_count": len(parts), "filter_summary": " · ".join(parts) or _("No filters")}
 
 
 def fact_values(values, body, slots, has_body):
@@ -384,6 +387,122 @@ COMPONENTS = {
 
 for _name, _spec in COMPONENTS.items():
     register.tag(_name, compile_component(_name, _spec))
+
+
+@register.simple_block_tag
+def capture(content):
+    """Keep rendered markup (e.g. a countdown) in a named blocktranslate placeholder."""
+    return content
+
+
+@register.simple_tag
+def control_messages():
+    """Browser controls use the document's language, even if a switch is pending."""
+    return {
+        "selection": _("%(count)s of %(total)s selected"),
+        "filter": _("Filter %(label)s"),
+        "filterOptions": _("Filter options"),
+        "shown": _("%(count)s of %(total)s shown; selections are kept."),
+        "sortAscending": _(", sorted ascending"),
+        "sortDescending": _(", sorted descending"),
+        "sortedBy": _("Sorted by %(column)s"),
+        "ascending": _("ascending"),
+        "descending": _("descending"),
+        "alwaysShown": _("Always shown"),
+        "moveUp": _("Move %(column)s up"),
+        "moveDown": _("Move %(column)s down"),
+        "moved": _("%(column)s moved to position %(position)s of %(total)s."),
+        "columnShown": _("%(column)s shown."),
+        "columnHidden": _("%(column)s hidden."),
+        "columnsReset": _("Columns reset to the default layout."),
+        "preferencesFull": _(
+            "Your display setting applies to this page only: your account already keeps as many "
+            "saved list settings and layouts as it can."
+        ),
+        "preferencesRefused": _(
+            "Your display setting could not be saved and applies to this page only. "
+            "Reload the page and try again."
+        ),
+        "preferencesUnknown": _(
+            "Your display setting may not have been saved: the server did not confirm it. "
+            "Reload the page to see what is saved."
+        ),
+        "any": _("Any %(label)s"),
+        "choose": _("Choose %(label)s"),
+        "clearSelection": _("Clear selection"),
+        "clearField": _("Clear %(label)s"),
+        "clearText": _("Clear text"),
+        "searchHint": _("Type to search"),
+        "filterHint": _("Type to filter"),
+        "noMatches": _("No matches for “%(query)s”."),
+        "loadMore": _("Loading more…"),
+        "useInput": _("Use “%(value)s”"),
+        "labTime": _("Laboratory time"),
+        "labTimeZone": _("Laboratory time, %(zone)s"),
+        "dateHint": _("Format %(format)s. Alt+Down opens the calendar."),
+        "dateTimeHint": _("Format %(format)s, 24-hour. Alt+Down opens the calendar."),
+        "dateError": _("Enter a date as %(format)s."),
+        "dateTimeError": _("Enter a date and time as %(format)s."),
+        "minimum": _("Enter %(minimum)s or later."),
+        "maximum": _("Enter %(maximum)s or earlier."),
+        "chooseDate": _("Choose a date"),
+        "chooseDateTime": _("Choose a date and time"),
+        "time": _("Time"),
+        "now": _("Now"),
+        "today": _("Today"),
+        "yesterday": _("Yesterday"),
+        "clear": _("Clear"),
+        "done": _("Done"),
+        "calendar": {
+            "application": _("Calendar"),
+            "navigation": _("Calendar Navigation"),
+            "arrowNext": {"month": _("Next month"), "year": _("Next list of years")},
+            "arrowPrev": {"month": _("Previous month"), "year": _("Previous list of years")},
+            "month": _("Select month, current selected month:"),
+            "months": _("List of months"),
+            "year": _("Select year, current selected year:"),
+            "years": _("List of years"),
+            "week": _("Days of the week"),
+            "dates": _("Dates in the current month"),
+        },
+        "images": _("images"),
+        "fileTypes": _("%(types)s files"),
+        "byte": ngettext("%(count)s byte", "%(count)s bytes", 1),
+        "bytes": ngettext("%(count)s byte", "%(count)s bytes", 2),
+        "kilobytes": _("%(count)s KB"),
+        "megabytes": _("%(count)s MB"),
+        "fileRefused": _("%(name)s: this type of file is not accepted."),
+        "fileEmpty": _("%(name)s: the file is empty."),
+        "fileLarge": _("%(name)s: larger than %(limit)s."),
+        "filesLarge": _("The files add up to %(total)s; the limit is %(limit)s."),
+        "fileRetry": _("Choose the listed files again or confirm you want to leave some out."),
+        "remove": _("Remove"),
+        "removeFile": _("Remove %(name)s"),
+        "cancel": _("Cancel"),
+        "tryAgain": _("Try again"),
+        "maximize": _("Maximize"),
+        "restore": _("Restore size"),
+        "loading": _("Loading form…"),
+        "loadingTitle": _("Loading form"),
+        "form": _("Form"),
+        "openForm": _("Open form"),
+        "working": _("Working. Please wait."),
+        "formDenied": _("You do not have permission for this action. Your input was kept."),
+        "formFailed": _("The form could not be loaded or saved. Your input was kept; try again."),
+        "formOffline": _(
+            "The request could not be completed. "
+            "Your input was kept; check the connection and try again."
+        ),
+        "denied": _("You do not have permission for that action. Nothing was changed."),
+        "serverFailed": _(
+            "The server could not complete the request (%(status)s). "
+            "Your input was kept; try again."
+        ),
+        "offline": _("The server could not be reached. Check the connection and try again."),
+        "requestFailed": _(
+            "The request could not be completed. Check the connection and try again."
+        ),
+    }
 
 
 @register.simple_tag

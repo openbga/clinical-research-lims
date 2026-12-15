@@ -1,4 +1,4 @@
-{% load ui %}{% comment %}
+{% load i18n ui %}{% comment %}
 The one list toolbar (docs/ui-standards.md section 5, rule 1), inside the list's
 section.card.vr-table-card above the table: search, up to three everyday filters, More filters
 (a Bootstrap collapse), Apply, Clear all when anything is active, Columns at the right, then the
@@ -44,17 +44,17 @@ Usage:
 {% firstof grid label "grid" as grid_name %}{% with more_id=grid_name|slugify|add:"-more" sheet_id=grid_name|slugify|add:"-filters" errors=invalid|default:filter_form.errors chip_list=chips|default:active_filters %}
 <div class="vr-grid-filter"{% if grid %} data-vr-filter-grid="{{ grid }}"{% endif %}>
   <div class="vr-filter-bar">
-    <button class="btn btn-outline-secondary vr-filter-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#{{ sheet_id }}" aria-controls="{{ sheet_id }}" aria-expanded="false" aria-describedby="{{ sheet_id }}-summary">{% icon name="funnel" %}Filter and sort{% if filter_count %}<span class="vr-filter-count">{{ filter_count }}<span class="visually-hidden"> active</span></span>{% endif %}</button>
-    <p class="vr-filter-summary" id="{{ sheet_id }}-summary"><span data-vr-filter-state>{{ filter_summary|default:"No filters" }}</span><span data-vr-sort-state></span></p>
+    <button class="btn btn-outline-secondary vr-filter-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#{{ sheet_id }}" aria-controls="{{ sheet_id }}" aria-expanded="false" aria-describedby="{{ sheet_id }}-summary">{% icon name="funnel" %}{% translate "Filter and sort" %}{% if filter_count %}<span class="vr-filter-count">{{ filter_count }}<span class="visually-hidden"> {% blocktranslate context "filter count" count count=filter_count %}active{% plural %}active{% endblocktranslate %}</span></span>{% endif %}</button>
+    <p class="vr-filter-summary" id="{{ sheet_id }}-summary"><span data-vr-filter-state>{{ filter_summary|default:_("No filters") }}</span><span data-vr-sort-state></span></p>
   </div>
-  {% sheet id=sheet_id title="Filter and sort" below="sm" class="vr-grid-sheet" %}
+  {% sheet id=sheet_id title=_("Filter and sort") below="sm" class="vr-grid-sheet" %}
 <form class="vr-grid-toolbar" method="get" action="{{ request.path }}" role="search" aria-label="{{ label }}" novalidate>
-  {% if not no_search %}{% grid_search value=q id=search_id label="Search" name="q" placeholder=placeholder errors=errors.q %}{% endif %}
+  {% if not no_search %}{% grid_search value=q id=search_id name="q" placeholder=placeholder errors=errors.q %}{% endif %}
   {% for field in inline %}{{ field.as_field_group }}{% endfor %}
   <div class="vr-filter-actions">
-    {% if more %}<button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#{{ more_id }}" aria-expanded="{% if more_open or errors %}true{% else %}false{% endif %}" aria-controls="{{ more_id }}">{% icon name="funnel" %}More filters</button>{% endif %}
-    <button class="btn btn-outline-secondary" type="submit">Apply</button>
-    {% if active or chip_list or q %}<a class="btn btn-link" href="{% if clear_url %}{{ clear_url }}{% else %}{{ request.path }}{% endif %}">Clear all</a>{% endif %}
+    {% if more %}<button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#{{ more_id }}" aria-expanded="{% if more_open or errors %}true{% else %}false{% endif %}" aria-controls="{{ more_id }}">{% icon name="funnel" %}{% translate "More filters" %}</button>{% endif %}
+    <button class="btn btn-outline-secondary" type="submit">{% translate "Apply" %}</button>
+    {% if active or chip_list or q %}<a class="btn btn-link" href="{% if clear_url %}{{ clear_url }}{% else %}{{ request.path }}{% endif %}">{% translate "Clear all" %}</a>{% endif %}
   </div>
   {% if grid %}<div class="vr-grid-tools">{% grid_columns_button grid=grid %}</div>{% endif %}
   {% if more %}
@@ -69,7 +69,7 @@ Usage:
   {% endif %}
 </form>
 <section class="vr-sort-section" aria-labelledby="{{ sheet_id }}-sort-title" data-vr-sort-slot hidden>
-  <h3 class="vr-sheet-section-title" id="{{ sheet_id }}-sort-title">Sort by</h3>
+  <h3 class="vr-sheet-section-title" id="{{ sheet_id }}-sort-title">{% translate "Sort by" %}</h3>
 </section>
   {% endsheet %}
   {% filter_chips chips=chip_list %}

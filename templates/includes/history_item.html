@@ -1,4 +1,4 @@
-{% load ui %}{% comment %}
+{% load i18n ui %}{% comment %}
 One entry of a record's history (docs/ui-standards.md section 6, rule 4): what happened, when, who,
 and the reason where one was required. Items sit in <ol class="vr-timeline">, newest last, in the
 record page's final panel (a card with an h2 "History").
@@ -25,7 +25,7 @@ Usage:
     <time class="vr-timeline-meta" datetime="{{ at|date:'c' }}">{{ at|date:"Y-m-d H:i T" }}</time>{% endif %}</div>
   {% if changes %}
   <ul class="vr-timeline-body vr-history-changes">
-    {% for label, before, after in changes %}<li><strong>{{ label }}:</strong> <del class="vr-prior">{{ before|default:"blank" }}</del> <span aria-hidden="true">→</span><span class="visually-hidden">changed to</span> {{ after|default:"blank" }}</li>{% endfor %}
+    {% for label, before, after in changes %}<li><strong>{{ label }}:</strong> <del class="vr-prior">{{ before|default:_("blank") }}</del> <span aria-hidden="true">→</span><span class="visually-hidden">{% translate "changed to" %}</span> {{ after|default:_("blank") }}</li>{% endfor %}
   </ul>
   {% endif %}
   {% if reason %}<p class="vr-timeline-body">{{ reason|linebreaksbr }}</p>{% endif %}
