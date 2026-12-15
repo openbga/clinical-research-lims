@@ -1,0 +1,96 @@
+{
+  "title": "Regel für den zweiten Anmeldefaktor bearbeiten",
+  "purpose": "Legen Sie fest, welche Konten eine Authenticator-App mit Wiederherstellungscodes als zweiten Anmeldefaktor benötigen. Geben Sie einen Grund an.",
+  "summary": "Verlangen Sie eine Authenticator-App für alle Mitarbeitenden, bestimmte Rollen, Mitarbeitende mit Zugriff auf Patienteninformationen, Konten mit Administrationszugriff oder Kundenportalkonten. Geben Sie einen Grund an.",
+  "tasks": [
+    {
+      "title": "Zweiten Faktor für alle Mitarbeitenden verlangen",
+      "steps": [
+        "Aktivieren Sie [[Alle Mitarbeitendenkonten]].",
+        "Geben Sie den [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Zweiten Faktor für ausgewählte Rollen verlangen",
+      "steps": [
+        "Markieren Sie unter [[Mitarbeitende mit diesen Rollen]] die gewünschten Rollen. Sobald Sie eine Rolle auswählen, gilt die Vorgabe auch für die Rolle „Administration“.",
+        "Geben Sie den Grund an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Zweiten Faktor für Zugriff auf Patienteninformationen verlangen",
+      "steps": [
+        "Aktivieren Sie [[Mitarbeitende, die Patienteninformationen einsehen dürfen]]. Das gilt für direkt oder über eine Gruppe erteilte Berechtigungen.",
+        "Geben Sie den [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Vorgabe für den zweiten Faktor aufheben",
+      "steps": [
+        "Entfernen Sie alle Häkchen, geben Sie den Grund an und wählen Sie [[Änderungen speichern]]. Danach verlangt die Regel von keinem Konto einen zweiten Faktor."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Regel erfasst Mitarbeitende mit Zugriff auf Patienteninformationen unabhängig von ihrer Rolle ab der nächsten Anmeldung. Das gilt auch für später erteilte Berechtigungen.",
+    "Die Vorgabe gilt ab der nächsten Anmeldung. Ist ein Konto erfasst und noch ohne zweiten Faktor, muss es zuerst eine Authenticator-App einrichten.",
+    "Eine Sitzung, für die die Regel bei der Anmeldung nicht galt, läuft ohne Unterbrechung weiter.",
+    "Vorhandene zweite Faktoren bleiben erhalten. Konten können auch freiwillig einen zweiten Faktor einrichten.",
+    "Zum Speichern bestätigen Sie Ihre Identität, sofern Sie dies in diesem Browser nicht schon in den letzten Minuten getan haben."
+  ],
+  "sections": [
+    {
+      "title": "Konten, die einen zweiten Faktor benötigen",
+      "paragraphs": [
+        "Jede Auswahl erfasst nur aktive Konten. Ein leeres Kästchen legt für sich keine Vorgabe fest. Die Regel gilt für ein Konto, sobald mindestens eine ausgewählte Bedingung zutrifft."
+      ],
+      "items": [
+        {
+          "label": "Alle Mitarbeitendenkonten",
+          "description": "Erfasst unabhängig von der Rolle alle Konten außerhalb des Kundenportals."
+        },
+        {
+          "label": "Mitarbeitende mit diesen Rollen",
+          "description": "Zur Auswahl stehen „Administration“, „Laboraufsicht“, „Prüfung“, „Studienleitung“, „Analyse“, „Datenmanagement“, „Probenannahme und Kundenbetreuung“ sowie „Abrechnung“. Die Rolle „Administration“ kann die Aufgaben jeder Rolle ausführen und ist deshalb bei jeder Rollenauswahl einbezogen. Bei einer unbekannten Rolle erscheint „Wählen Sie aus den aufgeführten Rollen aus.“"
+        },
+        {
+          "label": "Mitarbeitende, die Patienteninformationen einsehen dürfen",
+          "description": "Erfasst aktive Mitarbeitendenkonten mit oder ohne Rolle, denen „Darf Patienteninformationen einsehen“ direkt oder über eine beliebige Gruppe gewährt wurde. Das schließt Rollengruppen und andere Gruppen ein. Eine direkt erteilte, abgelaufene Berechtigung zählt nicht. Kundenportalkonten sind von diesem Teil der Regel ausgenommen."
+        },
+        {
+          "label": "Konten mit Zugriff auf die Administrationsoberfläche",
+          "description": "Erfasst Konten mit Mitarbeitendenstatus in der Administrationsoberfläche, einschließlich Superusern."
+        },
+        {
+          "label": "Konten des Kundenportals",
+          "description": "Erfasst alle aktiven Kundenportalkonten."
+        }
+      ]
+    },
+    {
+      "title": "Grund, Identitätsbestätigung und Speichern",
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit höchstens 2000 Zeichen. Der Grund bleibt mit der Änderung im Verlauf der Sicherheitseinstellungen erhalten."
+        },
+        {
+          "label": "Identität bestätigen",
+          "description": "Erscheint, wenn Ihre letzte Bestätigung in diesem Browser zu lange zurückliegt. „Ihr Passwort“ erscheint, wenn das Konto ein verwendbares Passwort hat. „Code aus der Authenticator-App oder Wiederherstellungscode“ erscheint, wenn das Konto eine Authenticator-App hat."
+        },
+        {
+          "label": "Änderungen speichern",
+          "description": "Speichert die Regel und kehrt mit der Meldung „Die Regel für den zweiten Anmeldefaktor wurde gespeichert.“ zu den Sicherheitseinstellungen zurück. Bei unveränderter Regel erscheint „Keine Änderungen zum Speichern.“ Die Regel vor und nach der Änderung sowie der Grund werden protokolliert."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zu den Sicherheitseinstellungen zurück."
+        },
+        {
+          "label": "Zwischenzeitlich geändert",
+          "description": "Wenn die Regel seit dem Öffnen des Formulars geändert wurde, lehnt die Anwendung das Speichern ab und behält Ihre Eingaben bei. Laden Sie die Seite neu und vergleichen Sie die aktuelle Regel, bevor Sie erneut speichern."
+        }
+      ]
+    }
+  ]
+}

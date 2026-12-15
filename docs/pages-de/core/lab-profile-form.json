@@ -1,0 +1,77 @@
+{
+  "title": "Laborprofil bearbeiten",
+  "purpose": "Ändern Sie die Anschrift und die Kontaktdaten, die Mitarbeitende und Kunden vom Labor sehen.",
+  "summary": "Ändern Sie Anschrift, Telefon, E-Mail und Website des Labors. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen. Der Laborname wird bei der Einrichtung festgelegt.",
+  "tasks": [
+    {
+      "title": "Anschrift aktualisieren",
+      "steps": [
+        "Ändern Sie die Felder unter [[Adresse]].",
+        "Wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Erreichbarkeit für Kunden aktualisieren",
+      "steps": [
+        "Ändern Sie unter „Kontaktdaten“ die Angaben zu [[Telefon]], [[E-Mail]] oder [[Website]] und wählen Sie [[Änderungen speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Mitarbeitende sehen diese Angaben im Laborprofil. Im Kundenportal erscheinen sie auf der Startseite.",
+    "Der Laborname wird bei der Installation festgelegt. Er lässt sich hier nicht ändern.",
+    "Wenn Sie unveränderte Angaben speichern, erscheint „Keine Änderungen zum Speichern.“ Es wird kein Eintrag erstellt.",
+    "Wurde das Profil zwischenzeitlich geändert, bleiben Ihre Eingaben erhalten und das Speichern wird abgelehnt. Laden Sie die Seite neu und vergleichen Sie die Angaben."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Alle Felder sind optional. Vor dem Speichern entfernt die Anwendung Leerzeichen am Anfang und Ende. Das Formular gliedert sich in „Adresse“ und „Kontaktdaten“."
+      ],
+      "items": [
+        {
+          "label": "Straße und Hausnummer, Adresszusatz, Gebäude oder Postfach",
+          "description": "Höchstens 160 Zeichen je Feld. Geben Sie die Laboranschrift so ein, wie sie für Kunden erscheinen soll."
+        },
+        {
+          "label": "Ort, Bundesland, Provinz oder Region, Postleitzahl, Land",
+          "description": "Höchstens 80 Zeichen für „Ort“, 80 für „Bundesland, Provinz oder Region“, 20 für „Postleitzahl“ und 80 für „Land“. Alle Felder erlauben Freitext ohne Auswahlliste oder Formatprüfung."
+        },
+        {
+          "label": "Telefon",
+          "description": "Höchstens 40 Zeichen, zum Beispiel 555-0100. Die Nummer erscheint wie eingegeben."
+        },
+        {
+          "label": "E-Mail",
+          "description": "Geben Sie eine gültige E-Mail-Adresse ein, an die sich Kunden wenden können."
+        },
+        {
+          "label": "Website",
+          "description": "Geben Sie die vollständige Adresse mit höchstens 200 Zeichen ein. Sie muss mit https:// oder http:// beginnen."
+        }
+      ]
+    },
+    {
+      "title": "Speichern",
+      "items": [
+        {
+          "label": "Änderungen speichern",
+          "description": "Speichert und kehrt mit der Meldung „Das Laborprofil wurde gespeichert.“ zum Laborprofil zurück. Der Hinweis auf der Seite erklärt, dass die Werte vor und nach der Änderung protokolliert werden."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zum Laborprofil zurück."
+        },
+        {
+          "label": "Zwischenzeitlich geändert",
+          "description": "Wenn der Labordatensatz seit dem Öffnen des Formulars geändert wurde, lehnt die Anwendung das Speichern mit einer Meldung ab. Ihre Eingaben bleiben erhalten."
+        },
+        {
+          "label": "Kein Labor eingerichtet",
+          "description": "Wenn noch kein Labor eingerichtet wurde, erscheint dieser Hinweis anstelle der Eingabefelder."
+        }
+      ]
+    }
+  ]
+}

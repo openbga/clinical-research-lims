@@ -1,0 +1,81 @@
+{
+  "title": "Aufbewahrung von Aufzeichnungen",
+  "purpose": "Lesen Sie die Erklärung des Labors zur Aufbewahrungsdauer elektronischer Aufzeichnungen sowie die Gründe für Änderungen daran.",
+  "summary": "Hier finden Sie die Erklärung Ihres Labors zur Aufbewahrungsdauer elektronischer Aufzeichnungen und ihren Änderungsverlauf. Alle Mitarbeitendenrollen können die Erklärung lesen.",
+  "tasks": [
+    {
+      "title": "Erklärung lesen",
+      "steps": [
+        "Lesen Sie den Abschnitt [[Aufbewahrungserklärung]]. „Nicht aufgezeichnet“ bedeutet, dass bisher keine Erklärung hinterlegt wurde."
+      ]
+    },
+    {
+      "title": "Zeitpunkt und Grund einer Änderung nachsehen",
+      "steps": [
+        "Lesen Sie den Abschnitt „Verlauf“. Jeder Eintrag nennt die Person, die die Änderung erfasst hat, sowie Zeitpunkt und Grund."
+      ]
+    },
+    {
+      "title": "Erklärung ändern",
+      "steps": [
+        "Wählen Sie [[In der Administration bearbeiten]]. Die Schaltfläche erscheint nur mit einem Superuser-Konto mit der Rolle „Administration“.",
+        "Ändern Sie die Erklärung und geben Sie einen Grund an. Der Grund bleibt im Verlauf erhalten."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Anwendung löscht oder bereinigt Aufzeichnungen nie automatisch. Aus der Erklärung wird kein Zeitplan für solche Vorgänge erstellt.",
+    "Die Erklärung enthält die Richtlinie des Labors. Die Anwendung nimmt keine inhaltliche Prüfung vor.",
+    "Beim Ändern oder Leeren der Erklärung ist ein Grund erforderlich. Bei einer zwischenzeitlichen Änderung wird das Speichern abgelehnt, damit keine andere Bearbeitung überschrieben wird.",
+    "Wenn die Schaltfläche „In der Administration bearbeiten“ fehlt, können Sie die Erklärung lesen. Zum Bearbeiten benötigen Sie die entsprechende Berechtigung."
+  ],
+  "sections": [
+    {
+      "title": "Aufbewahrungserklärung",
+      "items": [
+        {
+          "label": "Aufbewahrungserklärung",
+          "description": "Zeigt den Text des Labors mit seinen Zeilenumbrüchen. Der Laborname steht in der Überschrift. „Nicht aufgezeichnet“ bedeutet, dass keine Erklärung hinterlegt ist. „Kein Labor eingerichtet“ bedeutet, dass in dieser Installation noch kein Labor konfiguriert wurde."
+        },
+        {
+          "label": "In der Administration bearbeiten",
+          "description": "Erscheint nur, wenn das Konto Superuser- und Mitarbeitendenstatus hat und die Rolle „Administration“ besitzt. Öffnet das Laborformular in der Administrationsoberfläche, in dem Sie die Erklärung ändern können."
+        },
+        {
+          "label": "Hinweis unter der Erklärung",
+          "description": "Erklärt, dass der Text vom Labor stammt und die Anwendung Aufzeichnungen niemals automatisch löscht oder bereinigt."
+        }
+      ]
+    },
+    {
+      "title": "Verlauf",
+      "items": [
+        {
+          "label": "Erklärung geändert",
+          "description": "Jede erfasste Änderung hat einen Eintrag mit „Erklärung geändert“, Zeitpunkt, „Dokumentiert von“ mit der Person und dem Grund. Von den 20 jüngsten Änderungen steht die älteste zuerst."
+        },
+        {
+          "label": "Keine Änderungen erfasst",
+          "description": "Erscheint, wenn die Erklärung noch nie geändert wurde."
+        }
+      ]
+    },
+    {
+      "title": "Regeln für Änderungen",
+      "items": [
+        {
+          "label": "Erklärung",
+          "description": "Höchstens 8000 Zeichen. Leerzeichen am Anfang und Ende werden entfernt. Ein leerer Text gilt als nicht erfasst. Bei unverändertem Text fordert die Anwendung Sie auf, die Erklärung vor dem Speichern zu ändern."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit höchstens 2000 Zeichen. Der Grund bleibt mit der Änderung erhalten."
+        },
+        {
+          "label": "Aktuelle Revision",
+          "description": "Bei einer zwischenzeitlichen Änderung wird das Speichern abgelehnt. Die Meldung fordert Sie auf, die Seite neu zu laden und die aktuelle Richtlinie zu prüfen."
+        }
+      ]
+    }
+  ]
+}

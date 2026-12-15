@@ -1,0 +1,99 @@
+{
+  "title": "Mitteilung verfassen oder bearbeiten",
+  "purpose": "Veröffentlichen Sie eine Mitteilung auf der Anmeldeseite, in der Übersicht für Mitarbeitende oder auf der Startseite des Kundenportals. Sie können eine Mitteilung bearbeiten, solange sie nicht zurückgenommen wurde.",
+  "summary": "Verfassen Sie eine Mitteilung und legen Sie fest, wo und wann sie erscheint. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen. Zurückgenommene Mitteilungen können Sie lesen.",
+  "tasks": [
+    {
+      "title": "Mitteilung veröffentlichen",
+      "steps": [
+        "Geben Sie einen [[Titel]] und eine [[Nachricht]] ein und wählen Sie die [[Wichtigkeit]].",
+        "Markieren Sie unter [[Anzeigen auf]] alle Orte, an denen die Mitteilung erscheinen soll.",
+        "Lassen Sie [[Anzeigen ab]] unverändert, um sofort zu beginnen, oder geben Sie einen späteren Zeitpunkt ein. Wählen Sie [[Mitteilung veröffentlichen]]."
+      ]
+    },
+    {
+      "title": "Anzeigeende festlegen",
+      "steps": [
+        "Wählen Sie unter [[Anzeigen bis]] einen späteren Zeitpunkt als unter [[Anzeigen ab]]. Lassen Sie das Feld leer, wenn die Mitteilung bis zur Rücknahme erscheinen soll.",
+        "Wählen Sie [[Mitteilung veröffentlichen]] oder [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Mitteilung ändern",
+      "steps": [
+        "Öffnen Sie die Mitteilung in der Liste, nehmen Sie die gewünschten Änderungen vor und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Wörter hervorheben",
+      "steps": [
+        "Setzen Sie in der [[Nachricht]] je zwei Sternchen vor und hinter die Wörter, etwa **heute geschlossen**. Diese Wörter erscheinen fett."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Mitteilungen auf der Anmeldeseite sind öffentlich und auch ohne Anmeldung lesbar. Geben Sie dort keine Kundendaten oder vertraulichen Informationen an.",
+    "An jedem Ort erscheinen die aktuellen Mitteilungen für die jeweilige Zielgruppe, die neueste zuerst.",
+    "Zurückgenommene Mitteilungen lassen sich weder ändern noch erneut anzeigen. Veröffentlichen Sie bei Bedarf eine neue Mitteilung.",
+    "Wurde die Mitteilung zwischenzeitlich geändert, bleiben Ihre Eingaben erhalten und das Speichern wird abgelehnt. Laden Sie die Seite neu und vergleichen Sie die Angaben."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Titel und Nachricht sind Pflichtfelder. Leerzeichen am Anfang und Ende werden vor dem Speichern entfernt."
+      ],
+      "items": [
+        {
+          "label": "Titel",
+          "description": "Pflichtfeld mit höchstens 120 Zeichen. Erscheint als Überschrift der Mitteilung."
+        },
+        {
+          "label": "Nachricht",
+          "description": "Pflichtfeld für Text mit höchstens 2000 Zeichen. Zeilenumbrüche bleiben erhalten. Wörter zwischen doppelten Sternchen erscheinen fett. Andere Formatierungszeichen und Links erscheinen wie eingegeben."
+        },
+        {
+          "label": "Wichtigkeit",
+          "description": "„Hinweis“ ist die Voreinstellung. Mitteilungen der Stufe „Wichtig“ tragen diese Kennzeichnung und erscheinen in Warnfarben."
+        },
+        {
+          "label": "Anzeigen auf",
+          "description": "Wählen Sie mindestens einen Anzeigeort aus. Zur Auswahl stehen „Anmeldeseite (öffentlich, auch ohne Anmeldung)“, „Übersicht für Mitarbeitende“ und „Startseite des Kundenportals“. Das Konto bestimmt die Zielgruppe. Konten des Kundenportals sehen keine Mitteilungen für Mitarbeitende. Konten ohne Zugriff sehen keine Mitteilungen."
+        },
+        {
+          "label": "Anzeigen ab",
+          "description": "Beginn der Anzeige, minutengenau in der Ortszeit des Labors. Bei einer neuen Mitteilung ist der aktuelle Zeitpunkt voreingestellt. Mit einem späteren Zeitpunkt planen Sie die Anzeige im Voraus."
+        },
+        {
+          "label": "Anzeigen bis",
+          "description": "Optionales Ende der Anzeige. Der Zeitpunkt muss nach „Anzeigen ab“ liegen. Lassen Sie das Feld leer, damit die Mitteilung bis zur Rücknahme erscheint."
+        }
+      ]
+    },
+    {
+      "title": "Speichern, Verlauf und zurückgenommene Mitteilungen",
+      "items": [
+        {
+          "label": "Mitteilung veröffentlichen / Änderungen speichern",
+          "description": "Bei einer neuen Mitteilung wählen Sie „Mitteilung veröffentlichen“, bei der Bearbeitung „Änderungen speichern“. Sie kehren zur Liste zurück und sehen je nach Aktion „Die Mitteilung wurde veröffentlicht.“ oder „Die Mitteilung wurde gespeichert.“ Bleibt die Mitteilung unverändert, erscheint „Keine Änderungen zum Speichern.“ Ein Hinweis auf der Seite erklärt, dass Veröffentlichungen und Änderungen mit den Werten vor und nach der Änderung protokolliert werden."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zur Liste zurück."
+        },
+        {
+          "label": "Zwischenzeitlich geändert",
+          "description": "Wenn die Mitteilung seit dem Öffnen des Formulars geändert wurde, lehnt die Anwendung das Speichern ab und behält Ihre Eingaben bei. Die Meldung fordert Sie auf, die Seite neu zu laden und die aktuellen Werte zu vergleichen."
+        },
+        {
+          "label": "Zurückgenommen",
+          "description": "Eine zurückgenommene Mitteilung öffnet sich schreibgeschützt. Ein Hinweis nennt den Zeitpunkt der Rücknahme. Die Schaltfläche zum Speichern fehlt. Sie nehmen eine Mitteilung in der Liste zurück."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Beim Bearbeiten sehen Sie unter dem Formular bis zu 20 der jüngsten Ereignisse zu Veröffentlichung, Änderung und Rücknahme. Jeder Eintrag nennt Person und Zeitpunkt. Das neueste Ereignis steht zuerst."
+        }
+      ]
+    }
+  ]
+}

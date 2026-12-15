@@ -1,0 +1,72 @@
+{
+  "title": "Sitzungsgrenzen bearbeiten",
+  "purpose": "Legen Sie fest, nach welcher Inaktivitätsdauer Mitarbeitenden- oder Kundenportalkonten abgemeldet werden und wie lange ihre Sitzungen höchstens dauern dürfen. Geben Sie einen Grund an.",
+  "summary": "Legen Sie Abmeldung nach Inaktivität und die maximale Sitzungsdauer für Mitarbeitenden- oder Kundenportalkonten fest. Ein Grund ist erforderlich. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen.",
+  "tasks": [
+    {
+      "title": "Zeit bis zur Abmeldung bei Inaktivität ändern",
+      "steps": [
+        "Geben Sie unter [[Abmelden nach Inaktivität von]] eine Dauer von 5 bis 60 Minuten ein.",
+        "Geben Sie den [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Maximale Sitzungsdauer ändern",
+      "steps": [
+        "Geben Sie unter [[Maximale Sitzungsdauer]] eine Dauer von 1 bis 24 Stunden und den Grund an. Wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Identität bestätigen",
+      "steps": [
+        "Wenn [[Ihr Passwort]] oder [[Code aus der Authenticator-App oder Wiederherstellungscode]] erscheint, füllen Sie vor dem Speichern die angezeigten Felder aus."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Das Formular ändert jeweils nur eine Gruppe von Konten. Der Titel nennt die Gruppe „Mitarbeitende“ oder „Kundenportal“.",
+    "Die Änderung gilt für jedes Konto der Gruppe ab seiner nächsten Anfrage. Sitzungen, deren Inaktivität die verkürzte Grenze bereits überschreitet, enden dann.",
+    "Seitenaufrufe, Speichern und „Angemeldet bleiben“ gelten als Aktivität. Nur zu lesen oder zu tippen zählt nicht.",
+    "Zum Speichern bestätigen Sie Ihre Identität, sofern Sie dies in diesem Browser nicht schon in den letzten Minuten getan haben."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "items": [
+        {
+          "label": "Abmelden nach Inaktivität von",
+          "description": "Pflichtfeld. Geben Sie 5 bis 60 ganze Minuten ein. Bei einem Wert außerhalb des Bereichs erscheint „Wählen Sie zwischen 5 und 60 Minuten.“ Seitenaufrufe, Speichern und „Angemeldet bleiben“ gelten als Aktivität. Nur zu lesen oder zu tippen zählt nicht."
+        },
+        {
+          "label": "Maximale Sitzungsdauer",
+          "description": "Pflichtfeld. Geben Sie 1 bis 24 ganze Stunden ein. Bei einem Wert außerhalb des Bereichs erscheint „Wählen Sie zwischen 1 und 24 Stunden.“ Die Dauer wird ab der Anmeldung gemessen und hängt nicht von der Aktivität ab."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit höchstens 2000 Zeichen. Der Grund bleibt mit der Änderung im Verlauf der Sicherheitseinstellungen erhalten."
+        },
+        {
+          "label": "Identität bestätigen",
+          "description": "Erscheint, wenn Ihre letzte Bestätigung in diesem Browser zu lange zurückliegt. „Ihr Passwort“ erscheint, wenn das Konto ein verwendbares Passwort hat. „Code aus der Authenticator-App oder Wiederherstellungscode“ erscheint, wenn das Konto eine Authenticator-App hat. Erst wenn die Eingaben akzeptiert wurden, verarbeitet und speichert die Anwendung die Änderung."
+        }
+      ]
+    },
+    {
+      "title": "Speichern",
+      "items": [
+        {
+          "label": "Änderungen speichern",
+          "description": "Speichert und kehrt mit einer Meldung wie „Die Sitzungsgrenzen wurden gespeichert (Mitarbeitende).“ zu den Sicherheitseinstellungen zurück. Bei unveränderten Angaben erscheint „Keine Änderungen zum Speichern.“ Die Werte vor und nach der Änderung sowie der Grund werden protokolliert."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zu den Sicherheitseinstellungen zurück."
+        },
+        {
+          "label": "Zwischenzeitlich geändert",
+          "description": "Wenn die Sitzungsgrenzen seit dem Öffnen des Formulars geändert wurden, lehnt die Anwendung das Speichern ab und behält Ihre Eingaben bei. Laden Sie die Seite neu und vergleichen Sie die aktuellen Grenzen, bevor Sie erneut speichern."
+        }
+      ]
+    }
+  ]
+}

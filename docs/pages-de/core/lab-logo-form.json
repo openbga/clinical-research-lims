@@ -1,0 +1,50 @@
+{
+  "title": "Laborlogo",
+  "purpose": "Laden Sie das Logo für das Laborprofil und die Startseite des Kundenportals hoch oder ersetzen Sie es.",
+  "summary": "Laden Sie ein PNG- oder JPEG-Logo hoch oder ersetzen Sie das aktuelle Logo. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen.",
+  "tasks": [
+    {
+      "title": "Logo hochladen",
+      "steps": [
+        "Wählen Sie unter [[Logodatei]] die Datei aus.",
+        "Wählen Sie [[Logo hochladen]]."
+      ]
+    },
+    {
+      "title": "Logo ersetzen",
+      "steps": [
+        "Wählen Sie unter [[Logodatei]] die neue Datei aus.",
+        "Wählen Sie [[Logo ersetzen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Das Logo erscheint im Laborprofil und auf der Startseite des Kundenportals.",
+    "Frühere Logos bleiben für den Profilverlauf gespeichert. Laden Sie ein bereits verwendetes Bild hoch, wird keine zweite Kopie gespeichert.",
+    "Die Datei bleibt wie hochgeladen erhalten. Die Anwendung prüft sie vorab und nennt den Grund, wenn sie eine beschädigte, zu große oder nicht unterstützte Datei ablehnt.",
+    "Wenn Sie das Logo ausblenden möchten, wählen Sie „Entfernen“ im Laborprofil."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Regeln",
+      "items": [
+        {
+          "label": "Logodatei",
+          "description": "Pflichtfeld. Wählen Sie eine PNG- oder JPEG-Datei mit höchstens 512 KiB. Jede Seite muss zwischen 32 und 2000 Pixeln lang sein. Zulässig sind RGB- und Graustufenbilder. Die Anwendung erkennt den Dateityp anhand des Bildinhalts. Lässt sich die Datei weder als PNG noch als JPEG lesen, erscheint „Laden Sie ein PNG- oder JPEG-Bild hoch. Diese Datei konnte nicht gelesen werden.“ Liegt die Bildgröße außerhalb des zulässigen Bereichs, nennt die Meldung die Abmessungen in Pixeln und den erlaubten Bereich. Leere oder zu große Dateien werden ebenfalls abgelehnt."
+        },
+        {
+          "label": "Logo hochladen / Logo ersetzen",
+          "description": "Ohne vorhandenes Logo lauten Seitentitel und Schaltfläche „Logo hochladen“, mit einem vorhandenen Logo „Logo ersetzen“. Nach dem Speichern kehren Sie zum Laborprofil zurück und sehen „Das Logo wurde gespeichert.“ Wenn Sie das bereits verwendete Bild wählen, erscheint „Keine Änderungen zum Speichern.“"
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zum Laborprofil zurück."
+        },
+        {
+          "label": "Zwischenzeitlich geändert",
+          "description": "Wenn der Labordatensatz seit dem Öffnen des Formulars geändert wurde, lehnt die Anwendung das Speichern ab und zeigt das Formular erneut an."
+        }
+      ]
+    }
+  ]
+}

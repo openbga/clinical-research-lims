@@ -1,0 +1,90 @@
+{
+  "title": "Bestätigung vor der Anzeige von Patienteninformationen bearbeiten",
+  "purpose": "Legen Sie fest, ob Mitarbeitende vor der ersten Anzeige von Patienteninformationen in jeder Sitzung ihre Identität bestätigen müssen, und geben Sie einen Grund an.",
+  "summary": "Legen Sie fest, ob Mitarbeitende vor der ersten Anzeige von Patienteninformationen in jeder Sitzung ihre Identität bestätigen müssen. Nur die Rolle „Administration“ kann diese Einstellung mit Angabe eines Grundes ändern.",
+  "tasks": [
+    {
+      "title": "Identitätsbestätigung vor der Anzeige verlangen",
+      "steps": [
+        "Aktivieren Sie [[Identität vor der ersten Anzeige in einer Sitzung bestätigen]].",
+        "Erläutern Sie die Änderung unter [[Grund]].",
+        "Wenn „Identität bestätigen“ erscheint, geben Sie je nach Aufforderung [[Ihr Passwort]], einen [[Code aus der Authenticator-App oder Wiederherstellungscode]] oder beides ein.",
+        "Wählen Sie [[Änderungen speichern]]. Sie kehren zu den Sicherheitseinstellungen zurück."
+      ]
+    },
+    {
+      "title": "Identitätsbestätigung abschalten",
+      "steps": [
+        "Entfernen Sie das Häkchen, geben Sie einen [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Ohne Speichern zurückkehren",
+      "steps": [
+        "Wählen Sie [[Abbrechen]]. Ihre Änderung wird verworfen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Vorgabe gilt ab der nächsten Anzeige in jeder Sitzung. Wurde die Identität für Anzeigen bereits bestätigt, gilt die Bestätigung bis zum Sitzungsende.",
+    "Mitarbeitende ohne Passwort und ohne Authenticator-App können ihre Identität nicht bestätigen. Solange die Vorgabe aktiv ist, können sie keine Patienteninformationen anzeigen.",
+    "Jede Anzeige wird unabhängig von dieser Einstellung protokolliert. Die Einstellung verlangt eine Bestätigung und ändert keine Berechtigungen.",
+    "Wenn die Einstellung zwischenzeitlich gespeichert wurde, wird Ihre Änderung abgelehnt und Ihre Auswahl bleibt erhalten. Laden Sie die Seite neu und vergleichen Sie die Einstellung.",
+    "Zum Speichern bestätigen Sie Ihre Identität wie angefordert per Passwort, Code oder beidem. Eine Bestätigung in diesem Browser aus den letzten fünf Minuten genügt."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff",
+      "paragraphs": [
+        "Nur Konten mit der Rolle „Administration“ können das Formular öffnen. Der Zugriff ist für andere Mitarbeitendenrollen, Kundenportalkonten und Superuser ohne diese Rolle gesperrt. Wählen Sie in den Sicherheitseinstellungen im Abschnitt „Patienteninformationen anzeigen“ die Aktion „Bearbeiten“. Das Formular öffnet sich als Dialog oder eigene Seite und führt anschließend zu den Sicherheitseinstellungen zurück. Beim Speichern prüft die Anwendung Ihre aktuelle Rolle erneut."
+      ]
+    },
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Identität vor der ersten Anzeige in einer Sitzung bestätigen",
+          "description": "Bei gesetztem Häkchen bestätigen berechtigte Mitarbeitende ihre Identität vor der ersten Anzeige von Patienteninformationen nach jeder Anmeldung. Sie geben ihr Passwort und bei eingerichteter Authenticator-App einen App-Code oder Wiederherstellungscode ein. Bei einem Konto ohne Passwort genügt der Code. Weitere Anzeigen während derselben Anmeldung erfordern keine Bestätigung. Eine erneute Anmeldung erfordert sie wieder, auch beim selben Konto im selben Browser. Ohne Häkchen genügt die Berechtigung zum Anzeigen. Bis zum ersten Speichern ist das Häkchen nicht gesetzt."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit höchstens 2000 Zeichen. Der Grund bleibt mit der Änderung im Verlauf der Sicherheitseinstellungen erhalten."
+        },
+        {
+          "label": "Ihr Passwort",
+          "description": "Wenn zum Speichern eine Bestätigung erforderlich ist und Ihr Konto ein Passwort hat, erscheint dieses Feld nach dem Grund unter „Identität bestätigen“. Geben Sie Ihr aktuelles Passwort ein. Bei leerem Feld erscheint „Geben Sie Ihr Passwort ein, um diese Änderung zu speichern.“ Ein abgelehntes Passwort führt zur Meldung „Falsches Passwort“. Wird das Passwort angenommen und der Code abgelehnt, geben Sie das Passwort zusammen mit dem Code erneut ein. Das Formular behält das Passwort nicht bei."
+        },
+        {
+          "label": "Code aus der Authenticator-App oder Wiederherstellungscode",
+          "description": "Erscheint unter „Identität bestätigen“, wenn Sie eine Authenticator-App eingerichtet haben. Geben Sie einen Code aus der App oder einen unbenutzten Wiederherstellungscode ein. Ein akzeptierter Wiederherstellungscode ist damit verbraucht. Bei leerem Feld erscheint „Geben Sie einen Code aus Ihrer Authenticator-App oder einen Wiederherstellungscode ein, um diese Änderung zu speichern.“ Ein abgelehnter Code führt zur Meldung „Falscher Code“. Wird das zuerst geprüfte Passwort abgelehnt, bleibt der Code ungeprüft und kann weiter verwendet werden."
+        },
+        {
+          "label": "Änderungen speichern",
+          "description": "Speichert die Einstellung nach der Identitätsbestätigung. Der Eintrag im Änderungsverlauf nennt Ihr Konto, die Einstellung vor und nach der Änderung sowie den Grund. Es erscheint „Die Bestätigung vor der Anzeige von Patienteninformationen wurde gespeichert.“ Bei unveränderter Einstellung erscheint „Keine Änderungen zum Speichern.“ Es wird kein Eintrag erstellt."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zu den Sicherheitseinstellungen zurück."
+        }
+      ]
+    },
+    {
+      "title": "Identität bestätigen",
+      "paragraphs": [
+        "Haben Sie Ihre Identität in den letzten fünf Minuten in diesem Browser bestätigt, können Sie direkt speichern. Andernfalls erscheint nach dem Grund „Identität bestätigen“ und die Anwendung speichert erst nach erfolgreicher Prüfung. Die Anmeldung allein zählt nicht als Bestätigung. Eine neue Anmeldung verwirft frühere Bestätigungen, auch mit demselben Konto im selben Browser. Nach einer erfolgreichen Bestätigung entfällt die Abfrage in diesem Browser für fünf Minuten auch bei Änderungen an Sitzungsgrenzen, an der Regel für den zweiten Anmeldefaktor und in der Kontoverwaltung für Superuser.",
+        "Wenn die Bestätigung fehlt oder abgelehnt wird, werden weder die Einstellung gespeichert noch ein Eintrag im Änderungsverlauf erstellt. Ihre Auswahl und der Grund bleiben im Formular. Ein abgelehntes Passwort oder ein abgelehnter Code erscheint in Ihrem Anmeldeverlauf als „Erneute Authentifizierung fehlgeschlagen“ und zählt für die Grenze fehlgeschlagener Anmeldeversuche. Angaben unter „Identität bestätigen“ werden weder gespeichert noch protokolliert oder in einen Eintrag im Änderungsverlauf übernommen.",
+        "Mit einem Konto ohne Passwort und ohne Authenticator-App können Sie Ihre Identität nicht bestätigen. Legen Sie zuerst ein Passwort fest, um die Einstellung speichern zu können."
+      ]
+    },
+    {
+      "title": "Regeln und Status",
+      "paragraphs": [
+        "Vor dem ersten Speichern erfolgt keine Abfrage. Die Einstellung gilt ab der nächsten Anzeige in jeder Sitzung. Eine für das Anzeigen erteilte Bestätigung gilt bis zum Ende dieser Sitzung, auch wenn die Einstellung zwischenzeitlich aus- und wieder eingeschaltet wurde. Nach dem Abschalten entfällt die Abfrage ab der nächsten Anzeige in jeder Sitzung.",
+        "Bei jeder Anzeige prüft die Anwendung die aktuelle Einstellung. Das Speichern wartet auf Anzeigen, die bereits laufen. Eine Anzeige, die während des wartenden Speichervorgangs beginnt, verwendet die anschließend gespeicherte Einstellung.",
+        "Das Formular enthält die Revision der angezeigten Einstellung. Wurde sie inzwischen geändert, wird Ihre Änderung abgelehnt. Ihre Auswahl bleibt erhalten und Sie werden aufgefordert, die Seite neu zu laden und zu vergleichen. Die Anwendung prüft die Revision erst nach der Identitätsbestätigung.",
+        "Portal- und Studienseiten zeigen keine identifizierenden Angaben an. Bewahren Sie den Schlüssel zur Zuordnung der Teilnehmercodes außerhalb der Anwendung auf.",
+        "Das Labor entscheidet über die Aktivierung. Die Einstellung ist standardmäßig ausgeschaltet."
+      ]
+    }
+  ]
+}
