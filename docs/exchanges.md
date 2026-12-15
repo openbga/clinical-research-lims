@@ -77,10 +77,17 @@ withheld rows.
 Assigned data managers and laboratory supervisors can prepare batches in their open studies.
 Administrators can act across studies. Prepare independently released results under the
 study's sponsor mapping. Open the batch in **Sponsor transfers** and select **Download EDC package**.
-After sending the package through the agreed channel, choose **Record handoff**. To simulate
-delivery manually, keep the file local and record the handoff with an invented reference.
-Use **Download archived EDC package** for the same package after handoff. Obsolete,
-unsent preparations require a new preparation. A void batch cannot be sent.
+After sending the package through the agreed channel, choose **Record handoff**. The handoff
+applies to the whole transfer. Enter a reference that points to external delivery evidence
+identifying the exact file sent, its format and its SHA-256 digest. To simulate delivery manually,
+keep the file local and use an invented reference linked to a synthetic record of those details.
+
+After handoff, **Download archive CSV** and **Download archived EDC package** can reproduce
+both formats from the same frozen transfer when they pass their respective checks. This
+includes an EDC package for a historical delivery made as CSV. Archive downloads
+reproduce verified bytes. Consult the external delivery evidence to establish which
+file was sent. Obsolete, unsent preparations require a new preparation. A void batch
+cannot be sent.
 
 The `.edc` file is at most 1 MiB and contains 1–100 frozen result rows. Its first line
 is ASCII, with five comma-separated fields and a CRLF line ending. The exact frozen
@@ -142,7 +149,7 @@ TEST_DATABASE_NAME=test_exchange_local uv run --frozen --group e2e pytest -q -c 
 | --- | --- |
 | Original instrument upload, EDC reply and source or delivery evidence | The laboratory and sponsor keep the exact bytes and evidence in the agreed protected archive. Archive originals before editing and use the application digests to match them to the receipts. |
 | Instrument outcome | The application retains the attributed attempt, digest and line dispositions, with links to accepted results. Rejections keep line numbers and codes instead of uploaded values or explanations. |
-| Outgoing package and reply comparison | The application can reproduce the package from the frozen sponsor file and mapping. It retains the reply's digest and receipt number, comparison findings and review history. |
+| Outgoing archives and reply comparison | The application can reproduce the CSV and EDC package from the frozen transfer and mapping. Consult the evidence associated with the delivery reference for the transmitted file, format and digest. The application retains the reply's digest and receipt number, comparison findings and review history. |
 
 Use coded study data. Keep identifying details, treatment assignments and the code key
 out of files and free text. The EDC reply needs release IDs and statuses only, in addition

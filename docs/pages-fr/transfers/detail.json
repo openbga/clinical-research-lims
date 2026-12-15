@@ -45,7 +45,7 @@
   ],
   "good_to_know": [
     "Le téléchargement récupère une copie. Vous livrez le fichier par le canal convenu en dehors de l’application.",
-    "[[Télécharger le CSV archivé]] et [[Télécharger le paquet EDC archivé]] restituent les octets d’origine. Le fichier peut contenir des libérations antérieures.",
+    "[[Télécharger le CSV archivé]] et [[Télécharger le paquet EDC archivé]] peuvent être proposés ensemble. Consultez le justificatif pour vérifier le format envoyé.",
     "[[Résultats historiques]] signale qu’au moins une libération enregistrée a changé ou est suspendue. Le fichier d’origine reste disponible pour comparaison.",
     "[[Consigner la réponse]] s’applique à l’ensemble du fichier. Clarifiez d’abord avec le promoteur toute réponse divergente.",
     "Si [[Fichier indisponible]] s’affiche, le contrôle d’intégrité a échoué. Consultez l’historique et prévenez la personne qui supervise le laboratoire avant d’utiliser une copie."
@@ -91,7 +91,7 @@
         },
         {
           "label": "Télécharger le CSV archivé / Télécharger le paquet EDC archivé",
-          "description": "Récupérez l’archive vérifiée d’un transfert livré dans le format choisi, même après une correction, un rejet, un renvoi ou le verrouillage de l’étude. Une fois l’étude verrouillée, l’archive et l’historique restent consultables."
+          "description": "Reproduisez l’un ou l’autre format vérifié à partir du transfert figé. Une archive EDC peut être disponible pour une livraison antérieure en CSV. Le justificatif externe identifie le fichier exact envoyé, son format et sa somme SHA-256. Les archives qui passent le contrôle restent disponibles après une correction, un rejet, un renvoi ou le verrouillage de l’étude."
         },
         {
           "label": "Transferts ultérieurs",
@@ -104,7 +104,7 @@
       "items": [
         {
           "label": "Préparé",
-          "description": "Le fichier est enregistré pour la livraison. Consigner la remise confirme la livraison externe dans le format convenu. Annuler le transfert clôt un fichier non envoyé et exige un motif."
+          "description": "Le transfert est enregistré pour la livraison. Consigner la remise documente la livraison pour l’ensemble du transfert. Utilisez la référence de livraison pour retrouver le justificatif du fichier exact envoyé. Annuler le transfert clôt un fichier non envoyé et exige un motif."
         },
         {
           "label": "Ne pas envoyer",
@@ -149,7 +149,7 @@
         },
         {
           "label": "Comparer l’accusé de réception EDC",
-          "description": "Après avoir consigné la livraison, comparez l’accusé EDC du promoteur aux libérations figées et à la somme de contrôle du paquet complet. L’étude doit être ouverte et le paquet EDC vérifiable. Pour les deux types de comparaison, la décision et la possibilité de renvoi dépendent de la réponse distincte pour l’ensemble du fichier."
+          "description": "Consultez le justificatif externe de livraison pour confirmer que le promoteur a reçu le paquet EDC. Cette action compare son accusé EDC aux libérations figées et à la somme de contrôle du paquet complet. Elle exige une remise consignée, une étude ouverte et un paquet EDC vérifiable. Consignez séparément la réponse pour l’ensemble du fichier."
         },
         {
           "label": "Accusés de réception à vérifier",

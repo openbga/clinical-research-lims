@@ -11,7 +11,7 @@
       "title": "Confirm delivery",
       "steps": [
         "Match the file name, study and sponsor above the form to your delivery record.",
-        "Enter the code in [[Delivery reference]].",
+        "Enter the code that points to your external evidence in [[Delivery reference]].",
         "Choose [[Record handoff]]. The transfer will show Awaiting response."
       ]
     },
@@ -33,7 +33,7 @@
       "title": "Before you confirm",
       "paragraphs": [
         "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
-        "Match the CSV or EDC package name, study code and sponsor to the external delivery. The prepared transfer must still have eligible releases, and its frozen CSV must pass the integrity check in either format.",
+        "Match the exact file, format and SHA-256 to your external delivery evidence. Check the study code and sponsor. The prepared transfer must still have eligible releases, and its frozen CSV must pass the integrity check in either format.",
         "If the file is blocked and delivery has already taken place, keep the reference. A supervisor can choose Record prior delivery on the blocked file and record the actual time and reason."
       ]
     },
@@ -42,11 +42,11 @@
       "items": [
         {
           "label": "Delivery reference",
-          "description": "Required. Enter the external delivery code, up to 120 characters. Exclude names and participant details."
+          "description": "Required. Enter the external delivery code, up to 120 characters. Use a code that identifies evidence of the exact file sent, its format and its SHA-256 digest. Exclude names and participant details."
         },
         {
           "label": "Record handoff",
-          "description": "Saves the reference, account and recording time to the transfer history. The file moves to Awaiting response, and another file can be prepared. A stale preparation or a repeat handoff is refused. Recording a handoff requires an open study."
+          "description": "Records the handoff for the whole transfer, with the reference, account and recording time in its history. The transfer moves to Awaiting response, and another file can be prepared. A stale preparation or a repeat handoff is refused. Recording a handoff requires an open study."
         },
         {
           "label": "Cancel",

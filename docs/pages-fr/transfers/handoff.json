@@ -7,7 +7,7 @@
       "title": "Confirmer la livraison",
       "steps": [
         "Vérifiez le nom du fichier, l’étude et le promoteur affichés au-dessus du formulaire à l’aide du justificatif de livraison.",
-        "Saisissez le code dans [[Référence de livraison]].",
+        "Dans [[Référence de livraison]], saisissez le code qui permet de retrouver le justificatif externe.",
         "Sélectionnez [[Consigner la remise]]. Le transfert passe au statut En attente de réponse."
       ]
     },
@@ -29,7 +29,7 @@
       "title": "Avant de confirmer",
       "paragraphs": [
         "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts.",
-        "Comparez le nom du CSV ou du paquet EDC, le code de l’étude et le promoteur au registre de livraison. Les libérations du transfert préparé doivent toujours être admissibles. Quel que soit le format, le CSV figé doit réussir le contrôle d’intégrité.",
+        "Vérifiez le fichier exact, son format et sa somme SHA-256 dans le justificatif externe de livraison. Vérifiez aussi le code de l’étude et le promoteur. Les libérations du transfert préparé doivent rester admissibles. Quel que soit le format, le CSV figé doit réussir le contrôle d’intégrité.",
         "Si le fichier est bloqué alors que la livraison a déjà eu lieu, gardez la référence. Un responsable de la supervision du laboratoire peut utiliser Consigner une livraison antérieure sur le fichier bloqué pour indiquer la date et l’heure réelles ainsi que le motif."
       ]
     },
@@ -38,11 +38,11 @@
       "items": [
         {
           "label": "Référence de livraison",
-          "description": "Obligatoire. Saisissez le code de livraison externe, jusqu’à 120 caractères. Omettez les noms et les informations sur les participants."
+          "description": "Obligatoire. Saisissez le code de livraison externe, de 120 caractères au maximum. Il doit permettre de retrouver le justificatif du fichier exact envoyé, de son format et de sa somme SHA-256. Omettez les noms et les informations sur les participants."
         },
         {
           "label": "Consigner la remise",
-          "description": "Consigne la référence, le compte et l’heure d’enregistrement dans l’historique du transfert. Le fichier passe au statut En attente de réponse et vous pouvez en préparer un autre. La remise d’un fichier devenu obsolète ou déjà remis est refusée. L’étude doit être ouverte."
+          "description": "Consigne la remise pour l’ensemble du transfert et enregistre la référence, le compte et l’heure de saisie dans l’historique. Le transfert passe à En attente de réponse et un autre fichier peut être préparé. Une préparation périmée ou une remise répétée est refusée. L’étude doit être ouverte."
         },
         {
           "label": "Annuler",

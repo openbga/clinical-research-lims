@@ -7,7 +7,7 @@
       "title": "Lieferung bestätigen",
       "steps": [
         "Gleichen Sie Dateiname, Studie und Sponsor oberhalb des Formulars mit Ihrem Liefernachweis ab.",
-        "Geben Sie den Code unter [[Lieferreferenz]] ein.",
+        "Geben Sie unter [[Lieferreferenz]] den Code ein, der auf den externen Liefernachweis verweist.",
         "Wählen Sie [[Übergabe dokumentieren]]. Der Transfer erhält den Status „Antwort ausstehend“."
       ]
     },
@@ -29,7 +29,7 @@
       "title": "Vor der Bestätigung",
       "paragraphs": [
         "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar.",
-        "Gleichen Sie den Namen der CSV-Datei oder des EDC-Pakets, den Studiencode und den Sponsor mit der externen Lieferung ab. Die Freigaben der Vorbereitung müssen weiterhin übermittlungsfähig sein. Für beide Formate muss die festgeschriebene CSV-Datei die Integritätsprüfung bestehen.",
+        "Gleichen Sie die genaue Datei, das Format und die SHA-256-Prüfsumme mit dem externen Liefernachweis ab. Prüfen Sie Studiencode und Sponsor. Die Freigaben der Vorbereitung müssen weiterhin übermittlungsfähig sein. Für beide Formate muss die festgeschriebene CSV-Datei die Integritätsprüfung bestehen.",
         "Ist die Datei blockiert und bereits zugestellt, bewahren Sie die Referenz auf. Die Laboraufsicht kann bei der blockierten Datei „Frühere Lieferung dokumentieren“ wählen und den tatsächlichen Lieferzeitpunkt und den Grund erfassen."
       ]
     },
@@ -38,11 +38,11 @@
       "items": [
         {
           "label": "Lieferreferenz",
-          "description": "Pflichtfeld. Geben Sie den externen Liefercode mit bis zu 120 Zeichen ein. Lassen Sie Namen und Angaben zu Teilnehmenden weg."
+          "description": "Pflichtfeld. Geben Sie den externen Liefercode mit bis zu 120 Zeichen ein. Der Code soll den Nachweis für die genaue versandte Datei, ihr Format und ihre SHA-256-Prüfsumme auffindbar machen. Lassen Sie Namen und Angaben zu teilnehmenden Personen weg."
         },
         {
           "label": "Übergabe dokumentieren",
-          "description": "Speichert die Referenz, das Konto und den Zeitpunkt der Dokumentation im Transferverlauf. Die Datei erhält den Status „Antwort ausstehend“. Sie können dann eine weitere Datei vorbereiten. Das System verweigert die Übergabe einer überholten Vorbereitung und die erneute Dokumentation einer Übergabe. Die Studie muss offen sein."
+          "description": "Dokumentiert die Übergabe für den gesamten Transfer. Der Verlauf enthält die Referenz, das Konto und den Erfassungszeitpunkt. Der Transfer erhält den Status „Antwort ausstehend“ und eine weitere Datei kann vorbereitet werden. Eine veraltete Vorbereitung oder doppelte Übergabe wird abgewiesen. Die Studie muss offen sein."
         },
         {
           "label": "Abbrechen",

@@ -45,7 +45,7 @@
   ],
   "good_to_know": [
     "Ein Download verändert den Transferstatus nicht. Liefern Sie die Datei außerhalb der Anwendung.",
-    "[[Archiv-CSV herunterladen]] und [[Archiviertes EDC-Paket herunterladen]] liefern die ursprünglichen Bytes. Die Datei kann frühere Freigaben enthalten.",
+    "[[Archiv-CSV herunterladen]] und [[Archiviertes EDC-Paket herunterladen]] können beide verfügbar sein. Prüfen Sie im Liefernachweis, welches Format gesendet wurde.",
     "[[Historische Ergebnisse]] weist auf mindestens eine geänderte oder zurückgehaltene Freigabe hin. Die ursprüngliche Datei bleibt zum Abgleich verfügbar.",
     "[[Antwort dokumentieren]] gilt für die gesamte Datei. Klären Sie uneinheitliche Antworten zuerst mit dem Sponsor.",
     "Bei [[Datei nicht verfügbar]] ist eine Integritätsprüfung fehlgeschlagen. Prüfen Sie den Verlauf und informieren Sie die Laboraufsicht, bevor Sie eine Kopie verwenden."
@@ -91,7 +91,7 @@
         },
         {
           "label": "Archiv-CSV herunterladen / Archiviertes EDC-Paket herunterladen",
-          "description": "Rufen Sie das geprüfte Archiv eines zugestellten Transfers im gewählten Format ab, auch nach Korrektur, Ablehnung, erneutem Versand oder Studiensperre. Bei einer Sperre können Sie das Archiv und den Verlauf einsehen."
+          "description": "Reproduzieren Sie ein geprüftes Format aus dem festgeschriebenen Transfer. Ein EDC-Archiv kann auch für eine frühere CSV-Lieferung verfügbar sein. Entnehmen Sie die genaue Datei, ihr Format und ihre SHA-256-Prüfsumme dem externen Liefernachweis. Geprüfte Archive bleiben nach Korrektur, Ablehnung, erneutem Versand oder Studiensperre verfügbar."
         },
         {
           "label": "Spätere Transfers",
@@ -104,7 +104,7 @@
       "items": [
         {
           "label": "Vorbereitet",
-          "description": "Die Datei ist für die Lieferung gespeichert. Übergabe dokumentieren bestätigt die externe Lieferung im vereinbarten Format. Transfer annullieren schließt eine noch nicht versandte Datei ab und erfordert einen Grund."
+          "description": "Der Transfer ist für die Lieferung gespeichert. Übergabe dokumentieren erfasst die Lieferung für den gesamten Transfer. Nutzen Sie die Lieferreferenz, um den Nachweis für die genaue versandte Datei zu finden. Transfer annullieren schließt eine noch nicht versandte Datei ab und erfordert einen Grund."
         },
         {
           "label": "Nicht senden",
@@ -149,7 +149,7 @@
         },
         {
           "label": "EDC-Empfangsbestätigung vergleichen",
-          "description": "Vergleichen Sie nach dokumentierter Lieferung die EDC-Empfangsbestätigung des Sponsors mit den festgeschriebenen Freigaben und der Prüfsumme des gesamten Pakets. Dafür sind eine offene Studie und ein prüfbares EDC-Paket erforderlich. Bei beiden Vergleichsarten richten sich Entscheidung und erneuter Versand nach der getrennten Antwort für die gesamte Datei."
+          "description": "Prüfen Sie anhand des externen Liefernachweises, ob der Sponsor das EDC-Paket erhalten hat. Diese Aktion vergleicht die EDC-Empfangsbestätigung des Sponsors mit den festgeschriebenen Freigaben und der Prüfsumme des gesamten Pakets. Sie setzt eine dokumentierte Übergabe, eine offene Studie und ein prüfbares EDC-Paket voraus. Dokumentieren Sie die Antwort für die gesamte Datei separat."
         },
         {
           "label": "Zu prüfende Empfangsbestätigungen",

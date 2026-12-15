@@ -45,7 +45,7 @@
   ],
   "good_to_know": [
     "La descarga conserva el estado actual del archivo. La entrega se realiza fuera de la aplicación.",
-    "[[Descargar CSV archivado]] y [[Descargar paquete EDC archivado]] recuperan los bytes originales. El archivo puede contener liberaciones anteriores.",
+    "[[Descargar CSV archivado]] y [[Descargar paquete EDC archivado]] pueden estar disponibles a la vez. Consulte el justificante para comprobar qué formato se envió.",
     "[[Resultados históricos]] advierte que al menos una liberación guardada cambió o está retenida. El archivo original sigue disponible para comparar.",
     "[[Registrar respuesta]] se aplica a todo el archivo. Si recibió respuestas distintas, aclárelas primero con el patrocinador.",
     "Si aparece [[Archivo no disponible]], el archivo no pasó una comprobación de integridad. Consulte el historial y avise al supervisor antes de usar una copia."
@@ -91,7 +91,7 @@
         },
         {
           "label": "Descargar CSV archivado / Descargar paquete EDC archivado",
-          "description": "Recupere el archivo verificado de una transferencia entregada en el formato elegido, incluso tras una corrección, un rechazo, un reenvío o el bloqueo del estudio. Tras el bloqueo, solo se pueden consultar el archivo y el historial."
+          "description": "Reproduzca cualquiera de los formatos verificados a partir de la transferencia guardada. Puede haber un paquete EDC archivado para una entrega anterior en CSV. Consulte el justificante externo para identificar el archivo exacto enviado, su formato y su suma SHA-256. Los archivos que superen la verificación siguen disponibles tras una corrección, un rechazo, un reenvío o el bloqueo del estudio."
         },
         {
           "label": "Transferencias posteriores",
@@ -104,7 +104,7 @@
       "items": [
         {
           "label": "Preparado",
-          "description": "El archivo queda guardado para la entrega. Registrar entrega confirma la entrega externa en cualquiera de los formatos acordados. Anular transferencia cierra un archivo aún sin enviar y requiere un motivo."
+          "description": "La transferencia queda guardada para la entrega. Registrar entrega documenta la entrega de toda la transferencia. Use la referencia de entrega para localizar el justificante del archivo exacto que se envió. Anular transferencia cierra un archivo aún sin enviar y requiere un motivo."
         },
         {
           "label": "No enviar",
@@ -149,7 +149,7 @@
         },
         {
           "label": "Comparar acuse de recibo EDC",
-          "description": "Compare el acuse EDC del patrocinador con las liberaciones guardadas y la suma del paquete completo después de registrar la entrega. Requiere un estudio abierto y un paquete EDC verificable. Para ambos tipos de comparación, la decisión y la posibilidad de reenvío dependen de la respuesta separada para todo el archivo."
+          "description": "Consulte el justificante externo de entrega para confirmar que el patrocinador recibió el paquete EDC. Esta acción compara el acuse EDC del patrocinador con las liberaciones guardadas y la suma de verificación del paquete completo. Requiere una entrega registrada, un estudio abierto y un paquete EDC verificable. Registre por separado la respuesta para todo el archivo."
         },
         {
           "label": "Acuses de recibo por revisar",

@@ -10,7 +10,7 @@
     {
       "title": "Check the external delivery",
       "steps": [
-        "Match the .csv or .edc file name, study code and sponsor to the delivery record.",
+        "Check the exact file name, format and SHA-256 in the delivery evidence. Confirm the study and sponsor.",
         "Check when the file was prepared. Use [[Cancel]] if you cannot confirm that it was delivered."
       ]
     },
@@ -35,7 +35,7 @@
       "title": "When this form is available",
       "paragraphs": [
         "Only a laboratory supervisor assigned to the study, or an administrator with that role’s access, can use this form. It requires a prepared file that has been blocked because at least one release changed or became unavailable. Ordinary handoff and download remain unavailable while the preparation is blocked.",
-        "Use the actual delivery time from the external record, regardless of when a release changed. The warning shows when the file was prepared. Check which exact CSV or EDC package was delivered. If there is any doubt, cancel and confirm what happened before proceeding."
+        "Use the actual delivery time in the external evidence, regardless of when a release changed. The warning shows when the file was prepared. Confirm the exact file, format and SHA-256 delivered. If there is any doubt, cancel and confirm what happened before proceeding."
       ]
     },
     {
@@ -47,7 +47,7 @@
         },
         {
           "label": "Delivery reference",
-          "description": "Required. Enter up to 120 characters from the external reference. Leave names and participant details out."
+          "description": "Required. Enter the external delivery code, up to 120 characters. Use a code that identifies evidence of the exact file sent, its format and its SHA-256 digest. Leave out names and participant details."
         },
         {
           "label": "Reason",

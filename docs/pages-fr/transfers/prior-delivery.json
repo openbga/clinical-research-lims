@@ -6,7 +6,7 @@
     {
       "title": "Vérifier la livraison externe",
       "steps": [
-        "Vérifiez le nom du fichier .csv ou .edc, le code de l’étude et le promoteur dans le registre de livraison.",
+        "Consultez le justificatif de livraison pour vérifier le nom exact du fichier, son format et sa somme SHA-256. Confirmez l’étude et le promoteur.",
         "Vérifiez la date et l’heure de préparation. Sélectionnez [[Annuler]] si vous ne pouvez pas confirmer la livraison."
       ]
     },
@@ -31,7 +31,7 @@
       "title": "Quand ce formulaire est disponible",
       "paragraphs": [
         "Seuls les responsables de la supervision du laboratoire affectés à l’étude et les administrateurs peuvent utiliser ce formulaire. Il est réservé aux fichiers préparés puis bloqués parce qu’au moins une libération a changé ou est devenue indisponible. Le blocage empêche le téléchargement et la consignation habituelle de la remise.",
-        "Utilisez l’heure réelle de livraison qui figure dans le registre externe, quelle que soit la date de modification d’une libération. L’avertissement indique quand le fichier a été préparé. Vérifiez le CSV ou le paquet EDC exact qui a été livré. En cas de doute, annulez et confirmez les faits avant de poursuivre."
+        "Utilisez l’heure réelle de livraison qui figure dans le justificatif externe, quelle que soit la date de modification d’une libération. L’avertissement indique quand le fichier a été préparé. Confirmez le fichier exact livré, son format et sa somme SHA-256. En cas de doute, annulez et confirmez les faits avant de poursuivre."
       ]
     },
     {
@@ -43,7 +43,7 @@
         },
         {
           "label": "Référence de livraison",
-          "description": "Obligatoire. Saisissez la référence externe, jusqu’à 120 caractères. Omettez les noms et les informations sur les participants."
+          "description": "Obligatoire. Saisissez le code de livraison externe, de 120 caractères au maximum. Il doit permettre de retrouver le justificatif du fichier exact envoyé, de son format et de sa somme SHA-256. Omettez les noms et les informations sur les participants."
         },
         {
           "label": "Motif",

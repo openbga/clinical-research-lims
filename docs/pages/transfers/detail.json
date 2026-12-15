@@ -49,7 +49,7 @@
   ],
   "good_to_know": [
     "Downloading leaves the file in its current state. No file is transmitted by this application.",
-    "[[Download archive CSV]] and [[Download archived EDC package]] retrieve the original bytes. The file can contain earlier releases.",
+    "[[Download archive CSV]] and [[Download archived EDC package]] can both be available. Use your delivery evidence to check which format was sent.",
     "[[Historical results]] warns that at least one saved release has changed or is on hold. The original file remains available for comparison.",
     "[[Record response]] applies to the whole file. Resolve any mixed reply with the sponsor first.",
     "If you see [[File unavailable]], the file failed an integrity check. Consult the saved history and alert your supervisor before relying on a copy."
@@ -95,7 +95,7 @@
         },
         {
           "label": "Download archive CSV / Download archived EDC package",
-          "description": "Retrieve a verified archive of a delivered transfer in the chosen format, even after correction, rejection, reissue or study lock. A study lock allows archive and history reads only."
+          "description": "Reproduce either verified format from the frozen transfer. An EDC archive can be available for a historical CSV delivery. Use the external delivery evidence to identify the exact file sent, its format and its SHA-256 digest. Archives that pass verification remain available after correction, rejection, reissue or study lock."
         },
         {
           "label": "Later transfers",
@@ -108,7 +108,7 @@
       "items": [
         {
           "label": "Prepared",
-          "description": "The file is saved for delivery. Record handoff confirms external delivery in either agreed format. Void transfer closes an unsent file and requires a reason."
+          "description": "The transfer is saved for delivery. Record handoff documents delivery for the whole transfer. Use the delivery reference to link to evidence of the exact file sent. Void transfer closes an unsent file and requires a reason."
         },
         {
           "label": "Do not send",
@@ -153,7 +153,7 @@
         },
         {
           "label": "Compare EDC receipt",
-          "description": "Compare the sponsor’s EDC receipt against this transfer’s frozen releases and full package checksum after a recorded delivery. Requires an open study and a verifiable EDC package. Either kind of comparison leaves the sponsor’s decision and reissue eligibility to the separate whole-file response."
+          "description": "Use the external delivery evidence to confirm the sponsor received the EDC package. This action compares the sponsor’s EDC receipt with the frozen releases and full package checksum. It requires a recorded transfer handoff, an open study and a verifiable EDC package. Record the whole-file response separately."
         },
         {
           "label": "Acknowledgements to review",
