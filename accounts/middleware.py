@@ -8,9 +8,11 @@ account-settings page is refused except signing in and out; the user menu hides 
 
 from django.contrib import messages
 from django.shortcuts import redirect
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
 ALLOWED_ROUTES = frozenset({"account_login", "account_logout"})
-REFUSAL = (
+REFUSAL = gettext_noop(
     "This is a shared demonstration account. Its password, email addresses and two-factor "
     "settings cannot be changed."
 )
@@ -33,5 +35,5 @@ class LockedCredentialsMiddleware:
         user = request.user
         if not user.is_authenticated or not user.credentials_locked:
             return None
-        messages.warning(request, REFUSAL)
+        messages.warning(request, _(REFUSAL))
         return redirect("dashboard")

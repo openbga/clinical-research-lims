@@ -7,7 +7,7 @@
   {% element h1 %}{% trans "Sign in" %}{% endelement %}
   {% demo_picker as demo %}
   {% if demo %}
-    <p class="vr-entrance-lead">Shared demo. Use synthetic data only.</p>
+    <p class="vr-entrance-lead">{% translate "Shared demo. Use synthetic data only." %}</p>
     <div data-demo-choice="{{ demo.published }}" hidden>{% field field=demo.role %}</div>
     <script defer src="{% static 'js/demo-choice.js' %}"></script>
   {% else %}
@@ -21,7 +21,7 @@
       {% field field=form.password no_help=True %}
       <div class="vr-entrance-row">
         {% if form.remember %}{% trans "Remember me" as remember_label %}{% field field=form.remember label=remember_label %}{% endif %}
-        {% if not demo %}{% url 'account_reset_password' as reset_url %}{% if reset_url %}<a href="{{ reset_url }}" id="{{ form.password.auto_id }}_helptext">{% trans "Forgot your password?" %}</a>{% endif %}{% else %}<span class="visually-hidden" id="{{ form.password.auto_id }}_helptext">Use the password in the demo notice.</span>{% endif %}
+        {% if not demo %}{% url 'account_reset_password' as reset_url %}{% if reset_url %}<a href="{{ reset_url }}" id="{{ form.password.auto_id }}_helptext">{% trans "Forgot your password?" %}</a>{% endif %}{% else %}<span class="visually-hidden" id="{{ form.password.auto_id }}_helptext">{% translate "Use the password in the demo notice." %}</span>{% endif %}
       </div>
       {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
       {{ redirect_field }}

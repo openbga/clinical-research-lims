@@ -47,6 +47,8 @@ import ipaddress
 from dataclasses import dataclass
 
 from django.db import connection, transaction
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
 from .models import AccountSession, SignInEvent, SignInFactor
 
@@ -67,17 +69,17 @@ _SECOND = {"totp": "totp", "recovery_codes": "recovery"}
 
 # The details column, by kind: what an attempt failed at, or why a session ended.
 NOT_ACCEPTED = {
-    SignInFactor.PASSWORD: "Password not accepted",
-    SignInFactor.SECOND_FACTOR: "Authenticator or recovery code not accepted",
-    SignInFactor.CODE: "Emailed code not accepted",
+    SignInFactor.PASSWORD: gettext_noop("Password not accepted"),
+    SignInFactor.SECOND_FACTOR: gettext_noop("Authenticator or recovery code not accepted"),
+    SignInFactor.CODE: gettext_noop("Emailed code not accepted"),
 }
 REFUSED_BEFORE = {
-    SignInFactor.PASSWORD: "Refused before the password was checked",
-    SignInFactor.SECOND_FACTOR: "Refused before the code was checked",
-    SignInFactor.CODE: "Refused before the code was checked",
+    SignInFactor.PASSWORD: gettext_noop("Refused before the password was checked"),
+    SignInFactor.SECOND_FACTOR: gettext_noop("Refused before the code was checked"),
+    SignInFactor.CODE: gettext_noop("Refused before the code was checked"),
 }
-ENDING_DETAILS = {Ending.SIGNED_OUT: "With Sign out"}
-NOT_RECORDED = "Not recorded"
+ENDING_DETAILS = {Ending.SIGNED_OUT: gettext_noop("With Sign out")}
+NOT_RECORDED = gettext_noop("Not recorded")
 
 
 def sign_in_factor(request, user):
@@ -243,8 +245,8 @@ def recent(user, *, current=None):
                 id=pk,
                 occurred_at=occurred_at,
                 kind=kind,
-                event=event.get_kind_display(),
-                details=_details(event),
+                event=_(event.get_kind_display()),
+                details=_(_details(event)),
                 browser=browser_label(agent) if shown else None,
                 address=_address_text(address) if shown else None,
                 this_session=ours and kind == Kind.SIGNED_IN,
