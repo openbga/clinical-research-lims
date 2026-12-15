@@ -9,10 +9,12 @@ from django.contrib.auth.models import Permission
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connection, connections, transaction
+from django.template.loader import render_to_string
 from django.urls import reverse
 
 from accounts.roles import MASKING_CAPABILITY
 from core.models import AccessKind, AccessRecord, AuditEvent
+from core.page_docs import documentation_for_route
 from results.tests.factories import release_result
 from specimens.models import Shipment
 from studies import masking
@@ -66,11 +68,23 @@ def test_first_protection_hides_the_study_even_when_only_another_test_was_releas
     assert [row.result for row in plan.rows] == [t.released]
     policy(test="MX2")
     empty = client.get(url("list"))
-    assert b"No studies available for transfer" in empty.content
-    assert b"check your access to protected results" in empty.content
-    assert (
-        t.study.code.encode() not in empty.content and b"No studies assigned" not in empty.content
+    assert empty.status_code == 200 and not list(empty.context["page_obj"])
+    assert t.study.code.encode() not in empty.content
+    assert url("study", t.study).encode() not in empty.content
+    # Help explains both empty states. Only the exact static guide may mention the other one.
+    before, rest = empty.content.decode().split("<template data-vr-documentation-source>")
+    guide, after = rest.split("</template>", 1)
+    assert guide == render_to_string(
+        "documentation/content.html",
+        {"page_documentation": documentation_for_route("transfer-list")},
     )
+    assert "No studies assigned" in guide and "No studies available for transfer" in guide
+    page = before + after
+    assert "No studies assigned" not in page
+    assert "Ask a study manager to assign you to a study." not in page
+    assert '<p class="vr-empty-title">No studies assigned</p>' not in empty.content.decode()
+    assert '<p class="vr-empty-title">No studies available for transfer</p>' in page
+    assert "check your access to protected results" in page
     other = make_visit(t.manager, code="OPEN-02").participant.study
     assert list(permissions.transfer_studies(t.manager)) == [other]
     assert list(selectors.study_queue(t.manager)) == [other]
