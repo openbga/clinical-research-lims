@@ -3,9 +3,11 @@
 from secrets import token_urlsafe
 
 import pytest
+from django.template.loader import render_to_string
 from django.urls import reverse
 
 from core.models import AccessKind, AccessRecord
+from core.page_docs import documentation_for_route
 from results.instruments import check_file
 from results.tests.factories import instrument_file
 from studies import masking, protocols, services
@@ -33,6 +35,31 @@ def proof(client, path):
 
 def save(client, path, reason):
     return client.post(path, {"token": proof(client, path), "reason": reason})
+
+
+def page_and_help(response, route):
+    # Only the exact static guide may repeat labels hidden from the live page.
+    before, rest = response.content.decode().split("<template data-vr-documentation-source>")
+    guide, after = rest.split("</template>", 1)
+    assert guide == render_to_string(
+        "documentation/content.html", {"page_documentation": documentation_for_route(route)}
+    )
+    return before + after, guide
+
+
+def main_content(response):
+    return response.content.split(b"<main", 1)[1].split(b"</main>", 1)[0]
+
+
+def assert_no_decision_form(response):
+    assert response.status_code == 200
+    assert "form" not in response.context
+    assert "recipient" not in response.context and "test_code" not in response.context
+    main = main_content(response)
+    assert b"<form" not in main and b'type="submit"' not in main
+    assert b'<form class="vr-form' not in response.content
+    for field in ("reason", "token", "confirm_password", "confirm_code"):
+        assert f'name="{field}"' not in response.content.decode()
 
 
 @pytest.fixture
@@ -268,6 +295,9 @@ def test_validation_rechecks_eligibility_and_manager_access_before_redisplay(
     from studies.forms import MaskingForm
 
     t = console
+    t.analyst.username = "withdrawn-reader"
+    t.analyst.first_name = "Withheld"
+    t.analyst.save(update_fields=["username", "first_name"])
     initial = proof(client, t.grant)
     original = MaskingForm.is_valid
 
@@ -279,7 +309,21 @@ def test_validation_rechecks_eligibility_and_manager_access_before_redisplay(
     monkeypatch.setattr(MaskingForm, "is_valid", deactivate_on_error)
     refused = client.post(t.grant, {"reason": "", "token": initial})
     assert b"Decision not saved" in refused.content and b'name="token"' not in refused.content
-    assert b"Study-wide access" not in refused.content and client.get(t.grant).status_code == 404
+    page, guide = page_and_help(refused, "study-masking-grant")
+    assert "<dt>Study-wide access</dt>" in guide and "Study-wide access" not in page
+    assert "Decision not saved" in page and f'href="{t.path}">Review current settings' in page
+    assert_no_decision_form(refused)
+    for value in (
+        initial,
+        t.analyst.username,
+        t.analyst.first_name,
+        t.analyst.email,
+        t.test.test_code,
+    ):
+        assert value not in refused.content.decode()
+    assert f'href="{t.grant}"' not in refused.content.decode()
+    assert f'action="{t.grant}"' not in refused.content.decode()
+    assert client.get(t.grant).status_code == 404
 
     def remove_authority_on_error(form):
         t.manager.user_permissions.clear()
@@ -288,6 +332,8 @@ def test_validation_rechecks_eligibility_and_manager_access_before_redisplay(
     monkeypatch.setattr(MaskingForm, "is_valid", remove_authority_on_error)
     denied = client.post(t.protect, {"reason": "x" * 501, "token": proof(client, t.protect)})
     assert denied.status_code == 403 and b"x" * 501 not in denied.content
+    assert t.test.test_code not in denied.content.decode() and b'name="token"' not in denied.content
+    assert client.get(t.protect).status_code == 403
     assert not t.study.result_access_decisions.exists() and not t.study.protected_tests.exists()
 
 
@@ -377,10 +423,15 @@ def test_expired_approval_and_inactive_recipient_while_locked(console, client):
         )
         page = client.get(t.path)
         assert b"New grant required" in page.content and page.context["active_grants"] == 0
+        assert b"New grant required" in main_content(page)
         assert (t.grant in page.content.decode()) is (revision == 2)
     assert save(client, t.grant, "Fresh approval").status_code == 302
     assert client.get(t.path).context["active_grants"] == 1
     change(t.manager, t.visit, Visit.Status.CANCELLED)
+    t.supervisor.username = "eligible-reader"
+    t.supervisor.save(update_fields=["username"])
+    grant = link(t.study, "grant", t.supervisor)
+    approval = proof(client, grant)
     pending = proof(client, t.protect)
     revoke = proof(client, t.revoke)
     lock(t.manager, t.study)
@@ -390,15 +441,45 @@ def test_expired_approval_and_inactive_recipient_while_locked(console, client):
     locked = client.get(t.path)
     assert b"Study locked" in locked.content and b"Account inactive" in locked.content
     assert t.revoke in locked.content.decode() and t.grant not in locked.content.decode()
-    assert b"Published tests" not in locked.content and b"Eligible accounts" not in locked.content
+    page, guide = page_and_help(locked, "study-masking")
+    assert "Study locked" in page and "Account inactive" in page
+    for label in ("Published tests", "Eligible accounts", "Protect test", "Grant access"):
+        assert f'<span class="vr-help-ui">{label}</span>' in guide
+        assert label not in page
+    assert f'href="{t.revoke}"' in page and "Revoke access" in page
+    assert locked.context["published"] is None and locked.context["eligible"] is None
+    assert_no_decision_form(locked)
+    for value in (
+        "published-heading",
+        "eligible-heading",
+        f"{t.path}protect/",
+        f"{t.path}grant/",
+        t.supervisor.username,
+        t.analyst.email,
+        "MX1",
+        "MX2",
+        pending,
+        approval,
+        revoke,
+    ):
+        assert value not in locked.content.decode()
     assert client.get(t.protect).status_code == 404
-    for path, token in [(t.protect, pending), (t.revoke, revoke)]:
+    assert client.get(t.grant).status_code == 404
+    assert client.get(grant).status_code == 404
+    for path, token in [(t.protect, pending), (grant, approval), (t.revoke, revoke)]:
         rejected = client.post(path, {"token": token, "reason": "Pending"})
         assert b"Decision not saved" in rejected.content and b'name="token"' not in rejected.content
+        assert b"Decision not saved" in main_content(rejected)
+        assert_no_decision_form(rejected)
+        for value in (token, t.test.test_code, t.supervisor.username, t.analyst.username):
+            assert value not in rejected.content.decode()
     assert not t.study.protected_tests.exists()
-    assert b"Account inactive" in client.get(t.revoke).content
+    assert not t.study.result_access_decisions.filter(user=t.supervisor).exists()
+    inactive = client.get(t.revoke)
+    assert b"Account inactive" in inactive.content and b"Account inactive" in main_content(inactive)
     assert save(client, t.revoke, "Confirmed inactive").status_code == 302
-    assert b"Revoked" in client.get(t.path).content
+    revoked = client.get(t.path)
+    assert b"Revoked" in revoked.content and b"Revoked" in main_content(revoked)
     assert not t.study.result_access_decisions.latest("revision").granted
 
 
