@@ -1,0 +1,78 @@
+{
+  "title": "Registrar recepción",
+  "purpose": "Documente la llegada de un recipiente declarado y la decisión del laboratorio sobre su idoneidad.",
+  "summary": "Compare el código de barras del recipiente con la declaración del centro. Introduzca dónde y cuándo llegó, e indique si el laboratorio lo aceptó o lo retuvo.",
+  "tasks": [
+    {
+      "title": "Registrar la llegada de un recipiente declarado",
+      "steps": [
+        "Use [[Escanear o introducir código de barras]] y compruebe el código impreso exacto.",
+        "Compruebe la [[Hora de recepción]] e introduzca el [[Lugar de recepción]].",
+        "Elija [[Aceptar]] en [[Decisión sobre la idoneidad]] y seleccione [[Registrar recepción]]."
+      ]
+    },
+    {
+      "title": "Registrar la llegada de un recipiente no apto",
+      "steps": [
+        "Seleccione [[Retener por falta de idoneidad]].",
+        "Explique el hallazgo en [[Motivo de retención o recepción tardía]].",
+        "Guarde la recepción y revise la discrepancia que se ha abierto."
+      ]
+    },
+    {
+      "title": "Registrar una llegada tardía",
+      "steps": [
+        "Abra la línea del recipiente faltante mientras la consulta siga abierta.",
+        "Complete los datos de recepción y explique por qué puede cerrarse la consulta.",
+        "Registre la decisión sobre la idoneidad y guarde."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "En la recepción, el código de barras debe coincidir incluso en las mayúsculas y minúsculas.",
+    "[[Aceptar]] registra la recepción aunque haya una consulta abierta sobre la toma. Para levantar esa retención, decida por separado si acepta o rechaza la muestra.",
+    "Una llegada tardía cierra la consulta sobre el recipiente faltante. Si el recipiente se retiene por falta de idoneidad, se abre otra consulta.",
+    "Para un código que no figura en el manifiesto, use [[Registrar llegada imprevista]] en la página de conciliación de la visita."
+  ],
+  "sections": [
+    {
+      "title": "Campos de recepción",
+      "items": [
+        {
+          "label": "Escanear o introducir código de barras",
+          "description": "Obligatorio. Introduzca el código declarado tal como aparece, con las mismas mayúsculas y minúsculas. El código guardado no se puede editar aquí."
+        },
+        {
+          "label": "Hora de recepción",
+          "description": "Obligatoria. El valor inicial es la hora local actual del laboratorio. La hora real de recepción no puede ser anterior a la del envío ni estar en el futuro."
+        },
+        {
+          "label": "Lugar de recepción",
+          "description": "Obligatorio. Introduzca un código de ubicación de hasta 120 caracteres. Será la ubicación más reciente del historial de custodia."
+        },
+        {
+          "label": "Decisión sobre la idoneidad",
+          "description": "Obligatoria. Aceptar registra la muestra primaria como aceptada o, si aún está pendiente la revisión de la toma, como Retenida por el momento de la toma. Para resolver esa retención, el personal debe aceptar o rechazar la muestra con un motivo. Retener por falta de idoneidad excluye el recipiente de las pruebas y abre otra consulta."
+        },
+        {
+          "label": "Motivo de retención o recepción tardía",
+          "description": "Obligatorio si se retiene el recipiente o si estaba marcado como faltante. Admite hasta 500 caracteres. Si es una llegada tardía, el motivo cierra la consulta por el faltante. Si es una retención, el motivo pasa a ser el hallazgo interno. Para una aceptación de rutina, déjelo en blanco."
+        }
+      ]
+    },
+    {
+      "title": "Cuándo se puede registrar una recepción",
+      "paragraphs": [
+        "El manifiesto original documenta el envío por separado. Solo puede registrar la recepción de un recipiente declarado que esté pendiente de recepción o tenga una consulta abierta por faltante. Cada recepción registra la hora del evento, la hora de registro y la cuenta responsable. Consulte cualquier consulta pendiente en el registro de la muestra."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "El estudio debe seguir abierto para registrar una recepción.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo para que pueda consultarlo. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Visita del estudio",
+  "purpose": "Compruebe los requisitos de una visita programada y haga seguimiento del envío del centro.",
+  "summary": "Antes del envío, compruebe los recipientes previstos para la visita. Una vez registrado el manifiesto, consulte el estado de cada recipiente y responda a las consultas del laboratorio para su centro.",
+  "tasks": [
+    {
+      "title": "Preparar una declaración",
+      "steps": [
+        "Compruebe en sus registros el código del participante, la fecha programada y el [[Centro]].",
+        "Revise la [[Versión del protocolo]] y las filas de [[Recipientes previstos]].",
+        "Seleccione [[Registrar envío]] para introducir la declaración del centro."
+      ]
+    },
+    {
+      "title": "Hacer seguimiento de un envío",
+      "steps": [
+        "Seleccione [[Manifiesto de envío]] para revisar la declaración original y vuelva a esta visita.",
+        "Consulte [[Recipientes]] para ver el estado de la recepción y las llegadas imprevistas.",
+        "En [[Consultas del laboratorio]], seleccione [[Responder consulta]] junto a la pregunta que puede responder."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Pendiente de respuesta]] indica que al menos una consulta espera respuesta del centro. Seleccione [[Revise las consultas abiertas]] para ir a la lista completa.",
+    "[[Manifiesto registrado]] confirma que se guardó la declaración. Consulte [[Recibido]] en cada recipiente para ver la hora real de recepción.",
+    "[[Fuera del intervalo]] compara la fecha de toma con el intervalo planificado. Un envío tardío por sí solo no abre una consulta sobre el momento de la toma.",
+    "Cuando el centro responde, el laboratorio revisa la consulta. Solo el laboratorio puede resolverla.",
+    "El portal muestra códigos y datos del envío. Los resultados y las notas internas solo son visibles para el personal del laboratorio."
+  ],
+  "sections": [
+    {
+      "title": "Detalles de la visita",
+      "paragraphs": [
+        "Necesita acceso vigente en el portal al centro activo y a su organización. El centro debe seguir asignado al estudio. Si un enlace guardado deja de funcionar, consulte Visitas del estudio o comuníquese con el laboratorio."
+      ],
+      "items": [
+        {
+          "label": "Visitas del estudio",
+          "description": "Vuelve a la lista. Recupera los filtros del enlace de la visita si están disponibles."
+        },
+        {
+          "label": "Encabezado de la visita",
+          "description": "Muestra el nombre de la visita, el punto temporal si está definido, los códigos del estudio y del participante, y la fecha programada. Compruebe todos esos datos antes de declarar un envío o enviar una respuesta."
+        },
+        {
+          "label": "Estado de la visita",
+          "description": "Pendiente de envío indica que todavía no hay declaración. Manifiesto registrado confirma que existe una declaración. Pendiente de respuesta tiene prioridad cuando una consulta espera respuesta del centro. Revise las consultas abiertas lleva a Consultas del laboratorio. Una visita No realizada o Cancelada muestra su calendario sin acciones de envío ni recipientes previstos. Para corregir el estado, comuníquese con el laboratorio. Cuando aparece Estudio bloqueado, puede seguir leyendo la visita, su manifiesto y sus respuestas con su acceso vigente al centro. Para solicitar una corrección, comuníquese con el laboratorio."
+        },
+        {
+          "label": "Centro",
+          "description": "El nombre del centro y su código en este estudio."
+        },
+        {
+          "label": "Versión del protocolo",
+          "description": "El calendario publicado que se usó para la visita. Las versiones posteriores conservan los requisitos originales de esta visita."
+        },
+        {
+          "label": "Referencia del manifiesto",
+          "description": "La referencia introducida cuando el centro o el laboratorio registró la declaración. Hora de envío muestra la hora que indicó quien hizo la declaración, incluida la hora de la omisión si no se envió nada."
+        },
+        {
+          "label": "Intervalo planificado",
+          "description": "La primera y la última fecha permitidas por el protocolo de la visita, ambas incluidas. Si aparece una sola fecha, el intervalo se limita a ese día. La zona horaria que aparece debajo de las fechas es la del laboratorio."
+        },
+        {
+          "label": "Hora de toma de muestra",
+          "description": "La hora real que se indicó para la visita. Desconocida significa que no se introdujo una hora y no fue posible comparar la fecha. Si se indicó una hora, aparece en la zona horaria del laboratorio que se usó para declarar el envío."
+        },
+        {
+          "label": "Fuera del intervalo",
+          "description": "La fecha de toma fue anterior o posterior al intervalo planificado según la zona horaria registrada. Cada código de barras declarado abre su propia consulta sobre el momento de la toma. La fecha y hora originales siguen visibles después de la revisión."
+        }
+      ]
+    },
+    {
+      "title": "Antes y después del envío",
+      "items": [
+        {
+          "label": "Recipientes previstos",
+          "description": "Antes de la declaración, cada fila asocia un código de prueba requerido con un tipo de muestra. Si faltan requisitos, pida al laboratorio que compruebe la visita."
+        },
+        {
+          "label": "Registrar envío",
+          "description": "Abre la declaración si la visita está programada y aún no tiene manifiesto. El laboratorio debe restablecer una visita no realizada o cancelada antes de que la acción vuelva a estar disponible."
+        },
+        {
+          "label": "Manifiesto de envío",
+          "description": "Abre la declaración original en modo de solo lectura una vez registrada. Si detecta un error, comuníquese con el laboratorio."
+        },
+        {
+          "label": "Recipientes",
+          "description": "Después de la declaración, el recuento abarca las líneas declaradas de la visita y las llegadas imprevistas. Si no hay líneas, pida al laboratorio que compruebe el manifiesto."
+        },
+        {
+          "label": "Código de barras o línea",
+          "description": "El identificador del recipiente o el número de línea si se declaró una omisión. Use el identificador para localizar la consulta correspondiente más abajo."
+        },
+        {
+          "label": "Retenida por el momento de la toma",
+          "description": "El laboratorio recibió este recipiente y debe revisar la hora de toma. La respuesta del centro deja la retención pendiente de revisión. Puede haber otra consulta abierta para el mismo recipiente."
+        },
+        {
+          "label": "Estado",
+          "description": "Pendiente de recepción indica que el centro declaró un código de barras. No enviado indica que confirmó una omisión. Faltante indica que el laboratorio no pudo localizar un recipiente declarado. Si el recipiente se recibió, puede figurar como Aceptada, En retención o Rechazada."
+        },
+        {
+          "label": "Tipo de muestra y Código de prueba",
+          "description": "El tipo registrado y el código de prueba requerido. Imprevisto indica una llegada adicional que carece de un requisito correspondiente."
+        },
+        {
+          "label": "Recibido",
+          "description": "La hora de recepción que registró el laboratorio. Un guion indica que no hay una recepción registrada para esa línea."
+        }
+      ]
+    },
+    {
+      "title": "Consultas del laboratorio",
+      "items": [
+        {
+          "label": "Recipiente",
+          "description": "El código de barras o el número de línea y el tipo de discrepancia. El recuento incluye las consultas resueltas. Si la sección está vacía, el laboratorio no ha enviado consultas para esta visita."
+        },
+        {
+          "label": "Pregunta",
+          "description": "La pregunta que el laboratorio envió al centro y la hora en que la abrió."
+        },
+        {
+          "label": "Estado",
+          "description": "Pendiente de respuesta indica que el centro puede responder. El centro respondió indica que la consulta está pendiente de revisión por el laboratorio. Resuelta muestra cuándo la cerró el laboratorio, haya o no respuesta del centro."
+        },
+        {
+          "label": "Respuesta del centro",
+          "description": "Muestra la respuesta registrada y su hora, o Sin respuesta si el laboratorio cerró la consulta sin una respuesta."
+        },
+        {
+          "label": "Responder consulta",
+          "description": "Envíe una respuesta en nombre de su centro para esta consulta. Las consultas sobre el mismo recipiente pueden requerir respuestas separadas. Solo puede responder a consultas abiertas sin respuesta. Vuelva a cargar la visita si alguien ya respondió o si el laboratorio cerró la consulta."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Registrar envío",
+  "purpose": "Registre la declaración original de una visita programada.",
+  "summary": "Registre una sola vez el manifiesto del centro. Para cada recipiente previsto, introduzca un código de barras o confirme que el centro no envió el recipiente de esa línea.",
+  "tasks": [
+    {
+      "title": "Registrar un envío completo",
+      "steps": [
+        "Compruebe la visita e introduzca la [[Referencia del manifiesto]].",
+        "Si conoce la [[Hora de toma de muestra]], introdúzcala. Compruebe la [[Hora de envío]].",
+        "Introduzca cada código de barras tal como está impreso, junto al tipo y la prueba que le correspondan.",
+        "Revise cada línea y seleccione [[Registrar envío]]."
+      ]
+    },
+    {
+      "title": "Registrar un recipiente omitido",
+      "steps": [
+        "Deje en blanco la línea del recipiente omitido.",
+        "Confirme que cada código de barras en blanco corresponde a un recipiente que el centro no envió.",
+        "Guarde el envío y revise la línea en la página de conciliación."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Introduzca las horas en la zona horaria del laboratorio. Si desconoce la hora de toma, deje el campo en blanco.",
+    "Cada visita admite una sola declaración. Una vez guardada, no se puede editar ni sustituir.",
+    "Cada recipiente omitido abre una consulta para el centro. Esa línea no admite una recepción posterior.",
+    "Una fecha de toma fuera del intervalo de la visita abre una consulta por cada recipiente enviado."
+  ],
+  "sections": [
+    {
+      "title": "Campos del envío",
+      "items": [
+        {
+          "label": "Referencia del manifiesto",
+          "description": "Obligatoria. Introduzca la referencia del envío del centro, de hasta 80 caracteres. Puede abarcar varias visitas, con una declaración por visita."
+        },
+        {
+          "label": "Hora de toma de muestra",
+          "description": "Opcional. Introduzca la hora real de esta visita si la conoce. No puede estar en el futuro ni ser posterior al envío. Se compara la fecha local del laboratorio con el intervalo indicado encima del formulario, incluidas ambas fechas. Si no indica la hora de toma, se omite la comparación."
+        },
+        {
+          "label": "Hora de envío",
+          "description": "Obligatoria. El valor inicial es la hora actual del laboratorio. Introduzca la hora real del envío, que no puede estar en el futuro. Si no se envió ningún recipiente, indique la hora en que el centro registró la omisión."
+        },
+        {
+          "label": "Código de barras para cada tipo y prueba",
+          "description": "Use un código de barras único de hasta 80 caracteres. Empiece por una letra o un dígito. Use solo letras de A a Z y de a a z, dígitos, punto, guion bajo, dos puntos, barra, signo más o guion. Cambiar solo las mayúsculas o minúsculas no basta para que un código sea único."
+        },
+        {
+          "label": "Confirmación de recipientes no enviados",
+          "description": "Deje un código de barras en blanco solo si el centro omitió ese recipiente. Marque la confirmación si alguna línea queda en blanco, incluso si no se envió nada. Los campos obligatorios vacíos y los códigos de barras repetidos impiden guardar."
+        }
+      ]
+    },
+    {
+      "title": "Al guardar",
+      "paragraphs": [
+        "El centro o el personal de recepción pueden registrar un solo manifiesto para una visita programada con calendario publicado. Cada código declarado inicia un registro de custodia en tránsito. Las omisiones conservan su propia línea del protocolo. Si la toma fue fuera del intervalo de la visita, revise el momento de la toma de cada recipiente enviado antes de registrar resultados. Si ya se guardó un envío, vuelva a revisar la visita actualizada."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "El estudio debe seguir abierto para registrar un envío.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo para que pueda consultarlo. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

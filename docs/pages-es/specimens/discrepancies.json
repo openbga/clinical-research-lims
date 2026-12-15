@@ -1,0 +1,78 @@
+{
+  "title": "Discrepancias",
+  "purpose": "Localice discrepancias de muestras pendientes de revisión o de resolución documentada.",
+  "summary": "Busque un recipiente faltante, revise una toma fuera del intervalo o consulte la respuesta de un centro. Abra una fila para gestionar la consulta en el registro de la muestra.",
+  "tasks": [
+    {
+      "title": "Buscar las consultas que tiene asignadas",
+      "steps": [
+        "En [[Estado]], elija [[Asignadas a mí]].",
+        "Seleccione [[Aplicar]] y abra el código de barras o el número de línea."
+      ]
+    },
+    {
+      "title": "Revisar la respuesta de un centro",
+      "steps": [
+        "Filtre por [[El centro respondió]].",
+        "Abra la fila y compare la respuesta con el hallazgo interno antes de resolver la consulta."
+      ]
+    },
+    {
+      "title": "Limitar la lista a un tipo de discrepancia",
+      "steps": [
+        "Introduzca un código de barras o de estudio en [[Buscar]].",
+        "En [[Más filtros]], elija el [[Tipo]] y aplique el filtro."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un mismo recipiente puede tener una consulta sobre el momento de la toma y otra sobre la recepción.",
+    "[[Pendiente de asignación]] incluye las consultas abiertas sin asignar o cuya persona asignada ya no puede encargarse de ellas.",
+    "Cerrar una consulta por falta de idoneidad o por una llegada imprevista rechaza ese recipiente.",
+    "Seleccione un [[Estudio]] y elija [[Todas las no resueltas]] para revisar las consultas sin respuesta y las respuestas del centro antes del cierre."
+  ],
+  "sections": [
+    {
+      "title": "Búsqueda de consultas",
+      "items": [
+        {
+          "label": "Código de barras",
+          "description": "Seleccione el enlace para ir a la consulta dentro del registro de la muestra. Un número de línea indica una omisión. Puede buscar por parte del código de barras o del estudio sin distinguir mayúsculas y minúsculas."
+        },
+        {
+          "label": "Estado",
+          "description": "Todos los estados incluye las consultas cerradas. Todas las no resueltas incluye las consultas con y sin respuesta. El centro respondió, Pendiente de asignación y Asignadas a mí filtran solo las consultas sin resolver. Resuelta muestra las consultas cerradas."
+        },
+        {
+          "label": "Tipo",
+          "description": "En Más filtros puede elegir No enviado, Faltante en la recepción, Llegada imprevista, Recipiente no apto en la recepción o Toma fuera del intervalo de la visita. Combine el tipo con un estado o una búsqueda."
+        },
+        {
+          "label": "Estudio",
+          "description": "El código del estudio vincula el recipiente con el calendario correspondiente. Use el filtro Estudio para elegir uno de los estudios a los que tiene acceso. Combínelo con Estado para consultar sus discrepancias abiertas."
+        },
+        {
+          "label": "Asignada a",
+          "description": "Muestra a la persona asignada o indica Sin asignar. Pendiente de reasignación indica que esa persona ya no forma parte del equipo activo de recepción del estudio. Abra el registro de la muestra para asignar la consulta."
+        },
+        {
+          "label": "Apertura",
+          "description": "Hora en que se creó la consulta, en la zona horaria del laboratorio. La lista muestra primero las más recientes, salvo que se aplique su orden guardado."
+        }
+      ]
+    },
+    {
+      "title": "Seguimiento",
+      "paragraphs": [
+        "Las respuestas del centro dejan abierta la consulta. En el registro de la muestra, use Asignar discrepancia para transferir la responsabilidad o Resolver discrepancia para documentar una decisión. Una recepción tardía puede cerrar su propia consulta por faltante. La revisión del momento de la toma es independiente."
+      ]
+    },
+    {
+      "title": "Acceso y navegación",
+      "paragraphs": [
+        "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal.",
+        "Seleccione el encabezado de una columna para ordenar y vuelva a seleccionarlo para invertir el orden. Elija 25, 50 o 100 filas por página. Se muestran 25 inicialmente, salvo que se aplique una preferencia guardada. Use Columnas para cambiar los campos visibles. Una búsqueda nueva empieza en la primera página. Borrar todo quita los filtros. Si los filtros no son válidos, no se muestran filas."
+      ]
+    }
+  ]
+}

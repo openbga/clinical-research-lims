@@ -1,0 +1,53 @@
+{
+  "title": "Marcar como faltante",
+  "purpose": "Documente la ausencia de un recipiente declarado que no llegó.",
+  "summary": "Registre el motivo por el que falta un recipiente declarado. La consulta queda abierta para recibir la respuesta del centro, registrar una recepción tardía o documentar una resolución.",
+  "tasks": [
+    {
+      "title": "Marcar un recipiente declarado como faltante",
+      "steps": [
+        "Compruebe la visita, el código de barras y el tipo de muestra.",
+        "Introduzca un [[Motivo]] breve y seleccione [[Marcar como faltante]]."
+      ]
+    },
+    {
+      "title": "Hacer seguimiento",
+      "steps": [
+        "En el registro de la muestra, revise la nueva consulta y, si hace falta, seleccione [[Asignar discrepancia]].",
+        "Si el recipiente llega, use [[Registrar recepción]] antes de que se cierre la consulta sobre el faltante."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo puede marcar como faltante un recipiente declarado que aún esté pendiente de recepción.",
+    "Un recipiente faltante carece de hora de recepción y no puede entrar en la lista de trabajo de resultados.",
+    "El centro ve una pregunta predefinida. El hallazgo interno solo es visible para el personal del laboratorio."
+  ],
+  "sections": [
+    {
+      "title": "Motivo y efecto",
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio. Describa la discrepancia con códigos, en hasta 500 caracteres. El texto pasa a ser el hallazgo interno de la consulta."
+        },
+        {
+          "label": "Marcar como faltante",
+          "description": "Conserva el envío, cambia el estado a Faltante y abre una consulta para el centro. Se guardan la cuenta y la hora. Las consultas sobre el momento de la toma se gestionan por separado."
+        },
+        {
+          "label": "Acciones posteriores",
+          "description": "Use Registrar recepción con un motivo si llega el recipiente correspondiente. Resolver discrepancia cierra la consulta sin recepción e impide registrar después la recepción de esa línea."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "El bloqueo del estudio impide marcar un recipiente como faltante.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo para que pueda consultarlo. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "Resolver discrepancia",
+  "purpose": "Cierre una discrepancia y deje constancia de la explicación y de quién tomó la decisión.",
+  "summary": "Revise el hallazgo y cualquier respuesta del centro antes de cerrar la consulta. Si la muestra recibida está retenida por el momento de la toma, decida si la acepta o rechaza y explique su decisión.",
+  "tasks": [
+    {
+      "title": "Documentar una decisión",
+      "steps": [
+        "Compruebe el tipo de discrepancia y el código de barras o número de línea afectado.",
+        "Compare el hallazgo con la respuesta del centro, si la hay, y lea el efecto indicado.",
+        "Introduzca la [[Resolución]] y seleccione [[Resolver discrepancia]]."
+      ]
+    },
+    {
+      "title": "Resolver una retención por el momento de la toma después de la recepción",
+      "steps": [
+        "Contraste la fecha de toma y el intervalo de la visita con la respuesta del centro.",
+        "En [[Decisión sobre el momento de la toma]], elija [[Aceptar para registrar resultados]] o [[Rechazar muestra]].",
+        "Explique su decisión en [[Resolución]] y seleccione [[Resolver discrepancia]]."
+      ]
+    },
+    {
+      "title": "Gestionar una llegada tardía",
+      "steps": [
+        "Si llegó el recipiente faltante, seleccione [[Cancelar]].",
+        "Abra [[Registrar recepción]] en la muestra y explique allí la llegada tardía."
+      ]
+    },
+    {
+      "title": "Mantener una retención",
+      "steps": [
+        "Si la revisión aún no ha terminado, seleccione [[Cancelar]].",
+        "Vuelva al registro de la muestra y asigne la consulta abierta para su seguimiento."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si cierra una consulta por faltante sin registrar la recepción, ya no podrá recibir el recipiente de esa línea.",
+    "Al resolver la discrepancia de un recipiente no apto o de una llegada imprevista, se rechaza el recipiente.",
+    "Rechazar una muestra retenida por el momento de la toma la excluye permanentemente de las pruebas. La revisión de la toma no levanta una retención por falta de idoneidad.",
+    "Una respuesta del centro deja la consulta abierta hasta que el laboratorio la resuelva."
+  ],
+  "sections": [
+    {
+      "title": "Antes de guardar",
+      "items": [
+        {
+          "label": "Hallazgo y Respuesta del centro",
+          "description": "Confirme cuál es el recipiente afectado y lea el hallazgo interno. Si el centro envió una respuesta, puede verla aquí. Puede cerrar una consulta aunque no esté asignada o siga sin respuesta."
+        },
+        {
+          "label": "Decisión sobre el momento de la toma",
+          "description": "Obligatoria solo para una muestra recibida en estado Retenida por el momento de la toma. El campo empieza sin una opción seleccionada. Aceptar para registrar resultados habilita la muestra para la lista de trabajo de resultados. Rechazar muestra la excluye de las pruebas. La decisión aparece en Historial."
+        },
+        {
+          "label": "Resolución",
+          "description": "Obligatoria. Explique la decisión final con códigos, en hasta 500 caracteres. La resolución se conserva en el registro del laboratorio con la cuenta y la hora. Una vez cerrada, la consulta no se puede reabrir."
+        }
+      ]
+    },
+    {
+      "title": "Efecto del cierre",
+      "items": [
+        {
+          "label": "No enviado",
+          "description": "El centro omitió el recipiente. La línea queda sin código de barras ni recepción."
+        },
+        {
+          "label": "Faltante en la recepción",
+          "description": "La búsqueda se cierra sin registrar una recepción. Si el recipiente llegó, use Registrar recepción."
+        },
+        {
+          "label": "Llegada imprevista o Recipiente no apto en la recepción",
+          "description": "El recipiente retenido pasa a Rechazada y queda excluido de las pruebas."
+        },
+        {
+          "label": "Toma fuera del intervalo de la visita",
+          "description": "La decisión sobre el momento de la toma se aplica solo a esta muestra. Antes de la recepción, resolver la consulta cierra la revisión de la toma y deja pendiente la recepción. Si la muestra está faltante, retenida por falta de idoneidad o rechazada, se mantiene ese estado. Si llega una respuesta durante la revisión, vuelva a abrir la consulta y revísela antes de guardar."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "El estudio debe seguir abierto para registrar una resolución.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo para que pueda consultarlo. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

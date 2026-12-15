@@ -1,0 +1,68 @@
+{
+  "title": "Registrar llegada imprevista",
+  "purpose": "Registre un recipiente que no figura en el manifiesto de la visita.",
+  "summary": "Use este formulario después de comprobar el manifiesto original. La llegada imprevista queda retenida en un registro separado. Las líneas faltantes u omitidas se gestionan por su cuenta.",
+  "tasks": [
+    {
+      "title": "Comprobar la visita",
+      "steps": [
+        "Compare el estudio, el centro, el código del participante y la visita con el manifiesto original.",
+        "Si el código de barras ya figura en el manifiesto, seleccione [[Cancelar]] y abra esa línea."
+      ]
+    },
+    {
+      "title": "Registrar la llegada adicional",
+      "steps": [
+        "Introduzca el [[Código de barras]] y el [[Tipo de muestra]].",
+        "Compruebe la [[Hora de recepción]] e introduzca el [[Lugar de recepción]].",
+        "Explique la llegada adicional en [[Motivo de la retención]] y seleccione [[Registrar llegada imprevista]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Debe haber un envío guardado antes de que pueda registrar una llegada adicional.",
+    "El laboratorio registra una retención y una consulta independiente para el centro.",
+    "Al cerrar la consulta, el recipiente queda rechazado y sin una prueba programada."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Código de barras",
+          "description": "Use un código de barras único de hasta 80 caracteres. Empiece por una letra o un dígito. Use solo letras de A a Z y de a a z, dígitos, punto, guion bajo, dos puntos, barra, signo más o guion. Cambiar solo las mayúsculas o minúsculas no basta para que un código sea único."
+        },
+        {
+          "label": "Tipo de muestra",
+          "description": "Describa el recipiente imprevisto en hasta 120 caracteres. La descripción se conserva en este registro."
+        },
+        {
+          "label": "Hora de recepción",
+          "description": "Introduzca la hora de llegada en la zona horaria del laboratorio. El valor inicial es la hora actual. No puede ser anterior al envío de la visita ni estar en el futuro."
+        },
+        {
+          "label": "Lugar de recepción",
+          "description": "Introduzca un código de ubicación de hasta 120 caracteres. La recepción inicia el historial de custodia."
+        },
+        {
+          "label": "Motivo de la retención",
+          "description": "Explique en hasta 500 caracteres por qué el recipiente es imprevisto. El centro ve una pregunta predefinida y el hallazgo interno solo es visible para el personal del laboratorio."
+        }
+      ]
+    },
+    {
+      "title": "Llegadas adicionales",
+      "paragraphs": [
+        "Al guardar, se abre el nuevo registro de muestra. Aparece en Llegadas adicionales en la visita, separado de los totales de recipientes previstos, declarados y recibidos. Su código de barras no sirve para recibir otra línea."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "El bloqueo del estudio impide registrar otra llegada.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo para que pueda consultarlo. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

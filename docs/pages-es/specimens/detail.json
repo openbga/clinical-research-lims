@@ -1,0 +1,121 @@
+{
+  "title": "Muestra",
+  "purpose": "Revise un recipiente, su visita y sus discrepancias y movimientos.",
+  "summary": "Use el código de barras o el número de línea para comprobar la recepción, gestionar una discrepancia internamente o seguir una alícuota hasta su muestra de origen. Las acciones dependen de su función y del estado del recipiente.",
+  "tasks": [
+    {
+      "title": "Registrar una llegada",
+      "steps": [
+        "Compare el código de barras con el [[Manifiesto de la visita]].",
+        "Seleccione [[Registrar recepción]] si el recipiente coincide o [[Marcar como faltante]] si no ha llegado."
+      ]
+    },
+    {
+      "title": "Gestionar una discrepancia",
+      "steps": [
+        "Seleccione [[Revisar discrepancia]] y compare el [[Hallazgo interno]] con la [[Respuesta del centro]].",
+        "Use [[Asignar discrepancia]] para transferir la responsabilidad o [[Resolver discrepancia]] para documentar la decisión."
+      ]
+    },
+    {
+      "title": "Seguir el historial de un recipiente",
+      "steps": [
+        "Lea [[Custodia]] en orden de los eventos y compruebe la [[Última ubicación registrada]].",
+        "Siga el enlace [[Muestra de origen]] desde la alícuota o abra el código de la alícuota desde la muestra de origen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Puede registrar la recepción de un recipiente faltante mientras su consulta por faltante siga abierta.",
+    "La revisión del momento de la toma no levanta una retención por falta de idoneidad.",
+    "Solo una muestra primaria aceptada puede tener una alícuota o un resultado de laboratorio.",
+    "Las preguntas para el centro usan texto predefinido. Los hallazgos internos y las resoluciones solo son visibles para el personal del laboratorio."
+  ],
+  "sections": [
+    {
+      "title": "Registro de la muestra",
+      "items": [
+        {
+          "label": "Encabezado",
+          "description": "Compruebe el estado, el tipo, el estudio, el código del participante y la visita. Si el centro no envió un recipiente, aparece un número de línea en lugar del código de barras. El enlace Muestras en la ruta de navegación vuelve a la lista de trabajo."
+        },
+        {
+          "label": "Código de barras y Prueba",
+          "description": "El identificador original y el código de la prueba programada. Las llegadas adicionales y las alícuotas carecen de prueba programada."
+        },
+        {
+          "label": "Centro y Versión del protocolo",
+          "description": "El centro y el calendario publicado que se aplican a la visita. Visita vuelve al registro del estudio. Manifiesto de la visita abre la comparación entre los recipientes previstos y los recibidos."
+        },
+        {
+          "label": "Última ubicación registrada",
+          "description": "La última entrada de custodia, incluida En tránsito después del envío. El evento más reciente sigue visible aunque se rechace el recipiente."
+        },
+        {
+          "label": "Muestra de origen y Alícuotas",
+          "description": "Siga el enlace a la muestra de origen o abra el código de una alícuota para ver su historial por separado. Cada alícuota muestra su hora de creación."
+        }
+      ]
+    },
+    {
+      "title": "Acciones disponibles",
+      "items": [
+        {
+          "label": "Registrar recepción o Marcar como faltante",
+          "description": "Puede recibir un recipiente declarado o marcarlo como faltante. Si el recipiente estaba marcado como faltante y la consulta sigue abierta, puede registrar su recepción con un motivo. Una línea omitida no admite recepción."
+        },
+        {
+          "label": "Registrar traslado de custodia",
+          "description": "Añada un movimiento para un recipiente aceptado o retenido, incluso si la retención es por el momento de la toma, o para una alícuota."
+        },
+        {
+          "label": "Registrar alícuota",
+          "description": "Registre una alícuota con código propio vinculada a una muestra primaria aceptada. La alícuota carece de prueba programada propia."
+        },
+        {
+          "label": "Resultado de laboratorio",
+          "description": "Los analistas, revisores, supervisores del laboratorio y administradores pueden abrir la página de resultados de una muestra primaria aceptada que no tenga consultas abiertas."
+        }
+      ]
+    },
+    {
+      "title": "Discrepancias",
+      "items": [
+        {
+          "label": "Estado, Apertura y Asignada a",
+          "description": "Cada consulta muestra su estado, quién la abrió, la hora de apertura y quién tiene la asignación. Pendiente de reasignación indica que la consulta sigue abierta y que la persona asignada ya no forma parte del equipo activo de recepción del estudio. Seleccione Asignar discrepancia para transferirla."
+        },
+        {
+          "label": "Hallazgo interno y Consulta para el centro",
+          "description": "El hallazgo explica por qué se abrió la consulta. El portal muestra la pregunta predefinida por separado."
+        },
+        {
+          "label": "Respuesta del centro y Resolución",
+          "description": "Ambas conservan el texto, la cuenta responsable y la hora. La respuesta del centro deja abierta la consulta. Resolver discrepancia requiere una explicación del laboratorio y cierra esa consulta."
+        },
+        {
+          "label": "Retenida por el momento de la toma",
+          "description": "Una fecha fuera del intervalo abre una consulta por cada recipiente enviado. Si un recipiente recibido está Retenida por el momento de la toma, elija Aceptar para registrar resultados o Rechazar muestra e indique el motivo. La decisión queda en Historial. Se mantienen las retenciones independientes aplicadas en la recepción."
+        },
+        {
+          "label": "En retención, Rechazada y Resuelta sin recepción",
+          "description": "Cerrar una discrepancia de una llegada imprevista o no apta rechaza el recipiente. Cerrar una consulta por un recipiente faltante u omitido sin recepción deja el recipiente fuera de las pruebas."
+        }
+      ]
+    },
+    {
+      "title": "Custodia e Historial",
+      "paragraphs": [
+        "Custodia enumera los movimientos en orden de los eventos, con la hora del evento, la ubicación, quién registró el movimiento y la hora de registro. Historial muestra quién hizo cada cambio y cuándo, incluidos los cambios de estado y las asignaciones de cada consulta. Los movimientos y las declaraciones guardadas no se pueden sobrescribir."
+      ]
+    },
+    {
+      "title": "Acceso y navegación",
+      "paragraphs": [
+        "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal.",
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios.",
+        "Cuando aparece Estudio bloqueado, puede consultar la custodia, las consultas y su historial. El bloqueo impide realizar cambios en la recepción, la custodia, las alícuotas y las discrepancias."
+      ]
+    }
+  ]
+}

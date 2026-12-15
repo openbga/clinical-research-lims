@@ -1,0 +1,94 @@
+{
+  "title": "Muestras",
+  "purpose": "Busque una muestra o un recipiente omitido en el manifiesto de una visita.",
+  "summary": "Busque por código de barras o referencia del manifiesto para comprobar la recepción, seguir una retención o consultar la custodia. Para las visitas sin manifiesto, use Buscar una visita.",
+  "tasks": [
+    {
+      "title": "Buscar un recipiente",
+      "steps": [
+        "Introduzca el código de barras, la referencia del manifiesto o el código del estudio, completo o parcial, en [[Buscar]].",
+        "Seleccione [[Aplicar]] y abra el código de barras."
+      ]
+    },
+    {
+      "title": "Buscar recepciones pendientes",
+      "steps": [
+        "En [[Estado]], elija [[Pendiente de recepción]] y aplique el filtro.",
+        "Abra el recipiente para registrar su recepción o marcarlo como faltante."
+      ]
+    },
+    {
+      "title": "Investigar una retención",
+      "steps": [
+        "Seleccione [[Discrepancias sin resolver]].",
+        "Abra una fila para ver el hallazgo y la respuesta del centro, si la hay."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Los recipientes omitidos aparecen con un número de línea porque el centro no declaró un código de barras.",
+    "Use [[Buscar una visita]] si el envío todavía no se ha registrado.",
+    "Una retención por el momento de la toma impide registrar resultados incluso después de la recepción en el laboratorio."
+  ],
+  "sections": [
+    {
+      "title": "Lectura de la lista",
+      "items": [
+        {
+          "label": "Código de barras",
+          "description": "Abre la muestra, con su visita y su custodia. Si se trata de una omisión, seleccione el número de línea. La búsqueda coincide con el código de barras, la referencia del manifiesto o el código del estudio sin distinguir mayúsculas y minúsculas. El número de línea solo se muestra como identificador y no se puede buscar como código de barras."
+        },
+        {
+          "label": "Estudio y Centro",
+          "description": "El código del estudio y el centro de la toma identifican la visita. La lista inicial incluye todos los estudios que puede ver, por orden de código de barras, salvo que se aplique un orden guardado."
+        },
+        {
+          "label": "Tipo de muestra y Prueba",
+          "description": "El tipo describe el recipiente. El código de prueba procede de un requisito del protocolo. Las llegadas adicionales y las alícuotas carecen de prueba programada."
+        },
+        {
+          "label": "Fecha de recepción o creación",
+          "description": "La hora de recepción en el laboratorio de un recipiente primario o adicional, o la hora de creación registrada para una alícuota. Una celda vacía indica que no hay una recepción registrada."
+        }
+      ]
+    },
+    {
+      "title": "Estado",
+      "items": [
+        {
+          "label": "Pendiente de recepción",
+          "description": "Se declaró un código de barras y el laboratorio aún debe registrar la recepción o marcar el recipiente como faltante."
+        },
+        {
+          "label": "No enviado y Faltante",
+          "description": "El centro omitió el recipiente o el laboratorio no pudo localizar un recipiente declarado al recibir el envío. Resolver la consulta sin recibir el recipiente conserva ese estado."
+        },
+        {
+          "label": "En retención y Rechazada",
+          "description": "Una llegada no apta o imprevista queda retenida. Al cerrar esa discrepancia, se rechaza el recipiente. El laboratorio también puede rechazar una muestra recibida al revisar el momento de la toma. Las muestras rechazadas quedan fuera de la lista de trabajo de resultados."
+        },
+        {
+          "label": "Retenida por el momento de la toma",
+          "description": "El laboratorio registró la recepción y debe revisar la fecha de toma. Para registrar resultados, el laboratorio debe aceptar expresamente la excepción. El rechazo es definitivo."
+        },
+        {
+          "label": "Aceptada y Alícuota",
+          "description": "Una muestra primaria aceptada puede pasar a la lista de trabajo de resultados. Cada alícuota vinculada tiene su propia custodia y carece de un resultado independiente."
+        }
+      ]
+    },
+    {
+      "title": "Búsqueda de trabajo pendiente",
+      "paragraphs": [
+        "Elija Buscar una visita para ver recipientes previstos sin envío. Discrepancias sin resolver abre la lista de todas las consultas pendientes, incluidas las que ya tienen respuesta."
+      ]
+    },
+    {
+      "title": "Acceso y navegación",
+      "paragraphs": [
+        "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal.",
+        "Seleccione el encabezado de una columna para ordenar y vuelva a seleccionarlo para invertir el orden. Elija 25, 50 o 100 filas por página. Se muestran 25 inicialmente, salvo que se aplique una preferencia guardada. Use Columnas para cambiar los campos visibles. Una búsqueda nueva empieza en la primera página. Borrar todo quita los filtros. Si los filtros no son válidos, no se muestran filas."
+      ]
+    }
+  ]
+}

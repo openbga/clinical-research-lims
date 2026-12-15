@@ -1,0 +1,86 @@
+{
+  "title": "Responder consulta",
+  "purpose": "Envíe la respuesta del centro a una consulta del laboratorio sobre un recipiente de la visita.",
+  "summary": "Compruebe que la pregunta corresponde a la visita y al recipiente antes de responder en nombre del centro. El laboratorio revisa la respuesta y decide cuándo cerrar la consulta.",
+  "tasks": [
+    {
+      "title": "Responder al laboratorio",
+      "steps": [
+        "Compruebe que [[Estudio]], [[Participante]], [[Centro]] y [[Programada]] correspondan a la visita que está revisando.",
+        "Compruebe el [[Recipiente]] y lea la [[Pregunta]].",
+        "Escriba una respuesta breve en [[Respuesta del centro]]. Use solo códigos y omita los datos personales.",
+        "Seleccione [[Responder consulta]] y compruebe la respuesta registrada en la visita."
+      ]
+    },
+    {
+      "title": "Comprobar la visita antes de responder",
+      "steps": [
+        "Seleccione [[Cancelar]] para volver a la visita sin enviar una respuesta.",
+        "Si hace falta, revise el recipiente y el [[Manifiesto de envío]] original.",
+        "Vuelva a [[Consultas del laboratorio]] en la visita para responder mientras la consulta siga abierta."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Se admite una sola respuesta por consulta para todo el centro. Revísela antes de guardarla.",
+    "El laboratorio y los usuarios autorizados del centro pueden leer la respuesta. Omita los nombres y otros datos identificativos en [[Respuesta del centro]].",
+    "La respuesta deja abierta la consulta para que el laboratorio la revise. Compruebe el estado en la visita.",
+    "Si alguien ya respondió o el laboratorio resolvió la consulta, actualice la visita para ver el estado vigente.",
+    "Si la consulta es sobre el momento de la toma, compare [[Hora de toma de muestra]] con [[Intervalo planificado]]. Cada consulta requiere su propia respuesta."
+  ],
+  "sections": [
+    {
+      "title": "Comprobación de la consulta",
+      "paragraphs": [
+        "Solo pueden responder los usuarios del portal con acceso vigente al centro activo y a su organización. El centro debe seguir asignado al estudio. Puede responder mientras el centro no haya enviado una respuesta y el laboratorio no haya cerrado la consulta."
+      ],
+      "items": [
+        {
+          "label": "Encabezado de la visita",
+          "description": "El nombre de la visita y, si se especificó, el punto temporal. Estudio y Participante indican los códigos de la visita. Centro muestra el nombre y el código en el estudio. Programada indica la fecha prevista."
+        },
+        {
+          "label": "Recipiente",
+          "description": "El código de barras o el número de la línea omitida, el tipo de muestra y el código de prueba cuando el recipiente corresponde a un requisito."
+        },
+        {
+          "label": "Consulta",
+          "description": "El tipo de discrepancia que se está revisando."
+        },
+        {
+          "label": "Pregunta",
+          "description": "La pregunta que el laboratorio envió al centro. Compruebe la visita y el recipiente que aparecen arriba antes de responder."
+        },
+        {
+          "label": "Intervalo planificado",
+          "description": "En una consulta sobre el momento de la toma, el intervalo programado incluye ambas fechas y usa la zona horaria del laboratorio que se muestra."
+        },
+        {
+          "label": "Hora de toma de muestra y Hora de envío",
+          "description": "En una consulta sobre el momento de la toma, compare la hora original de la toma con el intervalo de la visita. Fuera del intervalo indica que la fecha de la toma quedó fuera de ese intervalo. El envío se muestra por separado. Las dos horas son de solo lectura."
+        }
+      ]
+    },
+    {
+      "title": "Envío de una respuesta",
+      "items": [
+        {
+          "label": "Respuesta del centro",
+          "description": "Texto obligatorio de hasta 500 caracteres. Una respuesta en blanco o con solo espacios no se guarda. Use referencias codificadas y omita los datos personales."
+        },
+        {
+          "label": "Responder consulta",
+          "description": "Guarda una respuesta del centro y su hora y vuelve a la visita. La consulta figura como El centro respondió hasta que el laboratorio la resuelva. La respuesta es de solo lectura. Si necesita corregir un error, comuníquese con el laboratorio. El bloqueo del estudio impide responder."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la visita sin responder. En la página completa del formulario, el nombre de la visita vuelve al registro y Visitas del estudio abre la lista."
+        }
+      ],
+      "paragraphs": [
+        "Corrija cualquier error de validación antes de volver a enviar la respuesta. Si alguien del centro respondió antes o el laboratorio resolvió la consulta, prevalece esa acción. Vuelva a cargar la visita para comprobar el estado vigente. Si cambió su acceso al centro, comuníquese con el laboratorio.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo para que pueda consultarlo. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}
