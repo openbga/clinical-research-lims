@@ -30,16 +30,16 @@
   ],
   "good_to_know": [
     "A valid preview appears here only after confirmation. A failed result line records a rejection receipt immediately.",
-    "Receipts in a locked study remain available if you still have access to that study.",
+    "Receipts remain in a locked study. If the study has protected tests, keep a current named grant to read its receipts, including rejected attempts.",
     "The same run can have several receipts. Match the study, source and attempt number when choosing one."
   ],
   "sections": [
     {
       "title": "Scope and search",
       "paragraphs": [
-        "Assigned analysts and laboratory supervisors can read receipts in those studies, including locked studies. Administrators have access across studies. Reviewers, data managers and portal users without an entry role have no access.",
+        "Analysts and laboratory supervisors can read receipts in assigned studies. Administrators can read receipts across studies. Everyone needs a current named grant for a study with protected tests. This includes rejected attempts, older receipts and locked studies.",
         "Search matches any part of the study code, source or run. Study limits the list to one study. Status filters by the outcome of the entire attempt. Apply combines the conditions. Remove a filter with its chip or choose Clear all.",
-        "The list starts empty until you have a receipt in scope. If a filtered list is empty, clear the filters to check for other receipts. Invalid filters show no matches. On a phone, use Filter and sort."
+        "If the filtered list is empty, clear the filters. If no study is available for instrument files, ask a study manager to check your assignment and access to protected results. With file access, rejected files and confirmed imports appear here. Invalid filters show no matches. On a phone, use Filter and sort."
       ]
     },
     {
@@ -98,6 +98,7 @@
     "templates/includes/grid_toolbar.html",
     "templates/includes/grid_search.html",
     "core/lists.py",
-    "core/grids.py"
+    "core/grids.py",
+    "studies/masking.py"
   ]
 }

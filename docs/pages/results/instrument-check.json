@@ -32,7 +32,7 @@
     }
   ],
   "good_to_know": [
-    "Only assigned analysts and laboratory supervisors can check files in an open study. Administrators can check files in every open study.",
+    "A study with protected tests needs a current named grant for INS1, even if your file contains only unprotected tests.",
     "A saved rejection uses the attempt number. A file format error, canceled preview or failed confirmation leaves it available.",
     "Keep the original file in your archive. The app keeps the receipt and its checksum, and saves results only when you confirm a valid preview.",
     "An accepted run is final. Use the specimen's result history for corrections. Passed results still need independent review."
@@ -72,7 +72,7 @@
       "items": [
         {
           "label": "Study",
-          "description": "Required. Choose one open study within your access. Assigned analysts and laboratory supervisors need a current assignment. Administrators can select any open study. The Results breadcrumb opens the worklist and Instrument files opens the receipt list."
+          "description": "Required. Choose an open study where you have file access. Analysts and laboratory supervisors need an assignment. Administrators can work across studies. If any test in the study is protected, everyone needs a current named grant. Results opens the worklist and Instrument files opens the receipt list."
         },
         {
           "label": "CSV file",
@@ -103,8 +103,8 @@
     {
       "title": "Retries and changes",
       "paragraphs": [
-        "If access changes, the study locks or a specimen changes after preview, confirmation can be refused. An expired or stale preview and a failed save create no new receipt and consume no attempt. Recheck the file when you have access and the specimens are still eligible. A fresh check with a result row error may record a rejection.",
-        "With current access to the open study, an exact match for a saved study, source, run and attempt returns the original receipt, including after later attempts. Changed bytes for the same attempt are refused. Two confirmations of the same valid preview lead to one receipt and one set of first results.",
+        "A change in test protection or your access grant invalidates the preview for a new attempt. Check the file again if you still have access to the open study. A changed specimen or study lock can also stop confirmation. A refused confirmation creates no receipt and consumes no attempt. A fresh check can record a rejection if a result line fails.",
+        "With current access to the open study, an exact match for a saved study, source, run and attempt returns the original receipt, including after later attempts. Changed bytes for the same attempt are refused. Two confirmations of the same valid preview lead to one receipt and one set of first results. Access is checked before the file is compared with a previous attempt. A refusal of access uses no attempt number.",
         "After a rejection, submit the complete corrected file with the next attempt number, including all withheld lines. After a rejection at 9999, keep the source files and receipts and choose a new run number with attempt 1. For an accepted run, correct individual results from Results and give a reason."
       ]
     }
@@ -126,6 +126,7 @@
     "studies/forms.py",
     "studies/models.py",
     "studies/validators.py",
-    "templates/includes/form_page.html"
+    "templates/includes/form_page.html",
+    "studies/masking.py"
   ]
 }

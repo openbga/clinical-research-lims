@@ -78,7 +78,7 @@
         },
         {
           "label": "Laboratory result",
-          "description": "Analysts, reviewers, laboratory supervisors and administrators can open the result page for an accepted primary without open questions."
+          "description": "Analysts, reviewers, laboratory supervisors and administrators can open the result page for an accepted primary without open questions. For a protected test, the result page still shows the status. A current named grant is required to see the value and history."
         }
       ]
     },
@@ -136,6 +136,9 @@
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
     "specimens/templates/specimens/detail.html",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/masking.py",
+    "results/views.py",
+    "results/templates/results/detail.html"
   ]
 }

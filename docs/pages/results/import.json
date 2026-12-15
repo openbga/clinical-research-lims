@@ -34,13 +34,14 @@
   "good_to_know": [
     "Assigned analysts and laboratory supervisors can import results. Administrators can do this in every open study.",
     "Cancel the preview to choose a different file. The application keeps no draft or uploaded file.",
-    "You can mix numeric, qualitative and coded first entries in one file. A hold keeps the observation out of review until a new revision passes quality control."
+    "You can mix numeric, qualitative and coded first entries in one file. A hold keeps the observation out of review until a new revision passes quality control.",
+    "You can import accessible first results in a study with protected tests. A single masked test blocks the whole file."
   ],
   "sections": [
     {
       "title": "File requirements",
       "paragraphs": [
-        "This form uses the six-column CSV template. To check an INS1 instrument file, return to Results and open Instrument files.",
+        "This form uses the six-column CSV template. To check an INS1 instrument file, return to Results and open Instrument files. INS1 requires access to the study’s instrument files even if every row is for an unprotected test.",
         "Use one .csv file of at most 128 KiB with 1 to 100 results. Separate fields with commas. Quote a field that contains a comma and double any quote marks inside it. Keep each result on one line with all six fields, even if the reason is empty.",
         "A numeric example is EX-123,MX1,AU,5.060,pass, with a final comma for the empty reason. A coded example is EX-456,MX1,,007,pass, with an empty unit. Keep identifying details and treatment assignments out of every field."
       ],
@@ -60,12 +61,12 @@
       "title": "Preview and confirmation",
       "paragraphs": [
         "Study lists only open studies within your access. A lock prevents both preview and confirmation, including a confirmation started before the lock.",
-        "Preview checks each row without saving results. The Test column shows the test code and result format. An unavailable barcode can indicate a different study, a discrepancy or an existing result. Select Cancel on the upload form to return to Results.",
+        "Preview checks each row without saving results. The Test column shows the test code and result format. An unavailable barcode can indicate a different study, a discrepancy or an existing result. Select Cancel on the upload form to return to Results. Access is checked against the actual published test for each eligible barcode. A masked target blocks the entire preview even if the file names a different test.",
         "In Proposed results, Line is the physical line number in the file. The first data line is 2. On the preview, Cancel returns to the upload form.",
-        "Confirm import checks your access and each specimen again. If anything has changed, preview a corrected file. A successful import records the values and quality dispositions together, with your account and the time of entry. Each audit event carries a shared batch reference and the original line number.",
+        "Confirm import rechecks your access and each specimen. If test protection or your grant has changed, check the file and open a fresh preview once you have access to every test in it. A successful import saves all values and quality dispositions together with your account and the entry time. The history records the shared batch reference and original line numbers.",
         "Open a barcode in Results to check the saved entry. Another person must release each passed result before it can enter a sponsor transfer."
       ]
     }
   ],
-  "sources": ["studies/lookups.py", "studies/locking.py", "results/urls.py", "results/templates/results/worklist.html", "results/views.py", "results/forms.py", "results/csv_entry.py", "results/services.py", "results/permissions.py", "results/templates/results/import.html", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py"]
+  "sources": ["studies/lookups.py", "studies/locking.py", "results/urls.py", "results/templates/results/worklist.html", "results/views.py", "results/forms.py", "results/csv_entry.py", "results/services.py", "results/permissions.py", "results/templates/results/import.html", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "studies/masking.py"]
 }

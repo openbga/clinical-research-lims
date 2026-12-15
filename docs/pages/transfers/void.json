@@ -32,7 +32,7 @@
     {
       "title": "When to use this action",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. Voiding a file in a study with protected tests requires a current named grant for that study.",
         "Verify the study, recipient and file name. Voiding is available only while a transfer is prepared. If the blocked file is unsent, void it before preparing another.",
         "If the blocked file was delivered, retain its reference and ask a supervisor to record the prior delivery. Never void a delivered file."
       ]
@@ -74,6 +74,7 @@
     "transfers/tests/test_changed_deliveries.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py"
   ]
 }

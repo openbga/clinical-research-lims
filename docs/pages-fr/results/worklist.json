@@ -1,7 +1,7 @@
 {
   "title": "Résultats",
   "purpose": "Trouvez les échantillons acceptés pour la saisie des résultats, le contrôle qualité et la vérification indépendante.",
-  "summary": "La liste affiche les échantillons admissibles et le statut de leur dernier résultat. Ouvrez un code-barres pour consulter les valeurs ou effectuer l’action suivante de votre rôle.",
+  "summary": "Repérez les échantillons admissibles et consultez le statut de leurs résultats. Ouvrez un code-barres pour voir les détails et les actions à votre disposition.",
   "tasks": [
     {
       "title": "Trouver un échantillon",
@@ -29,27 +29,28 @@
       "title": "Trouver les résultats à vérifier",
       "steps": [
         "Choisissez [[En attente de vérification]] sous [[Statut]] et sélectionnez [[Appliquer]].",
-        "Sélectionnez un code-barres et vérifiez le résultat et son historique."
+        "Ouvrez le code-barres d’une analyse à laquelle vous avez accès, puis vérifiez le résultat et son historique."
       ]
     },
     {
       "title": "Trouver les résultats qui nécessitent une nouvelle saisie",
       "steps": [
         "Choisissez [[Bloqué pour contrôle qualité]] ou [[Renvoyé]] sous [[Statut]].",
-        "Sélectionnez [[Appliquer]], puis ouvrez un code-barres pour lire le motif."
+        "Sélectionnez [[Appliquer]], puis ouvrez le code-barres d’une analyse à laquelle vous avez accès pour lire le motif."
       ]
     }
   ],
   "good_to_know": [
     "Vous voyez le travail des études qui vous sont affectées. Les administrateurs voient toutes les études. Les utilisateurs du portail ne peuvent pas accéder à cette liste.",
     "Un échantillon attendu manque ? Vérifiez la réception et les écarts non résolus dans la fiche de l’échantillon.",
-    "Un résultat au statut [[Libéré]] peut être inclus dans un transfert. Consultez la fiche du transfert pour vérifier l’envoi et l’acceptation."
+    "Un résultat au statut [[Libéré]] peut être inclus dans un transfert. Consultez la fiche du transfert pour vérifier l’envoi et l’acceptation.",
+    "Avec [[Masqué]], vous pouvez suivre le statut du résultat. Demandez au responsable de l’étude l’accès aux valeurs et à l’historique protégés. Les autres analyses restent accessibles."
   ],
   "sections": [
     {
       "title": "Périmètre et recherche",
       "paragraphs": [
-        "Choisissez Étude pour limiter la liste à une étude qui vous est affectée. Combinez ce filtre avec Statut pour suivre un contrôle de clôture. Les fiches des études verrouillées restent consultables.",
+        "Utilisez Étude pour limiter la liste à une étude accessible. Combinez ce filtre avec Statut pour suivre un point de la clôture. Les filtres par statut incluent les résultats masqués. Le verrouillage de l’étude maintient vos droits de lecture en vigueur.",
         "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire voient les résultats de leurs études attribuées. Les administrateurs y accèdent dans toutes les études. Les autres rôles seuls ne donnent pas accès.",
         "Chaque ligne représente un échantillon reçu et accepté, rattaché à une exigence du protocole et sans écart ouvert. Les aliquotes et les arrivées imprévues sont exclues. Si la liste est vide, aucun échantillon de votre périmètre ne remplit ces conditions.",
         "Rechercher trouve toute partie du code-barres, du code d’étude ou du code d’analyse, sans distinction de casse. Statut limite la recherche au dernier statut. Appliquer combine toutes les conditions sélectionnées. Supprimez un filtre avec son étiquette ou sélectionnez Tout effacer. Les filtres invalides n’affichent aucune ligne. Sur téléphone, ouvrez Filtrer et trier pour accéder aux commandes."
@@ -60,15 +61,15 @@
       "items": [
         {
           "label": "Importer des résultats",
-          "description": "Les analystes et les responsables de la supervision du laboratoire peuvent prévisualiser et confirmer jusqu’à 100 premières saisies, dans tous les formats pris en charge, au sein d’une étude ouverte qui leur est affectée. Les administrateurs peuvent le faire dans toute étude ouverte. L’action apparaît uniquement si vous avez accès à une étude ouverte. La vérification reste indépendante."
+          "description": "Les analystes et les responsables de la supervision du laboratoire peuvent importer jusqu’à 100 premières saisies dans une étude ouverte qui leur est attribuée. Les administrateurs peuvent le faire dans toutes les études ouvertes. Vous devez avoir accès à l’analyse publiée de chaque échantillon. La libération exige toujours une vérification indépendante. L’action apparaît quand vous avez accès à une étude ouverte pour la saisie."
         },
         {
           "label": "Fichiers d’instrument",
-          "description": "Ouvre la liste des reçus INS1 pour les analystes et responsables de la supervision du laboratoire ayant au moins une affectation active. Les administrateurs y accèdent pour toutes les études. Les reçus des études verrouillées restent disponibles. La vérification d’un nouveau fichier exige un accès à une étude ouverte."
+          "description": "Ouvre la liste des reçus INS1 aux analystes, aux responsables de la supervision du laboratoire et aux administrateurs ayant accès aux fichiers d’au moins une étude. Si une étude comporte des analyses protégées, tous ses fichiers d’instrument et leurs reçus exigent une autorisation nominative en cours de validité, y compris pour une étude verrouillée. Un nouveau contrôle exige une étude ouverte."
         },
         {
           "label": "Échantillon",
-          "description": "Le code-barres ouvre la page du résultat, avec la visite d’étude et l’historique des révisions. La colonne du code-barres reste visible."
+          "description": "Le code-barres ouvre la page du résultat. Elle présente le statut et la visite d’étude ainsi que les valeurs et l’historique des révisions si vous y avez accès. La colonne du code-barres reste visible. Masqué indique que vous pouvez voir l’analyse et son statut et qu’une autorisation nominative en cours de validité est nécessaire pour accéder au résultat."
         },
         {
           "label": "Statut",
@@ -80,7 +81,7 @@
         },
         {
           "label": "Analyse",
-          "description": "Le code d’analyse et le format du résultat s’affichent au-dessus du type d’échantillon. Le tri utilise le code d’analyse. Ouvrez le code-barres pour consulter les valeurs saisies."
+          "description": "Le code d’analyse et le format du résultat figurent au-dessus du type d’échantillon. Le tri se fait par code d’analyse."
         },
         {
           "label": "Reçu",

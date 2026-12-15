@@ -28,7 +28,7 @@
     }
   ],
   "good_to_know": [
-    "Los analistas y supervisores del laboratorio pueden comprobar archivos en sus estudios abiertos asignados. Los administradores pueden hacerlo en cualquier estudio abierto.",
+    "Un estudio con pruebas protegidas requiere una autorización individual vigente para INS1, aunque su archivo solo incluya pruebas sin protección.",
     "Un rechazo registrado consume el número de intento. Un error de formato, una vista previa cancelada o una confirmación fallida dejan el número disponible.",
     "Conserve el archivo original. La aplicación guarda el recibo y su suma de comprobación, y registra los resultados al confirmar una vista previa válida.",
     "Una serie aceptada es definitiva. Para corregir resultados, abra el historial de la muestra. Los resultados que superen el control requieren revisión independiente."
@@ -68,7 +68,7 @@
       "items": [
         {
           "label": "Estudio",
-          "description": "Campo obligatorio. Elija un estudio abierto dentro de su ámbito. Los analistas y supervisores del laboratorio necesitan una asignación vigente. Los administradores pueden elegir cualquier estudio abierto. El enlace Resultados abre la lista de trabajo y Archivos de instrumentos abre la lista de recibos."
+          "description": "Obligatorio. Elija un estudio abierto en el que tenga acceso a los archivos. Los analistas y supervisores del laboratorio necesitan una asignación. Los administradores pueden trabajar en todos los estudios. Si el estudio tiene alguna prueba protegida, todos necesitan una autorización individual vigente. Resultados abre la lista de trabajo y Archivos de instrumentos abre la lista de recibos."
         },
         {
           "label": "Archivo CSV",
@@ -99,8 +99,8 @@
     {
       "title": "Repeticiones y cambios",
       "paragraphs": [
-        "Si cambia el acceso, se bloquea el estudio o cambia una muestra tras la vista previa, la confirmación puede rechazarse. Una vista previa caducada o desactualizada y un guardado fallido no generan recibo ni consumen un intento. Compruebe de nuevo el archivo cuando tenga acceso y las muestras sigan siendo aptas. Una nueva comprobación con una línea errónea puede registrar un rechazo.",
-        "Con acceso vigente al estudio abierto, la coincidencia exacta de los bytes y del estudio, origen, serie e intento registrados devuelve el recibo original incluso tras intentos posteriores. Se rechazan bytes distintos para el mismo intento. Dos confirmaciones de la misma vista previa válida generan un solo recibo y un solo conjunto de primeros resultados.",
+        "Un cambio en la protección de las pruebas o en su autorización invalida la vista previa para un nuevo intento. Compruebe el archivo de nuevo si conserva acceso al estudio abierto. Un cambio en la muestra o el bloqueo del estudio también pueden impedir la confirmación. Una confirmación denegada no crea un recibo ni consume un intento. Una nueva comprobación puede registrar un rechazo si falla una fila de resultados.",
+        "Con acceso vigente al estudio abierto, la coincidencia exacta de los bytes y del estudio, origen, serie e intento registrados devuelve el recibo original incluso tras intentos posteriores. Se rechazan bytes distintos para el mismo intento. Dos confirmaciones de la misma vista previa válida generan un solo recibo y un solo conjunto de primeros resultados. El acceso se comprueba antes de comparar el archivo con un intento anterior. La denegación de acceso no consume ningún número de intento.",
         "Tras un rechazo, presente el archivo corregido completo con el número de intento siguiente, incluidas todas las líneas retenidas. Si se rechaza el intento 9999, conserve los archivos de origen y los recibos y use una serie nueva con el intento 1. Para una serie aceptada, corrija cada resultado en Resultados e indique el motivo."
       ]
     }

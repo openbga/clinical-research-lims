@@ -1,7 +1,7 @@
 {
   "title": "Resultados",
   "purpose": "Localice muestras aceptadas para registrar resultados, realizar el control de calidad y hacer una revisión independiente.",
-  "summary": "Aquí puede consultar las muestras aptas y el estado de su último resultado. Abra un código de barras para consultar los valores o realizar la siguiente acción según su función.",
+  "summary": "Busque muestras aptas y consulte el estado de sus resultados. Abra un código de barras para ver los detalles a los que tiene acceso y continuar.",
   "tasks": [
     {
       "title": "Localizar una muestra",
@@ -29,27 +29,28 @@
       "title": "Localizar los resultados pendientes de revisión",
       "steps": [
         "Elija [[Pendiente de revisión]] en [[Estado]] y seleccione [[Aplicar]].",
-        "Seleccione un código de barras y compruebe el resultado y su historial."
+        "Abra el código de barras de una prueba a la que tenga acceso y consulte el resultado y su historial."
       ]
     },
     {
       "title": "Localizar resultados que requieren otro registro",
       "steps": [
         "Elija [[Retenido por control de calidad]] o [[Devuelto]] en [[Estado]].",
-        "Seleccione [[Aplicar]] y abra un código de barras para consultar el motivo."
+        "Seleccione [[Aplicar]] y abra el código de barras de una prueba a la que tenga acceso para consultar el motivo."
       ]
     }
   ],
   "good_to_know": [
     "Puede ver los resultados de sus estudios asignados. Los administradores pueden ver todos los estudios. Los usuarios del portal no tienen acceso a esta lista.",
     "¿Falta una muestra prevista? Compruebe la recepción y las discrepancias pendientes en la ficha de la muestra.",
-    "Un resultado marcado como [[Liberado]] puede incluirse en una transferencia. Consulte la entrega y la aceptación en la ficha de la transferencia."
+    "Un resultado marcado como [[Liberado]] puede incluirse en una transferencia. Consulte la entrega y la aceptación en la ficha de la transferencia.",
+    "Con [[Enmascarado]] puede seguir el estado del resultado. Pida a un responsable del estudio acceso a los valores y al historial protegidos. Las demás pruebas siguen disponibles."
   ],
   "sections": [
     {
       "title": "Alcance y búsqueda",
       "paragraphs": [
-        "Seleccione Estudio para limitar la lista a un estudio asignado. Combínelo con Estado para dar seguimiento a una comprobación del cierre. Los registros de estudios bloqueados se pueden consultar.",
+        "Use Estudio para limitar la lista a un estudio a su alcance. Combínelo con Estado para dar seguimiento a un control de cierre. Los filtros de estado incluyen los resultados enmascarados. El bloqueo del estudio conserva su acceso de lectura vigente.",
         "Los analistas, los revisores y los supervisores del laboratorio ven los resultados de los estudios asignados. Los administradores pueden consultar todos los estudios. Las demás funciones por sí solas no conceden acceso.",
         "Cada fila representa una muestra recibida y aceptada, vinculada a un requisito del protocolo y sin discrepancias pendientes. Las alícuotas y las llegadas no previstas quedan fuera. Si la lista está vacía, ninguna muestra dentro de su ámbito de acceso cumple estas condiciones.",
         "Buscar encuentra coincidencias en cualquier parte del código de barras, de estudio o de prueba, sin distinguir mayúsculas y minúsculas. Estado limita la búsqueda al último estado. Aplicar combina todas las condiciones seleccionadas. Quite un filtro con su etiqueta o seleccione Borrar todo. Los filtros no válidos no muestran filas. En el teléfono, abra Filtrar y ordenar para acceder a los controles."
@@ -60,15 +61,15 @@
       "items": [
         {
           "label": "Importar resultados",
-          "description": "Los analistas y los supervisores del laboratorio pueden comprobar y confirmar hasta 100 primeros registros de cualquier formato admitido en un estudio abierto asignado. Los administradores pueden hacerlo en cualquier estudio abierto. La acción solo aparece si tiene acceso a un estudio abierto. La revisión sigue siendo independiente."
+          "description": "Los analistas y supervisores del laboratorio pueden importar hasta 100 primeros resultados en un estudio abierto que tengan asignado. Los administradores pueden hacerlo en todos los estudios abiertos. Debe tener acceso a la prueba publicada de cada muestra. La liberación sigue requiriendo una revisión independiente. La acción aparece si tiene algún estudio abierto en el que pueda registrar resultados."
         },
         {
           "label": "Archivos de instrumentos",
-          "description": "Abre la lista de recibos INS1 si el analista o supervisor del laboratorio tiene al menos una asignación de estudio vigente. Los administradores pueden abrirla para todos los estudios. Los recibos de estudios bloqueados siguen disponibles. Para comprobar un archivo nuevo, debe tener acceso a un estudio abierto."
+          "description": "Abre la lista de recibos INS1 para analistas, supervisores del laboratorio y administradores con acceso a los archivos de al menos un estudio. En un estudio con pruebas protegidas, todos sus archivos y recibos de instrumentos requieren una autorización individual vigente, incluso si está bloqueado. Las nuevas comprobaciones requieren un estudio abierto."
         },
         {
           "label": "Muestra",
-          "description": "El código de barras abre la página del resultado, que incluye la visita del estudio y el historial de revisiones. La columna del código de barras permanece visible."
+          "description": "El código de barras abre la página del resultado. Muestra el estado y la visita del estudio, además de los valores y el historial de revisiones si tiene acceso. La columna del código de barras permanece visible. Enmascarado indica que puede consultar la prueba y su estado, y que necesita una autorización individual vigente para ver su resultado."
         },
         {
           "label": "Estado",
@@ -80,7 +81,7 @@
         },
         {
           "label": "Prueba",
-          "description": "El código de prueba y el formato del resultado aparecen encima del tipo de muestra. La columna se ordena por código de prueba. Abra el código de barras para consultar los valores registrados."
+          "description": "El código de prueba y el formato del resultado aparecen encima del tipo de muestra. La lista se ordena por el código al seleccionar esta columna."
         },
         {
           "label": "Recibido",

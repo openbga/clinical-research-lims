@@ -28,7 +28,7 @@
     }
   ],
   "good_to_know": [
-    "Les analystes et responsables de la supervision du laboratoire peuvent vérifier les fichiers de leurs études ouvertes. Les administrateurs le peuvent pour toute étude ouverte.",
+    "Pour une étude comportant des analyses protégées, une autorisation nominative en cours de validité est requise pour INS1, même si votre fichier ne contient que des analyses non protégées.",
     "Un rejet enregistré consomme le numéro de tentative. Une erreur de format, un aperçu annulé ou une confirmation en échec le laisse disponible.",
     "Conservez le fichier original dans vos archives. L’application conserve le reçu et sa somme de contrôle, et enregistre les résultats après confirmation d’un aperçu valide.",
     "Une série acceptée est définitive. Pour corriger un résultat, passez par l’historique de l’échantillon. Les résultats ayant passé le contrôle restent à vérifier indépendamment."
@@ -68,7 +68,7 @@
       "items": [
         {
           "label": "Étude",
-          "description": "Champ obligatoire. Choisissez une étude ouverte dans votre périmètre. Les analystes et les responsables de la supervision du laboratoire doivent y être affectés. Les administrateurs peuvent choisir toute étude ouverte. Le fil d’Ariane Résultats ouvre la liste de travail et Fichiers d’instrument ouvre la liste des reçus."
+          "description": "Obligatoire. Choisissez une étude ouverte dont les fichiers vous sont accessibles. Les analystes et les responsables de la supervision du laboratoire doivent être affectés à l’étude. Les administrateurs peuvent travailler dans toutes les études. Dès qu’une analyse de l’étude est protégée, une autorisation nominative en cours de validité est requise pour tous. Résultats ouvre la liste de travail et Fichiers d’instrument ouvre la liste des reçus."
         },
         {
           "label": "Fichier CSV",
@@ -99,8 +99,8 @@
     {
       "title": "Nouveaux envois et modifications",
       "paragraphs": [
-        "Si vos accès changent, si l’étude est verrouillée ou si un échantillon change après l’aperçu, la confirmation peut être refusée. Un aperçu expiré ou périmé et un échec d’enregistrement ne créent aucun reçu et ne consomment aucune tentative. Vérifiez à nouveau le fichier si vous avez accès et si les échantillons restent admissibles. Une nouvelle vérification avec une ligne erronée peut enregistrer un rejet.",
-        "Avec un accès actif à l’étude ouverte, les octets identiques pour les mêmes étude, source, série et tentative renvoient le reçu d’origine, même après des tentatives ultérieures. Des octets différents sont refusés pour la même tentative. Deux confirmations du même aperçu valide produisent un seul reçu et un seul ensemble de premiers résultats.",
+        "Une modification de la protection des analyses ou de votre autorisation invalide l’aperçu d’une nouvelle tentative. Vérifiez à nouveau le fichier si vous avez toujours accès à l’étude ouverte. Une modification d’échantillon ou un verrouillage de l’étude peut aussi empêcher la confirmation. Un refus de confirmation ne crée aucun reçu et ne consomme aucun numéro de tentative. Un nouveau contrôle peut enregistrer un rejet si une ligne de résultat est en erreur.",
+        "Avec un accès actif à l’étude ouverte, les octets identiques pour les mêmes étude, source, série et tentative renvoient le reçu d’origine, même après des tentatives ultérieures. Des octets différents sont refusés pour la même tentative. Deux confirmations du même aperçu valide produisent un seul reçu et un seul ensemble de premiers résultats. L’accès est vérifié avant de comparer le fichier à une tentative antérieure. Un refus d’accès ne consomme aucun numéro de tentative.",
         "Après un rejet, envoyez le fichier corrigé complet avec le numéro de tentative suivant, y compris les lignes mises de côté. Après un rejet à la tentative 9999, conservez les fichiers sources et les reçus, puis utilisez un nouveau numéro de série de résultats à la tentative 1. Pour une série acceptée, corrigez chaque résultat dans Résultats et indiquez un motif."
       ]
     }

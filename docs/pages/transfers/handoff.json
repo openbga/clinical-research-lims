@@ -32,7 +32,7 @@
     {
       "title": "Before you confirm",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. The study must be open. To record delivery in a study with protected tests, you also need a current named grant for the study, even for a file of unprotected results.",
         "Match the exact file, format and SHA-256 to your external delivery evidence. Check the study code and sponsor. The prepared transfer must still have eligible releases, and its frozen CSV must pass the integrity check in either format.",
         "If the file is blocked and delivery has already taken place, keep the reference. A supervisor can choose Record prior delivery on the blocked file and record the actual time and reason."
       ]
@@ -75,6 +75,7 @@
     "studies/locking.py",
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
-    "transfers/layout.py"
+    "transfers/layout.py",
+    "studies/masking.py"
   ]
 }

@@ -5,7 +5,7 @@
   ],
   "title": "Record prior delivery",
   "purpose": "Document an external delivery of a file that is now blocked.",
-  "summary": "Only supervisors can record a prior delivery. Verify that this exact file already reached the sponsor and preserve the external reference. Do not send this file now.",
+  "summary": "If you are a laboratory supervisor assigned to the study or an administrator, use this form to record a verified past delivery. Match the exact file and record the external reference.",
   "tasks": [
     {
       "title": "Check the external delivery",
@@ -34,7 +34,7 @@
     {
       "title": "When this form is available",
       "paragraphs": [
-        "Only a laboratory supervisor assigned to the study, or an administrator with that role’s access, can use this form. It requires a prepared file that has been blocked because at least one release changed or became unavailable. Ordinary handoff and download remain unavailable while the preparation is blocked.",
+        "Only a laboratory supervisor assigned to the study, or an administrator with that role’s access, can use this form. It requires a prepared file that has been blocked because at least one release changed or became unavailable. Ordinary handoff and download remain unavailable while the preparation is blocked. A current named grant is also required in a study with protected tests. Earlier delivery or preparation does not provide access to the file.",
         "Use the actual delivery time in the external evidence, regardless of when a release changed. The warning shows when the file was prepared. Confirm the exact file, format and SHA-256 delivered. If there is any doubt, cancel and confirm what happened before proceeding."
       ]
     },
@@ -89,6 +89,7 @@
     "transfers/tests/test_changed_deliveries.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py"
   ]
 }

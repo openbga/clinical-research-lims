@@ -83,7 +83,7 @@
         }
       ],
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. In a study with protected tests, a current named grant is required to see the comparison, its findings and its history, including after the study is locked.",
         "Counts classify each distinct release once. Unknown IDs stay in Unknown even when they repeat or conflict."
       ]
     },
@@ -146,6 +146,7 @@
     "transfers/tests/test_acknowledgements.py",
     "transfers/templates/transfers/acknowledgement.html",
     "transfers/templates/transfers/_acknowledgement_status.html",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/masking.py"
   ]
 }

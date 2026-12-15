@@ -36,7 +36,7 @@
     {
       "title": "Who can save a version",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. If the study has any protected test, viewing or saving its specification also requires a current named grant. This applies to the entire mapping.",
         "New specification creates version 1. Revise specification begins with the latest saved version. Both require a published protocol with tests and no pending handoff."
       ]
     },
@@ -175,6 +175,7 @@
     "transfers/tests/test_changed_deliveries.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py"
   ]
 }

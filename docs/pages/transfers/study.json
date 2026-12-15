@@ -50,14 +50,14 @@
     "The preview shows up to 100 releases, oldest first. After you record a handoff, check here for any remaining rows.",
     "Newer results waiting for review can keep an earlier release out of the next file.",
     "An unsent preparation blocks layout changes. Open that transfer to record delivery or void the unsent copy.",
-    "Preparing the file saves a copy here. Delivery through the agreed channel is a separate step.",
+    "If test protection or your access changes while the preview is open, reopen and check the preview before preparing the file.",
     "A transfer can have a final response and still need a separate review of the acknowledgement."
   ],
   "sections": [
     {
       "title": "Study and next transfer",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+        "Data managers and laboratory supervisors work within their assigned studies. Administrators can work across studies. Any protected test in the study requires a current named grant to view the specification or history and to preview or prepare a transfer. This applies even when every row in the file is unprotected."
       ],
       "items": [
         {
@@ -94,7 +94,7 @@
         },
         {
           "label": "Prepare transfer",
-          "description": "Saves the whole preview as a file with a checksum. A changed preview or specification requires a fresh review. This action does not deliver a file."
+          "description": "Saves the whole preview as a file with a checksum. If the preview rows, specification, test protection or your access grant changes, review a fresh preview before preparing the file. Deliver the saved file through the agreed channel."
         },
         {
           "label": "Affected deliveries",
@@ -102,7 +102,7 @@
         },
         {
           "label": "Locked and Transfer archive",
-          "description": "A study lock stops changes to specifications and sponsor transfers. Open a delivered transfer to read the history and download its verified CSV or EDC archive if available."
+          "description": "A study lock stops changes to specifications and sponsor transfers. With current file access, open a delivered transfer to read its history and download a verified CSV or EDC archive if available."
         }
       ]
     },
@@ -215,6 +215,7 @@
     "transfers/acknowledgements.py",
     "transfers/tests/test_acknowledgements.py",
     "studies/closeout_views.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/masking.py"
   ]
 }

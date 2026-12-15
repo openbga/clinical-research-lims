@@ -58,7 +58,7 @@
     {
       "title": "Transfer file",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+        "Data managers and laboratory supervisors can open files in their assigned studies. Administrators can open them across studies. Once a study has a protected test, everyone needs a current named grant to open the file, its frozen rows, history, receipts and comparisons or take any transfer action, even when the file contains only unprotected results."
       ],
       "items": [
         {
@@ -95,7 +95,7 @@
         },
         {
           "label": "Download archive CSV / Download archived EDC package",
-          "description": "Reproduce either verified format from the frozen transfer. An EDC archive can be available for a historical CSV delivery. Use the external delivery evidence to identify the exact file sent, its format and its SHA-256 digest. Archives that pass verification remain available after correction, rejection, reissue or study lock."
+          "description": "Reproduce either verified format from the frozen transfer. An EDC archive can be available for a historical CSV delivery. Use the external delivery evidence to identify the exact file sent, its format and its SHA-256 digest. Archives that pass verification remain available after correction, rejection, reissue or study lock. Current file access is required for either archived format, including for files prepared before the study protected a test."
         },
         {
           "label": "Later transfers",
@@ -269,6 +269,7 @@
     "transfers/templates/transfers/_acknowledgement_status.html",
     "transfers/acknowledgements.py",
     "transfers/tests/test_acknowledgements.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/masking.py"
   ]
 }

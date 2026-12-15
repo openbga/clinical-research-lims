@@ -32,13 +32,14 @@
   "good_to_know": [
     "Los analistas y los supervisores del laboratorio asignados pueden importar resultados. Los administradores pueden hacerlo en cualquier estudio abierto.",
     "Cancele la vista previa para elegir otro archivo. La aplicación no guarda borradores ni el archivo cargado.",
-    "Puede combinar primeros registros numéricos, cualitativos y codificados. Una retención impide la revisión hasta que una nueva revisión supere el control de calidad."
+    "Puede combinar primeros registros numéricos, cualitativos y codificados. Una retención impide la revisión hasta que una nueva revisión supere el control de calidad.",
+    "Puede importar los primeros resultados a los que tenga acceso en un estudio con pruebas protegidas. Una sola prueba enmascarada bloquea todo el archivo."
   ],
   "sections": [
     {
       "title": "Requisitos del archivo",
       "paragraphs": [
-        "Este formulario usa la plantilla CSV de seis columnas. Para comprobar un archivo de instrumento INS1, vuelva a Resultados y abra Archivos de instrumentos.",
+        "Este formulario usa la plantilla CSV de seis columnas. Para comprobar un archivo de instrumento INS1, vuelva a Resultados y abra Archivos de instrumentos. INS1 exige acceso a los archivos de instrumentos del estudio incluso si todas las filas corresponden a pruebas sin protección.",
         "Use un archivo .csv de hasta 128 KiB con entre 1 y 100 resultados. Separe los campos con comas. Ponga entre comillas los campos con comas y duplique las comillas que contengan. Mantenga cada resultado en una sola línea con los seis campos, aunque el motivo esté vacío.",
         "Un ejemplo numérico es EX-123,MX1,AU,5.060,pass, con una coma final para el motivo vacío. Un ejemplo codificado es EX-456,MX1,,007,pass, con la unidad vacía. Omita los datos identificativos y las asignaciones de tratamiento en todos los campos."
       ],
@@ -85,9 +86,9 @@
       "title": "Vista previa y confirmación",
       "paragraphs": [
         "Estudio solo muestra los estudios abiertos a los que tiene acceso. El bloqueo impide tanto la vista previa como la confirmación, incluso si esta se inició antes del bloqueo.",
-        "La vista previa verifica cada fila sin guardar resultados. La columna Prueba muestra el código de prueba y el formato del resultado. Si un código de barras no está disponible, puede deberse a otro estudio, una discrepancia o un resultado existente. Seleccione Cancelar en el formulario de carga para volver a Resultados.",
+        "La vista previa verifica cada fila sin guardar resultados. La columna Prueba muestra el código de prueba y el formato del resultado. Si un código de barras no está disponible, puede deberse a otro estudio, una discrepancia o un resultado existente. Seleccione Cancelar en el formulario de carga para volver a Resultados. El acceso se comprueba según la prueba publicada que corresponde a cada código de barras apto. Una prueba enmascarada bloquea toda la vista previa, aunque el archivo indique otra prueba.",
         "En Resultados propuestos, Línea indica el número físico de línea en el archivo. La primera línea de datos es la 2. En la vista previa, Cancelar vuelve al formulario de carga.",
-        "Confirmar importación comprueba de nuevo su acceso y cada muestra. Si algo cambió, abra la vista previa de un archivo corregido. Si la importación se completa, se guardan juntos los valores y los estados del control de calidad, con su cuenta y la hora de registro. Cada evento de auditoría incluye una referencia de lote común y su número de línea original.",
+        "Confirmar importación vuelve a comprobar su acceso y cada muestra. Si cambió la protección de las pruebas o su autorización, compruebe el archivo y vuelva a abrir la vista previa cuando tenga acceso a todas las pruebas que contiene. La importación guarda juntos los valores y las decisiones de control de calidad, con su cuenta y la hora de registro. El historial conserva la referencia común del lote y los números de línea originales.",
         "Abra un código de barras en Resultados para comprobar el registro guardado. Otra persona debe liberar cada resultado aprobado antes de incluirlo en una transferencia al patrocinador."
       ]
     }

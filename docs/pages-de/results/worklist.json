@@ -1,7 +1,7 @@
 {
   "title": "Ergebnisse",
   "purpose": "Finden Sie angenommene Proben für die Ergebniserfassung, Qualitätskontrolle und unabhängige Prüfung.",
-  "summary": "Die Liste zeigt alle geeigneten Proben und den Status ihres neuesten Ergebnisses. Öffnen Sie einen Barcode, um Werte zu lesen oder den nächsten Schritt Ihrer Rolle auszuführen.",
+  "summary": "Finden Sie geeignete Proben und prüfen Sie den Ergebnisstatus. Öffnen Sie einen Barcode, um die für Sie verfügbaren Details und Aktionen zu sehen.",
   "tasks": [
     {
       "title": "Probe finden",
@@ -29,27 +29,28 @@
       "title": "Ergebnisse zur Prüfung finden",
       "steps": [
         "Wählen Sie [[Prüfung ausstehend]] unter [[Status]] und anschließend [[Anwenden]].",
-        "Wählen Sie einen Barcode aus und prüfen Sie das Ergebnis und seinen Verlauf."
+        "Öffnen Sie den Barcode eines Tests, auf den Sie Zugriff haben, und prüfen Sie das Ergebnis und seinen Verlauf."
       ]
     },
     {
       "title": "Ergebnisse für eine neue Erfassung finden",
       "steps": [
         "Wählen Sie [[QK-Sperre]] oder [[Zurückgegeben]] unter [[Status]].",
-        "Wählen Sie [[Anwenden]] und öffnen Sie dann einen Barcode, um den Grund zu lesen."
+        "Wählen Sie [[Anwenden]] und öffnen Sie den Barcode eines Tests, auf den Sie Zugriff haben, um den Grund zu lesen."
       ]
     }
   ],
   "good_to_know": [
     "Sie sehen die Ergebnisse Ihrer zugewiesenen Studien. Die Administration sieht alle Studien. Nutzer des Portals haben keinen Zugriff auf diese Liste.",
     "Fehlt eine erwartete Probe? Prüfen Sie Eingang und offene Abweichungen im Probendatensatz.",
-    "Ein Ergebnis mit dem Status [[Freigegeben]] kommt für einen Transfer infrage. Prüfen Sie Zustellung und Annahme im Transferdatensatz."
+    "Ein Ergebnis mit dem Status [[Freigegeben]] kommt für einen Transfer infrage. Prüfen Sie Zustellung und Annahme im Transferdatensatz.",
+    "Bei [[Maskiert]] bleibt der Ergebnisstatus sichtbar. Bitten Sie die Studienleitung um Zugriff auf geschützte Werte und deren Verlauf. Andere Tests bleiben zugänglich."
   ],
   "sections": [
     {
       "title": "Geltungsbereich und Suche",
       "paragraphs": [
-        "Wählen Sie Studie, um die Liste auf eine zugewiesene Studie einzugrenzen. Kombinieren Sie dies mit Status, um einen Punkt der Abschlussprüfung zu verfolgen. Datensätze in gesperrten Studien bleiben lesbar.",
+        "Grenzen Sie die Liste mit Studie auf eine zugängliche Studie ein. Kombinieren Sie den Filter mit Status, um einen Punkt des Studienabschlusses zu verfolgen. Statusfilter erfassen auch maskierte Ergebnisse. Eine Studiensperre lässt Ihren aktuellen Lesezugriff bestehen.",
         "Analysten, prüfende Personen und die Laboraufsicht sehen Ergebnisse in den ihnen zugewiesenen Studien. Die Administration hat studienübergreifenden Zugriff. Andere Rollen allein gewähren keinen Zugriff.",
         "Jede Zeile steht für eine eingegangene und angenommene Probe, die einer Protokollanforderung zugeordnet ist und keine offene Abweichung hat. Aliquote und unerwartete Eingänge erscheinen nicht. Ist die Liste leer, erfüllt keine Probe in Ihrem Zugriffsbereich diese Bedingungen.",
         "Suchen findet beliebige Teile des Barcodes, Studiencodes oder Testcodes ohne Beachtung der Groß- und Kleinschreibung. Status beschränkt die Suche auf den neuesten Status. Anwenden kombiniert alle ausgewählten Bedingungen. Entfernen Sie einzelne Filter über deren Markierung oder wählen Sie Alle zurücksetzen. Ungültige Filter zeigen keine Zeilen. Auf dem Telefon finden Sie die Steuerelemente unter Filtern und sortieren."
@@ -60,15 +61,15 @@
       "items": [
         {
           "label": "Ergebnisse importieren",
-          "description": "Analysten und die Laboraufsicht können bis zu 100 Ersterfassungen aller unterstützten Formate in einer zugewiesenen offenen Studie in der Vorschau prüfen und bestätigen. Die Administration kann dies in jeder offenen Studie. Die Aktion erscheint nur bei Zugriff auf eine offene Studie. Die Prüfung bleibt unabhängig."
+          "description": "Analysten und die Laboraufsicht können bis zu 100 Ersterfassungen in einer zugewiesenen offenen Studie importieren. Administratoren können in allen offenen Studien importieren. Sie benötigen Zugriff auf den veröffentlichten Test jeder Probe. Für die Freigabe ist weiterhin eine unabhängige Prüfung erforderlich. Die Aktion erscheint, sobald eine offene Studie für Ihre Erfassungen verfügbar ist."
         },
         {
           "label": "Gerätedateien",
-          "description": "Öffnet die INS1-Belegliste, wenn Analysten oder die Laboraufsicht mindestens eine aktive Studienzuweisung haben. Die Administration kann sie für alle Studien öffnen. Belege gesperrter Studien bleiben verfügbar. Eine neue Gerätedatei kann nur für eine offene Studie im eigenen Zugriffsbereich geprüft werden."
+          "description": "Öffnet die Liste der INS1-Belege für Analysten, Laboraufsicht und Administratoren mit Dateizugriff in mindestens einer Studie. In einer Studie mit geschützten Tests erfordern alle Gerätedateien und Belege eine gültige persönliche Zugriffsfreigabe, auch bei gesperrten Studien. Neue Prüfungen setzen eine offene Studie voraus."
         },
         {
           "label": "Probe",
-          "description": "Der Barcode öffnet die Ergebnisseite mit Studienvisite und Revisionsverlauf. Die Barcode-Spalte bleibt sichtbar."
+          "description": "Der Barcode öffnet die Ergebnisseite mit Status und Studienvisite. Bei entsprechendem Zugriff sehen Sie auch Werte und Revisionsverlauf. Die Barcodespalte bleibt sichtbar. Maskiert zeigt an, dass der Test und sein Status sichtbar sind und für das Ergebnis eine gültige persönliche Zugriffsfreigabe erforderlich ist."
         },
         {
           "label": "Status",
@@ -80,7 +81,7 @@
         },
         {
           "label": "Test",
-          "description": "Testcode und Ergebnisformat stehen über der Probenart. Sortiert wird nach Testcode. Öffnen Sie den Barcode, um die erfassten Werte zu sehen."
+          "description": "Testcode und Ergebnisformat stehen über der Probenart. Die Sortierung folgt dem Testcode."
         },
         {
           "label": "Eingegangen",

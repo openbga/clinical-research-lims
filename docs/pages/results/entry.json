@@ -33,7 +33,8 @@
   "good_to_know": [
     "A QC hold keeps the result out of review and new transfers until a new revision passes quality control and then review.",
     "Saving a new revision of a release pauses new transfers of that result. A different person must release the replacement.",
-    "The visit’s protocol fixes the test, format and any unit or code list. If these look wrong, cancel and check the specimen."
+    "The visit’s protocol fixes the test, format and any unit or code list. If these look wrong, cancel and check the specimen.",
+    "If your access to a protected test ends while you are entering a result, saving is blocked. Ask a study manager to check your access."
   ],
   "sections": [
     {
@@ -41,7 +42,7 @@
       "paragraphs": [
         "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
         "A study lock prevents new entries and amendments. Contact a supervisor if a correction is needed.",
-        "Assigned analysts and laboratory supervisors can enter results. Administrators can do this in all studies. Record result starts the first observation. Update held result, Correct result and Amend result add a new revision after a hold, return or release respectively. Entry is unavailable while a revision awaits review.",
+        "Assigned analysts and laboratory supervisors can enter results. Administrators can do this in all studies. Record result starts the first observation. Update held result, Correct result and Amend result add a new revision after a hold, return or release respectively. Entry is unavailable while a revision awaits review. Protected tests also require a current named grant, including when you update a hold, correct a return or amend a result you previously entered.",
         "The barcode and test code identify the observation. Check the study, protocol version, visit, specimen type and result format. A revision shows the latest number, recorded value, any unit, QC disposition, entrant and any entry or review reason."
       ],
       "items": [
@@ -55,5 +56,5 @@
       ]
     }
   ],
-  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py"]
+  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py", "studies/masking.py"]
 }

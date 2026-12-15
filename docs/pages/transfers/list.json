@@ -5,7 +5,7 @@
   ],
   "title": "Sponsor transfers",
   "purpose": "Find a study to prepare a sponsor file or record a delivery or response.",
-  "summary": "Find studies with results to deliver, acknowledgements to review or a final sponsor response to record.",
+  "summary": "Find studies with results to deliver, acknowledgements to review or a final response to record. A study with protected tests appears only if you have a current access grant.",
   "tasks": [
     {
       "title": "Find the next file to prepare",
@@ -54,7 +54,7 @@
     {
       "title": "Who can use this list",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+        "Data managers and laboratory supervisors can open transfers in assigned studies. Administrators can open them across studies. In a study with any protected test, a current named grant is required for the study to appear in the list or its queue counts. This applies even to a file made entirely of unprotected results. The site portal has no transfer access."
       ]
     },
     {
@@ -86,7 +86,7 @@
         },
         {
           "label": "Empty results",
-          "description": "Clear the filters if no study matches. If you have no studies assigned, ask a study manager to check your assignments."
+          "description": "Clear the filters if no study matches. No studies assigned means you can ask a study manager to check your assignments. If you see No studies available for transfer, ask the study manager about access to protected results."
         }
       ]
     },
@@ -144,6 +144,7 @@
     "transfers/tests/test_changed_deliveries.py",
     "transfers/acknowledgements.py",
     "transfers/tests/test_acknowledgements.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/masking.py"
   ]
 }

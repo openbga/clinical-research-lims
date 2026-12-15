@@ -33,13 +33,13 @@
     "If a file was rejected, no results from it were saved. A withheld line had no failure of its own and belongs in the corrected file.",
     "Acceptance records the first results, including holds. Passed results still need independent review. The receipt stays the same when a result is revised.",
     "If attempt 9999 failed, keep the source files and receipts. Use a new run number and start at attempt 1 for the corrected file.",
-    "You can read and download this receipt after the study is locked as long as you still have access."
+    "You can still read and download this receipt after study lock while you have file access. If you lose access, ask a study manager to check it."
   ],
   "sections": [
     {
       "title": "Receipt and history",
       "paragraphs": [
-        "Assigned analysts and laboratory supervisors can read receipts in those studies, including locked studies. Administrators have access across studies. Reviewers, data managers and portal users without an entry role have no access.",
+        "Analysts and laboratory supervisors can open receipts in assigned studies. Administrators can open receipts across studies. A study with protected tests requires a current named grant for the receipt, adjacent attempts, history and downloads, even when this attempt had only unprotected rows or saved no results.",
         "The heading identifies the attempt outcome, study code, source, run and attempt number. Results returns to the worklist. Instrument files returns to the receipt list, with your list filters when you opened the receipt from a filtered list.",
         "Keep the original upload and source details in the laboratory's archive along with the receipt. SHA-256 checks exact file content. The original file, filename and submitted identifiers, values and explanations from a rejected attempt are absent from the receipt and never saved with it."
       ],
@@ -113,6 +113,7 @@
     "studies/templates/studies/_locked.html",
     "results/services.py",
     "attachments/downloads.py",
-    "core/lists.py"
+    "core/lists.py",
+    "studies/masking.py"
   ]
 }

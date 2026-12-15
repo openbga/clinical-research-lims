@@ -28,7 +28,7 @@
     }
   ],
   "good_to_know": [
-    "Analysten und die Laboraufsicht können Dateien offener zugewiesener Studien prüfen. Die Administration kann Dateien aller offenen Studien prüfen.",
+    "Bei einer Studie mit geschützten Tests brauchen Sie für INS1 eine gültige persönliche Zugriffsfreigabe, auch wenn Ihre Datei nur ungeschützte Tests enthält.",
     "Eine gespeicherte Ablehnung belegt die Versuchsnummer. Bei Formatfehlern, abgebrochener Vorschau oder fehlgeschlagener Bestätigung bleibt sie verfügbar.",
     "Archivieren Sie die Originaldatei. Die Anwendung speichert den Beleg mit der Prüfsumme und erfasst Ergebnisse erst nach Bestätigung einer gültigen Vorschau.",
     "Ein angenommener Lauf ist abgeschlossen. Nehmen Sie Korrekturen im Ergebnisverlauf der Probe vor. Ergebnisse mit bestandener QK brauchen eine unabhängige Prüfung."
@@ -68,7 +68,7 @@
       "items": [
         {
           "label": "Studie",
-          "description": "Pflichtfeld. Wählen Sie eine offene Studie in Ihrem Zugriffsbereich. Analysten und die Laboraufsicht benötigen eine aktive Zuweisung. Die Administration kann jede offene Studie auswählen. Ergebnisse führt zur Arbeitsliste, Gerätedateien zur Belegliste."
+          "description": "Pflichtfeld. Wählen Sie eine offene Studie, für die Sie Dateizugriff haben. Analyse und Laboraufsicht benötigen eine Studienzuweisung. Administratoren können studienübergreifend arbeiten. Sobald in der Studie ein Test geschützt ist, benötigen alle eine gültige persönliche Zugriffsfreigabe. Ergebnisse öffnet die Arbeitsliste und Gerätedateien die Liste der Belege."
         },
         {
           "label": "CSV-Datei",
@@ -99,8 +99,8 @@
     {
       "title": "Wiederholungen und Änderungen",
       "paragraphs": [
-        "Ändert sich der Zugriff, wird die Studie gesperrt oder ändert sich eine Probe nach der Vorschau, kann die Bestätigung scheitern. Eine abgelaufene oder veraltete Vorschau und ein fehlgeschlagener Speichervorgang erzeugen keinen neuen Beleg und verbrauchen keinen Versuch. Prüfen Sie die Datei erneut, wenn Sie Zugriff haben und die Proben weiterhin geeignet sind. Eine erneute Prüfung mit einem Zeilenfehler kann eine Ablehnung erfassen.",
-        "Bei bestehendem Zugriff auf die offene Studie liefert eine bytegleiche Datei zur gespeicherten Kombination aus Studie, Quelle, Lauf und Versuch den ursprünglichen Beleg, auch nach späteren Versuchen. Abweichende Bytes werden für denselben Versuch abgelehnt. Zwei Bestätigungen derselben gültigen Vorschau ergeben einen Beleg und einen Satz Ersterfassungen.",
+        "Ändert sich der Testschutz oder Ihre Zugriffsfreigabe, wird die Vorschau für einen neuen Versuch ungültig. Prüfen Sie die Datei erneut, wenn Sie noch Zugriff auf die offene Studie haben. Auch eine geänderte Probe oder eine Studiensperre kann die Bestätigung verhindern. Wird die Bestätigung abgelehnt, entsteht kein Beleg und die Versuchsnummer bleibt frei. Bei einer erneuten Prüfung kann eine fehlerhafte Ergebniszeile zur Ablehnung führen.",
+        "Bei bestehendem Zugriff auf die offene Studie liefert eine bytegleiche Datei zur gespeicherten Kombination aus Studie, Quelle, Lauf und Versuch den ursprünglichen Beleg, auch nach späteren Versuchen. Abweichende Bytes werden für denselben Versuch abgelehnt. Zwei Bestätigungen derselben gültigen Vorschau ergeben einen Beleg und einen Satz Ersterfassungen. Der Zugriff wird geprüft, bevor die Datei mit einem früheren Versuch verglichen wird. Fehlender Zugriff verbraucht keine Versuchsnummer.",
         "Reichen Sie nach einer Ablehnung die vollständige korrigierte Datei einschließlich aller zurückgehaltenen Zeilen mit der nächsten Versuchsnummer ein. Bewahren Sie nach einer Ablehnung bei 9999 Quelldateien und Belege auf und verwenden Sie eine neue Laufnummer mit Versuch 1. Korrigieren Sie bei einem angenommenen Lauf einzelne Ergebnisse unter Ergebnisse mit einer Begründung."
       ]
     }

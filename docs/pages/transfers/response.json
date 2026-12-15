@@ -41,7 +41,7 @@
     {
       "title": "Before saving",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. In a study with protected tests, recording a response requires a current named grant even if the original file was sent before any test was protected.",
         "Match the delivered CSV or EDC package, study code and sponsor. A decision requires a recorded delivery with no previous response. Partial decisions are unavailable.",
         "A row-level acceptance or rejection is separate from the final decision. Recording the decision leaves all acknowledgement findings and reviews in place."
       ]
@@ -92,6 +92,7 @@
     "transfers/tests/test_acknowledgements.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py"
   ]
 }
