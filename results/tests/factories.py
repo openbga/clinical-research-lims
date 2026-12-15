@@ -1,12 +1,15 @@
 """A release through both authorized services, including any requested amendment."""
 
+from types import SimpleNamespace
+
 from django.contrib.auth.models import Group
 from django.utils import timezone
 
 from accounts.models import User
 from results import instruments
-from results.models import Decision, Quality
+from results.models import Decision, Quality, TestRequest
 from results.services import review_result, submit_result
+from specimens.tests.factories import make_specimen
 from studies.models import Protocol, ResultFormat, Study, VisitPlan
 from studies.tests.factories import make_visit
 
@@ -52,12 +55,39 @@ def make_grouped_visit(*staff_users, site=None, code="GROUP-01"):
     return make_visit(*staff_users, site=site, study=study)
 
 
+def make_grouped_team():
+    """A single eligible container with three independent requests."""
+    team = SimpleNamespace(
+        analyst=worker("analyst"),
+        reviewer=worker("reviewer"),
+        supervisor=worker("supervisor"),
+        manager=worker("data_manager"),
+    )
+    team.visit = make_grouped_visit(
+        team.analyst, team.reviewer, team.supervisor, team.manager, code="TRIAL-01"
+    )
+    team.study = team.visit.participant.study
+    team.specimen = make_specimen(team.visit, barcode="EX-123")
+    team.numeric, team.coded, team.text = team.specimen.test_requests.select_related(
+        "requirement"
+    ).order_by("requirement__test_code")
+    return team
+
+
 def release_result(specimen, analyst, reviewer, *, value="3.40", reason=""):
-    request = specimen.test_requests.select_related("requirement").get()
+    if isinstance(specimen, TestRequest):
+        request = specimen
+        target = {"request_id": request.pk}
+    else:
+        request = specimen.test_requests.select_related("requirement").get()
+        target = {"specimen_id": specimen.pk}
+    target["expected_sequence"] = (
+        request.dispositions.values_list("sequence", flat=True).last() or 0
+    )
     previous = request.results().order_by("-revision").first()
     entry = submit_result(
         actor=analyst,
-        specimen_id=specimen.pk,
+        **target,
         value=value,
         qc=Quality.PASS,
         reason=reason,
@@ -65,7 +95,7 @@ def release_result(specimen, analyst, reviewer, *, value="3.40", reason=""):
     )
     decision = review_result(
         actor=reviewer,
-        specimen_id=specimen.pk,
+        **target,
         expected_revision=entry.revision,
         decision=Decision.RELEASE,
     )

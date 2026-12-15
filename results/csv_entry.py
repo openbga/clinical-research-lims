@@ -19,7 +19,7 @@ MAX_ROWS = 100
 MAX_BYTES = 128 * 1024
 # Allow for JSON string escaping and base64 encoding of a full-size upload.
 MAX_TOKEN = 10 * MAX_BYTES
-SALT = "results.csv-entry.v1"
+SALT = "results.csv-entry.v2"
 EXPIRED = gettext_lazy("This preview is invalid or expired. Choose the file and preview it again.")
 
 
@@ -37,9 +37,13 @@ class Target(NamedTuple):
     revision: int
     visit_id: int
     requirement_id: int
-    # Pre-masking previews describe only ordinary studies.
-    protection_id: int = 0
-    grant_id: int = 0
+    request_id: int
+    disposition_sequence: int
+    protection_id: int
+    grant_id: int
+    role_ids: list[int]
+    member_revision: int
+    deactivation_id: int
 
 
 HEADER = (",".join(Row._fields) + "\r\n").encode("utf-8")

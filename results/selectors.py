@@ -11,7 +11,15 @@ from studies.locking import with_lock_state
 from studies.masking import whole_file_studies, with_masking
 from studies.permissions import staff_studies
 
-from .models import Decision, InstrumentAttempt, Quality, Result
+from .models import (
+    Decision,
+    Disposition,
+    InstrumentAttempt,
+    Quality,
+    RequestDisposition,
+    Result,
+    TestRequest,
+)
 from .permissions import ENTRY_ROLES, EXPORT_ROLES, READ_ROLES
 
 
@@ -21,6 +29,7 @@ class State(models.TextChoices):
     REVIEW = "review", _("Awaiting review")
     RETURNED = "returned", _("Returned")
     RELEASED = "released", _("Released")
+    CLOSED = "closed", _("Closed without result")
 
 
 TONES = {
@@ -29,6 +38,7 @@ TONES = {
     State.REVIEW: "progress",
     State.RETURNED: "warning",
     State.RELEASED: "success",
+    State.CLOSED: "neutral",
 }
 
 
@@ -57,18 +67,31 @@ def instrument_attempts(user):
 
 
 def result_worklist(user):
-    """One row per eligible specimen, including specimens with no result yet."""
+    """One row per scheduled test on an eligible specimen, even when closed or masked."""
     require_role(user, *READ_ROLES)
-    specimens = with_masking(user, _specimens(staff_studies(user)))
-    return with_result_state(specimens).select_related(
-        "requirement", "visit__participant__study", "visit__plan"
+    requests = TestRequest.objects.filter(specimen__in=_specimens(staff_studies(user)))
+    return with_result_state(with_request_masking(user, requests)).select_related(
+        "requirement", "specimen__visit__participant__study", "specimen__visit__plan"
     )
 
 
-def with_result_state(specimens):
-    """Value-free status for a caller's already scoped, eligible specimens."""
+def with_request_masking(user, requests):
+    """Mark each request by its own published code, never by the container's first test."""
+    return with_masking(
+        user,
+        requests,
+        study_field="specimen__visit__participant__study_id",
+        test_field="requirement__test_code",
+    )
+
+
+def with_result_state(requests):
+    """Value-free status for a caller's already scoped test requests."""
+    disposition = RequestDisposition.objects.filter(request_id=OuterRef("pk")).order_by("-sequence")
     latest = (
-        Result.objects.filter(specimen_id=OuterRef("pk"))
+        Result.objects.filter(
+            specimen_id=OuterRef("specimen_id"), test_code=OuterRef("requirement__test_code")
+        )
         .annotate(
             state=Case(
                 When(qc=Quality.HOLD, then=Value(State.HOLD)),
@@ -79,8 +102,12 @@ def with_result_state(specimens):
         )
         .order_by("-revision")
     )
-    return specimens.annotate(
-        result_state=Coalesce(Subquery(latest.values("state")[:1]), Value(State.NEW))
+    return requests.alias(last_action=Subquery(disposition.values("action")[:1])).annotate(
+        disposition_sequence=Coalesce(Subquery(disposition.values("sequence")[:1]), 0),
+        result_state=Case(
+            When(last_action=Disposition.CLOSE, then=Value(State.CLOSED)),
+            default=Coalesce(Subquery(latest.values("state")[:1]), Value(State.NEW)),
+        ),
     )
 
 
@@ -104,7 +131,9 @@ def current_release_ids(specimens):
 
 def _current_releases(specimens):
     newer = Result.objects.filter(
-        specimen_id=OuterRef("specimen_id"), revision__gt=OuterRef("revision")
+        specimen_id=OuterRef("specimen_id"),
+        test_code=OuterRef("test_code"),
+        revision__gt=OuterRef("revision"),
     )
     return Result.objects.filter(
         specimen__in=specimens,

@@ -8,11 +8,11 @@ from django.core.exceptions import ValidationError
 from django.db import connection, connections, transaction
 
 from core.models import AuditEvent
-from results import instruments
+from results import instruments, services
 from results.csv_entry import HEADER
-from results.models import InstrumentAttempt, Result, ResultReview
+from results.models import InstrumentAttempt, RequestDisposition, Result, ResultReview
 from results.services import confirm_import, preview_import, review_result, submit_result
-from results.tests.factories import instrument_file
+from results.tests.factories import instrument_file, make_grouped_team
 from specimens.tests.factories import make_specimen
 from studies.models import StudyActivity
 
@@ -165,3 +165,91 @@ def test_changed_instrument_files_competing_for_one_attempt_cannot_both_win(team
     assert attempt.actor == result.entered_by and attempt.lines.get().result == result
     assert result.value == ("3.10" if result.entered_by == team.analyst else "3.100")
     assert StudyActivity.objects.get().revision == 1
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("method", ["entry", "csv", "instrument"])
+def test_a_close_and_first_entry_cannot_both_commit(method):
+    group = make_grouped_team()
+    scope = dict(actor=group.analyst, study_id=group.study.pk)
+    rows = ["EX-123,MX1,AU,2.00,pass,", "EX-123,MX2,,007,pass,"]
+    if method == "csv":
+        _, token = preview_import(**scope, content=HEADER + "\n".join(rows).encode())
+    if method == "instrument":
+        token = instruments.check_file(**scope, content=instrument_file(*rows)).token
+
+    def enter():
+        if method == "csv":
+            return confirm_import(actor=group.analyst, token=token)
+        if method == "instrument":
+            return instruments.confirm_file(actor=group.analyst, token=token)
+        return submit_result(
+            actor=group.analyst,
+            request_id=group.coded.pk,
+            expected_revision=0,
+            expected_sequence=0,
+            qc="pass",
+            value="007",
+        )
+
+    def close():
+        return services.decide_request(
+            actor=group.reviewer,
+            request_id=group.coded.pk,
+            expected_revision=0,
+            expected_sequence=0,
+            action="close",
+            reason="Source unavailable",
+        )
+
+    refused, saved = _race(close, enter)
+    assert saved == "saved" and ("changed" in refused or "Line 3" in refused)
+    if RequestDisposition.objects.exists():
+        assert RequestDisposition.objects.get().request == group.coded
+        assert not Result.objects.exists() and not InstrumentAttempt.objects.exists()
+    else:
+        assert group.coded.results().get().value == "007"
+        assert Result.objects.count() == (1 if method == "entry" else 2)
+        assert InstrumentAttempt.objects.exists() == (method == "instrument")
+    assert StudyActivity.objects.get().revision == 1
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("decision", ["return", "release"])
+def test_a_close_cannot_bypass_a_concurrent_independent_review(decision):
+    group = make_grouped_team()
+    target = dict(request_id=group.text.pk)
+    result = submit_result(
+        actor=group.analyst,
+        expected_revision=0,
+        qc="pass",
+        value="Band",
+        **target,
+    )
+    token = services.confirmation_token(actor=group.supervisor, intent="close", **target)
+
+    def review():
+        review_result(
+            actor=group.reviewer,
+            expected_revision=1,
+            decision=decision,
+            reason="Source check",
+            **target,
+        )
+
+    def close():
+        services.decide_request(
+            actor=group.supervisor,
+            expected_revision=1,
+            expected_sequence=0,
+            action="close",
+            reason="No reading",
+            token=token,
+            **target,
+        )
+
+    refused, saved = _race(close, review)
+    assert saved == "saved" and ("independent reviewer" in refused or "changed" in refused)
+    assert ResultReview.objects.get(result=result).decision == decision
+    assert not RequestDisposition.objects.exists()
+    assert StudyActivity.objects.get().revision == 2
