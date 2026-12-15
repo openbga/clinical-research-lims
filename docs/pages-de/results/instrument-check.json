@@ -1,0 +1,108 @@
+{
+  "title": "Gerätedatei prüfen",
+  "purpose": "Prüfen Sie eine INS1-Datei für eine offene Studie und bestätigen Sie die vorgeschlagenen Ersterfassungen.",
+  "summary": "Prüfen Sie eine INS1-Datei für eine offene Studie. Eine fehlerhafte Ergebniszeile führt zu einem Ablehnungsbeleg. Bei einer gültigen Datei können Sie jedes Ergebnis in der Vorschau prüfen.",
+  "tasks": [
+    {
+      "title": "INS1-Datei vorbereiten",
+      "steps": [
+        "Wählen Sie [[CSV-Vorlage herunterladen]] und behalten Sie die Reihenfolge der Kopfzeile bei.",
+        "Wiederholen Sie INS1, den Studiencode, SIM01 sowie Lauf und Versuch in jeder Datenzeile. Beginnen Sie mit Versuch 1.",
+        "Ergänzen Sie Barcode, Testcode, bei Zahlen die Einheit, den Wert und pass oder hold. Begründen Sie jede QK-Sperre."
+      ]
+    },
+    {
+      "title": "Ergebnisse prüfen und speichern",
+      "steps": [
+        "Wählen Sie die [[Studie]] und wählen Sie die [[CSV-Datei]] aus oder ziehen Sie sie in das Feld.",
+        "Wählen Sie [[Datei prüfen]]. Öffnet sich ein Beleg, prüfen Sie darin den Ausgang.",
+        "Vergleichen Sie in der Vorschau die Dateiangaben und jedes Ergebnis mit der Quelle. Wählen Sie innerhalb von 15 Minuten [[Import bestätigen]]."
+      ]
+    },
+    {
+      "title": "Prüfung wiederholen",
+      "steps": [
+        "Um einen Beleg wiederzufinden, prüfen Sie dieselbe unveränderte Datei in derselben Studie. Auch geänderte Zeilenenden machen sie zu einer anderen Datei.",
+        "Korrigieren Sie die Datei nach einer Ablehnung und prüfen Sie sie mit der nächsten Versuchsnummer erneut. Nehmen Sie alle zu importierenden Zeilen auf."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Analysten und die Laboraufsicht können Dateien offener zugewiesener Studien prüfen. Die Administration kann Dateien aller offenen Studien prüfen.",
+    "Eine gespeicherte Ablehnung belegt die Versuchsnummer. Bei Formatfehlern, abgebrochener Vorschau oder fehlgeschlagener Bestätigung bleibt sie verfügbar.",
+    "Archivieren Sie die Originaldatei. Die Anwendung speichert den Beleg mit der Prüfsumme und erfasst Ergebnisse erst nach Bestätigung einer gültigen Vorschau.",
+    "Ein angenommener Lauf ist abgeschlossen. Nehmen Sie Korrekturen im Ergebnisverlauf der Probe vor. Ergebnisse mit bestandener QK brauchen eine unabhängige Prüfung."
+  ],
+  "sections": [
+    {
+      "title": "Dateianforderungen",
+      "paragraphs": [
+        "Laden Sie eine UTF-8-Datei mit der Endung .csv, höchstens 128 KiB und 1 bis 100 Datenzeilen hoch. Die Kopfzeile enthält genau elf Spalten in Vorlagenreihenfolge. Trennen Sie mit Kommas, verwenden Sie doppelte Anführungszeichen und verdoppeln Sie Anführungszeichen innerhalb solcher Felder. Jeder Datensatz steht in einer eigenen Zeile. Leerzeilen und Nullzeichen sind unzulässig. Eine UTF-8-Byte-Reihenfolgemarke am Anfang ist optional.",
+        "Eine Beispielzeile lautet INS1,TRIAL-01,SIM01,27,1,EX-123,MX1,AU,5.060,pass, mit einem abschließenden Komma für den leeren Grund. Lassen Sie identifizierende Angaben und Behandlungszuweisungen aus allen Feldern weg."
+      ],
+      "items": [
+        {
+          "label": "profile, study, source",
+          "description": "Verwenden Sie INS1, den ausgewählten Studiencode und SIM01 in dieser Reihenfolge. Wiederholen Sie die Werte in jeder Datenzeile."
+        },
+        {
+          "label": "run, attempt",
+          "description": "Wiederholen Sie dieselben positiven Lauf- und Versuchsnummern in jeder Datenzeile. Verwenden Sie Dezimalziffern ohne führende Nullen, bis zu 9 Stellen für den Lauf und 4 für den Versuch. Ein neuer Lauf beginnt mit Versuch 1."
+        },
+        {
+          "label": "barcode, test_code, unit",
+          "description": "Verwenden Sie jeden Barcode einmal. Die Probe muss zur Studie gehören, für eine Protokollanforderung eingegangen und angenommen sein, keine offene Abweichung haben und auf die Ersterfassung warten. Übernehmen Sie Testcode und numerische Einheit genau, einschließlich Groß- und Kleinschreibung. Lassen Sie die Einheit bei codierten oder qualitativen Ergebnissen vollständig leer."
+        },
+        {
+          "label": "value",
+          "description": "Pflichtfeld im ursprünglichen Protokollformat. Zahlen verwenden einen Dezimalpunkt, bis zu 12 Stellen auf jeder Seite und eine führende Null bei Brüchen. Nachgestellte Dezimalnullen bleiben erhalten. Negative Null wird ohne Vorzeichen gespeichert. Übernehmen Sie Codes einschließlich führender Nullen exakt. Qualitative Beobachtungen haben 1 bis 100 Zeichen, ohne Steuerzeichen oder =, +, - oder @ am Anfang. Äußere Leerzeichen werden entfernt."
+        },
+        {
+          "label": "qc, reason",
+          "description": "Verwenden Sie pass oder hold in Kleinbuchstaben. Eine Sperre erfordert eine Begründung. Das Ergebnis bleibt von der Prüfung ausgeschlossen, bis eine neue Revision die Qualitätskontrolle besteht. Bei pass ist die Begründung optional. Verwenden Sie höchstens 500 Zeichen ohne identifizierende Angaben. Bei leerer Begründung bleibt das abschließende Komma stehen."
+        }
+      ]
+    },
+    {
+      "title": "Prüfung und Vorschau",
+      "items": [
+        {
+          "label": "Studie",
+          "description": "Pflichtfeld. Wählen Sie eine offene Studie in Ihrem Zugriffsbereich. Analysten und die Laboraufsicht benötigen eine aktive Zuweisung. Die Administration kann jede offene Studie auswählen. Ergebnisse führt zur Arbeitsliste, Gerätedateien zur Belegliste."
+        },
+        {
+          "label": "CSV-Datei",
+          "description": "Pflichtfeld. Wählen Sie eine Datei aus oder ziehen Sie sie in das Feld. CSV-Vorlage herunterladen liefert die INS1-Kopfzeile. Die Anwendung speichert weder die hochgeladene Datei noch ihren Namen. Archivieren Sie die Originalbytes außerhalb der Anwendung."
+        },
+        {
+          "label": "Datei prüfen",
+          "description": "Bei Format- oder Kopfzeilenfehlern erscheint wieder das Formular, ohne einen Versuch zu erfassen. Sind Dateiaufbau und Versuchsnummer gültig, wird bei einer fehlerhaften Ergebniszeile sofort der gesamte Versuch als abgelehnt erfasst. Ein gültiger neuer Versuch öffnet die Vorschau, ohne Beleg oder Ergebnisse zu speichern."
+        },
+        {
+          "label": "Vorschau",
+          "description": "Die Übersicht zeigt den Studiencode, die Anzahl der vorgeschlagenen Ergebnisse und die Anzahl der gesperrten Ergebnisse. Gerätedatei zeigt Profil, Quelle, Lauf, Versuch und SHA-256 der Datei. Die Prüfsumme umfasst die vollständigen Dateibytes einschließlich Zeilenenden und einer etwaigen Byte-Reihenfolgemarke."
+        },
+        {
+          "label": "Vorgeschlagene Ergebnisse",
+          "description": "Probe nennt den Barcode. Zeile ist die ursprüngliche Zeilennummer, die Daten beginnen bei 2. Test zeigt Code und Format. Ergebniswert zeigt den vorgesehenen Wert und die numerische Einheit. Qualitätskontrolle zeigt die vorgesehene Entscheidung, Grund die etwaige Begründung."
+        },
+        {
+          "label": "Import bestätigen",
+          "description": "Die signierte Vorschau gilt 15 Minuten und ist an das prüfende Konto gebunden. Sie verknüpft das Konto mit Studie, Prüfsumme, vorgeschlagenen Werten und Proben. Die Bestätigung prüft Zugriff, Studiensperre, Versuchsverlauf sowie Probeneignung und Revisionen erneut. Bei Erfolg werden alle Ersterfassungen gespeichert und der Beleg geöffnet."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Im Uploadformular kehren Sie zu Gerätedateien zurück. In der Vorschau kehren Sie zum Uploadformular zurück, ohne einen Versuch zu erfassen."
+        }
+      ]
+    },
+    {
+      "title": "Wiederholungen und Änderungen",
+      "paragraphs": [
+        "Ändert sich der Zugriff, wird die Studie gesperrt oder ändert sich eine Probe nach der Vorschau, kann die Bestätigung scheitern. Eine abgelaufene oder veraltete Vorschau und ein fehlgeschlagener Speichervorgang erzeugen keinen neuen Beleg und verbrauchen keinen Versuch. Prüfen Sie die Datei erneut, wenn Sie Zugriff haben und die Proben weiterhin geeignet sind. Eine erneute Prüfung mit einem Zeilenfehler kann eine Ablehnung erfassen.",
+        "Bei bestehendem Zugriff auf die offene Studie liefert eine bytegleiche Datei zur gespeicherten Kombination aus Studie, Quelle, Lauf und Versuch den ursprünglichen Beleg, auch nach späteren Versuchen. Abweichende Bytes werden für denselben Versuch abgelehnt. Zwei Bestätigungen derselben gültigen Vorschau ergeben einen Beleg und einen Satz Ersterfassungen.",
+        "Reichen Sie nach einer Ablehnung die vollständige korrigierte Datei einschließlich aller zurückgehaltenen Zeilen mit der nächsten Versuchsnummer ein. Bewahren Sie nach einer Ablehnung bei 9999 Quelldateien und Belege auf und verwenden Sie eine neue Laufnummer mit Versuch 1. Korrigieren Sie bei einem angenommenen Lauf einzelne Ergebnisse unter Ergebnisse mit einer Begründung."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "title": "Gerätebeleg",
+  "purpose": "Lesen Sie den Ausgang eines Gerätedateiversuchs und laden Sie den Beleg mit allen Zeilen herunter.",
+  "summary": "Prüfen Sie den Ausgang jeder Zeile einer INS1-Datei. Öffnen Sie gespeicherte Ersterfassungen oder nutzen Sie die Grundcodes zur Korrektur eines abgelehnten Versuchs. Laden Sie den Beleg für Ihr Archiv herunter.",
+  "tasks": [
+    {
+      "title": "Ausgang des Versuchs prüfen",
+      "steps": [
+        "Prüfen Sie oben im Beleg Studie, Quelle, Lauf und Versuch.",
+        "Bei [[Angenommen]] öffnen Sie den Barcode einer Probe, um das Ergebnis und die aktuelle Revision zu sehen.",
+        "Bei [[Abgelehnt]] finden Sie die fehlerhaften Zeilen und ihre Gründe unter [[Belegzeilen]]."
+      ]
+    },
+    {
+      "title": "Abgelehnte Datei korrigieren",
+      "steps": [
+        "Korrigieren Sie die Originaldatei anhand der Zeilennummern und Grundcodes. Nehmen Sie alle zurückgehaltenen Zeilen in die korrigierte Datei auf.",
+        "Wählen Sie bei der letzten Ablehnung in einer offenen Studie [[Gerätedatei prüfen]] und reichen Sie die vollständige korrigierte Datei mit der nächsten Versuchsnummer ein."
+      ]
+    },
+    {
+      "title": "Beleg mit der Quelldatei aufbewahren",
+      "steps": [
+        "Wählen Sie [[Beleg herunterladen]], um die CSV-Datei mit der Prüfsumme der Quelldatei und dem Status jeder Zeile zu erhalten."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bei einer Ablehnung wurden keine Ergebnisse gespeichert. Eine zurückgehaltene Zeile hatte keinen eigenen Fehler und gehört in die korrigierte Datei.",
+    "Bei Annahme werden alle Ersterfassungen einschließlich der QK-Sperren gespeichert. Bestandene Ergebnisse brauchen eine unabhängige Prüfung. Der Beleg bleibt bei Ergebnisrevisionen erhalten.",
+    "Ist Versuch 9999 fehlgeschlagen, bewahren Sie Quelldateien und Belege auf. Beginnen Sie für die korrigierte Datei mit einer neuen Laufnummer bei Versuch 1.",
+    "Sie können den Beleg nach einer Studiensperre lesen und herunterladen, solange Ihr Zugriff besteht."
+  ],
+  "sections": [
+    {
+      "title": "Beleg und Verlauf",
+      "paragraphs": [
+        "Analysten und die Laboraufsicht können Belege ihrer zugewiesenen Studien auch nach einer Sperre einsehen. Die Administration hat studienübergreifenden Zugriff. Prüfende, Datenverantwortliche und Portalnutzer ohne Erfassungsrolle haben keinen Zugriff.",
+        "Der Kopfbereich nennt Ausgang, Studiencode, Quelle, Lauf- und Versuchsnummer. Ergebnisse führt zur Arbeitsliste. Gerätedateien führt zur Belegliste zurück, mit Ihren Filtern, wenn Sie den Beleg aus einer gefilterten Liste geöffnet haben.",
+        "Bewahren Sie Originaldatei und Quellinformationen mit dem Beleg im Laborarchiv auf. SHA-256 prüft den genauen Dateiinhalt. Die Originaldatei, ihr Dateiname und die übermittelten Kennungen, Werte und Erläuterungen eines abgelehnten Versuchs werden im Beleg weder angezeigt noch gespeichert."
+      ],
+      "items": [
+        {
+          "label": "Profil",
+          "description": "Dateiformat des Versuchs, INS1."
+        },
+        {
+          "label": "Datenzeilen",
+          "description": "Anzahl der ursprünglichen Datenzeilen ohne Kopfzeile."
+        },
+        {
+          "label": "SHA-256 der Datei",
+          "description": "SHA-256-Prüfsumme der unveränderten Eingabebytes mit Zeilenenden und einer etwaigen Byte-Reihenfolgemarke. Bei einer Wiederholung mit derselben offenen Studie und bytegleichen Datei erhalten Sie auch nach einem späteren Versuch denselben Beleg."
+        },
+        {
+          "label": "Vorheriger Versuch",
+          "description": "Öffnet den vorherigen Beleg dieser Studie, Quelle und dieses Laufs, sofern vorhanden."
+        },
+        {
+          "label": "Nächster Versuch",
+          "description": "Öffnet den nächsten Beleg, wenn ein späterer Versuch erfasst wurde. Jeder Beleg behält seinen ursprünglichen Ausgang."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Zeigt den Erfassungszeitpunkt und das Konto, über das die abgelehnte Datei geprüft oder die angenommene Datei bestätigt wurde."
+        },
+        {
+          "label": "Gerätedatei prüfen",
+          "description": "Erscheint beim jüngsten abgelehnten Versuch einer offenen Studie. Öffnet eine neue Prüfung ohne Datenübernahme. Korrigieren Sie die vollständige Datei und verwenden Sie den nächsten Versuch. Wurde Versuch 9999 abgelehnt, beginnen Sie einen neuen Lauf."
+        },
+        {
+          "label": "Beleg herunterladen",
+          "description": "Lädt den Beleg als CSV-Datei herunter. Die Spalten lauten source,run,attempt,sha256,line,status,reason_code. Kopfzeile und Werte bleiben in jeder Oberflächensprache gleich."
+        }
+      ]
+    },
+    {
+      "title": "Belegzeilen",
+      "items": [
+        {
+          "label": "Zeile",
+          "description": "Zeilennummer in der Quelldatei. Die erste Datenzeile ist Zeile 2."
+        },
+        {
+          "label": "Status",
+          "description": "Angenommen entspricht accepted und steht für eine gespeicherte Ersterfassung. Abgelehnt entspricht rejected und kennzeichnet eine Zeile mit eigenem Fehler. Zurückgehalten entspricht withheld und kennzeichnet eine wegen eines Fehlers in einer anderen Zeile nicht gespeicherte Zeile. Ein Beleg mit abgelehnten Zeilen enthält keine gespeicherten Ergebnisse."
+        },
+        {
+          "label": "Probe, Test und Qualitätskontrolle",
+          "description": "Ein angenommener Beleg verlinkt jeden Barcode mit der Ergebnisseite und zeigt den ursprünglichen Testcode und die ursprüngliche QK-Entscheidung. Die Ergebnisseite zeigt spätere Revisionen."
+        },
+        {
+          "label": "Grundcode und Grund",
+          "description": "Eine abgelehnte Zeile zeigt einen Code und seine Beschreibung. duplicate steht für einen wiederholten Barcode, unavailable für keine geeignete Probe zur Ersterfassung, protocol für einen abweichenden Testcode oder eine abweichende Einheit, value für eine ungültige Beobachtung, qc für einen anderen Wert als pass oder hold und reason für eine fehlende oder ungültige Begründung. Angenommene und zurückgehaltene Zeilen haben keinen Grundcode."
+        }
+      ]
+    }
+  ]
+}

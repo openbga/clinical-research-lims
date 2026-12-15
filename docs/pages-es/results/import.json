@@ -38,6 +38,7 @@
     {
       "title": "Requisitos del archivo",
       "paragraphs": [
+        "Este formulario usa la plantilla CSV de seis columnas. Para comprobar un archivo de instrumento INS1, vuelva a Resultados y abra Archivos de instrumentos.",
         "Use un archivo .csv de hasta 128 KiB con entre 1 y 100 resultados. Separe los campos con comas. Ponga entre comillas los campos con comas y duplique las comillas que contengan. Mantenga cada resultado en una sola línea con los seis campos, aunque el motivo esté vacío.",
         "Un ejemplo numérico es EX-123,MX1,AU,5.060,pass, con una coma final para el motivo vacío. Un ejemplo codificado es EX-456,MX1,,007,pass, con la unidad vacía. Omita los datos identificativos y las asignaciones de tratamiento en todos los campos."
       ],
@@ -85,6 +86,7 @@
       "paragraphs": [
         "Estudio solo muestra los estudios abiertos a los que tiene acceso. El bloqueo impide tanto la vista previa como la confirmación, incluso si esta se inició antes del bloqueo.",
         "La vista previa verifica cada fila sin guardar resultados. La columna Prueba muestra el código de prueba y el formato del resultado. Si un código de barras no está disponible, puede deberse a otro estudio, una discrepancia o un resultado existente. Seleccione Cancelar en el formulario de carga para volver a Resultados.",
+        "En Resultados propuestos, Línea indica el número físico de línea en el archivo. La primera línea de datos es la 2. En la vista previa, Cancelar vuelve al formulario de carga.",
         "Confirmar importación comprueba de nuevo su acceso y cada muestra. Si algo cambió, abra la vista previa de un archivo corregido. Si la importación se completa, se guardan juntos los valores y los estados del control de calidad, con su cuenta y la hora de registro. Cada evento de auditoría incluye una referencia de lote común y su número de línea original.",
         "Abra un código de barras en Resultados para comprobar el registro guardado. Otra persona debe liberar cada resultado aprobado antes de incluirlo en una transferencia al patrocinador."
       ]

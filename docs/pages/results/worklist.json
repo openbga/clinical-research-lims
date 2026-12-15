@@ -21,6 +21,13 @@
       ]
     },
     {
+      "title": "Find or check an instrument file",
+      "steps": [
+        "Select [[Instrument files]] to find an INS1 receipt.",
+        "To check an INS1 file for an open study, select [[Check instrument file]] on that page."
+      ]
+    },
+    {
       "title": "Find work awaiting your review",
       "steps": [
         "Choose [[Awaiting review]] under [[Status]] and select [[Apply]].",
@@ -54,6 +61,7 @@
       "title": "Columns and controls",
       "items": [
         {"label": "Import results", "description": "Analysts and laboratory supervisors can preview and confirm up to 100 first entries of any supported format in one open assigned study. Administrators can do this for any open study. The action appears only if you have access to an open study. Review remains independent."},
+        {"label": "Instrument files", "description": "Opens the INS1 receipt list when an analyst or laboratory supervisor has at least one active study assignment. Administrators can open it for all studies. Receipts in locked studies remain available. A new instrument file can be checked only in an open study within your access."},
         {"label": "Specimen", "description": "The barcode opens the result page, including the study visit and revision history. The barcode column stays visible."},
         {"label": "Status", "description": "Awaiting entry means no observation yet. QC hold means an analyst must record a new revision before review. Awaiting review needs an independent decision. Returned needs a correction. Released means the current revision passed review."},
         {"label": "Study", "description": "The code of the study the visit belongs to."},
@@ -63,5 +71,5 @@
       ]
     }
   ],
-  "sources": ["studies/forms.py", "studies/locking.py", "results/urls.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py"]
+  "sources": ["studies/forms.py", "studies/locking.py", "results/urls.py", "results/instrument_views.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py"]
 }

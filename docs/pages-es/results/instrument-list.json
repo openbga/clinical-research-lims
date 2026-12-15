@@ -1,0 +1,83 @@
+{
+  "title": "Archivos de instrumentos",
+  "purpose": "Busque recibos de instrumentos e inicie la comprobación de un archivo.",
+  "summary": "Busque intentos registrados de instrumentos, descargue sus recibos o compruebe un archivo INS1. La lista está disponible para analistas y supervisores del laboratorio asignados y para administradores.",
+  "tasks": [
+    {
+      "title": "Buscar un recibo",
+      "steps": [
+        "Introduzca un código de estudio, un origen o una serie en [[Buscar]] y seleccione [[Aplicar]].",
+        "Abra la serie del intento y seleccione [[Descargar recibo]] para conservar una copia."
+      ]
+    },
+    {
+      "title": "Buscar intentos rechazados",
+      "steps": [
+        "Elija [[Rechazado]] en [[Estado]] y seleccione [[Aplicar]].",
+        "Abra la serie y consulte los motivos de las líneas rechazadas."
+      ]
+    },
+    {
+      "title": "Iniciar la comprobación de un archivo",
+      "steps": [
+        "Seleccione [[Comprobar archivo de instrumento]] y elija un estudio abierto en la página siguiente."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una vista previa válida aparece aquí al confirmarla. Una línea de resultados que falla genera un recibo de rechazo inmediatamente.",
+    "Los recibos de un estudio bloqueado siguen disponibles mientras conserve el acceso al estudio.",
+    "Una serie puede tener varios recibos. Compruebe el estudio, el origen y el número de intento antes de elegir uno."
+  ],
+  "sections": [
+    {
+      "title": "Alcance y búsqueda",
+      "paragraphs": [
+        "Los analistas y supervisores del laboratorio pueden consultar los recibos de sus estudios asignados, incluso si están bloqueados. Los administradores tienen acceso a todos los estudios. Los revisores, gestores de datos y usuarios del portal sin rol de registro no tienen acceso.",
+        "La búsqueda encuentra cualquier parte del código del estudio, del origen o de la serie. Estudio limita la lista a uno. Estado filtra por el resultado de todo el intento. Aplicar combina las condiciones. Quite un filtro con su etiqueta o seleccione Borrar todo.",
+        "La lista está vacía hasta que haya un recibo en su ámbito de acceso. Si un filtro no devuelve filas, borre los filtros para buscar otros recibos. Los filtros no válidos no muestran coincidencias. En un teléfono, use Filtrar y ordenar."
+      ]
+    },
+    {
+      "title": "Columnas y controles",
+      "items": [
+        {
+          "label": "Comprobar archivo de instrumento",
+          "description": "Abre el formulario de carga. La acción queda desactivada si no tiene acceso a un estudio abierto."
+        },
+        {
+          "label": "Serie",
+          "description": "Número de la serie del instrumento. Selecciónelo para abrir el recibo de esa fila. Esta columna permanece visible."
+        },
+        {
+          "label": "Estado",
+          "description": "Aceptado indica que se guardaron todos los primeros resultados, incluidos los retenidos. Rechazado indica que falló alguna línea y el intento no guardó resultados."
+        },
+        {
+          "label": "Intento",
+          "description": "Número correlativo dentro del estudio, origen y serie. Cada intento con un resultado registrado tiene su propio recibo."
+        },
+        {
+          "label": "Estudio",
+          "description": "Código del estudio seleccionado."
+        },
+        {
+          "label": "Origen",
+          "description": "Código de origen del archivo. INS1 usa SIM01."
+        },
+        {
+          "label": "Fecha de registro",
+          "description": "Momento de registro del recibo en la zona horaria mostrada. El recibo más reciente aparece primero de forma predeterminada."
+        },
+        {
+          "label": "Registrado por",
+          "description": "Cuenta que comprobó un archivo rechazado o confirmó un archivo aceptado."
+        },
+        {
+          "label": "Controles de tabla",
+          "description": "Seleccione un encabezado para ordenar la lista filtrada y vuelva a seleccionarlo para invertir el orden. Columnas cambia la visibilidad y el orden. Elija 25, 50 o 100 filas por página y navegue con Página anterior o Página siguiente."
+        }
+      ]
+    }
+  ]
+}

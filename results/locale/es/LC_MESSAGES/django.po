@@ -578,3 +578,251 @@ msgid "Imported %(count)s result. Each passed result needs independent review."
 msgid_plural "Imported %(count)s results. Each passed result needs independent review."
 msgstr[0] "Se importó %(count)s resultado. Cada resultado aprobado requiere una revisión independiente."
 msgstr[1] "Se importaron %(count)s resultados. Cada resultado aprobado requiere una revisión independiente."
+
+#: instrument_views.py:51 templates/results/import.html:7
+#: templates/results/instrument_receipt.html:5
+#: templates/results/instruments.html:12 templates/results/worklist.html:4
+msgid "Instrument files"
+msgstr "Archivos de instrumentos"
+
+#: instrument_views.py:52
+msgid "Study code, source or run"
+msgstr "Código de estudio, origen o serie"
+
+#: instrument_views.py:73
+msgid "This file already has a receipt. Showing the original."
+msgstr "Este archivo ya tiene un recibo. Se muestra el original."
+
+#: instrument_views.py:75
+msgid "Rejection recorded. No results were saved."
+msgstr "Se registró el rechazo. No se guardó ningún resultado."
+
+#: instrument_views.py:77
+msgid "Results saved. Passed results need independent review."
+msgstr "Se guardaron los resultados. Los que superaron el control de calidad requieren una revisión independiente."
+
+#: instrument_views.py:87 templates/results/instrument_receipt.html:17
+#: templates/results/instruments.html:5 templates/results/instruments.html:7
+msgid "Check instrument file"
+msgstr "Comprobar archivo de instrumento"
+
+#: instrument_views.py:177
+msgid "Instrument receipt"
+msgstr "Recibo del instrumento"
+
+#: instruments.py:36
+msgid "This run has reached attempt 9999. Keep the source files and receipts. Use a new run number for a corrected file."
+msgstr "Esta serie ha llegado al intento 9999. Conserve los archivos de origen y los recibos. Use un número de serie nuevo para el archivo corregido."
+
+#: instruments.py:67
+#, python-format
+msgid "Line %(line)s needs eleven fields, including a reason column."
+msgstr "La línea %(line)s debe tener once campos, incluida la columna del motivo."
+
+#: instruments.py:76 templates/results/import.html:76
+msgid "Repeat INS1, the selected study code, SIM01, run and attempt on every line."
+msgstr "Repita INS1, el código del estudio seleccionado, SIM01 y los números de serie e intento en cada línea."
+
+#: instruments.py:81
+msgid "Use positive numbers without leading zeros. Use up to 9 digits for the run and 4 for the attempt."
+msgstr "Use números positivos sin ceros iniciales. Use hasta 9 dígitos para la serie y 4 para el intento."
+
+#: instruments.py:105
+msgid "This attempt already has a different file. Check the original receipt."
+msgstr "Este intento ya tiene un archivo distinto. Consulte el recibo original."
+
+#: instruments.py:111
+msgid "This run was accepted. Correct individual results from the Results page."
+msgstr "Se aceptó esta serie. Corrija los resultados individualmente en la página Resultados."
+
+#: instruments.py:118
+#, python-format
+msgid "Use attempt %(number)s for this run and include every row."
+msgstr "Use el intento %(number)s para esta serie e incluya todas las filas."
+
+#: models.py:129
+msgctxt "instrument receipt"
+msgid "Accepted"
+msgstr "Aceptado"
+
+#: models.py:130
+msgctxt "instrument receipt"
+msgid "Rejected"
+msgstr "Rechazado"
+
+#: models.py:131
+msgctxt "instrument receipt"
+msgid "Withheld"
+msgstr "Retenido"
+
+#: models.py:139
+msgctxt "instrument receipt"
+msgid "Repeated barcode"
+msgstr "Código de barras repetido"
+
+#: models.py:140
+msgctxt "instrument receipt"
+msgid "No specimen awaiting entry"
+msgstr "Ninguna muestra pendiente de registro"
+
+#: models.py:141
+msgctxt "instrument receipt"
+msgid "Check the test code and unit"
+msgstr "Compruebe el código de la prueba y la unidad"
+
+#: models.py:142
+msgctxt "instrument receipt"
+msgid "Check the result value"
+msgstr "Compruebe el valor del resultado"
+
+#: models.py:143
+msgctxt "instrument receipt"
+msgid "Use pass or hold"
+msgstr "Use pass o hold"
+
+#: models.py:144
+msgctxt "instrument receipt"
+msgid "Check the reason for this result"
+msgstr "Compruebe el motivo de este resultado"
+
+#: templates/results/import.html:24
+#: templates/results/instrument_receipt.html:39
+msgid "Instrument file"
+msgstr "Archivo del instrumento"
+
+#: templates/results/import.html:26
+#: templates/results/instrument_receipt.html:41
+msgid "Profile"
+msgstr "Perfil"
+
+#: templates/results/import.html:27 templates/results/instruments.html:23
+msgid "Source"
+msgstr "Origen"
+
+#: templates/results/import.html:28 templates/results/instruments.html:19
+msgid "Run"
+msgstr "Serie"
+
+#: templates/results/import.html:29 templates/results/instruments.html:21
+msgid "Attempt"
+msgstr "Intento"
+
+#: templates/results/import.html:30
+#: templates/results/instrument_receipt.html:43
+msgid "File SHA-256"
+msgstr "SHA-256 del archivo"
+
+#: templates/results/import.html:63
+msgid "Check file"
+msgstr "Comprobar archivo"
+
+#: templates/results/import.html:64
+msgid "Before you check"
+msgstr "Antes de comprobar el archivo"
+
+#: templates/results/import.html:64
+msgid "A result row that fails the check immediately saves a rejection receipt for the whole attempt. A valid file opens a preview. Keep the original file in your archive."
+msgstr "Si una fila de resultados falla, se guarda de inmediato un recibo de rechazo para todo el intento. Un archivo válido abre una vista previa. Conserve el original en su archivo."
+
+#: templates/results/import.html:76
+msgid "Start at attempt 1. For a retry, use the identical file. After a rejection, submit the complete corrected file with the next attempt number."
+msgstr "Empiece por el intento 1. Para repetir un envío, use el archivo idéntico. Tras un rechazo, envíe el archivo corregido completo con el número de intento siguiente."
+
+#: templates/results/instrument_receipt.html:12
+#: templates/results/instruments.html:31
+#, python-format
+msgid "Run %(run)s"
+msgstr "Serie %(run)s"
+
+#: templates/results/instrument_receipt.html:13
+#: templates/results/instrument_receipt.html:44
+#: templates/results/instrument_receipt.html:45
+#: templates/results/instruments.html:31
+#, python-format
+msgid "Attempt %(number)s"
+msgstr "Intento %(number)s"
+
+#: templates/results/instrument_receipt.html:18
+msgid "Download receipt"
+msgstr "Descargar recibo"
+
+#: templates/results/instrument_receipt.html:23
+msgid "No results saved"
+msgstr "Ningún resultado guardado"
+
+#: templates/results/instrument_receipt.html:25
+msgid "A later attempt has its own receipt."
+msgstr "Un intento posterior tiene su propio recibo."
+
+#: templates/results/instrument_receipt.html:27
+msgid "Correct the rejected lines and send the complete file again with the next attempt number. Include all withheld lines."
+msgstr "Corrija las líneas rechazadas y vuelva a enviar el archivo completo con el número de intento siguiente. Incluya todas las líneas retenidas."
+
+#: templates/results/instrument_receipt.html:29
+msgid "One or more lines failed the check."
+msgstr "Una o más líneas no superaron la comprobación."
+
+#: templates/results/instrument_receipt.html:33
+msgid "First results saved"
+msgstr "Primeros resultados guardados"
+
+#: templates/results/instrument_receipt.html:34
+msgid "This receipt shows the original quality decisions. Passed results need independent review. Open a specimen to see later revisions."
+msgstr "Este recibo muestra las decisiones originales del control de calidad. Los resultados que superaron el control requieren una revisión independiente. Abra una muestra para ver revisiones posteriores."
+
+#: templates/results/instrument_receipt.html:42
+msgid "Data lines"
+msgstr "Líneas de datos"
+
+#: templates/results/instrument_receipt.html:44
+msgid "Previous attempt"
+msgstr "Intento anterior"
+
+#: templates/results/instrument_receipt.html:45
+msgctxt "instrument receipt"
+msgid "Next attempt"
+msgstr "Intento siguiente"
+
+#: templates/results/instrument_receipt.html:49
+msgid "Receipt lines"
+msgstr "Líneas del recibo"
+
+#: templates/results/instrument_receipt.html:60
+msgid "Reason code"
+msgstr "Código del motivo"
+
+#: templates/results/instrument_receipt.html:67
+#, python-format
+msgctxt "CSV row"
+msgid "Line %(line)s"
+msgstr "Línea %(line)s"
+
+#: templates/results/instrument_receipt.html:84
+#: templates/results/instruments.html:26
+msgid "Recorded by"
+msgstr "Registrado por"
+
+#: templates/results/instruments.html:10
+msgid "Checking a file requires access to an open study."
+msgstr "Para comprobar un archivo, debe tener acceso a un estudio abierto."
+
+#: templates/results/instruments.html:13
+msgid "Filter instrument files"
+msgstr "Filtrar archivos de instrumentos"
+
+#: templates/results/instruments.html:14
+msgid "attempts"
+msgstr "intentos"
+
+#: templates/results/instruments.html:14
+msgid "No instrument receipts yet"
+msgstr "Aún no hay recibos de instrumentos"
+
+#: templates/results/instruments.html:14
+msgid "Rejected files and confirmed imports appear here."
+msgstr "Aquí aparecen los archivos rechazados y las importaciones confirmadas."
+
+#: templates/results/instruments.html:24
+msgctxt "instrument receipt time"
+msgid "Recorded"
+msgstr "Fecha de registro"

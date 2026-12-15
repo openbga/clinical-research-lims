@@ -1,0 +1,99 @@
+{
+  "title": "Recibo del instrumento",
+  "purpose": "Consulte el resultado de un intento de archivo de instrumento y descargue su recibo con el detalle por línea.",
+  "summary": "Consulte qué ocurrió con cada línea de un archivo INS1. Abra los primeros resultados guardados o use los códigos del motivo para corregir un intento rechazado. Descargue el recibo para su archivo.",
+  "tasks": [
+    {
+      "title": "Consultar el resultado del intento",
+      "steps": [
+        "Compruebe el estudio, el origen, la serie y el intento en la parte superior del recibo.",
+        "Si aparece [[Aceptado]], seleccione un código de barras para ver el resultado y la revisión actual de la muestra.",
+        "Si aparece [[Rechazado]], busque las líneas que fallaron en [[Líneas del recibo]] y consulte sus motivos."
+      ]
+    },
+    {
+      "title": "Corregir un archivo rechazado",
+      "steps": [
+        "Use los números de línea y los códigos del motivo para corregir el archivo original. Incluya todas las líneas retenidas.",
+        "Para el último rechazo de un estudio abierto, seleccione [[Comprobar archivo de instrumento]] y envíe el archivo corregido completo con el intento siguiente."
+      ]
+    },
+    {
+      "title": "Guardar el recibo con el archivo de origen",
+      "steps": [
+        "Seleccione [[Descargar recibo]] para obtener el CSV con la suma del archivo y el estado de cada línea."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si se rechazó el archivo, no se guardó ningún resultado. Una línea retenida no falló por sí misma y debe incluirse en el archivo corregido.",
+    "La aceptación registra los primeros resultados, incluidos los retenidos. Los aprobados aún necesitan revisión independiente. El recibo se conserva si se corrige un resultado.",
+    "Si falló el intento 9999, conserve los archivos de origen y los recibos. Use un número de serie nuevo y el intento 1 para el archivo corregido.",
+    "Puede consultar y descargar este recibo después de que se bloquee el estudio mientras conserve el acceso."
+  ],
+  "sections": [
+    {
+      "title": "Recibo e historial",
+      "paragraphs": [
+        "Los analistas y supervisores del laboratorio pueden consultar los recibos de sus estudios asignados, incluso si están bloqueados. Los administradores tienen acceso a todos los estudios. Los revisores, gestores de datos y usuarios del portal sin rol de registro no tienen acceso.",
+        "El encabezado identifica el resultado del intento, el código del estudio, el origen, la serie y el número de intento. Resultados vuelve a la lista de trabajo. Archivos de instrumentos vuelve a la lista de recibos y conserva los filtros si abrió el recibo desde una lista filtrada.",
+        "Conserve la carga original y los datos de origen en el archivo del laboratorio junto con el recibo. SHA-256 comprueba el contenido exacto. El recibo de rechazo no muestra ni guarda el archivo, su nombre ni los identificadores, valores o explicaciones enviados."
+      ],
+      "items": [
+        {
+          "label": "Perfil",
+          "description": "Acuerdo de archivo del intento, INS1."
+        },
+        {
+          "label": "Líneas de datos",
+          "description": "Número de líneas de datos originales, sin el encabezado."
+        },
+        {
+          "label": "SHA-256 del archivo",
+          "description": "Suma SHA-256 de los bytes exactos de entrada, incluidos los saltos de línea y la posible marca de orden de bytes. Si repite el archivo idéntico con el estudio abierto, recibe este mismo registro, incluso si ya hubo otro intento."
+        },
+        {
+          "label": "Intento anterior",
+          "description": "Abre el recibo anterior de este estudio, origen y serie si existe."
+        },
+        {
+          "label": "Intento siguiente",
+          "description": "Abre el recibo siguiente si se registró un intento posterior. Cada recibo conserva su resultado original."
+        },
+        {
+          "label": "Historial",
+          "description": "Muestra el momento del registro y la cuenta que comprobó el archivo rechazado o confirmó el archivo aceptado."
+        },
+        {
+          "label": "Comprobar archivo de instrumento",
+          "description": "Aparece en el último intento rechazado de un estudio abierto. Abre una nueva comprobación sin copiar datos del recibo. Corrija todo el archivo y use el intento siguiente, o inicie una serie nueva si se rechazó el intento 9999."
+        },
+        {
+          "label": "Descargar recibo",
+          "description": "Descarga el recibo CSV. Las columnas son source,run,attempt,sha256,line,status,reason_code. El encabezado y los valores son iguales en todos los idiomas de la interfaz."
+        }
+      ]
+    },
+    {
+      "title": "Líneas del recibo",
+      "items": [
+        {
+          "label": "Línea",
+          "description": "Número físico de línea en el archivo de origen. La primera línea de datos es la 2."
+        },
+        {
+          "label": "Estado",
+          "description": "Aceptado corresponde a accepted, un primer resultado guardado. Rechazado corresponde a rejected, una línea con error propio. Retenido corresponde a withheld, una línea sin guardar porque falló otra. Un recibo con alguna línea rechazada carece de resultados guardados."
+        },
+        {
+          "label": "Muestra, Prueba y Control de calidad",
+          "description": "Un recibo aceptado enlaza cada código de barras con la página del resultado y muestra el código de la prueba y la decisión de calidad originales. Las revisiones posteriores aparecen en la página del resultado."
+        },
+        {
+          "label": "Código del motivo y Motivo",
+          "description": "Una línea rechazada muestra un código y su descripción. duplicate indica un código de barras repetido, unavailable una muestra no apta o sin registro pendiente, protocol una discrepancia de prueba o unidad, value una observación no válida, qc un valor distinto de pass o hold, y reason un motivo ausente o inválido. Las líneas aceptadas y retenidas carecen de código de motivo."
+        }
+      ]
+    }
+  ]
+}
