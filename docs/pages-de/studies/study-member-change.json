@@ -1,0 +1,59 @@
+{
+  "title": "Zuweisung aussetzen oder wiederherstellen",
+  "purpose": "Ändern Sie den Zugriff eines Teammitglieds auf die Studie. Konto und Laborrollen bleiben unverändert.",
+  "summary": "Setzen Sie eine Zuweisung aus, wenn ein Teammitglied die Arbeit an der Studie beendet. Stellen Sie sie wieder her, um erneut Zugriff im Rahmen der aktuellen Rolle zu geben.",
+  "tasks": [
+    {
+      "title": "Eine Zuweisung aussetzen",
+      "steps": [
+        "Prüfen Sie den Studiencode und den Benutzernamen.",
+        "Geben Sie unter [[Grund]] eine Erklärung ein und wählen Sie [[Zuweisung aussetzen]]."
+      ]
+    },
+    {
+      "title": "Einem Teammitglied wieder Zugriff geben",
+      "steps": [
+        "Prüfen Sie, ob das Konto aktiv ist und eine passende Laborrolle hat.",
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Zuweisung wiederherstellen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ihre eigene Zuweisung muss eine andere berechtigte Person ändern.",
+    "Die Administration hat über ihre Rolle jederzeit Zugriff auf alle Studien.",
+    "Die Änderung gilt nur für diese Studie. Frühere Aktionen bleiben derselben Person zugeordnet."
+  ],
+  "sections": [
+    {
+      "title": "Zuweisung ändern",
+      "items": [
+        {
+          "label": "Zuweisung aussetzen",
+          "description": "Entzieht den Zugriff über diese Teamzuweisung. Das Teammitglied bleibt mit dem Status Ausgesetzt in der Liste sichtbar."
+        },
+        {
+          "label": "Zuweisung wiederherstellen",
+          "description": "Erfordert ein aktives Laborkonto mit passender Rolle. Konten, die nur der Abrechnung zugeordnet oder ins Portal verschoben wurden, lassen sich hier nicht erneut zuweisen."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Bei geändertem Status",
+          "description": "Wenn sich der Datensatz bei geöffnetem Formular ändert, laden Sie die Seite neu und vergleichen Sie die aktuellen Angaben vor dem erneuten Senden."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
+        "Bestätigen Sie auf Aufforderung Ihre Identität mit Ihrem Passwort und gegebenenfalls mit einem Code aus der Authenticator-App oder einem Wiederherstellungscode. Eine kürzlich in diesem Browser erfolgte Bestätigung kann noch gelten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Sie können eine Zuweisung auch bei gesperrter Studie aussetzen. Die Wiederherstellung setzt eine offene Studie voraus.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Passwörter und Bestätigungscodes bleiben verborgen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

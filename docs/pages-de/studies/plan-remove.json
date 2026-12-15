@@ -1,0 +1,54 @@
+{
+  "title": "Visite entfernen",
+  "purpose": "Entfernen Sie eine ungenutzte geplante Visite aus einem Protokollentwurf.",
+  "summary": "Nur Visiten ohne Probenanforderungen lassen sich entfernen. Frühere veröffentlichte Versionen und die danach geplanten Visiten bleiben erhalten.",
+  "tasks": [
+    {
+      "title": "Die Visite prüfen",
+      "steps": [
+        "Prüfen Sie Studie, Version und Zeitpunkt im Formular.",
+        "Hat die Visite noch Probenanforderungen, kehren Sie zum Entwurf zurück und entfernen Sie zuerst jede dieser Anforderungen."
+      ]
+    },
+    {
+      "title": "Die geplante Visite entfernen",
+      "steps": [
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Visite entfernen]].",
+        "Prüfen Sie vor der Veröffentlichung den restlichen Visitenplan."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Entfernung erscheint im Protokollverlauf.",
+    "Wird die letzte Visite entfernt, ist der Entwurf unvollständig.",
+    "Ändern Sie den Tag oder Namen im Entwurf über [[Visite bearbeiten]], wenn die Probenanforderungen erhalten bleiben sollen."
+  ],
+  "sections": [
+    {
+      "title": "Visite aus dem Entwurf entfernen",
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Visite entfernen",
+          "description": "Entfernt die ausgewählte Visite aus dem Entwurf. Um sie wieder aufzunehmen, legen Sie die Visite und ihre Probenanforderungen erneut an. Veröffentlichte Visitenpläne sind hier unveränderlich."
+        },
+        {
+          "label": "Bei geändertem Entwurf",
+          "description": "Jede Änderung erhöht die Revision des gesamten Entwurfs. Wurde der Entwurf bearbeitet oder veröffentlicht, laden Sie das Protokoll neu und prüfen Sie den aktuellen Stand vor einem erneuten Versuch."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Bei gesperrter Studie lässt sich keine Visite aus dem Entwurf entfernen.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

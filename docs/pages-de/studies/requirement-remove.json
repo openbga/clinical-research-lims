@@ -1,0 +1,54 @@
+{
+  "title": "Probenanforderung entfernen",
+  "purpose": "Entfernen Sie einen erwarteten Behälter aus einer Visite im Entwurf.",
+  "summary": "Prüfen Sie Studie, geplante Visite und Testcode vor dem Entfernen. In diesem Entwurf wird dann ein Behälter weniger erwartet.",
+  "tasks": [
+    {
+      "title": "Die Probenanforderung prüfen",
+      "steps": [
+        "Prüfen Sie Visite, Zeitpunkt und Testcode im Formular.",
+        "Wählen Sie [[Abbrechen]], wenn Sie Probenart, Ergebnisformat, Einheit oder Codeliste ändern wollten."
+      ]
+    },
+    {
+      "title": "Die Anforderung aus dem Entwurf entfernen",
+      "steps": [
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Probenanforderung entfernen]].",
+        "Prüfen Sie die verbleibenden Probenanforderungen auf der Protokollseite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Öffnen Sie zum Korrigieren einer Probenanforderung ihren Testcode im Entwurf.",
+    "War dies die letzte Anforderung, fügen Sie vor der Veröffentlichung eine neue hinzu oder entfernen Sie die jetzt leere Visite.",
+    "Visiten nach einem veröffentlichten Plan bleiben unverändert."
+  ],
+  "sections": [
+    {
+      "title": "Entfernen",
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Probenanforderung entfernen",
+          "description": "Entfernt diese Zeile und erfasst die Änderung im Entwurfsverlauf. Einen Ersatz können Sie separat hinzufügen."
+        },
+        {
+          "label": "Bei geändertem Entwurf",
+          "description": "Jede Änderung erhöht die Revision des gesamten Entwurfs. Wurde der Entwurf bearbeitet oder veröffentlicht, laden Sie das Protokoll neu und prüfen Sie den aktuellen Stand vor einem erneuten Versuch."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Bei gesperrter Studie lässt sich keine Probenanforderung aus dem Entwurf entfernen.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

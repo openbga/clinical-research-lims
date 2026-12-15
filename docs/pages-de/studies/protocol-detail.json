@@ -1,0 +1,95 @@
+{
+  "title": "Protokoll",
+  "purpose": "Prüfen Sie geplante Visiten, Zeitpunkte und erwartete Behälter für eine Protokollversion.",
+  "summary": "Solange die Studie offen ist, können Sie den Entwurf bis zur Veröffentlichung bearbeiten. Aktuelle und frühere Versionen zeigen den verbindlichen Plan der jeweils zugehörigen Visiten.",
+  "tasks": [
+    {
+      "title": "Einen Entwurf vervollständigen",
+      "steps": [
+        "Wählen Sie [[Visite hinzufügen]] und geben Sie den Studientag und das Zeitfenster an.",
+        "Wählen Sie an der Visite für jeden erwarteten Behälter einmal [[Probenanforderung hinzufügen]].",
+        "Prüfen Sie Test und [[Ergebnisformat]] samt Einheit oder zulässigen Codes, bevor Sie [[Protokoll veröffentlichen]] wählen."
+      ]
+    },
+    {
+      "title": "Einen Entwurf korrigieren",
+      "steps": [
+        "Wählen Sie [[Visite bearbeiten]], um Name, Zeitpunkt oder Zeitfenster zu ändern.",
+        "Öffnen Sie den Testcode, um die Anforderung zu bearbeiten. Wählen Sie [[Entfernen]], um sie zu löschen.",
+        "Entfernen Sie zuerst die Probenanforderungen, wenn Sie die ganze Visite entfernen möchten.",
+        "Wählen Sie [[Version bearbeiten]], um die Versionsbezeichnung des Sponsors vor der Veröffentlichung zu korrigieren."
+      ]
+    },
+    {
+      "title": "Eine Protokolländerung planen",
+      "steps": [
+        "Öffnen Sie die aktuelle Version und wählen Sie [[Protokolländerung beginnen]].",
+        "Gibt es bereits einen Entwurf, öffnen Sie ihn auf der Studienseite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bearbeitungsaktionen sehen nur zugewiesene Studienleitung, zugewiesene Laboraufsicht und die Administration.",
+    "Der Hinweis [[Unvollständiger Besuchsplan]] bleibt, bis es mindestens eine Visite gibt und jede Visite mindestens eine Probenanforderung hat.",
+    "Bereits geplante Visiten bleiben bei einer Protokolländerung mit ihrer ursprünglichen Version verknüpft."
+  ],
+  "sections": [
+    {
+      "title": "Visitenplan lesen",
+      "items": [
+        {
+          "label": "Protokoll",
+          "description": "Prüfen Sie Studie, Sponsor und Versionsbezeichnung. Veröffentlichte Versionen zeigen, wer sie wann veröffentlicht hat. Beim Entwurf steht die aktuelle Revision."
+        },
+        {
+          "label": "Geplante Visiten",
+          "description": "Nach Studientag sortiert. Jede Überschrift zeigt die Visite und gegebenenfalls den Zeitpunkt. Die Tage im Voraus und danach erweitern das Zeitfenster um das Zieldatum."
+        },
+        {
+          "label": "Probenanforderungen",
+          "description": "Jede Zeile nennt Testcode und Probenart eines erwarteten Behälters. Probeneingang und Ergebniserfassung sind getrennte Aktionen."
+        },
+        {
+          "label": "Ergebnisformat",
+          "description": "Numerisch zeigt die Berichtseinheit. Qualitativ steht für eine kurze Beobachtung. Kodiert zeigt die zulässigen Ergebniscodes in der Reihenfolge der Auswahl. Die Veröffentlichung legt Format, Einheit und Codeliste für Visiten dieser Version fest."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Zeigt bis zu 20 der jüngsten Ereignisse in zeitlicher Reihenfolge, jeweils mit Aktion, verantwortlicher Person, Zeitpunkt und gegebenenfalls erfasstem Grund. Bei Änderungen an Anforderungen sehen Sie das vorherige und das neue Format samt Einheit oder Codeliste."
+        }
+      ]
+    },
+    {
+      "title": "Aktionen je Version",
+      "items": [
+        {
+          "label": "Entwurf",
+          "description": "Fügen Sie Visiten oder Probenanforderungen hinzu oder bearbeiten Sie sie. Entfernen ist bei einer Visite erst möglich, wenn ihre Anforderungsliste leer ist. Protokoll veröffentlichen erscheint, sobald der Visitenplan vollständig ist."
+        },
+        {
+          "label": "Aktuell",
+          "description": "Die zuletzt veröffentlichte Version gilt für neue Registrierungen. Berechtigte Personen können eine Protokolländerung beginnen, wenn kein Entwurf offen ist."
+        },
+        {
+          "label": "Früher",
+          "description": "Der Plan bleibt für bereits zugehörige Visiten einsehbar. Beginnen Sie Änderungen von der aktuellen Version aus."
+        },
+        {
+          "label": "Gleichzeitige Änderungen",
+          "description": "Jede Änderung erhöht die Revision des gesamten Entwurfs. Wurde der Entwurf bearbeitet oder veröffentlicht, laden Sie das Protokoll neu und prüfen Sie den aktuellen Stand vor einem erneuten Versuch."
+        },
+        {
+          "label": "Version bearbeiten",
+          "description": "Berechtigte Personen können die Bezeichnung des Entwurfs korrigieren und müssen dafür einen Grund angeben. Die Visiten im Entwurf bleiben erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Wer diese Seite öffnen kann",
+      "paragraphs": [
+        "Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement sehen die ihnen zugewiesenen Studien. Die Administration sieht alle Studien. Abrechnung und Portalkonten haben hier keinen Zugriff.",
+        "Bei der Meldung Studie gesperrt bleiben alle Versionen einsehbar. Das Bearbeiten oder Veröffentlichen eines Entwurfs und der Beginn einer Protokolländerung sind gesperrt."
+      ]
+    }
+  ]
+}

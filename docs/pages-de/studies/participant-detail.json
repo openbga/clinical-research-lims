@@ -1,0 +1,56 @@
+{
+  "title": "Teilnehmende Person",
+  "purpose": "Prüfen Sie die Registrierung einer teilnehmenden Person und ihre geplanten Visiten über alle Protokollversionen hinweg.",
+  "summary": "Bezugsdatum und Prüfzentrum gehören zur Registrierung. Jede Visite ist mit der Version verknüpft, die ihre erwarteten Behälter festlegt.",
+  "tasks": [
+    {
+      "title": "Eine Visite prüfen",
+      "steps": [
+        "Suchen Sie die Visite unter [[Visiten]] und prüfen Sie Status und geplantes Datum.",
+        "Wählen Sie den Namen der Visite, um das Zeitfenster und die erwarteten Behälter zu sehen."
+      ]
+    },
+    {
+      "title": "Eine Protokolländerung prüfen",
+      "steps": [
+        "Wählen Sie die Version neben der Visite, um den ursprünglichen Plan zu lesen.",
+        "Erscheint [[Neue Zeitpunkte]], prüfen Sie den aktuellen Plan, bevor Sie [[Visite planen]] wählen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Frühere Visiten bleiben bei einer Protokolländerung unverändert.",
+    "Bei einem inaktiven Prüfzentrum bleiben frühere Datensätze für das Personal verfügbar. Die Planung neuer Visiten und der Portalzugriff sind ausgesetzt.",
+    "Die Anzahl der erwarteten Behälter stammt aus dem Protokoll. Tatsächliche Eingänge stehen im Probenabgleich."
+  ],
+  "sections": [
+    {
+      "title": "Registrierung und Visiten",
+      "items": [
+        {
+          "label": "Registrierung",
+          "description": "Prüfen Sie Studientitel, Tag 1, Prüfzentrum aus dem Verzeichnis und Organisation. Im Kopfbereich stehen Teilnehmendencode und Zentrumscode des Sponsors."
+        },
+        {
+          "label": "Visiten",
+          "description": "Nach geplantem Datum sortiert. Geplant, Versäumt und Abgesagt bezeichnen den Visitenstatus unabhängig vom Probenvorgang. Der Versionslink öffnet genau den Visitenplan, aus dem der Eintrag stammt."
+        },
+        {
+          "label": "Visite planen",
+          "description": "Verfügbar für zugewiesenes Personal mit Planungsrechten und für die Administration, wenn das Prüfzentrum aktiv ist und die aktuell veröffentlichte Version eine neue Visite oder einen neuen Zeitpunkt enthält."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Zeigt bis zu 20 der jüngsten Ereignisse in zeitlicher Reihenfolge. Jeder Eintrag nennt die Aktion, die verantwortliche Person, den Zeitpunkt und gegebenenfalls den erfassten Grund."
+        }
+      ]
+    },
+    {
+      "title": "Wer diese Seite öffnen kann",
+      "paragraphs": [
+        "Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement sehen die ihnen zugewiesenen Studien. Die Administration sieht alle Studien. Abrechnung und Portalkonten haben hier keinen Zugriff.",
+        "Erscheint Studie gesperrt, bleiben Registrierung und frühere Visiten einsehbar. Die Planung ist gesperrt."
+      ]
+    }
+  ]
+}

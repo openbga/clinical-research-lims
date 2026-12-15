@@ -1,0 +1,53 @@
+{
+  "title": "Visite planen",
+  "purpose": "Fügen Sie für eine bereits registrierte Person eine neue Visite oder einen neuen Zeitpunkt aus dem aktuellen Protokoll hinzu.",
+  "summary": "Zur Auswahl stehen nur Kombinationen aus Visitenname und Zeitpunkt, die für diese Person noch nie geplant wurden. Das neue Datum richtet sich nach dem ursprünglichen Tag 1.",
+  "tasks": [
+    {
+      "title": "Die neue Visite wählen",
+      "steps": [
+        "Prüfen Sie Teilnehmendencode und veröffentlichte Protokollversion im Formular.",
+        "Wählen Sie unter [[Visite und Zeitpunkt]] den passenden Eintrag."
+      ]
+    },
+    {
+      "title": "Die neue Visite bestätigen",
+      "steps": [
+        "Wählen Sie [[Visite planen]].",
+        "Prüfen Sie Zieldatum, Zeitfenster und erwartete Behälter auf der Seite der Visite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Jede Kombination aus Name und Zeitpunkt lässt sich pro Person nur einmal einplanen. Das gilt auch für abgesagte Visiten.",
+    "Das Prüfzentrum muss weiterhin in der Studie und im Kundenverzeichnis aktiv sein.",
+    "Frühere Visiten bleiben mit ihrer jeweiligen Protokollversion verknüpft, wenn Sie eine Visite hinzufügen."
+  ],
+  "sections": [
+    {
+      "title": "Planung",
+      "items": [
+        {
+          "label": "Visite und Zeitpunkt",
+          "description": "Pflichtfeld. Die Auswahl stammt aus der aktuell veröffentlichten Version. Die Anwendung vergleicht die Kombination aus Name und Zeitpunkt mit allen Visiten der teilnehmenden Person. Groß- und Kleinschreibung spielt dabei keine Rolle."
+        },
+        {
+          "label": "Visite planen",
+          "description": "Legt eine neue geplante Visite an und verknüpft sie mit dem veröffentlichten Plan. Versand und Probeneingang werden separat erfasst."
+        },
+        {
+          "label": "Bei geänderter Auswahl",
+          "description": "Kehren Sie zur Seite der teilnehmenden Person zurück und prüfen Sie, ob neue Visiten oder eine neue aktuelle Protokollversion vorliegen. Versuchen Sie es anschließend erneut."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung, Laboraufsicht und Personal für Probenannahme und Kundenbetreuung können die Visite planen. Die Administration kann studienübergreifend arbeiten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Bei gesperrter Studie lassen sich keine weiteren Visiten planen."
+      ]
+    }
+  ]
+}
