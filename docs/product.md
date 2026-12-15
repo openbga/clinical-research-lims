@@ -46,8 +46,8 @@ observations and record an attributed receipt with the attempt's line dispositio
 
 A laboratory can opt in to **result masking** by protecting selected published local test
 codes in a study. Authorized managers grant access to named accounts for all protected tests
-in that study. Current study scope and action roles still apply. Staff with ordinary study
-access can see that a test exists and where it stands in the workflow. See the
+in that study. Current study scope and action roles still apply. Staff who already have access
+to **Results** for the study can still see the test and its status. See the
 [result masking workflow](workflows.md#mask-selected-study-results).
 
 A **transfer** freezes the file and its mapping to the sponsor's column names and test

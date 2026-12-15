@@ -27,9 +27,10 @@ Keep identifying information out of codes, notes, uploaded files and query respo
 ## Result masking
 
 Masking protects values and result explanations, including past revisions, from future
-application access without a current grant. Existing access still covers protocol
-definitions, the existence of a test, collection and custody history, and operational
-statuses and counts. Consider what staff could infer from those details when deciding
+application access without a current grant. Staff who already have access to **Results**
+for the study can still see test status. Protocol definitions, test existence, collection
+and custody history, and operational counts remain visible within their usual access
+rules. Consider what staff could infer from those details when deciding
 whether this control suits a study. Keep protected values and explanations out of general
 notes, study or custody identifiers and messages.
 

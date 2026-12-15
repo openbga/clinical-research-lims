@@ -40,7 +40,7 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 - **Added:** Mask selected study results (2026-12-15, Studies)
 
-  Authorized managers can protect selected test results and grant access to named staff. Staff with study access still see test status.
+  Authorized managers can protect selected test results and grant access to named staff. Staff who already have access to Results for the study can still see test status.
 
   <details><summary>Technical notes</summary>
 

@@ -6,7 +6,7 @@ title: Mask selected study results
 area: Studies
 link: study-list
 ---
-Authorized managers can protect selected test results and grant access to named staff. Staff with study access still see test status.
+Authorized managers can protect selected test results and grant access to named staff. Staff who already have access to Results for the study can still see test status.
 
 ## Technical notes
 

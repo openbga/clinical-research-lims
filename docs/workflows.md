@@ -98,26 +98,28 @@ access grants.
    to a designated study manager or laboratory supervisor using a personal account. The
    manager needs current study scope. The capability and the Administrator role give no
    automatic access to protected results.
-2. Open the study and choose **Result masking**. Select **Grant access** for each eligible
-   account that needs to work with protected results or study files. A named grant covers
+2. Open the study and choose **Result masking**. Under **Eligible accounts**, choose
+   **Grant access** beside each account that needs to work with protected results or study
+   files. Give a reason and confirm your identity when prompted. A named grant covers
    every protected test in that study, including historical results and codes protected
    later. A manager who needs access must get approval from another authorized manager.
-3. Choose **Protect test** and select a published local code, such as `MX1`. Protection
-   applies across published versions and historical results, regardless of the code's letter
-   case. It continues for the same code in future versions. Review genuinely different
-   codes when planning an amendment. Protection is permanent for the selected code.
-4. Give a reason and confirm your identity for each protection, grant or revocation. Check
-   the study with an account that has no grant. In **Results**, it can see the test and its
-   status under ordinary study access. **Masked** identifies protected work. Values, review
-   details and result history require a grant. Compare with an account that has a grant
-   and the relevant action role.
+3. Under **Published tests**, find the local code, such as `MX1`, and choose **Protect test**
+   beside it. Review the code and warning, give a reason and submit **Protect test**.
+   Confirm your identity when prompted. Protection is permanent and covers historical
+   results and the same code in past and future protocol versions, regardless of letter
+   case. Review genuinely different codes when planning an amendment.
+4. Use an account that already has access to **Results** for the study and has no named
+   grant. It can still see the test and its status. **Masked** identifies protected work.
+   Values, review details and result history require a grant. Compare with an account
+   that has a grant and the relevant action role.
 
-Use **Revoke access** when a person no longer needs protected results. Suspension from the
-study, account deactivation or loss of any qualifying role held at approval also ends
-the grant. Review access and issue a fresh grant if the person becomes eligible again.
+Use **Revoke access** when a person no longer needs protected results. Give a reason and
+confirm your identity when prompted. Suspension from the study, account deactivation or
+loss of any qualifying role held at approval also ends the grant. Review access and
+issue a fresh grant if the person becomes eligible again.
 A study lock preserves effective grants and allows revocation. Protecting another code or
 issuing a grant requires an open study. Check the [safeguards](safeguards.md#result-masking),
-including existing exports and what study staff can still see, before applying protection.
+including existing exports and what remains visible without a grant, before applying protection.
 
 ## Enter results in the published format
 

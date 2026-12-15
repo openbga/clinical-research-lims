@@ -160,11 +160,12 @@ Suspending the study assignment, deactivating the account or removing a qualifyi
 at approval ends the grant. Restored eligibility requires a fresh grant. A locked study
 allows revocation and preserves grants that are still effective.
 
-Result status remains available within the existing scope. Status-only views record a
-specimen read. Ordinary first-result CSV import checks the actual target of each row and
-refuses the entire file if any resolved row is masked to the importer. INS1 and sponsor
-transfer paths check access at the study level, including history and downloads. New work
-from a preview rechecks the protection and the named grant under the existing locks.
+Staff who already have access to **Results** for the study can still see test status.
+Status-only views record a specimen read. Ordinary first-result CSV import checks the actual
+target of each row and refuses the entire file if any resolved row is masked to the importer.
+INS1 and sponsor transfer paths check access at the study level, including history and
+downloads. New work from a preview rechecks the protection and the named grant under the
+existing locks.
 See [Safeguards](safeguards.md#result-masking).
 
 ## The acting account and the access gate

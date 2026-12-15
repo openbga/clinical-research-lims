@@ -134,9 +134,9 @@ See the [study closeout workflow](workflows.md#close-a-study).
    review and sponsor work before protecting the first code.
 3. Test the [masking workflow](workflows.md#mask-selected-study-results) with synthetic
    records and separate accounts. On the first protected study, verify that an account
-   without a grant can still check status and that protected results, INS1 history and
-   sponsor archives require a grant. For authorized staff, check a known archive against
-   its original digest.
+   with access to **Results** for the study can still check test status without a grant.
+   Verify that protected results, INS1 history and sponsor archives require a grant.
+   For authorized staff, check a known archive against its original digest.
 
 For each sponsor preview left open across the upgrade, go to **Sponsor transfers**,
 select the study and check the latest rows before choosing **Prepare transfer**.
