@@ -1,7 +1,8 @@
 {% extends "layouts/error.html" %}
-{% block title %}Not found · OpenBGA Clinical Research LIMS{% endblock %}
-{% block page_heading %}Page not found{% endblock %}
+{% load i18n %}
+{% block title %}{% translate 'Not found' %} · OpenBGA Clinical Research LIMS{% endblock %}
+{% block page_heading %}{% translate 'Page not found' %}{% endblock %}
 {% block content %}
-<p>The address may be mistyped, or the record is not available to your account.</p>
-<a class="btn btn-primary" href="/">Go to your home page</a>
+<p>{% translate 'The address may be mistyped, or the record is not available to your account.' %}</p>
+<a class="btn btn-primary" href="/">{% translate 'Go to your home page' %}</a>
 {% endblock %}

@@ -1,18 +1,23 @@
 """Route coverage is a release gate; help stays inside each authorized page response."""
 
+import json
 from pathlib import Path
 
 import pytest
+from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.template.loader import render_to_string
 from django.test import RequestFactory
 from django.urls import URLResolver, get_resolver, resolve
+from django.utils.translation import override
 
+from core import page_docs
 from core.page_docs import (
     FRIENDLY_FIELDS,
     document_for_route,
     documentation_for_request,
     read_documents,
+    read_translation,
 )
 
 # Each exclusion is deliberately named: a newly mounted page must acquire help.
@@ -26,6 +31,7 @@ NON_PAGE_ROUTES = {
     "health": "JSON process health probe",
     "ready": "JSON database readiness probe",
     "lookup": "JSON option lookup for remote selects (core/lookups.py)",
+    "set-language": "POST-only interface language preference",
     "preference": "POST-only per-user presentation setting (core/preferences.py)",
     "account-session": "JSON time left in the session, asked before the sign-out warning",
     "account-session-continue": "POST-only Stay signed in from the sign-out warning (JSON)",
@@ -332,3 +338,79 @@ def test_page_without_the_layer_shows_purpose_and_open_reference():
     assert "vr-help-jump" not in html and "vr-help-tasks" not in html
     assert '<details class="vr-help-ref" open data-vr-help-section>' in html
     assert "<dt>Search</dt>" in html
+
+
+def test_every_supplied_translation_preserves_the_source_structure_and_markers():
+    for language, _ in settings.LANGUAGES:
+        if language == "en":
+            continue
+        root = page_docs.CONTENT_ROOT.with_name(f"pages-{language}")
+        for path in sorted(root.rglob("*.json")):
+            source = page_docs.CONTENT_ROOT / path.relative_to(root)
+            assert source.is_file(), path
+            document = json.loads(source.read_text(encoding="utf-8"))
+            translated = read_translation(path, document)
+            for key in ("id", "routes", "match", "sources"):
+                assert translated.get(key) == document.get(key), (path, key)
+
+
+def test_cached_help_follows_language_including_shared_sections_and_fallback(settings):
+    settings.DEBUG = False
+    for language, title, switch in (
+        ("fr", "Page indisponible", "Langue"),
+        ("es", "Página no disponible", "Idioma"),
+        ("de", "Seite nicht verfügbar", "Sprache"),
+        ("en", "Page unavailable", "Language"),
+        ("fr", "Page indisponible", "Langue"),
+    ):
+        with override(language):
+            guide = page_docs.documentation_for_route("synthetic:unknown")
+            assert guide["id"] == "core-unavailable"
+            assert guide["title"] == title
+            assert (
+                sum(
+                    item["label"] == switch
+                    for section in guide["sections"]
+                    for item in section["items"]
+                )
+                == 1
+            )
+            assert not {"sources", "routes", "match"} & guide.keys()
+
+
+def test_missing_or_invalid_translation_falls_back_to_intact_english_page(
+    settings, tmp_path, monkeypatch
+):
+    settings.DEBUG = True
+    root = tmp_path / "pages"
+    root.mkdir()
+    monkeypatch.setattr(page_docs, "CONTENT_ROOT", root)
+    document = friendly_document(match={"kind": "synthetic"})
+    (root / "example.json").write_text(json.dumps(document))
+    translated = tmp_path / "pages-es" / "example.json"
+    translated.parent.mkdir()
+    text = {key: document[key] for key in ("title", "purpose", *FRIENDLY_FIELDS, "sections")}
+    text["title"] = "Organizaciones"
+    with override("es"):
+        assert document_for_route("friendly", document["match"])["title"] == "Organizations"
+        translated.write_text(json.dumps(text))
+        assert document_for_route("friendly", document["match"])["title"] == "Organizaciones"
+        assert document_for_route("friendly", {"kind": "other"}) is None
+        for changes in (
+            {"routes": ["synthetic:other"]},
+            {"match": {"kind": "other"}},
+            {"id": "different"},
+            {"sources": ["unexpected"]},
+            {"sections": []},
+            {"sections": [{"title": "Only a title"}]},
+            {"summary": " "},
+            {"summary": "x" * 241},
+            {"tasks": [{"title": "Task", "steps": ["No chip", "Step"]}, text["tasks"][1]]},
+            {"tasks": [{"title": "Task", "steps": ["[[ ]]", "Step"]}, text["tasks"][1]]},
+        ):
+            translated.write_text(json.dumps(text | changes))
+            with pytest.raises(ImproperlyConfigured):
+                read_translation(translated, document)
+            assert document_for_route("friendly", document["match"])["title"] == "Organizations"
+        translated.write_text("{")
+        assert document_for_route("friendly", document["match"])["title"] == "Organizations"

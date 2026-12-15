@@ -43,16 +43,15 @@
     var dark = choice === "dark" || (choice === "system" && systemDark && systemDark.matches);
     document.documentElement.setAttribute("data-bs-theme", dark ? "dark" : "light");
     document.documentElement.setAttribute("data-vr-theme-choice", choice);
-    var label = choice.charAt(0).toUpperCase() + choice.slice(1);
-    document.querySelectorAll("[data-vr-theme-value]").forEach(function (option) {
-      option.setAttribute("aria-pressed", option.getAttribute("data-vr-theme-value") === choice ? "true" : "false");
-    });
+    // Keep storage keys stable. The menu already names each option in the page's language.
     document.querySelectorAll("[data-vr-theme-button]").forEach(function (button) {
-      button.setAttribute("title", "Theme: " + label);
-    });
-    // The visible label names the current choice (the server cannot know the stored one).
-    document.querySelectorAll("[data-vr-theme-label]").forEach(function (text) {
-      text.textContent = label;
+      var label = button.querySelector("[data-vr-theme-label]");
+      button.closest(".dropdown").querySelectorAll("[data-vr-theme-value]").forEach(function (option) {
+        var selected = option.dataset.vrThemeValue === choice;
+        option.setAttribute("aria-pressed", selected ? "true" : "false");
+        if (selected) { label.textContent = option.textContent.trim(); }
+      });
+      button.setAttribute("title", button.textContent.trim());
     });
   }
 

@@ -10,6 +10,7 @@ from accounts import compromised, enrolment, session_views
 from core import (
     announcement_views,
     lab_profile_views,
+    language,
     lookups,
     preferences,
     reveal_confirmation_views,
@@ -135,6 +136,7 @@ urlpatterns = [
     ),
     path("ready/", views.ready, name="ready"),
     path("lookups/<slug:name>/", lookups.lookup, name="lookup"),
+    path("language/", language.choose, name="set-language"),
     path("preferences/", preferences.preference, name="preference"),
     # allauth's pages that change the person's sign-in factors, at its paths and names, with the
     # audit event and the email notice in the change's transaction (accounts.mfa_views).

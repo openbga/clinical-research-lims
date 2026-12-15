@@ -1,0 +1,136 @@
+{
+  "title": "Commandes de l’espace de travail",
+  "purpose": "Commandes communes aux pages de l’application.",
+  "sections": [
+    {
+      "title": "Utiliser l’aide",
+      "items": [
+        {
+          "label": "Icône d’aide",
+          "description": "Le bouton Aide de la barre supérieure ouvre le guide de la page à droite. Lorsque vous suivez un lien du menu ou ouvrez un formulaire, l’aide présente la nouvelle page ou le formulaire. Fermez le formulaire pour revenir au guide de la page."
+        },
+        {
+          "label": "Ajuster la largeur du volet",
+          "description": "Faites glisser le bord gauche du volet. Lorsque le séparateur a le focus, la flèche gauche élargit le volet et la flèche droite le rétrécit. Maintenez Maj pour aller plus vite. Début et Fin règlent les largeurs minimale et maximale autorisées. Les limites dépendent de la taille de la fenêtre."
+        },
+        {
+          "label": "Fermer l’aide",
+          "description": "Utilisez le bouton de fermeture ou appuyez sur Échap lorsque le volet a le focus. Ce navigateur mémorise pour votre compte la largeur et l’état ouvert ou fermé du volet. Les autres navigateurs et appareils ont leurs propres préférences. Effacer le stockage du navigateur réinitialise ces préférences. Sans stockage, le volet reste utilisable sur la page en cours."
+        },
+        {
+          "label": "Écrans étroits",
+          "description": "En dessous de 992 pixels, le volet s’ouvre par-dessus la page et reçoit le focus clavier. Sélectionnez Fermer l’aide ou appuyez sur Échap pour revenir au bouton Aide. Sur un écran plus large, la page et le volet restent accessibles côte à côte."
+        }
+      ]
+    },
+    {
+      "title": "Navigation et apparence",
+      "items": [
+        {
+          "label": "OpenBGA Clinical Research LIMS / Rechercher un client",
+          "description": "Le logo et le nom du produit renvoient au tableau de bord. Sur le portail, le nom du laboratoire figure à cet emplacement et le lien ouvre la page d’accueil du portail. Pour le personnel, Rechercher un client ouvre Organisations clientes avec le texte saisi dans Rechercher. La recherche porte sur le nom, le code de compte, l’adresse e-mail, le téléphone ou la ville. En dessous de 576 pixels, Rechercher dans la barre inférieure remplit la même fonction. Sur les écrans larges, le nom du laboratoire figure à côté du logo."
+        },
+        {
+          "label": "Menus",
+          "description": "Sélectionnez une destination pour changer de page. Si la page en cours figure dans le menu, elle est indiquée. Un contour matérialise le focus clavier. La barre latérale du personnel affiche les destinations accessibles à vos rôles et masque les sections vides. Les liens vers des enregistrements associés et les liens directs conservent leurs propres contrôles d’accès. Vous pouvez donc consulter une page qui ne figure pas au menu. Dans ce cas, aucune destination n’est indiquée comme active. Le portail propose Accueil et Visites de l’étude. L’accès aux visites nécessite une autorisation en cours pour un centre."
+        },
+        {
+          "label": "Sur un téléphone",
+          "description": "En dessous de 576 pixels, la barre inférieure du personnel contient Menu pour la navigation, Rechercher pour les organisations clientes et l’action principale de la page, par exemple Nouvelle organisation. Le portail possède ses propres liens de navigation. Chaque ligne s’affiche sous forme de fiche avec son nom, puis ses valeurs et leurs libellés. Trier par modifie l’ordre de toutes les lignes comme les en-têtes de colonne sur un écran large. Les filtres, les colonnes et la pagination fonctionnent comme d’habitude."
+        },
+        {
+          "label": "Réduire le menu / Développer le menu",
+          "description": "À partir de 992 pixels, le bouton en haut de la barre latérale du personnel réduit le menu à une rangée verticale d’icônes pour laisser plus de place aux tableaux. Survolez une icône ou placez-y le focus pour lire son libellé. Sélectionnez Développer le menu pour rétablir le menu complet. Le choix est enregistré pour votre compte et prend effet dès la page suivante dans tous les onglets et sur tous les postes, sans toucher les autres utilisateurs. Sur les écrans étroits, Menu ouvre toujours le volet complet."
+        },
+        {
+          "label": "Nouveautés",
+          "description": "Ouvre la liste des changements de l’application pour le personnel connecté. Le nombre indique les changements depuis votre dernière visite. Ouvrir la page remet ce compteur à zéro pour votre compte sur tous les postes. Les comptes du portail ne disposent pas de cette fonction."
+        },
+        {
+          "label": "Langue",
+          "description": "Ouvrez le menu de langue de la barre supérieure à la connexion, dans l’espace de travail ou sur le portail. Choisissez English, Español, Deutsch ou Français. Ce navigateur conserve votre choix pendant un an, même après la déconnexion. Toutes les personnes qui utilisent ce navigateur partagent ce choix. À défaut, le navigateur indique la langue disponible qu’il préfère, avec l’anglais comme langue de secours. Si vous avez saisi des données ou si la page affiche un formulaire déjà envoyé, vos saisies restent sur place et la prochaine page s’ouvre dans la nouvelle langue. Pour annuler le changement en attente, sélectionnez à nouveau la langue précédente. Sans JavaScript, le choix ouvre un nouvel onglet. Terminez d’abord toute configuration obligatoire du second facteur ou tout changement de mot de passe imposé. Les enregistrements, les codes, les en-têtes du promoteur et les formats de saisie des dates et des nombres restent inchangés."
+        },
+        {
+          "label": "Thème",
+          "description": "Le menu Thème propose Clair, Sombre et Système. Système suit la préférence de l’appareil. Le navigateur enregistre le choix."
+        },
+        {
+          "label": "Menu du compte",
+          "description": "Affiche le nom de la personne connectée, puis ses rôles ou son organisation cliente. En l’absence de rôle, il indique Aucun rôle de laboratoire attribué. Changer le mot de passe, Adresses e-mail et Authentification à deux facteurs ouvrent les paramètres correspondants. Sessions ouvertes présente les navigateurs connectés. Historique des connexions répertorie les connexions récentes. Se déconnecter termine la session actuelle. Un compte de démonstration partagé dont le mot de passe est publié sur la page de connexion affiche une note à la place des liens concernant le mot de passe, l’e-mail et le second facteur. L’ouverture de ces pages renvoie au tableau de bord avec un avis."
+        },
+        {
+          "label": "Déconnexion automatique",
+          "description": "Dans les paramètres de sécurité, un administrateur fixe séparément pour le personnel et le portail la durée d’inactivité et la durée maximale d’une session. Ouvrir une page, enregistrer ou choisir Rester connecté compte comme une activité. Lire ou saisir du texte ne compte pas. Deux minutes avant la déconnexion pour inactivité, un compte à rebours s’affiche. Rester connecté prolonge la session et Se déconnecter la termine immédiatement. Cinq minutes avant la durée maximale, un message vous demande d’enregistrer votre travail. Cette limite ne peut pas être prolongée. La page de connexion précise la cause de la déconnexion. Seuls les formulaires qui le signalent dans l’avertissement conservent le texte saisi. Les autres saisies non enregistrées et les fichiers choisis sont perdus. La désactivation d’un compte met immédiatement fin à ses sessions. Un nouveau mot de passe ferme les autres sessions. Les pages demandent au navigateur de ne pas les conserver."
+        },
+        {
+          "label": "Formulaires",
+          "description": "Les champs obligatoires sont indiqués. Les erreurs précisent le champ concerné ou la raison qui empêche l’enregistrement. En cas d’échec, le focus passe au premier champ incorrect ou au résumé des erreurs. Les formulaires de création et de modification s’ouvrent dans une boîte de dialogue sur la page. Fermer ou Annuler laisse la page en place. Un lien direct ouvre la même boîte de dialogue. Le serveur vérifie le formulaire avant de l’enregistrer. Si une autre personne a modifié l’enregistrement entre-temps, vos saisies sont conservées. Rechargez la page et vérifiez les valeurs actuelles avant de réessayer."
+        },
+        {
+          "label": "Pied de page / Code source",
+          "description": "Les pages du personnel, du portail, de connexion et d’erreur affichent le nom du produit, le lien Code source et la licence AGPL-3.0-only. Le lien ouvre sur un site externe le code publié de cette installation, comme l’exige la licence. Il ne modifie aucun enregistrement."
+        }
+      ]
+    },
+    {
+      "title": "Destinations de la barre latérale du personnel",
+      "items": [
+        {
+          "label": "Tous les rôles du personnel",
+          "description": "Le tableau de bord, les organisations clientes et le profil du laboratoire sont accessibles à tous les rôles actifs du personnel. Il s’agit des administrateurs, responsables de laboratoire, réviseurs, responsables d’étude, analystes, gestionnaires de données, équipes de réception et de service client et équipes de facturation. Les organisations et le profil sont en lecture seule sauf si votre rôle autorise leur modification."
+        },
+        {
+          "label": "Responsable de laboratoire, réception et service client",
+          "description": "Ces rôles peuvent ajouter et modifier les organisations clientes, les centres, les contacts, les comptes du portail et leurs droits d’accès. Les autres rôles du personnel peuvent uniquement les consulter. Le responsable de laboratoire peut aussi retirer un fichier joint à un enregistrement."
+        },
+        {
+          "label": "Recherche",
+          "description": "Le personnel affecté à une étude peut consulter ses études, visites et échantillons, y compris les écarts. La facturation ne dispose pas d’un espace de travail pour les études. Les administrateurs ont accès à toutes les études."
+        },
+        {
+          "label": "Études et visites",
+          "description": "Les responsables d’étude et de laboratoire peuvent configurer les études et les calendriers. Le personnel de réception et de service client peut aussi inscrire des participants et ajouter des visites."
+        },
+        {
+          "label": "Résultats",
+          "description": "Les analystes saisissent les résultats. Les réviseurs les libèrent ou les renvoient. Les responsables de laboratoire peuvent exercer les deux fonctions, mais la révision de la saisie exige un autre compte."
+        },
+        {
+          "label": "Transferts au promoteur",
+          "description": "Les gestionnaires de données et les responsables de laboratoire préparent les fichiers du promoteur à partir des révisions libérées et enregistrent les remises et les réponses."
+        },
+        {
+          "label": "Administrateur",
+          "description": "Ce rôle comprend les tâches de tous les autres rôles, ainsi que les paramètres de sécurité, la conservation des enregistrements, les tâches planifiées et les annonces dans la configuration. Il permet aussi de modifier le profil du laboratoire. Les autorisations explicites, y compris celle de consulter les informations des patients, nécessitent une attribution distincte."
+        },
+        {
+          "label": "Comptes et rôles",
+          "description": "Ouvre la console d’administration. Il faut un compte actif du personnel possédant les statuts de membre du personnel et de superutilisateur dans la console. Le rôle Administrateur seul ne donne pas accès à la gestion des comptes."
+        }
+      ]
+    },
+    {
+      "title": "Tableaux proposant ces commandes",
+      "items": [
+        {
+          "label": "Recherche et filtres",
+          "description": "Appliquer limite l’ensemble des résultats de la requête sur le serveur. L’aide de chaque page décrit les champs recherchés. Enlevez une étiquette pour supprimer le filtre correspondant. Tout effacer réinitialise les filtres."
+        },
+        {
+          "label": "Tri et pages",
+          "description": "Les en-têtes comportant un lien changent le tri sur le serveur. Le nombre affiché correspond aux résultats filtrés. Choisissez Lignes par page, puis Afficher pour appliquer la taille et revenir à la page 1 en conservant les filtres. Votre compte conserve le tri et la taille des pages de chaque liste dans tous les onglets et sur tous les postes jusqu’à votre prochain choix. Tout effacer supprime uniquement les filtres. Un compte peut conserver jusqu’à 300 paramètres de liste et dispositions de colonnes."
+        },
+        {
+          "label": "Colonnes",
+          "description": "Affichez, masquez ou déplacez les colonnes ou rétablissez la disposition initiale. Les colonnes toujours visibles sont verrouillées. Les préférences sont enregistrées pour votre compte et s’appliquent dès la page suivante dans tous les onglets. Elles ne modifient ni les autorisations ni les enregistrements."
+        }
+      ]
+    },
+    {
+      "title": "Taille de l’envoi",
+      "paragraphs": [
+        "Chaque déploiement limite la taille totale du formulaire envoyé, fichiers et champs compris. La valeur par défaut est de 12 Mio. Si la taille déclarée dépasse cette limite, l’envoi est refusé avant le traitement du formulaire. Réduisez la taille des fichiers ou des données, puis réessayez. Il faudra peut-être saisir à nouveau les valeurs non enregistrées."
+      ]
+    }
+  ]
+}

@@ -1769,9 +1769,9 @@ html:hover::-webkit-scrollbar-thumb,
   border-radius: var(--vr-radius-lg);
 }
 
-/* Phones: the bar keeps its controls whole, so it shows the mark alone rather than a cut-off name.
+/* When navigation moves to the drawer, leave space for the lookup and language controls.
    The name stays in the link for assistive technology and the navigation drawer shows it in full. */
-@media (max-width: 575.98px) {
+@media (max-width: 991.98px) {
   .vr-topbar .vr-wordmark {
     position: absolute;
     width: 1px;

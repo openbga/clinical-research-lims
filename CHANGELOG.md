@@ -76,3 +76,15 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 - **Added:** Track the sponsor file through acceptance (2026-12-14, Sponsor transfers)
 
   Set the sponsor's CSV headings and test codes. Preview released results and prepare a fixed copy of the file. After delivery through the agreed channel, record the handoff reference and the sponsor's reply. Check for delivered results that differ from the current release. A supervisor can document a verified earlier handoff if a change blocked the file before staff recorded it. Trace a reissue to the file and revision it replaces.
+
+### Medium impact
+
+- **Added:** Choose the interface language (2026-12-15)
+
+  Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site portal. Your browser remembers the choice for a year. Study codes, sponsor headings, date entry, decimal notation and the laboratory time zone stay the same.
+
+  <details><summary>Technical notes</summary>
+
+  Translations ship with the application. English is the fallback. Contributors need GNU gettext to rebuild changed catalogs.
+
+  </details>

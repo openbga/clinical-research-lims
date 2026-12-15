@@ -51,6 +51,10 @@
           "description": "Opens the list of changes to the application, shown to every signed-in staff account. A number counts changes since your last visit. Opening the page clears that count for your account on every workstation. Client portal accounts do not have it."
         },
         {
+          "label": "Language",
+          "description": "Open the language menu in the top bar at sign-in, in the workspace or in the site portal. Choose English, Español, Deutsch or Français. The browser remembers the choice for a year, including after sign-out, and everyone using this browser shares it. Otherwise the browser’s preferred supported language applies, with English as the fallback. If you have entered data or the page shows a submitted form, your entries stay here and the next page uses the new language. To undo a pending choice, select the previous language again. Without scripts the choice opens a new tab. Finish any required second-factor setup or password change before switching. The choice does not translate records, codes or sponsor headings or change how dates and numbers are entered."
+        },
+        {
           "label": "Theme",
           "description": "The Theme menu offers Light, Dark and System. System follows the device preference. The chosen appearance is saved in this browser."
         },
@@ -159,6 +163,13 @@
     "core/form_surfaces.py",
     "static/js/sidebar.js",
     "core/preferences.py",
-    "attachments/services.py"
+    "attachments/services.py",
+    "templates/includes/language_switch.html",
+    "templates/layouts/entrance.html",
+    "static/js/language.js",
+    "core/language.py",
+    "config/settings.py",
+    "accounts/enrolment.py",
+    "accounts/compromised.py"
   ]
 }

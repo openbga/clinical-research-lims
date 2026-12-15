@@ -65,6 +65,7 @@ NON_PAGE_ROUTES = {
     "lab-certificate-remove",
     "health",
     "lookup",
+    "set-language",
     "preference",
     "account-session",
     "account-session-continue",

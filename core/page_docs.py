@@ -3,6 +3,8 @@
 Content is plain text in docs/pages/*.json (including subdirectories), never user
 input or an independently accessible record endpoint. A match narrows a shared route
 by its named URL arguments, such as a correction section or configuration kind.
+A translation under docs/pages-<language>/ supplies text only, never page identity,
+routing or evidence. Incomplete translations fall back to the whole English page.
 """
 
 import json
@@ -12,6 +14,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.translation import get_language
 
 CONTENT_ROOT = Path(__file__).resolve().parent.parent / "docs" / "pages"
 
@@ -84,12 +87,56 @@ def check_friendly(path, document):
         _check_text(path, f"good_to_know item {index}", tip, TIP_MAX)
 
 
-def read_documents():
+def _check_translation(where, source, translated):
+    """Preserve every field, section, item, step and label chip in its original place."""
+    if isinstance(source, dict):
+        if not isinstance(translated, dict) or source.keys() != translated.keys():
+            raise ImproperlyConfigured(f"{where}: translated fields differ from the source")
+        for key, value in source.items():
+            _check_translation(f"{where}.{key}", value, translated[key])
+    elif isinstance(source, list):
+        if not isinstance(translated, list) or len(source) != len(translated):
+            raise ImproperlyConfigured(f"{where}: translated list length differs from the source")
+        for index, value in enumerate(source):
+            _check_translation(f"{where}[{index}]", value, translated[index])
+    elif not isinstance(translated, str) or not translated.strip():
+        raise ImproperlyConfigured(f"{where}: expected translated text")
+    else:
+        labels = LABEL.findall(translated)
+        if (
+            label_problem(translated)
+            or len(labels) != len(LABEL.findall(source))
+            or not all(label.strip() for label in labels)
+        ):
+            raise ImproperlyConfigured(f"{where}: preserve each [[label]]")
+
+
+def read_translation(path, document):
+    """Validate an overlay against the original JSON, before adding section defaults."""
+    translated = json.loads(path.read_text(encoding="utf-8"))
+    fields = ("title", "purpose", *FRIENDLY_FIELDS, "sections")
+    source = {key: document[key] for key in fields if key in document}
+    _check_translation(path, source, translated)
+    check_friendly(path, translated)
+    return document | translated
+
+
+def read_documents(language="en"):
+    translations = None
+    if language != "en" and language in dict(settings.LANGUAGES):
+        translations = CONTENT_ROOT.with_name(f"pages-{language}")
     documents = []
     ids = set()
     mappings = set()
     for path in sorted(CONTENT_ROOT.rglob("*.json")):
-        document = json.loads(path.read_text())
+        document = json.loads(path.read_text(encoding="utf-8"))
+        if translations:
+            try:
+                document = read_translation(translations / path.relative_to(CONTENT_ROOT), document)
+            except FileNotFoundError, ValueError, ImproperlyConfigured:
+                # A missing or outdated translation cannot take down the authorized page.
+                # Release tests validate every supplied translation without this fallback.
+                pass
         for key in ("id", "title", "purpose"):
             if not isinstance(document.get(key), str) or not document[key].strip():
                 raise ImproperlyConfigured(f"{path}: missing documentation {key}")
@@ -130,14 +177,15 @@ def read_documents():
     return tuple(documents)
 
 
-@lru_cache(maxsize=1)
-def _cached_documents():
-    return read_documents()
+@lru_cache
+def _cached_documents(language):
+    return read_documents(language)
 
 
 def documents():
     # Authors see JSON edits on refresh; production reads the release's files once.
-    return read_documents() if settings.DEBUG else _cached_documents()
+    language = get_language()
+    return read_documents(language) if settings.DEBUG else _cached_documents(language)
 
 
 def document_for_route(route, kwargs=None):

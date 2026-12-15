@@ -36,6 +36,11 @@ jobs:
           version: "0.13.13"
       - run: uv sync --locked
       - run: uv run ruff check . && uv run ruff format --check .
+      - name: Check compiled translation catalogs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext
+          uv run python tools/catalogs.py --check
       - run: uv run python manage.py check
       - run: uv run python manage.py makemigrations --check --dry-run
       - name: CHANGELOG.md matches changelog.d/

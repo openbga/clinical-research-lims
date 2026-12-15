@@ -85,7 +85,9 @@ def test_staff_and_portal_pages_run_under_the_policy_without_violations(page, de
 
 def test_csrf_failure_page_has_no_inline_policy_violation(page, demo):
     page.goto("/accounts/login/")
-    page.locator('[name="csrfmiddlewaretoken"]').evaluate("element => element.remove()")
+    page.locator('form.vr-form [name="csrfmiddlewaretoken"]').evaluate(
+        "element => element.remove()"
+    )
     with page.expect_response(
         lambda response: response.request.method == "POST" and "/accounts/login/" in response.url
     ) as refused:

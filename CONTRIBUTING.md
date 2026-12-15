@@ -24,6 +24,38 @@ or a new dependency with maintainers.
   both light and dark themes. Update affected help under `docs/pages/`.
 - Add a release note for changes visible to users, deployers or integrators.
 
+### Interface translations
+
+The checkout and Docker image include compiled translations. Install GNU gettext only when
+updating or checking catalogs. English is the fallback. Translate interface text with Django
+`gettext` or `gettext_lazy` in Python, and `{% load i18n %}`, `{% translate %}` and
+`{% blocktranslate %}` in templates. Use named placeholders and plural forms for counts.
+Leave stored values, identifiers, date and decimal input formats, and sponsor file contents
+unchanged.
+
+The shared catalog is `locale/<language>/LC_MESSAGES/django.po`. Each application can keep its
+own under `<app>/locale/`. Django combines them, so use the same translation for a shared
+message or `pgettext` with a context when meanings differ. For example, to extract the messages
+in the clients application, run the first command, then review the Spanish, German and French
+entries, including their headers, and rebuild them with the second command.
+
+```sh
+(cd clients && mkdir -p locale && uv run django-admin makemessages -l es -l de -l fr --ignore=tests --ignore=migrations)
+uv run python tools/catalogs.py clients
+uv run python tools/catalogs.py --check
+```
+
+Use `.` in place of `clients` to build only the shared catalog or omit it to build all catalogs.
+Include the edited `.po` files and the resulting `.mo` files together. The release check verifies
+their messages and formats.
+
+Translate operator help from `docs/pages/<app>/<page>.json` into `docs/pages-es/`, `docs/pages-de/`
+and `docs/pages-fr/` at the same relative path. Omit `id`, `routes`, `match` and `sources` from
+translations. The English file owns this metadata. Preserve the remaining keys, list lengths
+and each `[[label]]` marker, using the exact translated label. Check with
+`uv run pytest tests/test_page_docs.py`. A missing or incomplete translation falls back to the
+English guide.
+
 ### Release notes
 
 Add a file named `changelog.d/YYYY-MM-DD-short-description.md`. Its front matter has four
