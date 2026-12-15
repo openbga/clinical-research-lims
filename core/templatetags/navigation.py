@@ -56,6 +56,7 @@ STAFF_NAV = (
         "journal-text",
         (
             "study-detail",
+            "study-closeout",
             "study-create",
             "study-site-add",
             "study-site-change",

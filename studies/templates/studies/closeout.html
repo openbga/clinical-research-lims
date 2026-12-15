@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section="Studies" section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if sheet.locked %}{% status label="Locked" tone="hold" %}{% elif sheet.ready %}{% status label="Ready to lock" tone="success" %}{% else %}{% status label="Work remaining" tone="warning" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ study.code }}</li>
+  <li>{{ study.sponsor }}</li>
+  <li>{{ sheet.released }} current release{{ sheet.released|pluralize }}</li>
+{% endpage_meta %}{% endblock %}
+{% block content %}
+{% if unsaved %}
+  {% notice tone="warning" label="Decision not saved" blocking=True %}
+    The study or confirmation changed. Your submitted text is shown below for reference.
+    <dl class="vr-facts">
+      {% if unsaved.approval_reference %}{% fact label="Approval reference" class="vr-verbatim" wide=True value=unsaved.approval_reference %}{% endif %}
+      {% fact label="Reason" class="vr-verbatim" wide=True value=unsaved.reason %}
+    </dl>
+    <a href="{% url 'study-closeout' study.pk %}">Review current checklist</a> before making a new decision.
+  {% endnotice %}
+{% endif %}
+{% if sheet.locked %}
+  {% notice tone="hold" label="Study locked" %}Staff and site records are read-only. Authorized users can still read records and download archives. Managers can suspend study access.{% endnotice %}
+{% elif not sheet.ready %}
+  {% notice tone="warning" label="Before locking" blocking=True %}Resolve every outstanding check. Follow a link to review work or contact the team named in the checklist.{% endnotice %}
+{% endif %}
+{% if sheet.draft_id %}
+  {% notice tone="info" label="Unused draft" %}The <a href="{% url 'protocol-detail' sheet.draft_id %}">protocol draft</a> stays unpublished and read-only while locked. It does not prevent closeout.{% endnotice %}
+{% endif %}
+{% record_layout %}
+  {% fill lead %}
+  {% panel title="Closeout checklist" table=True heading_id="checklist-heading" %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" aria-labelledby="checklist-heading">
+        <thead><tr><th scope="col">Check</th><th scope="col" class="text-end">Outstanding</th><th scope="col">Follow-up</th></tr></thead>
+        <tbody>
+          {% for check in checks %}
+          <tr>
+            <th scope="row" class="vr-wrap">{% if check.count and check.url %}<a class="vr-row-link" href="{{ check.url }}">{{ check.title }}</a>{% else %}{{ check.title }}{% endif %}</th>
+            <td class="text-end">{% if check.count %}{% status label=check.count tone="warning" plain=True %}{% else %}0{% endif %}</td>
+            <td class="vr-wrap">{% if check.count %}{{ check.follow_up }}{% else %}Clear{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% fill footer %}Checks can overlap. Count each visit once, each eligible specimen by its latest revision and each file by its own response.{% endfill %}
+  {% endpanel %}
+  {% endfill %}
+  {% fill aside %}
+    {% panel title="Laboratory decision" %}
+      <p class="vr-break-anywhere">{{ study.title }}</p>
+      {% if sheet.locked %}
+        <p>An assigned supervisor or an administrator can reopen the study for an approved correction. Review all checks and lock it again when the correction is complete.</p>
+      {% elif sheet.ready %}
+        <p>Locking stops changes to laboratory and site records for this study. Only an assigned supervisor or an administrator can reopen it for an approved correction.</p>
+      {% else %}
+        <p>The study stays open until an assigned study manager, supervisor or administrator confirms the lock.</p>
+      {% endif %}
+      {% if form %}
+        {% if sheet.locked %}
+          {% form_page form=form action=request.path local=True submit_label="Reopen study" note=study.code %}{% endform_page %}
+        {% else %}
+          {% form_page form=form action=request.path local=True submit_label="Lock study" note=study.code %}{% endform_page %}
+        {% endif %}
+      {% endif %}
+    {% endpanel %}
+  {% endfill %}
+  {% history_panel events=history class="vr-break-anywhere" empty_title="No closeout decisions yet" %}
+    {% for event in history %}
+      {% if event.locked %}
+        {% history_item title="Study locked" at=event.recorded_at actor=event.actor reason=event.reason extra="studies/_closeout_summary.html" %}
+      {% else %}
+        {% history_item title="Study reopened" at=event.recorded_at actor=event.actor reason=event.reason extra="studies/_closeout_summary.html" %}
+      {% endif %}
+    {% endfor %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=study.code %}{% endblock %}

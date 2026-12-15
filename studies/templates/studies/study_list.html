@@ -21,7 +21,7 @@
         <tr>
           <th scope="row"><a class="vr-row-link" href="{% url 'study-detail' study.pk %}{% if list_query %}?list={{ list_query|urlencode:'' }}{% endif %}">{{ study.code }}</a></th>
           <td>{{ study.current|default:"Unpublished" }}</td>
-          <td>{% if study.draft %}{% status label="Draft" tone="progress" plain=True %}{% else %}None{% endif %}</td>
+          <td>{% if study.locked %}{% status label="Locked" tone="hold" plain=True %}{% elif study.draft %}{% status label="Draft" tone="progress" plain=True %}{% else %}None{% endif %}</td>
           <td>{{ study.title }}</td>
           <td>{{ study.sponsor }}</td>
         </tr>

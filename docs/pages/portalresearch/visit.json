@@ -48,7 +48,7 @@
         },
         {
           "label": "Visit status",
-          "description": "Awaiting dispatch means no declaration yet. Manifest recorded means one exists. Reply needed takes priority when a question awaits the site. Check the open queries takes you to Laboratory queries. A Missed or Cancelled visit shows its schedule without dispatch actions or required containers. Contact the laboratory to correct its status."
+          "description": "Awaiting dispatch means no declaration yet. Manifest recorded means one exists. Reply needed takes priority when a question awaits the site. Check the open queries takes you to Laboratory queries. A Missed or Cancelled visit shows its schedule without dispatch actions or required containers. Contact the laboratory to correct its status. When Study locked appears, you can still read the visit and any manifest or replies with your current site access. Contact the laboratory if a correction is needed."
         },
         {
           "label": "Site",
@@ -157,6 +157,7 @@
     "specimens/selectors.py",
     "specimens/services.py",
     "portalresearch/templates/portalresearch/_timing.html",
-    "studies/scheduling.py"
+    "studies/scheduling.py",
+    "studies/locking.py"
   ]
 }

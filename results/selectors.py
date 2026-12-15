@@ -6,10 +6,11 @@ from django.db.models.functions import Coalesce
 
 from accounts.roles import require_role
 from specimens.selectors import eligible_specimens
+from studies.locking import with_lock_state
 from studies.permissions import staff_studies
 
 from .models import Decision, Quality, Result
-from .permissions import EXPORT_ROLES, READ_ROLES
+from .permissions import ENTRY_ROLES, EXPORT_ROLES, READ_ROLES
 
 
 class State(models.TextChoices):
@@ -33,9 +34,21 @@ def _specimens(user):
     return eligible_specimens().filter(visit__participant__study__in=staff_studies(user))
 
 
+def entry_studies(user):
+    require_role(user, *ENTRY_ROLES)
+    return with_lock_state(staff_studies(user)).filter(locked=False)
+
+
 def result_worklist(user):
     """One row per eligible specimen, including specimens with no result yet."""
     require_role(user, *READ_ROLES)
+    return with_result_state(_specimens(user)).select_related(
+        "requirement", "visit__participant__study", "visit__plan"
+    )
+
+
+def with_result_state(specimens):
+    """Value-free status for a caller's already scoped, eligible specimens."""
     latest = (
         Result.objects.filter(specimen_id=OuterRef("pk"))
         .annotate(
@@ -48,10 +61,8 @@ def result_worklist(user):
         )
         .order_by("-revision")
     )
-    return (
-        _specimens(user)
-        .select_related("requirement", "visit__participant__study", "visit__plan")
-        .annotate(result_state=Coalesce(Subquery(latest.values("state")[:1]), Value(State.NEW)))
+    return specimens.annotate(
+        result_state=Coalesce(Subquery(latest.values("state")[:1]), Value(State.NEW))
     )
 
 
@@ -65,15 +76,20 @@ def released_results(user, study=None):
     specimens = _specimens(user)
     if study is not None:
         specimens = specimens.filter(visit__participant__study=study)
+    return _current_releases(specimens).select_related("review")
+
+
+def current_release_ids(specimens):
+    """Only identifiers for comparison with sponsor decisions, never observations."""
+    return _current_releases(specimens).values("pk")
+
+
+def _current_releases(specimens):
     newer = Result.objects.filter(
         specimen_id=OuterRef("specimen_id"), revision__gt=OuterRef("revision")
     )
-    return (
-        Result.objects.filter(
-            specimen__in=specimens,
-            qc=Quality.PASS,
-            review__decision=Decision.RELEASE,
-        )
-        .exclude(Exists(newer))
-        .select_related("review")
-    )
+    return Result.objects.filter(
+        specimen__in=specimens,
+        qc=Quality.PASS,
+        review__decision=Decision.RELEASE,
+    ).exclude(Exists(newer))

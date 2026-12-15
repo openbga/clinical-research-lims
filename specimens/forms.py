@@ -4,6 +4,7 @@ from django.utils import timezone
 from accounts.models import User
 from core.forms import SearchFilter, StyledForm
 from core.lookups import staff_label
+from studies.forms import StudyScopeFilter
 
 from .models import ASSIGNMENT_REASONS, Discrepancy, Specimen, validate_barcode
 from .selectors import receiving_team
@@ -19,7 +20,7 @@ class SpecimenFilter(SearchFilter):
     )
 
 
-class DiscrepancyFilter(SearchFilter):
+class DiscrepancyFilter(StudyScopeFilter):
     state = forms.ChoiceField(
         required=False,
         choices=[

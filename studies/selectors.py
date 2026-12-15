@@ -8,6 +8,28 @@ from specimens.models import Shipment, Specimen
 from .models import Requirement, Visit
 
 
+def visits_to_reconcile(visits):
+    """A resolved absence needs no receipt. An open query has its own closeout check."""
+    # Start from the schedule. A manifest alone (or a matching extra or child container)
+    # cannot stand in for an expected line.
+    manifest_line = Specimen.objects.filter(
+        visit_id=OuterRef(OuterRef("pk")),
+        requirement_id=OuterRef("pk"),
+        parent__isnull=True,
+    )
+    missing = Requirement.objects.filter(plan_id=OuterRef("plan_id")).exclude(Exists(manifest_line))
+    # An additional arrival can also be on hold, even without an open discrepancy.
+    pending = Specimen.objects.filter(
+        visit_id=OuterRef("pk"),
+        parent__isnull=True,
+        status__in=(Specimen.Status.DECLARED, Specimen.Status.HELD, Specimen.Status.TIMING),
+    )
+    return visits.filter(
+        Q(shipment__isnull=True) | Exists(missing) | Exists(pending),
+        status=Visit.Status.SCHEDULED,
+    )
+
+
 def visit_queue(studies):
     # Count requirements separately, avoiding a product of requirements and received lines.
     # A planned container can have multiple queries. Count its requirement once even then.

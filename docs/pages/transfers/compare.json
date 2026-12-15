@@ -72,7 +72,7 @@
       "items": [
         {
           "label": "Compare acknowledgement",
-          "description": "Check the reply against the saved rows of this delivery. A malformed file saves nothing. A valid file records the checksum, account, time, counts and findings. Missing, unknown, duplicate and rejected releases go to Acknowledgements to review."
+          "description": "Check the reply against the saved rows of this delivery. A malformed file saves nothing. A valid file records the checksum, account, time, counts and findings. Missing, unknown, duplicate and rejected releases go to Acknowledgements to review. A study lock prevents further comparisons. Earlier comparisons remain available on the transfer."
         },
         {
           "label": "Cancel",
@@ -93,6 +93,7 @@
     "transfers/tests/test_acknowledgements.py",
     "transfers/templates/transfers/form.html",
     "templates/includes/form_page.html",
-    "templates/includes/grouped_fields.html"
+    "templates/includes/grouped_fields.html",
+    "studies/locking.py"
   ]
 }

@@ -11,10 +11,12 @@
   {% endpage_meta %}
 {% endblock %}
 {% block page_actions %}
-  {% if comparison.outstanding %}<a class="btn btn-primary" href="{% url 'transfer-review' batch.pk comparison.pk %}">Review acknowledgement</a>{% endif %}
+  {% if not locked and comparison.outstanding %}<a class="btn btn-primary" href="{% url 'transfer-review' batch.pk comparison.pk %}">Review acknowledgement</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% if comparison.outstanding %}
+{% if locked %}
+  {% include "studies/_locked.html" only %}
+{% elif comparison.outstanding %}
   {% notice tone="warning" label="Follow up with the sponsor" %}
     Match the checksum to your original acknowledgement. Check all findings before recording a review. A new comparison keeps this one open.
   {% endnotice %}

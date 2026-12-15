@@ -9,6 +9,7 @@
 {% endpage_meta %}{% endblock %}
 {% block page_intro %}<p class="vr-page-intro">Check the <a href="{{ visit_url }}">visit</a> for receipt updates and questions about this declaration.</p>{% endblock %}
 {% block content %}
+{% if locked %}{% notice tone="hold" label="Study locked" %}This manifest remains available for reference. Contact the laboratory if a correction is needed.{% endnotice %}{% endif %}
 {% record_layout %}
   {% fill lead %}
   {% panel title="Dispatch details" %}

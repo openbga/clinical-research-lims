@@ -1,5 +1,7 @@
 """Study-scoped receiving worklists, manifest reconciliation and laboratory decisions."""
 
+from functools import partial
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
@@ -17,6 +19,8 @@ from core.lists import list_response, return_list_params
 from core.lookups import staff_label
 from core.models import AccessKind, AuditEvent
 from results.permissions import READ_ROLES as RESULT_ROLES
+from studies.locked_forms import locked_form
+from studies.locking import StudyLocked, is_locked
 from studies.models import Visit
 from studies.permissions import staff_studies
 
@@ -101,13 +105,13 @@ def discrepancy_list(request):
         ),
         columns=QUERY_FIELDS,
         default_sort="-opened",
-        form_class=forms.DiscrepancyFilter,
+        form_class=partial(forms.DiscrepancyFilter, studies=staff_studies(actor)),
         search_fields=("specimen__barcode", "specimen__visit__participant__study__code"),
-        filter_fields={"kind": "kind"},
+        filter_fields={"kind": "kind", "study": "specimen__visit__participant__study"},
         refine=filter_state,
         template="specimens/discrepancies.html",
         title="Discrepancies",
-        inline=("state",),
+        inline=("state", "study"),
         more=("kind",),
         placeholder="Barcode or study code",
     )
@@ -128,6 +132,7 @@ def _visit(actor, pk):
 def reconcile(request, pk):
     actor = reading_account(request)
     visit = _visit(actor, pk)
+    locked = is_locked(visit.participant.study_id)
     access.note(request, AccessKind.RECORD, target=visit)
     lines = list(
         visit.specimens.filter(parent__isnull=True)
@@ -136,22 +141,31 @@ def reconcile(request, pk):
     )
     planned = {line.requirement_id: line for line in lines if line.requirement_id}
     required = [(req, planned.get(req.pk)) for req in visit.requirements()]
+    shipment = getattr(visit, "shipment", None)
     return render(
         request,
         "specimens/reconcile.html",
         {
             "page_title": "Reconcile visit",
             "visit": visit,
-            "shipment": getattr(visit, "shipment", None),
+            "shipment": shipment,
+            "incomplete_manifest": shipment is not None
+            and any(line is None for _, line in required),
             "required": required,
             "additional": [line for line in lines if not line.requirement_id],
             "sent": sum(bool(line.barcode) for line in planned.values()),
             "pending": any(line.status == "declared" for line in planned.values()),
+            "held": any(
+                line.status in (Specimen.Status.HELD, Specimen.Status.TIMING) for line in lines
+            ),
             "received": sum(bool(line.received_at) for line in planned.values()),
             "open_queries": Discrepancy.objects.filter(
                 specimen__visit=visit, resolved_at__isnull=True
             ).count(),
-            "can_receive": can_receive(actor) and visit.status == Visit.Status.SCHEDULED,
+            "locked": locked,
+            "can_receive": not locked
+            and can_receive(actor)
+            and visit.status == Visit.Status.SCHEDULED,
         },
     )
 
@@ -192,6 +206,7 @@ def detail(request, pk):
     actor = reading_account(request)
     require_role(actor, *READ_ROLES)
     specimen = get_object_or_404(staff_specimens(actor).select_related(*SPECIMEN_RELATED), pk=pk)
+    locked = is_locked(specimen.visit.participant.study_id)
     access.note(request, AccessKind.RECORD, target=specimen)
     access.note(request, AccessKind.HISTORY, target=specimen)
     issues = list(
@@ -225,7 +240,8 @@ def detail(request, pk):
             "aliquots": aliquots,
             "toc": toc if len(toc) >= 4 else [],
             "history": _history(specimen, issues),
-            "can_receive": can_receive(actor),
+            "locked": locked,
+            "can_receive": not locked and can_receive(actor),
             "can_arrive": specimen.status == Specimen.Status.DECLARED
             or (specimen.status == Specimen.Status.MISSING and has_missing),
             "can_view_result": specimen.status == Specimen.Status.ACCEPTED
@@ -317,6 +333,9 @@ def action(request, pk):
                 kwargs["timing_decision"] = services.needs_timing_decision(issue, specimen)
             back = reverse("specimen-detail", args=[specimen.pk])
             record = specimen.identifier
+        form = form_class(data, **kwargs)
+        if is_locked(visit.participant.study_id):
+            return locked_form(request, form, back, target=issue or specimen or visit)
         access.note(request, AccessKind.RECORD, target=issue or specimen or visit)
         if not _available(name, visit, specimen, issue):
             messages.warning(request, "Check the current status before continuing.")
@@ -327,10 +346,11 @@ def action(request, pk):
                 kind=Discrepancy.Kind.WINDOW, resolved_at__isnull=True
             ).exists()
         )
-        form = form_class(data, **kwargs)
     if data is not None and form.is_valid():
         try:
             saved = service(actor=actor, **target, **form.cleaned_data)
+        except StudyLocked:
+            return locked_form(request, form, back)
         except ValidationError as exc:
             if hasattr(exc, "message_dict"):
                 for key, errors in exc.message_dict.items():

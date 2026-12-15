@@ -1,0 +1,2 @@
+{% if event.approval_reference %}<div>Approval reference · {{ event.approval_reference }}</div>{% endif %}
+<div>{{ event.checklist.released }} current release{{ event.checklist.released|pluralize }}{% if event.checklist.unused_draft %} · Unused draft{% endif %}</div>

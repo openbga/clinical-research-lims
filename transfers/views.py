@@ -17,6 +17,8 @@ from core import access
 from core.concurrency import one_reading, reading_account
 from core.lists import list_response
 from core.models import AccessKind
+from studies.locked_forms import locked_form
+from studies.locking import LOCKED, StudyLocked, is_locked, with_lock_state
 
 from . import services
 from .forms import (
@@ -93,7 +95,7 @@ def _mapping(spec):
 def study_detail(request, pk):
     with one_reading():
         actor = reading_account(request)
-        study = get_object_or_404(transfer_studies(actor), pk=pk)
+        study = get_object_or_404(with_lock_state(transfer_studies(actor)), pk=pk)
         spec = current_spec(study)
         batches = (
             delivery_history(actor, study)
@@ -108,10 +110,15 @@ def study_detail(request, pk):
         reviews_only = request.GET.get("review") == "yes"
         changes_only = not reviews_only and request.GET.get("changed") == "yes"
         visible = to_review if reviews_only else changed if changes_only else batches
+        pending = request.GET.get("pending")
+        pending_label = ""
+        if not (reviews_only or changes_only) and pending in (State.PREPARED, State.SENT):
+            visible = batches.filter(state=pending)
+            pending_label = State(pending).label
         page = Paginator(visible, 20).get_page(request.GET.get("page"))
         plan = None
         warning = ""
-        if spec and not prepared:
+        if not study.locked and spec and not prepared:
             try:
                 plan = preview(actor, study)
             except ValidationError as error:
@@ -136,6 +143,7 @@ def study_detail(request, pk):
                 "latest_changed": latest_changed,
                 "changes_only": changes_only,
                 "reviews_only": reviews_only,
+                "pending_label": pending_label,
                 "has_reviews": to_review.exists(),
                 "batches": page,
                 "plan": plan,
@@ -191,18 +199,23 @@ def specification(request, pk):
         study = get_object_or_404(transfer_studies(actor), pk=pk)
         current = current_spec(study)
         codes = published_codes(study)
+        form = SpecificationForm(
+            request.POST if request.method == "POST" else None, current=current, codes=codes
+        )
+        back = reverse("transfer-study", args=[pk])
+        if is_locked(study.pk):
+            return locked_form(request, form, back, target=current)
         outstanding = batches_for(study).filter(state=State.PREPARED).exists()
     if not codes or outstanding:
         messages.warning(
             request, services.OUTSTANDING if codes else "Publish a protocol with tests first."
         )
         return redirect("transfer-study", pk=pk)
-    form = SpecificationForm(
-        request.POST if request.method == "POST" else None, current=current, codes=codes
-    )
     if form.is_valid():
         try:
             services.save_specification(actor=request.user, study_id=pk, **form.values())
+        except StudyLocked:
+            return locked_form(request, form, back, target=current)
         except ValidationError as exc:
             form.add_error(None, exc)
         else:
@@ -279,6 +292,7 @@ def detail(request, pk):
             "transfers/detail.html",
             {
                 "page_title": str(batch),
+                "locked": is_locked(batch.specification.study_id),
                 "batch": batch,
                 "study": batch.specification.study,
                 "rows": rows,
@@ -344,6 +358,10 @@ def transition(request, pk, step):
         if prior:
             require_role(actor, PRIOR_DELIVERY_ROLE)
         batch = _transfer(actor, pk)
+        form = form_class(request.POST if request.method == "POST" else None)
+        back = reverse("transfer-detail", args=[pk])
+        if is_locked(batch.specification.study_id):
+            return locked_form(request, form, back, target=batch)
         available = batch.state == required
         if available and fixed == State.SENT:
             available = stale(actor, batch) == prior
@@ -351,7 +369,6 @@ def transition(request, pk, step):
         messages.warning(request, "Check the latest transfer state before continuing.")
         return redirect("transfer-detail", pk=pk)
     study = batch.specification.study
-    form = form_class(request.POST if request.method == "POST" else None)
     if form.is_valid():
         try:
             target = {"actor": actor, "study_id": study.pk, "transfer_id": pk}
@@ -364,6 +381,8 @@ def transition(request, pk, step):
                     reference=form.cleaned_data.get("reference", ""),
                     reason=form.cleaned_data.get("reason", ""),
                 )
+        except StudyLocked:
+            return locked_form(request, form, back, target=batch)
         except ValidationError as exc:
             form.add_error(None, exc)
         else:
@@ -389,6 +408,9 @@ def compare(request, pk):
     with one_reading():
         actor = reading_account(request)
         batch = _transfer(actor, pk)
+        if is_locked(batch.specification.study_id):
+            messages.warning(request, LOCKED)
+            return redirect("transfer-detail", pk=pk)
     if not batch.delivered:
         messages.warning(request, "Only a delivered transfer can have an acknowledgement.")
         return redirect("transfer-detail", pk=pk)
@@ -456,6 +478,7 @@ def acknowledgement(request, pk, ack_pk):
             "transfers/acknowledgement.html",
             {
                 "page_title": str(comparison),
+                "locked": is_locked(batch.specification.study_id),
                 "study": batch.specification.study,
                 "batch": batch,
                 "comparison": comparison,
@@ -473,10 +496,13 @@ def review(request, pk, ack_pk):
         actor = reading_account(request)
         batch = _transfer(actor, pk)
         comparison = _comparison(batch, ack_pk)
+        form = AcknowledgementReviewForm(request.POST if request.method == "POST" else None)
+        back = reverse("transfer-acknowledgement", args=[pk, ack_pk])
+        if is_locked(batch.specification.study_id):
+            return locked_form(request, form, back, target=comparison)
     if not comparison.outstanding:
         messages.warning(request, "This acknowledgement has no outstanding findings.")
         return redirect("transfer-acknowledgement", pk=pk, ack_pk=ack_pk)
-    form = AcknowledgementReviewForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
         try:
             services.review_acknowledgement(
@@ -486,6 +512,8 @@ def review(request, pk, ack_pk):
                 acknowledgement_id=ack_pk,
                 reason=form.cleaned_data["reason"],
             )
+        except StudyLocked:
+            return locked_form(request, form, back, target=comparison)
         except ValidationError as exc:
             form.add_error(None, exc)
         else:

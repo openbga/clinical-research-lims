@@ -29,6 +29,7 @@
   {% endif %}
 {% endblock %}
 {% block content %}
+  {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
   {% if open_issues %}
     {% for issue in open_issues %}
       {% notice tone="warning" label=issue.get_kind_display %}<span class="vr-break-anywhere">{{ issue.finding }}</span> <a href="#issue-{{ issue.pk }}">Review discrepancy</a>{% endnotice %}

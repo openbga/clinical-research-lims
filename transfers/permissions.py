@@ -5,7 +5,8 @@ from django.core.exceptions import PermissionDenied
 from accounts.acting import hold_actor
 from accounts.roles import require_role
 from results.permissions import EXPORT_ROLES
-from studies.permissions import lock_study, staff_studies
+from studies.locking import require_open
+from studies.permissions import lock_study, lock_study_scope, staff_studies
 
 PRIOR_DELIVERY_ROLE = "supervisor"
 
@@ -15,9 +16,14 @@ def transfer_studies(user):
     return staff_studies(user)
 
 
-def hold_study(actor, study_id):
+def hold_study(actor, study_id, *, comparing=False):
     """The study serializes publication, amendment, receipt and transfer decisions."""
     actor = hold_actor(actor)
     if actor is None:
         raise PermissionDenied
+    if comparing:
+        # A repeated file returns the earlier comparison without updating the study.
+        study = lock_study_scope(actor, study_id, *EXPORT_ROLES)
+        require_open(study.pk)
+        return actor, study
     return actor, lock_study(actor, study_id, *EXPORT_ROLES)

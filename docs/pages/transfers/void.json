@@ -46,12 +46,15 @@
         },
         {
           "label": "Void transfer",
-          "description": "Records the reason, account and time. The file is permanently closed to download and handoff. History and saved rows remain. The specification can be revised and eligible releases can enter the next preview."
+          "description": "Records the reason, account and time. The file is permanently closed to download and handoff. History and saved rows remain. The specification can be revised and eligible releases can enter the next preview. Voiding a file requires an open study."
         },
         {
           "label": "Cancel",
           "description": "Return to the transfer without voiding it."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -68,6 +71,9 @@
     "transfers/templates/transfers/form.html",
     "templates/includes/grouped_fields.html",
     "templates/includes/form_page.html",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

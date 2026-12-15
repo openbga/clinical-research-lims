@@ -6,7 +6,7 @@
 {% endblock %}
 {% block page_meta %}
   {% page_meta %}
-    <li>{% if visit.status != "scheduled" %}{% status label=visit.get_status_display tone="neutral" %}{% elif not shipment %}{% status label="Awaiting dispatch" tone="neutral" %}{% elif open_queries %}{% status label="Open discrepancies" tone="warning" %}{% elif pending %}{% status label="Awaiting receipt" tone="progress" %}{% else %}{% status label="Reconciled" tone="success" %}{% endif %}</li>
+    <li>{% if visit.status != "scheduled" %}{% status label=visit.get_status_display tone="neutral" %}{% elif not shipment %}{% status label="Awaiting dispatch" tone="neutral" %}{% elif incomplete_manifest %}{% status label="Incomplete manifest" tone="warning" %}{% elif open_queries %}{% status label="Open discrepancies" tone="warning" %}{% elif held %}{% status label="On hold" tone="hold" %}{% elif pending %}{% status label="Awaiting receipt" tone="progress" %}{% else %}{% status label="Reconciled" tone="success" %}{% endif %}</li>
     <li class="vr-break-anywhere">{{ visit.participant.study.code }}</li>
     <li class="vr-break-anywhere">{{ visit.participant.code }}</li>
     <li class="vr-break-anywhere">{{ visit.label }}</li>
@@ -20,6 +20,9 @@
   {% endif %}
 {% endblock %}
 {% block content %}
+  {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
+  {% if incomplete_manifest %}{% notice tone="warning" label="Check the original manifest" %}An expected container has no manifest line. Report this visit to a supervisor. Recording an extra arrival cannot replace that line.{% endnotice %}{% endif %}
+  {% if held and not open_queries %}{% notice tone="warning" label="Check the hold" %}A container remains on hold without an open discrepancy. Report this visit to a supervisor.{% endnotice %}{% endif %}
   {% if open_queries %}{% notice tone="warning" label="Follow up" %}{{ open_queries }} open discrepanc{{ open_queries|pluralize:"y,ies" }}. Select the affected line to review the question and site reply.{% endnotice %}{% endif %}
   {% record_layout %}
     {% fill lead %}

@@ -63,12 +63,15 @@
         },
         {
           "label": "Record response",
-          "description": "Saves the decision with the account and time in History. If someone has already recorded a response, check the latest transfer state. The original file is preserved."
+          "description": "Saves the decision with the account and time in History. If someone has already recorded a response, check the latest transfer state. The original file is preserved. Recording a response requires an open study."
         },
         {
           "label": "Cancel",
           "description": "Return to the transfer without saving a response."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -86,6 +89,9 @@
     "templates/includes/grouped_fields.html",
     "templates/includes/form_page.html",
     "transfers/acknowledgements.py",
-    "transfers/tests/test_acknowledgements.py"
+    "transfers/tests/test_acknowledgements.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

@@ -17,6 +17,7 @@ from accounts.acting import hold_actor, hold_actors
 from accounts.roles import has_role
 from clients.models import Client, ClientSite
 from core.audit import record_event
+from studies.locking import begin_change
 from studies.models import Study, Visit
 from studies.permissions import lock_study, portal_visits
 
@@ -99,6 +100,7 @@ def _visit(actor, visit_id, *roles, allow_portal=False):
         ClientSite.objects.select_for_update().get(pk=site.pk)
         if not portal_visits(actor).filter(pk=visit_id).exists():
             raise PermissionDenied
+        begin_change(study_id)
     if visit.status != Visit.Status.SCHEDULED:
         raise ValidationError("This visit is no longer scheduled. Reload the visit.")
     return visit

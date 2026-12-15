@@ -112,7 +112,7 @@
         },
         {
           "label": "Download archive CSV",
-          "description": "Retrieve the saved copy of a handed-off file for comparison. Downloads are logged and leave the state unchanged."
+          "description": "Retrieve the saved copy of a handed-off file for comparison. Downloads are logged and leave the state unchanged. When Study locked appears you can still download eligible archives and read the transfer and comparison history. You cannot add handoffs, responses or comparisons."
         },
         {
           "label": "Historical results",
@@ -248,6 +248,7 @@
     "transfers/templates/transfers/_delivery_time.html",
     "transfers/templates/transfers/_acknowledgement_status.html",
     "transfers/acknowledgements.py",
-    "transfers/tests/test_acknowledgements.py"
+    "transfers/tests/test_acknowledgements.py",
+    "studies/locking.py"
   ]
 }

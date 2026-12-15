@@ -8,13 +8,14 @@
   {% if latest %}<li>Revision {{ latest.revision }}</li>{% endif %}
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
-  {% if can_enter and entry_label %}
+  {% if not locked and can_enter and entry_label %}
     <a class="btn btn-primary" href="{% url 'result-entry' specimen.pk %}">{{ entry_label }}</a>
-  {% elif can_review and specimen.result_state == "review" and not is_entrant %}
+  {% elif not locked and can_review and specimen.result_state == "review" and not is_entrant %}
     <a class="btn btn-primary" href="{% url 'result-review' specimen.pk %}">Review result</a>
   {% endif %}
 {% endblock %}
 {% block content %}
+{% if locked %}{% include "studies/_locked.html" only %}{% endif %}
 {% if specimen.result_state == "returned" %}
   {% notice tone="warning" label="Returned for correction" %}{{ latest.review.reason }}{% endnotice %}
 {% elif specimen.result_state == "hold" %}

@@ -31,6 +31,8 @@
     {
       "title": "Independent review",
       "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
+        "Decisions require an open study. Earlier decisions remain available in the result history during a study lock.",
         "Review is available to reviewers and laboratory supervisors assigned to this study, and to administrators across studies. Anyone who entered a revision of this specimen’s result is excluded. Only the latest QC-passed entry without a decision is eligible.",
         "The barcode, test code, study, protocol version, visit and specimen type identify the record. Check the revision, QC disposition, entrant and any entry reason. For an amendment, Previous release shows the most recent earlier release and its revision number."
       ],
@@ -42,5 +44,5 @@
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py"]
+  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py"]
 }

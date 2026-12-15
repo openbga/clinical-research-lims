@@ -16,6 +16,7 @@ from accounts.acting import hold_actor
 from accounts.roles import require_role
 from core.audit import record_event
 from specimens.selectors import eligible_specimens
+from studies.locking import require_open
 from studies.models import ResultFormat, Visit
 from studies.permissions import lock_study, staff_studies
 from studies.validators import validate_export_text
@@ -205,6 +206,7 @@ def preview_import(*, actor, study_id, content, as_results=False):
     require_role(actor, *ENTRY_ROLES)
     if not staff_studies(actor).filter(pk=study_id).exists():
         raise PermissionDenied
+    require_open(study_id)
     rows = csv_entry.read_rows(content)
     entries, targets = _first_entries(study_id, rows)
     # Display exactly what will be stored, including precision and a single sign for zero.

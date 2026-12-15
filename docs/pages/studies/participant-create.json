@@ -61,7 +61,9 @@
       "title": "Access and saving",
       "paragraphs": [
         "Assigned study managers, laboratory supervisors and accessioning and client services staff can make this change. Administrators can work across studies.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "Register participants only while the study is open.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -75,6 +77,9 @@
     "studies/scheduling.py",
     "studies/services.py",
     "studies/tests/test_scheduling.py",
-    "studies/tests/test_views.py"
+    "studies/tests/test_views.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

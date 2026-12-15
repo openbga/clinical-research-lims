@@ -61,7 +61,8 @@
       "title": "Access and table controls",
       "paragraphs": [
         "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here.",
-        "Select a column heading to change the sort order. The first column stays visible. Change the other columns using the table controls. Page sizes are 25, 50 and 100. A saved sort or page size can replace the default."
+        "Select a column heading to change the sort order. The first column stays visible. Change the other columns using the table controls. Page sizes are 25, 50 and 100. A saved sort or page size can replace the default.",
+        "When Study locked appears, existing registrations are still available. You cannot add a participant until the study is reopened."
       ]
     }
   ],
@@ -75,6 +76,7 @@
     "core/lists.py",
     "core/grids.py",
     "studies/scheduling.py",
-    "studies/tests/test_views.py"
+    "studies/tests/test_views.py",
+    "studies/locking.py"
   ]
 }

@@ -32,7 +32,8 @@
   "good_to_know": [
     "The same item can have a timing question and a separate receipt question.",
     "[[Needs assignment]] includes open questions without an owner or with an owner who can no longer take the work.",
-    "Closing a suitability or unexpected-arrival question rejects the container."
+    "Closing a suitability or unexpected-arrival question rejects the container.",
+    "Select a single [[Study]] and choose [[All unresolved]] to check both unanswered questions and site replies before closeout."
   ],
   "sections": [
     {
@@ -52,7 +53,7 @@
         },
         {
           "label": "Study",
-          "description": "The study code links this item to the correct schedule."
+          "description": "The study code links this item to the correct schedule. Use the Study filter to select one study within your access. Combine it with State to check the open questions for that study."
         },
         {
           "label": "Assigned to",
@@ -95,6 +96,7 @@
     "specimens/templates/specimens/discrepancies.html",
     "core/grids.py",
     "core/lists.py",
-    "templates/includes/grid_toolbar.html"
+    "templates/includes/grid_toolbar.html",
+    "studies/forms.py"
   ]
 }

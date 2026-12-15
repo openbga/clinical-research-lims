@@ -12,7 +12,7 @@
 {% endpage_meta %}
 {% endblock %}
 {% block page_actions %}
-  {% if batch.state == "prepared" %}
+  {% if batch.state == "prepared" and not locked %}
     <a class="btn btn-outline-danger" href="{% url 'transfer-void' batch.pk %}">Void transfer</a>
     {% if can_record_prior %}
       <a class="btn btn-outline-secondary" href="{% url 'transfer-prior-delivery' batch.pk %}">Record prior delivery</a>
@@ -22,11 +22,14 @@
     {% endif %}
   {% elif batch.state != "void" %}
     <a class="btn btn-outline-secondary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}Download archive CSV</a>
-    <a class="btn btn-outline-secondary" href="{% url 'transfer-compare' batch.pk %}">Compare acknowledgement</a>
-    {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">Record response</a>{% endif %}
+    {% if not locked %}
+      <a class="btn btn-outline-secondary" href="{% url 'transfer-compare' batch.pk %}">Compare acknowledgement</a>
+      {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">Record response</a>{% endif %}
+    {% endif %}
   {% endif %}
 {% endblock %}
 {% block content %}
+{% if locked %}{% include "studies/_locked.html" only %}{% endif %}
 {% if blocked %}{% notice tone="warning" label="Do not send" blocking=True %}{{ warning }}{% endnotice %}{% endif %}
 {% if has_reviews %}
   {% notice tone="warning" label="Acknowledgements to review" %}
@@ -36,7 +39,7 @@
 {% endif %}
 {% if historical %}
   {% notice tone="warning" label="Historical results" %}
-    One or more rows in this archive differ from the current release or have no eligible release. Check <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a> for current releases before preparing another file.
+    One or more rows in this archive differ from the current release or have no eligible release. {% if locked %}Review the <a href="{% url 'transfer-study' study.pk %}">transfer archive</a> for later deliveries.{% else %}Check <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a> for current releases before preparing another file.{% endif %}
   {% endnotice %}
 {% endif %}
 {% page_toc items=toc %}
@@ -49,7 +52,9 @@
         {% fact label="Prepared by" value=batch.prepared_by.get_username %}
         {% fact label="SHA-256 checksum" wide=True %}<span class="text-break">{{ batch.checksum }}</span>{% endfact %}
       </dl>
-      {% if batch.state == "prepared" and not blocked %}
+      {% if locked %}
+        <p>This file’s original status and history stay on record.</p>
+      {% elif batch.state == "prepared" and not blocked %}
         <p>Deliver this file to {{ study.sponsor }} through your agreed channel. Record the handoff here immediately after delivery. Downloading does not send it.</p>
       {% elif batch.state == "sent" %}
         <p>Record the sponsor’s response for the whole file. The archive copy contains exactly the rows prepared at the time.</p>
@@ -73,7 +78,9 @@
   {% if batch.delivered %}
     {% panel title="Acknowledgements" heading_id="acknowledgements-heading" count=comparisons.paginator.count table=True %}
       {% fill actions %}{% if reviews_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-detail' batch.pk %}#acknowledgements-heading">Show all comparisons</a>{% endif %}{% endfill %}
-      {% if reviews_only and not has_reviews %}
+      {% if locked and not comparisons %}
+        {% empty_state kind="empty" title="No matching comparisons" body="The sponsor’s final batch response is recorded in History." %}
+      {% elif reviews_only and not has_reviews %}
         {% empty_state kind="empty" title="No acknowledgements to review" body="Show all comparisons to check the history." %}
       {% else %}
         {% list_results items=comparisons paginate=False empty_title="No acknowledgements compared" empty_body="Compare a sponsor CSV to check each release. Record the final response separately." %}

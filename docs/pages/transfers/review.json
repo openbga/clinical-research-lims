@@ -42,7 +42,7 @@
         },
         {
           "label": "Review acknowledgement",
-          "description": "Records your account, the time and your reason. Clears this comparison only. If someone else already recorded the review, check the saved history. Other comparisons and the delivered file stay unchanged."
+          "description": "Records your account, the time and your reason. Clears this comparison only. If someone else already recorded the review, check the saved history. Other comparisons and the delivered file stay unchanged. The study must still be open when you record a review."
         },
         {
           "label": "Cancel",
@@ -50,7 +50,8 @@
         }
       ],
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -66,6 +67,9 @@
     "transfers/tests/test_acknowledgements.py",
     "transfers/templates/transfers/form.html",
     "templates/includes/form_page.html",
-    "templates/includes/grouped_fields.html"
+    "templates/includes/grouped_fields.html",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

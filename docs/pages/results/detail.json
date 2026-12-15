@@ -56,6 +56,7 @@
     {
       "title": "Who can act",
       "paragraphs": [
+        "When Study locked appears, you can review the results and their history. New revisions and review decisions are unavailable.",
         "Analysts, reviewers and laboratory supervisors may read results in their assigned studies. Administrators may read all studies. Access to observations and their history is recorded. Unassigned staff and portal users cannot open the result.",
         "Analysts and laboratory supervisors can record the first result, update a held entry, correct a return or amend a release. A submitted result awaits review before another entry can be made.",
         "Reviewers and laboratory supervisors can decide on a passed observation if another person entered every revision. Administrators may perform both roles, subject to the same independence rule. Only actions available to you in the current state appear.",
@@ -63,5 +64,5 @@
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py", "studies/models.py", "results/tests/test_result_formats.py", "results/templatetags/result_ui.py", "e2e/test_result_formats.py"]
+  "sources": ["studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py", "studies/models.py", "results/tests/test_result_formats.py", "results/templatetags/result_ui.py", "e2e/test_result_formats.py"]
 }

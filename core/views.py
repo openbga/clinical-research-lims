@@ -15,6 +15,7 @@ from clients.models import Client
 from clients.permissions import MANAGE_ROLES as CLIENT_ROLES
 from results.selectors import result_worklist
 from specimens.selectors import staff_discrepancies, staff_specimens
+from studies.locking import with_lock_state
 from studies.models import Protocol, Visit
 from studies.permissions import MANAGERS, staff_studies
 from transfers.selectors import QUEUES as TRANSFER_QUEUES
@@ -72,7 +73,7 @@ def _research_queues(user, roles, studies):
     if roles.intersection(MANAGERS):
         yield _queue(
             "Protocol drafts",
-            studies.filter(has_draft=True).count(),
+            studies.filter(has_draft=True, locked=False).count(),
             "study-list",
             {"draft": "yes"},
             area="records",
@@ -257,7 +258,7 @@ def _dashboard(request):
     if request.user.client_id:
         return redirect("portal:home")
     require_staff(request.user)
-    studies = staff_studies(request.user).annotate(
+    studies = with_lock_state(staff_studies(request.user)).annotate(
         has_draft=Exists(
             Protocol.objects.filter(study_id=OuterRef("pk"), published_at__isnull=True)
         )

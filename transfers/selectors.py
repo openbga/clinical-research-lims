@@ -7,6 +7,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import Exists, OuterRef, Subquery
 
 from results.selectors import released_results
+from studies.locking import with_lock_state
 from studies.models import Requirement
 
 from .layout import FIELDS, checksum, csv_bytes
@@ -18,7 +19,7 @@ QUEUES = {
     "ready": {"has_results": True, "awaiting_handoff": False, "mapping_version__isnull": False},
     "prepared": {"awaiting_handoff": True},
     "sent": {"awaiting_response": True},
-    "setup": {"mapping_version__isnull": True},
+    "setup": {"mapping_version__isnull": True, "locked": False},
     "changed": {"changed_since_delivery": True},
     "acknowledgements": {"acknowledgements_to_review": True},
 }
@@ -45,7 +46,7 @@ def study_queue(user):
         specimen__visit__participant__study_id=OuterRef("pk")
     )
     changed = _changed_rows(user).filter(transfer__specification__study_id=OuterRef("pk"))
-    return transfer_studies(user).annotate(
+    return with_lock_state(transfer_studies(user)).annotate(
         has_results=Exists(pending),
         changed_since_delivery=Exists(changed),
         mapping_version=Subquery(specs.values("version")[:1]),
@@ -199,8 +200,16 @@ def preview(user, study):
     after taking the study lock. Any change to the visible rows, mapping version
     or latest batch invalidates a pending confirmation, even after a void.
     """
-    if not transfer_studies(user).filter(pk=study.pk).exists():
+    locked = (
+        with_lock_state(transfer_studies(user))
+        .filter(pk=study.pk)
+        .values_list("locked", flat=True)
+        .first()
+    )
+    if locked is None:
         raise PermissionDenied
+    if locked:
+        return None
     spec = current_spec(study)
     batches = batches_for(study)
     if not spec or batches.filter(state=State.PREPARED).exists():

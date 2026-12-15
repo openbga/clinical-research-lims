@@ -1,8 +1,9 @@
 from django import forms
 from django.core.validators import FileExtensionValidator
 
-from core.forms import SearchFilter, StyledForm
+from core.forms import StyledForm
 from core.lookups import RemoteSelect
+from studies.forms import StudyScopeFilter
 from studies.models import ResultFormat, Study
 
 from . import csv_entry
@@ -10,7 +11,7 @@ from .models import MAX_QUALITATIVE, Decision, Quality
 from .selectors import State
 
 
-class WorklistFilter(SearchFilter):
+class WorklistFilter(StudyScopeFilter):
     state = forms.ChoiceField(
         label="Status", choices=[("", "All statuses"), *State.choices], required=False
     )
@@ -88,8 +89,8 @@ class ImportForm(StyledForm, forms.Form):
     study = forms.ModelChoiceField(
         queryset=Study.objects.none(),
         empty_label="Choose a study",
-        widget=RemoteSelect("staff-studies"),
-        help_text="Every specimen in the file must belong to this study.",
+        widget=RemoteSelect("result-entry-studies"),
+        help_text="Choose an open study. Every specimen in the file must belong to it.",
     )
     file = forms.FileField(
         label="CSV file",

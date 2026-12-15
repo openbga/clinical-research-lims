@@ -143,12 +143,15 @@
         },
         {
           "label": "Save specification",
-          "description": "Saves a new version for future files. Change a heading or test code, or confirm new fields. If another version or new tests appeared while the form was open, reload it and compare the current values."
+          "description": "Saves a new version for future files. Change a heading or test code, or confirm new fields. If another version or new tests appeared while the form was open, reload it and compare the current values. You cannot add or revise a specification while the study is locked."
         },
         {
           "label": "Cancel",
           "description": "Return to the study without saving."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -169,6 +172,9 @@
     "studies/validators.py",
     "studies/models.py",
     "specimens/models.py",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

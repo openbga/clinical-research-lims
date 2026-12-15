@@ -31,16 +31,28 @@ class StudyFilter(SearchFilter):
         required=False,
         choices=(("", "All studies"), ("yes", "With a draft"), ("no", "Without a draft")),
     )
+    status = forms.ChoiceField(
+        label="Study status",
+        required=False,
+        choices=(("", "All statuses"), ("open", "Open"), ("locked", "Locked")),
+    )
 
 
-class VisitFilter(SearchFilter):
-    date_ranges = ("date",)
+class StudyScopeFilter(SearchFilter):
     study = forms.ModelChoiceField(
         queryset=Study.objects.none(),
         required=False,
         empty_label="All studies",
         widget=RemoteSelect("staff-studies"),
     )
+
+    def __init__(self, *args, studies, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["study"].queryset = studies
+
+
+class VisitFilter(StudyScopeFilter):
+    date_ranges = ("date",)
     status = forms.ChoiceField(
         required=False,
         choices=[("", "All statuses"), *Visit.Status.choices],
@@ -59,14 +71,36 @@ class VisitFilter(SearchFilter):
             ("", "All visits"),
             ("open", "Open discrepancies"),
             ("incomplete", "Incomplete receipt"),
+            ("reconcile", "Needs reconciliation"),
         ),
     )
     date_from = forms.DateField(required=False, label="From", widget=DATE)
     date_to = forms.DateField(required=False, label="Through", widget=DATE)
 
-    def __init__(self, *args, studies, **kwargs):
+
+class CloseoutForm(StyledForm, forms.Form):
+    intent = forms.ChoiceField(
+        choices=(("lock", "Lock study"), ("reopen", "Reopen study")), widget=forms.HiddenInput
+    )
+    token = forms.CharField(max_length=64, widget=forms.HiddenInput)
+    approval_reference = forms.CharField(
+        label="Approval reference",
+        max_length=120,
+        widget=forms.TextInput(attrs={"autocomplete": "off"}),
+        help_text="Reference the approval for this correction. Leave out identifying details.",
+    )
+    reason = reason_field()
+
+    def __init__(self, *args, reopening, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["study"].queryset = studies
+        if not reopening:
+            del self.fields["approval_reference"]
+        self.fields["reason"].widget.attrs["autocomplete"] = "off"
+        self.fields["reason"].help_text = (
+            "Explain the correction needed."
+            if reopening
+            else "Explain why the study can be locked."
+        ) + " Leave out participant details, results and treatment assignments."
 
 
 class StudyForm(StyledForm, forms.ModelForm):

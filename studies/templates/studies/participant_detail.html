@@ -12,7 +12,9 @@
   {% if can_add %}<a class="btn btn-primary" href="{% url 'visit-create' participant.pk %}">{% icon name="plus-lg" %}Schedule visit</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% if not active %}
+{% if locked %}
+  {% include "studies/_locked.html" only %}
+{% elif not active %}
   {% notice tone="warning" label="Site inactive" %}Scheduling and portal access are paused. Earlier records remain available to the laboratory.{% endnotice %}
 {% elif can_add %}
   {% notice tone="info" label="New time points" %}Version {{ current.label }} has additional visit options. Review them before scheduling.{% endnotice %}

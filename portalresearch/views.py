@@ -20,6 +20,8 @@ from core.models import AccessKind
 from specimens.forms import AnswerForm, DispatchForm
 from specimens.selectors import portal_discrepancies, portal_specimens
 from specimens.services import answer_query, dispatch
+from studies.locked_forms import locked_form
+from studies.locking import StudyLocked, is_locked
 from studies.models import Visit
 
 from .forms import VisitFilter
@@ -73,6 +75,7 @@ def _visit_context(visit):
         "visit": visit,
         "participant": participant,
         "study": participant.study,
+        "locked": is_locked(participant.study_id),
         "site_code": participant.study.study_sites.get(
             site_id=participant.site_id, is_active=True
         ).code,
@@ -147,6 +150,10 @@ def record_dispatch(request, pk):
     with one_reading():
         user = reading_account(request)
         visit = get_object_or_404(visits_for(user), pk=pk)
+        form = DispatchForm(request.POST if request.method == "POST" else None, visit=visit)
+        back = reverse("portal-visit", args=[pk])
+        if is_locked(visit.participant.study_id):
+            return locked_form(request, form, back, target=visit)
         if visit.status != Visit.Status.SCHEDULED:
             messages.info(request, "This visit is no longer scheduled for dispatch.")
             return redirect("portal-visit", pk=pk)
@@ -154,11 +161,12 @@ def record_dispatch(request, pk):
             messages.info(request, "A manifest is already on file for this visit.")
             return redirect("portal-manifest", pk=pk)
         context = _visit_context(visit)
-        form = DispatchForm(request.POST if request.method == "POST" else None, visit=visit)
 
     if form.is_bound and form.is_valid():
         try:
             dispatch(actor=user, visit_id=visit.pk, **form.cleaned_data)
+        except StudyLocked:
+            return locked_form(request, form, back, target=visit)
         except ValidationError as exc:
             _add_errors(form, exc)
         else:
@@ -185,15 +193,20 @@ def answer(request, pk):
             pk=pk,
         )
         visit = get_object_or_404(visits_for(user), pk=query.specimen.visit_id)
+        form = AnswerForm(request.POST if request.method == "POST" else None)
+        back = reverse("portal-visit", args=[visit.pk])
+        if is_locked(visit.participant.study_id):
+            return locked_form(request, form, back, target=query)
         if query.answered_at or query.resolved_at:
             messages.info(request, "This query no longer needs a reply.")
             return redirect("portal-visit", pk=visit.pk)
         context = _visit_context(visit)
 
-    form = AnswerForm(request.POST if request.method == "POST" else None)
     if form.is_bound and form.is_valid():
         try:
             answer_query(actor=user, discrepancy_id=query.pk, **form.cleaned_data)
+        except StudyLocked:
+            return locked_form(request, form, back, target=query)
         except ValidationError as exc:
             _add_errors(form, exc)
         else:

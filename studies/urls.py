@@ -1,11 +1,12 @@
 from django.urls import path
 
-from . import actions, views
+from . import actions, closeout_views, views
 
 urlpatterns = [
     path("", views.study_list, name="study-list"),
     path("new/", actions.study_create, name="study-create"),
     path("<int:pk>/", views.study_detail, name="study-detail"),
+    path("<int:pk>/closeout/", closeout_views.study_closeout, name="study-closeout"),
     path("<int:pk>/sites/new/", actions.add_access, name="study-site-add"),
     path("sites/<int:pk>/change/", actions.change_access, name="study-site-change"),
     path("<int:pk>/team/new/", actions.add_access, name="study-member-add"),

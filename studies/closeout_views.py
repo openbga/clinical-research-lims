@@ -1,0 +1,174 @@
+"""Show counts to study managers. Each destination retains its own role and study scope."""
+
+from dataclasses import dataclass
+
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
+from django.views.decorators.http import require_http_methods
+
+from accounts.roles import has_role, require_role
+from core import access
+from core.concurrency import one_reading, reading_account
+from core.models import AccessKind
+from results.permissions import EXPORT_ROLES, READ_ROLES
+
+from . import closeout
+from .forms import CloseoutForm
+from .models import Study
+from .permissions import MANAGERS, REOPEN_ROLES, staff_studies
+
+
+@dataclass(frozen=True)
+class Check:
+    title: str
+    count: int
+    follow_up: str
+    url: str = ""
+
+
+def _checks(actor, sheet):
+    pk = sheet.study.pk
+    counts = sheet.counts
+    yield Check(
+        "Visits to reconcile",
+        counts["visits"],
+        "Study managers check missed or cancelled visits. Accessioning staff check dispatches, "
+        "receipts and holds. Report incomplete manifests to a supervisor.",
+        reverse("visit-list", query={"study": pk, "attention": "reconcile"}),
+    )
+    yield Check(
+        "Open discrepancies",
+        counts["queries"],
+        "Accessioning staff resolve each question, including those with a site reply.",
+        reverse("discrepancy-list", query={"study": pk, "state": "open"}),
+    )
+    results = has_role(actor, *READ_ROLES)
+    for state, title, task in (
+        ("new", "Awaiting entry", "Analysts enter the first result for each eligible specimen."),
+        ("hold", "QC hold", "Analysts investigate the hold and enter a new revision."),
+        (
+            "returned",
+            "Returned for correction",
+            "Analysts check the return and record a correction.",
+        ),
+        ("review", "Awaiting review", "An independent reviewer releases or returns each revision."),
+    ):
+        url = reverse("result-list", query={"study": pk, "state": state}) if results else ""
+        yield Check(title, counts[state], task, url)
+
+    transfers = has_role(actor, *EXPORT_ROLES)
+    for key, title, task, filters in (
+        (
+            "prepared",
+            "Prepared files",
+            "Data managers record a handoff or void an unsent file.",
+            {"pending": "prepared"},
+        ),
+        (
+            "sent",
+            "Files awaiting response",
+            "Data managers record the sponsor’s final response for each delivered file.",
+            {"pending": "sent"},
+        ),
+        (
+            "comparisons",
+            "Acknowledgements to review",
+            "Data managers review each comparison with the sponsor. The link lists affected "
+            "transfers. One transfer can have several comparisons.",
+            {"review": "yes"},
+        ),
+        (
+            "unaccepted",
+            "Releases without acceptance",
+            "Data managers arrange delivery or reissue "
+            "and confirm acceptance of each current revision.",
+            {},
+        ),
+    ):
+        url = ""
+        if transfers:
+            url = reverse(
+                "transfer-study",
+                args=[pk],
+                query=filters,
+                fragment="transfers-heading" if filters else None,
+            )
+        yield Check(title, counts[key], task, url)
+
+
+@transaction.non_atomic_requests
+@login_required
+@sensitive_post_parameters()
+@sensitive_variables()
+@require_http_methods(["GET", "HEAD", "POST"])
+def study_closeout(request, pk):
+    form = None
+    if request.method == "POST":
+        reopening = request.POST.get("intent") == "reopen"
+        actor = reading_account(request)
+        require_role(actor, *(REOPEN_ROLES if reopening else MANAGERS))
+        get_object_or_404(staff_studies(actor), pk=pk)
+        form = CloseoutForm(request.POST, reopening=reopening)
+        if form.is_valid():
+            try:
+                event = closeout.decide(actor=actor, study_id=pk, **form.cleaned_data)
+            except ValidationError as error:
+                form.add_error(None, error)
+            else:
+                messages.success(
+                    request,
+                    "Study locked." if event.locked else "Study reopened for corrections.",
+                )
+                return redirect("study-closeout", pk=pk)
+
+    with one_reading():
+        actor = reading_account(request)
+        if form is not None and reopening:
+            require_role(actor, *REOPEN_ROLES)
+        try:
+            sheet = closeout.checklist(actor=actor, study_id=pk)
+        except Study.DoesNotExist as error:
+            raise Http404 from error
+        intent = "reopen" if sheet.locked else "lock"
+        available = sheet.ready or (sheet.locked and has_role(actor, *REOPEN_ROLES))
+        unsaved = None
+        if form is not None and (
+            not available
+            or request.POST.get("intent") != intent
+            or request.POST.get("token") != sheet.token
+        ):
+            # Never replace a stale token on a bound form or turn it into the reverse action.
+            unsaved = {
+                "reason": request.POST.get("reason", ""),
+                "approval_reference": request.POST.get("approval_reference", "")
+                if reopening
+                else "",
+            }
+            form = None
+        elif form is None and available:
+            form = CloseoutForm(
+                initial={"token": sheet.token, "intent": intent}, reopening=sheet.locked
+            )
+        history = list(sheet.study.closeouts.select_related("actor"))
+        response = render(
+            request,
+            "studies/closeout.html",
+            {
+                "page_title": "Study closeout",
+                "study": sheet.study,
+                "sheet": sheet,
+                "checks": list(_checks(actor, sheet)),
+                "form": form,
+                "unsaved": unsaved,
+                "history": history,
+            },
+        )
+        access.note(request, AccessKind.RECORD, target=sheet.study)
+        access.note(request, AccessKind.HISTORY, target=sheet.study)
+        return response

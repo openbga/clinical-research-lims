@@ -117,7 +117,8 @@
       "title": "Access and navigation",
       "paragraphs": [
         "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies.",
+        "When Study locked appears you can still review custody, queries and their history. Changes to receipt, custody, aliquots and discrepancies are unavailable."
       ]
     }
   ],
@@ -134,6 +135,7 @@
     "specimens/tests/test_views.py",
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
-    "specimens/templates/specimens/detail.html"
+    "specimens/templates/specimens/detail.html",
+    "studies/locking.py"
   ]
 }

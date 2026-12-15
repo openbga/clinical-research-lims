@@ -1,0 +1,133 @@
+{
+  "id": "studies-closeout",
+  "routes": ["study-closeout"],
+  "title": "Study closeout",
+  "purpose": "Check outstanding laboratory work, record a study lock and trace any reopening for corrections.",
+  "summary": "Assigned study managers and laboratory supervisors can check outstanding work and lock a study. An assigned supervisor can reopen the study for an approved correction. Administrators can do both.",
+  "tasks": [
+    {
+      "title": "Find the work that still needs attention",
+      "steps": [
+        "Check the study code and sponsor, then scan [[Outstanding]] for counts above zero.",
+        "Select a linked check to open the work for this study. If there is no link, contact the team in [[Follow-up]].",
+        "Return to [[Study closeout]] after the team finishes its work."
+      ]
+    },
+    {
+      "title": "Lock the laboratory records",
+      "steps": [
+        "Check the current releases and any [[Unused draft]] against your study agreement.",
+        "When the status is [[Ready to lock]], select [[Lock study]].",
+        "Enter a [[Reason]] and select [[Lock study]]. Confirm the decision in [[History]]."
+      ]
+    },
+    {
+      "title": "Reopen for an approved correction",
+      "steps": [
+        "As an assigned supervisor or administrator, select [[Reopen study]].",
+        "Enter the [[Approval reference]] and explain the correction in [[Reason]].",
+        "Select [[Reopen study]]. Have the assigned team record the correction and any required review or replacement transfer.",
+        "Check the study again and select [[Lock study]] when the work is complete."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A site reply leaves the discrepancy open for a laboratory decision. A resolved absence or a rejected container needs no result.",
+    "The sponsor must accept the exact current revision. A later accepted reissue can settle an earlier rejection.",
+    "Recording a batch response leaves any outstanding acknowledgement findings open for review.",
+    "An unused protocol draft stays on file. A study with no eligible results needs no sponsor file.",
+    "A lock applies to these laboratory records only. Trial analysis and approval decisions remain outside this page."
+  ],
+  "sections": [
+    {
+      "title": "Closeout checklist",
+      "items": [
+        {
+          "label": "Study and current releases",
+          "description": "Check the study code, title and sponsor. The release count includes only the latest independently released revision for each eligible specimen. A pending correction removes the earlier revision from that count."
+        },
+        {
+          "label": "Check, Outstanding and Follow-up",
+          "description": "Each row counts the named items in this study. Zero means that check is clear. A record can affect several checks. Follow a link to see the relevant work when your role allows it. The checklist shows no observations or participant codes."
+        },
+        {
+          "label": "Visits to reconcile",
+          "description": "Counts scheduled visits awaiting dispatch or receipt, missing an expected manifest line or carrying a hold, including on an extra arrival. Check dispatch and receipt, or record a missed or cancelled visit where appropriate. Report an incomplete original manifest or a hold without a question to a supervisor. Resolved omissions, confirmed missing containers and rejected specimens need no further receipt."
+        },
+        {
+          "label": "Open discrepancies",
+          "description": "Includes unanswered and answered questions, including those about unexpected arrivals. Accessioning staff or supervisors must record each resolution."
+        },
+        {
+          "label": "Awaiting entry, QC hold and Returned for correction",
+          "description": "Each eligible specimen counts under the state of its latest revision. Analysts or supervisors enter first results and new revisions for holds or returns. A hold or correction needs a reason."
+        },
+        {
+          "label": "Awaiting review",
+          "description": "A reviewer or supervisor who has never entered a revision of that specimen’s result must release or return it. A correction goes through the same checks."
+        },
+        {
+          "label": "Prepared files and Files awaiting response",
+          "description": "Review prepared files with a data manager or supervisor. Record a verified handoff or void an unsent file. Record a final sponsor decision for every delivered file, even after a later correction."
+        },
+        {
+          "label": "Acknowledgements to review",
+          "description": "Counts comparisons with unresolved findings. The link lists affected transfers. A single transfer can have several comparisons to review. Data managers or supervisors follow up on each comparison and record its review separately from the batch response."
+        },
+        {
+          "label": "Releases without acceptance",
+          "description": "Counts current releases with no accepted sponsor batch, including those in preparations or awaiting a response. Check the transfer specification, deliver or reissue as needed and record the final response. An earlier accepted revision does not cover its replacement."
+        },
+        {
+          "label": "Unused draft",
+          "description": "Open the linked draft to review the unpublished schedule. It remains unpublished and read-only during a lock and does not block closeout."
+        }
+      ]
+    },
+    {
+      "title": "Laboratory decision and history",
+      "items": [
+        {
+          "label": "Work remaining and Ready to lock",
+          "description": "The study stays open while any check is outstanding. Once all counts are zero, an assigned study manager or supervisor, or an administrator, can confirm a lock. The checklist never locks a study automatically."
+        },
+        {
+          "label": "Lock study",
+          "description": "Stops changes to study setup, schedules, dispatches, receiving, custody, queries, results and sponsor transfers. Existing permissions still govern access to records and archive downloads. Managers can suspend study assignments and site links. Adding or restoring them requires an open study."
+        },
+        {
+          "label": "Locked and Reopen study",
+          "description": "An assigned supervisor or administrator can reopen the study for an approved correction. Earlier records and decisions stay in place. The team's usual permissions apply again. Review the checklist and record a fresh lock after corrections."
+        },
+        {
+          "label": "Reason and Approval reference",
+          "description": "Give a reason of up to 500 characters for each decision. Reopening also requires a reference of up to 120 characters identifying the approval for the correction. Leave out identifying details, results and treatment assignments."
+        },
+        {
+          "label": "Decision not saved",
+          "description": "The server checks your access and the current study again. A study change can invalidate a confirmation even if the counts look the same. If you still have access, check the submitted text shown for reference. Select Review current checklist before starting a new decision."
+        },
+        {
+          "label": "History",
+          "description": "Each decision shows its time, author, reason, release count, any unused draft and the approval reference for a reopening. Earlier decisions remain unchanged. Empty history means no decision has been recorded."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/closeout_views.py",
+    "studies/closeout.py",
+    "studies/locking.py",
+    "studies/forms.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/selectors.py",
+    "studies/templates/studies/closeout.html",
+    "studies/templates/studies/_closeout_summary.html",
+    "specimens/selectors.py",
+    "results/selectors.py",
+    "transfers/selectors.py",
+    "studies/tests/test_closeout.py"
+  ]
+}

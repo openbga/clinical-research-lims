@@ -39,6 +39,8 @@
     {
       "title": "Entry and revision",
       "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
+        "A study lock prevents new entries and amendments. Contact a supervisor if a correction is needed.",
         "Assigned analysts and laboratory supervisors can enter results. Administrators can do this in all studies. Record result starts the first observation. Update held result, Correct result and Amend result add a new revision after a hold, return or release respectively. Entry is unavailable while a revision awaits review.",
         "The barcode and test code identify the observation. Check the study, protocol version, visit, specimen type and result format. A revision shows the latest number, recorded value, any unit, QC disposition, entrant and any entry or review reason."
       ],
@@ -53,5 +55,5 @@
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py"]
+  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py"]
 }

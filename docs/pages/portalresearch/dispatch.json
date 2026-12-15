@@ -86,7 +86,7 @@
         },
         {
           "label": "Record dispatch",
-          "description": "Save the entire declaration and return to the visit. Each entered barcode starts at Awaiting receipt. Each confirmed blank appears as Not sent. You cannot revise the manifest after saving. Contact the laboratory about corrections."
+          "description": "Save the entire declaration and return to the visit. Each entered barcode starts at Awaiting receipt. Each confirmed blank appears as Not sent. You cannot revise the manifest after saving. Contact the laboratory about corrections. A study lock prevents dispatch."
         },
         {
           "label": "Cancel",
@@ -94,7 +94,8 @@
         }
       ],
       "paragraphs": [
-        "A duplicate barcode or unconfirmed omission stops the whole declaration. Correct any errors before trying again. If the visit changed while the form was open, reload it to check the current requirements or existing manifest. Contact the laboratory if the visit is no longer available."
+        "A duplicate barcode or unconfirmed omission stops the whole declaration. Correct any errors before trying again. If the visit changed while the form was open, reload it to check the current requirements or existing manifest. Contact the laboratory if the visit is no longer available.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -111,6 +112,9 @@
     "templates/includes/required_note.html",
     "portalresearch/templates/portalresearch/_timing.html",
     "studies/models.py",
-    "studies/scheduling.py"
+    "studies/scheduling.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

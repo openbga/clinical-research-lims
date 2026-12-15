@@ -70,7 +70,7 @@
         },
         {
           "label": "Queue",
-          "description": "All studies removes the queue restriction. Results to prepare finds mapped studies with eligible rows and no prepared file. Awaiting handoff finds a prepared file. Awaiting response finds a recorded delivery without a reply. No specification finds studies without a saved mapping. Affected deliveries finds studies where the last delivered revision for a specimen differs from its current release or no release is eligible. Acknowledgements to review finds studies with unresolved row findings, even after a final response."
+          "description": "All studies removes the queue restriction. Results to prepare finds mapped studies with eligible rows and no prepared file. Awaiting handoff finds a prepared file. Awaiting response finds a recorded delivery without a reply. No specification finds open studies without a saved mapping. Affected deliveries finds studies where the last delivered revision for a specimen differs from its current release or no release is eligible. Acknowledgements to review finds studies with unresolved row findings, even after a final response."
         },
         {
           "label": "Apply and Clear all",
@@ -103,11 +103,11 @@
         },
         {
           "label": "Specification",
-          "description": "The latest saved version. Set up means no version exists."
+          "description": "The latest saved version. Set up means no version exists. None means a locked study has no saved specification."
         },
         {
           "label": "Results to prepare",
-          "description": "Review rows flags eligible released revisions to check. Needs specification calls for a mapping first. On hold means a prepared file is pending handoff. None means no eligible rows are waiting."
+          "description": "Review rows flags eligible released revisions to check. Needs specification calls for a mapping first. On hold means a prepared file is pending handoff. None means no eligible rows are waiting. Locked means the study is read-only. Open its code to review the archive."
         },
         {
           "label": "Handoff",
@@ -143,6 +143,7 @@
     "core/lists.py",
     "transfers/tests/test_changed_deliveries.py",
     "transfers/acknowledgements.py",
-    "transfers/tests/test_acknowledgements.py"
+    "transfers/tests/test_acknowledgements.py",
+    "studies/locking.py"
   ]
 }

@@ -28,12 +28,20 @@
         "Check [[Investigator sites]] for suspended or inactive entries.",
         "Check [[Study team]] before using [[Add team member]] or changing an assignment."
       ]
+    },
+    {
+      "title": "Check whether the study can be locked",
+      "steps": [
+        "Select [[Study closeout]] and check the outstanding counts.",
+        "Follow a linked check or contact the team named for that work."
+      ]
     }
   ],
   "good_to_know": [
     "A published version remains available while a new draft is in progress.",
     "Staff assignments and investigator site access are separate. Linking a site can allow existing portal accounts to see visits there.",
-    "Only study managers, laboratory supervisors and administrators see setup actions."
+    "Only study managers, laboratory supervisors and administrators see setup actions.",
+    "A study lock leaves existing records available. You can still suspend a team assignment or site link."
   ],
   "sections": [
     {
@@ -48,8 +56,12 @@
           "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace."
         },
         {
+          "label": "Study closeout",
+          "description": "Assigned study managers and laboratory supervisors can review outstanding work, record a lock and read the decision history. An assigned supervisor can reopen a locked study for an approved correction. Administrators can do both."
+        },
+        {
           "label": "Protocol versions",
-          "description": "Newest first. Current is the latest published version. Earlier versions stay attached to their original visits. Draft versions are still editable."
+          "description": "Newest first. Current is the latest published version. Earlier versions stay attached to their original visits. Draft versions are editable only while the study is open."
         },
         {
           "label": "Review draft",
@@ -78,11 +90,15 @@
         },
         {
           "label": "Suspend and Restore",
-          "description": "These change the selected site link or team assignment only. A directory entry must be active before a suspended site can be restored."
+          "description": "These change the selected site link or team assignment only. A directory entry must be active before a suspended site can be restored. While the study is locked you can suspend access. Adding or restoring access requires an open study."
         },
         {
           "label": "History",
           "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+        },
+        {
+          "label": "Study locked",
+          "description": "Study and site records are read-only. You can still open the published schedule, draft, participants and visits within your usual access."
         }
       ]
     },
@@ -103,6 +119,8 @@
     "studies/protocols.py",
     "results/permissions.py",
     "studies/tests/test_views.py",
-    "studies/tests/test_permissions.py"
+    "studies/tests/test_permissions.py",
+    "studies/closeout_views.py",
+    "studies/closeout.py"
   ]
 }

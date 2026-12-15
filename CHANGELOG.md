@@ -8,6 +8,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### High impact
 
+- **Added:** Check and lock a study (2026-12-15, Studies)
+
+  Study managers and supervisors can check outstanding work and lock study records. Supervisors can record an approved reopening for corrections.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before deployment. The studies migration adds a revision counter and protected closeout history. Finish replacing older application instances and open a fresh checklist before locking a study. If you roll back to an earlier version, keep study writes paused until all running instances can enforce locks.
+
+  </details>
+
 - **Added:** Compare sponsor acknowledgements with delivered transfers (2026-12-15, Sponsor transfers)
 
   Data managers and supervisors can find missing, unknown, duplicate and rejected releases and record how they resolved each comparison.

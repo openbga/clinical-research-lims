@@ -4,7 +4,7 @@ from functools import partial, wraps
 
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.db.models import Count, Exists, F, OuterRef, Q, Subquery
+from django.db.models import Case, Count, Exists, F, OuterRef, Q, Subquery, Value, When
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views.decorators.http import require_safe
@@ -18,10 +18,11 @@ from core.models import AccessKind, AuditEvent
 from results.permissions import EXPORT_ROLES
 
 from .forms import StudyFilter, VisitFilter
+from .locking import is_locked, with_lock_state
 from .models import Participant, Protocol, ResultFormat, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
 from .scheduling import has_specimen_activity, remaining_plans
-from .selectors import visit_queue
+from .selectors import visit_queue, visits_to_reconcile
 
 
 def study_read(view):
@@ -33,7 +34,7 @@ def study_read(view):
         with one_reading():
             user = reading_account(request)
             require_role(user, *READERS)
-            return view(request, staff_studies(user), *args, **kwargs)
+            return view(request, with_lock_state(staff_studies(user)), *args, **kwargs)
 
     return scoped
 
@@ -93,11 +94,15 @@ def _read_record(request, template, record, **context):
 def study_list(request, studies):
     versions = Protocol.objects.filter(study_id=OuterRef("pk"))
     rows = studies.annotate(
-        draft=Exists(versions.filter(published_at=None)),
+        draft=Case(
+            When(locked=True, then=Value(False)), default=Exists(versions.filter(published_at=None))
+        ),
         current=Subquery(versions.filter(published_at__isnull=False).values("label")[:1]),
     )
 
     def refine(queryset, data):
+        if data["status"]:
+            queryset = queryset.filter(locked=data["status"] == "locked")
         if data["draft"]:
             return queryset.filter(draft=data["draft"] == "yes")
         return queryset
@@ -110,7 +115,7 @@ def study_list(request, studies):
         form_class=StudyFilter,
         search_fields=("code", "title", "sponsor"),
         filter_fields={},
-        inline=("draft",),
+        inline=("draft", "status"),
         refine=refine,
         template="studies/study_list.html",
         title="Studies",
@@ -136,7 +141,8 @@ def study_detail(request, studies, pk):
         page_title=study.code,
         list_url=reverse("study-list", query=return_list_params(request, StudyFilter)),
         can_manage=has_role(request.user, *MANAGERS),
-        can_schedule=has_role(request.user, *COORDINATORS),
+        can_edit=not study.locked and has_role(request.user, *MANAGERS),
+        can_schedule=not study.locked and has_role(request.user, *COORDINATORS),
         can_transfer=has_role(request.user, *EXPORT_ROLES),
         current=current,
         draft=draft,
@@ -166,7 +172,8 @@ def protocol_detail(request, studies, pk):
     for plan in plans:
         plan.heading_id = f"plan-{plan.pk}-heading"
     draft = protocol.published_at is None
-    can_edit = draft and has_role(request.user, *MANAGERS)
+    locked = is_locked(protocol.study_id)
+    can_manage = not locked and has_role(request.user, *MANAGERS)
     toc = [("protocol-heading", "Protocol")]
     toc.extend((p.heading_id, str(p)) for p in plans)
     toc.append(("history-heading", "History"))
@@ -179,10 +186,11 @@ def protocol_detail(request, studies, pk):
         protocol=protocol,
         draft=draft,
         plans=plans,
-        can_edit=can_edit,
+        locked=locked,
+        can_edit=draft and can_manage,
         current=protocol.study.current_protocol(),
         open_draft=protocol.study.protocols.filter(published_at=None).first(),
-        can_manage=has_role(request.user, *MANAGERS),
+        can_manage=can_manage,
         ready=bool(plans) and all(p.requirements.all() for p in plans),
         history=_audit_rows(protocol),
         toc=toc if len(toc) >= 4 else [],
@@ -213,7 +221,8 @@ def participant_list(request, studies, pk):
         placeholder="Participant code, site or organization",
         extra={
             "study": study,
-            "can_register": has_role(request.user, *COORDINATORS)
+            "can_register": not study.locked
+            and has_role(request.user, *COORDINATORS)
             and study.current_protocol() is not None
             and study.study_sites.filter(
                 is_active=True, site__is_active=True, site__client__is_active=True
@@ -230,8 +239,10 @@ def participant_detail(request, studies, pk):
     protocol = participant.study.current_protocol()
     link = get_object_or_404(StudySite, study=participant.study, site=participant.site)
     active = link.is_active and participant.site.is_active and participant.site.client.is_active
+    locked = is_locked(participant.study_id)
     can_add = (
-        active
+        not locked
+        and active
         and has_role(request.user, *COORDINATORS)
         and protocol
         and remaining_plans(participant, protocol).exists()
@@ -250,6 +261,7 @@ def participant_detail(request, studies, pk):
         study=participant.study,
         site_link=link,
         active=active,
+        locked=locked,
         visits=visits,
         can_add=can_add,
         current=protocol,
@@ -267,6 +279,8 @@ def _refine_visits(queryset, data):
         queryset = queryset.filter(status=Visit.Status.SCHEDULED, dispatched=False)
     elif data["dispatch"] == "declared":
         queryset = queryset.filter(dispatched=True)
+    if data["attention"] == "reconcile":
+        return visits_to_reconcile(queryset)
     if data["attention"]:
         queryset = queryset.filter(status=Visit.Status.SCHEDULED, dispatched=True)
         if data["attention"] == "open":
@@ -314,6 +328,7 @@ def visit_list(request, studies):
 def visit_detail(request, studies, pk):
     visit = get_object_or_404(visit_queue(studies), pk=pk)
     participant = visit.participant
+    locked = is_locked(participant.study_id)
     link = get_object_or_404(StudySite, study=participant.study, site=participant.site)
     return _read_record(
         request,
@@ -328,7 +343,9 @@ def visit_detail(request, studies, pk):
         window_from=visit.window_from,
         window_to=visit.window_to,
         scheduled=visit.status == Visit.Status.SCHEDULED,
-        can_change=has_role(request.user, *COORDINATORS)
+        locked=locked,
+        can_change=not locked
+        and has_role(request.user, *COORDINATORS)
         and (
             visit.status == Visit.Status.SCHEDULED
             or (link.is_active and participant.site.is_active and participant.site.client.is_active)

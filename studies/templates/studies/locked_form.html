@@ -1,0 +1,16 @@
+{% extends layout %}
+{% load ui %}
+{% block content %}
+  {% notice tone="warning" label="Changes not saved" blocking=True %}
+    This study is locked. Your submitted text is shown here for reference only.
+    {% if request.user.client_id %}Contact the laboratory if a correction is needed.{% else %}Contact an assigned supervisor or administrator if a correction is needed.{% endif %}
+  {% endnotice %}
+  {% panel title="Submitted text" %}
+    <dl class="vr-facts">
+      {% for label, text in submitted %}
+        {% fact label=label class="vr-verbatim" wide=True value=text %}
+      {% endfor %}
+    </dl>
+  {% endpanel %}
+  {% form_actions cancel_url=cancel_url no_submit=True %}{% endform_actions %}
+{% endblock %}

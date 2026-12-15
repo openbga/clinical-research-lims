@@ -18,7 +18,9 @@
   {% endif %}
 {% endblock %}
 {% block content %}
-{% if draft and not ready %}
+{% if locked %}
+  {% include "studies/_locked.html" only %}
+{% elif draft and not ready %}
   {% notice tone="warning" label="Incomplete schedule" %}Publication requires at least one visit and a specimen requirement for every visit.{% endnotice %}
 {% elif draft %}
   {% notice tone="info" label="Draft" %}Publication freezes this schedule. Existing visits keep their original requirements.{% endnotice %}
@@ -51,7 +53,7 @@
         {% if not plan.requirements.all %}<a class="btn btn-sm btn-outline-danger" href="{% url 'plan-remove' plan.pk %}">Remove visit<span class="visually-hidden"> {{ plan }}</span></a>{% endif %}
         <a class="btn btn-sm btn-outline-secondary" href="{% url 'requirement-add' plan.pk %}">Add requirement<span class="visually-hidden"> to {{ plan }}</span></a>
       {% endif %}{% endfill %}
-      {% list_results items=plan.requirements.all empty_title="No requirements" empty_body="Add a specimen type, test code and result format for each expected container." %}
+      {% list_results items=plan.requirements.all empty_title="No requirements" empty_body=can_edit|yesno:"Add a requirement for each expected container.,This draft has no expected containers for this visit." %}
       <div class="vr-table-wrap"><table class="table table-hover vr-table">
         <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th><th scope="col">Result format</th>{% if can_edit %}<th scope="col">Action</th>{% endif %}</tr></thead>
         <tbody>{% for item in plan.requirements.all %}

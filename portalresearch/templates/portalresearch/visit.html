@@ -10,12 +10,14 @@
 {% block page_actions %}
   {% if visit.shipment %}
     <a class="btn btn-outline-secondary" href="{% url 'portal-manifest' visit.pk %}">Dispatch manifest</a>
-  {% elif visit.portal_status == "awaiting" %}
+  {% elif not locked and visit.portal_status == "awaiting" %}
     <a class="btn btn-primary" href="{% url 'portal-dispatch' visit.pk %}">Record dispatch</a>
   {% endif %}
 {% endblock %}
 {% block content %}
-{% if visit.portal_status == "reply" %}
+{% if locked %}
+  {% notice tone="hold" label="Study locked" %}The visit and its records are read-only. Contact the laboratory if a correction is needed.{% endnotice %}
+{% elif visit.portal_status == "reply" %}
   {% notice tone="warning" label="Reply needed" %}The laboratory has a question about this visit. <a href="#queries-heading">Check the open queries</a>.{% endnotice %}
 {% elif visit.status != "scheduled" %}
   {% notice tone="neutral" label=visit.get_status_display %}This visit cannot accept a dispatch. Contact the laboratory if the schedule needs correction.{% endnotice %}
@@ -91,7 +93,7 @@
                   {{ query.answer|linebreaksbr }}
                   <time class="vr-sub" datetime="{{ query.answered_at|date:'c' }}">{{ query.answered_at|date:"Y-m-d H:i T" }}</time>
                 </div>
-              {% elif not query.resolved_at %}
+              {% elif not locked and not query.resolved_at %}
                 <a class="btn btn-sm btn-outline-secondary" href="{% url 'portal-answer' query.pk %}">
                   Answer query<span class="visually-hidden"> for {{ query.specimen.identifier }}, {{ query.get_kind_display }}</span>
                 </a>

@@ -5,7 +5,7 @@
   ],
   "title": "Protocol",
   "purpose": "Review the planned visits, time points and expected containers for one protocol version.",
-  "summary": "A draft can be edited until publication. Current and earlier versions show the exact plans that their visits use.",
+  "summary": "In an open study, a draft can be edited until publication. Current and earlier versions show the exact plans that their visits use.",
   "tasks": [
     {
       "title": "Complete a draft",
@@ -91,7 +91,8 @@
     {
       "title": "Who can open this page",
       "paragraphs": [
-        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here.",
+        "When Study locked appears, all versions remain readable. You cannot edit or publish a draft or start an amendment."
       ]
     }
   ],
@@ -103,6 +104,7 @@
     "studies/templates/studies/protocol_detail.html",
     "studies/protocols.py",
     "studies/tests/test_protocols.py",
-    "studies/tests/test_result_formats.py"
+    "studies/tests/test_result_formats.py",
+    "studies/locking.py"
   ]
 }

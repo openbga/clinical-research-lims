@@ -52,7 +52,9 @@
     {
       "title": "Access and changes",
       "paragraphs": [
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Choose Cancel and, if asked, Discard changes to leave without saving. If another change takes precedence, reopen the record and review it before trying again.",
+        "You can review earlier custody records during a study lock. Recording a new transfer requires an open study.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -70,6 +72,9 @@
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
     "specimens/templates/specimens/action.html",
-    "templates/includes/form_page.html"
+    "templates/includes/form_page.html",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

@@ -44,15 +44,16 @@
     {
       "title": "Scope and search",
       "paragraphs": [
+        "Select Study to limit the list to one assigned study. Combine this with Status to follow up on one closeout check. Records in locked studies stay available for reading.",
         "Analysts, reviewers and laboratory supervisors see results in their assigned studies. Administrators have this access across studies. Other roles alone give no access.",
         "Each row represents an accepted, received specimen linked to a protocol requirement, with no open discrepancy. Aliquots and unexpected arrivals stay outside this list. An empty list means no specimens meet these conditions within your access.",
-        "Search matches any part of the barcode, study code or test code, ignoring case. Status limits the search to the latest state. Apply combines both conditions. Clear a filter with its chip or clear all to start again. Invalid filters show no rows. On a phone, open Filter and sort to reach the controls."
+        "Search matches any part of the barcode, study code or test code, ignoring case. Status limits the search to the latest state. Apply combines all selected conditions. Clear a filter with its chip or clear all to start again. Invalid filters show no rows. On a phone, open Filter and sort to reach the controls."
       ]
     },
     {
       "title": "Columns and controls",
       "items": [
-        {"label": "Import results", "description": "Analysts and laboratory supervisors can preview and confirm up to 100 first entries of any supported format in one assigned study. Administrators can do this for any study. Review remains independent."},
+        {"label": "Import results", "description": "Analysts and laboratory supervisors can preview and confirm up to 100 first entries of any supported format in one open assigned study. Administrators can do this for any open study. The action appears only if you have access to an open study. Review remains independent."},
         {"label": "Specimen", "description": "The barcode opens the result page, including the study visit and revision history. The barcode column stays visible."},
         {"label": "Status", "description": "Awaiting entry means no observation yet. QC hold means an analyst must record a new revision before review. Awaiting review needs an independent decision. Returned needs a correction. Released means the current revision passed review."},
         {"label": "Study", "description": "The code of the study the visit belongs to."},
@@ -62,5 +63,5 @@
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py"]
+  "sources": ["studies/forms.py", "studies/locking.py", "results/urls.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py"]
 }

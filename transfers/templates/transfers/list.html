@@ -22,8 +22,8 @@
           <tr>
             <th scope="row"><a class="vr-row-link" href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a></th>
             <td>{{ study.sponsor }}</td>
-            <td>{% if study.mapping_version %}Version {{ study.mapping_version }}{% else %}{% status label="Set up" tone="warning" plain=True %}{% endif %}</td>
-            <td>{% if not study.mapping_version %}Needs specification{% elif study.awaiting_handoff %}On hold{% elif study.has_results %}{% status label="Review rows" tone="info" plain=True %}{% else %}None{% endif %}</td>
+            <td>{% if study.mapping_version %}Version {{ study.mapping_version }}{% elif study.locked %}None{% else %}{% status label="Set up" tone="warning" plain=True %}{% endif %}</td>
+            <td>{% if study.locked %}{% status label="Locked" tone="hold" plain=True %}{% elif not study.mapping_version %}Needs specification{% elif study.awaiting_handoff %}On hold{% elif study.has_results %}{% status label="Review rows" tone="info" plain=True %}{% else %}None{% endif %}</td>
             <td>{% if study.awaiting_handoff %}{% status label="Prepared" tone="progress" plain=True %}{% else %}—{% endif %}</td>
             <td>{% if study.changed_since_delivery %}{% status label="Check releases" tone="warning" plain=True %}{% else %}—{% endif %}</td>
             <td>{% if study.awaiting_response %}{% status label="Awaiting response" tone="warning" plain=True %}{% else %}—{% endif %}</td>

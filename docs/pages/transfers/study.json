@@ -99,6 +99,10 @@
         {
           "label": "Affected deliveries",
           "description": "At least one specimen’s last delivered revision differs from its current release or no release is eligible. The notice links to the most recent affected file. Only a later recorded delivery for that specimen clears its earlier flag."
+        },
+        {
+          "label": "Locked and Transfer archive",
+          "description": "A study lock stops changes to specifications and sponsor transfers. Open a delivered transfer to review the history and download its archive if available."
         }
       ]
     },
@@ -181,7 +185,7 @@
         },
         {
           "label": "Show affected transfers and Show all transfers",
-          "description": "Switch between files with an outstanding change and all files. The current preview and saved specification remain visible with either selection. A flag on a file is separate from the sponsor’s decision."
+          "description": "Switch between files with an outstanding change and all files. The current preview and saved specification remain visible with either selection. A flag on a file is separate from the sponsor’s decision. A link from Study closeout can limit the table to Prepared or Awaiting response. Choose Show all transfers to remove that filter."
         },
         {
           "label": "Row review",
@@ -209,6 +213,8 @@
     "specimens/models.py",
     "transfers/tests/test_changed_deliveries.py",
     "transfers/acknowledgements.py",
-    "transfers/tests/test_acknowledgements.py"
+    "transfers/tests/test_acknowledgements.py",
+    "studies/closeout_views.py",
+    "studies/locking.py"
   ]
 }

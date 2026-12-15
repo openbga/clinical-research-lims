@@ -79,7 +79,7 @@
         },
         {
           "label": "Protocol",
-          "description": "Draft open means there is a version in preparation, including amendments to a published schedule. Published means there is no open draft."
+          "description": "Draft open means there is a version in preparation, including amendments to a published schedule. Published means there is no open draft. Locked means the study is read-only, even if it still has an unpublished draft."
         }
       ]
     },
@@ -104,7 +104,7 @@
       "items": [
         {
           "label": "Protocol drafts",
-          "description": "Studies with an unpublished version. Check the schedule before publishing it."
+          "description": "Open studies with an unpublished version. Check the schedule before publishing it."
         },
         {
           "label": "Awaiting receipt",
@@ -136,7 +136,7 @@
         },
         {
           "label": "Transfer setup",
-          "description": "Studies with no sponsor file specification yet. A published protocol with tests is needed to finish the mapping."
+          "description": "Open studies with no sponsor file specification yet. A published protocol with tests is needed to finish the mapping."
         },
         {
           "label": "Results to prepare",
@@ -204,6 +204,7 @@
     "results/selectors.py",
     "transfers/selectors.py",
     "transfers/templates/transfers/list.html",
-    "tests/test_research_journey.py"
+    "tests/test_research_journey.py",
+    "studies/locking.py"
   ]
 }

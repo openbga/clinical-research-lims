@@ -5,9 +5,10 @@
   {% if can_register %}<a class="btn btn-primary" href="{% url 'participant-create' study.pk %}">{% icon name="plus-lg" %}Add participant</a>{% endif %}
 {% endblock %}
 {% block content %}
+{% if study.locked %}{% include "studies/_locked.html" only %}{% endif %}
 {% panel title="Participants" table=True hidden_title=True %}
   {% grid_toolbar label="Filter participants" grid="studies.participants" invalid=filter_form.errors chips=active_filters sort=sort %}
-  {% list_results items=page_obj noun="participants" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No participants registered" empty_body="A study needs a published protocol and an active site before a participant can be added." %}
+  {% list_results items=page_obj noun="participants" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No participants registered" empty_body=study.locked|yesno:"The study was locked without any registrations.,A study needs a published protocol and an active site before a participant can be added." %}
   <div class="vr-table-wrap">
     <table class="table table-hover vr-table" data-vr-grid="studies.participants" data-vr-grid-version="1" aria-labelledby="participants-heading">
       <thead><tr>

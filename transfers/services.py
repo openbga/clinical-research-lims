@@ -9,6 +9,7 @@ from django.views.decorators.debug import sensitive_variables
 
 from accounts.roles import require_role
 from core.audit import record_event
+from studies.locking import advance_activity
 
 from . import acknowledgements
 from .layout import FIELDS, checksum, validate_mapping
@@ -97,10 +98,10 @@ def prepare(*, actor, study_id, token):
     return transfer
 
 
-def _held_transfer(actor, study_id, transfer_id):
+def _held_transfer(actor, study_id, transfer_id, *, comparing=False):
     # Every writer holds the study, including results staff entering an amendment.
     # Re-read state after that lock so a concurrent void or delivery takes effect.
-    actor, study = hold_study(actor, study_id)
+    actor, study = hold_study(actor, study_id, comparing=comparing)
     transfer = (
         batches_for(study).select_related("specification__study").filter(pk=transfer_id).first()
     )
@@ -175,7 +176,7 @@ def record_prior_delivery(
 @transaction.atomic
 def compare_acknowledgement(*, actor, study_id, transfer_id, content):
     """Return the original comparison on a retry, even after its review or a final response."""
-    actor, transfer = _held_transfer(actor, study_id, transfer_id)
+    actor, transfer = _held_transfer(actor, study_id, transfer_id, comparing=True)
     if not transfer.delivered:
         raise ValidationError("Only a delivered transfer can have an acknowledgement.")
     if not isinstance(content, bytes) or len(content) > acknowledgements.MAX_BYTES:
@@ -184,6 +185,7 @@ def compare_acknowledgement(*, actor, study_id, transfer_id, content):
     previous = transfer.acknowledgements.filter(checksum=digest).first()
     if previous:
         return previous, False
+    advance_activity(transfer.specification.study_id)
     # A reissue can repeat release IDs. Use this delivery's frozen IDs alone.
     expected = transfer.rows.values_list("cells__release", "pk")
     summary, findings = acknowledgements.compare(content, str(transfer), expected)

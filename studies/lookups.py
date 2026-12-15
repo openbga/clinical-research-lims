@@ -31,6 +31,16 @@ def studies_for_staff(request):
 
 
 def register_lookups():
+    from results.selectors import entry_studies
+
+    register(
+        Lookup(
+            "result-entry-studies",
+            lambda request: entry_studies(request.user),
+            ("code", "title", "sponsor"),
+            ("code", "pk"),
+        )
+    )
     register(
         Lookup(
             "study-sites",

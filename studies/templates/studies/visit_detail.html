@@ -13,10 +13,12 @@
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
   {% if can_change %}<a class="btn btn-outline-secondary" href="{% url 'visit-status' visit.pk %}">{% if scheduled %}Change visit status{% else %}Restore visit{% endif %}</a>{% endif %}
-  {% if scheduled %}<a class="btn btn-primary" href="{% url 'reconcile-visit' visit.pk %}">Reconcile specimens</a>{% endif %}
+  {% if scheduled %}<a class="btn btn-primary" href="{% url 'reconcile-visit' visit.pk %}">{% if locked %}Specimen records{% else %}Reconcile specimens{% endif %}</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% if not scheduled %}
+{% if locked %}
+  {% include "studies/_locked.html" only %}
+{% elif not scheduled %}
   {% notice tone="warning" label=visit.get_status_display %}Dispatch is closed. The schedule below preserves the original plan.{% endnotice %}
 {% endif %}
 {% record_layout %}

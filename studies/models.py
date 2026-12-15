@@ -49,6 +49,44 @@ class Study(models.Model):
         return self.protocols.filter(published_at__isnull=False).order_by("-number").first()
 
 
+class StudyActivity(models.Model):
+    """Invalidate a closeout confirmation on any study write, even with equal counts."""
+
+    study = models.OneToOneField(Study, primary_key=True, on_delete=models.PROTECT)
+    revision = models.PositiveBigIntegerField(default=1)
+
+    class Meta:
+        default_permissions = ()
+
+
+class StudyCloseout(models.Model):
+    """The newest decision determines the lock. Earlier decisions remain on file."""
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="closeouts")
+    revision = models.PositiveBigIntegerField()
+    locked = models.BooleanField()
+    checklist = models.JSONField()
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+    approval_reference = models.CharField(max_length=120, blank=True)
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("revision",)
+        constraints = [
+            models.UniqueConstraint(fields=("study", "revision"), name="study_closeout_revision"),
+            models.CheckConstraint(
+                condition=~Q(reason="")
+                & (
+                    Q(locked=True, approval_reference="")
+                    | Q(locked=False) & ~Q(approval_reference="")
+                ),
+                name="study_closeout_evidence",
+            ),
+        ]
+
+
 class StudyMember(models.Model):
     """An assignment narrows a laboratory role. It never gives anyone a role."""
 

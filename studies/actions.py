@@ -19,6 +19,8 @@ from core.concurrency import one_reading, reading_account
 from core.models import AccessKind
 
 from . import forms, protocols, scheduling, services
+from .locked_forms import locked_form
+from .locking import StudyLocked, is_locked
 from .models import Participant, Protocol, Requirement, StudyMember, StudySite, Visit, VisitPlan
 from .permissions import COORDINATORS, MANAGERS, staff_studies
 
@@ -45,11 +47,25 @@ def staff_form(roles):
 
 
 def _show(
-    request, form, title, save, *, cancel_url, record="", note="", submit="", destructive=False
+    request,
+    form,
+    title,
+    save,
+    *,
+    cancel_url,
+    record="",
+    note="",
+    submit="",
+    destructive=False,
+    editing_study=None,
 ):
+    if editing_study and is_locked(editing_study):
+        return locked_form(request, form, cancel_url)
     if form.is_bound and form.is_valid():
         try:
             destination = save(form.cleaned_data)
+        except StudyLocked:
+            return locked_form(request, form, cancel_url)
         except ValidationError as error:
             if hasattr(error, "message_dict"):
                 for name, errors in error.message_dict.items():
@@ -121,6 +137,7 @@ def add_access(request, studies, data, pk):
         save,
         cancel_url=back,
         record=study.code,
+        editing_study=study.pk,
         note=f"{study.code} · {note}",
     )
 
@@ -163,6 +180,7 @@ def change_access(request, studies, data, pk):
         save,
         cancel_url=back,
         record=link.study.code,
+        editing_study=None if link.is_active else link.study_id,
         note=f"{link.study.code} · {description}",
         destructive=link.is_active,
     )
@@ -204,7 +222,16 @@ def protocol_action(request, studies, data, pk):
         return reverse("protocol-detail", args=[draft.pk])
 
     label = f"{protocol.study.code} · {protocol.label}"
-    return _show(request, form, title, save, cancel_url=back, record=label, note=f"{label}. {note}")
+    return _show(
+        request,
+        form,
+        title,
+        save,
+        cancel_url=back,
+        record=label,
+        note=f"{label}. {note}",
+        editing_study=protocol.study_id,
+    )
 
 
 SCHEDULE_ACTIONS = {
@@ -271,6 +298,7 @@ def draft_action(request, studies, data, pk):
         save,
         cancel_url=back,
         record=label,
+        editing_study=draft.study_id,
         note=note,
         submit="Save changes" if action.endswith("-edit") else title,
         destructive=action.endswith("-remove"),
@@ -332,6 +360,7 @@ def registration(request, studies, data, pk):
         save,
         cancel_url=back,
         record=record,
+        editing_study=study.pk,
         note=f"{study.code} · Version {protocol.label}. {note}",
     )
 
@@ -372,6 +401,7 @@ def visit_status(request, studies, data, pk):
         save,
         cancel_url=back,
         record=visit.label,
+        editing_study=visit.participant.study_id,
         note=f"{label} ({visit.scheduled_on}). {note}",
         destructive=scheduled,
     )

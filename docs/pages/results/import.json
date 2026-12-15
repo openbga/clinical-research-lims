@@ -3,7 +3,7 @@
   "routes": ["result-import"],
   "title": "Import results",
   "purpose": "Record the first result for each specimen in a single study from a CSV file.",
-  "summary": "Choose an assigned study and preview a CSV file of up to 100 new results. Confirm only after checking every row. Any error stops the whole import. Passed results still need independent review.",
+  "summary": "Choose an open assigned study and preview a CSV file of up to 100 new results. Confirm only after checking every row. Any error stops the whole import. Passed results still need independent review.",
   "tasks": [
     {
       "title": "Prepare a file",
@@ -32,7 +32,7 @@
     }
   ],
   "good_to_know": [
-    "Assigned analysts and laboratory supervisors can import results. Administrators can do this in every study.",
+    "Assigned analysts and laboratory supervisors can import results. Administrators can do this in every open study.",
     "Cancel the preview to choose a different file. The application keeps no draft or uploaded file.",
     "You can mix numeric, qualitative and coded first entries in one file. A hold keeps the observation out of review until a new revision passes quality control."
   ],
@@ -58,11 +58,12 @@
     {
       "title": "Preview and confirmation",
       "paragraphs": [
+        "Study lists only open studies within your access. A lock prevents both preview and confirmation, including a confirmation started before the lock.",
         "Preview checks each row without saving results. The Test column shows the test code and result format. An unavailable barcode can indicate a different study, a discrepancy or an existing result. Select Cancel on the upload form to return to Results.",
         "Confirm import checks your access and each specimen again. If anything has changed, preview a corrected file. A successful import records the values and quality dispositions together, with your account and the time of entry. Each audit event carries a shared batch reference and the original line number.",
         "Open a barcode in Results to check the saved entry. Another person must release each passed result before it can enter a sponsor transfer."
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/forms.py", "results/csv_entry.py", "results/services.py", "results/permissions.py", "results/templates/results/import.html", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py"]
+  "sources": ["studies/lookups.py", "studies/locking.py", "results/urls.py", "results/views.py", "results/forms.py", "results/csv_entry.py", "results/services.py", "results/permissions.py", "results/templates/results/import.html", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py"]
 }

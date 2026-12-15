@@ -54,7 +54,7 @@
         },
         {
           "label": "Status",
-          "description": "Awaiting dispatch means no declaration. Open discrepancies takes priority over Awaiting receipt. Reconciled means every declaration has been addressed and no question remains open. Missing items can be reconciled without receipt."
+          "description": "Awaiting dispatch means no declaration. Incomplete manifest means an expected container has no manifest line. Report the visit to a supervisor. Adding an extra arrival cannot replace that line. Open discrepancies takes priority over Awaiting receipt. Report On hold to a supervisor if the container has no open question. Reconciled means every declaration has been addressed and no question remains open. Missing items can be reconciled without receipt."
         }
       ]
     },
@@ -92,7 +92,8 @@
       "title": "Access and navigation",
       "paragraphs": [
         "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies.",
+        "When Study locked appears you can open existing records. Dispatch, receipt and recording additional arrivals are unavailable."
       ]
     }
   ],
@@ -109,6 +110,7 @@
     "specimens/tests/test_views.py",
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
-    "specimens/templates/specimens/reconcile.html"
+    "specimens/templates/specimens/reconcile.html",
+    "studies/locking.py"
   ]
 }

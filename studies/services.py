@@ -13,8 +13,9 @@ from accounts.roles import effective_roles, require_role
 from clients.models import Client, ClientSite
 from core.audit import record_event, snapshot
 
+from .locking import advance_activity, begin_change, require_open
 from .models import Protocol, Study, StudyMember, StudySite
-from .permissions import MANAGERS, READERS, lock_study
+from .permissions import MANAGERS, READERS, lock_study, lock_study_scope
 
 
 def require_reason(reason):
@@ -69,7 +70,7 @@ def _team_change(actor, study_id, user_id):
     # selected from a list of eligible staff.
     held = {u.pk: u for u in hold_actors([actor, User(pk=user_id)])}
     actor = held.get(actor.pk)
-    study = lock_study(actor, study_id, *MANAGERS)
+    study = lock_study_scope(actor, study_id, *MANAGERS)
     user = held.get(user_id)
     if user is None or user.client_id is not None:
         raise ValidationError("Choose a laboratory account.")
@@ -89,6 +90,7 @@ def _eligible_member(user):
 @transaction.atomic
 def add_member(*, actor, study_id, user_id):
     actor, study, user = _team_change(actor, study_id, user_id)
+    begin_change(study.pk)
     _eligible_member(user)
     member = StudyMember(study=study, user=user)
     member.full_clean()
@@ -104,6 +106,7 @@ def change_member(*, actor, study_id, user_id, expected_revision, reason):
     if member is None:
         raise ValidationError("This account is not on the study team.")
     if not member.is_active:
+        require_open(study.pk)
         _eligible_member(user)
     return _change_access(actor, member, "study.assignment", expected_revision, reason)
 
@@ -136,11 +139,12 @@ def add_site(*, actor, study_id, site_id, code):
 @transaction.atomic
 def change_site(*, actor, study_id, site_id, expected_revision, reason):
     actor = _held_manager(actor)
-    study = lock_study(actor, study_id, *MANAGERS)
+    study = lock_study_scope(actor, study_id, *MANAGERS)
     link = study.study_sites.filter(site_id=site_id).first()
     if link is None:
         raise ValidationError("This site is not linked to the study.")
     if not link.is_active:
+        require_open(study.pk)
         active_site(site_id)
     return _change_access(actor, link, "study.site", expected_revision, reason)
 
@@ -148,6 +152,7 @@ def change_site(*, actor, study_id, site_id, expected_revision, reason):
 def _change_access(actor, link, action, expected_revision, reason):
     require_revision(link, expected_revision)
     reason = require_reason(reason)
+    advance_activity(link.study_id)
     before = snapshot(link)
     link.is_active = not link.is_active
     link.revision += 1

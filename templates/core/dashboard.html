@@ -45,7 +45,7 @@
           {% for study in recent_studies %}
             <tr>
               <th scope="row" class="vr-wrap"><a class="vr-row-link" href="{% url 'study-detail' study.pk %}">{{ study.code }}<small>{{ study.title }}</small></a></th>
-              <td class="text-end">{% if study.has_draft %}{% status label="Draft open" tone="info" %}{% else %}{% status label="Published" tone="success" %}{% endif %}</td>
+              <td class="text-end">{% if study.locked %}{% status label="Locked" tone="hold" %}{% elif study.has_draft %}{% status label="Draft open" tone="info" %}{% else %}{% status label="Published" tone="success" %}{% endif %}</td>
             </tr>
           {% endfor %}
           </tbody>

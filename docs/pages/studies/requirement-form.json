@@ -78,7 +78,9 @@
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
         "Cancel closes the form without saving. Correct highlighted fields before trying again.",
-        "Each scheduled visit keeps its own published format and code list. The sponsor file retains the local result code. Agree on any conversion to descriptive terms separately from the sponsor’s test code mapping."
+        "Each scheduled visit keeps its own published format and code list. The sponsor file retains the local result code. Agree on any conversion to descriptive terms separately from the sponsor’s test code mapping.",
+        "The study must still be open when you save a requirement.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -95,6 +97,9 @@
     "results/services.py",
     "transfers/selectors.py",
     "transfers/tests/test_result_formats.py",
-    "studies/tests/test_result_formats.py"
+    "studies/tests/test_result_formats.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

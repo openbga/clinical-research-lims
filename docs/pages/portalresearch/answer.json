@@ -74,7 +74,7 @@
         },
         {
           "label": "Answer query",
-          "description": "Save one site response and its time, then return to the visit. The question shows Site replied until the laboratory resolves it. The reply cannot be edited. Contact the laboratory to correct an error."
+          "description": "Save one site response and its time, then return to the visit. The question shows Site replied until the laboratory resolves it. The reply cannot be edited. Contact the laboratory to correct an error. A study lock prevents further replies."
         },
         {
           "label": "Cancel",
@@ -82,7 +82,8 @@
         }
       ],
       "paragraphs": [
-        "Correct any validation errors before submitting again. If a colleague answered first or the laboratory resolved the query, the earlier action stands. Reload the visit to check the latest status. Contact the laboratory if your site access has changed."
+        "Correct any validation errors before submitting again. If a colleague answered first or the laboratory resolved the query, the earlier action stands. Reload the visit to check the latest status. Contact the laboratory if your site access has changed.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -99,6 +100,9 @@
     "templates/includes/form_page.html",
     "portalresearch/templates/portalresearch/_timing.html",
     "studies/models.py",
-    "studies/scheduling.py"
+    "studies/scheduling.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

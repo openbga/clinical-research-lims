@@ -1,5 +1,7 @@
 """Results for assigned laboratory staff. Only the record and action pages display values."""
 
+from functools import partial
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -14,13 +16,15 @@ from core import access
 from core.concurrency import one_reading, reading_account
 from core.lists import list_response, return_list_params
 from core.models import AccessKind
+from studies.locked_forms import locked_form
+from studies.locking import StudyLocked, is_locked
 from studies.permissions import staff_studies
 
 from . import csv_entry
 from .forms import ConfirmImportForm, EntryForm, ImportForm, ReviewForm, WorklistFilter
 from .models import Decision, Quality
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
-from .selectors import State, result_worklist
+from .selectors import State, entry_studies, result_worklist
 from .services import confirm_import, preview_import, review_result, submit_result
 
 COLUMNS = {
@@ -42,14 +46,17 @@ def result_list(request):
         queryset=result_worklist(actor),
         columns=COLUMNS,
         default_sort="received",
-        form_class=WorklistFilter,
+        form_class=partial(WorklistFilter, studies=staff_studies(actor)),
         search_fields=("barcode", "visit__participant__study__code", "requirement__test_code"),
-        filter_fields={"state": "result_state"},
+        filter_fields={"state": "result_state", "study": "visit__participant__study"},
         template="results/worklist.html",
         title="Results",
         placeholder="Barcode, study code or test code",
-        inline=("state",),
-        extra={"can_enter": bool(effective_roles(actor).intersection(ENTRY_ROLES))},
+        inline=("state", "study"),
+        extra={
+            "can_enter": bool(effective_roles(actor).intersection(ENTRY_ROLES))
+            and entry_studies(actor).exists()
+        },
     )
 
 
@@ -71,6 +78,7 @@ def _record(request, pk):
     }.get(specimen.result_state)
     return {
         "specimen": specimen,
+        "locked": is_locked(specimen.visit.participant.study_id),
         "latest": latest,
         "revisions": revisions,
         "prior_release": next((r for r in reversed(revisions[:-1]) if r.released_at), None),
@@ -120,6 +128,8 @@ def result_action(request, pk, *, review=False):
             title = context["entry_label"] or "Record result"
             form = EntryForm(data, specimen=specimen, latest=latest)
             submit_label = "Save revision" if latest else "Save result"
+        if context["locked"]:
+            return locked_form(request, form, context["detail_url"], target=latest or specimen)
     if not available:
         messages.warning(request, "Check the current status before continuing.")
         return redirect(context["detail_url"])
@@ -139,6 +149,8 @@ def result_action(request, pk, *, review=False):
                     if entry.qc == Quality.HOLD
                     else "Result saved for independent review."
                 )
+        except StudyLocked:
+            return locked_form(request, form, context["detail_url"], target=latest or specimen)
         except ValidationError as exc:
             form.add_error(None, exc)
         else:
@@ -188,7 +200,7 @@ def result_import(request):
             form = ImportForm(
                 request.POST if posted else None,
                 request.FILES if posted else None,
-                studies=staff_studies(actor),
+                studies=entry_studies(actor),
             )
             context = {"page_title": "Import results", "form": form}
             if posted and form.is_valid():

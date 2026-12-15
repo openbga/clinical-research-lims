@@ -59,12 +59,15 @@
         },
         {
           "label": "Record prior delivery",
-          "description": "Rechecks study access and the state of the transfer. A concurrent handoff or void prevents saving. The transfer moves to Awaiting response. Its history preserves the account, delivery time, recording time, reference and reason. The saved results remain unchanged."
+          "description": "Rechecks study access and the state of the transfer. A concurrent handoff or void prevents saving. The transfer moves to Awaiting response. Its history preserves the account, delivery time, recording time, reference and reason. The saved results remain unchanged. The study must still be open when you record a prior delivery."
         },
         {
           "label": "Cancel",
           "description": "Return to the transfer without recording a delivery."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -83,6 +86,9 @@
     "templates/includes/form_page.html",
     "transfers/templates/transfers/detail.html",
     "transfers/templates/transfers/_delivery_time.html",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }
