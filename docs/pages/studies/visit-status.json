@@ -1,0 +1,76 @@
+{
+  "id": "studies-visit-status",
+  "routes": [
+    "visit-status"
+  ],
+  "title": "Change or restore visit status",
+  "purpose": "Record a missed or cancelled visit, or correct that decision before specimen activity begins.",
+  "summary": "Stopping a visit prevents dispatch. The site can see the new status. The laboratory keeps the reason and records who made the change and when.",
+  "tasks": [
+    {
+      "title": "Stop dispatch",
+      "steps": [
+        "Check the study, participant code, visit and target date.",
+        "Choose [[Missed]] or [[Cancelled]] under [[Visit status]].",
+        "Enter a [[Reason]] and select [[Change visit status]]."
+      ]
+    },
+    {
+      "title": "Restore the original schedule",
+      "steps": [
+        "Confirm the original site is active and no specimen activity has been recorded.",
+        "Enter a [[Reason]] for the correction and select [[Restore visit]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A visit cannot be marked missed before the planned window opens.",
+    "After a manifest or specimen activity, use the reconciliation workspace to review the visit.",
+    "To correct one stopped status to another, first restore the original scheduled visit."
+  ],
+  "sections": [
+    {
+      "title": "Status and effect",
+      "items": [
+        {
+          "label": "Missed",
+          "description": "Choose when the site reports the visit was missed. The first day of the planned window must have arrived in laboratory time. The application does not set this automatically."
+        },
+        {
+          "label": "Cancelled",
+          "description": "Can be selected before the planned window opens. Both Missed and Cancelled close dispatch without removing the visit."
+        },
+        {
+          "label": "Restore visit",
+          "description": "Keeps the original plan and scheduled date and reopens dispatch. The site link, directory site and organization must all be active."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "If the status changed",
+          "description": "If the record changes while this form is open, reload the page and compare the latest details before submitting again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers, laboratory supervisors and accessioning and client services staff can make this change. Administrators can work across studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/scheduling.py",
+    "studies/tests/test_visit_status.py",
+    "specimens/services.py"
+  ]
+}

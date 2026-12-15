@@ -1,0 +1,17 @@
+{% comment %}
+Saved portal scope for the account's current organization. clients.views._portal_accounts
+supplies access.last_day and access.ended using the database clock. Expiry removes access
+to the sites and their visits, even for a manifest the account itself recorded.
+{% endcomment %}
+{% if access is None %}
+  <span class="vr-muted">No site access (not set)</span>
+{% elif access.ended %}
+  <span class="vr-muted">No site access (ended after {{ access.last_day|date:"Y-m-d" }})</span>
+{% else %}
+  {% if access.whole_organization %}
+    The whole organization
+  {% else %}
+    {% for site in access.sites.all %}{{ site.name }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="vr-muted">No site access</span>{% endfor %}
+  {% endif %}
+  {% if access.last_day %}<span class="d-block vr-muted small">Last day {{ access.last_day|date:"Y-m-d" }}</span>{% endif %}
+{% endif %}

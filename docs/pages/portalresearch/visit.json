@@ -1,0 +1,162 @@
+{
+  "id": "portalresearch-visit",
+  "routes": [
+    "portal-visit"
+  ],
+  "title": "Study visit",
+  "purpose": "Check one scheduled visit against its requirements and follow up on the site's dispatch.",
+  "summary": "Before dispatch, check the expected containers for this visit. After a manifest is recorded, follow each container's status and answer any questions the laboratory sends to your site.",
+  "tasks": [
+    {
+      "title": "Prepare a declaration",
+      "steps": [
+        "Check the participant code, scheduled date and [[Site]] against your records.",
+        "Review the [[Protocol version]] and the rows under [[Expected containers]].",
+        "Select [[Record dispatch]] to enter the site's declaration."
+      ]
+    },
+    {
+      "title": "Follow up on a dispatch",
+      "steps": [
+        "Select [[Dispatch manifest]] to review the original declaration, then return to this visit.",
+        "Check [[Containers]] for the latest receipt status and any unexpected arrivals.",
+        "Under [[Laboratory queries]], select [[Answer query]] beside the question you can answer."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Reply needed]] means at least one question is still waiting for the site. Select [[Check the open queries]] to reach the full list.",
+    "[[Manifest recorded]] confirms the declaration. Check [[Received]] on each container for an actual receipt time.",
+    "[[Outside window]] compares the collection date with the scheduled window. A later dispatch alone does not trigger a timing query.",
+    "After a site reply the laboratory reviews the question. Only the laboratory can resolve it.",
+    "The portal shows codes and dispatch information. Laboratory results and internal notes stay with the laboratory."
+  ],
+  "sections": [
+    {
+      "title": "Visit details",
+      "paragraphs": [
+        "You need current portal access to the active site and its organization. The study must still include the site. If a saved visit link stops working, check Study visits or contact the laboratory."
+      ],
+      "items": [
+        {
+          "label": "Study visits",
+          "description": "Return to the list, with the filters from the visit link when available."
+        },
+        {
+          "label": "Visit heading",
+          "description": "Visit name and any time point, the study and participant codes, and the scheduled date. Check all of them before declaring or answering."
+        },
+        {
+          "label": "Visit status",
+          "description": "Awaiting dispatch means no declaration yet. Manifest recorded means one exists. Reply needed takes priority when a question awaits the site. Check the open queries takes you to Laboratory queries. A Missed or Cancelled visit shows its schedule without dispatch actions or required containers. Contact the laboratory to correct its status."
+        },
+        {
+          "label": "Site",
+          "description": "The site name and its code for this study."
+        },
+        {
+          "label": "Protocol version",
+          "description": "The published schedule used for this visit. Later versions leave its requirements in place."
+        },
+        {
+          "label": "Manifest reference",
+          "description": "The reference entered when the site or laboratory recorded the declaration. Dispatch time is the time they supplied, including the time of the omission if nothing was sent."
+        },
+        {
+          "label": "Planned window",
+          "description": "The first and last permitted dates under the visit's protocol, including both ends. A single date means the window covers that day only. The time zone shown below the dates is the laboratory's."
+        },
+        {
+          "label": "Collection time",
+          "description": "The actual time supplied for the visit. Unknown means no time was entered and no date comparison was possible. A recorded time is shown in the laboratory time zone used for the declaration."
+        },
+        {
+          "label": "Outside window",
+          "description": "The collection date was earlier or later than the planned window in the recorded time zone. Each declared barcode opens a separate timing query. The original timing stays visible after review."
+        }
+      ]
+    },
+    {
+      "title": "Before and after dispatch",
+      "items": [
+        {
+          "label": "Expected containers",
+          "description": "Before declaration, each row pairs a required test code with a specimen type. If requirements are missing, ask the laboratory to check the visit."
+        },
+        {
+          "label": "Record dispatch",
+          "description": "Open the declaration while the visit is scheduled and has no manifest. The laboratory must restore a missed or cancelled visit before the action becomes available again."
+        },
+        {
+          "label": "Dispatch manifest",
+          "description": "Open the original read-only declaration once recorded. Contact the laboratory if you find a mistake."
+        },
+        {
+          "label": "Containers",
+          "description": "After declaration, the count covers the visit's declared lines and any unexpected arrivals. If there are no lines, ask the laboratory to check the manifest."
+        },
+        {
+          "label": "Barcode or line",
+          "description": "The container's identifier, or a line number for a declared omission. Match this to any question below."
+        },
+        {
+          "label": "Timing hold",
+          "description": "The laboratory received this container and needs to review the collection time. A site reply alone does not remove the hold. A separate question can still be open for the same container."
+        },
+        {
+          "label": "Status",
+          "description": "Awaiting receipt means the site declared a barcode. Not sent means the site confirmed an omission. Missing means the laboratory could not account for a declared item. A received container can be Accepted, On hold or Rejected."
+        },
+        {
+          "label": "Specimen type and Test code",
+          "description": "The recorded type and the required test code. Unexpected indicates an additional arrival without a matching requirement."
+        },
+        {
+          "label": "Received",
+          "description": "The laboratory's recorded receipt time. A dash means there is no recorded receipt for this line."
+        }
+      ]
+    },
+    {
+      "title": "Laboratory queries",
+      "items": [
+        {
+          "label": "Container",
+          "description": "The barcode or line number and the kind of discrepancy. The count includes resolved questions. An empty section means no questions have been posted for this visit."
+        },
+        {
+          "label": "Question",
+          "description": "The question the laboratory sent to the site and when it opened."
+        },
+        {
+          "label": "Status",
+          "description": "Reply needed is open to a site response. Site replied awaits laboratory review. Resolved shows when the laboratory closed the question, with or without a site reply."
+        },
+        {
+          "label": "Site reply",
+          "description": "The recorded answer and time, or No reply if the laboratory closed the question without an answer."
+        },
+        {
+          "label": "Answer query",
+          "description": "Send one reply for this question on behalf of the site. Questions about the same container may need separate replies. Only open, unanswered questions offer this action. Reload the visit if someone else already responded or the laboratory closed it."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "portalresearch/selectors.py",
+    "portalresearch/templates/portalresearch/visit.html",
+    "portalresearch/templates/portalresearch/_visit_status.html",
+    "portalresearch/tests/test_portal.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "clients/portal.py",
+    "specimens/models.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "portalresearch/templates/portalresearch/_timing.html",
+    "studies/scheduling.py"
+  ]
+}

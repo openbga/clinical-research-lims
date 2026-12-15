@@ -1,0 +1,170 @@
+{
+  "id": "portal-home",
+  "routes": [
+    "portal:home"
+  ],
+  "title": "Client portal home",
+  "purpose": "See what the laboratory has on file for your organization, the sites and contacts your account may see, and how to reach the laboratory.",
+  "summary": "Check the details the laboratory has for your organization or open study visits at sites your account can access. Contact the laboratory to correct a detail or ask about a missing site.",
+  "tasks": [
+    {
+      "title": "Check visits and shipments",
+      "steps": [
+        "Select [[Open study visits]] for your sites. Look for visits awaiting a manifest or a reply.",
+        "If a visit is missing, check [[Sites]] and ask the laboratory to confirm your site access and the study assignment."
+      ]
+    },
+    {
+      "title": "Check your organization's details",
+      "steps": [
+        "Read the [[Your organization]] panel for the name, email, phone and mailing address the laboratory has on file."
+      ]
+    },
+    {
+      "title": "Find who the laboratory deals with at your organization",
+      "steps": [
+        "Read the [[Contacts on file]] panel for names, roles, emails and phone numbers."
+      ]
+    },
+    {
+      "title": "Contact the laboratory",
+      "steps": [
+        "Read the [[Your laboratory]] panel and use its phone number, email or address."
+      ]
+    },
+    {
+      "title": "Correct a detail or a contact",
+      "steps": [
+        "Contact the laboratory using the details in [[Your laboratory]]. It makes the change."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You see only your own organization. Nothing about other organizations is shown.",
+    "You cannot change the organization details, sites or contacts here. The laboratory keeps them.",
+    "With [[No current site access]], you can still see your organization and its organization-wide contacts on Home. Your study visits and past manifests are unavailable.",
+    "Announcements from the laboratory appear at the top and cannot be dismissed. Staff-only notes about your organization and its sites are never shown here."
+  ],
+  "sections": [
+    {
+      "title": "Page header",
+      "items": [
+        {
+          "label": "Open study visits",
+          "description": "Opens the visit list for sites currently available to you. You can record a dispatch, review the original manifest or answer a query. The organization, site and link to the study must all be active. Laboratory results and staff notes stay private."
+        },
+        {
+          "label": "Site access required",
+          "description": "This notice appears if access has never been granted here, has ended or covers no sites. You can still see your organization and contacts who serve it as a whole. A visit, manifest or reply requires current access to that site, even if you recorded it. Ask the laboratory to check your access."
+        },
+        {
+          "label": "Organization name",
+          "description": "The page title is your organization's name."
+        },
+        {
+          "label": "Account code and access",
+          "description": "The header shows your organization's account code when recorded. Whole organization covers all its active sites. A site count shows the active sites available under a limited grant. No current site access means there is no grant in force for this organization."
+        },
+        {
+          "label": "Introduction",
+          "description": "A line saying what the laboratory, by name, has on file for your organization."
+        },
+        {
+          "label": "Announcements",
+          "description": "Laboratory announcements showing now for client portal accounts, newest first. Nothing is drawn when there are none."
+        }
+      ]
+    },
+    {
+      "title": "Your organization",
+      "items": [
+        {
+          "label": "Organization",
+          "description": "Your organization's name as the laboratory has it."
+        },
+        {
+          "label": "General email",
+          "description": "The organization's shared address, as a link that opens your email application. Blank when none is recorded."
+        },
+        {
+          "label": "Main phone",
+          "description": "The organization's main number. On a phone, tap it to call."
+        },
+        {
+          "label": "Mailing address",
+          "description": "Street address, suite, building or PO box, then city, state, province or region and postal code, then country, or Not recorded."
+        }
+      ]
+    },
+    {
+      "title": "Sites",
+      "paragraphs": [
+        "Only active sites appear. Whole-organization access includes all of them. A site grant includes only listed sites. Access is checked again when you open a study visit."
+      ],
+      "items": [
+        {
+          "label": "Site",
+          "description": "The site's name, with the laboratory's site code beside it when there is one."
+        },
+        {
+          "label": "Kind, Phone",
+          "description": "The kind of site (for example Practice office or clinic, Hospital or hospital department, Specimen collection site) and its phone, which places a call on a phone."
+        },
+        {
+          "label": "No sites to show",
+          "description": "No active sites are available to this account. Ask the laboratory to check the site's status and your current access."
+        }
+      ]
+    },
+    {
+      "title": "Contacts on file",
+      "paragraphs": [
+        "Only active contacts appear. Whole-organization access includes them all. Otherwise you see contacts serving the whole organization and, with a current site grant, contacts who serve a listed site."
+      ],
+      "items": [
+        {
+          "label": "Name, Role, Email, Phone",
+          "description": "As the laboratory recorded them; a dash when empty. The email opens your email application and the phone places a call on a phone."
+        },
+        {
+          "label": "No contacts on file",
+          "description": "The empty state: ask the laboratory to add the people it should contact at your organization."
+        }
+      ]
+    },
+    {
+      "title": "Your laboratory",
+      "items": [
+        {
+          "label": "Logo",
+          "description": "The laboratory's current logo, when it has one."
+        },
+        {
+          "label": "Laboratory, Phone, Email, Address",
+          "description": "The laboratory's name and how to reach it, as the laboratory recorded them in its profile. The phone and email are links; the address shows Not recorded when empty. The profile's certificates and its security and privacy contacts are not shown to client accounts."
+        }
+      ]
+    },
+    {
+      "title": "Who can open this page",
+      "items": [
+        {
+          "label": "Client portal accounts only",
+          "description": "An active account that belongs to a client organization. Staff accounts are refused, and an account that is inactive is refused. Every query starts from your own organization."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "clients/portal_urls.py",
+    "clients/portal.py",
+    "clients/models.py",
+    "core/lab_profile.py",
+    "core/announcements.py",
+    "clients/templates/clients/portal/home.html",
+    "templates/layouts/portal.html",
+    "portalresearch/views.py",
+    "portalresearch/tests/test_portal.py",
+    "studies/permissions.py"
+  ]
+}

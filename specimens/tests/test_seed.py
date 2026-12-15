@@ -1,0 +1,29 @@
+"""The synthetic tour presents a mix of staff and portal decisions."""
+
+import pytest
+from django.core.management import call_command
+
+from accounts.models import User
+from core import seeding
+from specimens.models import Discrepancy, Specimen
+from specimens.selectors import eligible_specimens, portal_discrepancies, portal_specimens
+
+
+@pytest.mark.django_db
+def test_fresh_seed_includes_scoped_records_and_rerun_is_idempotent(monkeypatch):
+    monkeypatch.setattr(seeding, "SEED_APPS", ("clients", "studies", "specimens"))
+    monkeypatch.setenv("DEMO_PASSWORD", "synthetic-test-password-only")
+    monkeypatch.delenv("DEMO_ADMIN_PASSWORD", raising=False)
+    call_command("seed_demo", verbosity=0)
+    assert eligible_specimens().count() == 14
+    assert eligible_specimens().filter(visit__participant__study__code="ORBIT-02").count() == 2
+    assert Specimen.objects.filter(status="declared").count() == 3
+    assert Discrepancy.objects.filter(resolved_at__isnull=True).count() == 3
+    hospital = User.objects.get(username="demo_client_site")
+    site = User.objects.get(username="demo_client")
+    assert portal_discrepancies(hospital).get().kind == "not_sent"
+    assert portal_discrepancies(site).filter(answered_at__isnull=False).count() == 1
+    assert not portal_specimens(site).filter(parent__isnull=False).exists()
+    count = Specimen.objects.count()
+    call_command("seed_demo", verbosity=0)
+    assert Specimen.objects.count() == count

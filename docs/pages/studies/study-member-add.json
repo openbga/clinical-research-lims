@@ -1,0 +1,69 @@
+{
+  "id": "studies-study-member-add",
+  "routes": [
+    "study-member-add"
+  ],
+  "title": "Add team member",
+  "purpose": "Give a laboratory staff member access to the study within their existing role.",
+  "summary": "A team assignment opens existing records and new work in this study. The person’s laboratory roles still determine which actions are available.",
+  "tasks": [
+    {
+      "title": "Choose a colleague",
+      "steps": [
+        "Search [[Team member]] by username or first or last name.",
+        "Verify the selected account and the study code."
+      ]
+    },
+    {
+      "title": "Save the assignment",
+      "steps": [
+        "Select [[Add team member]].",
+        "Check that the colleague appears as Assigned under [[Study team]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The picker excludes your own account, administrators, inactive accounts, portal users and staff without an eligible study role.",
+    "An administrator already has access to every study.",
+    "If the colleague is already listed as suspended, restore the existing assignment."
+  ],
+  "sections": [
+    {
+      "title": "Assignment",
+      "items": [
+        {
+          "label": "Team member",
+          "description": "Required. Study managers, supervisors, reviewers, analysts, data managers and accessioning and client services staff can be assigned. A billing role alone is insufficient."
+        },
+        {
+          "label": "Add team member",
+          "description": "Records one assignment for this account and study. A change in role or active status before saving may invalidate the choice."
+        },
+        {
+          "label": "Portal access",
+          "description": "Manage investigator site links separately. This staff assignment does not create a client portal grant."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "If asked, confirm your identity with your password and any requested authenticator or recovery code. A recent confirmation in this browser may still be valid.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "accounts/confirmation.py",
+    "studies/services.py",
+    "studies/lookups.py",
+    "studies/tests/test_permissions.py"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "portalresearch-manifest",
+  "routes": [
+    "portal-manifest"
+  ],
+  "title": "Dispatch manifest",
+  "purpose": "Review the original dispatch declaration for a study visit.",
+  "summary": "Check what the site declared for this visit. The original barcodes and confirmed omissions stay on the manifest as the laboratory records arrivals and follows up on queries.",
+  "tasks": [
+    {
+      "title": "Check the original declaration",
+      "steps": [
+        "Match the study and participant codes with [[Site]] and [[Scheduled]].",
+        "Check [[Manifest reference]] and [[Dispatch time]].",
+        "Review each [[Declared barcode]] or [[Not sent]] entry against the site record."
+      ]
+    },
+    {
+      "title": "Check what happened after dispatch",
+      "steps": [
+        "Follow the [[visit]] link near the top of this page.",
+        "Review [[Containers]] for arrivals and [[Laboratory queries]] for questions about the dispatch."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Manifest recorded]] means the declaration is on file. It gives no confirmation of arrival.",
+    "[[Recorded]] is the time the declaration was saved. It can be later than [[Dispatch time]].",
+    "The original declaration cannot be edited. If you find a mistake, contact the laboratory with the study code and [[Manifest reference]].",
+    "[[Outside window]] refers to the collection date. Check the [[visit]] for current query status."
+  ],
+  "sections": [
+    {
+      "title": "Dispatch details",
+      "paragraphs": [
+        "A visit has at most one original manifest. You need current site access and an active organization, site and study assignment each time you open it. Losing site access also closes access to manifests you recorded. Ask the laboratory to check your access if a link stops working."
+      ],
+      "items": [
+        {
+          "label": "Manifest recorded",
+          "description": "A declaration exists for the study code, participant code and visit shown at the top, even if the site sent nothing."
+        },
+        {
+          "label": "Manifest reference",
+          "description": "The shipment or site reference supplied with the declaration. A reference can cover more than one visit."
+        },
+        {
+          "label": "Site",
+          "description": "The participant's site name and its code for the study."
+        },
+        {
+          "label": "Protocol version",
+          "description": "The version of the published schedule that supplied this visit's requirements."
+        },
+        {
+          "label": "Scheduled",
+          "description": "The planned visit date."
+        },
+        {
+          "label": "Planned window",
+          "description": "The first and last permitted dates under the visit's protocol, including both ends. A single date means the window covers that day only. The time zone shown below the dates is the laboratory's."
+        },
+        {
+          "label": "Collection time",
+          "description": "The actual time supplied for the visit. Unknown means no time was entered and no date comparison was possible. A recorded time is shown in the laboratory time zone used for the declaration."
+        },
+        {
+          "label": "Outside window",
+          "description": "The collection date was earlier or later than the planned window in the recorded time zone. Each declared barcode opens a separate timing query. The original timing stays visible after review."
+        },
+        {
+          "label": "Dispatch time",
+          "description": "When the site sent the declared containers, or when it recorded the omission if nothing was sent."
+        },
+        {
+          "label": "Recorded",
+          "description": "When the system saved the manifest, shown separately from the time supplied for dispatch."
+        }
+      ]
+    },
+    {
+      "title": "Declared containers",
+      "items": [
+        {
+          "label": "Test code and Specimen type",
+          "description": "Each row represents one requirement on the visit's schedule. The count includes omissions. Contact the laboratory if there are no lines."
+        },
+        {
+          "label": "Declared barcode",
+          "description": "The original barcode on that line. Not sent means the declaration confirmed that the site omitted the item."
+        },
+        {
+          "label": "Visit",
+          "description": "Use the visit link or the visit name above the heading to see current receipt decisions, unexpected arrivals and site questions. Study visits returns to the list."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "portalresearch/templates/portalresearch/manifest.html",
+    "portalresearch/tests/test_portal.py",
+    "studies/permissions.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "portalresearch/templates/portalresearch/_timing.html",
+    "studies/models.py",
+    "studies/scheduling.py"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "studies-study-create",
+  "routes": [
+    "study-create"
+  ],
+  "title": "New study",
+  "purpose": "Create the study record and open its first protocol draft.",
+  "summary": "Check the sponsor’s study code and version label before saving. The code, title and sponsor stay fixed across amendments.",
+  "tasks": [
+    {
+      "title": "Enter study details",
+      "steps": [
+        "Copy the sponsor’s [[Study code]], [[Study title]] and [[Sponsor]] into the form.",
+        "Enter the label of the first schedule in [[Protocol version]]."
+      ]
+    },
+    {
+      "title": "Start the first schedule",
+      "steps": [
+        "Check the details and select [[Create study]].",
+        "On the new study page, select [[Review draft]] to add a visit."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Choose a code that another study does not use, including variations in letter case.",
+    "A study manager or supervisor who creates a study joins its team. Administrators already have access to every study.",
+    "Publishing a protocol and linking an active site make participant registration available."
+  ],
+  "sections": [
+    {
+      "title": "Required details",
+      "items": [
+        {
+          "label": "Study code",
+          "description": "Start with a letter or digit. Use up to 40 letters, digits, periods, hyphens, slashes or underscores. Case alone does not make a code distinct."
+        },
+        {
+          "label": "Study title",
+          "description": "The full title, up to 160 characters. The title remains the same across protocol versions."
+        },
+        {
+          "label": "Sponsor",
+          "description": "Name of the organization responsible for this study, up to 160 characters. This text does not grant portal access."
+        },
+        {
+          "label": "Protocol version",
+          "description": "Sponsor’s label for the first draft, up to 60 characters. Each amendment needs another label."
+        },
+        {
+          "label": "Transfer text",
+          "description": "Use single-line text without control characters or a leading =, +, - or @ sign. The laboratory sends these labels unchanged in sponsor data."
+        },
+        {
+          "label": "Create study",
+          "description": "Saves the study and first draft together. A rejected draft leaves no partial study."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/services.py",
+    "studies/validators.py",
+    "studies/tests/test_permissions.py"
+  ]
+}

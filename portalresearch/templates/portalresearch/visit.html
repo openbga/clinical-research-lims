@@ -1,0 +1,126 @@
+{% extends "layouts/portal.html" %}
+{% load ui %}
+{% block breadcrumbs %}{% breadcrumbs section="Study visits" section_url=list_url %}{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% include "portalresearch/_visit_status.html" with visit=visit only %}</li>
+  <li>Study <span class="vr-id vr-id-wrap">{{ study.code }}</span></li>
+  <li>Participant <span class="vr-id vr-id-wrap">{{ participant.code }}</span></li>
+  <li>Scheduled <time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time></li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if visit.shipment %}
+    <a class="btn btn-outline-secondary" href="{% url 'portal-manifest' visit.pk %}">Dispatch manifest</a>
+  {% elif visit.portal_status == "awaiting" %}
+    <a class="btn btn-primary" href="{% url 'portal-dispatch' visit.pk %}">Record dispatch</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if visit.portal_status == "reply" %}
+  {% notice tone="warning" label="Reply needed" %}The laboratory has a question about this visit. <a href="#queries-heading">Check the open queries</a>.{% endnotice %}
+{% elif visit.status != "scheduled" %}
+  {% notice tone="neutral" label=visit.get_status_display %}This visit cannot accept a dispatch. Contact the laboratory if the schedule needs correction.{% endnotice %}
+{% endif %}
+{% record_layout %}
+  {% fill lead %}
+    {% panel title="Visit details" %}
+      <dl class="vr-facts">
+        {% fact label="Site" %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
+        {% fact label="Protocol version" value=visit.plan.protocol.label %}
+        {% if visit.shipment %}
+          {% fact label="Manifest reference" value=visit.shipment.reference class="vr-id vr-id-wrap" wide=True %}
+        {% endif %}
+        {% include "portalresearch/_timing.html" with visit=visit only %}
+      </dl>
+    {% endpanel %}
+  {% endfill %}
+
+  {% if visit.shipment %}
+  {% panel title="Containers" count=specimens|length table=True class="mb-3" %}
+    {% list_results items=specimens empty_title="No containers on file" empty_body="Ask the laboratory to check the manifest." %}
+      <div class="vr-table-wrap"><table class="table vr-table">
+        <thead><tr><th scope="col">Barcode or line</th><th scope="col">Status</th><th scope="col">Specimen type</th><th scope="col">Test code</th><th scope="col">Received</th></tr></thead>
+        <tbody>
+          {% for item in specimens %}
+          <tr>
+            <th scope="row"><span class="vr-id vr-id-wrap">{{ item.identifier }}</span></th>
+            <td>{% status label=item.get_status_display tone=item.tone plain=True %}</td>
+            <td><span class="text-wrap vr-break-anywhere">{{ item.specimen_type }}</span></td>
+            <td>{% if item.requirement %}<span class="vr-id vr-id-wrap">{{ item.requirement.test_code }}</span>{% else %}Unexpected{% endif %}</td>
+            <td class="vr-nowrap">{% if item.received_at %}<time datetime="{{ item.received_at|date:'c' }}">{{ item.received_at|date:"Y-m-d H:i T" }}</time>{% else %}—{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+
+  {% panel title="Laboratory queries" heading_id="queries-heading" count=questions|length table=True %}
+    {% list_results items=questions empty_title="No queries for this visit" empty_body="If the laboratory needs more information, its question will appear here." %}
+      <div class="vr-table-wrap"><table class="table vr-table">
+        <thead><tr><th scope="col">Container</th><th scope="col">Status</th><th scope="col">Question</th><th scope="col">Site reply</th></tr></thead>
+        <tbody>
+          {% for query in questions %}
+          <tr>
+            <th scope="row">
+              <div>
+                <span class="vr-id vr-id-wrap">{{ query.specimen.identifier }}</span>
+                <span class="vr-sub">{{ query.get_kind_display }}</span>
+              </div>
+            </th>
+            <td>
+              {% if query.resolved_at %}
+                <div>
+                  {% status label="Resolved" tone="success" plain=True %}
+                  <time class="vr-sub" datetime="{{ query.resolved_at|date:'c' }}">{{ query.resolved_at|date:"Y-m-d H:i T" }}</time>
+                </div>
+              {% elif query.answered_at %}
+                {% status label="Site replied" tone="progress" plain=True %}
+              {% else %}
+                {% status label="Reply needed" tone="warning" plain=True %}
+              {% endif %}
+            </td>
+            <td class="vr-wrap">
+              <div>
+                {{ query.question }}
+                <time class="vr-sub" datetime="{{ query.opened_at|date:'c' }}">{{ query.opened_at|date:"Y-m-d H:i T" }}</time>
+              </div>
+            </td>
+            <td{% if query.answered_at %} class="vr-wrap"{% endif %}>
+              {% if query.answered_at %}
+                <div class="vr-break-anywhere">
+                  {{ query.answer|linebreaksbr }}
+                  <time class="vr-sub" datetime="{{ query.answered_at|date:'c' }}">{{ query.answered_at|date:"Y-m-d H:i T" }}</time>
+                </div>
+              {% elif not query.resolved_at %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'portal-answer' query.pk %}">
+                  Answer query<span class="visually-hidden"> for {{ query.specimen.identifier }}, {{ query.get_kind_display }}</span>
+                </a>
+              {% else %}
+                No reply
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% elif visit.portal_status == "awaiting" %}
+  {% with requirements=visit.requirements %}
+  {% panel title="Expected containers" count=requirements|length table=True %}
+    {% list_results items=requirements empty_title="No requirements" empty_body="Contact the laboratory to confirm this visit's schedule." %}
+      <div class="vr-table-wrap"><table class="table vr-table">
+        <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th></tr></thead>
+        <tbody>
+          {% for requirement in requirements %}
+          <tr><th scope="row"><span class="vr-id vr-id-wrap">{{ requirement.test_code }}</span></th><td><span class="text-wrap vr-break-anywhere">{{ requirement.specimen_type }}</span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% endwith %}
+  {% endif %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=visit.label %}{% endblock %}

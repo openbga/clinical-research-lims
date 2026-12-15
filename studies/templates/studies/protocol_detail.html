@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as studies_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section="Studies" section_url=studies_url record=study.code record_url=study_url current=protocol.label %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if draft %}{% status label="Draft" tone="progress" plain=True %}{% elif protocol == current %}{% status label="Current" tone="success" plain=True %}{% else %}{% status label="Earlier" tone="neutral" plain=True %}{% endif %}</li>
+  <li>{{ plans|length }} planned visit{{ plans|length|pluralize }}</li>
+  {% if draft %}<li>Draft revision {{ protocol.revision }}</li>{% endif %}
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if can_edit %}
+    <a class="btn btn-outline-secondary" href="{% url 'plan-add' protocol.pk %}">{% icon name="plus-lg" %}Add visit</a>
+    {% if ready %}<a class="btn btn-primary" href="{% url 'protocol-publish' protocol.pk %}">Publish protocol</a>{% endif %}
+  {% elif can_manage and protocol == current and not open_draft %}
+    <a class="btn btn-primary" href="{% url 'protocol-amend' protocol.pk %}">Start amendment</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if draft and not ready %}
+  {% notice tone="warning" label="Incomplete schedule" %}Publication requires at least one visit and a specimen requirement for every visit.{% endnotice %}
+{% elif draft %}
+  {% notice tone="info" label="Draft" %}Publication freezes this schedule. Existing visits keep their original requirements.{% endnotice %}
+{% elif protocol != current %}
+  {% notice tone="neutral" label="Earlier version" %}New participants use <a href="{% url 'protocol-detail' current.pk %}">version {{ current.label }}</a>.{% endnotice %}
+{% elif open_draft %}
+  {% notice tone="info" label="Amendment in progress" %}<a href="{% url 'protocol-detail' open_draft.pk %}">Draft {{ open_draft.label }}</a> does not change this schedule until published.{% endnotice %}
+{% endif %}
+{% page_toc items=toc %}
+{% record_layout %}
+  {% fill lead %}
+  {% panel title="Protocol" heading_id="protocol-heading" %}
+    {% fill actions %}{% if can_edit %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-edit' protocol.pk %}">Edit version</a>{% endif %}{% endfill %}
+    <dl class="vr-facts">
+      {% fact label="Study" %}<a href="{% url 'study-detail' study.pk %}">{{ study.title }}</a>{% endfact %}
+      {% fact label="Sponsor" value=study.sponsor %}
+      {% if not draft %}
+        {% fact label="Published" %}<time datetime="{{ protocol.published_at|date:'c' }}">{{ protocol.published_at|date:"Y-m-d H:i" }}</time>{% endfact %}
+        {% fact label="Published by" value=protocol.published_by.get_full_name|default:protocol.published_by.username %}
+      {% endif %}
+    </dl>
+  {% endpanel %}
+  {% endfill %}
+  {% for plan in plans %}
+    {% panel title=plan.name heading_id=plan.heading_id table=True class="mb-3" %}
+      {% fill title %}{{ plan }}{% endfill %}
+      {% fill count %}Day {{ plan.day }} · {{ plan.early_days }}d early / {{ plan.late_days }}d late{% endfill %}
+      {% fill actions %}{% if can_edit %}
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'plan-edit' plan.pk %}">Edit visit<span class="visually-hidden"> {{ plan }}</span></a>
+        {% if not plan.requirements.all %}<a class="btn btn-sm btn-outline-danger" href="{% url 'plan-remove' plan.pk %}">Remove visit<span class="visually-hidden"> {{ plan }}</span></a>{% endif %}
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'requirement-add' plan.pk %}">Add requirement<span class="visually-hidden"> to {{ plan }}</span></a>
+      {% endif %}{% endfill %}
+      {% list_results items=plan.requirements.all empty_title="No requirements" empty_body="Add a specimen type, test code and reporting unit for each expected container." %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table">
+        <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th><th scope="col">Unit</th>{% if can_edit %}<th scope="col">Action</th>{% endif %}</tr></thead>
+        <tbody>{% for item in plan.requirements.all %}
+          <tr>
+            <th scope="row">{% if can_edit %}<a class="vr-row-link" href="{% url 'requirement-edit' item.pk %}">{{ item.test_code }}<span class="visually-hidden"> in {{ plan }}</span></a>{% else %}{{ item.test_code }}{% endif %}</th>
+            <td>{{ item.specimen_type }}</td>
+            <td>{{ item.unit }}</td>
+            {% if can_edit %}<td><a class="btn btn-sm btn-outline-danger" href="{% url 'requirement-remove' item.pk %}">Remove<span class="visually-hidden"> {{ item.test_code }} from {{ plan }}</span></a></td>{% endif %}
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+      {% endlist_results %}
+    {% endpanel %}
+  {% endfor %}
+  {% history_panel events=history newest_first=True heading_id="history-heading" count=history|length %}{% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}

@@ -1,0 +1,219 @@
+"""Results for assigned laboratory staff. Only the record and action pages display values."""
+
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
+from django.views.decorators.http import require_http_methods, require_safe
+
+from accounts.roles import effective_roles, require_role
+from attachments.downloads import file_response
+from core import access
+from core.concurrency import one_reading, reading_account
+from core.lists import list_response, return_list_params
+from core.models import AccessKind
+from studies.permissions import staff_studies
+
+from . import csv_entry
+from .forms import ConfirmImportForm, EntryForm, ImportForm, ReviewForm, WorklistFilter
+from .models import Decision, Quality
+from .permissions import ENTRY_ROLES, REVIEW_ROLES
+from .selectors import State, result_worklist
+from .services import confirm_import, preview_import, review_result, submit_result
+
+COLUMNS = {
+    "specimen": "barcode",
+    "study": "visit__participant__study__code",
+    "test": "requirement__test_code",
+    "received": "received_at",
+    "state": "result_state",
+}
+
+
+@login_required
+@require_safe
+@one_reading()
+def result_list(request):
+    actor = reading_account(request)
+    return list_response(
+        request,
+        queryset=result_worklist(actor),
+        columns=COLUMNS,
+        default_sort="received",
+        form_class=WorklistFilter,
+        search_fields=("barcode", "visit__participant__study__code", "requirement__test_code"),
+        filter_fields={"state": "result_state"},
+        template="results/worklist.html",
+        title="Results",
+        placeholder="Barcode, study code or test code",
+        inline=("state",),
+        extra={"can_enter": bool(effective_roles(actor).intersection(ENTRY_ROLES))},
+    )
+
+
+def _record(request, pk):
+    actor = reading_account(request)
+    specimen = get_object_or_404(
+        result_worklist(actor).select_related("visit__plan__protocol"), pk=pk
+    )
+    revisions = list(
+        specimen.results.select_related("entered_by", "review__reviewer").order_by("revision")
+    )
+    latest = revisions[-1] if revisions else None
+    roles = effective_roles(actor)
+    entry_label = {
+        State.NEW: "Record result",
+        State.RELEASED: "Amend result",
+        State.RETURNED: "Correct result",
+        State.HOLD: "Update held result",
+    }.get(specimen.result_state)
+    return {
+        "specimen": specimen,
+        "latest": latest,
+        "revisions": revisions,
+        "prior_release": next((r for r in reversed(revisions[:-1]) if r.released_at), None),
+        "can_enter": bool(roles.intersection(ENTRY_ROLES)),
+        "can_review": bool(roles.intersection(REVIEW_ROLES)),
+        "is_entrant": any(r.entered_by_id == actor.pk for r in revisions),
+        "entry_label": entry_label,
+        "list_url": reverse("result-list", query=return_list_params(request, WorklistFilter)),
+        "detail_url": reverse("result-detail", args=[pk]),
+    }
+
+
+@login_required
+@require_safe
+@one_reading()
+def result_detail(request, pk):
+    context = _record(request, pk)
+    specimen = context["specimen"]
+    context["page_title"] = f"Result for {specimen.barcode}"
+    access.note(request, AccessKind.RECORD, target=context["latest"] or specimen)
+    if context["latest"]:
+        access.note(request, AccessKind.HISTORY, target=specimen)
+    return render(request, "results/detail.html", context)
+
+
+@login_required
+@sensitive_post_parameters("value", "reason")
+@require_http_methods(["GET", "HEAD", "POST"])
+def result_action(request, pk, *, review=False):
+    """Draw from one snapshot, then repeat authorization and state checks at the write."""
+    posted = request.method == "POST"
+    data = request.POST if posted else None
+    with one_reading():
+        context = _record(request, pk)
+        specimen, latest = context["specimen"], context["latest"]
+        if review:
+            if not context["can_review"] or context["is_entrant"]:
+                raise PermissionDenied
+            available = specimen.result_state == State.REVIEW
+            title = "Review result"
+            form = ReviewForm(data, initial={"expected_revision": latest.revision if latest else 0})
+            submit_label = "Record decision"
+        else:
+            if not context["can_enter"]:
+                raise PermissionDenied
+            available = bool(context["entry_label"])
+            title = context["entry_label"] or "Record result"
+            form = EntryForm(data, specimen=specimen, latest=latest)
+            submit_label = "Save revision" if latest else "Save result"
+    if not available:
+        messages.warning(request, "Check the current status before continuing.")
+        return redirect(context["detail_url"])
+    if posted and form.is_valid():
+        try:
+            if review:
+                decision = review_result(actor=request.user, specimen_id=pk, **form.cleaned_data)
+                message = (
+                    "Result released."
+                    if decision.decision == Decision.RELEASE
+                    else "Result returned for correction."
+                )
+            else:
+                entry = submit_result(actor=request.user, specimen_id=pk, **form.cleaned_data)
+                message = (
+                    "Result on QC hold."
+                    if entry.qc == Quality.HOLD
+                    else "Result saved for independent review."
+                )
+        except ValidationError as exc:
+            form.add_error(None, exc)
+        else:
+            messages.success(request, message)
+            return redirect(context["detail_url"])
+    if latest:
+        access.note(request, AccessKind.RECORD, target=latest)
+        if review and context["prior_release"]:
+            access.note(request, AccessKind.RECORD, target=context["prior_release"])
+    return render(
+        request,
+        "results/action.html",
+        {
+            **context,
+            "page_title": title,
+            "submit_label": submit_label,
+            "form": form,
+            "review": review,
+        },
+    )
+
+
+@login_required
+@require_safe
+@one_reading()
+def result_template(request):
+    require_role(reading_account(request), *ENTRY_ROLES)
+    return file_response(
+        csv_entry.HEADER,
+        content_type="text/csv; charset=utf-8",
+        size=len(csv_entry.HEADER),
+        filename="result-template.csv",
+    )
+
+
+@login_required
+@sensitive_post_parameters()
+@sensitive_variables()
+@require_http_methods(["GET", "HEAD", "POST"])
+def result_import(request):
+    """Preview without retaining an upload. Confirmation opens a fresh write transaction."""
+    posted = request.method == "POST"
+    with one_reading():
+        actor = reading_account(request)
+        require_role(actor, *ENTRY_ROLES)
+        if not posted or "preview" not in request.POST:
+            form = ImportForm(
+                request.POST if posted else None,
+                request.FILES if posted else None,
+                studies=staff_studies(actor),
+            )
+            context = {"page_title": "Import results", "form": form}
+            if posted and form.is_valid():
+                study = form.cleaned_data["study"]
+                try:
+                    rows, token = preview_import(
+                        actor=actor, study_id=study.pk, content=form.cleaned_data["file"]
+                    )
+                except ValidationError as exc:
+                    form.add_error("file", exc)
+                else:
+                    context.update(
+                        form=ConfirmImportForm(initial={"preview": token}),
+                        study=study,
+                        rows=rows,
+                        holds=sum(row.qc == Quality.HOLD for row in rows),
+                    )
+            return render(request, "results/import.html", context)
+    try:
+        count = confirm_import(actor=actor, token=request.POST["preview"])
+    except ValidationError as exc:
+        messages.error(request, f"No results imported. {exc.messages[0]}")
+        return redirect("result-import")
+    noun = "result" if count == 1 else "results"
+    messages.success(
+        request, f"Imported {count} {noun}. Each passed result needs independent review."
+    )
+    return redirect("result-list")

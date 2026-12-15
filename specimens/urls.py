@@ -1,0 +1,18 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("", views.specimen_list, name="specimen-list"),
+    path("visit/<int:pk>/", views.reconcile, name="reconcile-visit"),
+    path("visit/<int:pk>/dispatch/", views.action, name="specimen-dispatch"),
+    path("visit/<int:pk>/unexpected/", views.action, name="specimen-unexpected"),
+    path("<int:pk>/", views.detail, name="specimen-detail"),
+    path("<int:pk>/receive/", views.action, name="specimen-receive"),
+    path("<int:pk>/missing/", views.action, name="specimen-missing"),
+    path("<int:pk>/aliquot/", views.action, name="specimen-aliquot"),
+    path("<int:pk>/custody/", views.action, name="specimen-custody"),
+    path("discrepancies/", views.discrepancy_list, name="discrepancy-list"),
+    path("discrepancies/<int:pk>/assign/", views.action, name="discrepancy-assign"),
+    path("discrepancies/<int:pk>/resolve/", views.action, name="discrepancy-resolve"),
+]

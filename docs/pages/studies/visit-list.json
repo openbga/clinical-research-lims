@@ -1,0 +1,131 @@
+{
+  "id": "studies-visit-list",
+  "routes": [
+    "visit-list"
+  ],
+  "title": "Visits",
+  "purpose": "Find planned visits across assigned studies and review exceptions or work awaiting dispatch.",
+  "summary": "Compare received and accepted containers with each visit’s plan. Find open discrepancies or incomplete receipts across your assigned studies.",
+  "tasks": [
+    {
+      "title": "Prioritize follow-up",
+      "steps": [
+        "Set [[Attention]] to [[Open discrepancies]] or [[Incomplete receipt]] and select [[Apply]].",
+        "Compare [[Received]] with the planned count. The second number below it shows how many were accepted.",
+        "Select an open discrepancy count to go directly to reconciliation."
+      ]
+    },
+    {
+      "title": "Find visits awaiting dispatch",
+      "steps": [
+        "Under [[More filters]], set [[Dispatch]] to [[Awaiting dispatch]] and select [[Apply]].",
+        "Select a visit name to inspect its requirements."
+      ]
+    },
+    {
+      "title": "Review exceptions",
+      "steps": [
+        "Choose [[Missed]] or [[Cancelled]] under [[Status]].",
+        "Open [[More filters]] to narrow the scheduled dates and select [[Apply]].",
+        "Open a visit to read the reason in its history."
+      ]
+    },
+    {
+      "title": "Find one participant’s visits",
+      "steps": [
+        "Choose a [[Study]] and enter the participant code in [[Search]].",
+        "Select [[Apply]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Visit status and dispatch are separate. A scheduled visit may already have a manifest.",
+    "Missed or cancelled visits remain on the list with their original expected container counts.",
+    "The schedule date filter applies to the planned target date. Actual collection or receipt dates do not affect it.",
+    "An unexpected arrival can raise the open discrepancy count. Extra containers and aliquots never increase progress against the plan."
+  ],
+  "sections": [
+    {
+      "title": "Filters",
+      "items": [
+        {
+          "label": "Search",
+          "description": "Matches part of a participant code, study code, site name, visit name or time point, ignoring case."
+        },
+        {
+          "label": "Study",
+          "description": "Choose from your assigned studies. Search the picker by code, title or sponsor. Administrators can choose any study."
+        },
+        {
+          "label": "Status",
+          "description": "All statuses, Scheduled, Missed or Cancelled. Combine with the other filters to narrow the list."
+        },
+        {
+          "label": "Dispatch",
+          "description": "Under More filters. Awaiting dispatch shows scheduled visits without a manifest. Dispatch recorded shows visits with a manifest. All visits includes visits stopped before dispatch."
+        },
+        {
+          "label": "From and Through",
+          "description": "Under More filters. Optional inclusive scheduled date range. Through must be on or after From. An invalid filter returns no rows until corrected."
+        },
+        {
+          "label": "Attention",
+          "description": "Open discrepancies shows dispatched visits with at least one unresolved question, including a reply awaiting review. Incomplete receipt shows dispatched visits with fewer planned containers received than expected, even if a missing or omitted container was explained. Both exclude stopped visits and visits awaiting dispatch."
+        }
+      ]
+    },
+    {
+      "title": "Columns",
+      "items": [
+        {
+          "label": "Visit",
+          "description": "Select the name and time point to see the visit record. The Visits breadcrumb returns to the same filters."
+        },
+        {
+          "label": "Scheduled and Status",
+          "description": "The original target date and current visit status. Latest scheduled date first by default."
+        },
+        {
+          "label": "Study and Participant",
+          "description": "Select the relevant code to open the parent record."
+        },
+        {
+          "label": "Site",
+          "description": "The investigator site and its client organization."
+        },
+        {
+          "label": "Received",
+          "description": "Number of planned containers physically received out of the number expected. A held or rejected container still counts as received. The second line shows only accepted containers. Missed and cancelled visits show the original plan. Sorting uses the number received."
+        },
+        {
+          "label": "Open discrepancies",
+          "description": "Unresolved discrepancies for the visit, including questions about unexpected arrivals. More than one can be open per container. Select the count to open reconciliation. None means there are no unresolved questions."
+        }
+      ]
+    },
+    {
+      "title": "Access and table controls",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here.",
+        "Select a column heading to change the sort order. The first column stays visible. Change the other columns using the table controls. Page sizes are 25, 50 and 100. A saved sort or page size can replace the default."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/templates/studies/visit_list.html",
+    "studies/forms.py",
+    "core/lists.py",
+    "core/grids.py",
+    "studies/scheduling.py",
+    "studies/tests/test_visit_status.py",
+    "studies/tests/test_views.py",
+    "specimens/models.py",
+    "studies/selectors.py",
+    "studies/tests/test_progress.py",
+    "studies/tests/test_seed.py"
+  ]
+}

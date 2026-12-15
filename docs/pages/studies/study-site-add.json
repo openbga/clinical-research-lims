@@ -1,0 +1,74 @@
+{
+  "id": "studies-study-site-add",
+  "routes": [
+    "study-site-add"
+  ],
+  "title": "Add site",
+  "purpose": "Link an investigator site to a study using the sponsor’s site code.",
+  "summary": "Check both the organization and site. Accounts with an active portal grant for this location can see its study visits.",
+  "tasks": [
+    {
+      "title": "Find the correct site",
+      "steps": [
+        "Open [[Investigator site]] and search by site code, site name or client organization.",
+        "Check the organization shown beside the location before choosing it."
+      ]
+    },
+    {
+      "title": "Save the study link",
+      "steps": [
+        "Enter the permanent [[Study site code]].",
+        "Select [[Add site]] and verify the row under [[Investigator sites]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only active sites at active organizations are available.",
+    "Each location can be linked once per study. Restore an existing suspended link instead of adding it again.",
+    "Adding a site does not create a client account or assign laboratory staff."
+  ],
+  "sections": [
+    {
+      "title": "Site details",
+      "items": [
+        {
+          "label": "Investigator site",
+          "description": "Required. Choose a site from Client organizations. Ask the directory team to add or reactivate a missing location."
+        },
+        {
+          "label": "Study site code",
+          "description": "The sponsor’s permanent code for this location, distinct within the study. The directory’s own site code may differ."
+        },
+        {
+          "label": "Code format",
+          "description": "Start with a letter or digit. Use up to 40 letters, digits, periods, hyphens, slashes or underscores. Case alone does not make a code distinct."
+        },
+        {
+          "label": "Add site",
+          "description": "Attaches this location to the study. Registration also requires a published protocol. Portal visits require a valid grant to the organization or to this site."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "If asked, confirm your identity with your password and any requested authenticator or recovery code. A recent confirmation in this browser may still be valid.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "accounts/confirmation.py",
+    "studies/services.py",
+    "studies/lookups.py",
+    "clients/portal.py",
+    "studies/tests/test_permissions.py"
+  ]
+}

@@ -1,0 +1,33 @@
+{% load ui %}
+{% comment %}Both the next-file preview and the frozen transfer display the same projected cells. Only link to the original specimen, never an unapproved result.{% endcomment %}
+{% panel title=title count=rows|length heading_id="transfer-rows-heading" table=True %}
+  <div class="vr-table-wrap">
+    <table class="table table-hover vr-table" aria-labelledby="transfer-rows-heading">
+      <thead><tr>
+        <th scope="col">Specimen</th>
+        <th scope="col">Site / participant</th>
+        <th scope="col">Visit / time point</th>
+        <th scope="col">Collected at (UTC)</th>
+        <th scope="col">Test / result</th>
+        <th scope="col">Release / revision</th>
+        <th scope="col">Delivery</th>
+      </tr></thead>
+      <tbody>
+      {% for row in rows %}
+      <tr{% if row.pk %} id="transfer-row-{{ row.pk }}"{% endif %}>
+        <th scope="row" class="vr-wrap">
+          <a class="vr-row-link" href="{% url 'specimen-detail' row.result.specimen_id %}">{{ row.cells.specimen }}</a><br>
+          <span class="vr-muted small">{{ row.cells.material }}</span>
+        </th>
+        <td>{{ row.cells.site }}<br>{{ row.cells.participant }}</td>
+        <td>{{ row.cells.visit }}{% if row.cells.timepoint %}<br>{{ row.cells.timepoint }}{% endif %}</td>
+        <td>{% if row.cells.collected_at %}<time datetime="{{ row.cells.collected_at }}">{{ row.cells.collected_at|slice:":10" }}<br>{{ row.cells.collected_at|slice:"11:" }}</time>{% else %}—{% endif %}</td>
+        <td>{{ row.cells.test }}<br>{{ row.cells.result }} {{ row.cells.unit }}</td>
+        <td>{{ row.cells.release }} / {{ row.cells.revision }}<br><span class="vr-muted small">Protocol {{ row.cells.protocol }}</span>{% if row.release_changed %}<br>{% status label="Release changed" tone="warning" plain=True %}{% endif %}</td>
+        <td>{{ row.cells.change|title }}{% if row.previous_id %}<br><a href="{% url 'transfer-detail' row.previous.transfer_id %}#transfer-row-{{ row.previous_id }}">{{ row.cells.prior_batch }}</a><br><span class="vr-muted small">Release {{ row.cells.prior_release }} / {{ row.previous.cells.revision }}</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endpanel %}

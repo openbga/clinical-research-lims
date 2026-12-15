@@ -1,0 +1,49 @@
+name: Release checks
+
+# Run once per integrated candidate. Iterate on individual changes locally.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: research_lims
+          POSTGRES_PASSWORD: research_lims
+          POSTGRES_DB: research_lims
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U research_lims" --health-interval 5s --health-retries 10
+    env:
+      DEBUG: "true"
+      DATABASE_URL: postgresql://research_lims:research_lims@127.0.0.1:5432/research_lims
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+      - run: uv sync --locked
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run python manage.py check
+      - run: uv run python manage.py makemigrations --check --dry-run
+      - name: CHANGELOG.md matches changelog.d/
+        run: uv run python manage.py changelog --check
+      - run: uv run python manage.py migrate --noinput
+      - name: Collect static assets for template-serving tests
+        run: uv run python manage.py collectstatic --noinput
+      - name: PostgreSQL application suite
+        run: uv run pytest -q
+      - name: Check the presentation site
+        run: python3 tools/website/build.py

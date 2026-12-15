@@ -1,0 +1,74 @@
+{
+  "id": "studies-study-site-change",
+  "routes": [
+    "study-site-change"
+  ],
+  "title": "Suspend or restore site",
+  "purpose": "Pause or resume scheduling and site portal access for one investigator site in this study.",
+  "summary": "Suspension preserves scheduled visits and their history. Restoration makes earlier visits visible again to portal accounts with a current grant.",
+  "tasks": [
+    {
+      "title": "Pause a site",
+      "steps": [
+        "Check the study and location named on the form.",
+        "Enter a [[Reason]] and select [[Suspend site]]."
+      ]
+    },
+    {
+      "title": "Resume a site",
+      "steps": [
+        "Confirm the directory site and its organization are both active.",
+        "Enter a [[Reason]] and select [[Restore site]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The organization and site remain in Client organizations.",
+    "Other studies using the same location keep their own settings.",
+    "Suspension leaves the original study site code and earlier visits in place."
+  ],
+  "sections": [
+    {
+      "title": "Change to this study",
+      "items": [
+        {
+          "label": "Suspend site",
+          "description": "Blocks new registrations and additional visit scheduling at this site, and removes its study visits from the site portal. Assigned staff retain the records."
+        },
+        {
+          "label": "Restore site",
+          "description": "Requires an active organization and site. A portal user still needs an active grant covering that location."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "If the status changed",
+          "description": "If the record changes while this form is open, reload the page and compare the latest details before submitting again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "If asked, confirm your identity with your password and any requested authenticator or recovery code. A recent confirmation in this browser may still be valid.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "accounts/confirmation.py",
+    "studies/services.py",
+    "studies/scheduling.py",
+    "clients/portal.py",
+    "studies/tests/test_permissions.py"
+  ]
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpenBGA Clinical Research LIMS helps central labs reconcile specimens against study visits, review results independently and prepare sponsor CSV files.">
+  <meta name="theme-color" content="#eceef3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16171d" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>Open-source LIMS for clinical trials · OpenBGA Clinical Research LIMS</title>
+  <link rel="canonical" href="https://openbga.github.io/clinical-research-lims/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenBGA Clinical Research LIMS">
+  <meta property="og:title" content="Open-source LIMS for clinical trials · OpenBGA Clinical Research LIMS">
+  <meta property="og:description" content="OpenBGA Clinical Research LIMS helps central labs reconcile specimens against study visits, review results independently and prepare sponsor CSV files.">
+  <meta property="og:url" content="https://openbga.github.io/clinical-research-lims/">
+  <meta property="og:image" content="https://openbga.github.io/clinical-research-lims/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenBGA Clinical Research LIMS. Reconcile trial specimens and share reviewed results with sponsors. Free and open source.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "OpenBGA Clinical Research LIMS",
+      "description": "Open-source LIMS for central laboratories running clinical trials. Reconcile visit specimens and prepare reviewed results for sponsors.",
+      "url": "https://openbga.github.io/clinical-research-lims/",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Clinical research laboratory information management system",
+      "operatingSystem": "Web browser",
+      "license": "https://spdx.org/licenses/AGPL-3.0-only.html",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Organization", "name": "BGASoft Inc.", "url": "https://bgasoft.com/" },
+      "image": "https://openbga.github.io/clinical-research-lims/assets/og.png",
+      "screenshot": "https://openbga.github.io/clinical-research-lims/assets/shots/reconciliation-1440.webp",
+      "sameAs": "https://github.com/openbga/clinical-research-lims"
+    }
+  </script>
+  <!-- Shared OpenBGA project-site analytics -->
+  <script async src="https://plausible.io/js/pa-As5SrVpCQgama4d7wsW_9.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./">
+        <img src="assets/mark.svg" alt="" width="40" height="40">
+        <span class="wordmark"><span class="wordmark-parent">OpenBGA</span> <span class="wordmark-name">Clinical Research LIMS</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#screens">Screens</a>
+        <a href="roadmap/">Roadmap</a>
+        <a href="#start">Try it</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="wrap hero-inner">
+        <div class="hero-description">
+          <h1 id="intro-title">Open-source LIMS for clinical trials</h1>
+          <p>OpenBGA Clinical Research LIMS links each specimen to a study visit. Check what arrived against the site’s manifest and prepare a sponsor CSV from independently reviewed results.</p>
+          <p>For central laboratories at research hospitals, contract research organizations and trial sponsors.</p>
+          <div class="actions">
+            <a class="button" href="https://openbga-clinical-research-lims.onrender.com/">Try demo</a>
+            <a class="button button-quiet" href="#start">Run locally</a>
+            <a class="button button-quiet" href="https://github.com/openbga/clinical-research-lims">GitHub</a>
+          </div>
+          <p class="demo-note">The shared demo resets daily at 08:00 UTC. Use invented records only.</p>
+          <p class="project-status">Free to use · AGPL-3.0-only</p>
+        </div>
+        <picture class="scene">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/scene-dark.svg">
+          <img src="assets/scene-light.svg" alt="" width="1100" height="1000" fetchpriority="high">
+        </picture>
+      </div>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="standing">
+          <div>
+            <p class="eyebrow">Specimen reconciliation</p>
+            <h2 id="workflow-title">Two containers arrived. Is the visit complete?</h2>
+          </div>
+          <div class="prose">
+            <p>In the example study AURORA-01, the site lists two barcodes on the manifest. The lab finds two containers, but only one barcode matches. The other belongs to an unexpected specimen.</p>
+            <p>Staff can mark the missing specimen, record the extra one and ask the site about the discrepancy. The site can reply in its portal while the lab keeps the issue open.</p>
+          </div>
+        </div>
+        <figure class="shot hero-shot">
+          <div class="window">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/reconciliation-dark-1440.webp 1x, assets/shots/reconciliation-dark-2880.webp 2x">
+              <img src="assets/shots/reconciliation-1440.webp" srcset="assets/shots/reconciliation-2880.webp 2x" width="1440" height="960"
+                   alt="AURORA-01 reconciliation. One container is missing, one is on hold and the lab rejected an unexpected container.">
+            </picture>
+          </div>
+          <figcaption>
+            Manifest MAN-AUR-006 in the demonstration study.
+            <a class="zoom-light" href="assets/shots/reconciliation-2880.webp">Enlarge the reconciliation screen</a>
+            <a class="zoom-dark" href="assets/shots/reconciliation-dark-2880.webp">Enlarge the reconciliation screen</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section band" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="screens-title">From visit schedule to sponsor file</h2>
+          <p>The study manager sets up the sites and publishes a protocol version. Each scheduled visit links a coded participant to the timepoint and the specimens the protocol requires.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-text">
+              <h3>The site declares a shipment</h3>
+              <p>The coordinator opens a visit in the site portal, records the barcodes and confirms any omissions before dispatch. If the coordinator enters a collection time, the lab can compare it with the planned visit window.</p>
+              <p>Site accounts can see the visits assigned to their sites and answer questions from the lab. Results stay with the laboratory team.</p>
+            </div>
+            <figure class="shot shot-phone">
+              <div class="window">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/shots/dispatch-dark-780.webp">
+                  <img src="assets/shots/dispatch-780.webp" width="390" height="844" loading="lazy"
+                       alt="Site portal visit awaiting dispatch with a planned window, two expected containers and the Record dispatch button.">
+                </picture>
+              </div>
+              <figcaption>
+                <a class="zoom-light" href="assets/shots/dispatch-780.webp">Enlarge the site portal</a>
+                <a class="zoom-dark" href="assets/shots/dispatch-dark-780.webp">Enlarge the site portal</a>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="feature">
+            <div class="feature-text">
+              <h3>A second person reviews the result</h3>
+              <p>An analyst enters a numeric result with its quality check or previews a CSV import for one study. A different person can release the result or return it with a reason.</p>
+              <p>A correction creates a new revision. The earlier value stays in the history while the amended result awaits review.</p>
+            </div>
+            <figure class="shot">
+              <div class="window">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/shots/review-dark-1440.webp">
+                  <img src="assets/shots/review-1440.webp" width="1440" height="960" loading="lazy"
+                       alt="A corrected result awaiting a second review. The earlier revision remains in the history.">
+                </picture>
+              </div>
+              <figcaption>
+                <a class="zoom-light" href="assets/shots/review-1440.webp">Enlarge the result review</a>
+                <a class="zoom-dark" href="assets/shots/review-dark-1440.webp">Enlarge the result review</a>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="feature">
+            <div class="feature-text">
+              <h3>The data manager records the handoff</h3>
+              <p>The data manager prepares a CSV of released results for one study. The transfer record identifies the file and the version of the specification used to produce it.</p>
+              <p>After delivering the file through the agreed channel, the data manager records the handoff and the sponsor’s response.</p>
+            </div>
+            <figure class="shot">
+              <div class="window">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/shots/transfer-dark-1440.webp">
+                  <img src="assets/shots/transfer-1440.webp" width="1440" height="960" loading="lazy"
+                       alt="A CSV transfer awaiting the sponsor’s response. The file shows two result rows and the history records the handoff.">
+                </picture>
+              </div>
+              <figcaption>
+                <a class="zoom-light" href="assets/shots/transfer-1440.webp">Enlarge the sponsor transfer</a>
+                <a class="zoom-dark" href="assets/shots/transfer-dark-1440.webp">Enlarge the sponsor transfer</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="next" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="next-title">Planned next</h2>
+          <p>The <a href="roadmap/">project roadmap</a> separates the workflows available today from planned work. Priorities can change as laboratories try the software.</p>
+        </div>
+        <!-- roadmap:next -->
+      </div>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="start-inner">
+          <div>
+            <h2 id="start-title">Try the demo or run it locally</h2>
+            <p>Choose <strong>Laboratory supervisor</strong> on the <a href="https://openbga-clinical-research-lims.onrender.com/">demo sign-in page</a>. In <strong>Specimens</strong>, open <code>AUR-006-A</code> and follow the <code>MAN-AUR-006</code> link to see the reconciliation above. Choose <strong>Site coordinator</strong> to try the portal.</p>
+            <p>For a private evaluation, use Docker Compose on your machine. Use synthetic data in both environments. Verify the software for your laboratory’s intended use before any operational rollout.</p>
+            <ul class="next-steps">
+              <li><a href="https://github.com/openbga/clinical-research-lims/blob/main/README.md">Read the setup guide<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a></li>
+              <li><a href="https://github.com/openbga/clinical-research-lims/blob/main/docs/workflows.md">Follow the workflows<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a></li>
+            </ul>
+          </div>
+          <div class="terminal">
+            <div class="commands" role="region" aria-label="Commands to run the local demo in Bash" tabindex="0">
+<pre><code>git clone https://github.com/openbga/clinical-research-lims.git
+cd clinical-research-lims
+docker compose --profile app up --build --wait
+<span class="comment"># Enter a unique password of at least 15 characters.</span>
+read -rs DEMO_PASSWORD
+export DEMO_PASSWORD
+docker compose --profile app exec -e DEMO_PASSWORD web \
+  python manage.py seed_demo
+unset DEMO_PASSWORD</code></pre>
+            </div>
+            <p>Run the commands in Bash. Open <code>http://127.0.0.1:8000</code> and sign in as <code>demo_supervisor</code> with the password you chose.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="support-title">Licence and support</h2>
+          <p>OpenBGA Clinical Research LIMS is free software under the <a href="https://github.com/openbga/clinical-research-lims/blob/main/LICENSE">GNU Affero General Public License, version 3 only</a>. The web application uses Django and PostgreSQL.</p>
+        </div>
+        <div class="support">
+          <div>
+            <h3>Community</h3>
+            <p>Suggest an improvement or describe a problem on GitHub. Use invented examples and leave out confidential study information.</p>
+            <p><a href="https://github.com/openbga/clinical-research-lims/issues">Open an issue</a> · <a href="https://github.com/openbga/clinical-research-lims/blob/main/CONTRIBUTING.md">Contribute</a></p>
+          </div>
+          <div class="support-paid">
+            <h3>Paid hosting and support</h3>
+            <p>BGASoft offers hosting and implementation support for laboratories evaluating <a href="https://bgasoft.com/products/clinical-research-lims/">clinical research LIMS</a>.</p>
+            <p><a href="https://bgasoft.com/openbga/#hosting">Compare hosting plans</a> · <a href="https://bgasoft.com/services/open-source-support/">Discuss implementation</a></p>
+          </div>
+        </div>
+        <p class="links">
+          <a class="text-link" href="https://openbga.github.io/">OpenBGA projects</a>
+          <a class="text-link" href="https://github.com/openbga/clinical-research-lims/blob/main/docs/product.md">Product scope</a>
+          <a class="text-link" href="https://github.com/openbga/clinical-research-lims/blob/main/CHANGELOG.md">Release notes</a>
+          <a class="text-link" href="https://github.com/openbga/clinical-research-lims/blob/main/SECURITY.md">Report a vulnerability</a>
+          <a class="text-link" href="https://github.com/openbga/clinical-research-lims/blob/main/NOTICE">Trademarks</a>
+          <a class="text-link" href="https://github.com/openbga/clinical-research-lims/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>OpenBGA Clinical Research LIMS</span>
+    <a href="https://github.com/openbga/clinical-research-lims">Source code</a>
+    <a href="https://github.com/openbga/clinical-research-lims/blob/main/LICENSE">AGPL-3.0-only</a>
+    <a href="assets/overpass-OFL.txt">Overpass font licence (OFL-1.1)</a>
+    <a href="assets/icons.LICENSE.txt">Icons licence (MIT)</a>
+  </footer>
+</body>
+</html>

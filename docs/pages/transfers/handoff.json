@@ -1,0 +1,73 @@
+{
+  "id": "transfers-handoff",
+  "routes": [
+    "transfer-handoff"
+  ],
+  "title": "Record handoff",
+  "purpose": "Confirm an external delivery of a prepared sponsor file.",
+  "summary": "Record the delivery reference immediately after you have handed this exact file to the sponsor through the agreed channel. This form does not transmit the file.",
+  "tasks": [
+    {
+      "title": "Confirm delivery",
+      "steps": [
+        "Match the file name, study and sponsor above the form to your delivery record.",
+        "Enter the code in [[Delivery reference]].",
+        "Choose [[Record handoff]]. The transfer will show Awaiting response."
+      ]
+    },
+    {
+      "title": "Leave delivery unconfirmed",
+      "steps": [
+        "Choose [[Cancel]] if you have the wrong file or delivery has yet to happen.",
+        "On the transfer page, check the status and file checksum before proceeding."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use a delivery code only. Leave names and participant details out of the reference.",
+    "The application checks release eligibility again when you save. A held or superseded release blocks handoff. If delivery already took place, retain the reference and alert your supervisor.",
+    "Once delivery is recorded you can record the sponsor’s response. You cannot void a handed-off file."
+  ],
+  "sections": [
+    {
+      "title": "Before you confirm",
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Check the file name, study code and sponsor against the external delivery. The file must still be prepared and all included releases must remain eligible.",
+        "If the file is blocked and delivery has already taken place, keep the reference. A supervisor can choose Record prior delivery on the blocked file and record the actual time and reason."
+      ]
+    },
+    {
+      "title": "Delivery record",
+      "items": [
+        {
+          "label": "Delivery reference",
+          "description": "Required. Enter the external delivery code, up to 120 characters. Exclude names and participant details."
+        },
+        {
+          "label": "Record handoff",
+          "description": "Saves the reference, account and recording time to the transfer history. The file moves to Awaiting response, and another file can be prepared. A stale preparation or a repeat handoff is refused."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the transfer without recording delivery."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/permissions.py",
+    "transfers/forms.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/services.py",
+    "transfers/tests/test_pages.py",
+    "transfers/tests/test_delivery.py",
+    "transfers/templates/transfers/form.html",
+    "templates/includes/grouped_fields.html",
+    "templates/includes/form_page.html",
+    "transfers/tests/test_changed_deliveries.py"
+  ]
+}

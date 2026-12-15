@@ -1,0 +1,72 @@
+{
+  "id": "studies-study-member-change",
+  "routes": [
+    "study-member-change"
+  ],
+  "title": "Suspend or restore assignment",
+  "purpose": "Change one staff member’s access to a study without changing their account or laboratory roles.",
+  "summary": "Suspend a team assignment when a colleague stops working on the study. Restore it to give them access again under their current role.",
+  "tasks": [
+    {
+      "title": "Suspend an assignment",
+      "steps": [
+        "Verify the study code and username.",
+        "Explain why in [[Reason]] and select [[Suspend assignment]]."
+      ]
+    },
+    {
+      "title": "Reinstate a colleague",
+      "steps": [
+        "Check that the account is active and has an eligible laboratory role.",
+        "Enter a [[Reason]] and select [[Restore assignment]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A second manager must change your own assignment.",
+    "An administrator can always access all studies through the administrator role.",
+    "Changes affect only this study. Earlier actions remain attributed to the same staff member."
+  ],
+  "sections": [
+    {
+      "title": "Assignment change",
+      "items": [
+        {
+          "label": "Suspend assignment",
+          "description": "Removes access through this team assignment. The staff member remains visible on the team list as Suspended."
+        },
+        {
+          "label": "Restore assignment",
+          "description": "Requires an active, eligible laboratory account. Staff assigned only to billing and accounts moved to the portal cannot be reassigned here."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "If the status changed",
+          "description": "If the record changes while this form is open, reload the page and compare the latest details before submitting again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "If asked, confirm your identity with your password and any requested authenticator or recovery code. A recent confirmation in this browser may still be valid.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "accounts/confirmation.py",
+    "studies/services.py",
+    "studies/tests/test_permissions.py"
+  ]
+}

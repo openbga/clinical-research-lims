@@ -1,0 +1,139 @@
+"""A synthetic result follows the same entry, review and amendment controls at phone widths."""
+
+from django.urls import reverse
+from helpers import field, pick, sign_out
+from playwright.sync_api import expect
+
+
+def _check_help(page, trigger, doc):
+    trigger.locator("[data-vr-documentation-toggle]").click()
+    drawer = page.locator("#vr-documentation")
+    expect(drawer.locator("[data-vr-documentation-id]")).to_have_attribute(
+        "data-vr-documentation-id", f"results-{doc}"
+    )
+    drawer.get_by_role("button", name="Close documentation").click()
+    expect(drawer).to_be_hidden()
+
+
+def test_independent_result_review(page, sign_in_as, view):
+    sign_in_as("analyst")
+    page.goto(reverse("result-list", query={"state": "new"}))
+    topbar = page.locator(".vr-topbar")
+    _check_help(page, topbar, "worklist")
+    page.get_by_role("link", name="AUR-007-A", exact=True).click()
+    _check_help(page, topbar, "detail")
+    page.get_by_role("link", name="Record result", exact=True).first.press("Enter")
+    dialog = page.locator("#vr-form-dialog")
+    expect(dialog).to_be_visible()
+    _check_help(page, dialog, "entry")
+    field(dialog, "Result value").fill("5.060")
+    pick(field(dialog, "Quality control"), "hold")
+    dialog.get_by_role("button", name="Save result").click()
+    expect(dialog.get_by_text("Give a reason for this change.")).to_be_visible()
+    expect(field(dialog, "Result value")).to_have_value("5.060")
+    pick(field(dialog, "Quality control"), "pass")
+    dialog.get_by_role("button", name="Save result").click()
+    expect(page.get_by_text("Result saved for independent review.")).to_be_visible()
+    expect(page.get_by_text("5.060 AU", exact=True)).to_be_visible()
+    sign_out(page, who="^Account$" if view.phone else "^Demo Analyst$")
+
+    sign_in_as("reviewer")
+    page.goto(reverse("result-list", query={"state": "review"}))
+    page.get_by_role("link", name="AUR-007-A", exact=True).click()
+    page.get_by_role("link", name="Review result", exact=True).first.click()
+    _check_help(page, dialog, "review")
+    expect(dialog.get_by_text("5.060 AU", exact=True)).to_be_visible()
+    pick(field(dialog, "Decision"), "release")
+    dialog.get_by_role("button", name="Record decision").click()
+    expect(page.get_by_text("Result released.")).to_be_visible()
+    expect(page.get_by_text("Released for transfer", exact=True)).to_be_visible()
+    # The demo also has a proposed amendment. Both observations belong in the
+    # review dialog so the reviewer can compare them before committing a decision.
+    page.goto(reverse("result-list", query={"state": "review"}))
+    page.get_by_role("link", name="AUR-004-A", exact=True).click()
+    page.get_by_role("link", name="Review result", exact=True).first.click()
+    expect(dialog.get_by_text("1.38 AU", exact=True)).to_be_visible()
+    expect(dialog.get_by_text("1.83 AU (revision 1)", exact=True)).to_be_visible()
+    assert page.console_errors == []
+
+
+def test_import_new_results(page, sign_in_as, view):
+    sign_in_as("analyst")
+    page.goto(reverse("result-list"))
+    page.get_by_role("link", name="Import results", exact=True).first.click()
+    _check_help(page, page.locator(".vr-topbar"), "import")
+    with page.expect_download() as pending:
+        page.get_by_role("link", name="Download CSV template", exact=True).click()
+    header = pending.value.path().read_bytes()
+    assert header == b"barcode,test_code,unit,value,qc,reason\r\n"
+    pick(field(page, "Study"), label="AURORA-01")
+
+    def preview(unit):
+        data = (
+            f"AUR-007-A,MX1,{unit},4.500,pass,\nAUR-007-B,MX2,AU,2.90,hold,Review source record\n"
+        )
+        page.locator('input[type="file"]').set_input_files(
+            {"name": "example.csv", "mimeType": "text/csv", "buffer": header + data.encode()}
+        )
+        page.get_by_role("button", name="Preview results", exact=True).click()
+
+    preview("WRONG")
+    expect(
+        page.get_by_text("Line 2 must match the protocol test code and unit exactly.")
+    ).to_be_visible()
+    expect(page.get_by_role("button", name="Confirm import", exact=True)).to_have_count(0)
+    preview("AU")
+    table = page.get_by_role("table", name="Proposed results")
+    expect(table.get_by_text("4.500 AU", exact=True)).to_be_visible()
+    expect(table.get_by_text("Review source record", exact=True)).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.get_by_role("button", name="Confirm import", exact=True).click()
+    expect(
+        page.get_by_text("Imported 2 results. Each passed result needs independent review.")
+    ).to_be_visible()
+    for barcode, status in (("AUR-007-A", "Awaiting review"), ("AUR-007-B", "QC hold")):
+        row = page.get_by_role("link", name=barcode, exact=True).locator("xpath=ancestor::tr")
+        expect(row.get_by_text(status, exact=True)).to_be_visible()
+    assert page.console_errors == []
+
+
+def test_paste_keeps_entire_result_for_validation(page, sign_in_as):
+    """A pasted over-precision value must never become a valid observation in Chromium."""
+    from results.models import Result
+
+    sign_in_as("analyst")
+    page.goto(reverse("result-list", query={"state": "new"}))
+    page.get_by_role("link", name="AUR-007-A", exact=True).click()
+    page.get_by_role("link", name="Record result", exact=True).first.click()
+    dialog = page.locator("#vr-form-dialog")
+    value = field(dialog, "Result value")
+    reason = field(dialog, "Reason")
+    allowed = "-123456789012.123456789012"
+    excessive = allowed + "3"
+    # Use a real paste. Playwright fill() alone would miss the browser shortening a paste.
+    page.context.grant_permissions(["clipboard-write"])
+    value.focus()
+    page.evaluate("text => navigator.clipboard.writeText(text)", excessive)
+    value.press("ControlOrMeta+v")
+    expect(value).to_have_value(excessive)
+    reason.focus()
+    page.evaluate("text => navigator.clipboard.writeText(text)", "x" * 501)
+    reason.press("ControlOrMeta+v")
+    expect(reason).to_have_value("x" * 501)
+    pick(field(dialog, "Quality control"), "pass")
+    dialog.get_by_role("button", name="Save result").click()
+    expect(
+        dialog.get_by_text("Ensure this value has at most 26 characters (it has 27).")
+    ).to_be_visible()
+    expect(
+        dialog.get_by_text("Ensure this value has at most 500 characters (it has 501).")
+    ).to_be_visible()
+    expect(value).to_have_value(excessive)
+    expect(reason).to_have_value("x" * 501)
+    assert not Result.objects.filter(specimen__barcode="AUR-007-A").exists()
+    value.fill(allowed)
+    reason.fill("Confirmed precision")
+    dialog.get_by_role("button", name="Save result").click()
+    expect(page.get_by_text(f"{allowed} AU", exact=True)).to_be_visible()
+    assert Result.objects.get(specimen__barcode="AUR-007-A").value == allowed
+    assert page.console_errors == []

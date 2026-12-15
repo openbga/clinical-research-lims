@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}{% breadcrumbs section="Studies" section_url=list_url current=study.code %}{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if current %}{% status label="Published" tone="success" plain=True %}{% else %}{% status label="Draft" tone="progress" plain=True %}{% endif %}</li>
+  {% if current %}<li>Version {{ current.label }}</li>{% endif %}
+  {% if current and draft %}<li>Draft {{ draft.label }}</li>{% endif %}
+  <li>{{ participant_count }} participant{{ participant_count|pluralize }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if can_manage and draft and not current %}
+    <a class="btn btn-primary" href="{% url 'protocol-detail' draft.pk %}">Review draft</a>
+  {% elif can_manage and not has_site %}
+    <a class="btn btn-primary" href="{% url 'study-site-add' study.pk %}">{% icon name="plus-lg" %}Add site</a>
+  {% elif can_schedule and current and has_site %}
+    <a class="btn btn-primary" href="{% url 'participant-create' study.pk %}">{% icon name="plus-lg" %}Add participant</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if not current %}
+  {% notice tone="info" label="Setup" %}Publish a protocol and link an active investigator site before registering participants.{% endnotice %}
+{% elif not has_site %}
+  {% notice tone="warning" label="No active site" %}Add or restore an investigator site before scheduling visits.{% endnotice %}
+{% endif %}
+{% page_toc items=toc %}
+{% record_layout %}
+  {% fill lead %}
+  {% panel title="Study" heading_id="study-heading" %}
+    <dl class="vr-facts">
+      {% fact label="Title" value=study.title %}
+      {% fact label="Sponsor" value=study.sponsor %}
+      {% fact label="Participants" %}<a href="{% url 'participant-list' study.pk %}">Participants ({{ participant_count }})</a>{% endfact %}
+      {% if can_transfer %}{% fact label="Sponsor data" %}<a href="{% url 'transfer-study' study.pk %}">Study transfers</a>{% endfact %}{% endif %}
+      {% fact label="Schedule" %}<a href="{{ visits_url }}">Study visits</a>{% endfact %}
+    </dl>
+  {% endpanel %}
+  {% endfill %}
+  {% panel title="Protocol versions" heading_id="versions-heading" table=True class="mb-3" %}
+    {% fill actions %}{% if can_manage and current and not draft %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-amend' current.pk %}">Start amendment</a>{% endif %}{% endfill %}
+    <div class="vr-table-wrap"><table class="table table-hover vr-table">
+      <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Published</th><th scope="col">Published by</th></tr></thead>
+      <tbody>{% for version in versions %}
+        <tr>
+          <th scope="row"><a class="vr-row-link" href="{% url 'protocol-detail' version.pk %}">{{ version.label }}</a></th>
+          <td>{% if not version.published_at %}{% status label="Draft" tone="progress" plain=True %}{% elif version == current %}{% status label="Current" tone="success" plain=True %}{% else %}{% status label="Earlier" tone="neutral" plain=True %}{% endif %}</td>
+          <td>{% if version.published_at %}<time datetime="{{ version.published_at|date:'c' }}">{{ version.published_at|date:"Y-m-d H:i" }}</time>{% else %}Pending{% endif %}</td>
+          <td>{% if version.published_by %}{{ version.published_by.get_full_name|default:version.published_by.username }}{% else %}—{% endif %}</td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+  {% endpanel %}
+  {% panel title="Investigator sites" heading_id="sites-heading" count=sites|length table=True class="mb-3" %}
+    {% fill actions %}{% if can_manage and has_site or can_manage and not current %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'study-site-add' study.pk %}">Add site</a>{% endif %}{% endfill %}
+    {% list_results items=sites empty_title="No sites linked" empty_body="Link an active site from Client organizations to its study site code." %}
+    <div class="vr-table-wrap"><table class="table table-hover vr-table">
+      <thead><tr><th scope="col">Study site code</th><th scope="col">Site</th><th scope="col">Organization</th><th scope="col">Status</th>{% if can_manage %}<th scope="col">Action</th>{% endif %}</tr></thead>
+      <tbody>{% for link in sites %}
+        <tr>
+          <th scope="row">{{ link.code }}</th>
+          <td>{{ link.site.name }}</td>
+          <td><a href="{% url 'clients:client-detail' link.site.client_id %}">{{ link.site.client.name }}</a></td>
+          <td>{% if not link.is_active %}{% status label="Suspended" tone="hold" plain=True %}{% elif not link.site.is_active or not link.site.client.is_active %}{% status label="Directory inactive" tone="neutral" plain=True %}{% else %}{% status label="Active" tone="success" plain=True %}{% endif %}</td>
+          {% if can_manage %}<td>{% if link.is_active or link.site.is_active and link.site.client.is_active %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'study-site-change' link.pk %}">{{ link.is_active|yesno:"Suspend,Restore" }}<span class="visually-hidden"> {{ link.code }}</span></a>{% else %}Reactivate in directory first{% endif %}</td>{% endif %}
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% panel title="Study team" heading_id="team-heading" count=team|length table=True class="mb-3" %}
+    {% fill actions %}{% if can_manage %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'study-member-add' study.pk %}">Add team member</a>{% endif %}{% endfill %}
+    {% list_results items=team empty_title="No assignments" empty_body="Administrators already have access. Add laboratory staff who work on this study." %}
+    <div class="vr-table-wrap"><table class="table table-hover vr-table">
+      <thead><tr><th scope="col">Team member</th><th scope="col">Assignment</th>{% if can_manage %}<th scope="col">Action</th>{% endif %}</tr></thead>
+      <tbody>{% for member in team %}
+        <tr>
+          <th scope="row">{{ member.user.get_full_name|default:member.user.username }}</th>
+          <td>{% if not member.is_active %}{% status label="Suspended" tone="hold" plain=True %}{% elif not member.user.is_active %}{% status label="Account inactive" tone="neutral" plain=True %}{% else %}{% status label="Assigned" tone="success" plain=True %}{% endif %}</td>
+          {% if can_manage %}<td>{% if member.user_id == user.pk %}Your assignment{% elif member.is_active or member.user.is_active %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'study-member-change' member.pk %}">{{ member.is_active|yesno:"Suspend,Restore" }}<span class="visually-hidden"> {{ member.user.username }}</span></a>{% else %}Account inactive{% endif %}</td>{% endif %}
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% history_panel events=history newest_first=True heading_id="history-heading" count=history|length %}{% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}

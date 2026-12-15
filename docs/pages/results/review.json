@@ -1,0 +1,45 @@
+{
+  "id": "results-review",
+  "routes": ["result-review"],
+  "title": "Review result",
+  "purpose": "Release an independently reviewed revision for transfer or return it with a reason.",
+  "summary": "Review the displayed revision. Your decision applies only to this revision and becomes part of the result history.",
+  "tasks": [
+    {
+      "title": "Release a revision",
+      "steps": [
+        "Check the barcode, test code, study and visit.",
+        "Compare [[Recorded value]] and its unit with your source. For an amendment, check [[Previous release]] too.",
+        "Choose [[Release]] under [[Decision]] and select [[Record decision]]."
+      ]
+    },
+    {
+      "title": "Request a correction",
+      "steps": [
+        "Choose [[Return for correction]] under [[Decision]].",
+        "Explain what needs attention in [[Reason]].",
+        "Select [[Record decision]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "If you entered any revision of this result, another reviewer must decide on it.",
+    "Returning a value preserves the observation. The next entry must include a reason and pass through review again.",
+    "Release makes an observation eligible for a new transfer. It does not send a file to the sponsor."
+  ],
+  "sections": [
+    {
+      "title": "Independent review",
+      "paragraphs": [
+        "Review is available to reviewers and laboratory supervisors assigned to this study, and to administrators across studies. Anyone who entered a revision of this specimen’s result is excluded. Only the latest QC-passed entry without a decision is eligible.",
+        "The barcode, test code, study, visit and specimen type identify the record. Check the revision, value and unit, QC disposition, entrant and any entry reason. For a proposed amendment the most recent earlier release appears with its revision, value and unit."
+      ],
+      "items": [
+        {"label": "Decision", "description": "Required. Release accepts this revision for transfer. Return for correction records a request for a new revision. Both leave the original value intact."},
+        {"label": "Reason", "description": "Required for a return and optional for a release. Up to 500 characters. Omit personal identifiers. A return reason appears above the result and in its history."},
+        {"label": "Record decision", "description": "Records your decision, reason, account and time. If another reviewer acted first or the revision changed, no second decision is saved. Reopen the result to check the latest entry. Cancel returns without recording a decision."}
+      ]
+    }
+  ],
+  "sources": ["results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html"]
+}

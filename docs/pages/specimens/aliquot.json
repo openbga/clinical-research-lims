@@ -1,0 +1,78 @@
+{
+  "id": "specimens-aliquot",
+  "routes": [
+    "specimen-aliquot"
+  ],
+  "title": "Record aliquot",
+  "purpose": "Link a separately identified aliquot to an accepted primary specimen.",
+  "summary": "Enter the child barcode and its first location. The aliquot keeps its own custody record and a link back to the accepted parent.",
+  "tasks": [
+    {
+      "title": "Create a linked record",
+      "steps": [
+        "Check the parent barcode, type and visit.",
+        "Enter a new [[Aliquot barcode]] and check [[Aliquot time]].",
+        "Enter [[Location]] and select [[Record aliquot]]."
+      ]
+    },
+    {
+      "title": "Verify lineage",
+      "steps": [
+        "On the new record, check [[Parent specimen]].",
+        "Follow that link and locate the new barcode under [[Aliquots]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only an accepted primary container is eligible.",
+    "The child has its own barcode and custody history.",
+    "An aliquot does not count as another receipt or receive an independent scheduled test."
+  ],
+  "sections": [
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Aliquot barcode",
+          "description": "Use a unique barcode up to 80 characters. Start with a letter or digit. Use only A to Z, a to z, digits, dot, underscore, colon, slash, plus or hyphen. A difference in case alone does not make a barcode unique."
+        },
+        {
+          "label": "Aliquot time",
+          "description": "Enter the creation time in laboratory local time. The default is now. It cannot precede the parent receipt or be in the future."
+        },
+        {
+          "label": "Location",
+          "description": "Enter the initial location code for the child, up to 120 characters. This starts the child's custody history."
+        }
+      ]
+    },
+    {
+      "title": "Parent and child",
+      "paragraphs": [
+        "The child takes its visit and type from the primary specimen. It cannot become a parent itself. Saving opens the child record. The parent remains linked and can have multiple children with distinct barcodes. Later movements are recorded separately for each barcode."
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

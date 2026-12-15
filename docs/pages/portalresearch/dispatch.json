@@ -1,0 +1,116 @@
+{
+  "id": "portalresearch-dispatch",
+  "routes": [
+    "portal-dispatch"
+  ],
+  "title": "Record dispatch",
+  "purpose": "Record the site's one original declaration for a scheduled visit.",
+  "summary": "Match each expected container to its barcode and confirm any omissions. Check everything before saving because the visit accepts one manifest and it cannot be edited.",
+  "tasks": [
+    {
+      "title": "Record a dispatch",
+      "steps": [
+        "Check [[Study]], [[Participant]], [[Site]] and [[Scheduled]] against the site's records.",
+        "Enter [[Manifest reference]]. Add [[Collection time]] if known and check [[Dispatch time]]. Use the laboratory time zone shown under [[Planned window]].",
+        "Enter each barcode exactly as printed in its matching specimen type and test code field.",
+        "Review all entries, then select [[Record dispatch]]."
+      ]
+    },
+    {
+      "title": "Declare an omission",
+      "steps": [
+        "Leave a barcode blank only when the site did not send that item.",
+        "If the site sent nothing, use the site reference and set [[Dispatch time]] to the time the site recorded the omission.",
+        "Check the confirmation below the barcode fields, then select [[Record dispatch]].",
+        "Check [[Laboratory queries]] on the visit for a question about each omission."
+      ]
+    },
+    {
+      "title": "Correct a problem before saving",
+      "steps": [
+        "Review the highlighted fields. Check an unavailable barcode against the printed code and ask the laboratory about any mismatch.",
+        "If the visit details are wrong, select [[Cancel]] and open the correct visit."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use codes only. Leave names and other personal information out of every field.",
+    "Leave [[Collection time]] blank if unknown. A date outside the [[Planned window]] opens a timing query for each barcode you enter.",
+    "A reference can cover more than one visit. Each visit needs its own declaration, and each barcode must be unique across the laboratory.",
+    "A blank barcode opens a query once you confirm the omission. Use [[Cancel]] if you still need to check what the site sent.",
+    "If another person records the manifest first, return to the visit and check [[Dispatch manifest]]."
+  ],
+  "sections": [
+    {
+      "title": "Check the visit",
+      "paragraphs": [
+        "You need current portal access to the site and organization, an active study assignment for the site and a scheduled visit with published requirements. A visit with a manifest cannot accept another one. A missed or cancelled visit must be restored by the laboratory first."
+      ],
+      "items": [
+        {
+          "label": "Visit heading",
+          "description": "The visit name and any time point. Study and Participant are the codes for this visit. Site gives its name and study-specific code. Scheduled is the planned date. These values are read-only."
+        },
+        {
+          "label": "Planned window",
+          "description": "The first and last permitted dates under the visit's protocol, including both ends. A single date means the window covers that day only. The time zone shown below the dates is the laboratory's."
+        },
+        {
+          "label": "Manifest reference",
+          "description": "Required shipment or site reference, up to 80 characters. A shared courier reference is allowed. If there is no shipment, use a coded site reference."
+        },
+        {
+          "label": "Collection time",
+          "description": "Optional date and time for the visit as a whole. Leave it empty if unknown. Use the laboratory's local time, at or before dispatch and never in the future. The system checks the collection date against the planned window. The dispatch date does not determine that check."
+        },
+        {
+          "label": "Dispatch time",
+          "description": "Required date and time, initially the current laboratory time. Enter the actual dispatch time, or when the site recorded the omission if nothing was sent. Future times are refused."
+        },
+        {
+          "label": "Outside the planned window",
+          "description": "You can declare an actual time outside the window. Each sent container then gets a timing question for laboratory review. Confirmed omissions have their own questions. Check Laboratory queries after saving."
+        }
+      ]
+    },
+    {
+      "title": "Declare each expected container",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Each field names one required specimen type and test code. Enter up to 80 characters beginning with a letter A to Z or a digit. Uppercase and lowercase letters, digits, dot, underscore, colon, slash, plus and hyphen are allowed. Enter the original case. Changing case does not make a code unique."
+        },
+        {
+          "label": "Confirm blank barcodes",
+          "description": "A blank declares that item was not sent. If any field is blank, you must confirm all omissions with the checkbox. All barcodes can be blank with confirmation. Each omitted line opens its own laboratory query."
+        },
+        {
+          "label": "Record dispatch",
+          "description": "Save the entire declaration and return to the visit. Each entered barcode starts at Awaiting receipt. Each confirmed blank appears as Not sent. You cannot revise the manifest after saving. Contact the laboratory about corrections."
+        },
+        {
+          "label": "Cancel",
+          "description": "Leave the form without saving and return to the visit. On the full page, the visit name and Study visits links return to the visit and list."
+        }
+      ],
+      "paragraphs": [
+        "A duplicate barcode or unconfirmed omission stops the whole declaration. Correct any errors before trying again. If the visit changed while the form was open, reload it to check the current requirements or existing manifest. Contact the laboratory if the visit is no longer available."
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "portalresearch/templates/portalresearch/action.html",
+    "portalresearch/tests/test_portal.py",
+    "studies/permissions.py",
+    "specimens/forms.py",
+    "specimens/models.py",
+    "specimens/services.py",
+    "templates/includes/form_page.html",
+    "templates/includes/required_note.html",
+    "portalresearch/templates/portalresearch/_timing.html",
+    "studies/models.py",
+    "studies/scheduling.py"
+  ]
+}

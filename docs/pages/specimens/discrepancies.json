@@ -1,0 +1,100 @@
+{
+  "id": "specimens-discrepancies",
+  "routes": [
+    "discrepancy-list"
+  ],
+  "title": "Discrepancies",
+  "purpose": "Locate specimen discrepancies that need review or a documented resolution.",
+  "summary": "Find a missing container, review an out-of-window collection or check a site reply. Open a row to work on that question in the specimen record.",
+  "tasks": [
+    {
+      "title": "Find work assigned to you",
+      "steps": [
+        "Choose [[Assigned to me]] under [[State]].",
+        "Select [[Apply]] and open the barcode or line number."
+      ]
+    },
+    {
+      "title": "Review a site response",
+      "steps": [
+        "Filter by [[Site replied]].",
+        "Open the row and compare the reply with the internal finding before resolving."
+      ]
+    },
+    {
+      "title": "Narrow the list to one issue",
+      "steps": [
+        "Enter a barcode or study code in [[Search]].",
+        "Under [[More filters]], choose a [[Kind]] and apply it."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The same item can have a timing question and a separate receipt question.",
+    "[[Needs assignment]] includes open questions without an owner or with an owner who can no longer take the work.",
+    "Closing a suitability or unexpected-arrival question rejects the container."
+  ],
+  "sections": [
+    {
+      "title": "Finding a question",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Select the link to go to this question on the specimen record. A line number indicates an omission. A partial search matches a barcode or study code regardless of case."
+        },
+        {
+          "label": "State",
+          "description": "All states includes closed questions. All unresolved includes both unanswered and answered questions. Site replied, Needs assignment and Assigned to me narrow only unresolved work. Resolved shows closed questions."
+        },
+        {
+          "label": "Kind",
+          "description": "More filters offers Not sent, Missing on arrival, Unexpected arrival, Unsuitable on arrival and Collection outside visit window. Combine the kind with a state or search."
+        },
+        {
+          "label": "Study",
+          "description": "The study code links this item to the correct schedule."
+        },
+        {
+          "label": "Assigned to",
+          "description": "The recorded owner or Unassigned. Needs reassignment means the owner no longer belongs to the active receiving team for this study. Open the specimen record to assign the work."
+        },
+        {
+          "label": "Opened",
+          "description": "The time the question was created, in laboratory local time. Newest first unless your saved sort applies."
+        }
+      ]
+    },
+    {
+      "title": "Following up",
+      "paragraphs": [
+        "Site replies leave the question open. On the specimen record, use Assign discrepancy to hand over work or Resolve discrepancy to document a decision. A late receipt can close its own missing question. Timing review is independent."
+      ]
+    },
+    {
+      "title": "Access and navigation",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
+        "Select a heading to sort and select it again to reverse the order. Choose 25, 50 or 100 rows per page. The initial size is 25 unless a saved preference applies. Columns changes the visible fields. A new search starts on page one. Clear all removes the filters. Invalid filters show no rows."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_ownership.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/discrepancies.html",
+    "core/grids.py",
+    "core/lists.py",
+    "templates/includes/grid_toolbar.html"
+  ]
+}

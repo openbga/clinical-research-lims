@@ -1,0 +1,86 @@
+{
+  "id": "studies-study-list",
+  "routes": [
+    "study-list"
+  ],
+  "title": "Studies",
+  "purpose": "Find a study and see whether its team has published a visit schedule.",
+  "summary": "Each row shows the protocol version used for new registrations. An open draft may be the first schedule or an amendment in progress.",
+  "tasks": [
+    {
+      "title": "Find a study",
+      "steps": [
+        "Enter a study code, title or sponsor in [[Search]] and select [[Apply]].",
+        "Select the study code to open its versions, team and sites."
+      ]
+    },
+    {
+      "title": "Find unfinished schedules",
+      "steps": [
+        "Set [[Open draft]] to [[With a draft]] and select [[Apply]].",
+        "Look for [[Unpublished]] under [[Current version]] to find studies still awaiting their first publication."
+      ]
+    },
+    {
+      "title": "Set up a study",
+      "steps": [
+        "If available, select [[New study]] and enter the sponsor’s details.",
+        "After saving, open the first draft to plan the visits."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "If you see [[No studies assigned]], ask a study manager to check your assignment.",
+    "A draft cannot be used to schedule visits. The last published version stays current during an amendment.",
+    "Studies with no active sites remain visible to assigned laboratory staff."
+  ],
+  "sections": [
+    {
+      "title": "Search and results",
+      "items": [
+        {
+          "label": "Search",
+          "description": "Finds any part of the code, study title or sponsor, ignoring case. It does not search participant codes."
+        },
+        {
+          "label": "Open draft",
+          "description": "All studies, With a draft or Without a draft. This filter combines with the search."
+        },
+        {
+          "label": "Study",
+          "description": "Permanent study code, sorted in ascending order by default. Select it to open the study. Use the Studies breadcrumb to return with the same filters."
+        },
+        {
+          "label": "Current version",
+          "description": "The latest published protocol label. Unpublished means there is no published version."
+        },
+        {
+          "label": "Title and sponsor",
+          "description": "The recorded study title and responsible organization."
+        },
+        {
+          "label": "New study",
+          "description": "Available to study managers, laboratory supervisors and administrators. Saving creates the first protocol draft."
+        }
+      ]
+    },
+    {
+      "title": "Access and table controls",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here.",
+        "Select a column heading to change the sort order. The first column stays visible. Change the other columns using the table controls. Page sizes are 25, 50 and 100. A saved sort or page size can replace the default."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/templates/studies/study_list.html",
+    "studies/forms.py",
+    "core/lists.py",
+    "core/grids.py",
+    "studies/tests/test_views.py"
+  ]
+}

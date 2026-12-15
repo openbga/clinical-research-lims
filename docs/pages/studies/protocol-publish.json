@@ -1,0 +1,75 @@
+{
+  "id": "studies-protocol-publish",
+  "routes": [
+    "protocol-publish"
+  ],
+  "title": "Publish protocol",
+  "purpose": "Freeze the reviewed draft and make it the current schedule for new registrations.",
+  "summary": "Compare the study, version and draft revision with the schedule you reviewed. Publication fixes all visit windows and expected containers for this version.",
+  "tasks": [
+    {
+      "title": "Check the version",
+      "steps": [
+        "Compare the draft revision and planned visit count with the protocol page.",
+        "Use [[Cancel]] if any visit or requirement needs correction."
+      ]
+    },
+    {
+      "title": "Publish the schedule",
+      "steps": [
+        "Explain the publication in [[Reason]].",
+        "Select [[Publish protocol]] and confirm the version appears as Current on the study."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Publication requires at least one visit and one expected container for every visit.",
+    "Publishing a new version leaves existing visits and expected containers unchanged.",
+    "A published version can only be revised by starting an amendment."
+  ],
+  "sections": [
+    {
+      "title": "Publication",
+      "items": [
+        {
+          "label": "Revision and visit count",
+          "description": "The form identifies the current draft. Any saved edit, addition or removal advances its revision."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "Publish protocol",
+          "description": "Records the staff member and publication time, freezes this schedule and makes it current. Registration is possible when there is an active linked investigator site."
+        },
+        {
+          "label": "Existing participants",
+          "description": "A coordinator can explicitly schedule new visits or time points from the current version. Publication creates no extra visits for existing participants."
+        },
+        {
+          "label": "If a colleague edits the draft",
+          "description": "A change anywhere in this draft advances its revision. If someone has edited or published it, reload the protocol and review the new state before trying again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/protocols.py",
+    "studies/scheduling.py",
+    "studies/tests/test_protocols.py"
+  ]
+}

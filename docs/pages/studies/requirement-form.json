@@ -1,0 +1,85 @@
+{
+  "id": "studies-requirement-form",
+  "routes": [
+    "requirement-add",
+    "requirement-edit"
+  ],
+  "title": "Add or edit requirement",
+  "purpose": "Specify one expected container and the test and reporting unit associated with it.",
+  "summary": "A requirement defines what the laboratory should expect at a particular visit and time point. Each test code may appear there once.",
+  "tasks": [
+    {
+      "title": "Add an expected container",
+      "steps": [
+        "Check the study, version and visit named in the form.",
+        "Enter [[Specimen type]], [[Test code]] and [[Unit]].",
+        "Select [[Add requirement]] and review the new row on the protocol."
+      ]
+    },
+    {
+      "title": "Correct an existing requirement",
+      "steps": [
+        "Open its test code on the draft, then change the relevant fields.",
+        "Give a [[Reason]] and select [[Save changes]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The number of requirement rows determines the expected container count.",
+    "A test code can recur at other visits. Sponsor mappings apply across versions. Use distinct local codes if the sponsor requires different codes.",
+    "A change to a draft leaves previously scheduled visits and receipts intact."
+  ],
+  "sections": [
+    {
+      "title": "Expected container",
+      "items": [
+        {
+          "label": "Specimen type",
+          "description": "Required, up to 80 characters. Use the type named on the study schedule."
+        },
+        {
+          "label": "Test code",
+          "description": "Required, unique within the planned visit and time point. It identifies the requirement for reconciliation."
+        },
+        {
+          "label": "Code format",
+          "description": "Start with a letter or digit. Use up to 40 letters, digits, periods, hyphens, slashes or underscores. Case alone does not make a code distinct."
+        },
+        {
+          "label": "Unit",
+          "description": "Required reporting unit, up to 30 characters. This is the source unit for the recorded result."
+        },
+        {
+          "label": "Transfer text",
+          "description": "Use single-line text without control characters or a leading =, +, - or @ sign. The laboratory sends these labels unchanged in sponsor data."
+        },
+        {
+          "label": "Reason when editing",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "If the draft changes",
+          "description": "A change anywhere in this draft advances its revision. If someone has edited or published it, reload the protocol and review the new state before trying again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/protocols.py",
+    "studies/validators.py",
+    "studies/tests/test_protocols.py"
+  ]
+}

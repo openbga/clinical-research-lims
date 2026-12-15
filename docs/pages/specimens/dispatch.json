@@ -1,0 +1,89 @@
+{
+  "id": "specimens-dispatch",
+  "routes": [
+    "specimen-dispatch"
+  ],
+  "title": "Record dispatch",
+  "purpose": "Record the original declaration for one scheduled visit.",
+  "summary": "Enter the site's manifest once. Each required container needs either a barcode or an explicit confirmation that the site sent nothing for that line.",
+  "tasks": [
+    {
+      "title": "Record a complete dispatch",
+      "steps": [
+        "Check the visit and enter [[Manifest reference]].",
+        "Enter [[Collection time]] if known, then check [[Dispatch time]].",
+        "Enter each barcode as printed beside the corresponding type and test.",
+        "Check every line, then select [[Record dispatch]]."
+      ]
+    },
+    {
+      "title": "Record an omission",
+      "steps": [
+        "Leave the omitted line blank.",
+        "Confirm that each blank barcode means the site did not send that container.",
+        "Save the dispatch and inspect the resulting line on the reconciliation page."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "All entered times are in laboratory local time. Leave an unknown collection time blank.",
+    "One recorded declaration covers this visit. You cannot replace or edit it after saving.",
+    "An omitted container opens a question for the site. It cannot be recorded as a receipt later.",
+    "A collection date outside the visit window opens a separate question on each sent container."
+  ],
+  "sections": [
+    {
+      "title": "Dispatch fields",
+      "items": [
+        {
+          "label": "Manifest reference",
+          "description": "Required. Enter the site's shipment reference, up to 80 characters. A reference can cover more than one visit, with one declaration per visit."
+        },
+        {
+          "label": "Collection time",
+          "description": "Optional. Enter the actual time for this visit if known. It cannot be in the future or after dispatch. The laboratory calendar date is checked against both inclusive dates shown above the form. An unknown time receives no calendar check."
+        },
+        {
+          "label": "Dispatch time",
+          "description": "Required. This defaults to the current laboratory time. Enter the actual dispatch time, never a future time. If nothing was sent, enter the time the site recorded the omission."
+        },
+        {
+          "label": "Barcode for each type and test",
+          "description": "Use a unique barcode up to 80 characters. Start with a letter or digit. Use only A to Z, a to z, digits, dot, underscore, colon, slash, plus or hyphen. A difference in case alone does not make a barcode unique."
+        },
+        {
+          "label": "Omission confirmation",
+          "description": "Leave a barcode empty only if the site omitted that item. Check the confirmation when any line is blank, including when nothing was sent. Missing fields and repeated barcodes prevent saving."
+        }
+      ]
+    },
+    {
+      "title": "What happens when you save",
+      "paragraphs": [
+        "A scheduled visit with a published schedule can receive one manifest from the site or receiving staff. A declared barcode starts a custody record in transit. Omissions remain separate protocol lines. A collection outside the visit window requires a timing review for each sent item before result entry. Review a changed visit again if a dispatch was already saved."
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

@@ -1,0 +1,82 @@
+# Product scope
+
+OpenBGA Clinical Research LIMS is a laboratory information management system for
+research studies. One deployment serves one laboratory and its client organizations.
+The laboratory works from a sponsor's study schedule. The investigator site knows whom
+a code refers to and keeps that key outside the LIMS.
+
+## Who uses it
+
+| Team | Question the team can answer |
+| --- | --- |
+| A central laboratory serving several sponsors | Which visits have missing containers or open discrepancies, and who is following up? |
+| A hospital or university research core | Which protocol version and time point apply to this participant's specimen? |
+| A contract research organization with its own laboratory | Which revision went to the sponsor, which file carried it, and what did the sponsor accept? |
+| An investigator site working with the laboratory | What is expected for this visit, what did our site send and which questions can we answer? |
+
+## What one record means
+
+A **study** has a sponsor, assigned staff and investigator sites. The study manager publishes
+a protocol version with visit plans. Each plan has a relative day, a time point if needed,
+a calendar window and requirements. One requirement represents one expected container with
+one laboratory test and unit. Day 1 is the participant's reference day. The preceding day
+is day −1.
+
+A **visit** ties a coded participant to a plan. It retains the original plan after an
+amendment. Assigned study managers, supervisors and accessioning staff can mark it missed
+or cancelled with a reason before any specimen activity. The window must have opened to
+mark a visit missed. The site declares a single manifest for that visit. Distinct time
+points use separate visits, even if a courier reference covers more than one.
+
+A **specimen** can be expected and sent, expected and absent, or an unexpected arrival.
+The original declaration survives receipt. Staff can record custody and child containers.
+A discrepancy can have a staff owner, a site response and a documented laboratory decision.
+Unknown collection time stays unknown. A known collection outside the visit's calendar
+window requires review. The comparison uses the laboratory's configured time zone. Staff
+must explicitly accept or reject an item received on timing hold. A rejected item cannot
+enter the results worklist.
+
+A **result** is a numeric observation for an eligible specimen. The laboratory records the
+quality decision. Another account must review a submission before release. A correction
+leaves the previous version available for traceability and pauses new exports for that
+specimen until the replacement is released.
+
+A **transfer** freezes the file and its mapping to the sponsor's column names and test
+codes. Mappings apply across protocol versions. If two versions require different sponsor
+codes at the same time, assign distinct local test codes in the amendment. Laboratory staff
+send the downloaded file over an agreed external channel and record the reply. The dashboard
+flags delivered results that differ from the current release. A replacement links to the earlier delivery.
+
+## Boundaries of this release
+
+- Use coded study data only. Do not enter participant names or identifying details in
+  free text, barcodes or files. Keep treatment allocation outside the system. Access is by
+  role, study and site. Studies requiring masking by test or value need additional controls.
+- Study operations such as consent, randomization, enrollment decisions and adverse event
+  reporting stay in the study's other systems. There is no collection kit inventory,
+  assembly or distribution.
+- The application records laboratory decisions. It does not determine specimen suitability,
+  calculate clinical interpretations, recommend treatment or issue diagnostic reports.
+- One numeric observation per requirement is supported. Use a new revision for a
+  correction. Qualitative results, multi-test panels on one container and automated
+  instrument ingestion are outside this release.
+- A sponsor CSV can be mapped to a study agreement. Direct EDC delivery, automatic
+  acknowledgement and regulatory submission datasets are outside this release.
+- A deployment needs its own risk assessment, operating procedures, validation and
+  access review. Review [safeguards](safeguards.md) before evaluating a real study.
+
+## Design sources
+
+CDISC distinguishes scheduled visits and time points from actual event timing. That
+distinction is why the study plan and the optional collection timestamp are separate
+facts in a manifest. See [CDISC's guide to timing in SDTM](https://www.cdisc.org/kb/articles/when-did-happen-brief-guide-representing-timing-sdtm).
+
+The lab results domain in [CDISC SDTMIG v3.3, LB](https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html)
+informed the participant, visit, time point and test context in each transfer row. The
+current file is a sponsor-defined CSV. No CDISC terminology or conformance claim is included.
+
+The exchange and reconciliation considerations in [ICH E6(R3), Annex 1 §4.2.5, EMA Step 5 edition](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6r3-guideline-good-clinical-practice-step-5_en.pdf#page=43)
+informed the separation of preparation, handoff and acknowledgement. This reference explains
+a design decision. The sponsor and laboratory decide what evidence and checks their study needs.
+
+[Try the workflows](workflows.md) · [Roadmap](roadmap.md)

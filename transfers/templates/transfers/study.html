@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}{% url 'transfer-list' as list_url %}{% breadcrumbs section="Sponsor transfers" section_url=list_url current=study.code %}{% endblock %}
+{% block page_meta %}
+{% page_meta %}
+  <li>{% if prepared_blocked %}{% status label="On hold" tone="hold" %}{% elif prepared %}{% status label="Awaiting handoff" tone="progress" %}{% elif warning %}{% status label="On hold" tone="hold" %}{% elif not spec %}{% status label="Setup needed" tone="warning" %}{% elif plan %}{% status label="Review rows" tone="info" %}{% else %}{% status label="No new results" tone="neutral" %}{% endif %}</li>
+  <li>{{ study.sponsor }}</li>
+  {% if spec %}<li>Specification {{ spec.version }}</li>{% endif %}
+{% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if prepared %}
+    <a class="btn btn-primary" href="{% url 'transfer-detail' prepared.pk %}">{{ prepared }}</a>
+  {% elif spec %}
+    <a class="btn btn-outline-secondary" href="{% url 'transfer-specification' study.pk %}">Revise specification</a>
+    {% if plan %}{% url 'transfer-prepare' study.pk as prepare_url %}{% post_button action=prepare_url label="Prepare transfer" variant="primary" name="token" value=plan.token %}{% endif %}
+  {% elif has_tests %}
+    <a class="btn btn-primary" href="{% url 'transfer-specification' study.pk %}">{% icon name="plus-lg" %}New specification</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if warning %}{% notice tone="warning" blocking=True label="Check the next file" %}{{ warning }}{% endnotice %}{% endif %}
+{% if latest_changed %}
+  {% notice tone="warning" label="Affected deliveries" %}
+    For at least one specimen, the last delivered revision differs from the current release or no release is eligible. Check <a href="{% url 'transfer-detail' latest_changed.pk %}">{{ latest_changed }}</a> and follow up with the sponsor. A correction appears in the preview only after release.
+    {% if not changes_only %}<a href="?changed=yes#transfers-heading">Show affected transfers</a>{% endif %}
+  {% endnotice %}
+{% endif %}
+{% if plan %}{% page_toc items=toc %}{% endif %}
+{% record_layout %}
+  {% fill lead %}
+    {% panel title="Next transfer" heading_id="next-transfer-heading" %}
+      <dl class="vr-facts">
+        {% fact label="Study" wide=True %}<a href="{% url 'study-detail' study.pk %}">{{ study.title }}</a>{% endfact %}
+        {% fact label="Rows in preview" value=plan.rows|length %}
+      </dl>
+      {% if prepared_blocked %}
+        <p>Do not send <a href="{% url 'transfer-detail' prepared.pk %}">{{ prepared }}</a>. A release has changed. Void an unsent file or ask a supervisor to record a prior delivery.</p>
+      {% elif prepared %}
+        <p>Record the handoff for <a href="{% url 'transfer-detail' prepared.pk %}">{{ prepared }}</a> or void it before preparing another file or changing the specification.</p>
+      {% elif not has_tests %}
+        <p>A study manager needs to publish a protocol with tests before you can create a specification.</p>
+      {% elif not spec %}
+        <p>Set the sponsor’s test codes and column headings before preparing the first transfer.</p>
+      {% elif plan %}
+        <p>Check these rows against the sponsor’s instructions. Preparing a transfer freezes the file for manual delivery.{% if plan.more %} This preview contains the first {{ plan.rows|length }} results. More will be available after handoff.{% endif %}</p>
+      {% elif not warning %}
+        <p>No released results are waiting for delivery. A newly approved correction or rejected file can add rows here.</p>
+      {% endif %}
+    {% endpanel %}
+  {% endfill %}
+  {% if plan %}{% include "transfers/_rows.html" with rows=plan.rows title="Released results" only %}{% endif %}
+  {% if spec %}{% include "transfers/_specification.html" with mapping=mapping spec=spec only %}{% endif %}
+  {% panel title="Transfers" heading_id="transfers-heading" count=batches.paginator.count table=True %}
+    {% fill actions %}{% if changes_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-study' study.pk %}#transfers-heading">Show all transfers</a>{% endif %}{% endfill %}
+    {% if changes_only and not latest_changed %}
+      <p>No deliveries are still affected.</p>
+    {% else %}
+    {% list_results items=batches paginate=False empty_title="No transfers yet" empty_body="Prepared files and sponsor responses will appear here." %}
+      <div class="vr-table-wrap">
+        <table class="table table-hover vr-table" aria-labelledby="transfers-heading">
+          <thead><tr>
+            <th scope="col">Transfer</th><th scope="col">Status</th><th scope="col">Prepared at</th>
+            <th scope="col">Specification</th><th scope="col" class="text-end">Rows</th>
+          </tr></thead>
+          <tbody>
+          {% for batch in batches %}
+            <tr>
+              <th scope="row"><a class="vr-row-link" href="{% url 'transfer-detail' batch.pk %}">{{ batch }}</a></th>
+              <td>{% status label=batch.label tone=batch.tone plain=True %}{% if batch.changed_since_delivery %}<br>{% status label="Affected deliveries" tone="warning" plain=True %}{% endif %}</td>
+              <td><time datetime="{{ batch.prepared_at|date:'c' }}">{{ batch.prepared_at|date:"Y-m-d H:i T" }}</time></td>
+              <td>Version {{ batch.specification.version }}</td>
+              <td class="text-end">{{ batch.row_count }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% pagination page_obj=batches noun="transfers" fixed_size=True %}
+    {% endlist_results %}
+    {% endif %}
+  {% endpanel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=study.code %}{% endblock %}

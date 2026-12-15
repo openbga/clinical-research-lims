@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block breadcrumbs %}
+{% url 'transfer-list' as list_url %}{% url 'transfer-study' study.pk as study_url %}
+{% breadcrumbs section="Sponsor transfers" section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}
+{% page_meta %}
+  <li>{% status label=batch.label tone=batch.tone %}</li>
+  <li>{{ study.code }}</li><li>{{ study.sponsor }}</li>
+  <li>{{ rows|length }} row{{ rows|length|pluralize }}</li>
+{% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if batch.state == "prepared" %}
+    <a class="btn btn-outline-danger" href="{% url 'transfer-void' batch.pk %}">Void transfer</a>
+    {% if can_record_prior %}
+      <a class="btn btn-outline-secondary" href="{% url 'transfer-prior-delivery' batch.pk %}">Record prior delivery</a>
+    {% elif not blocked %}
+      <a class="btn btn-outline-secondary" href="{% url 'transfer-handoff' batch.pk %}">Record handoff</a>
+      <a class="btn btn-primary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}Download CSV</a>
+    {% endif %}
+  {% elif batch.state != "void" %}
+    <a class="btn btn-outline-secondary" href="{% url 'transfer-download' batch.pk %}" download>{% icon name="download" %}Download archive CSV</a>
+    {% if batch.state == "sent" %}<a class="btn btn-primary" href="{% url 'transfer-response' batch.pk %}">Record response</a>{% endif %}
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if blocked %}{% notice tone="warning" label="Do not send" blocking=True %}{{ warning }}{% endnotice %}{% endif %}
+{% if historical %}
+  {% notice tone="warning" label="Historical results" %}
+    One or more rows in this archive differ from the current release or have no eligible release. Check <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a> for current releases before preparing another file.
+  {% endnotice %}
+{% endif %}
+{% page_toc items=toc %}
+{% record_layout %}
+  {% fill lead %}
+    {% panel title="Transfer file" heading_id="file-heading" %}
+      <dl class="vr-facts">
+        {% fact label="File name" %}{{ batch }}.csv{% endfact %}
+        {% fact label="Specification" %}Version {{ batch.specification.version }}{% endfact %}
+        {% fact label="Prepared by" value=batch.prepared_by.get_username %}
+        {% fact label="SHA-256 checksum" wide=True %}<span class="text-break">{{ batch.checksum }}</span>{% endfact %}
+      </dl>
+      {% if batch.state == "prepared" and not blocked %}
+        <p>Deliver this file to {{ study.sponsor }} through your agreed channel. Record the handoff here immediately after delivery. Downloading does not send it.</p>
+      {% elif batch.state == "sent" %}
+        <p>Record the sponsor’s response for the whole file. The archive copy contains exactly the rows prepared at the time.</p>
+      {% elif batch.state == "rejected" %}
+        <p>Check the reason in History. Review any changes on <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a> before preparing a replacement.</p>
+      {% elif batch.state == "void" %}
+        <p>This preparation cannot be downloaded or handed off. Discard any copies and return to <a href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a>.</p>
+      {% elif batch.state == "accepted" %}
+        <p>This file is the accepted archive. Later corrections appear in separate transfers.</p>
+      {% endif %}
+      {% if later %}
+        <h3 class="h6">Later transfers</h3>
+        <ul>
+          {% for version in later %}
+            <li><a href="{% url 'transfer-detail' version.pk %}">{{ version }}</a> · {{ version.label }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endpanel %}
+  {% endfill %}
+  {% include "transfers/_rows.html" with rows=rows title="Frozen results" only %}
+  {% include "transfers/_specification.html" with mapping=mapping spec=batch.specification only %}
+  {% history_panel events=history heading_id="history-heading" %}
+    {% history_item title="File prepared" at=batch.prepared_at actor=batch.prepared_by %}
+    {% for event in history|slice:"1:" %}
+      {% if event.occurred_at %}
+        {% history_item title=event.label at=event.recorded_at actor=event.actor by="Recorded by" reason=event.reason detail=event.reference extra="transfers/_delivery_time.html" %}
+      {% else %}
+        {% history_item title=event.label at=event.recorded_at actor=event.actor reason=event.reason detail=event.reference %}
+      {% endif %}
+    {% endfor %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=page_title %}{% endblock %}

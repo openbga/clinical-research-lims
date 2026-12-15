@@ -1,0 +1,108 @@
+{
+  "id": "studies-study-detail",
+  "routes": [
+    "study-detail"
+  ],
+  "title": "Study",
+  "purpose": "Review the study’s published schedule, investigator sites and assigned laboratory team.",
+  "summary": "Use this page to prepare a study for registration, open its participants or trace which version was in force.",
+  "tasks": [
+    {
+      "title": "Prepare a study for registration",
+      "steps": [
+        "Under [[Protocol versions]], open the draft and complete its schedule.",
+        "Select [[Add site]] and link the sponsor’s site code to the correct investigator site.",
+        "Once a version is published and a site is active, select [[Add participant]]."
+      ]
+    },
+    {
+      "title": "Find a participant or visit",
+      "steps": [
+        "Open [[Participants]] to search within this study.",
+        "Open [[Study visits]] to filter its planned visits by date or status."
+      ]
+    },
+    {
+      "title": "Review access",
+      "steps": [
+        "Check [[Investigator sites]] for suspended or inactive entries.",
+        "Check [[Study team]] before using [[Add team member]] or changing an assignment."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A published version remains available while a new draft is in progress.",
+    "Staff assignments and investigator site access are separate. Linking a site can allow existing portal accounts to see visits there.",
+    "Only study managers, laboratory supervisors and administrators see setup actions."
+  ],
+  "sections": [
+    {
+      "title": "Study and schedule",
+      "items": [
+        {
+          "label": "Study",
+          "description": "The study title, sponsor and participant count. Participants opens registrations for this study. Study visits opens the visits queue with the study selected."
+        },
+        {
+          "label": "Study transfers",
+          "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace."
+        },
+        {
+          "label": "Protocol versions",
+          "description": "Newest first. Current is the latest published version. Earlier versions stay attached to their original visits. Draft versions are still editable."
+        },
+        {
+          "label": "Review draft",
+          "description": "Appears before the first publication. When a version is current, open a draft amendment by selecting its label."
+        },
+        {
+          "label": "Start amendment",
+          "description": "Copies the latest published schedule into a new version. Only one draft can be open at a time."
+        },
+        {
+          "label": "Add participant",
+          "description": "Requires a published version, an active linked site and scheduling access. Assigned client services staff can also register participants."
+        }
+      ]
+    },
+    {
+      "title": "Access and history",
+      "items": [
+        {
+          "label": "Investigator sites",
+          "description": "Shows each sponsor site code, directory site, client organization and link status. A suspended or inactive site cannot receive new registrations or give portal access to these visits."
+        },
+        {
+          "label": "Study team",
+          "description": "An active assignment is needed in addition to a laboratory role. Administrators have access through their role. Another manager must change your own assignment."
+        },
+        {
+          "label": "Suspend and Restore",
+          "description": "These change the selected site link or team assignment only. A directory entry must be active before a suspended site can be restored."
+        },
+        {
+          "label": "History",
+          "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+        }
+      ]
+    },
+    {
+      "title": "Who can open this page",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/templates/studies/study_detail.html",
+    "studies/services.py",
+    "studies/protocols.py",
+    "results/permissions.py",
+    "studies/tests/test_views.py",
+    "studies/tests/test_permissions.py"
+  ]
+}

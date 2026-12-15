@@ -1,0 +1,90 @@
+{
+  "id": "studies-visit-detail",
+  "routes": [
+    "visit-detail"
+  ],
+  "title": "Visit",
+  "purpose": "Inspect a visit’s schedule, source protocol and expected containers before reconciliation.",
+  "summary": "The planned window comes from the published schedule. A visit can be marked missed or cancelled before any specimen activity.",
+  "tasks": [
+    {
+      "title": "Verify the plan",
+      "steps": [
+        "Check the study, participant code and investigator site under [[Visit schedule]].",
+        "Review the [[Planned window]] and compare [[Expected containers]] with the site’s records."
+      ]
+    },
+    {
+      "title": "Review receipt progress",
+      "steps": [
+        "For a scheduled visit, open [[Reconcile specimens]].",
+        "Check the actual dispatch or receipts there."
+      ]
+    },
+    {
+      "title": "Correct a visit status",
+      "steps": [
+        "Before any specimen activity, use [[Change visit status]] to record a missed or cancelled visit.",
+        "To reverse an incorrect entry, use [[Restore visit]] if available."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The planned window includes both dates shown. A single date means no allowance on either side.",
+    "A stopped visit preserves its original expected containers and history. Dispatch is closed.",
+    "A manifest or other specimen activity prevents changes to visit status."
+  ],
+  "sections": [
+    {
+      "title": "Schedule and containers",
+      "items": [
+        {
+          "label": "Visit schedule",
+          "description": "Study, protocol version and participant are links to the corresponding records. The investigator site shows its sponsor code and directory details."
+        },
+        {
+          "label": "Planned window",
+          "description": "The scheduled date minus the early allowance through the scheduled date plus the late allowance. The protocol defines both offsets in calendar days."
+        },
+        {
+          "label": "Expected containers",
+          "description": "One row per planned container, with test code, specimen type and reporting unit. These rows are fixed by the source protocol."
+        },
+        {
+          "label": "Reconcile specimens",
+          "description": "Opens the dispatch and receipt workspace for a scheduled visit. Available actions depend on the staff role."
+        },
+        {
+          "label": "Change visit status and Restore visit",
+          "description": "Assigned study managers, supervisors, client services staff and administrators can act before any specimen activity. Restoration also requires an active site and organization."
+        },
+        {
+          "label": "History",
+          "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+        },
+        {
+          "label": "Receipt progress",
+          "description": "The heading shows how many planned containers were physically received and how many were accepted. These counts exclude unexpected arrivals and aliquots. The open discrepancy count includes all unresolved questions for this visit."
+        }
+      ]
+    },
+    {
+      "title": "Who can open this page",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/templates/studies/visit_detail.html",
+    "studies/scheduling.py",
+    "studies/tests/test_visit_status.py",
+    "specimens/models.py",
+    "studies/selectors.py",
+    "studies/tests/test_progress.py"
+  ]
+}

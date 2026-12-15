@@ -1,0 +1,2 @@
+{% comment %}Historical delivery occurred before the supervisor recorded the event in the laboratory log.{% endcomment %}
+Delivered at <time datetime="{{ event.occurred_at|date:'c' }}">{{ event.occurred_at|date:"Y-m-d H:i:s T" }}</time>

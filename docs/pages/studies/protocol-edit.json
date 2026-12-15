@@ -1,0 +1,75 @@
+{
+  "id": "studies-protocol-edit",
+  "routes": [
+    "protocol-edit"
+  ],
+  "title": "Edit version",
+  "purpose": "Correct the sponsor’s label on an unpublished draft without changing its schedule.",
+  "summary": "Use this form to correct the version name. All draft visit windows and expected containers stay in place.",
+  "tasks": [
+    {
+      "title": "Check the draft",
+      "steps": [
+        "Confirm the study code and current label on the form.",
+        "Replace [[Protocol version]] with the corrected sponsor label."
+      ]
+    },
+    {
+      "title": "Record the correction",
+      "steps": [
+        "Give a [[Reason]] for the change.",
+        "Select [[Save changes]] and check the corrected label on the draft."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The new label must be different and unique within this study.",
+    "Saving advances the draft revision. An open publication form must be refreshed.",
+    "Published versions cannot be renamed. Start an amendment if the current schedule needs a new version."
+  ],
+  "sections": [
+    {
+      "title": "Correction",
+      "items": [
+        {
+          "label": "Protocol version",
+          "description": "Required, up to 60 characters. Another published version cannot use the same label, even with different capitalization."
+        },
+        {
+          "label": "Transfer text",
+          "description": "Use single-line text without control characters or a leading =, +, - or @ sign. The laboratory sends these labels unchanged in sponsor data."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "Save changes",
+          "description": "Updates the sponsor label without changing version order. The protocol history retains both the former and corrected labels."
+        },
+        {
+          "label": "Concurrent edits",
+          "description": "A change anywhere in this draft advances its revision. If someone has edited or published it, reload the protocol and review the new state before trying again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/protocols.py",
+    "studies/validators.py",
+    "studies/tests/test_protocols.py"
+  ]
+}

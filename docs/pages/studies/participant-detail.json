@@ -1,0 +1,69 @@
+{
+  "id": "studies-participant-detail",
+  "routes": [
+    "participant-detail"
+  ],
+  "title": "Participant",
+  "purpose": "Review one coded registration and its scheduled visits across protocol versions.",
+  "summary": "The reference date and investigator site belong to this registration. Each visit links to the version that supplied its expected containers.",
+  "tasks": [
+    {
+      "title": "Review a visit",
+      "steps": [
+        "Find the visit under [[Visits]] and check its status and scheduled date.",
+        "Select its name to see the planned window and expected containers."
+      ]
+    },
+    {
+      "title": "Check a protocol change",
+      "steps": [
+        "Select the version beside a visit to read its original schedule.",
+        "If [[New time points]] appears, review the current schedule before selecting [[Schedule visit]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "An amendment does not rewrite the participant’s earlier visits.",
+    "If the site is inactive, staff retain earlier records but new scheduling and site portal access are paused.",
+    "Expected container counts come from the protocol and do not establish receipt."
+  ],
+  "sections": [
+    {
+      "title": "Registration and visits",
+      "items": [
+        {
+          "label": "Registration",
+          "description": "Check the study title, day 1, directory site and organization. The heading identifies the coded participant and sponsor site code."
+        },
+        {
+          "label": "Visits",
+          "description": "Ordered by scheduled date. Scheduled, Missed and Cancelled identify the visit status, independently of the specimen workflow. The version label opens the exact source schedule."
+        },
+        {
+          "label": "Schedule visit",
+          "description": "Available to assigned coordinators and administrators when an active site and current published version offer a new visit or time point."
+        },
+        {
+          "label": "History",
+          "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+        }
+      ]
+    },
+    {
+      "title": "Who can open this page",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/templates/studies/participant_detail.html",
+    "studies/scheduling.py",
+    "studies/tests/test_scheduling.py",
+    "studies/tests/test_visit_status.py"
+  ]
+}

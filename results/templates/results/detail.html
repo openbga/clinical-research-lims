@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load ui result_ui %}
+{% block breadcrumbs %}{% breadcrumbs section="Results" section_url=list_url current=specimen.barcode %}{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% with state=specimen.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</li>
+  <li>{{ specimen.visit.participant.study.code }}</li>
+  <li>{{ specimen.requirement.test_code }}</li>
+  {% if latest %}<li>Revision {{ latest.revision }}</li>{% endif %}
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if can_enter and entry_label %}
+    <a class="btn btn-primary" href="{% url 'result-entry' specimen.pk %}">{{ entry_label }}</a>
+  {% elif can_review and specimen.result_state == "review" and not is_entrant %}
+    <a class="btn btn-primary" href="{% url 'result-review' specimen.pk %}">Review result</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if specimen.result_state == "returned" %}
+  {% notice tone="warning" label="Returned for correction" %}{{ latest.review.reason }}{% endnotice %}
+{% elif specimen.result_state == "hold" %}
+  {% notice tone="hold" label="QC hold" %}{{ latest.reason }}{% endnotice %}
+{% elif specimen.result_state == "review" and is_entrant %}
+  {% notice tone="info" label="Independent review" %}You entered a revision of this result. Another person must review it.{% endnotice %}
+{% endif %}
+{% if prior_release and not latest.released_at %}
+  {% notice tone="hold" label="Amendment pending" %}Revision {{ prior_release.revision }} remains in the history. New transfers must wait for a reviewed amendment.{% endnotice %}
+{% endif %}
+{% record_layout aside_label="Study visit" %}
+  {% fill lead %}
+    {% panel title="Current result" class="h-100" %}
+      <dl class="vr-facts">
+        {% fact label="Specimen" %}<a href="{% url 'specimen-detail' specimen.pk %}">{{ specimen.barcode }}</a> · {{ specimen.specimen_type }}{% endfact %}
+        {% fact label="Test" value=specimen.requirement.test_code %}
+        {% if latest %}
+          {% fact label="Result value" %}<strong>{{ latest.value }} {{ latest.unit }}</strong>{% endfact %}
+          {% fact label="Quality control" value=latest.get_qc_display %}
+          {% fact label="Entered by" %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
+          {% fact label="Entered" %}<time datetime="{{ latest.entered_at|date:'c' }}">{{ latest.entered_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+          {% if latest.reason %}{% fact label="Entry reason" wide=True value=latest.reason %}{% endif %}
+          {% if latest.review %}
+            {% fact label="Reviewed by" %}{{ latest.review.reviewer.get_full_name|default:latest.review.reviewer.get_username }}{% endfact %}
+            {% fact label="Reviewed" %}<time datetime="{{ latest.review.reviewed_at|date:'c' }}">{{ latest.review.reviewed_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+          {% endif %}
+        {% else %}
+          {% fact label="Unit" value=specimen.requirement.unit %}
+          {% fact label="Received" %}<time datetime="{{ specimen.received_at|date:'c' }}">{{ specimen.received_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+        {% endif %}
+      </dl>
+    {% endpanel %}
+  {% endfill %}
+  {% fill aside %}
+    {% panel title="Study visit" %}
+      <dl class="vr-facts">
+        {% fact label="Study" value=specimen.visit.participant.study.code %}
+        {% fact label="Protocol version" value=specimen.visit.plan.protocol.label %}
+        {% fact label="Participant code" value=specimen.visit.participant.code %}
+        {% fact label="Visit" %}<a href="{% url 'visit-detail' specimen.visit.pk %}">{{ specimen.visit.label }}</a>{% endfact %}
+      </dl>
+    {% endpanel %}
+  {% endfill %}
+  {% history_panel events=revisions empty_title="No entries yet" %}
+    {% for entry in revisions %}
+      {% history_item title=entry.history_title at=entry.entered_at actor=entry.entered_by by="Entered by" reason=entry.reason %}
+      {% if entry.review %}
+        {% if entry.review.decision == "release" %}
+          {% history_item title="Released for transfer" at=entry.review.reviewed_at actor=entry.review.reviewer by="Reviewed by" reason=entry.review.reason %}
+        {% else %}
+          {% history_item title="Returned for correction" at=entry.review.reviewed_at actor=entry.review.reviewer by="Reviewed by" reason=entry.review.reason %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}

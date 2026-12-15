@@ -1,0 +1,116 @@
+{
+  "id": "specimens-list",
+  "routes": [
+    "specimen-list"
+  ],
+  "title": "Specimens",
+  "purpose": "Find a specimen or an omitted item on a visit manifest.",
+  "summary": "Search a barcode or manifest reference to check receipt, follow a hold or look up custody. Use Find a visit for work that has no manifest yet.",
+  "tasks": [
+    {
+      "title": "Find a container",
+      "steps": [
+        "Enter all or part of its barcode, manifest reference or study code in [[Search]].",
+        "Select [[Apply]], then open its barcode."
+      ]
+    },
+    {
+      "title": "Find outstanding receipts",
+      "steps": [
+        "Choose [[Awaiting receipt]] under [[Status]] and apply the filter.",
+        "Open the item to record its receipt or mark it missing."
+      ]
+    },
+    {
+      "title": "Investigate a hold",
+      "steps": [
+        "Select [[Unresolved discrepancies]].",
+        "Open a row to see the finding and any site reply."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "An omitted item uses a line number because the site declared no barcode.",
+    "Use [[Find a visit]] when the site has yet to record dispatch.",
+    "A timing hold prevents result entry even after the laboratory records receipt."
+  ],
+  "sections": [
+    {
+      "title": "Reading the list",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Opens the specimen, including its visit and custody. For an omission, select the line number. Search matches barcode, manifest reference or study code regardless of case. A line number is a display label and cannot be searched as a barcode."
+        },
+        {
+          "label": "Study and Site",
+          "description": "The study code and collecting site identify the visit. The initial list includes every visible study in barcode order, unless a saved order applies."
+        },
+        {
+          "label": "Specimen type and Test",
+          "description": "The type describes the item. A test code comes from a protocol requirement. Extra arrivals and aliquots carry no scheduled test."
+        },
+        {
+          "label": "Received or created",
+          "description": "The laboratory receipt time for a primary or extra container, or the recorded time for an aliquot. An empty value means no receipt is on file."
+        }
+      ]
+    },
+    {
+      "title": "Status",
+      "items": [
+        {
+          "label": "Awaiting receipt",
+          "description": "A barcode was declared and still needs a laboratory receipt or missing decision."
+        },
+        {
+          "label": "Not sent and Missing",
+          "description": "The site omitted the container, or the laboratory could not match a declared container at arrival. Resolving a question without receiving a container leaves that status in place."
+        },
+        {
+          "label": "On hold and Rejected",
+          "description": "An unsuitable or unexpected arrival is held. Closing that discrepancy rejects the container. A timing decision can also reject a received specimen. Rejected items cannot enter the results worklist."
+        },
+        {
+          "label": "Timing hold",
+          "description": "The laboratory recorded receipt, but the collection date requires review. Result entry is blocked until the laboratory explicitly accepts the timing exception. Rejection is final."
+        },
+        {
+          "label": "Accepted and Aliquot",
+          "description": "An accepted primary item can enter the results worklist. A linked aliquot has its own custody record and no independent result."
+        }
+      ]
+    },
+    {
+      "title": "Finding more work",
+      "paragraphs": [
+        "Choose Find a visit for expected containers without a dispatch. Unresolved discrepancies opens the separate queue with all open questions, including those with replies."
+      ]
+    },
+    {
+      "title": "Access and navigation",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
+        "Select a heading to sort and select it again to reverse the order. Choose 25, 50 or 100 rows per page. The initial size is 25 unless a saved preference applies. Columns changes the visible fields. A new search starts on page one. Clear all removes the filters. Invalid filters show no rows."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/list.html",
+    "core/grids.py",
+    "core/lists.py",
+    "templates/includes/grid_toolbar.html"
+  ]
+}

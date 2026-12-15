@@ -1,0 +1,218 @@
+{
+  "id": "transfers-detail",
+  "routes": [
+    "transfer-detail"
+  ],
+  "title": "Transfer file",
+  "purpose": "Inspect the exact results saved for a transfer and record what happened to the file.",
+  "summary": "Check one sponsor file and its history. Download the prepared CSV for delivery through your agreed channel, then record the handoff and the sponsor’s reply.",
+  "tasks": [
+    {
+      "title": "Deliver a prepared file",
+      "steps": [
+        "Confirm the transfer number, study and sponsor. Check [[Frozen results]] and [[File specification]].",
+        "Choose [[Download CSV]]. Compare the saved file with [[SHA-256 checksum]] using your usual file verification tool.",
+        "Deliver the exact copy through the agreed channel.",
+        "Choose [[Record handoff]] and enter the delivery reference."
+      ]
+    },
+    {
+      "title": "Record the reply",
+      "steps": [
+        "When the file shows [[Awaiting response]], match its number to the sponsor’s response.",
+        "Choose [[Record response]]. Record the decision for the whole file, the reference and any required reason."
+      ]
+    },
+    {
+      "title": "Follow a correction or rejection",
+      "steps": [
+        "Check [[History]] for the recorded actions and any reason. Use the earlier transfer number in a row to compare releases.",
+        "Follow a [[Later transfers]] link if a replacement has been prepared. Otherwise, return to the study to check the next file."
+      ]
+    },
+    {
+      "title": "Withdraw an unsent file",
+      "steps": [
+        "If you see [[Do not send]], confirm that the file is still unsent. Contact your supervisor if it was already delivered.",
+        "Choose [[Void transfer]] and explain why the file will stay unsent. Return to the study to check current releases."
+      ]
+    },
+    {
+      "title": "Reconcile an external delivery of a blocked file",
+      "steps": [
+        "If you see [[Do not send]] and have evidence of an earlier delivery, retain its reference and contact a supervisor.",
+        "The supervisor can use [[Record prior delivery]] to enter the actual delivery time, reference and reason for recording it late."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Downloading leaves the file in its current state. No file is transmitted by this application.",
+    "[[Download archive CSV]] retrieves the saved file as it was at preparation. It can contain earlier releases.",
+    "[[Historical results]] warns that at least one saved release has changed or is on hold. The original file remains available for comparison.",
+    "[[Record response]] applies to the whole file. Resolve any mixed reply with the sponsor first."
+  ],
+  "sections": [
+    {
+      "title": "Transfer file",
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access."
+      ],
+      "items": [
+        {
+          "label": "Transfer number, study, sponsor and rows",
+          "description": "The heading identifies the saved file, current state, destination and number of result rows."
+        },
+        {
+          "label": "File name",
+          "description": "The transfer number followed by .csv."
+        },
+        {
+          "label": "Specification",
+          "description": "The version used to prepare this file."
+        },
+        {
+          "label": "Prepared by",
+          "description": "The account that prepared the file."
+        },
+        {
+          "label": "SHA-256 checksum",
+          "description": "The digest of the exact UTF-8 CSV bytes, including headings, quoted fields and line endings. A download is refused if the checksum differs."
+        },
+        {
+          "label": "Later transfers",
+          "description": "Each link opens a later, non-voided file with an immediate reissue or correction of at least one of these rows. Check its status before taking action."
+        }
+      ]
+    },
+    {
+      "title": "States and actions",
+      "items": [
+        {
+          "label": "Prepared",
+          "description": "The file is saved for delivery. Download CSV retrieves the file. Record handoff opens the form to confirm external delivery. Void transfer closes an unsent file and requires a reason."
+        },
+        {
+          "label": "Do not send",
+          "description": "A release is no longer eligible. Download and handoff are blocked. Discard any downloaded copy and void the unsent file before reviewing the study again. If it was already delivered, retain the reference and alert your supervisor."
+        },
+        {
+          "label": "Awaiting response",
+          "description": "Delivery is recorded. Choose Record response when the sponsor replies. This applies to the whole file."
+        },
+        {
+          "label": "Accepted",
+          "description": "The sponsor accepted this file. Later corrections use a separate transfer."
+        },
+        {
+          "label": "Rejected",
+          "description": "Read the reason in History. Open the study to check the rows and any necessary changes before preparing a replacement. A newer approved revision takes precedence over a reissue."
+        },
+        {
+          "label": "Download archive CSV",
+          "description": "Retrieve the saved copy of a handed-off file for comparison. Downloads are logged and leave the state unchanged."
+        },
+        {
+          "label": "Historical results",
+          "description": "Some rows would no longer qualify for a new transfer. Check the linked study for current releases."
+        },
+        {
+          "label": "Voided",
+          "description": "This unsent file remains in history. It cannot be downloaded or handed off. Discard any copies and return to the study."
+        },
+        {
+          "label": "Record prior delivery",
+          "description": "Only a supervisor with study access can record an earlier external delivery of a blocked preparation. This exception requires explicit confirmation, the actual time, a reference and a reason. It never permits a new delivery."
+        }
+      ]
+    },
+    {
+      "title": "Frozen results",
+      "paragraphs": [
+        "These rows reflect the file at preparation. Later changes to the source record leave them intact."
+      ],
+      "items": [
+        {
+          "label": "Specimen",
+          "description": "The barcode opens the source specimen. Its type appears below."
+        },
+        {
+          "label": "Site / participant",
+          "description": "The study’s site code and the participant’s coded identifier."
+        },
+        {
+          "label": "Visit / time point",
+          "description": "The visit name and its time point when one was specified."
+        },
+        {
+          "label": "Collected at (UTC)",
+          "description": "Collection time recorded for the visit, converted to UTC. A dash means this time is unavailable in these rows. The CSV leaves unknown times blank."
+        },
+        {
+          "label": "Test / result",
+          "description": "The sponsor’s test code above the exact released value and original unit."
+        },
+        {
+          "label": "Release / revision",
+          "description": "The release identifier and revision number above the protocol version."
+        },
+        {
+          "label": "Delivery",
+          "description": "New marks a first delivery. Reissue repeats a rejected release. Correction sends a revised result. A link opens the previous file at the corresponding row. The earlier release ID and revision sit below it. A voided file does not count as a delivery."
+        },
+        {
+          "label": "Release changed",
+          "description": "This saved release is no longer current. The original value remains visible for comparison. Unreviewed values never appear. An earlier archive can retain this warning even after a correction has been delivered."
+        }
+      ]
+    },
+    {
+      "title": "File specification",
+      "items": [
+        {
+          "label": "Version, Saved by and Saved at",
+          "description": "The version number, account and time for this mapping."
+        },
+        {
+          "label": "Reason",
+          "description": "Why the data manager or supervisor saved this version."
+        },
+        {
+          "label": "Sponsor test codes",
+          "description": "Each published local test code is paired with its sponsor code. A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment."
+        },
+        {
+          "label": "CSV column headings",
+          "description": "The source field and saved heading for each column in file order. The file is UTF-8 with quoted fields and commas. Import identifiers and result values as text to preserve zeros."
+        }
+      ]
+    },
+    {
+      "title": "History",
+      "paragraphs": [
+        "Review the account and time for preparation and each subsequent action. Handoff and sponsor responses include their external references. Rejection or voiding includes the reason.",
+        "Prior delivery recorded identifies an external delivery documented by a supervisor. The history shows when it was recorded and the separate Delivered at time from the external record."
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/permissions.py",
+    "transfers/forms.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/services.py",
+    "transfers/tests/test_pages.py",
+    "transfers/tests/test_delivery.py",
+    "transfers/templates/transfers/detail.html",
+    "transfers/layout.py",
+    "studies/validators.py",
+    "transfers/templates/transfers/_rows.html",
+    "transfers/templates/transfers/_specification.html",
+    "results/selectors.py",
+    "specimens/models.py",
+    "attachments/downloads.py",
+    "transfers/tests/test_changed_deliveries.py",
+    "transfers/templates/transfers/_delivery_time.html"
+  ]
+}

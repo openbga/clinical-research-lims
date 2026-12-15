@@ -1,0 +1,71 @@
+{
+  "id": "specimens-missing",
+  "routes": [
+    "specimen-missing"
+  ],
+  "title": "Mark missing",
+  "purpose": "Document a declared container that did not arrive.",
+  "summary": "Record why a declared container is missing. The question stays open for a site reply, a late receipt or a documented resolution.",
+  "tasks": [
+    {
+      "title": "Mark a declared item missing",
+      "steps": [
+        "Check the visit, barcode and specimen type.",
+        "Enter a brief [[Reason]] and select [[Mark missing]]."
+      ]
+    },
+    {
+      "title": "Follow up",
+      "steps": [
+        "On the specimen record, check the new question and select [[Assign discrepancy]] if needed.",
+        "If the item arrives, use [[Record receipt]] before the missing question is closed."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "This action is available only for a declared item awaiting receipt.",
+    "A missing container has no receipt time and cannot enter the results worklist.",
+    "The site sees a standard question. Your internal finding remains with the laboratory."
+  ],
+  "sections": [
+    {
+      "title": "Reason and outcome",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Describe the discrepancy using codes. This becomes the internal finding on the missing question."
+        },
+        {
+          "label": "Mark missing",
+          "description": "Preserves the dispatch, changes the status to Missing and opens a question for the site. The account and time are recorded. Any collection timing question remains separate."
+        },
+        {
+          "label": "Later action",
+          "description": "Record receipt with a reason when a matching item arrives. Resolve discrepancy closes the question without a receipt and ends the option to receive this line."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html"
+  ]
+}

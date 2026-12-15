@@ -1,0 +1,333 @@
+"""Staff lists and records. Every part of a page uses the same reading of study assignments."""
+
+from functools import partial, wraps
+
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.db.models import Count, Exists, F, OuterRef, Q, Subquery
+from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
+from django.views.decorators.http import require_safe
+
+from accounts.roles import has_role, require_role
+from core import access
+from core.concurrency import one_reading, reading_account
+from core.forms import SearchFilter
+from core.lists import list_response, return_list_params
+from core.models import AccessKind, AuditEvent
+from results.permissions import EXPORT_ROLES
+
+from .forms import StudyFilter, VisitFilter
+from .models import Participant, Protocol, StudySite, Visit
+from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
+from .scheduling import has_specimen_activity, remaining_plans
+from .selectors import visit_queue
+
+
+def study_read(view):
+    @transaction.non_atomic_requests
+    @login_required
+    @require_safe
+    @wraps(view)
+    def scoped(request, *args, **kwargs):
+        with one_reading():
+            user = reading_account(request)
+            require_role(user, *READERS)
+            return view(request, staff_studies(user), *args, **kwargs)
+
+    return scoped
+
+
+def _schedule_text(values):
+    """Only schedule fields from the audited version belong in its timeline."""
+    if "test_code" in values:
+        return f"{values['test_code']} · {values['specimen_type']} · {values['unit']}"
+    if "name" in values:
+        point = f" · {values['timepoint']}" if values.get("timepoint") else ""
+        return (
+            f"{values['name']}{point} · Day {values['day']} · "
+            f"{values['early_days']}d early / {values['late_days']}d late"
+        )
+    return values.get("label", "")
+
+
+def _audit_rows(record, *children):
+    """Include the affected site, staff account or visit already visible on the page."""
+    target = Q(object_type=record._meta.label_lower, object_id=str(record.pk))
+    labels = {}
+    for rows in children:
+        if rows:
+            model = rows[0]._meta.label_lower
+            labels[model] = {str(row.pk): str(row) for row in rows}
+            target |= Q(object_type=model, object_id__in=list(labels[model]))
+    events = list(
+        AuditEvent.objects.filter(target)
+        .select_related("actor")
+        .order_by("-occurred_at", "-id")[:20]
+    )
+    for event in events:
+        if event.action.startswith("protocol."):
+            before, after = _schedule_text(event.before), _schedule_text(event.after)
+            if before and after and before != after:
+                event.detail = f"{before} → {after}"
+            else:
+                event.detail = before or after
+        else:
+            event.detail = labels.get(event.object_type, {}).get(event.object_id, "")
+    return events
+
+
+def _read_record(request, template, record, **context):
+    response = render(request, f"studies/{template}.html", context)
+    access.note(request, AccessKind.RECORD, target=record)
+    return response
+
+
+@study_read
+def study_list(request, studies):
+    versions = Protocol.objects.filter(study_id=OuterRef("pk"))
+    rows = studies.annotate(
+        draft=Exists(versions.filter(published_at=None)),
+        current=Subquery(versions.filter(published_at__isnull=False).values("label")[:1]),
+    )
+
+    def refine(queryset, data):
+        if data["draft"]:
+            return queryset.filter(draft=data["draft"] == "yes")
+        return queryset
+
+    return list_response(
+        request,
+        queryset=rows,
+        columns={key: key for key in ("code", "title", "sponsor", "current", "draft")},
+        default_sort="code",
+        form_class=StudyFilter,
+        search_fields=("code", "title", "sponsor"),
+        filter_fields={},
+        inline=("draft",),
+        refine=refine,
+        template="studies/study_list.html",
+        title="Studies",
+        placeholder="Study code, title or sponsor",
+        extra={"can_manage": has_role(request.user, *MANAGERS)},
+    )
+
+
+@study_read
+def study_detail(request, studies, pk):
+    study = get_object_or_404(studies, pk=pk)
+    versions = list(study.protocols.select_related("published_by"))
+    current = next((v for v in versions if v.published_at is not None), None)
+    draft = next((v for v in versions if v.published_at is None), None)
+    sites = list(study.study_sites.select_related("site__client"))
+    team = list(study.members.select_related("user").order_by("-is_active", "user__username"))
+    active = any(s.is_active and s.site.is_active and s.site.client.is_active for s in sites)
+    return _read_record(
+        request,
+        "study_detail",
+        study,
+        study=study,
+        page_title=study.code,
+        list_url=reverse("study-list", query=return_list_params(request, StudyFilter)),
+        can_manage=has_role(request.user, *MANAGERS),
+        can_schedule=has_role(request.user, *COORDINATORS),
+        can_transfer=has_role(request.user, *EXPORT_ROLES),
+        current=current,
+        draft=draft,
+        versions=versions,
+        sites=sites,
+        has_site=active,
+        team=team,
+        participant_count=study.participants.count(),
+        visits_url=reverse("visit-list", query={"study": study.pk}),
+        history=_audit_rows(study, sites, team),
+        toc=[
+            ("study-heading", "Study"),
+            ("versions-heading", "Protocol versions"),
+            ("sites-heading", "Investigator sites"),
+            ("team-heading", "Study team"),
+            ("history-heading", "History"),
+        ],
+    )
+
+
+@study_read
+def protocol_detail(request, studies, pk):
+    protocol = get_object_or_404(
+        Protocol.objects.select_related("study", "published_by"), study__in=studies, pk=pk
+    )
+    plans = list(protocol.plans.prefetch_related("requirements"))
+    for plan in plans:
+        plan.heading_id = f"plan-{plan.pk}-heading"
+    draft = protocol.published_at is None
+    can_edit = draft and has_role(request.user, *MANAGERS)
+    toc = [("protocol-heading", "Protocol")]
+    toc.extend((p.heading_id, str(p)) for p in plans)
+    toc.append(("history-heading", "History"))
+    return _read_record(
+        request,
+        "protocol_detail",
+        protocol,
+        page_title=f"{protocol.study.code} · {protocol.label}",
+        study=protocol.study,
+        protocol=protocol,
+        draft=draft,
+        plans=plans,
+        can_edit=can_edit,
+        current=protocol.study.current_protocol(),
+        open_draft=protocol.study.protocols.filter(published_at=None).first(),
+        can_manage=has_role(request.user, *MANAGERS),
+        ready=bool(plans) and all(p.requirements.all() for p in plans),
+        history=_audit_rows(protocol),
+        toc=toc if len(toc) >= 4 else [],
+    )
+
+
+@study_read
+def participant_list(request, studies, pk):
+    study = get_object_or_404(studies, pk=pk)
+    return list_response(
+        request,
+        queryset=study.participants.select_related("site__client").annotate(
+            visit_count=Count("visits")
+        ),
+        columns={
+            "code": "code",
+            "site": "site__name",
+            "organization": "site__client__name",
+            "day": "reference_on",
+            "visits": "visit_count",
+        },
+        default_sort="code",
+        form_class=SearchFilter,
+        search_fields=("code", "site__name", "site__client__name"),
+        filter_fields={},
+        template="studies/participant_list.html",
+        title=f"{study.code} participants",
+        placeholder="Participant code, site or organization",
+        extra={
+            "study": study,
+            "can_register": has_role(request.user, *COORDINATORS)
+            and study.current_protocol() is not None
+            and study.study_sites.filter(
+                is_active=True, site__is_active=True, site__client__is_active=True
+            ).exists(),
+        },
+    )
+
+
+@study_read
+def participant_detail(request, studies, pk):
+    participant = get_object_or_404(
+        Participant.objects.select_related("site__client", "study"), study__in=studies, pk=pk
+    )
+    protocol = participant.study.current_protocol()
+    link = get_object_or_404(StudySite, study=participant.study, site=participant.site)
+    active = link.is_active and participant.site.is_active and participant.site.client.is_active
+    can_add = (
+        active
+        and has_role(request.user, *COORDINATORS)
+        and protocol
+        and remaining_plans(participant, protocol).exists()
+    )
+    visits = list(
+        participant.visits.select_related("plan__protocol").annotate(
+            expected=Count("plan__requirements")
+        )
+    )
+    return _read_record(
+        request,
+        "participant_detail",
+        participant,
+        participant=participant,
+        page_title=participant.code,
+        study=participant.study,
+        site_link=link,
+        active=active,
+        visits=visits,
+        can_add=can_add,
+        current=protocol,
+        history=_audit_rows(participant, visits),
+    )
+
+
+def _refine_visits(queryset, data):
+    # Scheduled dates have no time component.
+    if data["date_from"]:
+        queryset = queryset.filter(scheduled_on__gte=data["date_from"])
+    if data["date_to"]:
+        queryset = queryset.filter(scheduled_on__lte=data["date_to"])
+    if data["dispatch"] == "pending":
+        queryset = queryset.filter(status=Visit.Status.SCHEDULED, dispatched=False)
+    elif data["dispatch"] == "declared":
+        queryset = queryset.filter(dispatched=True)
+    if data["attention"]:
+        queryset = queryset.filter(status=Visit.Status.SCHEDULED, dispatched=True)
+        if data["attention"] == "open":
+            queryset = queryset.filter(open_count__gt=0)
+        else:
+            queryset = queryset.filter(received__lt=F("expected"))
+    return queryset
+
+
+@study_read
+def visit_list(request, studies):
+    return list_response(
+        request,
+        queryset=visit_queue(studies),
+        columns={
+            "visit": "plan__name",
+            "scheduled": "scheduled_on",
+            "status": "status",
+            "study": "participant__study__code",
+            "participant": "participant__code",
+            "site": "participant__site__name",
+            "received": "received",
+            "open": "open_count",
+        },
+        default_sort="-scheduled",
+        form_class=partial(VisitFilter, studies=studies),
+        search_fields=(
+            "participant__code",
+            "participant__study__code",
+            "participant__site__name",
+            "plan__name",
+            "plan__timepoint",
+        ),
+        filter_fields={"study": "participant__study", "status": "status"},
+        refine=_refine_visits,
+        inline=("study", "status", "attention"),
+        more=("dispatch", "date_from", "date_to"),
+        template="studies/visit_list.html",
+        title="Visits",
+        placeholder="Participant code, visit, study or site",
+    )
+
+
+@study_read
+def visit_detail(request, studies, pk):
+    visit = get_object_or_404(visit_queue(studies), pk=pk)
+    participant = visit.participant
+    link = get_object_or_404(StudySite, study=participant.study, site=participant.site)
+    return _read_record(
+        request,
+        "visit_detail",
+        visit,
+        page_title=visit.label,
+        visit=visit,
+        site_link=link,
+        study=participant.study,
+        participant=participant,
+        requirements=visit.requirements(),
+        window_from=visit.window_from,
+        window_to=visit.window_to,
+        scheduled=visit.status == Visit.Status.SCHEDULED,
+        can_change=has_role(request.user, *COORDINATORS)
+        and (
+            visit.status == Visit.Status.SCHEDULED
+            or (link.is_active and participant.site.is_active and participant.site.client.is_active)
+        )
+        and not has_specimen_activity(visit),
+        list_url=reverse("visit-list", query=return_list_params(request, VisitFilter)),
+        history=_audit_rows(visit),
+    )

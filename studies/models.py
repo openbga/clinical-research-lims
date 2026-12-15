@@ -1,0 +1,263 @@
+"""A laboratory's study schedule and the visits planned for coded participants.
+
+The laboratory never stores the key linking a participant code to a person. A visit points to
+one plan in a published protocol. Amendments make a new plan, leaving earlier visits and their
+specimen requirements in place.
+"""
+
+from datetime import timedelta
+
+from django.conf import settings
+from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
+from django.db import models
+from django.db.models import F, Q
+from django.db.models.functions import Upper
+
+from .validators import validate_export_text
+
+validate_code = RegexValidator(
+    r"\A[^\W_][\w./-]*\Z",
+    "Use letters, numbers, periods, hyphens, slashes or underscores. Start with a letter or digit.",
+)
+
+
+class Study(models.Model):
+    code = models.CharField("study code", max_length=40, validators=[validate_code])
+    title = models.CharField("study title", max_length=160)
+    sponsor = models.CharField(max_length=160)
+    sites = models.ManyToManyField(
+        "clients.ClientSite", through="StudySite", related_name="studies"
+    )
+
+    class Meta:
+        ordering = ["code", "pk"]
+        verbose_name_plural = "studies"
+        constraints = [
+            models.UniqueConstraint(
+                Upper("code"),
+                name="study_code",
+                violation_error_message="This study code is already in use.",
+            )
+        ]
+
+    def __str__(self):
+        return self.code
+
+    def current_protocol(self):
+        return self.protocols.filter(published_at__isnull=False).order_by("-number").first()
+
+
+class StudyMember(models.Model):
+    """An assignment narrows a laboratory role. It never gives anyone a role."""
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="members")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    is_active = models.BooleanField(default=True)
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["study", "user"],
+                name="study_member",
+                violation_error_message="This account already has a study assignment.",
+            ),
+        ]
+
+    def __str__(self):
+        return self.user.get_full_name() or self.user.username
+
+
+class StudySite(models.Model):
+    """The sponsor's stable site identifier, independent of the client directory's site code."""
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="study_sites")
+    site = models.ForeignKey("clients.ClientSite", on_delete=models.PROTECT)
+    code = models.CharField("study site code", max_length=40, validators=[validate_code])
+    is_active = models.BooleanField(default=True)
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["code", "pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["study", "site"],
+                name="study_site",
+                violation_error_message="This site is already linked to the study.",
+            ),
+            models.UniqueConstraint(
+                F("study"),
+                Upper("code"),
+                name="study_site_code",
+                violation_error_message="The study already uses this site code.",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.code} · {self.site}"
+
+
+class Protocol(models.Model):
+    """The most recently published version schedules new visits. Only one draft per study."""
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="protocols")
+    number = models.PositiveIntegerField()
+    label = models.CharField("protocol version", max_length=60, validators=[validate_export_text])
+    published_at = models.DateTimeField(null=True, blank=True)
+    published_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT
+    )
+    # Every change to the draft, including the schedule underneath it, advances this number.
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["-number"]
+        constraints = [
+            models.UniqueConstraint(fields=["study", "number"], name="study_protocol_number"),
+            models.UniqueConstraint(
+                F("study"),
+                Upper("label"),
+                name="study_protocol_label",
+                violation_error_message="Use a different version label for each amendment.",
+            ),
+            models.UniqueConstraint(
+                fields=["study"],
+                condition=Q(published_at__isnull=True),
+                name="study_single_draft",
+                violation_error_message="Finish the existing draft before creating an amendment.",
+            ),
+            models.CheckConstraint(
+                condition=(Q(published_at__isnull=True) & Q(published_by__isnull=True))
+                | (Q(published_at__isnull=False) & Q(published_by__isnull=False)),
+                name="study_protocol_attribution",
+            ),
+        ]
+
+    def __str__(self):
+        return self.label
+
+
+class VisitPlan(models.Model):
+    protocol = models.ForeignKey(Protocol, on_delete=models.PROTECT, related_name="plans")
+    name = models.CharField("visit name", max_length=80, validators=[validate_export_text])
+    timepoint = models.CharField(
+        "time point", max_length=60, blank=True, validators=[validate_export_text]
+    )
+    day = models.IntegerField(
+        "study day", validators=[MinValueValidator(-36500), MaxValueValidator(36500)]
+    )
+    early_days = models.PositiveSmallIntegerField(default=0, validators=[MaxValueValidator(3650)])
+    late_days = models.PositiveSmallIntegerField(default=0, validators=[MaxValueValidator(3650)])
+
+    class Meta:
+        ordering = ["day", "pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(day=0),
+                name="study_plan_no_day_zero",
+                violation_error_message="Day 1 is the reference day. The day before is day −1.",
+            ),
+            models.UniqueConstraint(
+                F("protocol"),
+                Upper("name"),
+                Upper("timepoint"),
+                name="study_plan_name",
+                violation_error_message="This visit and time point are already in the version.",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.name} · {self.timepoint}" if self.timepoint else self.name
+
+    def target_on(self, reference_on):
+        # There is no day zero in the relative study-day convention.
+        return reference_on + timedelta(days=self.day - 1 if self.day > 0 else self.day)
+
+
+class Requirement(models.Model):
+    """Each row represents one expected container with one test code, not a received item."""
+
+    plan = models.ForeignKey(VisitPlan, on_delete=models.PROTECT, related_name="requirements")
+    specimen_type = models.CharField(max_length=80, validators=[validate_export_text])
+    test_code = models.CharField(max_length=40, validators=[validate_code])
+    unit = models.CharField(max_length=30, validators=[validate_export_text])
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [
+            models.UniqueConstraint(
+                F("plan"),
+                Upper("test_code"),
+                name="study_plan_test",
+                violation_error_message="This visit already expects that test code.",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.specimen_type} · {self.test_code}"
+
+
+class Participant(models.Model):
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="participants")
+    site = models.ForeignKey("clients.ClientSite", on_delete=models.PROTECT)
+    code = models.CharField("participant code", max_length=40, validators=[validate_code])
+    reference_on = models.DateField("day 1")
+
+    class Meta:
+        ordering = ["code", "pk"]
+        constraints = [
+            models.UniqueConstraint(
+                F("study"),
+                Upper("code"),
+                name="study_participant_code",
+                violation_error_message="This participant code is already in the study.",
+            )
+        ]
+
+    def __str__(self):
+        return self.code
+
+
+class Visit(models.Model):
+    class Status(models.TextChoices):
+        SCHEDULED = "scheduled", "Scheduled"
+        MISSED = "missed", "Missed"
+        CANCELLED = "cancelled", "Cancelled"
+
+    participant = models.ForeignKey(Participant, on_delete=models.PROTECT, related_name="visits")
+    plan = models.ForeignKey(VisitPlan, on_delete=models.PROTECT, related_name="visits")
+    scheduled_on = models.DateField()
+    status = models.CharField(max_length=12, choices=Status, default=Status.SCHEDULED)
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["scheduled_on", "pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(status__in=["scheduled", "missed", "cancelled"]),
+                name="study_visit_status",
+            ),
+            models.UniqueConstraint(
+                fields=["participant", "plan"],
+                name="study_visit_plan",
+                violation_error_message="This participant already has this visit.",
+            ),
+        ]
+
+    def __str__(self):
+        return self.label
+
+    @property
+    def label(self):
+        return str(self.plan)
+
+    @property
+    def window_from(self):
+        return self.scheduled_on - timedelta(days=self.plan.early_days)
+
+    @property
+    def window_to(self):
+        return self.scheduled_on + timedelta(days=self.plan.late_days)
+
+    def requirements(self):
+        return self.plan.requirements.all()

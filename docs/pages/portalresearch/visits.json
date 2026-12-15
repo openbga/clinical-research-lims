@@ -1,0 +1,138 @@
+{
+  "id": "portalresearch-visits",
+  "routes": [
+    "research-portal"
+  ],
+  "title": "Study visits",
+  "purpose": "Find a scheduled visit at an authorized site and see whether the laboratory needs a reply.",
+  "summary": "Find visits by study, site or schedule. Open a visit to review expected containers, record the site's manifest or reply to the laboratory.",
+  "tasks": [
+    {
+      "title": "Find visits that need a reply",
+      "steps": [
+        "On a phone, open [[Filter and sort]].",
+        "Set [[Status]] to [[Reply needed]] and select [[Apply]].",
+        "Check the study and participant codes, then select the visit name."
+      ]
+    },
+    {
+      "title": "Check upcoming dispatches",
+      "steps": [
+        "Choose [[Awaiting dispatch]] under [[Status]].",
+        "Open [[More filters]] and enter [[Scheduled from]] or [[Scheduled to]] to limit the dates.",
+        "Select [[Apply]] and open a visit to review its expected containers."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Reply needed]] takes priority. A visit with a manifest can still need a reply.",
+    "[[Missed]] and [[Cancelled]] visits remain visible. The laboratory must restore a visit before the site can record its dispatch.",
+    "[[Search]] matches study codes, site names, visit names and time points. Keep participant details and barcodes out of the search box.",
+    "Missing a visit? Select [[Clear all]] if filters are active, then ask the laboratory to check your site access and the schedule."
+  ],
+  "sections": [
+    {
+      "title": "Visit list",
+      "paragraphs": [
+        "A portal account sees visits only at active sites in its current organization with active study assignments. Its current access must cover the site or the whole organization. When site access ends, earlier manifests and replies become unavailable, including your own. If the list is empty, check the filters and contact the laboratory."
+      ],
+      "items": [
+        {
+          "label": "Visit",
+          "description": "The visit name and time point, when present. Select the name to open the visit and its requirements or recorded containers."
+        },
+        {
+          "label": "Status",
+          "description": "Reply needed means at least one open question has no site reply. Otherwise a scheduled visit shows Awaiting dispatch until its manifest is saved, then Manifest recorded. Missed and Cancelled visits have no dispatch action. Ask the laboratory to check the schedule if either status seems incorrect."
+        },
+        {
+          "label": "Study",
+          "description": "The study code. Check it together with the participant code to distinguish visits with the same name."
+        },
+        {
+          "label": "Participant",
+          "description": "The coded participant identifier within the study."
+        },
+        {
+          "label": "Scheduled",
+          "description": "The date planned for the visit, independent of any dispatch or receipt."
+        },
+        {
+          "label": "Site",
+          "description": "The name of the participant's study site."
+        }
+      ]
+    },
+    {
+      "title": "Find and sort visits",
+      "items": [
+        {
+          "label": "Filter and sort",
+          "description": "On a phone, open this panel to change filters, columns or sort order. The summary shows the active filters."
+        },
+        {
+          "label": "Search",
+          "description": "Enter up to 200 characters of a study code, site name, visit name or time point. A partial match in any of them counts, ignoring case. Search text appears in the page address."
+        },
+        {
+          "label": "Status",
+          "description": "All visits is the default. Choose Reply needed, Awaiting dispatch, Manifest recorded, Missed or Cancelled to show only that status."
+        },
+        {
+          "label": "More filters",
+          "description": "Scheduled from and Scheduled to include the dates entered. Leave either end open or use both. An invalid date or an end before the start hides results until corrected."
+        },
+        {
+          "label": "Apply",
+          "description": "Combine the search and all selected filters, starting at the first page. Remove one filter using its chip or select Clear all to start again."
+        },
+        {
+          "label": "Sort by",
+          "description": "Visits initially run from earliest to latest scheduled date. Select a column heading or phone sort option to change the order. Select it again to reverse the order."
+        }
+      ]
+    },
+    {
+      "title": "Layout and pages",
+      "items": [
+        {
+          "label": "Columns",
+          "description": "Show or hide columns with the checkboxes. Visit always stays visible. Move columns with the up and down controls or drag movable headings. Changes apply immediately to your account."
+        },
+        {
+          "label": "Reset columns",
+          "description": "Restore the original layout. Done or Close leaves the current layout in place."
+        },
+        {
+          "label": "Rows per page",
+          "description": "Choose 25, 50 or 100 rows and select Show to restart at page one. The default is 25. Your account remembers the sort and page size."
+        },
+        {
+          "label": "Pagination",
+          "description": "The footer gives the visible range and total. First, Previous, Next and Last keep the filters and sort order."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "portalresearch/forms.py",
+    "portalresearch/selectors.py",
+    "portalresearch/templates/portalresearch/visit_list.html",
+    "portalresearch/templates/portalresearch/_visit_status.html",
+    "portalresearch/tests/test_portal.py",
+    "studies/permissions.py",
+    "clients/portal.py",
+    "specimens/selectors.py",
+    "core/forms.py",
+    "core/lists.py",
+    "core/grids.py",
+    "core/preferences.py",
+    "templates/includes/grid_toolbar.html",
+    "templates/includes/grid_columns_dialog.html",
+    "templates/includes/pagination.html",
+    "studies/models.py",
+    "studies/scheduling.py"
+  ]
+}

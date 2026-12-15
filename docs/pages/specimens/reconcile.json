@@ -1,0 +1,114 @@
+{
+  "id": "specimens-reconcile",
+  "routes": [
+    "reconcile-visit"
+  ],
+  "title": "Reconcile visit",
+  "purpose": "Compare protocol requirements, the site declaration and laboratory receipt for one visit.",
+  "summary": "Check each expected item against the dispatch and the recorded arrival. A separate list keeps additional arrivals out of the expected totals.",
+  "tasks": [
+    {
+      "title": "Check the declaration",
+      "steps": [
+        "Match the study, participant code and visit in the heading.",
+        "Compare [[Expected]] with [[Declared]] and [[Expected items received]].",
+        "Use [[Record dispatch]] only if no declaration exists."
+      ]
+    },
+    {
+      "title": "Find a difference",
+      "steps": [
+        "Check [[Collection timing]] for the laboratory calendar comparison.",
+        "In [[Expected containers]], open the barcode or line number to inspect its questions."
+      ]
+    },
+    {
+      "title": "Record an extra container",
+      "steps": [
+        "Check all the expected lines first.",
+        "If an unlisted barcode arrived, select [[Record unexpected arrival]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "One visit has one recorded manifest. It cannot be edited after it is saved.",
+    "An omitted item remains a separate line even when an extra container arrives.",
+    "A held arrival counts as received. It cannot enter the results worklist while held.",
+    "A date outside the visit window remains visible after staff finish the review."
+  ],
+  "sections": [
+    {
+      "title": "Visit and dispatch",
+      "items": [
+        {
+          "label": "Heading",
+          "description": "The study and participant codes identify the visit and its planned date. The Visits breadcrumb opens the visit list. The visit label returns to the original schedule record."
+        },
+        {
+          "label": "Visit manifest",
+          "description": "Site and protocol version determine the context. Expected counts required items. Declared counts required items with barcodes. Expected items received includes held and rejected arrivals. Additional arrivals excludes aliquots."
+        },
+        {
+          "label": "Manifest reference, Dispatch time, Recorded by and Recorded",
+          "description": "The shipment reference and dispatch time come from the declaration. Recorded by and Recorded identify the account and the time it submitted the manifest. The site or receiving team can record one dispatch. For a missed or cancelled visit, dispatch is unavailable."
+        },
+        {
+          "label": "Status",
+          "description": "Awaiting dispatch means no declaration. Open discrepancies takes priority over Awaiting receipt. Reconciled means every declaration has been addressed and no question remains open. Missing items can be reconciled without receipt."
+        }
+      ]
+    },
+    {
+      "title": "Comparing times",
+      "items": [
+        {
+          "label": "Visit window",
+          "description": "The first and last permitted calendar dates come from the visit schedule and both count as within the window."
+        },
+        {
+          "label": "Collection time",
+          "description": "The single recorded collection time for this visit, if known. Unknown means no time was supplied. Receipt and dispatch do not fill it in."
+        },
+        {
+          "label": "Laboratory time zone and Calendar check",
+          "description": "The laboratory date in the time zone recorded at declaration determines the comparison. An outside date opens a timing question for each declared item. Unknown times receive no calendar check."
+        }
+      ]
+    },
+    {
+      "title": "Reading the rows",
+      "items": [
+        {
+          "label": "Expected containers",
+          "description": "Type and Test come from the scheduled requirement. Declared shows whether a barcode was supplied. Received is the receipt time. Status shows the laboratory decision. Select the container to act or inspect a discrepancy."
+        },
+        {
+          "label": "Additional arrivals",
+          "description": "An unlisted barcode, type, receipt time and status appear here after Record unexpected arrival. These rows remain separate from protocol expectations."
+        }
+      ]
+    },
+    {
+      "title": "Access and navigation",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/reconcile.html"
+  ]
+}

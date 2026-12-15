@@ -1,0 +1,66 @@
+{
+  "id": "studies-plan-remove",
+  "routes": [
+    "plan-remove"
+  ],
+  "title": "Remove visit",
+  "purpose": "Remove an unused planned visit from a draft protocol.",
+  "summary": "Only a visit without requirements can be removed. Earlier published versions and their participant visits remain intact.",
+  "tasks": [
+    {
+      "title": "Check the visit",
+      "steps": [
+        "Verify the study, version and time point in the form.",
+        "If the visit still has requirements, return to the draft and remove each requirement first."
+      ]
+    },
+    {
+      "title": "Remove the planned visit",
+      "steps": [
+        "Enter a [[Reason]] and select [[Remove visit]].",
+        "Review the remaining schedule before publishing."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The removal appears in the protocol’s history.",
+    "Removing the last visit leaves the draft incomplete.",
+    "To change the day or name while keeping the requirements, use [[Edit visit]] on the draft instead."
+  ],
+  "sections": [
+    {
+      "title": "Draft removal",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "Remove visit",
+          "description": "Removes the selected draft visit. Reintroducing it requires a new planned visit and its requirements. Published schedules cannot be changed here."
+        },
+        {
+          "label": "If the draft changes",
+          "description": "A change anywhere in this draft advances its revision. If someone has edited or published it, reload the protocol and review the new state before trying again."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/actions.py",
+    "studies/templates/studies/form.html",
+    "studies/forms.py",
+    "studies/protocols.py",
+    "studies/tests/test_protocols.py"
+  ]
+}
