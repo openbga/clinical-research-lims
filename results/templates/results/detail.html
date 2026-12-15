@@ -15,9 +15,10 @@
   {% endif %}
 {% endblock %}
 {% block content %}
+{% translate "Returned for correction" context "single result" as returned_label %}
 {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
 {% if specimen.result_state == "returned" %}
-  {% notice tone="warning" label=_("Returned for correction") %}{{ latest.review.reason }}{% endnotice %}
+  {% notice tone="warning" label=returned_label %}{{ latest.review.reason }}{% endnotice %}
 {% elif specimen.result_state == "hold" %}
   {% notice tone="hold" label=_("QC hold") %}{{ latest.reason }}{% endnotice %}
 {% elif specimen.result_state == "review" and is_entrant %}
@@ -41,7 +42,8 @@
           {% if latest.reason %}{% fact label=_("Entry reason") wide=True value=latest.reason %}{% endif %}
           {% if latest.review %}
             {% fact label=_("Reviewed by") %}{{ latest.review.reviewer.get_full_name|default:latest.review.reviewer.get_username }}{% endfact %}
-            {% fact label=_("Reviewed") %}<time datetime="{{ latest.review.reviewed_at|date:'c' }}">{{ latest.review.reviewed_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+            {% translate "Reviewed" context "result review time" as reviewed_label %}
+            {% fact label=reviewed_label %}<time datetime="{{ latest.review.reviewed_at|date:'c' }}">{{ latest.review.reviewed_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
           {% endif %}
         {% else %}
           {% if specimen.requirement.unit %}{% fact label=_("Unit") value=specimen.requirement.unit %}{% endif %}
@@ -68,7 +70,7 @@
         {% if entry.review.decision == "release" %}
           {% history_item title=_("Released for transfer") at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
         {% else %}
-          {% history_item title=_("Returned for correction") at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
+          {% history_item title=returned_label at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
         {% endif %}
       {% endif %}
     {% endfor %}

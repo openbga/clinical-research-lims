@@ -20,7 +20,10 @@
         {% fact label=_("QC") value=latest.get_qc_display %}
         {% fact label=_("Entered by") %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
         {% if latest.reason %}{% fact label=_("Entry reason") value=latest.reason wide=True %}{% endif %}
-        {% if latest.review.reason %}{% fact label=_("Review reason") value=latest.review.reason wide=True %}{% endif %}
+        {% if latest.review.reason %}
+          {% translate "Review reason" context "result review" as review_reason_label %}
+          {% fact label=review_reason_label value=latest.review.reason wide=True %}
+        {% endif %}
       {% endif %}
     </dl>
     {% if latest.released_at %}

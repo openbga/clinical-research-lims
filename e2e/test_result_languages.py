@@ -41,6 +41,7 @@ LANGUAGES = {
         "release": "Release",
         "record_decision": "Record decision",
         "released": "Result released.",
+        "reviewed": "Reviewed",
         "history_entry": "Revision 1 · 5.060 AU · QC passed",
         "history_release": "Released for transfer",
     },
@@ -74,6 +75,7 @@ LANGUAGES = {
         "release": "Liberar",
         "record_decision": "Registrar decisión",
         "released": "Se liberó el resultado.",
+        "reviewed": "Revisado",
         "history_entry": "Revisión 1 · 5.060 AU · CC aprobado",
         "history_release": "Liberado para transferencia",
     },
@@ -109,6 +111,7 @@ LANGUAGES = {
         "release": "Freigeben",
         "record_decision": "Entscheidung erfassen",
         "released": "Das Ergebnis wurde freigegeben.",
+        "reviewed": "Geprüft",
         "history_entry": "Revision 1 · 5.060 AU · QK bestanden",
         "history_release": "Für den Transfer freigegeben",
     },
@@ -142,6 +145,7 @@ LANGUAGES = {
         "release": "Libérer",
         "record_decision": "Enregistrer la décision",
         "released": "Le résultat a été libéré.",
+        "reviewed": "Vérifié",
         "history_entry": "Révision 1 · 5.060 AU · CQ conforme",
         "history_release": "Libéré pour transfert",
     },
@@ -163,9 +167,31 @@ def check_help(page, owner, *, key, title, label):
 
 def check_widths(page, view):
     widths = (360, 430) if view.phone else (view.viewport["width"],)
+    tooltips = page.locator(".tooltip.show:visible")
+    focused_tip = tooltips.evaluate_all(
+        """tips => {
+            const ids = document.activeElement.getAttribute("aria-describedby")?.split(" ");
+            return tips.find(tip => ids?.includes(tip.id))?.id;
+        }"""
+    )
     for width in widths:
         page.set_viewport_size({**view.viewport, "width": width})
+        page.wait_for_function("width => window.innerWidth === width", arg=width)
+        # Popper positions the focused Help tooltip again on the next resize frame.
+        page.evaluate(
+            """() => new Promise(resolve => {
+                requestAnimationFrame(() => requestAnimationFrame(resolve));
+            })"""
+        )
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        if focused_tip:
+            expect(tooltips.and_(page.locator(f"#{focused_tip}"))).to_be_visible()
+        assert tooltips.evaluate_all(
+            """tips => tips.every(tip => {
+                const {left, right} = tip.getBoundingClientRect();
+                return left >= 0 && right <= window.innerWidth;
+            })"""
+        )
         assert page.locator(".vr-table-wrap:visible").evaluate_all(
             "tables => tables.every(table => table.scrollWidth <= table.clientWidth + 1)"
         )
@@ -288,6 +314,7 @@ def test_localized_result_entry_mixed_import_and_review(page, view, language):
     check_widths(page, view)
     dialog.get_by_role("button", name=ui["record_decision"], exact=True).press("Enter")
     expect(page.get_by_text(ui["released"], exact=True)).to_be_visible()
+    expect(page.get_by_text(ui["reviewed"], exact=True)).to_be_visible()
     timeline = page.locator(".vr-timeline")
     expect(timeline.get_by_text(ui["history_entry"], exact=True)).to_be_visible()
     expect(timeline.get_by_text(ui["history_release"], exact=True)).to_be_visible()
