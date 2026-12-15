@@ -1,0 +1,96 @@
+{
+  "title": "Visite abgleichen",
+  "purpose": "Vergleichen Sie für eine Visite die Protokollanforderungen, die Versandmeldung und den vom Labor erfassten Eingang.",
+  "summary": "Gleichen Sie jeden erwarteten Behälter mit dem Versand und den erfassten Eingängen ab. Zusätzliche Eingänge stehen separat und zählen bei den erwarteten Behältern nicht mit.",
+  "tasks": [
+    {
+      "title": "Die Versandmeldung prüfen",
+      "steps": [
+        "Gleichen Sie Studie, Teilnahmecode und Visite in der Überschrift ab.",
+        "Vergleichen Sie [[Erwartet]] mit [[Gemeldet]] und [[Eingegangene erwartete Behälter]].",
+        "Wählen Sie [[Versand erfassen]], wenn noch keine Versandmeldung vorliegt."
+      ]
+    },
+    {
+      "title": "Eine Abweichung finden",
+      "steps": [
+        "Prüfen Sie unter [[Entnahmezeitpunkt]] den Abgleich mit dem Visitenfenster in der Ortszeit des Labors.",
+        "Öffnen Sie unter [[Erwartete Behälter]] den Barcode oder die Zeilennummer, um die zugehörigen Rückfragen zu prüfen."
+      ]
+    },
+    {
+      "title": "Einen zusätzlichen Behälter erfassen",
+      "steps": [
+        "Prüfen Sie zuerst alle Zeilen der erwarteten Behälter.",
+        "Ist ein Behälter mit einem nicht aufgeführten Barcode eingegangen, wählen Sie [[Unerwarteten Eingang erfassen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Pro Visite gibt es ein gespeichertes Versandmanifest. Nach dem Speichern kann es nicht mehr bearbeitet werden.",
+    "Ein nicht versandter Behälter bleibt als eigene Zeile erhalten, auch wenn ein zusätzlicher Behälter eingeht.",
+    "Ein gesperrter Eingang zählt als eingegangen und bleibt bis zur Aufhebung der Sperre von der Ergebnisarbeitsliste ausgeschlossen.",
+    "Ein Entnahmedatum außerhalb des Visitenfensters bleibt nach abgeschlossener Prüfung sichtbar."
+  ],
+  "sections": [
+    {
+      "title": "Visite und Versand",
+      "items": [
+        {
+          "label": "Überschrift",
+          "description": "Studien- und Teilnahmecode kennzeichnen die Visite und ihr geplantes Datum. Der Link „Visiten“ in der Navigation führt zur Visitenliste. Über den Namen der Visite gelangen Sie zu ihrem ursprünglichen Planungseintrag."
+        },
+        {
+          "label": "Versandmanifest der Visite",
+          "description": "Prüfzentrum und Protokollversion geben den Rahmen vor. „Erwartet“ zählt alle vorgeschriebenen Behälter. „Gemeldet“ zählt davon die Behälter mit Barcode. „Eingegangene erwartete Behälter“ umfasst auch gesperrte und abgelehnte Eingänge. Aliquote zählen bei „Zusätzliche Eingänge“ nicht mit."
+        },
+        {
+          "label": "Versandmanifest-Referenz, Versandzeit, Erfasst von und Erfasst",
+          "description": "Versandreferenz und Versandzeit stammen aus der Versandmeldung. „Erfasst von“ und „Erfasst“ zeigen das Konto und den Zeitpunkt der Erfassung. Das Prüfzentrum oder das Probenannahmeteam können jeweils den einmaligen Versand erfassen. Für eine versäumte oder abgesagte Visite ist kein Versand erfassbar."
+        },
+        {
+          "label": "Status",
+          "description": "„Versand ausstehend“ bedeutet, dass keine Versandmeldung vorliegt. Bei „Unvollständiges Versandmanifest“ fehlt die Zeile eines erwarteten Behälters. Melden Sie die Visite der Laboraufsicht. Ein zusätzlicher Eingang kann die fehlende Zeile nicht ersetzen. „Offene Abweichungen“ hat Vorrang vor „Eingang ausstehend“. Melden Sie „Gesperrt“ der Laboraufsicht, falls zu einem gesperrten Behälter keine offene Rückfrage vorliegt. „Abgeglichen“ bedeutet, dass alle gemeldeten Zeilen bearbeitet sind und keine Rückfrage offen ist. Fehlende Behälter können ohne Eingang abgeglichen werden."
+        }
+      ]
+    },
+    {
+      "title": "Zeitangaben abgleichen",
+      "items": [
+        {
+          "label": "Visitenfenster",
+          "description": "Das erste und letzte zulässige Kalenderdatum stehen in der Visitenplanung. Beide Grenztage liegen im Zeitfenster."
+        },
+        {
+          "label": "Entnahmezeit",
+          "description": "Die für die Visite erfasste Entnahmezeit, sofern bekannt. „Unbekannt“ bedeutet, dass keine Entnahmezeit angegeben wurde. Sie wird weder aus Versand noch aus Eingang ergänzt."
+        },
+        {
+          "label": "Zeitzone des Labors und Zeitfensterabgleich",
+          "description": "Maßgeblich ist das Datum in der bei der Versandmeldung erfassten Zeitzone des Labors. Liegt es außerhalb des Visitenfensters, wird für jeden gemeldeten Behälter eine Rückfrage zum Entnahmezeitpunkt eröffnet. Ohne Entnahmezeit entfällt der Abgleich."
+        }
+      ]
+    },
+    {
+      "title": "Zeilen lesen",
+      "items": [
+        {
+          "label": "Erwartete Behälter",
+          "description": "„Typ“ und „Test“ stammen aus der geplanten Anforderung. „Gemeldet“ gibt an, ob ein Barcode vorliegt. „Eingegangen“ zeigt die Eingangszeit. „Status“ zeigt die Entscheidung des Labors. Wählen Sie einen Behälter aus, um eine Aktion auszuführen oder die Abweichung zu prüfen."
+        },
+        {
+          "label": "Zusätzliche Eingänge",
+          "description": "Über „Unerwarteten Eingang erfassen“ hinzugefügte Behälter erscheinen hier mit Barcode, Typ, Eingangszeit und Status. Diese Zeilen bleiben von den Protokollanforderungen getrennt."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Navigation",
+      "paragraphs": [
+        "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal.",
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien.",
+        "Bei „Studie gesperrt“ können Sie vorhandene Datensätze öffnen. Versand, Eingang und zusätzliche Eingänge lassen sich nicht erfassen."
+      ]
+    }
+  ]
+}

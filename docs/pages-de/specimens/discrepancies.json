@@ -1,0 +1,78 @@
+{
+  "title": "Abweichungen",
+  "purpose": "Finden Sie Abweichungen, die geprüft oder mit einer Begründung gelöst werden müssen.",
+  "summary": "Finden Sie fehlende Behälter, prüfen Sie Entnahmen außerhalb des Visitenfensters oder sehen Sie Antworten des Prüfzentrums ein. Öffnen Sie eine Zeile, um die Rückfrage im Probendatensatz zu bearbeiten.",
+  "tasks": [
+    {
+      "title": "Eigene Zuweisungen finden",
+      "steps": [
+        "Wählen Sie [[Mir zugewiesen]] unter [[Status]].",
+        "Wählen Sie [[Anwenden]] und öffnen Sie den Barcode oder die Zeilennummer."
+      ]
+    },
+    {
+      "title": "Eine Antwort des Prüfzentrums prüfen",
+      "steps": [
+        "Filtern Sie nach [[Prüfzentrum hat geantwortet]].",
+        "Öffnen Sie die Zeile und vergleichen Sie vor der Lösung die Antwort mit der internen Feststellung."
+      ]
+    },
+    {
+      "title": "Die Liste auf eine bestimmte Abweichung eingrenzen",
+      "steps": [
+        "Geben Sie unter [[Suchen]] einen Barcode oder Studiencode ein.",
+        "Wählen Sie unter [[Weitere Filter]] die gewünschte [[Art]] und wenden Sie den Filter an."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Zu einem Behälter kann es eine Rückfrage zum Entnahmezeitpunkt und eine separate Rückfrage zum Eingang geben.",
+    "[[Zuweisung erforderlich]] zeigt offene Rückfragen, die niemandem zugewiesen sind oder deren zugewiesene Person nicht mehr zuständig sein kann.",
+    "Wird die Rückfrage zu einem ungeeigneten oder unerwarteten Eingang geschlossen, wird der Behälter abgelehnt.",
+    "Wählen Sie eine [[Studie]] und dann [[Alle ungelösten]], um vor dem Studienabschluss offene Rückfragen mit und ohne Antwort zu prüfen."
+  ],
+  "sections": [
+    {
+      "title": "Eine Rückfrage finden",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Der Link öffnet die Rückfrage im Probendatensatz. Eine Zeilennummer kennzeichnet einen nicht versandten Behälter. Die Suche findet auch Teile eines Barcodes oder Studiencodes und berücksichtigt Groß- und Kleinschreibung nicht."
+        },
+        {
+          "label": "Status",
+          "description": "„Alle Status“ zeigt auch geschlossene Rückfragen. „Alle ungelösten“ zeigt Rückfragen mit und ohne Antwort. „Prüfzentrum hat geantwortet“, „Zuweisung erforderlich“ und „Mir zugewiesen“ filtern ausschließlich offene Rückfragen. „Gelöst“ zeigt geschlossene Rückfragen."
+        },
+        {
+          "label": "Art",
+          "description": "Unter „Weitere Filter“ stehen „Nicht versandt“, „Bei Eingang fehlend“, „Unerwarteter Eingang“, „Bei Eingang ungeeignet“ und „Entnahme außerhalb des Visitenfensters“ zur Auswahl. Kombinieren Sie die Art mit einem Status oder einer Suche."
+        },
+        {
+          "label": "Studie",
+          "description": "Der Studiencode ordnet den Behälter dem richtigen Zeitplan zu. Mit dem Filter „Studie“ wählen Sie eine Studie aus, für die Sie Zugriff haben. Kombinieren Sie den Filter mit „Status“, um die offenen Rückfragen dieser Studie zu prüfen."
+        },
+        {
+          "label": "Zugewiesen an",
+          "description": "Zeigt die zugewiesene Person oder „Nicht zugewiesen“. „Erneute Zuweisung erforderlich“ bedeutet, dass die zugewiesene Person nicht mehr zum aktiven Probenannahmeteam dieser Studie gehört. Öffnen Sie den Probendatensatz, um die Rückfrage zuzuweisen."
+        },
+        {
+          "label": "Eröffnet",
+          "description": "Zeitpunkt der Eröffnung in der Ortszeit des Labors. Die neuesten Einträge stehen zuerst, sofern Sie keine andere Sortierung gespeichert haben."
+        }
+      ]
+    },
+    {
+      "title": "Rückfragen weiterverfolgen",
+      "paragraphs": [
+        "Nach einer Antwort des Prüfzentrums bleibt die Rückfrage offen. Wählen Sie im Probendatensatz zur Übergabe „Abweichung zuweisen“ oder zur Dokumentation der Entscheidung „Abweichung lösen“. Ein verspäteter Eingang kann die zugehörige Rückfrage zum fehlenden Behälter schließen. Die Prüfung des Entnahmezeitpunkts erfolgt separat."
+      ]
+    },
+    {
+      "title": "Zugriff und Navigation",
+      "paragraphs": [
+        "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal.",
+        "Wählen Sie eine Spaltenüberschrift zum Sortieren und erneut zum Umkehren der Reihenfolge. Wählen Sie 25, 50 oder 100 Zeilen pro Seite. Die Vorgabe ist 25, sofern Sie keine andere Einstellung gespeichert haben. Unter „Spalten“ ändern Sie die sichtbaren Felder. Eine neue Suche beginnt auf der ersten Seite. „Alle zurücksetzen“ entfernt die Filter. Bei ungültigen Filtern erscheinen keine Zeilen."
+      ]
+    }
+  ]
+}

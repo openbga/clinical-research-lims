@@ -1,0 +1,71 @@
+{
+  "title": "Versand erfassen",
+  "purpose": "Erfassen Sie die ursprüngliche Versandmeldung für eine geplante Visite.",
+  "summary": "Erfassen Sie das Versandmanifest des Prüfzentrums einmalig. Für jeden erwarteten Behälter geben Sie einen Barcode ein oder bestätigen ausdrücklich, dass er nicht versandt wurde.",
+  "tasks": [
+    {
+      "title": "Einen vollständigen Versand erfassen",
+      "steps": [
+        "Prüfen Sie die Visite und geben Sie die [[Versandmanifest-Referenz]] ein.",
+        "Geben Sie die [[Entnahmezeit]] ein, sofern bekannt, und prüfen Sie die [[Versandzeit]].",
+        "Geben Sie jeden Barcode wie aufgedruckt bei der passenden Kombination aus Probenart und Test ein.",
+        "Prüfen Sie alle Zeilen und wählen Sie [[Versand erfassen]]."
+      ]
+    },
+    {
+      "title": "Einen nicht versandten Behälter erfassen",
+      "steps": [
+        "Lassen Sie die Barcodezeile des nicht versandten Behälters leer.",
+        "Bestätigen Sie, dass jedes leere Barcodefeld für einen Behälter steht, den das Prüfzentrum nicht versandt hat.",
+        "Speichern Sie die Versandmeldung und prüfen Sie die entstandene Zeile auf der Seite zum Visitenabgleich."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Geben Sie alle Uhrzeiten in der Ortszeit des Labors ein. Lassen Sie eine unbekannte Entnahmezeit leer.",
+    "Pro Visite gibt es eine gespeicherte Versandmeldung. Nach dem Speichern können Sie diese weder bearbeiten noch ersetzen.",
+    "Für einen nicht versandten Behälter wird eine Rückfrage an das Prüfzentrum eröffnet. Ein Eingang kann für diese Zeile auch später nicht erfasst werden.",
+    "Bei einem Entnahmedatum außerhalb des Visitenfensters wird für jeden versandten Behälter eine eigene Rückfrage eröffnet."
+  ],
+  "sections": [
+    {
+      "title": "Versandfelder",
+      "items": [
+        {
+          "label": "Versandmanifest-Referenz",
+          "description": "Pflichtfeld. Geben Sie die Versandreferenz des Prüfzentrums mit bis zu 80 Zeichen ein. Dieselbe Referenz kann in den einzelnen Versandmeldungen mehrerer Visiten stehen."
+        },
+        {
+          "label": "Entnahmezeit",
+          "description": "Optional. Geben Sie die tatsächliche Entnahmezeit für diese Visite ein, sofern sie bekannt ist. Sie darf weder in der Zukunft noch nach dem Versand liegen. Das Datum in der Ortszeit des Labors wird mit dem Zeitraum oberhalb des Formulars abgeglichen. Beide Grenztage zählen dazu. Ohne Entnahmezeit entfällt der Abgleich."
+        },
+        {
+          "label": "Versandzeit",
+          "description": "Pflichtfeld. Vorgabe ist die aktuelle Ortszeit des Labors. Geben Sie die tatsächliche Versandzeit ein. Sie darf nicht in der Zukunft liegen. Wurde nichts versandt, geben Sie ein, wann das Prüfzentrum dies erfasst hat."
+        },
+        {
+          "label": "Barcode je Probenart und Test",
+          "description": "Verwenden Sie einen eindeutigen Barcode mit bis zu 80 Zeichen. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Zulässig sind A–Z, a–z, Ziffern, Punkt, Unterstrich, Doppelpunkt, Schrägstrich, Pluszeichen und Bindestrich. Groß- und Kleinschreibung allein unterscheiden Barcodes nicht."
+        },
+        {
+          "label": "Bestätigung für nicht versandte Behälter",
+          "description": "Lassen Sie ein Barcodefeld nur leer, wenn das Prüfzentrum den Behälter nicht versandt hat. Aktivieren Sie die Bestätigung, sobald eine Zeile leer bleibt, auch wenn gar nichts versandt wurde. Fehlende Pflichtangaben und doppelte Barcodes verhindern das Speichern."
+        }
+      ]
+    },
+    {
+      "title": "Beim Speichern",
+      "paragraphs": [
+        "Für eine geplante Visite mit veröffentlichtem Zeitplan können das Prüfzentrum oder das Probenannahmeteam ein Versandmanifest erfassen. Ein gemeldeter Barcode eröffnet den Aufbewahrungsverlauf mit dem Versand. Nicht versandte Behälter bleiben als separate Protokollzeilen erhalten. Liegt die Entnahme außerhalb des Visitenfensters, muss der Entnahmezeitpunkt für jeden versandten Behälter vor der Ergebniserfassung geprüft werden. Wenn bereits ein Versand erfasst wurde, öffnen Sie die aktualisierte Visite und prüfen Sie den Stand."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Beim Erfassen des Versands muss die Studie noch offen sein.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, sehen Sie Ihre Eingabe unter „Übermittelter Text“. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

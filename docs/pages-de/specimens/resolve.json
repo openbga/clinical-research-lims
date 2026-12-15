@@ -1,0 +1,91 @@
+{
+  "title": "Abweichung lösen",
+  "purpose": "Schließen Sie eine bestimmte Abweichung mit einer Begründung, die Ihrem Konto zugeordnet wird.",
+  "summary": "Prüfen Sie die Feststellung und eine etwaige Antwort des Prüfzentrums. Ist die eingegangene Probe wegen des Entnahmezeitpunkts gesperrt, dokumentieren und begründen Sie, ob Sie sie annehmen oder ablehnen.",
+  "tasks": [
+    {
+      "title": "Eine Entscheidung dokumentieren",
+      "steps": [
+        "Prüfen Sie die Art der Abweichung sowie den betroffenen Barcode oder die Zeilennummer.",
+        "Vergleichen Sie die Feststellung mit einer etwaigen Antwort des Prüfzentrums und lesen Sie die angezeigten Auswirkungen.",
+        "Geben Sie die [[Lösung]] ein und wählen Sie [[Abweichung lösen]]."
+      ]
+    },
+    {
+      "title": "Über eine Sperre wegen des Entnahmezeitpunkts entscheiden",
+      "steps": [
+        "Vergleichen Sie das Entnahmedatum und das Visitenfenster mit der Antwort des Prüfzentrums.",
+        "Wählen Sie unter [[Entscheidung zum Entnahmezeitpunkt]] entweder [[Zur Ergebniserfassung annehmen]] oder [[Probe ablehnen]].",
+        "Begründen Sie Ihre Entscheidung unter [[Lösung]] und wählen Sie [[Abweichung lösen]]."
+      ]
+    },
+    {
+      "title": "Einen verspäteten Eingang bearbeiten",
+      "steps": [
+        "Wenn der fehlende Behälter eingegangen ist, wählen Sie [[Abbrechen]].",
+        "Öffnen Sie im Probendatensatz [[Eingang erfassen]] und erläutern Sie dort den verspäteten Eingang."
+      ]
+    },
+    {
+      "title": "Eine Sperre bestehen lassen",
+      "steps": [
+        "Ist die Prüfung noch nicht abgeschlossen, wählen Sie [[Abbrechen]].",
+        "Kehren Sie zum Probendatensatz zurück, um die offene Rückfrage zur weiteren Bearbeitung zuzuweisen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Wird die Rückfrage zum fehlenden Behälter ohne Eingang geschlossen, lässt sich für diese Zeile kein Eingang mehr erfassen.",
+    "Wird die Abweichung zu einem ungeeigneten oder unerwarteten Eingang gelöst, wird der Behälter abgelehnt.",
+    "Die Ablehnung einer wegen des Entnahmezeitpunkts gesperrten Probe schließt sie dauerhaft von Tests aus. Die Prüfung der Zeitangaben hebt eine Eignungssperre nicht auf.",
+    "Nach einer Antwort des Prüfzentrums bleibt die Rückfrage offen."
+  ],
+  "sections": [
+    {
+      "title": "Vor dem Speichern",
+      "items": [
+        {
+          "label": "Interne Feststellung und Antwort des Prüfzentrums",
+          "description": "Prüfen Sie den betroffenen Behälter und lesen Sie die interne Feststellung. Liegt eine Antwort des Prüfzentrums vor, wird sie angezeigt. Sie können eine Rückfrage auch ohne Zuweisung oder Antwort schließen."
+        },
+        {
+          "label": "Entscheidung zum Entnahmezeitpunkt",
+          "description": "Nur für eingegangene Proben mit dem Status „Sperre wegen Entnahmezeitpunkt“ erforderlich. Es ist keine Option vorausgewählt. „Zur Ergebniserfassung annehmen“ macht die Probe für die Ergebnisarbeitsliste verfügbar. „Probe ablehnen“ schließt sie von Tests aus. Die Entscheidung steht im Verlauf."
+        },
+        {
+          "label": "Lösung",
+          "description": "Pflichtfeld, maximal 500 Zeichen. Erläutern Sie die abschließende Entscheidung mit Codes. Die Lösung bleibt zusammen mit Konto und Zeitpunkt im Labordatensatz. Eine geschlossene Rückfrage kann nicht wieder geöffnet werden."
+        }
+      ]
+    },
+    {
+      "title": "Auswirkungen des Schließens",
+      "items": [
+        {
+          "label": "Nicht versandt",
+          "description": "Das Prüfzentrum hat den Behälter nicht versandt. Die Zeile bleibt ohne Barcode und ohne Eingang."
+        },
+        {
+          "label": "Bei Eingang fehlend",
+          "description": "Die Suche endet, ohne dass ein Eingang erfasst wird. Wenn der Behälter eingegangen ist, wählen Sie „Eingang erfassen“."
+        },
+        {
+          "label": "Unerwarteter Eingang oder Bei Eingang ungeeignet",
+          "description": "Der gesperrte Behälter erhält den Status „Abgelehnt“ und bleibt von Tests ausgeschlossen."
+        },
+        {
+          "label": "Entnahme außerhalb des Visitenfensters",
+          "description": "Die Entscheidung zum Entnahmezeitpunkt gilt für diese Probe. Wird die Rückfrage vor dem Eingang gelöst, endet die Prüfung des Entnahmezeitpunkts und der Eingang steht weiter aus. Ein separater Status wegen Fehlens, mangelnder Eignung oder Ablehnung bleibt bestehen. Geht während der Prüfung eine Antwort ein, öffnen Sie die Rückfrage erneut und prüfen Sie sie vor dem Speichern."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Beim Erfassen einer Lösung muss die Studie noch offen sein.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, sehen Sie Ihre Eingabe unter „Übermittelter Text“. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

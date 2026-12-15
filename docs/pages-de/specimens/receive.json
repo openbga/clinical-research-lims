@@ -1,0 +1,78 @@
+{
+  "title": "Eingang erfassen",
+  "purpose": "Dokumentieren Sie den Eingang eines gemeldeten Behälters und die Eignungsentscheidung des Labors.",
+  "summary": "Gleichen Sie den aufgedruckten Barcode mit der Versandmeldung ab. Erfassen Sie, wo und wann der Behälter eingegangen ist und ob das Labor ihn angenommen oder gesperrt hat.",
+  "tasks": [
+    {
+      "title": "Einen passenden Eingang erfassen",
+      "steps": [
+        "Nutzen Sie [[Barcode scannen oder eingeben]] und prüfen Sie den aufgedruckten Code.",
+        "Prüfen Sie die [[Eingangszeit]] und geben Sie den [[Eingangsort]] ein.",
+        "Wählen Sie [[Annehmen]] unter [[Eignungsentscheidung]] und dann [[Eingang erfassen]]."
+      ]
+    },
+    {
+      "title": "Einen ungeeigneten Eingang erfassen",
+      "steps": [
+        "Wählen Sie [[Als ungeeignet sperren]].",
+        "Beschreiben Sie die Feststellung unter [[Grund für Sperre oder verspäteten Eingang]].",
+        "Speichern Sie den Eingang und prüfen Sie die neue Abweichung."
+      ]
+    },
+    {
+      "title": "Einen verspäteten Eingang erfassen",
+      "steps": [
+        "Öffnen Sie die Zeile mit dem fehlenden Behälter, solange die entsprechende Rückfrage offen ist.",
+        "Ergänzen Sie die Eingangsdaten und erläutern Sie, warum die Rückfrage zum fehlenden Behälter geschlossen werden kann.",
+        "Erfassen Sie die Eignungsentscheidung und speichern Sie."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Beim Abgleich des Barcodes beim Eingang wird die Groß- und Kleinschreibung berücksichtigt.",
+    "Bei offener Rückfrage zum Entnahmezeitpunkt erfasst [[Annehmen]] den Eingang. Um die Sperre aufzuheben, ist eine eigene Entscheidung über Annahme oder Ablehnung erforderlich.",
+    "Ein verspäteter Eingang schließt die Rückfrage zum fehlenden Behälter. Ist der eingegangene Behälter ungeeignet, wird zusätzlich eine neue Rückfrage eröffnet.",
+    "Für einen nicht aufgeführten Barcode wählen Sie beim Visitenabgleich [[Unerwarteten Eingang erfassen]]."
+  ],
+  "sections": [
+    {
+      "title": "Eingangsfelder",
+      "items": [
+        {
+          "label": "Barcode scannen oder eingeben",
+          "description": "Pflichtfeld. Geben Sie den gemeldeten Barcode genau ein und beachten Sie Groß- und Kleinschreibung. Der gespeicherte Barcode lässt sich hier nicht ändern."
+        },
+        {
+          "label": "Eingangszeit",
+          "description": "Pflichtfeld. Vorgabe ist die aktuelle Ortszeit des Labors. Die tatsächliche Eingangszeit darf weder vor dem Versand noch in der Zukunft liegen."
+        },
+        {
+          "label": "Eingangsort",
+          "description": "Pflichtfeld. Geben Sie einen Standortcode mit bis zu 120 Zeichen ein. Er wird als zuletzt erfasster Standort in den Aufbewahrungsverlauf übernommen."
+        },
+        {
+          "label": "Eignungsentscheidung",
+          "description": "Pflichtfeld. „Annehmen“ erfasst die Primärprobe als angenommen oder setzt eine Sperre, wenn die Prüfung des Entnahmezeitpunkts noch aussteht. Um diese Sperre zu lösen, müssen Mitarbeitende die Probe mit Angabe eines Grundes annehmen oder ablehnen. „Als ungeeignet sperren“ schließt den Behälter von Tests aus und eröffnet eine separate Rückfrage."
+        },
+        {
+          "label": "Grund für Sperre oder verspäteten Eingang",
+          "description": "Pflichtfeld bei einer Sperre oder bei Eingang eines zuvor fehlenden Behälters, maximal 500 Zeichen. Bei einem verspäteten Eingang wird die Rückfrage zum fehlenden Behälter mit diesem Grund geschlossen. Bei einer Sperre wird der Grund zur internen Feststellung. Lassen Sie das Feld bei einer regulären Annahme leer."
+        }
+      ]
+    },
+    {
+      "title": "Wann ein Eingang erfasst werden kann",
+      "paragraphs": [
+        "Das ursprüngliche Versandmanifest und die Versanddaten bleiben erhalten. Der Eingang ist nur für einen gemeldeten Behälter mit ausstehendem Eingang oder für einen Behälter mit offener Rückfrage wegen Fehlens erfassbar. Zum Eingang gehören die Ereigniszeit, die Erfassungszeit und das verantwortliche Konto. Offene Rückfragen finden Sie im Probendatensatz."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Beim Erfassen des Eingangs muss die Studie noch offen sein.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, sehen Sie Ihre Eingabe unter „Übermittelter Text“. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

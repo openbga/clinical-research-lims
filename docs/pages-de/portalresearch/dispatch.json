@@ -1,0 +1,98 @@
+{
+  "title": "Versand erfassen",
+  "purpose": "Erfassen Sie die einmalige Versandmeldung des Prüfzentrums für eine geplante Visite.",
+  "summary": "Geben Sie für jeden erwarteten Behälter den Barcode ein oder bestätigen Sie, dass er nicht versandt wurde. Prüfen Sie alle Angaben. Pro Visite lässt sich ein Versandmanifest speichern und danach nur noch einsehen.",
+  "tasks": [
+    {
+      "title": "Einen Versand erfassen",
+      "steps": [
+        "Gleichen Sie [[Studie]], [[Teilnehmende Person]], [[Prüfzentrum]] und [[Geplant]] mit den Unterlagen Ihres Prüfzentrums ab.",
+        "Geben Sie [[Versandmanifest-Referenz]], wenn bekannt [[Entnahmezeit]] und die [[Versandzeit]] an. Verwenden Sie die unter [[Geplantes Zeitfenster]] angezeigte Zeitzone.",
+        "Geben Sie jeden Barcode genau wie aufgedruckt im Feld der passenden Probenart und des passenden Testcodes ein.",
+        "Prüfen Sie alle Eingaben und wählen Sie [[Versand erfassen]]."
+      ]
+    },
+    {
+      "title": "Einen nicht versandten Behälter melden",
+      "steps": [
+        "Lassen Sie ein Barcodefeld nur dann leer, wenn das Prüfzentrum den Behälter nicht versandt hat.",
+        "Wurde nichts versandt, geben Sie die Referenz des Prüfzentrums ein und setzen Sie [[Versandzeit]] auf den Zeitpunkt, zu dem das Prüfzentrum dies erfasst hat.",
+        "Aktivieren Sie die Bestätigung unter den Barcodefeldern und wählen Sie [[Versand erfassen]].",
+        "Prüfen Sie bei der Visite unter [[Rückfragen des Labors]] die Rückfrage zu jedem nicht versandten Behälter."
+      ]
+    },
+    {
+      "title": "Einen Fehler vor dem Speichern korrigieren",
+      "steps": [
+        "Prüfen Sie die markierten Felder. Ist ein Barcode nicht verfügbar, vergleichen Sie ihn mit dem Aufdruck und fragen Sie bei einer Abweichung beim Labor nach.",
+        "Sind die Angaben zur Visite falsch, wählen Sie [[Abbrechen]] und öffnen Sie die richtige Visite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben in allen Feldern weg.",
+    "Lassen Sie [[Entnahmezeit]] leer, wenn sie unbekannt ist. Ein Datum außerhalb des unter [[Geplantes Zeitfenster]] angegebenen Bereichs löst für jeden eingegebenen Barcode eine Rückfrage aus.",
+    "Eine Referenz kann für mehrere Visiten gelten. Jede Visite braucht ihre eigene Versandmeldung. Jeder Barcode muss im Labor eindeutig sein.",
+    "Wenn Sie ein leeres Barcodefeld bestätigen, wird eine Rückfrage eröffnet. Wählen Sie [[Abbrechen]], wenn Sie noch prüfen müssen, was das Prüfzentrum versandt hat.",
+    "Hat bereits jemand das Manifest erfasst, kehren Sie zur Visite zurück und prüfen Sie das [[Versandmanifest]]."
+  ],
+  "sections": [
+    {
+      "title": "Die Visite prüfen",
+      "paragraphs": [
+        "Sie benötigen aktuellen Portalzugriff auf Prüfzentrum und Organisation, eine aktive Studienzuordnung des Prüfzentrums und eine geplante Visite mit veröffentlichten Anforderungen. Ein vorhandenes Versandmanifest kann nicht durch ein weiteres ergänzt werden. Für eine versäumte oder abgesagte Visite muss das Labor zuerst den Planungsstatus wiederherstellen."
+      ],
+      "items": [
+        {
+          "label": "Überschrift der Visite",
+          "description": "Name der Visite mit gegebenenfalls zugehörigem Zeitpunkt. „Studie“ und „Teilnehmende Person“ zeigen die Codes für diese Visite. „Prüfzentrum“ zeigt Name und studienspezifischen Code des Prüfzentrums. „Geplant“ zeigt das vorgesehene Datum. Diese Werte sind schreibgeschützt."
+        },
+        {
+          "label": "Geplantes Zeitfenster",
+          "description": "Erstes und letztes nach dem Protokoll der Visite zulässiges Datum. Beide Grenztage zählen dazu. Ist nur ein Datum angegeben, gilt das Zeitfenster nur für diesen Tag. Unter den Datumsangaben steht die Zeitzone des Labors."
+        },
+        {
+          "label": "Versandmanifest-Referenz",
+          "description": "Erforderliche Versandreferenz oder Referenz des Prüfzentrums, maximal 80 Zeichen. Sie können eine gemeinsame Transportreferenz verwenden. Geben Sie bei ausbleibendem Versand eine codierte Referenz des Prüfzentrums an."
+        },
+        {
+          "label": "Entnahmezeit",
+          "description": "Optionales Datum mit Uhrzeit für die gesamte Visite. Lassen Sie das Feld leer, wenn der Zeitpunkt unbekannt ist. Verwenden Sie die Ortszeit des Labors. Die Entnahme darf weder nach dem Versand noch in der Zukunft liegen. Für den Abgleich mit dem geplanten Zeitfenster zählt das Entnahmedatum."
+        },
+        {
+          "label": "Versandzeit",
+          "description": "Erforderliches Datum mit Uhrzeit. Vorgabe ist die aktuelle Ortszeit des Labors. Geben Sie die tatsächliche Versandzeit ein. Wenn nichts versandt wurde, geben Sie an, wann das Prüfzentrum dies erfasst hat. Zeitpunkte in der Zukunft sind unzulässig."
+        },
+        {
+          "label": "Außerhalb des geplanten Zeitfensters",
+          "description": "Sie können den tatsächlichen Zeitpunkt auch außerhalb des Zeitfensters angeben. Für jeden versandten Behälter wird dann eine Rückfrage zum Entnahmezeitpunkt zur Prüfung durch das Labor eröffnet. Bestätigte Auslassungen haben eigene Rückfragen. Prüfen Sie nach dem Speichern „Rückfragen des Labors“."
+        }
+      ]
+    },
+    {
+      "title": "Alle erwarteten Behälter melden",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Jedes Feld nennt die erforderliche Probenart und den Testcode. Geben Sie bis zu 80 Zeichen ein, beginnend mit einem Buchstaben A–Z oder einer Ziffer. Groß- und Kleinbuchstaben, Ziffern, Punkt, Unterstrich, Doppelpunkt, Schrägstrich, Pluszeichen und Bindestrich sind zulässig. Übernehmen Sie die Schreibweise vom Aufdruck. Groß- und Kleinschreibung allein unterscheiden Barcodes nicht."
+        },
+        {
+          "label": "Leere Barcodefelder bestätigen",
+          "description": "Ein leeres Feld gibt an, dass der Behälter nicht versandt wurde. Bleibt ein Feld leer, müssen Sie alle Auslassungen über das Kontrollkästchen bestätigen. Mit Bestätigung können alle Barcodefelder leer bleiben. Jede ausgelassene Zeile löst eine eigene Rückfrage aus."
+        },
+        {
+          "label": "Versand erfassen",
+          "description": "Speichert die vollständige Versandmeldung und bringt Sie zur Visite zurück. Jeder eingegebene Barcode beginnt mit „Eingang ausstehend“. Jede bestätigte leere Zeile erscheint als „Nicht versandt“. Nach dem Speichern lässt sich das Manifest nicht ändern. Wenden Sie sich bei Korrekturen an das Labor. Bei gesperrter Studie können Sie keinen Versand erfassen."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Verlässt das Formular ohne Speichern und bringt Sie zur Visite zurück. Auf der ganzen Seite führt der Name der Visite zum Datensatz und „Studienvisiten“ zur Liste."
+        }
+      ],
+      "paragraphs": [
+        "Ein doppelter Barcode oder eine nicht bestätigte Auslassung verhindert, dass die Versandmeldung gespeichert wird. Korrigieren Sie alle Fehler vor dem erneuten Versuch. Hat sich die Visite bei geöffnetem Formular geändert, laden Sie sie neu und prüfen Sie die aktuellen Anforderungen oder das vorhandene Manifest. Wenden Sie sich an das Labor, wenn die Visite nicht mehr verfügbar ist.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, sehen Sie Ihre Eingabe unter „Übermittelter Text“. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}
