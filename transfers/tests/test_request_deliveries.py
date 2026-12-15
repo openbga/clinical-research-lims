@@ -166,8 +166,13 @@ def test_only_a_handoff_for_the_same_test_clears_an_affected_delivery(shared, mo
         return list(delivery_history(t.manager, t.study).filter(changed_since_delivery=True))
 
     assert affected() == [first]
+    changed = study_queue(t.manager).filter(**selectors.QUEUES["changed"])
+    assert changed.get() == t.study
+    assert frozen_rows(t.manager, first).get().release_changed
+    assert not frozen_rows(t.manager, second).get().release_changed
     _amend(t, t.coded, "A-2", qc=Quality.HOLD)
     assert affected() == [second, first]
+    assert changed.get() == t.study
     assert preview(t.manager, t.study) is None
     _release_pending(t, t.numeric, pending)
     correction = _prepare(t)
@@ -175,11 +180,13 @@ def test_only_a_handoff_for_the_same_test_clears_an_affected_delivery(shared, mo
     assert affected() == [second, first]
     _send(t, correction)
     assert affected() == [second]
+    assert changed.get() == t.study
     resolved = release_result(t.coded, t.analyst, t.reviewer, value="A-2", reason="Resolve hold")
     last = _prepare(t)
     _lineage(last.rows.get(), resolved, "CORRECTION", second.rows.get())
     _send(t, last)
     assert affected() == []
+    assert not changed.exists()
 
 
 @pytest.mark.parametrize("simultaneous", [False, True])

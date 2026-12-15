@@ -17,10 +17,11 @@ from core.models import AccessKind, AccessRecord, AuditEvent
 from core.page_docs import documentation_for_route
 from results.tests.factories import release_result
 from specimens.models import Shipment
+from specimens.tests.factories import make_specimen
 from studies import masking
 from studies.locking import StudyLocked
 from studies.models import StudyActivity, StudyMember
-from studies.services import change_member
+from studies.services import add_member, change_member
 from studies.tests.closeout_helpers import lock, sheet
 from studies.tests.factories import make_visit
 from transfers import forms, layout, permissions, selectors, services
@@ -217,6 +218,81 @@ def delivered(ready):
         f"EDC1,{t.batch},742,{layout.checksum(t.edc)},{t.released.pk},rejected\r\n"
     ).encode()
     return t
+
+
+@pytest.mark.django_db(transaction=True)
+def test_transfer_queues_count_each_visible_study_once(
+    delivered, policy, client, django_assert_max_num_queries
+):
+    t = delivered
+    limited = staff("supervisor", "limited")
+    other = make_visit(t.manager, limited, code="OPEN-02").participant.study
+    for specimen in (t.first, t.second):
+        release_result(specimen, t.analyst, t.reviewer, value="8.10", reason="Correction")
+    policy()
+    policy("grant")
+
+    def sign_in(user):
+        client.force_login(user)
+        # Record the account's first What's new preference before its first dashboard read.
+        assert client.get(reverse("whats-new")).status_code == 200
+
+    def check(expected, queue_count):
+        with django_assert_max_num_queries(25):
+            dashboard = client.get(reverse("dashboard"))
+        assert dashboard.status_code == 200
+        assert len(dashboard.context["queues"]) == queue_count
+        counts = {q["url"]: q["count"] for q in dashboard.context["queues"]}
+        for queue, studies in (
+            ("setup", [other]),
+            ("ready", expected),
+            ("changed", expected),
+            ("sent", expected),
+        ):
+            path = reverse("transfer-list", query={"queue": queue})
+            assert counts[path] == len(studies)
+            assert list(client.get(path).context["page_obj"]) == studies
+
+    sign_in(limited)
+    check([], 14)
+    add_member(actor=t.approver, study_id=t.study.pk, user_id=limited.pk)
+    check([], 14)
+    policy("grant", user=limited)
+    check([t.study], 14)
+    sign_in(t.manager)
+    check([t.study], 6)
+    policy("revoke")
+    check([], 6)
+
+
+def test_historical_row_checks_the_result_study_independently(ready):
+    t = ready
+    supervisor = staff("supervisor")
+    visit = make_visit(supervisor, t.manager, t.analyst, t.reviewer, code="OTHER-02")
+    result = release_result(make_specimen(visit), t.analyst, t.reviewer)
+
+    # Model a historical mismatch between the two independent foreign keys at insert time.
+    plan = selectors.preview(t.manager, t.study)
+    batch = Transfer.objects.create(
+        specification=t.spec, prepared_by=t.manager, checksum=plan.digest
+    )
+    batch.rows.create(ordinal=1, cells=plan.rows[0].cells, result=result)
+    services.record_step(**t.scope, transfer_id=batch.pk, action=State.SENT, reference="EX-1")
+    changed = selectors.study_queue(t.manager).filter(**selectors.QUEUES["changed"])
+    assert not changed.exists()
+    assert not selectors.frozen_rows(t.manager, batch).get().release_changed
+
+    other = visit.participant.study
+    change_member(
+        actor=supervisor,
+        study_id=other.pk,
+        user_id=t.manager.pk,
+        expected_revision=other.members.get(user=t.manager).revision,
+        reason="Transfer responsibility reassigned",
+    )
+    assert changed.get() == t.study
+    assert selectors.delivery_history(t.manager, t.study).get().changed_since_delivery
+    assert selectors.frozen_rows(t.manager, batch).get().release_changed
 
 
 @pytest.mark.parametrize("edc", [False, True])

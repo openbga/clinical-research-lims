@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import UTC
 
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Exists, OuterRef, Subquery
+from django.db.models import Exists, OuterRef, Q, Subquery
 from django.utils.crypto import salted_hmac
 from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_variables
@@ -50,15 +50,21 @@ def unresolved_acknowledgements(user, study):
 
 
 def study_queue(user):
+    scoped = transfer_studies(user)
     specs = Specification.objects.filter(study_id=OuterRef("pk")).order_by("-version")
     batches = Transfer.objects.with_state().filter(specification__study_id=OuterRef("pk"))
-    pending = _next_results(user, None).filter(
-        specimen__visit__participant__study_id=OuterRef("pk")
+    # Let PostgreSQL compute each set of study IDs once for the dashboard counts.
+    # Scope the transfer independently of the release referenced by its frozen row.
+    pending = _next_results(user, None).order_by().values("specimen__visit__participant__study_id")
+    changed = (
+        _changed_rows(user)
+        .filter(transfer__specification__study__in=scoped)
+        .order_by()
+        .values("transfer__specification__study_id")
     )
-    changed = _changed_rows(user).filter(transfer__specification__study_id=OuterRef("pk"))
-    return with_lock_state(transfer_studies(user)).annotate(
-        has_results=Exists(pending),
-        changed_since_delivery=Exists(changed),
+    return with_lock_state(scoped).annotate(
+        has_results=Q(pk__in=pending),
+        changed_since_delivery=Q(pk__in=changed),
         mapping_version=Subquery(specs.values("version")[:1]),
         awaiting_handoff=Exists(batches.filter(state=State.PREPARED)),
         awaiting_response=Exists(batches.filter(state=State.SENT)),
