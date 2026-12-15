@@ -1,0 +1,97 @@
+{
+  "title": "Se connecter",
+  "purpose": "Ouvrez une session avec le compte délivré par votre laboratoire.",
+  "summary": "Connectez-vous avec le compte fourni par votre laboratoire. Le personnel et les clients utilisent la même page.",
+  "tasks": [
+    {
+      "title": "Se connecter avec un mot de passe",
+      "steps": [
+        "Saisissez votre nom d’utilisateur ou votre adresse e-mail dans [[Identifiant]], puis votre [[Mot de passe]].",
+        "Cochez [[Se souvenir de moi]] pour rester connecté après avoir fermé le navigateur.",
+        "Sélectionnez [[Se connecter]]. Si vous avez configuré une application d’authentification, saisissez ensuite son code. Si le laboratoire l’exige et que vous n’en avez pas, configurez-en une."
+      ]
+    },
+    {
+      "title": "Se connecter avec un code reçu par e-mail",
+      "steps": [
+        "Sélectionnez [[Recevoir un code par e-mail]] et saisissez l’adresse e-mail de votre compte.",
+        "Saisissez le code reçu dans le même navigateur dans les cinq minutes."
+      ]
+    },
+    {
+      "title": "Récupérer un mot de passe oublié",
+      "steps": [
+        "Sélectionnez [[Mot de passe oublié ?]] et suivez les instructions de récupération."
+      ]
+    },
+    {
+      "title": "Explorer la démonstration publique",
+      "steps": [
+        "Choisissez un [[Compte de démonstration]] ou saisissez les identifiants partagés de l’annonce. Le rôle Responsable de la supervision du laboratoire donne une vue d’ensemble.",
+        "Sélectionnez [[Se connecter]]. Ces dossiers sont accessibles à tous. Utilisez uniquement des données fictives."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le laboratoire délivre les comptes. Les inscriptions publiques sont fermées.",
+    "Les annonces à côté du formulaire proviennent du laboratoire. Toute personne qui ouvre cette page voit les mêmes annonces.",
+    "Le nombre de tentatives infructueuses est limité. La connexion ne change ni vos rôles ni l’accès aux dossiers d’un autre organisme client.",
+    "La console d’administration utilise cette page de connexion et le même second facteur.",
+    "Après une déconnexion automatique, la page en indique le motif. Une fois reconnecté, vous revenez à la page où vous étiez."
+  ],
+  "sections": [
+    {
+      "title": "Annonces",
+      "paragraphs": [
+        "Les annonces du laboratoire peuvent s’afficher dans un encadré à côté du formulaire sur les écrans larges et en dessous sur les écrans étroits. Elles sont classées de la plus récente à la plus ancienne. Chacune porte la mention Avis ou Important, un titre et un message en texte simple. Toute personne qui ouvre la page les voit avant de se connecter. Les administrateurs du laboratoire les publient et les retirent. L’encadré ne s’affiche que si des annonces sont en cours. Après connexion, le personnel et les clients peuvent voir d’autres annonces sur le tableau de bord ou sur la page d’accueil du portail client.",
+        "À côté du formulaire, l’encadré a toujours la même hauteur que celui-ci. Si les annonces sont plus longues, faites défiler l’encadré avec la souris ou le pavé tactile. Au clavier, après le bouton Se connecter, appuyez sur Tab pour atteindre l’encadré, puis utilisez les touches fléchées. Sous le formulaire, l’encadré affiche tout le texte.",
+        "Une annonce de la démonstration publique peut indiquer les comptes partagés et leur mot de passe. Une fois connectés, ces comptes ne peuvent modifier ni leur mot de passe, ni leurs adresses e-mail, ni leurs paramètres d’authentification à deux facteurs."
+      ]
+    },
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Compte de démonstration",
+          "description": "S’affiche uniquement dans la démonstration publique lorsque les comptes sont annoncés. Choisissez un rôle pour remplir les champs avec l’identifiant et le mot de passe publics, puis sélectionnez Se connecter. La démonstration n’envoie aucun e-mail. Utilisez uniquement des données fictives."
+        },
+        {
+          "label": "Identifiant",
+          "description": "Nom d’utilisateur ou adresse e-mail, comme l’indique le texte « Nom d'utilisateur ou e-mail ». Ce champ est obligatoire. Après un refus de connexion, le texte saisi s’affiche de nouveau afin que vous puissiez le corriger. Ne saisissez jamais de mot de passe dans ce champ. Le personnel et les clients utilisent la même page. Les affectations du compte déterminent la page d’arrivée et les dossiers accessibles."
+        },
+        {
+          "label": "Mot de passe",
+          "description": "Mot de passe du compte, obligatoire. Le lien Mot de passe oublié ?, sous ce champ à côté de Se souvenir de moi, ouvre la récupération par e-mail. Si l’envoi d’e-mails est désactivé, les instructions vous dirigent vers l’administrateur du laboratoire."
+        },
+        {
+          "label": "Se souvenir de moi",
+          "description": "Case facultative, décochée par défaut. Si vous la cochez, le cookie de session est conservé après la fermeture du navigateur jusqu’à 24 heures après le dernier enregistrement de la session. Sinon, le cookie expire à la fin de la session du navigateur. Dans les deux cas, le laboratoire applique ses propres limites. La déconnexion intervient après une période d’inactivité ou lorsque la durée maximale depuis la connexion est atteinte."
+        },
+        {
+          "label": "Se connecter",
+          "description": "Vérifie les identifiants et l’état actif du compte, puis demande le second facteur configuré, le cas échéant. Une destination demandée et autorisée est prioritaire. Sinon, la connexion mène au tableau de bord, qui redirige les clients vers leur portail."
+        },
+        {
+          "label": "Recevoir un code par e-mail",
+          "description": "Ouvre la demande de code par e-mail, une autre façon de se connecter. Saisissez l’adresse e-mail de votre compte au laboratoire, puis le code reçu dans le navigateur qui l’a demandé, dans les cinq minutes. Le lien s’affiche si l’installation utilise un service d’envoi autre que le service factice qui désactive les envois. Sa présence ne garantit pas la réception du message. Le second facteur configuré reste requis le cas échéant."
+        }
+      ]
+    },
+    {
+      "title": "Règles de connexion",
+      "paragraphs": [
+        "Les inscriptions publiques sont fermées. Le laboratoire délivre les comptes depuis l’administration. Vous pouvez utiliser votre nom d’utilisateur ou votre adresse e-mail avec votre mot de passe, sans code envoyé par e-mail. La connexion par clé d’accès n’est pas proposée. Vous pouvez vous connecter par mot de passe avec une adresse non vérifiée. Cette connexion ne vérifie pas que l’adresse vous appartient et ne remplit pas les conditions de configuration du second facteur. Une connexion réussie par code reçu par e-mail vérifie l’adresse du compte. Le nombre de tentatives infructueuses est limité. La connexion ne donne aucun rôle supplémentaire au laboratoire ni accès aux dossiers d’un autre organisme client. Cette page n’envoie aucune invitation.",
+        "Si vous ouvrez la console d’administration sans être connecté, cette page s’ouvre. La limite de tentatives infructueuses et le second facteur configuré s’appliquent aussi. Après connexion, vous revenez à la page d’administration demandée. Un compte déjà connecté dépourvu du statut Membre du personnel se voit refuser l’accès à la console.",
+        "Un administrateur peut imposer un second facteur à certains comptes dans Paramètres de sécurité. Après une connexion par mot de passe ou par code reçu par e-mail, un compte soumis à cette règle et sans application d’authentification arrive à la page Configurer un second facteur de connexion. Seules les pages de configuration sont accessibles tant qu’aucune application n’a été ajoutée. Continuer ouvre ensuite la page demandée lors de la connexion.",
+        "Un superutilisateur peut signaler le mot de passe d’un compte comme compromis dans la console d’administration. Toute tentative avec ce seul mot de passe entraîne une déconnexion immédiate et cette page indique la marche à suivre. Une connexion avec le code de l’application d’authentification en plus du mot de passe, ou avec un code de connexion reçu par e-mail, ouvre uniquement la page Choisir un nouveau mot de passe jusqu’à son enregistrement. Si le laboratoire impose un second facteur et que le compte n’en a aucun, sa configuration passe en premier. Mot de passe oublié ? permet aussi de définir un nouveau mot de passe et de lever le signalement."
+      ]
+    },
+    {
+      "title": "Activité de connexion",
+      "paragraphs": [
+        "Les connexions réussies, les mots de passe refusés, y compris les tentatives bloquées par la limite, les codes de connexion refusés et les déconnexions explicites figurent dans les journaux de l’application. Une connexion est consignée comme réussie seulement après validation du second facteur configuré, le cas échéant. Si le laboratoire exige un second facteur et que le compte n’en possède pas encore, le journal consigne la connexion par mot de passe ou par code. La session est limitée aux pages de configuration jusqu’à l’ajout d’une application d’authentification. Le journal ne consigne pas cette étape. L’utilisation d’un mot de passe signalé comme compromis sans autre facteur est consignée comme une déconnexion pour ce motif. Lorsqu’un compte est identifié, les journaux reprennent son nom d’utilisateur enregistré. Un identifiant inconnu ou ambigu est consigné comme inconnu. Les mots de passe et les codes n’y figurent jamais. Les journaux d’exploitation suivent la politique de conservation de l’installation et sont conservés lors des réinitialisations de la base. Le journal d’audit des dossiers du laboratoire est distinct.",
+        "Les connexions, déconnexions et tentatives échouées ou refusées sont aussi conservées par compte dans la base. Consultez vos propres événements dans Historique des connexions, dans le menu du compte. Le mot de passe correct d’un compte désactivé donne lieu à « Connexion refusée » pour ce compte, même si le texte saisi dans Identifiant correspond aussi à un autre compte. Il en va de même d’un mot de passe signalé comme compromis utilisé seul. Un mot de passe incorrect et une tentative bloquée par la limite d’échecs avant la vérification du mot de passe ne figurent dans l’historique que si le champ Identifiant désigne un seul compte, par nom d’utilisateur ou adresse e-mail, quelle que soit la casse. Si aucun compte ou plusieurs comptes correspondent, seuls les journaux d’exploitation en gardent la trace. Les refus dus à la limite d’échecs y ajoutent au plus une entrée par minute pour une même adresse. Un événement de connexion réussie indique les facteurs validés, par exemple « Mot de passe et application d’authentification ». L’historique ne conserve ni le mot de passe ni le texte saisi dans Identifiant. Une requête bloquée par la limite par adresse avant même la lecture du formulaire n’y figure pas."
+      ]
+    }
+  ]
+}

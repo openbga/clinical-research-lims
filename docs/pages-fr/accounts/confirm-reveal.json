@@ -1,0 +1,88 @@
+{
+  "title": "Confirmer votre identité",
+  "purpose": "Confirmez votre identité avant le premier affichage d’informations sur un patient dans une session, si votre laboratoire l’exige.",
+  "summary": "Le laboratoire vous demande de confirmer votre identité avant d’afficher pour la première fois des informations sur un patient dans cette session. Une confirmation suffit jusqu’à la fin de la session.",
+  "tasks": [
+    {
+      "title": "Confirmer et revenir à la page précédente",
+      "steps": [
+        "Saisissez [[Votre mot de passe]], le [[Code de l’application d’authentification ou code de récupération]], ou les deux, selon ce que demande la page.",
+        "Sélectionnez [[Confirmer]]. Vous revenez à la page précédente avec un message indiquant que vous pouvez afficher les informations sur les patients jusqu’à la fin de cette session.",
+        "Demandez de nouveau l’affichage. Aucune information n’a été affichée avant votre confirmation."
+      ]
+    },
+    {
+      "title": "Revenir sans confirmer",
+      "steps": [
+        "Sélectionnez [[Annuler]]. Vous revenez à la page précédente sans afficher les informations."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous confirmez une fois par connexion. La confirmation vaut jusqu’à votre déconnexion, une nouvelle connexion ou la fin de la session.",
+    "Chaque affichage est consigné avec votre nom et l’heure, qu’une confirmation vous ait été demandée ou non.",
+    "Si vous avez confirmé votre identité pour une autre modification dans les cinq dernières minutes, la confirmation est déjà acquise. La connexion seule ne suffit pas.",
+    "Un mot de passe ou un code refusé figure sous « Échec de la réauthentification » dans Historique des connexions et compte dans la limite de tentatives infructueuses.",
+    "Sans mot de passe ni application d’authentification, vous ne pouvez pas confirmer votre identité ou afficher les informations tant que le laboratoire exige cette confirmation."
+  ],
+  "sections": [
+    {
+      "title": "Quand cette page s’affiche",
+      "paragraphs": [
+        "Dans Paramètres de sécurité, à la rubrique Affichage des informations sur les patients, le laboratoire peut demander au personnel de confirmer son identité avant le premier affichage de ces informations dans chaque session du navigateur. Si ce réglage est activé, la première demande d’affichage vous dirige ici. Elle ne lit, n’affiche ni ne consigne aucune information sur le patient.",
+        "Les pages d’étude ne révèlent jamais l’identité des participants. Gardez la clé qui relie un code de participant à une personne hors de l’application.",
+        "Ni le portail ni les pages d’étude n’affichent de données identifiantes. Conservez la clé d’identification des participants hors de l’application.",
+        "Si le laboratoire n’exige pas de confirmation ou si vous avez déjà confirmé votre identité depuis la connexion, cette page vous renvoie directement à la page précédente ou, si elle est inconnue, au tableau de bord. Si vous avez confirmé votre identité pour une autre modification dans les cinq dernières minutes, vous revenez aussi directement sans passer par le formulaire. Votre confirmation vaut alors pour les affichages jusqu’à la fin de cette connexion."
+      ]
+    },
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Votre mot de passe",
+          "description": "Si votre compte possède un mot de passe, ce champ demande votre mot de passe actuel. L’aide sous le champ indique ce qui est demandé et précise que l’identité ne sera plus à confirmer avant un affichage jusqu’à votre déconnexion ou la fin de la session. Si le champ est vide, la page vous demande de saisir votre mot de passe pour confirmer votre identité. En cas de refus, elle indique que le mot de passe est incorrect. Si le mot de passe est accepté mais que le code est refusé, saisissez de nouveau le mot de passe avec le code. La page ne conserve pas le mot de passe."
+        },
+        {
+          "label": "Code de l’application d’authentification ou code de récupération",
+          "description": "Si votre compte a une application d’authentification, saisissez un code de l’application ou un code de récupération inutilisé, qui sera alors consommé. Si le champ est vide, la page demande un code de l’application ou de récupération pour confirmer votre identité. En cas de refus, elle indique que le code est incorrect. Le mot de passe est vérifié d’abord. S’il est refusé, le code reste utilisable puisqu’il n’a pas été vérifié."
+        },
+        {
+          "label": "Confirmer",
+          "description": "Vérifie ce que vous avez saisi. En cas de réussite, la confirmation est mémorisée pour les affichages de cette session. Vous revenez à la page précédente avec un message indiquant que vous pouvez afficher les informations sur les patients jusqu’à la fin de la session. Pour voir la valeur, demandez de nouveau son affichage."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à la page précédente sans confirmer l’identité et sans afficher d’informations sur le patient."
+        }
+      ]
+    },
+    {
+      "title": "Durée de la confirmation",
+      "paragraphs": [
+        "La confirmation vaut pour cette connexion. Elle prend fin lorsque vous sélectionnez Se déconnecter, ouvrez une nouvelle session, même avec le même compte et le même navigateur, atteignez une limite de session, recevez un nouveau mot de passe ou que votre compte est désactivé. Elle est propre au compte et à cette connexion. Un autre compte qui se connecte dans le même navigateur doit confirmer sa propre identité.",
+        "Une confirmation de tous les facteurs du compte dans cette session au cours des cinq dernières minutes vaut aussi si elle a été demandée pour une autre modification, par exemple dans Paramètres de sécurité, dans l’administration des comptes, sur la page de confirmation du mot de passe, ou avec un code avant une modification de vos paramètres d’authentification à deux facteurs. La connexion seule ne compte pas. Une confirmation d’une session précédente n’est jamais prise en compte.",
+        "Vous revenez à la page d’où est partie la demande d’affichage si elle appartient au site. Sinon, vous ouvrez le tableau de bord."
+      ]
+    },
+    {
+      "title": "Refus",
+      "paragraphs": [
+        "Un mot de passe ou un code refusé figure sous « Échec de la réauthentification » dans votre historique et compte dans la limite de tentatives infructueuses. Une tentative bloquée par cette limite figure sous « Trop de tentatives infructueuses ». Ce que vous saisissez n’est ni conservé dans les dossiers, ni consigné dans les journaux ou les événements d’audit."
+      ],
+      "items": [
+        {
+          "label": "Votre compte n’a pas de mot de passe pour confirmer votre identité. Tant que le laboratoire exige cette confirmation, vous ne pouvez pas afficher les informations sur les patients. Définissez d’abord un mot de passe.",
+          "description": "Votre compte ne possède ni mot de passe ni application d’authentification pour confirmer votre identité. Aucun champ ni bouton Confirmer n’est affiché. Dans le menu du compte, ouvrez Changer le mot de passe pour définir un mot de passe, puis demandez de nouveau l’affichage."
+        },
+        {
+          "label": "Trop de tentatives de connexion échouées. Veuillez réessayer ultérieurement.",
+          "description": "Après trop de tentatives infructueuses, la limite bloque le mot de passe ou le code avant sa vérification. Attendez quelques minutes, puis réessayez."
+        },
+        {
+          "label": "Trop de tentatives de confirmation de votre identité. Attendez une minute, puis réessayez.",
+          "description": "Ce message s’affiche après dix tentatives du compte en une minute, y compris sur les pages de confirmation du mot de passe. Rien n’est vérifié et le refus ne figure pas dans Historique des connexions."
+        }
+      ]
+    }
+  ]
+}

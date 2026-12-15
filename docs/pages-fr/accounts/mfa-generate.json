@@ -1,0 +1,47 @@
+{
+  "title": "Générer des codes de récupération",
+  "purpose": "Remplacez les codes de secours de votre authentification à deux facteurs.",
+  "summary": "Remplacez vos codes de récupération par un nouveau jeu de dix codes. Les anciens codes cessent de fonctionner.",
+  "tasks": [
+    {
+      "title": "Obtenir un nouveau jeu de codes de récupération",
+      "steps": [
+        "Sélectionnez [[Générer]]. Les nouveaux codes s’affichent sur la page Codes de récupération.",
+        "Gardez les nouveaux codes en lieu sûr."
+      ]
+    },
+    {
+      "title": "Conserver les codes actuels",
+      "steps": [
+        "Quittez la page par les liens habituels du compte sans sélectionner Générer."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La génération de nouveaux codes invalide tous les anciens codes, utilisés ou non.",
+    "Votre application d’authentification continue de fonctionner.",
+    "Chaque génération remplace le jeu précédent. Conservez uniquement le jeu le plus récent.",
+    "Si le laboratoire envoie des e-mails, vous recevez un avis lors du remplacement. Vous êtes ainsi averti si une autre personne régénère vos codes."
+  ],
+  "sections": [
+    {
+      "title": "Confirmation",
+      "items": [
+        {
+          "label": "Avertissement sur les codes existants",
+          "description": "S’il reste des codes inutilisés, le message indique que la génération les invalidera. Aucun champ n’est modifiable."
+        },
+        {
+          "label": "Générer",
+          "description": "Vous devez être connecté, avoir récemment confirmé votre identité et disposer d’un autre moyen d’authentification que les codes de récupération. Pendant la modification, le compte est verrouillé pour éviter deux écritures simultanées. Le jeu est remplacé par dix nouveaux codes à huit chiffres à usage unique, ce qui invalide le jeu précédent. La page Codes de récupération s’ouvre ensuite. Si l’installation envoie des e-mails, un avis de modification est envoyé à l’adresse du compte. Un événement d’audit consigne uniquement les identifiants, le type et les heures. L’avis indique que de nouveaux codes ont été générés et que les précédents ne fonctionnent plus."
+        }
+      ]
+    },
+    {
+      "title": "Navigation et limites",
+      "paragraphs": [
+        "La confirmation ne propose ni bouton Retour ni bouton Annuler. Pour conserver le jeu actuel, quittez la page par les liens habituels du compte sans envoyer le formulaire. L’application d’authentification reste active. Toute nouvelle génération réussie remplace de nouveau le jeu. Gardez uniquement le plus récent. Les codes sont des secrets. Conservez-les en lieu sûr."
+      ]
+    }
+  ]
+}

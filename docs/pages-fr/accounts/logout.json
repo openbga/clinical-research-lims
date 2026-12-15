@@ -1,0 +1,48 @@
+{
+  "title": "Se déconnecter",
+  "purpose": "Confirmez que vous souhaitez mettre fin à la session en cours.",
+  "summary": "Confirmez que vous souhaitez vous déconnecter de ce navigateur.",
+  "tasks": [
+    {
+      "title": "Se déconnecter",
+      "steps": [
+        "Sélectionnez [[Se déconnecter]]. La session prend fin et la page de connexion s’ouvre."
+      ]
+    },
+    {
+      "title": "Rester connecté",
+      "steps": [
+        "Quittez cette page avec les liens habituels. La session reste ouverte si vous consultez simplement cette page."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Dans le menu du compte, Se déconnecter met immédiatement fin à la session sans afficher cette page.",
+    "Vos préférences de thème, de colonnes et de volet d’aide sont conservées après la déconnexion.",
+    "La déconnexion annule aussi toute tentative de connexion en cours dans ce navigateur."
+  ],
+  "sections": [
+    {
+      "title": "Action",
+      "items": [
+        {
+          "label": "Se déconnecter",
+          "description": "Envoie la confirmation, met fin à la session de ce navigateur et annule toute étape d’authentification en cours, puis ouvre la page de connexion. Vous restez connecté si vous consultez simplement cette page. L’entrée Se déconnecter du menu du compte lance la même action sans ouvrir cette confirmation."
+        }
+      ]
+    },
+    {
+      "title": "Navigation et préférences",
+      "paragraphs": [
+        "Le formulaire de confirmation ne comporte aucun bouton Retour ou Annuler. Pour rester connecté, quittez la page par les liens de navigation habituels. La déconnexion conserve les préférences du navigateur relatives au thème, aux colonnes et à l’aide. Dans la console d’administration, la commande de déconnexion est distincte et agit immédiatement."
+      ]
+    },
+    {
+      "title": "Activité de déconnexion",
+      "paragraphs": [
+        "La fin d’une session authentifiée est consignée dans les journaux de l’application avec le nom d’utilisateur enregistré. L’ouverture de cette page ou l’annulation d’une tentative de connexion alors que vous êtes déjà déconnecté n’y inscrit aucun événement de déconnexion. Ces journaux suivent la politique de conservation de l’installation et sont conservés lors des réinitialisations de la base de données. L’expiration d’un cookie ou une réinitialisation de la base ne déclenche aucun événement de déconnexion explicite.",
+        "La fin de la session figure aussi dans votre historique des connexions sous « Déconnexion », avec le détail Via « Se déconnecter », ainsi que le navigateur et l’adresse signalés lors de la connexion."
+      ]
+    }
+  ]
+}

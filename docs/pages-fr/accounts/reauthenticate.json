@@ -1,0 +1,63 @@
+{
+  "title": "Confirmer l'accès",
+  "purpose": "Confirmez de nouveau votre identité avant une action sensible sur le compte.",
+  "summary": "Confirmez votre mot de passe avant une modification sensible du compte, par exemple de l’authentification à deux facteurs.",
+  "tasks": [
+    {
+      "title": "Confirmer et continuer",
+      "steps": [
+        "Saisissez votre [[Mot de passe]] actuel.",
+        "Sélectionnez [[Confirmer]]. L’action que vous avez commencée reprend."
+      ]
+    },
+    {
+      "title": "Utiliser votre application d’authentification",
+      "steps": [
+        "Sélectionnez [[Utilisez une application d'authentification ou un code]] si vous avez configuré ce facteur."
+      ]
+    },
+    {
+      "title": "Récupérer un mot de passe oublié",
+      "steps": [
+        "Sélectionnez [[Mot de passe oublié ?]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Saisissez votre mot de passe actuel.",
+    "La confirmation est considérée comme récente pendant cinq minutes.",
+    "Le nombre de tentatives avec un mot de passe incorrect est limité.",
+    "Un mot de passe refusé ici apparaît sous « Échec de la réauthentification » dans Historique des connexions, dans le menu du compte."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Mot de passe",
+          "description": "Mot de passe actuel du compte connecté, obligatoire."
+        },
+        {
+          "label": "Confirmer",
+          "description": "Enregistre la réussite d’une vérification d’identité récente, puis reprend l’opération protégée ou vous redirige vers la destination prévue dans l’application. Un mot de passe incorrect laisse l’opération bloquée. Le nombre de tentatives est limité."
+        },
+        {
+          "label": "Mot de passe oublié ?",
+          "description": "Ouvre la récupération du mot de passe depuis l’aide du champ de saisie."
+        },
+        {
+          "label": "Autres options",
+          "description": "Si un facteur par code est configuré, Utilisez une application d'authentification ou un code permet de confirmer votre identité avec ce facteur, tout en conservant la destination prévue."
+        }
+      ]
+    },
+    {
+      "title": "Disponibilité",
+      "paragraphs": [
+        "Cette page exige une session ouverte et une méthode d’authentification par mot de passe disponible. Si le compte n’a pas de mot de passe utilisable, l’application redirige vers un autre facteur disponible. Faute de méthode de réauthentification, la requête est refusée. Une opération mémorisée peut reprendre après la confirmation. Cette page peut s’ouvrir sans vérification distincte en attente. Les opérations sensibles relatives à l’authentification à deux facteurs exigent une réauthentification récente, valable cinq minutes par défaut.",
+        "Pendant ces mêmes cinq minutes, le mot de passe confirmé ici vaut aussi pour les formulaires qui demandent de Confirmer votre identité avant de modifier l’accès ou les paramètres de sécurité, notamment l’administration des comptes, les limites de session et la règle du second facteur. Tous les facteurs du compte doivent avoir été confirmés dans ce délai, y compris un code si une application d’authentification est configurée. Après une confirmation sur ces formulaires, les pages qui dirigent ici n’en demandent pas une autre dans ce délai de cinq minutes.",
+        "Un mot de passe refusé ici figure dans l’historique sous « Échec de la réauthentification », avec le détail « Mot de passe refusé ». Une tentative bloquée par la limite d’échecs avant vérification figure sous « Trop de tentatives infructueuses », avec le détail « Tentative refusée avant la vérification du mot de passe », au plus une fois par minute pour une même adresse. Le mot de passe n’est jamais conservé."
+      ]
+    }
+  ]
+}

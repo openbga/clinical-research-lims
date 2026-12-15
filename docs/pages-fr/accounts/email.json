@@ -1,0 +1,72 @@
+{
+  "title": "Adresses e-mail",
+  "purpose": "Gérez les adresses e-mail associées à votre compte.",
+  "summary": "Ouvrez Adresses e-mail dans le menu de votre compte pour gérer vos adresses de connexion et voir lesquelles sont vérifiées.",
+  "tasks": [
+    {
+      "title": "Ajouter une adresse e-mail",
+      "steps": [
+        "Saisissez l’adresse dans [[Courriel]], sous Ajouter une adresse e-mail.",
+        "Sélectionnez [[Ajouter un e-mail]]. Un lien de vérification est envoyé à cette adresse."
+      ]
+    },
+    {
+      "title": "Définir une adresse principale",
+      "steps": [
+        "Sélectionnez l’adresse dans la liste.",
+        "Sélectionnez [[Rendre principale]]. Si une adresse est déjà vérifiée, la nouvelle adresse principale doit aussi être vérifiée."
+      ]
+    },
+    {
+      "title": "Vérifier ou retirer une adresse",
+      "steps": [
+        "Sélectionnez l’adresse, puis [[Renvoyer le message de vérification]] pour obtenir un autre lien, ou [[Enlever]] pour la supprimer."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Après avoir demandé un autre lien, utilisez-le pour vérifier l’adresse.",
+    "Pour retirer l’adresse principale alors que d’autres adresses figurent dans la liste, définissez d’abord une autre adresse comme principale.",
+    "La vérification est facultative. Vous pouvez ajouter une application d’authentification même si une adresse n’est pas vérifiée.",
+    "Ces modifications concernent uniquement votre compte de connexion. Les adresses des contacts clients sont gérées séparément."
+  ],
+  "sections": [
+    {
+      "title": "Adresses et sélection",
+      "paragraphs": [
+        "Vous devez être connecté. La liste affiche uniquement les adresses de connexion de votre compte, triées par adresse e-mail. Chaque ligne permet de sélectionner une adresse et affiche « Vérifiée » ou « Non vérifiée », ainsi que « Principale » le cas échéant. L’adresse principale, ou l’unique adresse, est sélectionnée par défaut. Si aucune adresse n’est sélectionnée, l’action laisse la liste inchangée. À l’ouverture de la page, si l’adresse attribuée au compte depuis l’administration ne figure pas dans la liste, elle y est ajoutée comme non vérifiée. Les contacts destinataires des rapports clients sont gérés séparément."
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Rendre principale",
+          "description": "Définit l’adresse sélectionnée comme principale et met à jour l’adresse e-mail du compte. Une adresse non vérifiée ne peut devenir principale que si aucune adresse du compte n’est vérifiée. Si le compte a déjà une adresse vérifiée, choisissez-en une qui l’est. L’ancienne adresse perd son statut d’adresse principale. L’adresse e-mail principale doit être unique parmi les comptes, ce qui peut aussi empêcher la modification."
+        },
+        {
+          "label": "Renvoyer le message de vérification",
+          "description": "Demande un nouveau lien pour l’adresse non vérifiée sélectionnée, sous réserve des limites d’envoi et de la configuration de la messagerie. La vérification se termine sur la page ouverte par le lien."
+        },
+        {
+          "label": "Enlever",
+          "description": "Si JavaScript est activé, le navigateur demande confirmation avant d’envoyer la demande de retrait. Pour retirer l’adresse principale s’il reste d’autres adresses, définissez d’abord une autre adresse comme principale. La connexion par identifiant est aussi possible, ce qui peut permettre de retirer la dernière adresse. Sans JavaScript, la demande de retrait ne passe par aucune page de confirmation distincte."
+        },
+        {
+          "label": "Courriel",
+          "description": "Nouvelle adresse valide, obligatoire dans Ajouter une adresse e-mail. Elle est enregistrée en minuscules. Une adresse déjà présente sur votre compte est refusée."
+        },
+        {
+          "label": "Ajouter un e-mail",
+          "description": "Ajoute une adresse non vérifiée et demande l’envoi d’un lien de vérification. Cette installation ne fixe aucun nombre maximal d’adresses. Par défaut, aucune limite configurée ne masque donc le formulaire d’ajout."
+        }
+      ]
+    },
+    {
+      "title": "Liste vide et règles",
+      "paragraphs": [
+        "Si la liste est vide, la page indique qu’une adresse e-mail est nécessaire pour les notifications et la réinitialisation du mot de passe, et propose le formulaire d’ajout. La vérification est facultative pour une connexion ordinaire. Une adresse non vérifiée n’empêche pas d’ajouter une application d’authentification dans cette installation. Les actions portent uniquement sur les adresses du compte connecté et ne modifient pas les contacts clients. La configuration livrée ne demande pas de réauthentification récente distincte pour la gestion courante des adresses."
+      ]
+    }
+  ]
+}

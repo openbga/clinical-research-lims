@@ -1,0 +1,55 @@
+{
+  "title": "Confirmer l'adresse e-mail",
+  "purpose": "Confirmez l’adresse e-mail désignée par un lien de vérification.",
+  "summary": "Utilisez le lien reçu par e-mail pour confirmer que l’adresse appartient à votre compte.",
+  "tasks": [
+    {
+      "title": "Confirmer l’adresse",
+      "steps": [
+        "Vérifiez l’adresse et le compte affichés.",
+        "Sélectionnez [[Confirmer]]. Ouvrir le lien seul ne vérifie pas l’adresse."
+      ]
+    },
+    {
+      "title": "Obtenir un nouveau lien après expiration",
+      "steps": [
+        "Sélectionnez [[une nouvelle demande de confirmation]] pour ouvrir Adresses e-mail.",
+        "Demandez un autre lien sur cette page et utilisez-le dans les trois jours."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si vous ouvrez un lien destiné à un autre compte, votre session en cours prend fin.",
+    "Si un autre compte détient déjà cette adresse vérifiée, la page affiche « Impossible de confirmer » et aucune vérification n’est enregistrée.",
+    "Confirmer une adresse ne crée aucun compte et n’accorde aucun accès au laboratoire."
+  ],
+  "sections": [
+    {
+      "title": "Adresse, compte et action",
+      "items": [
+        {
+          "label": "Adresse e-mail et compte",
+          "description": "Adresse et nom affiché du compte, en lecture seule, issus du lien signé. L’adresse est aussi un lien qui ouvre votre messagerie."
+        },
+        {
+          "label": "Confirmer",
+          "description": "S’affiche lorsque le lien est valide et que l’adresse peut être vérifiée. Le bouton envoie la confirmation. Après validation, vous revenez dans l’application ou à la page de connexion. L’ouverture du lien seul ne vérifie pas l’adresse."
+        },
+        {
+          "label": "une nouvelle demande de confirmation",
+          "description": "Ce lien s’affiche si le lien de vérification est invalide ou expiré. Il ouvre Adresses e-mail et, si nécessaire, vous invite à vous connecter. Un lien de vérification expire normalement après trois jours."
+        },
+        {
+          "label": "Impossible de confirmer",
+          "description": "Ce message s’affiche sans bouton Confirmer si un autre compte détient déjà la même adresse vérifiée. Aucune vérification n’est enregistrée."
+        }
+      ]
+    },
+    {
+      "title": "Périmètre du compte",
+      "paragraphs": [
+        "L’ouverture d’un lien de confirmation valide destiné à un autre compte met fin à la session en cours. Vérifier une adresse ne crée aucun compte, n’attribue aucun rôle au laboratoire et ne donne pas accès aux dossiers d’un autre organisme client. L’inscription publique reste fermée."
+      ]
+    }
+  ]
+}

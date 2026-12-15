@@ -1,0 +1,95 @@
+{
+  "title": "Sessions ouvertes",
+  "purpose": "Consultez les navigateurs où votre compte est connecté et fermez les sessions que vous ne reconnaissez pas ou n’utilisez plus.",
+  "summary": "Voyez où votre compte est connecté et quand chaque navigateur s’est connecté ou a été actif pour la dernière fois. Fermez les sessions que vous ne reconnaissez pas ou n’utilisez plus.",
+  "tasks": [
+    {
+      "title": "Fermer la session d’un navigateur que vous n’utilisez plus",
+      "steps": [
+        "Repérez la ligne à l’aide du navigateur, de l’adresse et des heures indiquées.",
+        "Sélectionnez [[Se déconnecter]] sur cette ligne et confirmez. Ce navigateur reviendra à la page de connexion à sa prochaine requête."
+      ]
+    },
+    {
+      "title": "Fermer toutes les sessions sauf celle-ci",
+      "steps": [
+        "Sélectionnez [[Fermer toutes les autres sessions]] et confirmez.",
+        "Le message indique combien de sessions ont été fermées, y compris celles ouvertes après l’affichage de cette page."
+      ]
+    },
+    {
+      "title": "Vérifier que personne d’autre n’utilise votre compte",
+      "steps": [
+        "Repérez un navigateur, une adresse ou une heure de connexion que vous ne reconnaissez pas. Fermez cette session, puis changez votre mot de passe depuis le menu du compte."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Fermer une session laisse possible une nouvelle connexion. Si une autre personne peut connaître votre mot de passe, changez-le pour fermer aussi vos autres sessions.",
+    "Tout texte saisi et non enregistré dans un navigateur dont vous fermez la session est perdu.",
+    "Le navigateur et le réseau signalent le nom et l’adresse à la connexion. Ces informations peuvent être inexactes.",
+    "Une session disparaît de la liste après une déconnexion ou à l’atteinte d’une limite fixée par le laboratoire. [[Historique des connexions]] indique quand et pourquoi elle a pris fin.",
+    "Dans un compte de démonstration partagé, seule votre session est visible. Les autres appartiennent à d’autres visiteurs."
+  ],
+  "sections": [
+    {
+      "title": "Accès à cette page",
+      "paragraphs": [
+        "Tout compte connecté, du personnel ou du portail client, peut ouvrir Sessions ouvertes dans le menu du compte. Seules les sessions de votre compte sont listées. Dans la console d’administration, un superutilisateur voit uniquement le nombre de vos sessions ouvertes. Leurs heures, navigateurs et adresses restent masqués.",
+        "Un compte de démonstration partagé, dont le mot de passe est publié sur la page de connexion, voit seulement sa propre session et un avis indiquant le nombre d’autres sessions ouvertes. Les boutons Se déconnecter sont absents. Les autres sessions appartiennent à d’autres visiteurs et ne peuvent être ni listées ni fermées ici."
+      ]
+    },
+    {
+      "title": "Colonnes",
+      "items": [
+        {
+          "label": "Navigateur",
+          "description": "Le navigateur et son système, par exemple Firefox sous Windows, sont déterminés d’après les renseignements fournis par le navigateur à la connexion. « Navigateur inconnu » s’affiche s’ils ne permettent pas de le reconnaître. La session en cours, indiquée par « Ce navigateur », est toujours en tête."
+        },
+        {
+          "label": "Adresse à la connexion",
+          "description": "Adresse réseau d’origine de la connexion, d’après les informations de l’installation. Si un serveur mandataire est utilisé, l’installation doit savoir auquel faire confiance. Sinon, toutes les sessions affichent l’adresse du serveur mandataire (voir Paramètres de sécurité). « Non enregistré » s’affiche pour les sessions ouvertes avant l’enregistrement des adresses ou si l’adresse n’est pas disponible."
+        },
+        {
+          "label": "Connexion",
+          "description": "Date et heure de la connexion, dans le fuseau horaire du laboratoire."
+        },
+        {
+          "label": "Dernière activité",
+          "description": "Dernière fois que la session a ouvert une page, enregistré des données, lancé une recherche ou sélectionné Rester connecté. Lire, saisir du texte ou laisser la page vérifier la durée restante ne compte pas comme une activité."
+        },
+        {
+          "label": "Sessions actives",
+          "description": "Le nombre dans l’en-tête du panneau compte les lignes affichées."
+        },
+        {
+          "label": "Historique des connexions",
+          "description": "Le lien sous la liste ouvre votre historique des 90 derniers jours. Il indique les connexions, les sessions terminées avec leur motif et les tentatives de connexion échouées ou refusées."
+        }
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Se déconnecter",
+          "description": "Disponible sur la ligne de chacune des autres sessions. Demande une confirmation, puis y met fin. À sa prochaine requête, le navigateur concerné ouvre la page de connexion avec un avis indiquant que la déconnexion a été demandée depuis une autre session du compte. Si la session avait déjà pris fin, par déconnexion ou dépassement d’une limite, le message le signale et l’action ne la déconnecte pas de nouveau. Si elle a atteint une limite, la fermeture est attribuée à cette limite. Pour la session en cours, utilisez Se déconnecter dans le menu du compte."
+        },
+        {
+          "label": "Fermer toutes les autres sessions",
+          "description": "S’affiche dans l’en-tête si la liste contient au moins une autre session. Après confirmation, ferme toutes les autres sessions de votre compte ouvertes à ce moment, y compris celles ouvertes après l’affichage de la page. Le message donne le nombre total de fermetures et le nombre de connexions intervenues entre-temps. Ce navigateur reste connecté."
+        }
+      ]
+    },
+    {
+      "title": "Règles et historique",
+      "paragraphs": [
+        "Une session figure dans la liste tant qu’elle est ouverte et n’a atteint aucune des deux limites, mesurées par l’horloge du serveur. Si vous fermez un navigateur sans vous déconnecter, sa session reste listée jusqu’à ce qu’elle atteigne une limite. Une fois terminée, elle disparaît de la liste. Sa connexion, sa déconnexion et le motif restent dans Historique des connexions.",
+        "Chaque déconnexion depuis cette page est consignée dans un événement d’audit avec les sessions terminées, sans leur navigateur ni leur adresse, ainsi que dans le journal des connexions et dans votre historique sous « Déconnexion depuis une autre session ». Une modification en cours d’enregistrement dans la session concernée se termine d’abord. Si elle est lancée après la déconnexion, elle est refusée et le navigateur est déconnecté.",
+        "Si votre propre session a pris fin pendant que la page était ouverte, à cause d’une déconnexion demandée dans un autre navigateur ou d’une limite atteinte, la demande de déconnexion envoyée depuis cette page est refusée et la page de connexion s’ouvre.",
+        "Si la session atteint une limite au moment où vous la fermez, sa fin est attribuée à cette limite.",
+        "La déconnexion met uniquement fin aux sessions. Votre mot de passe, votre second facteur et vos accès restent les mêmes."
+      ]
+    }
+  ]
+}

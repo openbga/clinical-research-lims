@@ -1,0 +1,75 @@
+{
+  "title": "Authentification à deux facteurs",
+  "purpose": "Gérez l’application d’authentification et les codes de récupération qui protègent votre compte.",
+  "summary": "Protégez votre compte avec une application d’authentification et des codes de récupération. Le laboratoire peut exiger un second facteur. Vos rôles restent les mêmes.",
+  "tasks": [
+    {
+      "title": "Activer l’authentification à deux facteurs",
+      "steps": [
+        "Sous [[Application d'authentification]], sélectionnez [[Activer]] et suivez les instructions de configuration."
+      ]
+    },
+    {
+      "title": "Consulter ou conserver vos codes de récupération",
+      "steps": [
+        "Sous [[Codes de récupération]], sélectionnez [[Afficher]] ou [[Télécharger]]."
+      ]
+    },
+    {
+      "title": "Remplacer vos codes de récupération",
+      "steps": [
+        "Sous [[Codes de récupération]], sélectionnez [[Générer]] et confirmez. Les anciens codes cessent de fonctionner."
+      ]
+    },
+    {
+      "title": "Désactiver l’application d’authentification",
+      "steps": [
+        "Sous [[Application d'authentification]], sélectionnez [[Désactiver]] et confirmez."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si le laboratoire exige un second facteur pour votre compte et que vous vous connectez sans ce facteur, vous le configurez avant de poursuivre.",
+    "La consultation des codes et les autres actions peuvent vous demander de confirmer au préalable votre mot de passe ou un code.",
+    "Chaque code de récupération remplace une fois le code de l’application.",
+    "Les clés de sécurité et les clés d’accès ne sont pas proposées.",
+    "Si le laboratoire envoie des e-mails, l’ajout ou le retrait de votre application et la génération de nouveaux codes donnent lieu à un avis par e-mail."
+  ],
+  "sections": [
+    {
+      "title": "Facteurs proposés et périmètre du compte",
+      "paragraphs": [
+        "La page exige une session ouverte et affiche uniquement les moyens d’authentification de votre compte. Cette installation propose Application d'authentification et Codes de récupération. Leur configuration est facultative, sauf si la règle définie dans Paramètres de sécurité exige un second facteur pour votre compte. Les clés de sécurité, les clés d’accès et les dispenses sur un navigateur de confiance sont désactivées. L’authentification à deux facteurs n’attribue aucun rôle au laboratoire."
+      ]
+    },
+    {
+      "title": "Rubriques et actions",
+      "items": [
+        {
+          "label": "Application d'authentification",
+          "description": "Indique si une application est active. Activer ouvre la configuration par code QR ou secret. Désactiver ouvre la confirmation du retrait."
+        },
+        {
+          "label": "Codes de récupération",
+          "description": "Indique le nombre de codes inutilisés sur dix si un jeu existe. Sinon, le message « Aucun code de récupération défini. » s’affiche. Chaque code à huit chiffres peut remplacer une fois un code de l’application."
+        },
+        {
+          "label": "Afficher et Télécharger",
+          "description": "Ces actions s’affichent lorsque l’authentification à deux facteurs est activée et qu’il reste des codes inutilisés. Afficher ouvre la liste des codes disponibles. Télécharger récupère le fichier recovery-codes.txt en texte simple. Cette installation autorise la consultation répétée des codes. L’affichage unique est désactivé."
+        },
+        {
+          "label": "Générer",
+          "description": "S’affiche lorsqu’un moyen d’authentification est actif. Ouvre la confirmation du remplacement de tous les codes de récupération, y compris les codes inutilisés. Sans moyen d’authentification actif, cette action est masquée."
+        }
+      ]
+    },
+    {
+      "title": "Configuration et actions sensibles",
+      "paragraphs": [
+        "La première activation réussie crée automatiquement des codes de récupération si aucun jeu n’existe et ouvre leur page. Les actions sensibles et la consultation ou le téléchargement des codes exigent une réauthentification récente, normalement dans les cinq dernières minutes. La simple consultation de cette vue d’ensemble n’exige pas de nouvelle vérification. Une adresse e-mail non vérifiée ne bloque pas l’activation. L’inscription publique est fermée et chaque compte est créé par le laboratoire.",
+        "Si le laboratoire exige un second facteur et que la session a été dirigée vers sa configuration, cette page reste accessible pendant que l’accès au reste est fermé. Une fois l’application active, le bouton Continuer ouvre la page visée lors de la connexion. Si vous désactivez l’application dans cette session, elle revient à Configurer un second facteur de connexion.",
+        "L’activation ou la désactivation d’une application d’authentification et la génération de nouveaux codes de récupération créent chacune un événement d’audit sur votre compte. Seuls les identifiants, types et heures y figurent, jamais un secret ou un code. Si l’installation envoie des e-mails, vous recevez un avis de modification que vous ne pouvez pas désactiver. La consultation ou le téléchargement des codes ne déclenche aucun envoi."
+      ]
+    }
+  ]
+}

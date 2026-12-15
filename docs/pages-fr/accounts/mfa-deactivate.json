@@ -1,0 +1,44 @@
+{
+  "title": "Désactiver l'application d'authentification",
+  "purpose": "Retirez de votre compte le second facteur fourni par l’application.",
+  "summary": "Retirez l’application d’authentification de votre compte pour que son code ne soit plus demandé à la connexion.",
+  "tasks": [
+    {
+      "title": "Retirer l’application d’authentification",
+      "steps": [
+        "Sélectionnez [[Désactiver]]. Vous revenez à Authentification à deux facteurs."
+      ]
+    },
+    {
+      "title": "Conserver l’application",
+      "steps": [
+        "Quittez la page par les liens habituels du compte sans sélectionner Désactiver."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les codes de récupération sont également supprimés lorsqu’il ne reste aucun autre moyen d’authentification.",
+    "Votre mot de passe et vos rôles au laboratoire restent les mêmes après le retrait de l’application.",
+    "L’application peut vous demander au préalable de confirmer votre mot de passe ou un code.",
+    "Si le laboratoire exige un second facteur pour votre compte, configurez une autre application avant de poursuivre.",
+    "Si le laboratoire envoie des e-mails, vous recevez un avis de désactivation. Vous êtes ainsi averti si une autre personne retire l’application de votre compte."
+  ],
+  "sections": [
+    {
+      "title": "Action et effets",
+      "items": [
+        {
+          "label": "Désactiver",
+          "description": "Soumet le retrait de l’application TOTP du compte connecté après une réauthentification récente. S’il ne reste aucun autre moyen d’authentification que les codes de récupération, ceux-ci sont aussi supprimés. Vous revenez à Authentification à deux facteurs. Si l’installation envoie des e-mails, un avis de modification est envoyé à l’adresse du compte. Un événement d’audit consigne uniquement les identifiants, le type et les heures. L’avis indique que l’application a été retirée, ainsi que les codes de récupération s’ils l’ont aussi été. En cas d’échec, rien n’est retiré, aucun événement d’audit ni avis n’est enregistré et le message « Application d'authentification désactivée. » ne s’affiche pas."
+        }
+      ]
+    },
+    {
+      "title": "Conditions et navigation",
+      "paragraphs": [
+        "Vous devez être connecté, avoir une application TOTP déjà configurée et avoir confirmé votre identité récemment, normalement dans les cinq dernières minutes. Le formulaire ne comporte aucun champ modifiable ni bouton Retour ou Annuler. Pour conserver l’application active, quittez la page par les liens habituels du compte sans envoyer le formulaire. Le retrait de l’application laisse vos rôles et votre mot de passe intacts. Cette procédure applique les règles de suppression des codes de récupération. La suppression directe dans l’administration suit des règles différentes.",
+        "Le retrait de l’application est toujours autorisé. Si la règle du laboratoire exigeait un second facteur pour votre compte à la connexion et continue de l’exiger, chaque session concernée, y compris celle-ci, ouvre Configurer un second facteur de connexion à la requête suivante et reste limitée à la configuration jusqu’à l’activation d’une nouvelle application. Pour les sessions ouvertes avant que la règle s’applique au compte, elle est appliquée à la prochaine connexion."
+      ]
+    }
+  ]
+}
