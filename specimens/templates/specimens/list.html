@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load i18n specimen_ui ui %}
 {% block page_actions %}
   <a class="btn btn-outline-secondary" href="{% url 'discrepancy-list' %}?state=open">{% translate "Unresolved discrepancies" %}</a>
   <a class="btn btn-primary" href="{% url 'visit-list' %}">{% translate "Find a visit" %}</a>
@@ -17,7 +17,7 @@
           {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
           {% sort_header label=_("Site") asc="site" desc="-site" col="site" priority="low" %}
           {% sort_header label=_("Specimen type") asc="type" desc="-type" col="type" %}
-          {% sort_header label=_("Test") asc="test" desc="-test" col="test" %}
+          {% sort_header label=_("Tests") asc="test" desc="-test" col="test" %}
           {% sort_header label=_("Received or created") asc="received" desc="-received" col="received" %}
         </tr></thead>
         <tbody>
@@ -28,7 +28,7 @@
             <td class="vr-id">{{ item.visit.participant.study.code }}</td>
             <td>{{ item.visit.participant.site.name }}</td>
             <td>{{ item.specimen_type }}</td>
-            <td>{{ item.requirement.test_code|default:"—" }}</td>
+            <td class="vr-break-anywhere">{{ item.requirement|container_codes|default:"—" }}</td>
             <td>{% if item.received_at %}<time datetime="{{ item.received_at|date:'c' }}">{{ item.received_at|date:"Y-m-d H:i T" }}</time>{% else %}—{% endif %}</td>
           </tr>
         {% endfor %}

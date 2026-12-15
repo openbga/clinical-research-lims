@@ -1,5 +1,5 @@
 {% extends "layouts/portal.html" %}
-{% load i18n ui %}
+{% load i18n specimen_ui ui %}
 {% block breadcrumbs %}{% breadcrumbs section=_("Study visits") section_url=list_url %}{% endblock %}
 {% block page_meta %}{% page_meta %}
   <li>{% include "portalresearch/_visit_status.html" with visit=visit only %}</li>
@@ -40,14 +40,14 @@
   {% panel title=_("Containers") count=specimens|length table=True class="mb-3" %}
     {% list_results items=specimens empty_title=_("No containers on file") empty_body=_("Ask the laboratory to check the manifest.") %}
       <div class="vr-table-wrap"><table class="table vr-table">
-        <thead><tr><th scope="col">{% translate "Barcode or line" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Received" context "specimen receipt time" %}</th></tr></thead>
+        <thead><tr><th scope="col">{% translate "Barcode or line" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Test codes" %}</th><th scope="col">{% translate "Received" context "specimen receipt time" %}</th></tr></thead>
         <tbody>
           {% for item in specimens %}
           <tr>
             <th scope="row"><span class="vr-id vr-id-wrap">{{ item.display_identifier }}</span></th>
             <td>{% status label=item.get_status_display tone=item.tone plain=True %}</td>
             <td><span class="text-wrap vr-break-anywhere">{{ item.specimen_type }}</span></td>
-            <td>{% if item.requirement %}<span class="vr-id vr-id-wrap">{{ item.requirement.test_code }}</span>{% else %}{% translate "Unexpected" %}{% endif %}</td>
+            <td>{% if item.requirement_id %}<span class="vr-id vr-id-wrap">{{ item.requirement|container_codes }}</span>{% else %}{% translate "Unexpected" %}{% endif %}</td>
             <td class="vr-nowrap">{% if item.received_at %}<time datetime="{{ item.received_at|date:'c' }}">{{ item.received_at|date:"Y-m-d H:i T" }}</time>{% else %}—{% endif %}</td>
           </tr>
           {% endfor %}
@@ -108,20 +108,18 @@
     {% endlist_results %}
   {% endpanel %}
   {% elif visit.portal_status == "awaiting" %}
-  {% with requirements=visit.requirements %}
   {% panel title=_("Expected containers") count=requirements|length table=True %}
     {% list_results items=requirements empty_title=_("No requirements") empty_body=_("Contact the laboratory to confirm this visit's schedule.") %}
       <div class="vr-table-wrap"><table class="table vr-table">
-        <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Specimen type" %}</th></tr></thead>
+        <thead><tr><th scope="col">{% translate "Test codes" %}</th><th scope="col">{% translate "Specimen type" %}</th></tr></thead>
         <tbody>
           {% for requirement in requirements %}
-          <tr><th scope="row"><span class="vr-id vr-id-wrap">{{ requirement.test_code }}</span></th><td><span class="text-wrap vr-break-anywhere">{{ requirement.specimen_type }}</span></td></tr>
+          <tr><th scope="row"><span class="vr-id vr-id-wrap">{{ requirement|container_codes }}</span></th><td><span class="text-wrap vr-break-anywhere">{{ requirement.specimen_type }}</span></td></tr>
           {% endfor %}
         </tbody>
       </table></div>
     {% endlist_results %}
   {% endpanel %}
-  {% endwith %}
   {% endif %}
 {% endrecord_layout %}
 {% endblock %}

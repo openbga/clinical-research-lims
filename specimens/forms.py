@@ -9,6 +9,7 @@ from studies.forms import StudyScopeFilter
 
 from .models import ASSIGNMENT_REASONS, Discrepancy, Specimen, validate_barcode
 from .selectors import receiving_team
+from .templatetags.specimen_ui import container_codes
 
 CODES_ONLY = _("Use codes only. Leave out names and other personal details.")
 DATETIME = forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M")
@@ -89,11 +90,14 @@ class DispatchForm(SpecimenForm):
 
     def __init__(self, data=None, *, visit):
         super().__init__(data)
-        self.requirements = list(visit.requirements())
+        self.requirements = list(visit.requirements().prefetch_related("additional_tests"))
         for requirement in self.requirements:
             self.fields[f"barcode_{requirement.pk}"] = forms.CharField(
                 label=_("%(specimen_type)s · %(test_code)s barcode")
-                % {"specimen_type": requirement.specimen_type, "test_code": requirement.test_code},
+                % {
+                    "specimen_type": requirement.specimen_type,
+                    "test_code": container_codes(requirement),
+                },
                 max_length=80,
                 validators=[validate_barcode],
                 widget=forms.TextInput(attrs={"autocomplete": "off", "class": "form-control"}),
@@ -106,7 +110,10 @@ class DispatchForm(SpecimenForm):
         data = super().clean()
         names = {f"barcode_{req.pk}": req.pk for req in self.requirements}
         posted = {name for name in self.data if name.startswith("barcode_")}
-        if not names or posted != names.keys():
+        repeated = hasattr(self.data, "getlist") and any(
+            len(self.data.getlist(name)) != 1 for name in posted
+        )
+        if not names or posted != names.keys() or repeated:
             raise forms.ValidationError(_("Reload the visit and review its specimen requirements."))
         if self.errors:
             return data

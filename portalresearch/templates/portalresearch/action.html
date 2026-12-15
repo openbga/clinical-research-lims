@@ -1,5 +1,5 @@
 {% extends "layouts/portal.html" %}
-{% load i18n ui %}
+{% load i18n specimen_ui ui %}
 {% block breadcrumbs %}{% url "research-portal" as list_url %}{% breadcrumbs section=_("Study visits") section_url=list_url record=visit.label record_url=visit_url %}{% endblock %}
 {% block content %}
 {% panel title=visit.label class="mb-3" %}
@@ -10,7 +10,7 @@
     {% fact label=_("Scheduled") %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
     {% if not query or query.kind == "window" %}{% include "portalresearch/_timing.html" with visit=visit only %}{% endif %}
     {% if query %}
-      {% fact label=_("Container") %}{{ query.specimen.display_identifier }} · {{ query.specimen.specimen_type }}{% if query.specimen.requirement %} · {{ query.specimen.requirement.test_code }}{% endif %}{% endfact %}
+      {% fact label=_("Container") %}{{ query.specimen.display_identifier }} · {{ query.specimen.specimen_type }}{% if query.specimen.requirement_id %} · {{ query.specimen.requirement|container_codes }}{% endif %}{% endfact %}
       {% fact label=_("Query") value=query.get_kind_display %}
       {% fact label=_("Question") value=query.display_question wide=True %}
     {% endif %}

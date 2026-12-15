@@ -1,22 +1,27 @@
 """An investigator site sees scheduled work and replies, never laboratory-only details."""
 
+import re
 from datetime import datetime, time, timedelta
 
 import pytest
 from django.conf import settings
 from django.contrib.auth.models import Group
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.html import strip_tags
 
 from accounts.models import User
 from clients.models import Client, ClientContact, ClientSite, PortalAccess
 from core.models import AccessCapacity, AccessRecord, AuditEvent
-from results.tests.factories import release_result
+from results.models import Disposition, Quality, RequestDisposition, Result
+from results.tests.factories import make_grouped_visit, release_result
 from specimens import services
 from specimens.models import Discrepancy, Shipment, Specimen
 from studies.models import StudyMember, Visit
 from studies.scheduling import change_visit_status
-from studies.tests.closeout_helpers import lock
+from studies.tests.closeout_helpers import lock, reopen, sheet
 from studies.tests.factories import make_visit
 
 pytestmark = pytest.mark.django_db
@@ -133,6 +138,112 @@ def test_dispatch_and_query_reply_preserve_the_original_declaration(client, acco
     assert "Collection time" in manifest and "Unknown" in manifest
     assert "MAN-281" in manifest and "BOX-001" in manifest and "Not sent" in manifest
     assert issue.question not in manifest and "Container &lt;A" not in manifest
+
+
+def test_grouped_codes_follow_the_container_without_result_details(client, account, visit, staff):
+    grouped = make_grouped_visit(staff, site=visit.participant.site)
+    codes = "MX1, MX2, MX3"
+    form_url = visit_url(grouped, "dispatch")
+    record_url = visit_url(grouped)
+    original_url = visit_url(grouped, "manifest")
+    record = client.get(record_url)
+    assert len(record.context["requirements"]) == 2
+    assert codes in record.content.decode()
+    form = client.get(form_url, headers={"X-VR-Form": "1"})
+    assert form.content.count(b'name="barcode_') == 2
+    assert f"Matrix A · {codes} barcode" in form.content.decode()
+    assert b"data-vr-keep" not in form.content
+    data = payload(grouped, first="GROUPED-01", second="")
+    assert client.post(form_url, {**data, "confirm_omissions": "on"}).url == record_url
+    item = grouped.specimens.get(barcode="GROUPED-01")
+    assert item.test_requests.count() == 3 and grouped.specimens.count() == 2
+    missing = services.mark_missing(
+        actor=staff, specimen_id=item.pk, expected_revision=item.revision, reason="Internal finding"
+    )
+    answer = reverse("portal-answer", args=[missing.pk])
+    assert codes in client.get(answer).content.decode()
+    assert client.post(answer, {"answer": "Separate dispatch"}).url == record_url
+    item.refresh_from_db()
+    services.receive(
+        actor=staff,
+        specimen_id=item.pk,
+        expected_revision=item.revision,
+        barcode=item.barcode,
+        received_at=timezone.now(),
+        location="Internal location",
+        decision="accepted",
+        reason="Internal resolution",
+    )
+    # Distinct private evidence on two siblings must never affect the site-facing record.
+    Result.objects.create(
+        specimen=item,
+        test_code="MX3",
+        revision=1,
+        qualitative="Internal observation",
+        entered_by=staff,
+        qc=Quality.HOLD,
+        reason="Internal explanation",
+    )
+    RequestDisposition.objects.create(
+        request=item.test_requests.get(requirement__test_code="MX2"),
+        action=Disposition.CLOSE,
+        sequence=1,
+        actor=staff,
+        reason="Internal decision",
+    )
+    with CaptureQueriesContext(connection) as reads:
+        record, original = client.get(record_url), client.get(original_url)
+    assert all('"results_' not in query["sql"] for query in reads)
+    assert len(record.context["specimens"]) == len(original.context["lines"]) == 2
+    assert b"Separate dispatch" in record.content and b"Separate dispatch" not in original.content
+    for page in (record, original):
+        html = page.content.decode()
+        text = strip_tags(html)
+        assert all(value in text for value in (codes, "MX4", item.barcode, "Not sent"))
+        for private in ("Internal", "QC hold", "Closed without result"):
+            assert private not in html
+        assert not re.search(r"\b(?:007|A-2)\b", text)
+        for attribute in ("href", "action"):
+            assert f'{attribute}="{reverse("result-list")}' not in html
+    account.portal_access.sites.clear()
+    for url in (record_url, original_url, form_url, answer):
+        assert client.get(url).status_code == 404
+
+
+def test_locked_grouped_visit_can_only_dispatch_after_reopening_and_restoration(
+    client, account, visit, staff
+):
+    grouped = make_grouped_visit(staff, site=visit.participant.site)
+    study = grouped.participant.study
+    scope = dict(actor=staff, study_id=study.pk, visit_id=grouped.pk)
+    missed = change_visit_status(
+        **scope,
+        status=Visit.Status.MISSED,
+        expected_revision=grouped.revision,
+        reason="Private schedule review",
+    )
+    action = visit_url(grouped, "dispatch")
+    data = payload(grouped)
+    assert client.post(action, data).url == visit_url(grouped)
+    lock(staff, study)
+    for actor, url in ((staff, reverse("specimen-dispatch", args=[grouped.pk])), (account, action)):
+        client.force_login(actor)
+        response = client.post(url, data)
+        assert b"Study locked" in response.content and b"BOX-001" in response.content
+    assert not grouped.specimens.exists()
+    reopen(staff, study, sheet(staff, study).token)
+    assert client.post(action, data).url == visit_url(grouped)
+    restored = change_visit_status(
+        **scope,
+        status=Visit.Status.SCHEDULED,
+        expected_revision=missed.revision,
+        reason="Private schedule correction",
+    )
+    assert restored.plan_id == grouped.plan_id
+    assert client.post(action, data).url == visit_url(grouped)
+    assert grouped.specimens.count() == 2
+    manifest = client.get(visit_url(grouped, "manifest"))
+    assert b"MX1, MX2, MX3" in manifest.content and b"Private schedule" not in manifest.content
 
 
 @pytest.mark.parametrize("bound", ["foreign", "other_site", "inactive", "ended", "unlinked"])

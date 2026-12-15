@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load i18n specimen_ui ui %}
 {% block content %}
 {% panel title=_("Discrepancies") heading_id="discrepancies-heading" hidden_title=True table=True %}
   {% grid_toolbar label=_("Filter discrepancies") grid="specimens.discrepancies" %}
@@ -17,7 +17,10 @@
         <tbody>
         {% for issue in page_obj %}
           <tr>
-            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' issue.specimen_id %}#issue-{{ issue.pk }}">{{ issue.specimen.display_identifier }}</a></th>
+            <th scope="row">
+              <a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' issue.specimen_id %}#issue-{{ issue.pk }}">{{ issue.specimen.display_identifier }}</a>
+              {% if issue.specimen.requirement_id %}<span class="vr-sub vr-break-anywhere">{{ issue.specimen.requirement|container_codes }}</span>{% endif %}
+            </th>
             <td>{% status label=issue.state_label tone=issue.tone plain=True %}</td>
             <td>{{ issue.get_kind_display }}</td>
             <td class="vr-id">{{ issue.specimen.visit.participant.study.code }}</td>

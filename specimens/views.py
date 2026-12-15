@@ -5,7 +5,7 @@ from functools import partial
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db.models import Case, IntegerField, Q, When
+from django.db.models import Case, F, IntegerField, Q, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -72,7 +72,9 @@ def specimen_list(request):
     require_role(actor, *READ_ROLES)
     return list_response(
         request,
-        queryset=staff_specimens(actor).select_related(*SPECIMEN_RELATED),
+        queryset=staff_specimens(actor)
+        .select_related(*SPECIMEN_RELATED)
+        .prefetch_related("requirement__additional_tests"),
         columns=LIST_FIELDS,
         default_sort="barcode",
         form_class=forms.SpecimenFilter,
@@ -108,7 +110,10 @@ def discrepancy_list(request):
     return list_response(
         request,
         queryset=with_owner_status(staff_discrepancies(actor))
-        .select_related("specimen__visit__participant__study", "assigned_to")
+        .select_related(
+            "specimen__visit__participant__study", "specimen__requirement", "assigned_to"
+        )
+        .prefetch_related("specimen__requirement__additional_tests")
         .annotate(
             display_state=Case(
                 When(resolved_at__isnull=False, then=2),
@@ -154,7 +159,10 @@ def reconcile(request, pk):
         .order_by("requirement_id", "pk")
     )
     planned = {line.requirement_id: line for line in lines if line.requirement_id}
-    required = [(req, planned.get(req.pk)) for req in visit.requirements()]
+    required = [
+        (req, planned.get(req.pk))
+        for req in visit.requirements().prefetch_related("additional_tests")
+    ]
     shipment = getattr(visit, "shipment", None)
     return render(
         request,
@@ -241,6 +249,18 @@ def detail(request, pk):
     )
     active = [issue for issue in issues if not issue.resolved_at]
     has_missing = any(issue.kind == Discrepancy.Kind.MISSING for issue in active)
+    result_requests = []
+    if (
+        specimen.status == Specimen.Status.ACCEPTED
+        and not active
+        and has_role(actor, *RESULT_ROLES)
+    ):
+        # Include every request, even a masked or closed one. Its own page checks access to details.
+        result_requests = list(
+            specimen.test_requests.order_by(
+                F("requirement__container_id").asc(nulls_first=True), "requirement_id"
+            ).values_list("pk", "requirement__test_code")
+        )
     movements = list(specimen.custody_events.select_related("recorded_by"))
     aliquots = list(specimen.aliquots.order_by("pk"))
     toc = [("specimen-record", _("Specimen record"))]
@@ -269,9 +289,7 @@ def detail(request, pk):
             "can_receive": not locked and can_receive(actor),
             "can_arrive": specimen.status == Specimen.Status.DECLARED
             or (specimen.status == Specimen.Status.MISSING and has_missing),
-            "can_view_result": specimen.status == Specimen.Status.ACCEPTED
-            and not active
-            and has_role(actor, *RESULT_ROLES),
+            "result_requests": result_requests,
         },
     )
 
@@ -352,18 +370,24 @@ def action(request, pk):
         else:
             if name.startswith("discrepancy-"):
                 issue = get_object_or_404(
-                    staff_discrepancies(actor).select_related(
+                    staff_discrepancies(actor)
+                    .select_related(
                         "specimen__visit__participant__study",
                         "specimen__visit__participant__site",
                         "specimen__visit__plan",
-                    ),
+                        "specimen__requirement",
+                    )
+                    .prefetch_related("specimen__requirement__additional_tests"),
                     pk=pk,
                 )
                 specimen = issue.specimen
                 target = {"discrepancy_id": pk}
             else:
                 specimen = get_object_or_404(
-                    staff_specimens(actor).select_related(*SPECIMEN_RELATED), pk=pk
+                    staff_specimens(actor)
+                    .select_related(*SPECIMEN_RELATED)
+                    .prefetch_related("requirement__additional_tests"),
+                    pk=pk,
                 )
                 target = {"specimen_id": pk}
             visit = specimen.visit

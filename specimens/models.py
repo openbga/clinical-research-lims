@@ -79,8 +79,9 @@ class Shipment(models.Model):
 
 
 class Specimen(models.Model):
-    """One line per protocol requirement, plus separately identified extras and aliquots.
+    """One line per expected container, plus separately identified extras and aliquots.
 
+    The first scheduled test identifies the whole container throughout custody.
     A missing barcode on a line means the site did not send the expected container. Never
     infer a dispatch from an extra arrival, or count child containers as protocol receipts.
     """

@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load i18n specimen_ui ui %}
 {% block breadcrumbs %}
   {% url 'specimen-list' as list_url %}
   {% breadcrumbs section=_("Specimens") section_url=list_url record=record record_url=cancel_url current=page_title %}
 {% endblock %}
 {% block content %}
-  <p class="vr-break-anywhere"><strong>{{ visit.participant.study.code }}</strong> · {{ visit.participant.site.name }} · {{ visit.participant.code }} · {{ visit.label }}{% if specimen %} · <strong>{{ specimen.display_identifier }}</strong> · {{ specimen.specimen_type }}{% endif %}</p>
+  <p class="vr-break-anywhere"><strong>{{ visit.participant.study.code }}</strong> · {{ visit.participant.site.name }} · {{ visit.participant.code }} · {{ visit.label }}{% if specimen %} · <strong>{{ specimen.display_identifier }}</strong> · {{ specimen.specimen_type }}{% if specimen.requirement_id %} · {{ specimen.requirement|container_codes }}{% endif %}{% endif %}</p>
   {% if request.resolver_match.url_name == "specimen-dispatch" %}
     <p>{% blocktranslate with start=visit.window_from|date:"Y-m-d" end=visit.window_to|date:"Y-m-d" %}Visit window in laboratory local time, {{ start }} through {{ end }}.{% endblocktranslate %}</p>
   {% endif %}

@@ -212,7 +212,7 @@ def dispatch(
     confirm_omissions=False,
     collected_at=None,
 ):
-    """Declare each requirement exactly once. Blank means the site explicitly sent nothing."""
+    """Declare each expected container once. A blank barcode records an explicit omission."""
     actor = hold_actor(actor)
     visit = _visit(actor, visit_id, *RECEIVE_ROLES, allow_portal=True)
     if Shipment.objects.filter(visit=visit).exists():

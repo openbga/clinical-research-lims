@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n ui tz %}
+{% load i18n specimen_ui ui tz %}
 {% block breadcrumbs %}
   {% url 'visit-list' as visits_url %}{% url 'visit-detail' visit.pk as visit_url %}
   {% breadcrumbs section=_("Visits") section_url=visits_url record=visit.label record_url=visit_url current=page_title %}
@@ -70,14 +70,15 @@
     {% panel title=_("Expected containers") count=required|length table=True class="mb-3" %}
       <div class="vr-table-wrap"><table class="table table-hover vr-table">
         <thead><tr>
-          <th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Type" %}</th><th scope="col">{% translate "Test" %}</th>
+          <th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Type" %}</th><th scope="col">{% translate "Tests" %}</th>
           <th scope="col">{% translate "Declared" %}</th><th scope="col">{% translate "Received" context "specimen receipt time" %}</th><th scope="col">{% translate "Status" %}</th>
         </tr></thead>
         <tbody>
           {% for req, line in required %}
             <tr>
-              <th scope="row">{% if line %}<a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' line.pk %}">{{ line.display_identifier }}</a>{% else %}{{ req.test_code }}{% endif %}</th>
-              <td>{{ req.specimen_type }}</td><td>{{ req.test_code }}</td>
+              <th scope="row">{% if line %}<a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' line.pk %}">{{ line.display_identifier }}</a>{% else %}<span class="vr-id vr-id-wrap">{{ req.test_code }}</span>{% endif %}</th>
+              <td><span class="text-wrap vr-break-anywhere">{{ req.specimen_type }}</span></td>
+              <td><span class="vr-id vr-id-wrap">{{ req|container_codes }}</span></td>
               <td>{% if visit.status != "scheduled" %}—{% elif not shipment %}{% translate "Pending" %}{% elif line.barcode %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</td>
               <td>{% if line.received_at %}<time datetime="{{ line.received_at|date:'c' }}">{{ line.received_at|date:"Y-m-d H:i T" }}</time>{% else %}—{% endif %}</td>
               <td>{% if line %}{% status label=line.get_status_display tone=line.tone plain=True %}{% elif visit.status != "scheduled" %}{{ visit.get_status_display }}{% else %}{% translate "Expected" context "planned specimen status" %}{% endif %}</td>

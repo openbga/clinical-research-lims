@@ -107,8 +107,11 @@ def visit_detail(request, pk):
                 portal_specimens(user)
                 .filter(visit=visit)
                 .select_related("requirement")
+                .prefetch_related("requirement__additional_tests")
                 .order_by("requirement_id", "pk")
             )
+        elif visit.status == Visit.Status.SCHEDULED:
+            context["requirements"] = visit.requirements().prefetch_related("additional_tests")
         access.note(request, AccessKind.RECORD, target=visit)
         return render(request, "portalresearch/visit.html", context)
 
@@ -125,6 +128,7 @@ def manifest(request, pk):
             portal_specimens(user)
             .filter(visit=visit, requirement__isnull=False)
             .select_related("requirement")
+            .prefetch_related("requirement__additional_tests")
             .order_by("requirement_id")
         )
         access.note(request, AccessKind.RECORD, target=visit.shipment)
@@ -190,7 +194,9 @@ def answer(request, pk):
     with one_reading():
         user = reading_account(request)
         query = get_object_or_404(
-            portal_discrepancies(user).select_related("specimen__requirement"),
+            portal_discrepancies(user)
+            .select_related("specimen__requirement")
+            .prefetch_related("specimen__requirement__additional_tests"),
             pk=pk,
         )
         visit = get_object_or_404(visits_for(user), pk=query.specimen.visit_id)

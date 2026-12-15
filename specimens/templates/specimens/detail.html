@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load i18n specimen_ui ui %}
 {% block breadcrumbs %}{% breadcrumbs section=_("Specimens") section_url=list_url current=specimen.display_identifier %}{% endblock %}
 {% block page_meta %}
   {% page_meta %}
@@ -24,7 +24,7 @@
   {% endif %}
   {% if can_receive and can_arrive %}
     <a class="btn btn-primary" href="{% url 'specimen-receive' specimen.pk %}">{% translate "Record receipt" %}</a>
-  {% elif can_view_result %}
+  {% elif result_requests|length == 1 %}
     <a class="btn btn-primary" href="{% url 'result-detail' specimen.pk %}">{% translate "Laboratory result" %}</a>
   {% endif %}
 {% endblock %}
@@ -46,7 +46,17 @@
       {% panel title=_("Specimen record") heading_id="specimen-record" %}
         <dl class="vr-facts">
           {% fact label=_("Barcode") value=specimen.barcode empty=_("Not declared") %}
-          {% fact label=_("Test") value=specimen.requirement.test_code empty=_("No scheduled test") %}
+          {% if result_requests|length > 1 %}
+            {% fact label=_("Laboratory results") wide=True %}
+              <ul class="vr-link-list list-unstyled">
+                {% for request_id, code in result_requests %}
+                  <li><a href="{% url 'result-request-detail' request_id %}"><span class="visually-hidden">{% translate "Laboratory result" %} · </span>{{ specimen.barcode }} · {{ code }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endfact %}
+          {% else %}
+            {% fact label=_("Tests") value=specimen.requirement|container_codes empty=_("No scheduled test") %}
+          {% endif %}
           {% fact label=_("Site") value=visit.participant.site.name %}
           {% fact label=_("Protocol version") value=visit.plan.protocol.label %}
           {% fact label=_("Visit") %}<a href="{% url 'visit-detail' visit.pk %}">{{ visit.label }}</a>{% endfact %}
