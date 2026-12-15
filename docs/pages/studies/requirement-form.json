@@ -5,14 +5,15 @@
     "requirement-edit"
   ],
   "title": "Add or edit requirement",
-  "purpose": "Specify one expected container and the test and reporting unit associated with it.",
-  "summary": "A requirement defines what the laboratory should expect at a particular visit and time point. Each test code may appear there once.",
+  "purpose": "Specify an expected container, its test and the format of its result.",
+  "summary": "Set the specimen type, test and result format for one visit and time point. Each test code can appear here once.",
   "tasks": [
     {
       "title": "Add an expected container",
       "steps": [
         "Check the study, version and visit named in the form.",
-        "Enter [[Specimen type]], [[Test code]] and [[Unit]].",
+        "Enter [[Specimen type]] and [[Test code]], then choose [[Result format]].",
+        "For Numeric, enter [[Unit]]. For Coded, enter [[Allowed codes]] in order, one per line. For Qualitative, leave both fields empty.",
         "Select [[Add requirement]] and review the new row on the protocol."
       ]
     },
@@ -27,7 +28,8 @@
   "good_to_know": [
     "The number of requirement rows determines the expected container count.",
     "A test code can recur at other visits. Sponsor mappings apply across versions. Use distinct local codes if the sponsor requires different codes.",
-    "A change to a draft leaves previously scheduled visits and receipts intact."
+    "A change to a draft leaves previously scheduled visits and receipts intact.",
+    "Agree on code meanings with the sponsor. A sponsor file carries the exact result code, including leading zeros."
   ],
   "sections": [
     {
@@ -46,8 +48,16 @@
           "description": "Start with a letter or digit. Use up to 40 letters, digits, periods, hyphens, slashes or underscores. Case alone does not make a code distinct."
         },
         {
+          "label": "Result format",
+          "description": "Required. Numeric is the default for a measurement. Qualitative accepts a short, single-line observation. Coded restricts the result to one value from this requirement’s list. Keep identifying details and treatment assignments out of all three formats."
+        },
+        {
           "label": "Unit",
-          "description": "Required reporting unit, up to 30 characters. This is the source unit for the recorded result."
+          "description": "Required for Numeric only, up to 30 characters. The laboratory reports the result in this unit. Leave this field empty for Qualitative and Coded."
+        },
+        {
+          "label": "Allowed codes",
+          "description": "Required for Coded only. Enter 1 to 100 codes, one per line, in the order analysts should see them. Use the same character rules as for Test code. Spaces, empty lines and duplicates, including differences in case alone, are invalid. For example, 007 and A-2 are distinct choices. Result entry and import require an exact match. Leave this field empty for Numeric and Qualitative."
         },
         {
           "label": "Transfer text",
@@ -67,7 +77,8 @@
       "title": "Access and saving",
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "Each scheduled visit keeps its own published format and code list. The sponsor file retains the local result code. Agree on any conversion to descriptive terms separately from the sponsor’s test code mapping."
       ]
     }
   ],
@@ -80,6 +91,10 @@
     "studies/forms.py",
     "studies/protocols.py",
     "studies/validators.py",
-    "studies/tests/test_protocols.py"
+    "studies/tests/test_protocols.py",
+    "results/services.py",
+    "transfers/selectors.py",
+    "transfers/tests/test_result_formats.py",
+    "studies/tests/test_result_formats.py"
   ]
 }

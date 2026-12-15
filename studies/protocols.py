@@ -7,7 +7,7 @@ from django.utils import timezone
 from accounts.acting import hold_actor
 from core.audit import record_event, snapshot
 
-from .models import Protocol, Requirement, VisitPlan
+from .models import Protocol, Requirement, ResultFormat, VisitPlan
 from .permissions import MANAGERS, lock_study
 from .services import require_reason, require_revision
 
@@ -169,7 +169,9 @@ def save_requirement(
     plan_id,
     specimen_type,
     test_code,
-    unit,
+    unit="",
+    result_format=ResultFormat.NUMERIC,
+    allowed_codes=(),
     requirement_id=None,
     reason="",
 ):
@@ -177,6 +179,14 @@ def save_requirement(
     plan = _plan(draft, plan_id)
     item = _item(plan, requirement_id) if requirement_id is not None else Requirement(plan=plan)
     before = snapshot(item) if item.pk else {}
+    if not isinstance(unit, str):
+        raise ValidationError({"unit": "Enter a reporting unit or leave the field blank."})
+    if not isinstance(allowed_codes, (list, tuple)) or not all(
+        isinstance(code, str) for code in allowed_codes
+    ):
+        raise ValidationError({"allowed_codes": "Enter a list of text codes."})
+    item.result_format = result_format
+    item.allowed_codes = list(allowed_codes)
     item.specimen_type, item.test_code, item.unit = (
         specimen_type.strip(),
         test_code.strip(),
@@ -215,6 +225,7 @@ def publish_protocol(*, actor, study_id, protocol_id, expected_revision, reason)
         plan.clean_fields(exclude=["protocol"])
         for item in plan.requirements.all():
             item.clean_fields(exclude=["plan"])
+            item.clean()
     reason = require_reason(reason)
     before = snapshot(draft)
     draft.published_by = actor

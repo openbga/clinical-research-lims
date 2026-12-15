@@ -31,8 +31,9 @@
       <dl class="vr-facts">
         {% fact label="Specimen" %}<a href="{% url 'specimen-detail' specimen.pk %}">{{ specimen.barcode }}</a> · {{ specimen.specimen_type }}{% endfact %}
         {% fact label="Test" value=specimen.requirement.test_code %}
+        {% fact label="Result format" value=specimen.requirement.get_result_format_display %}
         {% if latest %}
-          {% fact label="Result value" %}<strong>{{ latest.value }} {{ latest.unit }}</strong>{% endfact %}
+          {% fact label="Result value" wide=True %}<strong class="vr-verbatim">{{ latest.display_value }}</strong>{% endfact %}
           {% fact label="Quality control" value=latest.get_qc_display %}
           {% fact label="Entered by" %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
           {% fact label="Entered" %}<time datetime="{{ latest.entered_at|date:'c' }}">{{ latest.entered_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
@@ -42,7 +43,7 @@
             {% fact label="Reviewed" %}<time datetime="{{ latest.review.reviewed_at|date:'c' }}">{{ latest.review.reviewed_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
           {% endif %}
         {% else %}
-          {% fact label="Unit" value=specimen.requirement.unit %}
+          {% if specimen.requirement.unit %}{% fact label="Unit" value=specimen.requirement.unit %}{% endif %}
           {% fact label="Received" %}<time datetime="{{ specimen.received_at|date:'c' }}">{{ specimen.received_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
         {% endif %}
       </dl>
@@ -58,9 +59,9 @@
       </dl>
     {% endpanel %}
   {% endfill %}
-  {% history_panel events=revisions empty_title="No entries yet" %}
+  {% history_panel events=revisions class="vr-break-anywhere" empty_title="No entries yet" %}
     {% for entry in revisions %}
-      {% history_item title=entry.history_title at=entry.entered_at actor=entry.entered_by by="Entered by" reason=entry.reason %}
+      {% history_item title=entry.history_title|result_history_title at=entry.entered_at actor=entry.entered_by by="Entered by" reason=entry.reason %}
       {% if entry.review %}
         {% if entry.review.decision == "release" %}
           {% history_item title="Released for transfer" at=entry.review.reviewed_at actor=entry.review.reviewer by="Reviewed by" reason=entry.review.reason %}

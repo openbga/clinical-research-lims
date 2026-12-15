@@ -48,7 +48,7 @@
         },
         {
           "label": "Expected containers",
-          "description": "One row per planned container, with test code, specimen type and reporting unit. These rows are fixed by the source protocol."
+          "description": "One row per planned container, with test code, specimen type and result format. Numeric results show their unit. Qualitative results use short text. For Coded, open the protocol version to check the allowed list. The visit keeps its original schedule after an amendment."
         },
         {
           "label": "Reconcile specimens",
@@ -85,6 +85,8 @@
     "studies/tests/test_visit_status.py",
     "specimens/models.py",
     "studies/selectors.py",
-    "studies/tests/test_progress.py"
+    "studies/tests/test_progress.py",
+    "studies/templates/studies/protocol_detail.html",
+    "studies/tests/test_result_formats.py"
   ]
 }

@@ -7,13 +7,15 @@
     <legend>{{ specimen.barcode }} · {{ specimen.requirement.test_code }}</legend>
     <dl class="vr-facts">
       {% fact label="Study" value=specimen.visit.participant.study.code %}
+      {% fact label="Protocol version" value=specimen.visit.plan.protocol.label %}
       {% fact label="Visit" value=specimen.visit.label %}
       {% fact label="Specimen type" value=specimen.specimen_type %}
+      {% fact label="Result format" value=specimen.requirement.get_result_format_display %}
       {% if latest %}
         {% fact label="Revision" value=latest.revision %}
-        {% fact label="Recorded value" %}<strong>{{ latest.value }} {{ latest.unit }}</strong>{% endfact %}
+        {% fact label="Recorded value" wide=True %}<strong class="vr-verbatim">{{ latest.display_value }}</strong>{% endfact %}
         {% if review and prior_release %}
-          {% fact label="Previous release" %}{{ prior_release.value }} {{ prior_release.unit }} (revision {{ prior_release.revision }}){% endfact %}
+          {% fact label="Previous release" class="vr-verbatim" wide=True %}{{ prior_release.display_value }} (revision {{ prior_release.revision }}){% endfact %}
         {% endif %}
         {% fact label="QC" value=latest.get_qc_display %}
         {% fact label="Entered by" %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}

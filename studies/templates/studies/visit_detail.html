@@ -35,9 +35,9 @@
   {% panel title="Expected containers" count=requirements|length table=True class="mb-3" %}
     {% list_results items=requirements empty_title="No expected containers" empty_body="Check the schedule with the study manager." %}
     <div class="vr-table-wrap"><table class="table vr-table">
-      <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th><th scope="col">Unit</th></tr></thead>
+      <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th><th scope="col">Result format</th></tr></thead>
       <tbody>{% for requirement in requirements %}
-        <tr><th scope="row">{{ requirement.test_code }}</th><td>{{ requirement.specimen_type }}</td><td>{{ requirement.unit }}</td></tr>
+        <tr><th scope="row">{{ requirement.test_code }}</th><td>{{ requirement.specimen_type }}</td><td>{{ requirement.get_result_format_display }}{% if requirement.unit %} · {{ requirement.unit }}{% endif %}</td></tr>
       {% endfor %}</tbody>
     </table></div>
     {% endlist_results %}

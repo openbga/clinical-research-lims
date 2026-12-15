@@ -45,7 +45,7 @@
         },
         {
           "label": "Start amendment",
-          "description": "Copies all visits and expected requirements from the current version into a draft. No participants or visits are moved. Publish the new version separately when ready."
+          "description": "Copies all planned visits and requirements, including each test’s result format, unit or ordered code list. Existing visits keep the original requirements. Publish the new version separately when ready."
         }
       ]
     },
@@ -66,6 +66,7 @@
     "studies/forms.py",
     "studies/protocols.py",
     "studies/validators.py",
-    "studies/tests/test_protocols.py"
+    "studies/tests/test_protocols.py",
+    "studies/tests/test_result_formats.py"
   ]
 }

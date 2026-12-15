@@ -4,8 +4,12 @@ from django.conf import settings
 from django.db import models
 from django.db.models import Q
 
+from studies.models import validate_code
+from studies.validators import validate_export_text
+
 MAX_DECIMALS = 12
 MAX_DIGITS = 24
+MAX_QUALITATIVE = 100
 
 
 class Quality(models.TextChoices):
@@ -26,8 +30,24 @@ class Result(models.Model):
     )
     revision = models.PositiveIntegerField()
     test_code = models.CharField(max_length=100)
-    number = models.DecimalField(max_digits=MAX_DIGITS, decimal_places=MAX_DECIMALS)
-    decimal_places = models.PositiveSmallIntegerField()
+    number = models.DecimalField(
+        max_digits=MAX_DIGITS, decimal_places=MAX_DECIMALS, null=True, blank=True
+    )
+    decimal_places = models.PositiveSmallIntegerField(null=True, blank=True)
+    qualitative = models.CharField(
+        max_length=MAX_QUALITATIVE,
+        blank=True,
+        default="",
+        db_default="",
+        validators=[validate_export_text],
+    )
+    code = models.CharField(
+        max_length=40,
+        blank=True,
+        default="",
+        db_default="",
+        validators=[validate_code, validate_export_text],
+    )
     unit = models.CharField(max_length=100, blank=True)
     qc = models.CharField(max_length=4, choices=Quality.choices)
     reason = models.CharField(max_length=500, blank=True)
@@ -42,6 +62,15 @@ class Result(models.Model):
             models.CheckConstraint(
                 condition=Q(decimal_places__lte=MAX_DECIMALS), name="result_places_in_range"
             ),
+            models.CheckConstraint(
+                condition=(
+                    Q(number__isnull=False, decimal_places__isnull=False, qualitative="", code="")
+                    & ~Q(unit="")
+                    | Q(number__isnull=True, decimal_places__isnull=True, unit="")
+                    & (Q(code="") & ~Q(qualitative="") | Q(qualitative="") & ~Q(code=""))
+                ),
+                name="result_one_observation",
+            ),
             models.CheckConstraint(condition=Q(qc__in=Quality.values), name="result_valid_quality"),
             models.CheckConstraint(
                 condition=Q(qc=Quality.PASS, revision=1) | ~Q(reason=""),
@@ -51,12 +80,18 @@ class Result(models.Model):
 
     @property
     def value(self):
+        if self.number is None:
+            return self.qualitative or self.code
         return f"{self.number:.{self.decimal_places}f}"
+
+    @property
+    def display_value(self):
+        return f"{self.value} {self.unit}" if self.unit else self.value
 
     @property
     def history_title(self):
         qc = self.get_qc_display().lower()
-        return f"Revision {self.revision} · {self.value} {self.unit} · QC {qc}"
+        return f"Revision {self.revision} · {self.display_value} · QC {qc}"
 
     @property
     def released_at(self):

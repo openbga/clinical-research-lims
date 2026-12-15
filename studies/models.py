@@ -8,6 +8,8 @@ specimen requirements in place.
 from datetime import timedelta
 
 from django.conf import settings
+from django.contrib.postgres.fields import ArrayField
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models import F, Q
@@ -174,13 +176,33 @@ class VisitPlan(models.Model):
         return reference_on + timedelta(days=self.day - 1 if self.day > 0 else self.day)
 
 
+class ResultFormat(models.TextChoices):
+    NUMERIC = "numeric", "Numeric"
+    QUALITATIVE = "qualitative", "Qualitative"
+    CODED = "coded", "Coded"
+
+
 class Requirement(models.Model):
     """Each row represents one expected container with one test code, not a received item."""
 
     plan = models.ForeignKey(VisitPlan, on_delete=models.PROTECT, related_name="requirements")
     specimen_type = models.CharField(max_length=80, validators=[validate_export_text])
     test_code = models.CharField(max_length=40, validators=[validate_code])
-    unit = models.CharField(max_length=30, validators=[validate_export_text])
+    result_format = models.CharField(
+        max_length=11,
+        choices=ResultFormat,
+        default=ResultFormat.NUMERIC,
+        db_default=ResultFormat.NUMERIC,
+    )
+    unit = models.CharField(max_length=30, blank=True, validators=[validate_export_text])
+    allowed_codes = ArrayField(
+        models.CharField(max_length=40, validators=[validate_code, validate_export_text]),
+        size=100,
+        blank=True,
+        default=list,
+        db_default=[],
+        error_messages={"item_invalid": "Check the code on line %(nth)s."},
+    )
 
     class Meta:
         ordering = ["pk"]
@@ -191,7 +213,38 @@ class Requirement(models.Model):
                 name="study_plan_test",
                 violation_error_message="This visit already expects that test code.",
             ),
+            models.CheckConstraint(
+                condition=(
+                    Q(result_format=ResultFormat.NUMERIC, allowed_codes__len=0) & ~Q(unit="")
+                    | Q(result_format=ResultFormat.QUALITATIVE, unit="", allowed_codes__len=0)
+                    | Q(
+                        result_format=ResultFormat.CODED,
+                        unit="",
+                        allowed_codes__len__range=(1, 100),
+                    )
+                ),
+                name="study_requirement_result_format",
+            ),
         ]
+
+    def clean(self):
+        errors = {}
+        if self.result_format == ResultFormat.NUMERIC:
+            if not self.unit or not self.unit.strip():
+                errors["unit"] = "Enter the unit for a numeric result."
+        elif self.unit:
+            errors["unit"] = "Leave the unit blank for a qualitative or coded result."
+        if self.result_format == ResultFormat.CODED:
+            if not self.allowed_codes:
+                errors["allowed_codes"] = "Enter at least one allowed code."
+            elif len({code.casefold() for code in self.allowed_codes}) != len(self.allowed_codes):
+                errors["allowed_codes"] = (
+                    "Use distinct codes. Letter case alone cannot distinguish them."
+                )
+        elif self.allowed_codes:
+            errors["allowed_codes"] = "Leave the code list blank unless the result is coded."
+        if errors:
+            raise ValidationError(errors)
 
     def __str__(self):
         return f"{self.specimen_type} · {self.test_code}"

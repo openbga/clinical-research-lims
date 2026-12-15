@@ -2,14 +2,14 @@
   "id": "results-import",
   "routes": ["result-import"],
   "title": "Import results",
-  "purpose": "Record the first numeric result for each specimen in a single study from a CSV file.",
+  "purpose": "Record the first result for each specimen in a single study from a CSV file.",
   "summary": "Choose an assigned study and preview a CSV file of up to 100 new results. Confirm only after checking every row. Any error stops the whole import. Passed results still need independent review.",
   "tasks": [
     {
       "title": "Prepare a file",
       "steps": [
         "Select [[Download CSV template]] and keep the header in its original order.",
-        "Add one row per specimen awaiting entry. Copy the barcode, test code and unit exactly.",
+        "Add one row per specimen awaiting entry. Copy the barcode and test code exactly. Include the unit only for numbers.",
         "Enter the value and set qc to pass or hold. Give a reason for every hold.",
         "Save a UTF-8 CSV file. Keep identifying details out of every column."
       ]
@@ -19,7 +19,7 @@
       "steps": [
         "Choose [[Study]] and select or drop the [[CSV file]].",
         "Select [[Preview results]]. Compare the study, result count and number on hold with your source.",
-        "Check each value, unit, quality control decision and reason. Select [[Confirm import]] within 15 minutes."
+        "Check each format, value, any unit, quality control decision and reason. Select [[Confirm import]] within 15 minutes."
       ]
     },
     {
@@ -34,20 +34,23 @@
   "good_to_know": [
     "Assigned analysts and laboratory supervisors can import results. Administrators can do this in every study.",
     "Cancel the preview to choose a different file. The application keeps no draft or uploaded file.",
-    "Only first entries qualify. A hold keeps the observation out of review until a new revision passes quality control."
+    "You can mix numeric, qualitative and coded first entries in one file. A hold keeps the observation out of review until a new revision passes quality control."
   ],
   "sections": [
     {
       "title": "File requirements",
       "paragraphs": [
         "Use one .csv file of at most 128 KiB with 1 to 100 results. Separate fields with commas. Quote a field that contains a comma and double any quote marks inside it. Keep each result on one line with all six fields, even if the reason is empty.",
-        "A synthetic example row is AUR-007-A,MX1,AU,5.060,pass, with a final comma for the empty reason."
+        "A numeric example is EX-123,MX1,AU,5.060,pass, with a final comma for the empty reason. A coded example is EX-456,MX1,,007,pass, with an empty unit. Keep identifying details and treatment assignments out of every field."
       ],
       "items": [
         {"label": "barcode", "description": "A unique specimen awaiting entry in the chosen study. The specimen must be received and accepted against a protocol requirement, with no open discrepancy."},
         {"label": "test_code", "description": "Match the test code on this specimen’s protocol requirement, including upper and lower case."},
-        {"label": "unit", "description": "Match the protocol unit exactly. The application performs no unit conversions."},
-        {"label": "value", "description": "Use a decimal point, with up to 12 digits on either side. Include a leading zero for fractions and a minus sign for negative values. Trailing decimal zeros are kept. Preview shows the number as it will be recorded."},
+        {"label": "unit", "description": "For numeric results, match the protocol unit exactly. For qualitative and coded results, leave this field completely empty. Keep both commas."},
+        {"label": "value", "description": "The specimen’s original requirement sets the format. A result is required. Do not use a placeholder for missing work."},
+        {"label": "Numeric", "description": "Use a decimal point, with up to 12 digits on either side. Include a leading zero for fractions and a minus sign for negative values. Trailing decimal zeros are kept. Preview shows the number as it will be recorded."},
+        {"label": "Qualitative", "description": "Enter 1 to 100 characters on a single line without control characters or a leading =, +, - or @ sign. Blank observations are rejected. Outer spaces are trimmed."},
+        {"label": "Coded", "description": "Match an allowed code exactly, including case and leading zeros. Treat the field as text when working in a spreadsheet."},
         {"label": "qc", "description": "Enter pass for a result ready for review, or hold to block review. Use lowercase."},
         {"label": "reason", "description": "Required for a hold and optional for a passed result. Use up to 500 characters and omit all personal identifiers."}
       ]
@@ -55,11 +58,11 @@
     {
       "title": "Preview and confirmation",
       "paragraphs": [
-        "Preview checks each row without saving results. An unavailable barcode can indicate a different study, a discrepancy or an existing result. Select Cancel on the upload form to return to Results.",
+        "Preview checks each row without saving results. The Test column shows the test code and result format. An unavailable barcode can indicate a different study, a discrepancy or an existing result. Select Cancel on the upload form to return to Results.",
         "Confirm import checks your access and each specimen again. If anything has changed, preview a corrected file. A successful import records the values and quality dispositions together, with your account and the time of entry. Each audit event carries a shared batch reference and the original line number.",
         "Open a barcode in Results to check the saved entry. Another person must release each passed result before it can enter a sponsor transfer."
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/forms.py", "results/csv_entry.py", "results/services.py", "results/permissions.py", "results/templates/results/import.html", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "templates/includes/form_page.html"]
+  "sources": ["results/urls.py", "results/views.py", "results/forms.py", "results/csv_entry.py", "results/services.py", "results/permissions.py", "results/templates/results/import.html", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py"]
 }

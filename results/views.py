@@ -195,7 +195,10 @@ def result_import(request):
                 study = form.cleaned_data["study"]
                 try:
                     rows, token = preview_import(
-                        actor=actor, study_id=study.pk, content=form.cleaned_data["file"]
+                        actor=actor,
+                        study_id=study.pk,
+                        content=form.cleaned_data["file"],
+                        as_results=True,
                     )
                 except ValidationError as exc:
                     form.add_error("file", exc)

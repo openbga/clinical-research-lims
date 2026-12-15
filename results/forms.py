@@ -3,10 +3,10 @@ from django.core.validators import FileExtensionValidator
 
 from core.forms import SearchFilter, StyledForm
 from core.lookups import RemoteSelect
-from studies.models import Study
+from studies.models import ResultFormat, Study
 
 from . import csv_entry
-from .models import Decision, Quality
+from .models import MAX_QUALITATIVE, Decision, Quality
 from .selectors import State
 
 
@@ -38,7 +38,34 @@ class EntryForm(StyledForm, forms.Form):
 
     def __init__(self, *args, specimen, latest, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["value"].widget.attrs["unit"] = specimen.requirement.unit
+        requirement = specimen.requirement
+        if requirement.result_format == ResultFormat.CODED:
+            self.fields["value"] = forms.ChoiceField(
+                label="Result value",
+                widget=forms.Select(attrs={"class": "vr-break-anywhere"}),
+                choices=[
+                    ("", "Choose a code"),
+                    *((code, code) for code in requirement.allowed_codes),
+                ],
+                error_messages={"invalid_choice": "Choose a code from this test’s list."},
+                help_text="Choose the exact code from this protocol version.",
+            )
+        elif requirement.result_format == ResultFormat.QUALITATIVE:
+            # A textarea preserves line breaks in pasted input for server validation.
+            self.fields["value"] = forms.CharField(
+                label="Result value",
+                strip=False,
+                max_length=MAX_QUALITATIVE,
+                widget=forms.Textarea(
+                    attrs={"rows": 2, "autocomplete": "off", "spellcheck": "false"}
+                ),
+                help_text=(
+                    "Use one line of up to 100 characters. Leave out identifying details and "
+                    "treatment assignments. Do not start with =, +, - or @."
+                ),
+            )
+        else:
+            self.fields["value"].widget.attrs["unit"] = requirement.unit
         self.fields["reason"].required = latest is not None
         self.initial["expected_revision"] = latest.revision if latest else 0
 

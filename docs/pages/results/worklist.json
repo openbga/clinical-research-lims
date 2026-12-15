@@ -52,15 +52,15 @@
     {
       "title": "Columns and controls",
       "items": [
-        {"label": "Import results", "description": "Analysts and laboratory supervisors can preview and confirm up to 100 first entries in one assigned study. Administrators can do this for any study. Review remains independent."},
+        {"label": "Import results", "description": "Analysts and laboratory supervisors can preview and confirm up to 100 first entries of any supported format in one assigned study. Administrators can do this for any study. Review remains independent."},
         {"label": "Specimen", "description": "The barcode opens the result page, including the study visit and revision history. The barcode column stays visible."},
         {"label": "Status", "description": "Awaiting entry means no observation yet. QC hold means an analyst must record a new revision before review. Awaiting review needs an independent decision. Returned needs a correction. Released means the current revision passed review."},
         {"label": "Study", "description": "The code of the study the visit belongs to."},
-        {"label": "Test", "description": "The required test code with the specimen type below it. Sorting uses the test code."},
+        {"label": "Test", "description": "The test code and result format appear above the specimen type. Sorting uses the test code. Open the barcode to see recorded values."},
         {"label": "Received", "description": "Laboratory receipt time in the displayed time zone. The oldest receipt comes first by default."},
         {"label": "Table controls", "description": "Select a column heading to sort the whole filtered list, again to reverse it. Columns changes the visible columns and their order. Choose 25, 50 or 100 rows per page. The application remembers the layout, page size and sort for your account."}
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html"]
+  "sources": ["results/urls.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py"]
 }

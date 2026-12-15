@@ -10,7 +10,7 @@ from core.lab_profile_forms import GroupedForm
 from core.lookups import RemoteSelect
 
 from .lookups import eligible_staff, sites_for_setup
-from .models import Participant, Requirement, Study, StudySite, Visit, VisitPlan
+from .models import Participant, Requirement, ResultFormat, Study, StudySite, Visit, VisitPlan
 from .scheduling import remaining_plans
 
 DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
@@ -163,17 +163,44 @@ class PlanForm(DraftForm):
 
 
 class RequirementForm(DraftForm):
+    allowed_codes = forms.CharField(
+        required=False,
+        strip=False,
+        widget=forms.Textarea(attrs={"rows": 4, "spellcheck": "false"}),
+        help_text=(
+            "Coded results only. Enter 1 to 100 codes in display order, one per line. "
+            "Use up to 40 characters per code. Keep leading zeros."
+        ),
+    )
+
     class Meta:
         model = Requirement
-        fields = ["specimen_type", "test_code", "unit"]
+        fields = ["specimen_type", "test_code", "result_format", "unit", "allowed_codes"]
         help_texts = {
             "specimen_type": "The expected container’s specimen type.",
             "test_code": (
                 "Use a unique code for each container at this time point. Sponsor mappings "
                 "apply across versions. Use a new local code if the sponsor code must differ."
             ),
-            "unit": "The reporting unit on the study schedule.",
+            "result_format": "Choose a number, a short observation or a code from a fixed list.",
+            "unit": "Required for numeric results. Leave blank for qualitative or coded results.",
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.initial["allowed_codes"] = "\n".join(self.instance.allowed_codes)
+        # A numeric requirement form opened before the upgrade has no format selector.
+        if (
+            self.is_bound
+            and "result_format" not in self.data
+            and self.instance.result_format == ResultFormat.NUMERIC
+        ):
+            self.data = self.data.copy()
+            self.data["result_format"] = ResultFormat.NUMERIC
+
+    def clean_allowed_codes(self):
+        text = self.cleaned_data["allowed_codes"].replace("\r\n", "\n").removesuffix("\n")
+        return text.split("\n") if text else []
 
 
 class ParticipantForm(StyledForm, forms.ModelForm):

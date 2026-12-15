@@ -18,7 +18,7 @@ from core.models import AccessKind, AuditEvent
 from results.permissions import EXPORT_ROLES
 
 from .forms import StudyFilter, VisitFilter
-from .models import Participant, Protocol, StudySite, Visit
+from .models import Participant, Protocol, ResultFormat, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
 from .scheduling import has_specimen_activity, remaining_plans
 from .selectors import visit_queue
@@ -41,7 +41,13 @@ def study_read(view):
 def _schedule_text(values):
     """Only schedule fields from the audited version belong in its timeline."""
     if "test_code" in values:
-        return f"{values['test_code']} · {values['specimen_type']} · {values['unit']}"
+        result_format = ResultFormat(values.get("result_format", ResultFormat.NUMERIC))
+        details = values["unit"] or ", ".join(values.get("allowed_codes", []))
+        return " · ".join(
+            part
+            for part in (values["test_code"], values["specimen_type"], result_format.label, details)
+            if part
+        )
     if "name" in values:
         point = f" · {values['timepoint']}" if values.get("timepoint") else ""
         return (

@@ -21,12 +21,12 @@
         <tbody>
           {% for row in rows %}
             <tr>
-              <th scope="row">{{ row.barcode }}</th>
+              <th scope="row">{{ row.specimen.barcode }}</th>
               <td>{{ forloop.counter|add:"1" }}</td>
-              <td>{{ row.test_code }}</td>
-              <td><strong>{{ row.value }} {{ row.unit }}</strong></td>
+              <td><span>{{ row.test_code }}<br><span class="vr-muted small">{{ row.specimen.requirement.get_result_format_display }}</span></span></td>
+              <td><strong class="vr-verbatim">{{ row.display_value }}</strong></td>
               <td>{% if row.qc == "hold" %}{% status label="On hold" tone="hold" plain=True %}{% else %}{% status label="Passed" tone="success" plain=True %}{% endif %}</td>
-              <td>{{ row.reason|default:"—" }}</td>
+              <td class="vr-wrap vr-break-anywhere">{{ row.reason|default:"—" }}</td>
             </tr>
           {% endfor %}
         </tbody>
@@ -42,8 +42,9 @@
   {% form_page form=form multipart=True cancel_url=list_url submit_label="Preview results" %}
     <fieldset class="vr-form-section">
       <legend>First results only</legend>
-      <p><a href="{% url 'result-template' %}" download>Download CSV template</a> for specimens awaiting entry. Match the barcode, test code and unit exactly.</p>
-      <p>Enter <code>pass</code> or <code>hold</code> in the <code>qc</code> column. Give a reason for each hold. Leave out identifying details.</p>
+      <p><a href="{% url 'result-template' %}" download>Download CSV template</a> for specimens awaiting entry. Match the barcode and test code exactly.</p>
+      <p>Use the protocol unit for numbers. Leave the unit empty for a short qualitative observation or an exact code, including leading zeros. You can mix formats in one file.</p>
+      <p>Enter <code>pass</code> or <code>hold</code> in the <code>qc</code> column. Give a reason for each hold. Leave out identifying details and treatment assignments.</p>
       {{ form.study.as_field_group }}
       {{ form.file.as_field_group }}
     </fieldset>

@@ -57,3 +57,35 @@ def make_visit(*staff_users, site=None, study=None, code="TRIAL-01", scheduled_o
         study=study, site=site, code=f"P{n:04}", reference_on=date
     )
     return Visit.objects.create(participant=participant, plan=plan, scheduled_on=date)
+
+
+def amend_result_formats(actor, study):
+    """Keep the two test codes but change the formats for newly scheduled visits."""
+    from studies import protocols
+
+    source = study.current_protocol()
+    draft = protocols.amend_protocol(
+        actor=actor,
+        study_id=study.pk,
+        source_id=source.pk,
+        label=f"Version {source.number + 1}",
+        reason="Use the new result formats",
+    )
+    scope = {"actor": actor, "study_id": study.pk, "protocol_id": draft.pk}
+    plan = draft.plans.get()
+    for revision, (test, result_format, codes) in enumerate(
+        [("MX1", "coded", ["007", "A-2", "010"]), ("MX2", "qualitative", [])], 1
+    ):
+        item = plan.requirements.get(test_code=test)
+        protocols.save_requirement(
+            **scope,
+            expected_revision=revision,
+            plan_id=plan.pk,
+            requirement_id=item.pk,
+            specimen_type=item.specimen_type,
+            test_code=test,
+            result_format=result_format,
+            allowed_codes=codes,
+            reason="Use the revised format",
+        )
+    return protocols.publish_protocol(**scope, expected_revision=3, reason="Checked both formats")

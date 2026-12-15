@@ -16,11 +16,20 @@ from accounts.acting import hold_actor
 from accounts.roles import require_role
 from core.audit import record_event
 from specimens.selectors import eligible_specimens
-from studies.models import Visit
+from studies.models import ResultFormat, Visit
 from studies.permissions import lock_study, staff_studies
+from studies.validators import validate_export_text
 
 from . import csv_entry
-from .models import MAX_DECIMALS, MAX_DIGITS, Decision, Quality, Result, ResultReview
+from .models import (
+    MAX_DECIMALS,
+    MAX_DIGITS,
+    MAX_QUALITATIVE,
+    Decision,
+    Quality,
+    Result,
+    ResultReview,
+)
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
 
 # Restrict the syntax before conversion. No floating point or exponent expansion and no
@@ -29,7 +38,22 @@ DECIMAL = re.compile(rf"-?[0-9]{{1,{MAX_DIGITS - MAX_DECIMALS}}}(?:\.[0-9]{{1,{M
 STALE = "This result changed. Open the specimen again and check the latest revision."
 
 
-def _value(value):
+@sensitive_variables()
+def _value(requirement, value):
+    if requirement.result_format == ResultFormat.CODED:
+        if not isinstance(value, str) or value not in requirement.allowed_codes:
+            raise ValidationError({"value": "Use an allowed code exactly as listed for this test."})
+        return {"code": value}
+    if requirement.result_format == ResultFormat.QUALITATIVE:
+        if not isinstance(value, str) or not value.strip() or len(value) > MAX_QUALITATIVE:
+            raise ValidationError({"value": "Enter an observation of 1 to 100 characters."})
+        try:
+            validate_export_text(value)
+        except ValidationError as exc:
+            raise ValidationError({"value": exc}) from exc
+        return {"qualitative": value.strip()}
+    if requirement.result_format != ResultFormat.NUMERIC:
+        raise ValidationError({"value": "Check the result format on the protocol."})
     if not isinstance(value, str) or not DECIMAL.fullmatch(value.strip()):
         raise ValidationError(
             {"value": "Enter a number with up to 12 digits before and 12 after the decimal point."}
@@ -37,7 +61,10 @@ def _value(value):
     text = value.strip()
     number = Decimal(text)
     # PostgreSQL numeric stores a single zero, regardless of sign.
-    return (number if number else abs(number)), len(text.partition(".")[2])
+    return {
+        "number": number if number else abs(number),
+        "decimal_places": len(text.partition(".")[2]),
+    }
 
 
 def _reason(reason, *, required):
@@ -82,33 +109,31 @@ def _lock(actor, specimen_id, roles, expected_revision):
 
 
 @sensitive_variables()
-def _observation(value, qc, reason, previous=None):
+def _observation(specimen, value, qc, reason, previous=None):
     if previous and previous.qc == Quality.PASS and not hasattr(previous, "review"):
         raise ValidationError("An independent reviewer must release or return this revision first.")
     if qc not in Quality.values:
         raise ValidationError({"qc": "Choose a quality control disposition."})
-    number, places = _value(value)
-    reason = _reason(reason, required=previous is not None or qc == Quality.HOLD)
-    if (
-        previous
-        and previous.released_at
-        and (number, places, qc) == (previous.number, previous.decimal_places, previous.qc)
-    ):
+    requirement = specimen.requirement
+    result = Result(
+        specimen=specimen,
+        revision=previous.revision + 1 if previous else 1,
+        test_code=requirement.test_code,
+        unit=requirement.unit,
+        qc=qc,
+        **_value(requirement, value),
+        reason=_reason(reason, required=previous is not None or qc == Quality.HOLD),
+    )
+    if previous and previous.released_at and (result.value, qc) == (previous.value, previous.qc):
         raise ValidationError("An amendment must change the value, precision or QC disposition.")
-    return {"number": number, "decimal_places": places, "qc": qc, "reason": reason}
+    return result
 
 
 @sensitive_variables()
-def _append(actor, specimen, revision, observation, *, batch=None, line=None):
+def _append(actor, result, *, batch=None, line=None):
     """Manual and CSV submissions use the same checks, record and audit event."""
-    result = Result.objects.create(
-        specimen=specimen,
-        revision=revision,
-        test_code=specimen.requirement.test_code,
-        unit=specimen.requirement.unit,
-        entered_by=actor,
-        **observation,
-    )
+    result.entered_by = actor
+    result.save(force_insert=True)
     # Reasons and observations live only on the access-controlled, immutable records.
     details = {"revision": result.revision, "qc": result.qc}
     if batch:
@@ -122,8 +147,8 @@ def _append(actor, specimen, revision, observation, *, batch=None, line=None):
 def submit_result(*, actor, specimen_id, value, qc, expected_revision, reason=""):
     """A first entry, correction after a return, resolution of a hold, or proposed amendment."""
     actor, specimen, previous = _lock(actor, specimen_id, ENTRY_ROLES, expected_revision)
-    observation = _observation(value, qc, reason, previous)
-    return _append(actor, specimen, expected_revision + 1, observation)
+    observation = _observation(specimen, value, qc, reason, previous)
+    return _append(actor, observation)
 
 
 @sensitive_variables()
@@ -158,11 +183,11 @@ def _first_entries(study_id, rows, *, lock=False):
             errors.append(f"Line {line} must match the protocol test code and unit exactly.")
         else:
             try:
-                observation = _observation(row.value, row.qc, row.reason)
+                observation = _observation(specimen, row.value, row.qc, row.reason)
             except ValidationError as exc:
                 errors.append(f"Line {line}. {exc.messages[0]}")
             else:
-                entries.append((specimen, observation))
+                entries.append(observation)
                 targets.append(
                     csv_entry.Target(
                         specimen.pk, specimen.revision, specimen.visit_id, specimen.requirement_id
@@ -175,7 +200,8 @@ def _first_entries(study_id, rows, *, lock=False):
 
 
 @sensitive_variables()
-def preview_import(*, actor, study_id, content):
+def preview_import(*, actor, study_id, content, as_results=False):
+    """Return six-column rows, or the unsaved observations for a format-aware preview."""
     require_role(actor, *ENTRY_ROLES)
     if not staff_studies(actor).filter(pk=study_id).exists():
         raise PermissionDenied
@@ -183,10 +209,10 @@ def preview_import(*, actor, study_id, content):
     entries, targets = _first_entries(study_id, rows)
     # Display exactly what will be stored, including precision and a single sign for zero.
     rows = [
-        row._replace(value=format(obs["number"], "f"), reason=obs["reason"])
-        for row, (_, obs) in zip(rows, entries, strict=True)
+        row._replace(value=entry.value, reason=entry.reason)
+        for row, entry in zip(rows, entries, strict=True)
     ]
-    return rows, csv_entry.sign(actor, study_id, rows, targets)
+    return (entries if as_results else rows), csv_entry.sign(actor, study_id, rows, targets)
 
 
 @sensitive_variables()
@@ -207,8 +233,8 @@ def confirm_import(*, actor, token):
     if expected != current:
         raise ValidationError("A specimen changed after preview. Check the file and preview again.")
     batch = uuid4().hex
-    for line, (specimen, observation) in enumerate(entries, 2):
-        _append(actor, specimen, 1, observation, batch=batch, line=line)
+    for line, observation in enumerate(entries, 2):
+        _append(actor, observation, batch=batch, line=line)
     return len(entries)
 
 

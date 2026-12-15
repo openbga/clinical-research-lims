@@ -22,7 +22,7 @@
         <td>{{ row.cells.site }}<br>{{ row.cells.participant }}</td>
         <td>{{ row.cells.visit }}{% if row.cells.timepoint %}<br>{{ row.cells.timepoint }}{% endif %}</td>
         <td>{% if row.cells.collected_at %}<time datetime="{{ row.cells.collected_at }}">{{ row.cells.collected_at|slice:":10" }}<br>{{ row.cells.collected_at|slice:"11:" }}</time>{% else %}—{% endif %}</td>
-        <td>{{ row.cells.test }}<br>{{ row.cells.result }} {{ row.cells.unit }}</td>
+        <td><span>{{ row.cells.test }}<br><span class="vr-verbatim">{{ row.cells.result }}{% if row.cells.unit %} {{ row.cells.unit }}{% endif %}</span></span></td>
         <td>{{ row.cells.release }} / {{ row.cells.revision }}<br><span class="vr-muted small">Protocol {{ row.cells.protocol }}</span>{% if row.release_changed %}<br>{% status label="Release changed" tone="warning" plain=True %}{% endif %}</td>
         <td>{{ row.cells.change|title }}{% if row.previous_id %}<br><a href="{% url 'transfer-detail' row.previous.transfer_id %}#transfer-row-{{ row.previous_id }}">{{ row.cells.prior_batch }}</a><br><span class="vr-muted small">Release {{ row.cells.prior_release }} / {{ row.previous.cells.revision }}</span>{% endif %}</td>
       </tr>

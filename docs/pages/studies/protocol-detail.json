@@ -12,7 +12,7 @@
       "steps": [
         "Select [[Add visit]] and enter the study day and allowed window.",
         "On the visit, select [[Add requirement]] once per expected container.",
-        "Review every test code and reporting unit before selecting [[Publish protocol]]."
+        "Review each test and its [[Result format]], including the unit or list of allowed codes, before selecting [[Publish protocol]]."
       ]
     },
     {
@@ -51,11 +51,15 @@
         },
         {
           "label": "Requirements",
-          "description": "Each row is one expected container with its own test code, specimen type and reporting unit. Receipt and results are recorded separately."
+          "description": "Each row names the test code and specimen type for one expected container. Receipt and result entry are separate actions."
+        },
+        {
+          "label": "Result format",
+          "description": "Numeric shows the reporting unit. Qualitative means a short observation. Coded shows the allowed result codes in selection order. Publication fixes the format, unit and list for visits on this version."
         },
         {
           "label": "History",
-          "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+          "description": "History shows up to 20 recent events in time order. Each identifies the action, staff member, time and any recorded reason. A requirement change shows the earlier and new format, including the unit or code list."
         }
       ]
     },
@@ -98,6 +102,7 @@
     "studies/views.py",
     "studies/templates/studies/protocol_detail.html",
     "studies/protocols.py",
-    "studies/tests/test_protocols.py"
+    "studies/tests/test_protocols.py",
+    "studies/tests/test_result_formats.py"
   ]
 }

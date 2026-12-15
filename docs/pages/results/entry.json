@@ -3,13 +3,13 @@
   "routes": ["result-entry"],
   "title": "Record result",
   "purpose": "Record an observation or revise a held, returned or released result.",
-  "summary": "Record a number in the unit shown and choose a quality control disposition. A later entry adds a revision and preserves all earlier values.",
+  "summary": "Enter a number or a short observation, or select a code, then choose a quality control disposition. A later entry adds a revision and preserves all earlier values.",
   "tasks": [
     {
       "title": "Record a result for review",
       "steps": [
         "Check the barcode, study, visit and test code.",
-        "Enter [[Result value]] with the precision you intend to report.",
+        "Check [[Result format]], then enter or choose the [[Result value]] shown in your source.",
         "Choose [[Passed]] under [[Quality control]] and select [[Save result]]."
       ]
     },
@@ -33,22 +33,25 @@
   "good_to_know": [
     "A QC hold keeps the result out of review and new transfers until a new revision passes quality control and then review.",
     "Saving a new revision of a release pauses new transfers of that result. A different person must release the replacement.",
-    "The test code and unit come from the visit’s protocol. If either is wrong, cancel the entry and check the specimen."
+    "The visit’s protocol fixes the test, format and any unit or code list. If these look wrong, cancel and check the specimen."
   ],
   "sections": [
     {
       "title": "Entry and revision",
       "paragraphs": [
         "Assigned analysts and laboratory supervisors can enter results. Administrators can do this in all studies. Record result starts the first observation. Update held result, Correct result and Amend result add a new revision after a hold, return or release respectively. Entry is unavailable while a revision awaits review.",
-        "The barcode and test code identify the observation. Study, visit and specimen type identify its context. A revision also shows the latest revision number, recorded value, unit, QC disposition, entrant and any entry or review reason."
+        "The barcode and test code identify the observation. Check the study, protocol version, visit, specimen type and result format. A revision shows the latest number, recorded value, any unit, QC disposition, entrant and any entry or review reason."
       ],
       "items": [
-        {"label": "Result value", "description": "Required. Enter up to 12 digits before the decimal point and up to 12 after. Use a leading minus sign for negative numbers and a leading zero for fractions under one. Trailing decimal zeros are preserved. Letters, commas and exponents are rejected. The unit is fixed."},
+        {"label": "Result value", "description": "Required for every format. Record an actual observation. Keep missing work and QC decisions separate. Leave out identifying details and treatment assignments."},
+        {"label": "Numeric", "description": "Enter up to 12 digits before the decimal point and up to 12 after. Use a leading minus sign for negative numbers and a leading zero for fractions under one. Trailing decimal zeros are preserved. Letters, commas and exponents are rejected. The unit is fixed."},
+        {"label": "Qualitative", "description": "Use one line of 1 to 100 characters. Do not start with =, +, - or @. Control characters and blank observations are rejected. Outer spaces are trimmed. Internal spaces and case are preserved."},
+        {"label": "Coded", "description": "Choose one code from the visit’s published list. The laboratory sends the exact code to the sponsor, including case and leading zeros. Only numeric results have a unit."},
         {"label": "Quality control", "description": "Required for every revision. Passed sends the record for independent review. On hold records the value and blocks review until a later revision passes. The laboratory makes this decision."},
         {"label": "Reason", "description": "Up to 500 characters. Required for every hold and every new revision after the first. Optional for a first entry that passed. Omit personal identifiers. The reason remains visible in the record history."},
-        {"label": "Save result or Save revision", "description": "Save the entry with your account and time. An amendment must change the number, its precision or its quality disposition. If another entry was saved first, reopen the record and compare the latest revision before entering yours. Cancel leaves the record unchanged."}
+        {"label": "Save result or Save revision", "description": "Save the entry with your account and time. An amendment must change the value, numeric precision or quality disposition. If another entry was saved first, reopen the record and compare the latest revision before entering yours. Cancel leaves the record unchanged."}
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html"]
+  "sources": ["results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py"]
 }

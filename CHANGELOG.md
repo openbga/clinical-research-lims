@@ -4,9 +4,26 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14)
+## December 2026 (2026-12-14 to 2026-12-15)
 
 ### High impact
+
+- **Added:** Record qualitative and coded results (2026-12-15, Results)
+
+  Set a result format for each protocol test. Analysts can enter or import numbers, short observations and study-defined codes together.
+
+  <details><summary>Technical notes</summary>
+
+  Run the studies and results migrations. Existing requirements and results remain numeric.
+  Drain all older application instances before creating requirements with the new formats.
+  Older versions cannot read these observations. Once they are in use, keep all instances on
+  a compatible version.
+
+  The import header and sponsor file layout are unchanged. Leave the unit empty for qualitative
+  and coded results. Agree on code meanings with the sponsor and read codes as text to keep
+  leading zeros.
+
+  </details>
 
 - **Added:** Plan visits for a coded study (2026-12-14, Studies)
 

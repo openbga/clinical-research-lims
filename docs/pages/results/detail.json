@@ -9,7 +9,7 @@
       "title": "Enter the first result",
       "steps": [
         "Check the barcode, test and [[Study visit]].",
-        "Select [[Record result]] and enter the value in the unit shown.",
+        "Check [[Result format]], select [[Record result]] and enter or choose the value.",
         "Choose [[Quality control]], explain any hold and select [[Save result]]."
       ]
     },
@@ -47,9 +47,10 @@
       "title": "Reading this page",
       "items": [
         {"label": "Results", "description": "The breadcrumb returns to the worklist. The page identifies the specimen by barcode and shows the latest status, study code, test code and revision if present."},
-        {"label": "Current result", "description": "The specimen link and type identify the material received. Before entry, check the protocol unit and receipt time. After entry the latest value appears with its unit, quality control disposition, author, time and any reason. A reviewed revision also shows the reviewer and time."},
+        {"label": "Current result", "description": "The specimen link and type identify the material received. Before entry, check the receipt time and any reporting unit. After entry, the latest value appears with the quality control disposition, author, time and any reason. A reviewed revision also shows the reviewer and time."},
+        {"label": "Result format", "description": "The visit’s original requirement sets the format. Numeric shows the reported precision and unit. Qualitative displays the recorded text. Coded displays the selected code exactly, including leading zeros."},
         {"label": "Study visit", "description": "Study code, protocol version, coded participant and visit identify the schedule in use. The visit link opens that record."},
-        {"label": "History", "description": "Read oldest first. Each revision shows the recorded value with its precision, unit, quality decision, time, author and optional reason. The review immediately below it shows who released or returned that revision, when and why. A return or amendment leaves earlier records intact."}
+        {"label": "History", "description": "Read oldest first. Each revision shows the recorded value, any unit, quality decision, time, author and optional reason. Spacing within a qualitative observation is preserved. The review immediately below it shows who released or returned that revision, when and why. A return or amendment leaves earlier records intact."}
       ]
     },
     {
@@ -62,5 +63,5 @@
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py"]
+  "sources": ["results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py", "studies/models.py", "results/tests/test_result_formats.py", "results/templatetags/result_ui.py", "e2e/test_result_formats.py"]
 }
