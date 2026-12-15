@@ -1,0 +1,66 @@
+{
+  "title": "Ajouter un participant",
+  "purpose": "Enregistrez un participant sous un code dans un centre investigateur et créez ses visites selon le protocole en vigueur.",
+  "summary": "Vérifiez l’étude, la version, le code du participant et le jour 1 avant d’enregistrer. Le laboratoire utilise ces éléments pour établir le calendrier complet des visites.",
+  "tasks": [
+    {
+      "title": "Confirmer l’inscription",
+      "steps": [
+        "Choisissez le bon [[Centre de l’étude]].",
+        "Saisissez le [[Code du participant]] fourni par le centre et la date de référence dans [[Jour 1]]."
+      ]
+    },
+    {
+      "title": "Créer et vérifier les visites",
+      "steps": [
+        "Sélectionnez [[Ajouter un participant]] après avoir vérifié que les informations correspondent aux dossiers de l’étude.",
+        "Vérifiez les dates prévues et la version sur la fiche du participant."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ne saisissez jamais de nom, de numéro de dossier médical ni de clé permettant d’identifier le participant.",
+    "Le code doit être unique dans l’ensemble de l’étude, tous centres confondus.",
+    "Toutes les visites sont créées lors de l’inscription. Si une date est hors plage, l’inscription échoue."
+  ],
+  "sections": [
+    {
+      "title": "Informations obligatoires",
+      "items": [
+        {
+          "label": "Centre de l’étude",
+          "description": "Choisissez un centre investigateur rattaché. Le rattachement à l’étude, le centre dans l’annuaire et l’organisme doivent tous être actifs. Les comptes du portail qui disposent d’un droit d’accès valide à ce centre peuvent consulter ses visites."
+        },
+        {
+          "label": "Code du participant",
+          "description": "Identifiant codé attribué au participant. Il est définitif, tout comme le centre et la date de référence."
+        },
+        {
+          "label": "Format du code",
+          "description": "Commencez par une lettre ou un chiffre. Utilisez jusqu’à 40 caractères parmi les lettres, les chiffres, les points, les traits d’union, les barres obliques et les tirets bas. Les majuscules et minuscules sont traitées de la même manière."
+        },
+        {
+          "label": "Jour 1",
+          "description": "Date de référence de ce participant. Le jour −1 correspond à la veille et le jour 2 au lendemain. Les dates prévues peuvent donc précéder ou suivre cette date."
+        },
+        {
+          "label": "Ajouter un participant",
+          "description": "Planifie toutes les visites et tous les points temporels de la version publiée en vigueur. Chaque visite conserve cette version et les contenants attendus qu’elle prévoit."
+        },
+        {
+          "label": "Si une nouvelle version a été publiée",
+          "description": "Rechargez la page et vérifiez le nouveau calendrier avant de procéder à l’inscription. Un formulaire ouvert avec une version antérieure ne permet plus d’inscrire un participant."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire ainsi que le personnel chargé de la réception des échantillons et du service aux clients peuvent effectuer cette opération s’ils sont affectés à l’étude. Les administrateurs peuvent intervenir dans toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Inscrivez les participants tant que l’étude est ouverte.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

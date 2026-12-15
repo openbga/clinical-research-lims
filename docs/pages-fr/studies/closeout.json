@@ -1,0 +1,115 @@
+{
+  "title": "Clôture de l’étude",
+  "purpose": "Vérifiez les tâches de laboratoire en attente, verrouillez l’étude et retracez les réouvertures pour correction.",
+  "summary": "Les responsables d’étude ou de supervision affectés vérifient les tâches et peuvent verrouiller l’étude. Un responsable de la supervision affecté peut la rouvrir pour une correction approuvée. Les administrateurs peuvent faire les deux.",
+  "tasks": [
+    {
+      "title": "Repérer les tâches en attente",
+      "steps": [
+        "Vérifiez le code de l’étude et le promoteur, puis repérez les nombres supérieurs à zéro dans [[En attente]].",
+        "Ouvrez, s’il existe, le lien du point à vérifier pour cette étude. Sinon, adressez-vous à l’équipe indiquée dans [[Suivi]].",
+        "Revenez à [[Clôture de l’étude]] quand l’équipe a terminé."
+      ]
+    },
+    {
+      "title": "Verrouiller les dossiers du laboratoire",
+      "steps": [
+        "Vérifiez que les résultats libérés en vigueur et tout [[Brouillon inutilisé]] correspondent à ce que prévoit l’accord de l’étude.",
+        "Lorsque le statut [[Prête à être verrouillée]] s’affiche, sélectionnez [[Verrouiller l’étude]].",
+        "Saisissez un [[Motif]], puis sélectionnez [[Verrouiller l’étude]]. Vérifiez la décision dans [[Historique]]."
+      ]
+    },
+    {
+      "title": "Rouvrir pour une correction approuvée",
+      "steps": [
+        "Si vous êtes responsable de la supervision affecté à l’étude ou administrateur, sélectionnez [[Rouvrir l’étude]].",
+        "Saisissez la [[Référence d’approbation]] et expliquez la correction dans [[Motif]].",
+        "Sélectionnez [[Rouvrir l’étude]]. Demandez à l’équipe affectée d’enregistrer la correction, ainsi que toute vérification ou tout transfert de remplacement requis.",
+        "Vérifiez de nouveau l’étude, puis sélectionnez [[Verrouiller l’étude]] lorsque le travail est terminé."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une réponse du centre laisse l’écart ouvert jusqu’à la décision du laboratoire. Une absence résolue ou un contenant rejeté ne nécessite aucun résultat.",
+    "Le promoteur doit accepter la révision exacte en vigueur. L’acceptation d’un fichier réémis peut régler un rejet antérieur.",
+    "L’enregistrement d’une réponse au lot laisse à vérifier les constats encore ouverts dans l’accusé de réception.",
+    "Un brouillon de protocole inutilisé reste au dossier. Si l’étude ne comporte aucun résultat admissible, aucun fichier n’est requis pour le promoteur.",
+    "Le verrouillage porte sur ces dossiers du laboratoire. L’analyse de l’essai et les décisions d’approbation se font en dehors de cette page."
+  ],
+  "sections": [
+    {
+      "title": "Liste de vérification de clôture",
+      "items": [
+        {
+          "label": "Étude et résultats libérés en vigueur",
+          "description": "Vérifiez le code et le titre de l’étude, ainsi que le promoteur. Le total inclut uniquement la dernière révision libérée après vérification indépendante pour chaque échantillon admissible. Une correction en attente retire la révision antérieure de ce total."
+        },
+        {
+          "label": "Point à vérifier, En attente et Suivi",
+          "description": "Chaque ligne compte les éléments indiqués dans cette étude. Zéro signifie qu’il ne reste rien à traiter pour ce point. Un même dossier peut affecter plusieurs points. Si votre rôle vous le permet, suivez le lien pour consulter le travail correspondant. La liste ne présente ni observations ni codes de participants."
+        },
+        {
+          "label": "Visites à rapprocher",
+          "description": "Compte les visites planifiées en attente d’expédition ou de réception, celles dont le manifeste ne contient pas une ligne attendue et celles qui présentent un blocage, y compris pour une arrivée imprévue. Vérifiez l’expédition et la réception ou, selon le cas, signalez une visite manquée ou annulée. Signalez tout manifeste d’origine incomplet ou tout blocage sans question associée à un responsable de la supervision. Une omission résolue, un contenant déclaré manquant et un échantillon rejeté ne nécessitent aucune réception supplémentaire."
+        },
+        {
+          "label": "Écarts ouverts",
+          "description": "Inclut les questions avec ou sans réponse, y compris celles sur les arrivées imprévues. Le personnel chargé de la réception des échantillons ou un responsable de la supervision doit enregistrer chaque résolution."
+        },
+        {
+          "label": "En attente de saisie, Bloqué pour contrôle qualité et Renvoyé pour correction",
+          "description": "Chaque échantillon admissible est compté selon l’état de sa dernière révision. Les analystes ou les responsables de la supervision saisissent les premiers résultats et enregistrent de nouvelles révisions après un blocage ou un renvoi. Un blocage ou une correction exige un motif."
+        },
+        {
+          "label": "En attente de vérification",
+          "description": "Un responsable de la vérification ou de la supervision qui n’a saisi aucune révision du résultat de l’échantillon doit libérer ou renvoyer ce résultat. Une correction suit les mêmes vérifications."
+        },
+        {
+          "label": "Fichiers préparés et Fichiers en attente de réponse",
+          "description": "Vérifiez les fichiers préparés avec un responsable des données ou de la supervision. Enregistrez un envoi vérifié ou annulez un fichier non envoyé. Pour chaque fichier remis, enregistrez la décision finale du promoteur, même après une correction ultérieure."
+        },
+        {
+          "label": "Accusés de réception à vérifier",
+          "description": "Compte les comparaisons dont les constats restent à traiter. Le lien affiche les transferts concernés. Plusieurs comparaisons peuvent être à vérifier pour un même transfert. Les responsables des données ou de la supervision traitent chaque comparaison et enregistrent sa vérification séparément de la réponse au lot."
+        },
+        {
+          "label": "Résultats libérés sans acceptation",
+          "description": "Compte les résultats libérés en vigueur qui ne figurent dans aucun lot accepté par le promoteur, y compris ceux de fichiers préparés ou en attente de réponse. Vérifiez la spécification de transfert, remettez ou réémettez le fichier si nécessaire, puis enregistrez la réponse finale. L’acceptation d’une révision antérieure ne s’applique pas à celle qui la remplace."
+        },
+        {
+          "label": "Brouillon inutilisé",
+          "description": "Ouvrez le brouillon à partir du lien pour consulter le calendrier non publié. Il reste non publié et en lecture seule pendant le verrouillage et n’empêche pas la clôture."
+        }
+      ]
+    },
+    {
+      "title": "Décision du laboratoire et historique",
+      "items": [
+        {
+          "label": "Travail en attente et Prête à être verrouillée",
+          "description": "L’étude reste ouverte tant qu’un point est en attente. Quand tous les nombres sont à zéro, un responsable de l’étude ou de la supervision affecté à l’étude, ou un administrateur, peut confirmer le verrouillage. Cette décision est toujours manuelle."
+        },
+        {
+          "label": "Verrouiller l’étude",
+          "description": "Bloque les modifications de la configuration, du calendrier, des expéditions, des réceptions, du suivi de la chaîne de possession, des questions, des résultats et des transferts au promoteur. Les droits existants régissent la consultation des dossiers et le téléchargement des archives. Les responsables peuvent suspendre les affectations à l’étude et les rattachements des centres. Pour les ajouter ou les rétablir, l’étude doit être ouverte."
+        },
+        {
+          "label": "Verrouillée et Rouvrir l’étude",
+          "description": "Un responsable de la supervision affecté à l’étude ou un administrateur peut la rouvrir pour une correction approuvée. Les dossiers et les décisions antérieurs sont conservés. L’équipe retrouve ses droits habituels. Après les corrections, vérifiez la liste et enregistrez un nouveau verrouillage."
+        },
+        {
+          "label": "Motif et Référence d’approbation",
+          "description": "Indiquez un motif de 500 caractères au maximum pour chaque décision. Une réouverture exige également une référence de 120 caractères au maximum qui identifie l’approbation de la correction. Excluez les informations identifiantes, les résultats et les affectations de traitement."
+        },
+        {
+          "label": "Décision non enregistrée",
+          "description": "Le serveur vérifie à nouveau votre accès et l’état actuel de l’étude. Un changement dans l’étude peut invalider une confirmation même si les nombres semblent identiques. Si vous avez toujours accès à l’étude, vérifiez le texte saisi qui apparaît à titre de référence. Sélectionnez Consultez la liste de vérification à jour avant d’enregistrer une nouvelle décision."
+        },
+        {
+          "label": "Historique",
+          "description": "Chaque décision indique sa date et son heure, son auteur, son motif, le nombre de résultats libérés, la présence éventuelle d’un brouillon inutilisé et la référence d’approbation en cas de réouverture. Les décisions antérieures sont conservées. Un historique vide indique qu’aucune décision n’a été enregistrée."
+        }
+      ]
+    }
+  ]
+}

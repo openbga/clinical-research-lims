@@ -1,0 +1,54 @@
+{
+  "title": "Ajouter un membre à l’équipe",
+  "purpose": "Donnez à un membre du personnel du laboratoire l’accès à l’étude dans le cadre de son rôle actuel.",
+  "summary": "L’affectation donne accès aux dossiers existants et aux nouvelles tâches de cette étude. Les rôles de la personne au laboratoire continuent de déterminer les actions à sa disposition.",
+  "tasks": [
+    {
+      "title": "Choisir un collègue",
+      "steps": [
+        "Dans [[Membre de l’équipe]], recherchez le nom d’utilisateur, le prénom ou le nom du collègue.",
+        "Vérifiez le compte sélectionné et le code de l’étude."
+      ]
+    },
+    {
+      "title": "Enregistrer l’affectation",
+      "steps": [
+        "Sélectionnez [[Ajouter un membre à l’équipe]].",
+        "Dans [[Équipe de l’étude]], vérifiez que le statut du collègue est Affecté."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La liste exclut votre compte, les administrateurs, les comptes inactifs, les utilisateurs du portail et le personnel qui n’a aucun rôle permettant de travailler sur une étude.",
+    "Un administrateur a déjà accès à toutes les études.",
+    "Si le collègue figure déjà dans la liste avec un statut suspendu, rétablissez son affectation."
+  ],
+  "sections": [
+    {
+      "title": "Affectation",
+      "items": [
+        {
+          "label": "Membre de l’équipe",
+          "description": "Obligatoire. Vous pouvez affecter les responsables de l’étude, de la supervision, de la vérification ou des données, les analystes et le personnel de la réception des échantillons et du service aux clients. Le rôle de facturation seul ne suffit pas."
+        },
+        {
+          "label": "Ajouter un membre à l’équipe",
+          "description": "Enregistre une affectation pour ce compte dans cette étude. Si le rôle ou le statut du compte change avant l’enregistrement, le compte sélectionné peut devenir inadmissible."
+        },
+        {
+          "label": "Accès au portail",
+          "description": "Gérez séparément les rattachements des centres investigateurs. L’affectation d’un membre du personnel n’accorde aucun droit d’accès au portail client."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Si le système vous le demande, confirmez votre identité avec votre mot de passe et le code d’authentification ou de récupération demandé. Une confirmation récente dans ce navigateur peut encore être valable.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Vous pouvez ajouter une affectation à l’équipe uniquement tant que l’étude est ouverte."
+      ]
+    }
+  ]
+}

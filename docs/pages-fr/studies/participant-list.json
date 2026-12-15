@@ -1,0 +1,65 @@
+{
+  "title": "Participants",
+  "purpose": "Recherchez un participant à partir de son code dans une étude et ouvrez son calendrier de visites.",
+  "summary": "La liste indique le code de chaque participant dans l’étude, le centre investigateur, la date de référence et le nombre de visites prévues. Elle inclut les participants des centres suspendus.",
+  "tasks": [
+    {
+      "title": "Rechercher un participant",
+      "steps": [
+        "Utilisez [[Rechercher]] pour saisir un code de participant, un centre ou un organisme, puis sélectionnez [[Appliquer]].",
+        "Sélectionnez le code pour consulter le calendrier des visites."
+      ]
+    },
+    {
+      "title": "Inscrire un participant",
+      "steps": [
+        "Si l’action est disponible, sélectionnez [[Ajouter un participant]].",
+        "Vérifiez le centre de l’étude et la date de référence avant d’enregistrer."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Utilisez uniquement les codes attribués aux participants de l’étude. Conservez les noms et la clé de correspondance hors du système du laboratoire.",
+    "Le nombre de visites inclut les visites manquées et annulées.",
+    "Pour pouvoir ajouter des participants, l’étude doit disposer d’un protocole publié et d’un centre actif."
+  ],
+  "sections": [
+    {
+      "title": "Recherche et colonnes",
+      "items": [
+        {
+          "label": "Rechercher",
+          "description": "Retrouve une partie du code d’un participant, du nom du centre ou du nom de l’organisme, indépendamment de la casse. La recherche est limitée à cette étude."
+        },
+        {
+          "label": "Participant",
+          "description": "Code du participant dans cette étude. Par défaut, le tableau est trié dans l’ordre alphabétique des codes. Sélectionnez un code pour ouvrir la fiche correspondante."
+        },
+        {
+          "label": "Centre et organisme",
+          "description": "Centre investigateur et organisme client dont il relève à l’inscription. Les inscriptions antérieures restent consultables quand un centre devient inactif."
+        },
+        {
+          "label": "Jour 1",
+          "description": "Date de référence enregistrée, utilisée pour calculer les dates prévues des visites."
+        },
+        {
+          "label": "Visites",
+          "description": "Nombre de visites planifiées, toutes versions du protocole confondues, y compris celles ajoutées par la suite, manquées ou annulées."
+        },
+        {
+          "label": "Ajouter un participant",
+          "description": "Lorsque l’étude est prête, les responsables de l’étude, les responsables de la supervision et le personnel du service aux clients affectés à l’étude peuvent utiliser cette action, de même que les administrateurs."
+        }
+      ]
+    },
+    {
+      "title": "Accès et commandes du tableau",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire, le personnel chargé de la réception des échantillons et du service aux clients, les analystes, les responsables de la vérification et les responsables des données voient les études auxquelles ils sont affectés. Les administrateurs voient toutes les études. Les comptes de facturation et du portail n’ont pas accès à cette page.",
+        "Sélectionnez un en-tête de colonne pour modifier le tri. La première colonne reste visible. Les commandes du tableau permettent de modifier les autres colonnes. Vous pouvez afficher 25, 50 ou 100 lignes par page. Les préférences de tri ou de taille de page enregistrées peuvent remplacer les réglages par défaut.",
+        "Lorsque la mention Étude verrouillée s’affiche, les inscriptions existantes restent accessibles. Vous pouvez ajouter un participant après la réouverture de l’étude."
+      ]
+    }
+  ]
+}

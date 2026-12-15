@@ -1,0 +1,54 @@
+{
+  "title": "Retirer l’exigence",
+  "purpose": "Retirez un contenant attendu d’une visite à l’état de brouillon.",
+  "summary": "Vérifiez l’étude, la visite prévue et le code d’analyse avant de retirer l’exigence. Le nombre de contenants attendus dans ce brouillon diminue d’une unité.",
+  "tasks": [
+    {
+      "title": "Vérifier l’exigence",
+      "steps": [
+        "Vérifiez la visite, le point temporel et le code d’analyse indiqués dans le formulaire.",
+        "Sélectionnez [[Annuler]] si vous souhaitiez modifier le type d’échantillon, le format du résultat, l’unité ou la liste de codes."
+      ]
+    },
+    {
+      "title": "Retirer l’exigence du brouillon",
+      "steps": [
+        "Saisissez un [[Motif]] et sélectionnez [[Retirer l’exigence]].",
+        "Vérifiez les exigences restantes sur la page du protocole."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Pour corriger une exigence, ouvrez son code d’analyse dans le brouillon.",
+    "Si c’était la dernière exigence, ajoutez-en une autre ou retirez la visite vide avant la publication.",
+    "Les visites rattachées à un calendrier publié conservent leurs exigences."
+  ],
+  "sections": [
+    {
+      "title": "Retrait",
+      "items": [
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Retirer l’exigence",
+          "description": "Retire cette ligne et enregistre la modification dans l’historique du brouillon. Vous pouvez ajouter une exigence de remplacement séparément."
+        },
+        {
+          "label": "Si le brouillon change",
+          "description": "Toute modification de ce brouillon incrémente sa révision. Si une personne l’a modifié ou publié, rechargez le protocole et vérifiez son nouvel état avant de réessayer."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Le verrouillage de l’étude empêche de retirer une exigence du brouillon.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

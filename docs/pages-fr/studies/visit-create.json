@@ -1,0 +1,53 @@
+{
+  "title": "Planifier une visite",
+  "purpose": "Ajoutez une visite ou un point temporel du protocole en vigueur pour un participant déjà inscrit.",
+  "summary": "Le formulaire propose uniquement les combinaisons de nom de visite et de point temporel jamais planifiées pour ce participant. La nouvelle date est calculée à partir du jour 1 d’origine.",
+  "tasks": [
+    {
+      "title": "Choisir la nouvelle visite",
+      "steps": [
+        "Vérifiez le code du participant et la version publiée du protocole indiqués dans le formulaire.",
+        "Sélectionnez la combinaison voulue dans [[Visite et point temporel]]."
+      ]
+    },
+    {
+      "title": "Confirmer l’ajout",
+      "steps": [
+        "Sélectionnez [[Planifier une visite]].",
+        "Sur la fiche de la visite, vérifiez la date cible, la période prévue et les contenants attendus."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une visite déjà planifiée, même annulée, ne peut pas être planifiée à nouveau sous le même nom et au même point temporel.",
+    "Le centre doit toujours être actif dans l’étude et dans l’annuaire des clients.",
+    "Les visites antérieures restent rattachées à leur propre version du protocole après l’ajout."
+  ],
+  "sections": [
+    {
+      "title": "Planification",
+      "items": [
+        {
+          "label": "Visite et point temporel",
+          "description": "Obligatoire. Les choix proviennent de la version publiée en vigueur. Le système compare, indépendamment de la casse, la combinaison du nom et du point temporel avec celles de toutes les visites de ce participant."
+        },
+        {
+          "label": "Planifier une visite",
+          "description": "Crée une visite planifiée et la relie au calendrier publié. Cette action n’enregistre ni expédition ni réception."
+        },
+        {
+          "label": "Si la liste a changé",
+          "description": "Revenez à la fiche du participant et vérifiez si des visites ont été ajoutées ou si le protocole en vigueur a changé avant de réessayer."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire ainsi que le personnel chargé de la réception des échantillons et du service aux clients peuvent effectuer cette opération s’ils sont affectés à l’étude. Les administrateurs peuvent intervenir dans toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Le verrouillage de l’étude empêche de planifier une nouvelle visite."
+      ]
+    }
+  ]
+}

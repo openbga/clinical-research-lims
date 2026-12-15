@@ -1,0 +1,76 @@
+{
+  "title": "Ajouter ou modifier une visite",
+  "purpose": "Indiquez le nom, le point temporel et les délais d’une visite dans un calendrier à l’état de brouillon.",
+  "summary": "Chaque combinaison de nom de visite et de point temporel figure une seule fois par version. Le jour 1 du participant détermine la date prévue de la visite.",
+  "tasks": [
+    {
+      "title": "Ajouter une visite",
+      "steps": [
+        "Saisissez le [[Nom de la visite]] et, si nécessaire, le [[Point temporel]].",
+        "Renseignez le [[Jour d’étude]], les [[Jours d’avance]] et les [[Jours de retard]].",
+        "Sélectionnez [[Ajouter une visite]], puis ajoutez les contenants attendus sur la page du protocole."
+      ]
+    },
+    {
+      "title": "Modifier une visite prévue",
+      "steps": [
+        "Vérifiez la version et la visite avant d’apporter des modifications.",
+        "Modifiez les champs concernés et indiquez un [[Motif]].",
+        "Sélectionnez [[Enregistrer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le jour 1 correspond à la date de référence et le jour −1 à la veille. Il n’y a pas de jour zéro.",
+    "Utilisez des points temporels différents pour distinguer plusieurs visites prévues portant le même nom.",
+    "Les exigences restent rattachées à la visite lorsque vous modifiez celle-ci dans le brouillon. Vérifiez-les séparément."
+  ],
+  "sections": [
+    {
+      "title": "Visite et période prévue",
+      "items": [
+        {
+          "label": "Nom de la visite",
+          "description": "Obligatoire, jusqu’à 80 caractères. La combinaison du nom et du point temporel doit être unique dans la version, indépendamment de la casse."
+        },
+        {
+          "label": "Point temporel",
+          "description": "Facultatif, jusqu’à 60 caractères. Utilisez un libellé descriptif, par exemple « 30 min avant ». Un champ vide correspond à une visite distincte portant ce nom."
+        },
+        {
+          "label": "Jour d’étude",
+          "description": "Nombre entier compris entre −36500 et −1 ou entre 1 et 36500. Le jour 2 est le lendemain du jour 1."
+        },
+        {
+          "label": "Jours d’avance",
+          "description": "Nombre entier compris entre 0 et 3650. Retranchez ce nombre de jours calendaires de la date cible pour obtenir le premier jour de la période prévue."
+        },
+        {
+          "label": "Jours de retard",
+          "description": "Nombre entier compris entre 0 et 3650. Ajoutez ce nombre de jours calendaires à la date cible pour obtenir le dernier jour de la période prévue. Le premier et le dernier jour sont inclus."
+        },
+        {
+          "label": "Texte pour les transferts",
+          "description": "Saisissez le texte sur une seule ligne, sans caractères de contrôle ni signe =, +, - ou @ en début de ligne. Le laboratoire transmet ces libellés tels quels au promoteur."
+        },
+        {
+          "label": "Motif de la modification",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Si le brouillon change",
+          "description": "Toute modification de ce brouillon incrémente sa révision. Si une personne l’a modifié ou publié, rechargez le protocole et vérifiez son nouvel état avant de réessayer."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "L’étude doit encore être ouverte lorsque vous enregistrez une visite prévue.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

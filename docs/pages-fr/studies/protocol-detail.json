@@ -1,0 +1,95 @@
+{
+  "title": "Protocole",
+  "purpose": "Consultez les visites prévues, les points temporels et les contenants attendus pour une version du protocole.",
+  "summary": "Dans une étude ouverte, vous pouvez modifier un brouillon jusqu’à sa publication. La version en vigueur et les versions antérieures affichent le calendrier exact de leurs visites.",
+  "tasks": [
+    {
+      "title": "Compléter un brouillon",
+      "steps": [
+        "Sélectionnez [[Ajouter une visite]], puis renseignez le jour d’étude et la période prévue.",
+        "Pour chaque contenant attendu, sélectionnez [[Ajouter une exigence]] dans la visite correspondante.",
+        "Vérifiez chaque analyse et son [[Format du résultat]], avec l’unité ou la liste de codes autorisés, avant de sélectionner [[Publier le protocole]]."
+      ]
+    },
+    {
+      "title": "Corriger le brouillon",
+      "steps": [
+        "Sélectionnez [[Modifier la visite]] pour modifier un nom, un point temporel ou une période prévue.",
+        "Ouvrez un code d’analyse pour modifier son exigence. Utilisez [[Retirer]] pour la supprimer.",
+        "Pour retirer une visite entière, retirez d’abord ses exigences.",
+        "Pour corriger le libellé du promoteur avant la publication, sélectionnez [[Modifier la version]]."
+      ]
+    },
+    {
+      "title": "Préparer un amendement",
+      "steps": [
+        "Ouvrez la version en vigueur et sélectionnez [[Commencer un amendement]].",
+        "Si un autre brouillon existe déjà, ouvrez-le depuis l’étude."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seuls les responsables de l’étude et de la supervision affectés à l’étude, ainsi que les administrateurs, voient les commandes de modification.",
+    "L’avis [[Calendrier incomplet]] s’affiche jusqu’à ce que le brouillon comporte au moins une visite et que chaque visite ait au moins une exigence.",
+    "Après un amendement, chaque visite déjà planifiée reste rattachée à sa version d’origine."
+  ],
+  "sections": [
+    {
+      "title": "Lecture du calendrier",
+      "items": [
+        {
+          "label": "Protocole",
+          "description": "Vérifiez l’étude, le promoteur et le libellé de la version. Pour une version publiée, la page indique la personne à l’origine de la publication, ainsi que la date et l’heure. Pour un brouillon, elle indique sa révision."
+        },
+        {
+          "label": "Visites prévues",
+          "description": "Les visites sont classées par jour d’étude. Chaque en-tête indique la visite et le point temporel, s’il y en a un. Les jours d’avance et de retard définissent la période autour de la date cible."
+        },
+        {
+          "label": "Exigences",
+          "description": "Chaque ligne indique le code d’analyse et le type d’échantillon d’un contenant attendu. La réception et la saisie du résultat se font séparément."
+        },
+        {
+          "label": "Format du résultat",
+          "description": "Numérique indique l’unité de mesure utilisée dans le rapport. Qualitatif désigne une observation courte. Codé affiche les codes dans l’ordre de sélection. La publication fixe le format, l’unité et la liste de codes pour les visites de cette version."
+        },
+        {
+          "label": "Historique",
+          "description": "L’historique présente jusqu’à 20 événements récents dans l’ordre chronologique. Chaque entrée indique l’action, la personne qui l’a effectuée, la date et l’heure, ainsi que le motif, le cas échéant. Pour une exigence modifiée, il indique l’ancien et le nouveau format, y compris l’unité ou la liste de codes."
+        }
+      ]
+    },
+    {
+      "title": "Actions selon la version",
+      "items": [
+        {
+          "label": "Brouillon",
+          "description": "Vous pouvez ajouter ou modifier des visites et des exigences. Retirez toutes les exigences d’une visite avant de la retirer. Publier le protocole s’affiche lorsque le calendrier est complet."
+        },
+        {
+          "label": "En vigueur",
+          "description": "La dernière version publiée sert aux nouvelles inscriptions. Un responsable peut commencer un amendement si aucun brouillon n’est ouvert."
+        },
+        {
+          "label": "Antérieure",
+          "description": "Vous pouvez consulter le calendrier des visites déjà rattachées à cette version. Pour préparer des modifications, partez de la version en vigueur."
+        },
+        {
+          "label": "Modifications simultanées",
+          "description": "Toute modification de ce brouillon incrémente sa révision. Si une personne l’a modifié ou publié, rechargez le protocole et vérifiez son nouvel état avant de réessayer."
+        },
+        {
+          "label": "Modifier la version",
+          "description": "Permet à un responsable de corriger le libellé du brouillon en indiquant un motif. Les visites du brouillon sont conservées."
+        }
+      ]
+    },
+    {
+      "title": "Qui peut ouvrir cette page",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire, le personnel chargé de la réception des échantillons et du service aux clients, les analystes, les responsables de la vérification et les responsables des données voient les études auxquelles ils sont affectés. Les administrateurs voient toutes les études. Les comptes de facturation et du portail n’ont pas accès à cette page.",
+        "Lorsque la mention Étude verrouillée s’affiche, toutes les versions restent consultables. Il faut rouvrir l’étude pour modifier ou publier un brouillon, ou pour commencer un amendement."
+      ]
+    }
+  ]
+}

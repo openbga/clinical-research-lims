@@ -1,0 +1,111 @@
+{
+  "title": "Visites",
+  "purpose": "Recherchez les visites prévues dans vos études et consultez les exceptions ou les expéditions qui restent à préparer.",
+  "summary": "Comparez les contenants reçus et acceptés aux contenants prévus pour chaque visite. Repérez les écarts ouverts ou les réceptions incomplètes dans les études auxquelles vous êtes affecté.",
+  "tasks": [
+    {
+      "title": "Prioriser le suivi",
+      "steps": [
+        "Dans [[Suivi]], sélectionnez [[Écarts ouverts]] ou [[Réception incomplète]], puis sélectionnez [[Appliquer]].",
+        "Comparez le nombre sous [[Reçus]] au nombre prévu. Le nombre en dessous indique combien de contenants ont été acceptés.",
+        "Sélectionnez le nombre d’écarts ouverts pour accéder directement au rapprochement."
+      ]
+    },
+    {
+      "title": "Rechercher les visites en attente d’expédition",
+      "steps": [
+        "Dans [[Plus de filtres]], réglez [[Expédition]] sur [[En attente d’expédition]], puis sélectionnez [[Appliquer]].",
+        "Sélectionnez le nom d’une visite pour consulter ses exigences."
+      ]
+    },
+    {
+      "title": "Consulter les exceptions",
+      "steps": [
+        "Choisissez [[Manquée]] ou [[Annulée]] dans [[Statut]].",
+        "Ouvrez [[Plus de filtres]] pour préciser la période des dates prévues, puis sélectionnez [[Appliquer]].",
+        "Ouvrez une visite pour lire le motif dans son historique."
+      ]
+    },
+    {
+      "title": "Rechercher les visites d’un participant",
+      "steps": [
+        "Choisissez une [[Étude]] et saisissez le code du participant dans [[Rechercher]].",
+        "Sélectionnez [[Appliquer]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le statut de la visite et l’expédition sont suivis séparément. Une visite planifiée peut déjà avoir un manifeste.",
+    "Les visites manquées ou annulées restent dans la liste avec le nombre de contenants prévu à l’origine.",
+    "Le filtre de date porte sur la date cible prévue, indépendamment des dates effectives de prélèvement ou de réception.",
+    "Une arrivée imprévue peut augmenter le nombre d’écarts ouverts. Les contenants supplémentaires et les aliquotes sont exclus du suivi des contenants prévus.",
+    "Pour la clôture, choisissez [[Rapprochement nécessaire]] dans [[Suivi]]. Une omission résolue peut encore figurer dans [[Réception incomplète]]."
+  ],
+  "sections": [
+    {
+      "title": "Filtres",
+      "items": [
+        {
+          "label": "Rechercher",
+          "description": "Recherche une partie du code du participant ou de l’étude, du nom du centre ou de la visite, ou du point temporel. La recherche ignore la casse."
+        },
+        {
+          "label": "Étude",
+          "description": "Choisissez parmi les études auxquelles vous êtes affecté. Recherchez par code, titre ou promoteur dans la liste de sélection. Les administrateurs peuvent choisir n’importe quelle étude."
+        },
+        {
+          "label": "Statut",
+          "description": "Choisissez Tous les statuts, Planifiée, Manquée ou Annulée. Combinez ce filtre avec les autres pour affiner la liste."
+        },
+        {
+          "label": "Expédition",
+          "description": "Dans Plus de filtres, En attente d’expédition affiche les visites planifiées sans manifeste. Expédition enregistrée affiche les visites avec un manifeste. Toutes les visites inclut les visites manquées ou annulées avant expédition."
+        },
+        {
+          "label": "Du et Au",
+          "description": "Dans Plus de filtres. La plage de dates prévues est facultative et inclut les deux bornes. La date Au doit être identique ou postérieure à la date Du. Un filtre invalide n’affiche aucune ligne jusqu’à sa correction."
+        },
+        {
+          "label": "Suivi",
+          "description": "Écarts ouverts affiche les visites dont l’expédition a été enregistrée et qui ont au moins une question non résolue, y compris une réponse en attente de vérification. Réception incomplète affiche les visites dont l’expédition a été enregistrée et pour lesquelles des contenants prévus restent à recevoir, même si l’absence ou l’omission a été expliquée. Ces deux filtres excluent les visites manquées ou annulées et celles en attente d’expédition. Rapprochement nécessaire affiche les visites planifiées sans expédition, celles dont une ligne attendue manque au manifeste ou dont un contenant reste à recevoir, ainsi que celles qui présentent un blocage, y compris pour une arrivée imprévue. Une omission ou une absence confirmée cesse d’être comptée. Vérifiez les écarts ouverts séparément."
+        }
+      ]
+    },
+    {
+      "title": "Colonnes",
+      "items": [
+        {
+          "label": "Visite",
+          "description": "Sélectionnez le nom et le point temporel pour ouvrir le dossier de la visite. Le lien Visites dans le fil d’Ariane ramène à la liste avec les mêmes filtres."
+        },
+        {
+          "label": "Date prévue et Statut",
+          "description": "Date cible d’origine et statut actuel de la visite. Par défaut, la date prévue la plus récente apparaît en premier."
+        },
+        {
+          "label": "Étude et Participant",
+          "description": "Sélectionnez le code correspondant pour ouvrir le dossier de l’étude ou du participant."
+        },
+        {
+          "label": "Centre",
+          "description": "Centre investigateur et organisme client dont il relève."
+        },
+        {
+          "label": "Reçus",
+          "description": "Nombre de contenants prévus physiquement reçus par rapport au nombre attendu. Un contenant bloqué ou rejeté compte comme reçu. La deuxième ligne concerne uniquement les contenants acceptés. Pour les visites manquées ou annulées, la colonne affiche le nombre prévu à l’origine. Le tri utilise le nombre de contenants reçus."
+        },
+        {
+          "label": "Écarts ouverts",
+          "description": "Écarts non résolus de la visite, y compris les questions sur les arrivées imprévues. Un même contenant peut présenter plusieurs écarts ouverts. Sélectionnez le nombre affiché pour ouvrir le rapprochement. Aucun indique que toutes les questions ont été résolues."
+        }
+      ]
+    },
+    {
+      "title": "Accès et commandes du tableau",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire, le personnel chargé de la réception des échantillons et du service aux clients, les analystes, les responsables de la vérification et les responsables des données voient les études auxquelles ils sont affectés. Les administrateurs voient toutes les études. Les comptes de facturation et du portail n’ont pas accès à cette page.",
+        "Sélectionnez un en-tête de colonne pour modifier le tri. La première colonne reste visible. Les commandes du tableau permettent de modifier les autres colonnes. Vous pouvez afficher 25, 50 ou 100 lignes par page. Les préférences de tri ou de taille de page enregistrées peuvent remplacer les réglages par défaut."
+      ]
+    }
+  ]
+}

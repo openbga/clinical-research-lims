@@ -1,0 +1,54 @@
+{
+  "title": "Retirer la visite",
+  "purpose": "Retirez une visite prévue inutilisée d’un brouillon de protocole.",
+  "summary": "Seules les visites sans exigences peuvent être retirées. Les versions publiées antérieures et les visites des participants qui en dépendent sont conservées.",
+  "tasks": [
+    {
+      "title": "Vérifier la visite",
+      "steps": [
+        "Vérifiez l’étude, la version et le point temporel dans le formulaire.",
+        "Si la visite comporte encore des exigences, revenez au brouillon et retirez-les d’abord une à une."
+      ]
+    },
+    {
+      "title": "Retirer la visite prévue",
+      "steps": [
+        "Saisissez un [[Motif]] et sélectionnez [[Retirer la visite]].",
+        "Vérifiez le calendrier restant avant de le publier."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le retrait figure dans l’historique du protocole.",
+    "Si vous retirez la dernière visite, le brouillon devient incomplet.",
+    "Pour changer le jour ou le nom tout en conservant les exigences, utilisez [[Modifier la visite]] dans le brouillon."
+  ],
+  "sections": [
+    {
+      "title": "Retrait du brouillon",
+      "items": [
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Retirer la visite",
+          "description": "Retire la visite sélectionnée du brouillon. Pour la rétablir, ajoutez à nouveau la visite prévue et ses exigences. Les calendriers publiés ne sont pas modifiables ici."
+        },
+        {
+          "label": "Si le brouillon change",
+          "description": "Toute modification de ce brouillon incrémente sa révision. Si une personne l’a modifié ou publié, rechargez le protocole et vérifiez son nouvel état avant de réessayer."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Le verrouillage de l’étude empêche le retrait d’une visite du brouillon.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

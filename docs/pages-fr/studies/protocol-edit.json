@@ -1,0 +1,62 @@
+{
+  "title": "Modifier la version",
+  "purpose": "Corrigez le libellé du promoteur dans un brouillon non publié sans modifier le calendrier.",
+  "summary": "Utilisez ce formulaire pour corriger le nom de la version. Le brouillon conserve toutes ses périodes prévues et tous ses contenants attendus.",
+  "tasks": [
+    {
+      "title": "Vérifier le brouillon",
+      "steps": [
+        "Vérifiez le code de l’étude et le libellé actuel dans le formulaire.",
+        "Saisissez le libellé corrigé du promoteur dans [[Version du protocole]]."
+      ]
+    },
+    {
+      "title": "Enregistrer la correction",
+      "steps": [
+        "Indiquez le [[Motif]] de la modification.",
+        "Sélectionnez [[Enregistrer les modifications]] et vérifiez le libellé corrigé dans le brouillon."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le nouveau libellé doit être différent du libellé actuel et unique dans cette étude.",
+    "L’enregistrement incrémente la révision du brouillon. Rechargez tout formulaire de publication déjà ouvert.",
+    "Les libellés des versions publiées sont définitifs. Si le calendrier en vigueur nécessite une nouvelle version, commencez un amendement."
+  ],
+  "sections": [
+    {
+      "title": "Correction",
+      "items": [
+        {
+          "label": "Version du protocole",
+          "description": "Obligatoire, jusqu’à 60 caractères. Le libellé doit différer de celui de toute version publiée, indépendamment des majuscules et des minuscules."
+        },
+        {
+          "label": "Texte pour les transferts",
+          "description": "Saisissez le texte sur une seule ligne, sans caractères de contrôle ni signe =, +, - ou @ en début de ligne. Le laboratoire transmet ces libellés tels quels au promoteur."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Enregistrer les modifications",
+          "description": "Met à jour le libellé du promoteur sans changer l’ordre des versions. L’historique du protocole conserve l’ancien libellé et le libellé corrigé."
+        },
+        {
+          "label": "Modifications simultanées",
+          "description": "Toute modification de ce brouillon incrémente sa révision. Si une personne l’a modifié ou publié, rechargez le protocole et vérifiez son nouvel état avant de réessayer."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Le verrouillage de l’étude empêche de modifier le libellé du brouillon.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}
