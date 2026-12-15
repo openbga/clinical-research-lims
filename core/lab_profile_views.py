@@ -16,6 +16,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.cache import add_never_cache_headers
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
 from accounts.roles import require_role, require_staff, roles_and_capabilities
@@ -62,7 +63,7 @@ def _saved(request, changed, message):
     if changed:
         messages.success(request, message)
     else:
-        messages.info(request, "No changes to save.")
+        messages.info(request, _("No changes to save."))
     return redirect("lab-profile")
 
 
@@ -88,12 +89,12 @@ def contact_label(event):
     label = dict(LabContact.Kind.choices).get(after.get("kind") or before.get("kind", ""), "")
     old, new = before.get("name", ""), after.get("name", "")
     if old and not new:
-        names = f"{old}, cleared"
+        names = _("%(name)s, cleared") % {"name": old}
     elif old and new and old != new:
-        names = f"{old}, now {new}"
+        names = _("%(before)s, now %(after)s") % {"before": old, "after": new}
     else:
         names = new
-    return ": ".join(part for part in (label, names) if part)
+    return ": ".join(str(part) for part in (label, names) if part)
 
 
 @transaction.non_atomic_requests  # one_reading opens its own transaction (ATOMIC_REQUESTS)
@@ -113,7 +114,7 @@ def lab_profile(request):
             row.label = f"{row.authority} {row.number}"
             row.token = record_token(row) if can_manage else ""
         context = {
-            "page_title": "Laboratory profile",
+            "page_title": _("Laboratory profile"),
             "lab": lab,
             "logo": service.logo_facts(lab),
             "certificates": certificates,
@@ -163,11 +164,15 @@ def lab_contact_edit(request, kind):
     the input kept."""
     require_role(request.user, *service.PROFILE_ROLES)
     if kind not in LabContact.Kind.values:
-        raise Http404("No such contact.")
+        raise Http404(_("No such contact."))
     origin = request.GET.get("from", "")
     back = CONTACT_RETURNS.get(origin, "lab-profile")
     contact = service.contact(kind)
-    label = contact.get_kind_display()
+    title = {
+        LabContact.Kind.SECURITY: _("Edit security contact"),
+        LabContact.Kind.PRIVACY: _("Edit privacy contact"),
+        LabContact.Kind.DIRECTOR: _("Edit laboratory director"),
+    }[kind]
     form = None
     if _lab() is not None:
         form = LabContactForm(
@@ -176,7 +181,7 @@ def lab_contact_edit(request, kind):
         )
         if request.method == "POST" and form.is_valid():
             try:
-                _, changed = service.save_contact(
+                _saved_record, changed = service.save_contact(
                     actor=request.user,
                     kind=kind,
                     values={name: form.cleaned_data[name] for name in service.CONTACT_FIELDS},
@@ -187,17 +192,18 @@ def lab_contact_edit(request, kind):
                 _service_errors(form, exc)
             else:
                 if changed:
-                    messages.success(request, f"{label} saved.")
+                    messages.success(
+                        request, _("%(contact)s saved.") % {"contact": contact.get_kind_display()}
+                    )
                 else:
-                    messages.info(request, "No changes to save.")
+                    messages.info(request, _("No changes to save."))
                 return redirect(back)
     response = render(
         request,
         "core/lab_contact_form.html",
         {
-            "page_title": f"Edit {label.lower()}",
+            "page_title": title,
             "form": form,
-            "contact_label": label,
             "cancel_url": reverse(back),
         },
     )
@@ -228,7 +234,7 @@ def lab_profile_edit(request):
         protect_form(form, lab)
         if request.method == "POST" and form.is_valid():
             try:
-                _, changed = service.save_identity(
+                _saved_record, changed = service.save_identity(
                     actor=request.user,
                     values={name: form.cleaned_data[name] for name in service.IDENTITY_FIELDS},
                     expected_state=form.cleaned_data.get("original_state"),
@@ -236,16 +242,18 @@ def lab_profile_edit(request):
             except ValidationError as exc:
                 _service_errors(form, exc)
             else:
-                return _saved(request, changed, "Laboratory profile saved.")
+                return _saved(request, changed, _("Laboratory profile saved."))
     return _form_page(
         request,
         form,
-        title="Edit laboratory profile",
-        submit_label="Save changes",
+        title=_("Edit laboratory profile"),
+        submit_label=_("Save changes"),
         notes=(
-            "Staff see these details on the profile and client portal accounts on their portal "
-            "home. The laboratory name is set when the application is installed and is not "
-            "changed here.",
+            _(
+                "Staff see these details on the profile and client portal accounts on their portal "
+                "home. The laboratory name is set when the application is installed and is not "
+                "changed here."
+            ),
         ),
     )
 
@@ -261,7 +269,7 @@ def lab_logo_edit(request):
         protect_form(form, lab)
         if posted and form.is_valid():
             try:
-                _, changed = service.set_logo(
+                _saved_record, changed = service.set_logo(
                     actor=request.user,
                     uploaded=form.cleaned_data["logo"],
                     expected_state=form.cleaned_data.get("original_state"),
@@ -269,17 +277,20 @@ def lab_logo_edit(request):
             except ValidationError as exc:
                 _service_errors(form, exc)
             else:
-                return _saved(request, changed, "Logo saved.")
+                return _saved(request, changed, _("Logo saved."))
     replacing = lab is not None and lab.logo_id is not None
     return _form_page(
         request,
         form,
-        title="Replace logo" if replacing else "Upload logo",
-        submit_label="Replace logo" if replacing else "Upload logo",
+        title=_("Replace logo") if replacing else _("Upload logo"),
+        submit_label=_("Replace logo") if replacing else _("Upload logo"),
         multipart=True,
         notes=(
-            "The logo is shown on the profile and on the client portal home. Earlier logos stay "
-            "stored, so the profile history can show them.",
+            _(
+                "The logo is shown on the profile and on the client portal home. Earlier logos "
+                "stay "
+                "stored, so the profile history can show them."
+            ),
         ),
     )
 
@@ -290,13 +301,13 @@ def lab_logo_remove(request):
     require_role(request.user, *service.PROFILE_ROLES)
     try:
         # The page's confirmation always sends the token; a request without one is refused.
-        _, changed = service.remove_logo(
+        _saved_record, changed = service.remove_logo(
             actor=request.user, expected_state=request.POST.get("original_state", "")
         )
     except ValidationError as exc:
         messages.error(request, " ".join(exc.messages))
         return redirect("lab-profile")
-    return _saved(request, changed, "Logo removed.")
+    return _saved(request, changed, _("Logo removed."))
 
 
 @login_required
@@ -336,7 +347,7 @@ def lab_certificate_edit(request, pk=None):
         protect_form(form, instance)
         if request.method == "POST" and form.is_valid():
             try:
-                _, changed = service.save_certificate(
+                _saved_record, changed = service.save_certificate(
                     actor=request.user,
                     instance=form.save(commit=False),
                     expected_state=form.cleaned_data.get("original_state"),
@@ -345,16 +356,22 @@ def lab_certificate_edit(request, pk=None):
                 _service_errors(form, exc)
             else:
                 return _saved(
-                    request, changed, "Certificate saved." if instance else "Certificate added."
+                    request,
+                    changed,
+                    _("Certificate saved.") if instance else _("Certificate added."),
                 )
     return _form_page(
         request,
         form,
-        title=f"Edit {instance}" if instance else "Add certificate",
-        submit_label="Save changes" if instance else "Add certificate",
+        title=_("Edit %(certificate)s") % {"certificate": instance}
+        if instance
+        else _("Add certificate"),
+        submit_label=_("Save changes") if instance else _("Add certificate"),
         notes=(
-            "Record the certificate as issued. It is listed as recorded and nothing is checked "
-            "against it.",
+            _(
+                "Record the certificate as issued. It is listed as recorded and nothing is checked "
+                "against it."
+            ),
         ),
     )
 
@@ -372,6 +389,7 @@ def lab_certificate_remove(request, pk):
     else:
         messages.success(
             request,
-            f"Removed certificate {removed['authority']} {removed['number']}.",
+            _("Removed certificate %(authority)s %(number)s.")
+            % {"authority": removed["authority"], "number": removed["number"]},
         )
     return redirect("lab-profile")

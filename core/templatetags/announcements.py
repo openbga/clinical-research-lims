@@ -14,6 +14,7 @@ from django import template
 from django.template.defaultfilters import linebreaksbr
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 
 from core.announcements import announcements_for
 
@@ -50,7 +51,7 @@ def demo_picker(context):
     """
     from django import forms
 
-    from accounts.roles import ROLE_LABELS
+    from accounts.roles import ROLES, role_label
     from core.management.commands.seed_demo import ACCOUNTS_ANNOUNCEMENT, ANNOUNCED_ACCOUNTS
 
     user = context["request"].user
@@ -62,9 +63,9 @@ def demo_picker(context):
     password = re.search(r"^Password for each: (.+)$", notice.body, re.MULTILINE)
     names = set(re.findall(r"^\*\*(demo_\w+)\*\*: ", notice.body, re.MULTILINE))
     labels = {
-        **ROLE_LABELS,
-        "client": "Site coordinator",
-        "client_site": "Site coordinator · restricted site",
+        **{role: role_label(role) for role in ROLES},
+        "client": _("Site coordinator"),
+        "client_site": _("Site coordinator · restricted site"),
     }
     choices = [
         (name, labels[name.removeprefix("demo_")])
@@ -76,8 +77,8 @@ def demo_picker(context):
 
     class DemoChoice(forms.Form):
         role = forms.ChoiceField(
-            label="Demo account",
-            choices=[("", "Choose a role to fill the form"), *choices],
+            label=_("Demo account"),
+            choices=[("", _("Choose a role to fill the form")), *choices],
             required=False,
         )
 

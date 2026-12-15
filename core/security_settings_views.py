@@ -15,8 +15,9 @@ from django.db import transaction
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
-from accounts.roles import ROLE_LABELS, require_role
+from accounts.roles import require_role, role_label
 
 from . import lab_profile, reveal_confirmation, second_factor, security_settings, session_limits
 from .concurrency import one_reading, reading_account
@@ -46,7 +47,7 @@ def security_settings_page(request):
         rule = second_factor.rule()
         covered, missing = second_factor.counts(rule)
         context = {
-            "page_title": "Security settings",
+            "page_title": _("Security settings"),
             "contacts": lab_profile.contacts(),
             "limits": session_limits.limits(),
             "can_edit_limits": session_limits.can_manage(reader),
@@ -62,13 +63,13 @@ def security_settings_page(request):
             "lab": lab,
             "groups": groups,
             "toc": [
-                ("contacts-heading", "Security and privacy contacts"),
-                ("limits-heading", "Session limits"),
-                ("second-factor-heading", "Second sign-in factor"),
-                ("reveal-confirmation-heading", "Revealing patient information"),
+                ("contacts-heading", _("Security and privacy contacts")),
+                ("limits-heading", _("Session limits")),
+                ("second-factor-heading", _("Second sign-in factor")),
+                ("reveal-confirmation-heading", _("Revealing patient information")),
                 *[(f"security-{group.key}-heading", group.title) for group in groups],
-                ("about-heading", "About this page"),
-                ("history-heading", "History"),
+                ("about-heading", _("About this page")),
+                ("history-heading", _("History")),
             ],
             "history": history(),
             **roles,
@@ -85,17 +86,20 @@ def limits_label(event):
     label = dict(SessionLimit.Audience.choices).get(audience, "")
     parts = []
     for name, text, unit in (
-        ("inactivity_minutes", "{} without activity", 60),
-        ("maximum_hours", "longest session {}", 3600),
+        ("inactivity_minutes", _("%(duration)s without activity"), 60),
+        ("maximum_hours", _("longest session %(duration)s"), 3600),
     ):
         new, old = after.get(name), before.get(name)
         if not isinstance(new, int):
             continue
-        part = text.format(security_settings.duration_text(new * unit))
+        part = text % {"duration": security_settings.duration_text(new * unit)}
         if isinstance(old, int) and old != new:
-            part += f" (was {security_settings.duration_text(old * unit)})"
+            part = _("%(current)s (was %(previous)s)") % {
+                "current": part,
+                "previous": security_settings.duration_text(old * unit),
+            }
         parts.append(part)
-    return ": ".join(part for part in (label, "; ".join(parts)) if part)
+    return ": ".join(str(part) for part in (label, "; ".join(parts)) if part)
 
 
 def rule_rows(rule):
@@ -107,10 +111,12 @@ def rule_rows(rule):
     for name in second_factor.FIELDS:
         label = second_factor.PART_LABELS[name]
         if name == "roles":
-            names = [ROLE_LABELS[role] for role in chosen["roles"]]
-            rows.append((label, f"Required: {', '.join(names)}" if names else ""))
+            names = [role_label(role) for role in chosen["roles"]]
+            rows.append(
+                (label, _("Required: %(roles)s") % {"roles": ", ".join(names)} if names else "")
+            )
         else:
-            rows.append((label, "Required" if chosen[name] else ""))
+            rows.append((label, _("Required") if chosen[name] else ""))
     return rows
 
 
@@ -120,9 +126,12 @@ def rule_label(event):
     before, after = event.before or {}, event.after or {}
     now = second_factor.summary(after)
     was = second_factor.summary(before)
-    text = f"Required of: {now[0].lower() + now[1:]}"
+    text = _("Required of: %(accounts)s") % {"accounts": security_settings._lower_first(now)}
     if was != now:
-        text += f" (was: {was[0].lower() + was[1:]})"
+        text = _("%(current)s (was: %(previous)s)") % {
+            "current": text,
+            "previous": security_settings._lower_first(was),
+        }
     return text
 
 
@@ -133,11 +142,15 @@ def reveal_rule_label(event):
     now = after.get("first_reveal")
     was = before.get("first_reveal")
     if not isinstance(now, bool):
-        return "Confirm it is you before the first reveal in a session"
-    text = "Confirm it is you before the first reveal in a session: "
-    text += reveal_confirmation.summary(now).lower()
+        return _("Confirm it is you before the first reveal in a session")
+    text = _("Confirm it is you before the first reveal in a session: %(setting)s") % {
+        "setting": reveal_confirmation.summary(now).lower()
+    }
     if isinstance(was, bool) and was != now:
-        text += f" (was: {reveal_confirmation.summary(was).lower()})"
+        text = _("%(current)s (was: %(previous)s)") % {
+            "current": text,
+            "previous": reveal_confirmation.summary(was).lower(),
+        }
     return text
 
 
@@ -178,16 +191,21 @@ def session_limits_edit(request, audience):
     limits; a change saved in between is refused with the input kept."""
     require_role(request.user, *session_limits.ROLES)
     if audience not in SessionLimit.Audience.values:
-        raise Http404("No such session limits.")
+        raise Http404(_("No such session limits."))
     limit = next(row for row in session_limits.limits() if row.audience == audience)
     label = limit.get_audience_display()
+    title = (
+        _("Edit staff session limits")
+        if audience == SessionLimit.Audience.STAFF
+        else _("Edit client portal session limits")
+    )
     form = SessionLimitsForm(
         request.POST if request.method == "POST" else None,
         initial={**session_limits.values(limit), "expected_revision": limit.revision},
     )
     if request.method == "POST" and form.is_valid():
         try:
-            _, changed = session_limits.save_limits(
+            _saved_record, changed = session_limits.save_limits(
                 actor=request.user,
                 audience=audience,
                 new={name: form.cleaned_data[name] for name in session_limits.FIELDS},
@@ -198,17 +216,19 @@ def session_limits_edit(request, audience):
             _service_errors(form, exc)
         else:
             if changed:
-                messages.success(request, f"{label} session limits saved.")
+                messages.success(
+                    request, _("%(audience)s session limits saved.") % {"audience": label}
+                )
             else:
-                messages.info(request, "No changes to save.")
+                messages.info(request, _("No changes to save."))
             return redirect("security-settings")
     return render(
         request,
         "core/session_limits_form.html",
         {
-            "page_title": f"Edit {label.lower()} session limits",
+            "page_title": title,
             "form": form,
-            "audience_label": label,
+            "audience": audience,
             "cancel_url": reverse("security-settings"),
         },
     )
@@ -227,7 +247,7 @@ def second_factor_edit(request):
     )
     if request.method == "POST" and form.is_valid():
         try:
-            _, changed = second_factor.save_rule(
+            _saved_record, changed = second_factor.save_rule(
                 actor=request.user,
                 new={name: form.cleaned_data[name] for name in second_factor.FIELDS},
                 expected_revision=form.cleaned_data["expected_revision"],
@@ -237,15 +257,15 @@ def second_factor_edit(request):
             _service_errors(form, exc)
         else:
             if changed:
-                messages.success(request, "Second sign-in factor rule saved.")
+                messages.success(request, _("Second sign-in factor rule saved."))
             else:
-                messages.info(request, "No changes to save.")
+                messages.info(request, _("No changes to save."))
             return redirect("security-settings")
     return render(
         request,
         "core/second_factor_form.html",
         {
-            "page_title": "Edit second sign-in factor rule",
+            "page_title": _("Edit second sign-in factor rule"),
             "form": form,
             "cancel_url": reverse("security-settings"),
         },
@@ -265,7 +285,7 @@ def reveal_confirmation_edit(request):
     )
     if request.method == "POST" and form.is_valid():
         try:
-            _, changed = reveal_confirmation.save_rule(
+            _saved_record, changed = reveal_confirmation.save_rule(
                 actor=request.user,
                 first_reveal=form.cleaned_data["first_reveal"],
                 expected_revision=form.cleaned_data["expected_revision"],
@@ -276,16 +296,16 @@ def reveal_confirmation_edit(request):
         else:
             if changed:
                 messages.success(
-                    request, "Confirmation before revealing patient information saved."
+                    request, _("Confirmation before revealing patient information saved.")
                 )
             else:
-                messages.info(request, "No changes to save.")
+                messages.info(request, _("No changes to save."))
             return redirect("security-settings")
     return render(
         request,
         "core/reveal_confirmation_form.html",
         {
-            "page_title": "Edit confirmation before revealing patient information",
+            "page_title": _("Edit confirmation before revealing patient information"),
             "form": form,
             "cancel_url": reverse("security-settings"),
         },

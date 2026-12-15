@@ -1,0 +1,3017 @@
+# Core interface messages for OpenBGA Clinical Research LIMS.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language: es\n"
+"Language-Team: OpenBGA contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: core/announcement_forms.py:12
+msgid "Sign-in page (public: anyone can read it before signing in)"
+msgstr "Página de inicio de sesión (pública antes de iniciar sesión)"
+
+#: core/announcement_forms.py:13
+msgid "Staff dashboard"
+msgstr "Panel de control del personal"
+
+#: core/announcement_forms.py:14
+msgid "Client portal home page"
+msgstr "Inicio del portal de clientes"
+
+#: core/announcement_forms.py:17
+#, python-brace-format
+msgid "{count} rows"
+msgstr "{count} filas"
+
+#: core/announcement_forms.py:25
+msgid "Show on"
+msgstr "Mostrar en"
+
+#: core/announcement_forms.py:29 core/announcements.py:126
+msgid "Choose at least one place to show this announcement."
+msgstr "Elija al menos un lugar donde mostrar el anuncio."
+
+#: core/announcement_forms.py:32
+msgid ""
+"Each place shows the announcements that are current for it, newest first. Keep confidential and "
+"client information out of anything shown on the sign-in page."
+msgstr ""
+"En cada lugar se muestran los anuncios vigentes, del más reciente al más antiguo. No incluya "
+"información confidencial ni datos de clientes en la página de inicio de sesión."
+
+#: core/announcement_forms.py:37
+msgid "Announcement"
+msgstr "Anuncio"
+
+#: core/announcement_forms.py:38
+msgid "Where and when"
+msgstr "Dónde y cuándo"
+
+#: core/announcement_forms.py:45 templates/core/announcement_list.html:19
+msgid "Title"
+msgstr "Título"
+
+#: core/announcement_forms.py:46
+msgid "Message"
+msgstr "Mensaje"
+
+#: core/announcement_forms.py:47 templates/core/announcement_list.html:22
+msgid "Importance"
+msgstr "Importancia"
+
+#: core/announcement_forms.py:48 templates/core/announcement_list.html:23
+msgid "Show from"
+msgstr "Mostrar desde"
+
+#: core/announcement_forms.py:49 templates/core/announcement_list.html:24
+msgid "Show until"
+msgstr "Mostrar hasta"
+
+#: core/announcement_forms.py:54
+#, python-brace-format
+msgid ""
+"Plain text, at most {limit} characters. Line breaks are kept. Words between double asterisks, "
+"such as **closed today**, show in bold; other formatting and links are shown as typed."
+msgstr ""
+"Texto sin formato, hasta {limit} caracteres. Se conservan los saltos de línea. El texto entre dos "
+"asteriscos a cada lado, como **cerrado hoy**, aparece en negrita. Los demás formatos y enlaces se "
+"muestran tal como se escribieron."
+
+#: core/announcement_forms.py:61
+msgid "Important announcements are marked Important and use the warning colours."
+msgstr "Los anuncios importantes llevan la etiqueta Importante y usan los colores de advertencia."
+
+#: core/announcement_forms.py:64
+msgid "Laboratory local time. A later time schedules the announcement."
+msgstr ""
+"Hora local del laboratorio. Si indica una fecha futura, el anuncio se programa para ese momento."
+
+#: core/announcement_forms.py:67
+msgid "Optional. Leave blank to show the announcement until it is withdrawn."
+msgstr "Opcional. Deje el campo vacío para mostrar el anuncio hasta su retirada."
+
+#: core/announcement_forms.py:92 core/announcements.py:128
+msgid "Show until must be later than Show from."
+msgstr "La fecha de fin debe ser posterior a la de inicio."
+
+#: core/announcement_forms.py:106
+msgid "Title or message"
+msgstr "Título o mensaje"
+
+#: core/announcement_forms.py:112
+msgid "Any status"
+msgstr "Cualquier estado"
+
+#: core/announcement_forms.py:117 templates/core/announcement_list.html:21
+msgid "Shown on"
+msgstr "Se muestra en"
+
+#: core/announcement_forms.py:120
+msgid "Anywhere"
+msgstr "Cualquier lugar"
+
+#: core/announcement_views.py:115 core/lab_profile_views.py:66 core/lab_profile_views.py:199
+#: core/security_settings_views.py:223 core/security_settings_views.py:262
+#: core/security_settings_views.py:302
+msgid "No changes to save."
+msgstr "No hay cambios que guardar."
+
+#: core/announcement_views.py:117
+msgid "Announcement saved."
+msgstr "Se guardó el anuncio."
+
+#: core/announcement_views.py:119
+msgid "Announcement posted."
+msgstr "Se publicó el anuncio."
+
+#: core/announcement_views.py:134 templates/core/announcement_list.html:10
+#: templates/core/announcement_list.html:15
+msgid "New announcement"
+msgstr "Nuevo anuncio"
+
+#: core/announcement_views.py:136
+#, python-format
+msgid "Edit %(title)s"
+msgstr "Editar %(title)s"
+
+#: core/announcement_views.py:137
+msgid "Post announcement"
+msgstr "Publicar anuncio"
+
+#: core/announcement_views.py:157
+#, python-format
+msgid "Withdrew “%(title)s”. It is no longer shown anywhere."
+msgstr "Se retiró «%(title)s». Ya no se muestra en ningún lugar."
+
+#: core/announcements.py:28
+msgid "Sign-in page"
+msgstr "Página de inicio de sesión"
+
+#: core/announcements.py:29 core/models.py:184
+msgid "Staff"
+msgstr "Personal"
+
+#: core/announcements.py:30 core/models.py:185
+msgid "Client portal"
+msgstr "Portal de clientes"
+
+#: core/announcements.py:34
+msgid "Showing"
+msgstr "Visible"
+
+#: core/announcements.py:35
+msgctxt "announcement status"
+msgid "Scheduled"
+msgstr "Programado"
+
+#: core/announcements.py:36
+msgid "Ended"
+msgstr "Finalizado"
+
+#: core/announcements.py:37 templates/core/announcement_form.html:11
+msgid "Withdrawn"
+msgstr "Retirado"
+
+#: core/announcements.py:98
+msgid "This announcement no longer exists."
+msgstr "Este anuncio ya no existe."
+
+#: core/announcements.py:112
+msgid "This announcement was withdrawn and cannot be changed. Post a new one instead."
+msgstr "Este anuncio se retiró y ya no se puede modificar. Publique un anuncio nuevo."
+
+#: core/announcements.py:122
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
+
+#: core/announcements.py:124
+#, python-format
+msgid "Use at most %(limit)s characters."
+msgstr "Use como máximo %(limit)s caracteres."
+
+#: core/announcements.py:152
+msgid "This announcement is already withdrawn."
+msgstr "Este anuncio ya se retiró."
+
+#: core/concurrency.py:39
+msgid ""
+"This record changed after you opened it. Your input has been kept; reload and compare the current "
+"values before saving again."
+msgstr ""
+"El registro cambió desde que lo abrió. Se conservó lo que introdujo. Vuelva a cargar la página y "
+"compare los valores actuales antes de guardar de nuevo."
+
+#: core/concurrency.py:90
+msgid "Your account is no longer available."
+msgstr "Su cuenta ya no está disponible."
+
+#: core/due.py:24
+msgid "Not scheduled"
+msgstr "Sin programar"
+
+#: core/due.py:28 core/due.py:33
+#, python-format
+msgid "Overdue %(days)s d"
+msgstr "Vencido hace %(days)s d"
+
+#: core/due.py:28 core/views.py:40
+msgid "Overdue"
+msgstr "Vencido"
+
+#: core/due.py:35
+msgid "Due today"
+msgstr "Vence hoy"
+
+#: core/due.py:35
+#, python-format
+msgid "Due in %(days)s d"
+msgstr "Vence en %(days)s d"
+
+#: core/forms.py:12
+msgid "Kept with the change in the record's history."
+msgstr "Se conserva junto con el cambio en el historial del registro."
+
+#: core/forms.py:93
+msgid "End date must be on or after the start date."
+msgstr "La fecha de fin debe coincidir con la de inicio o ser posterior."
+
+#: core/forms.py:103
+msgid "All statuses"
+msgstr "Todos los estados"
+
+#: core/forms.py:104
+msgctxt "status filter"
+msgid "All"
+msgstr "Todos"
+
+#: core/grids.py:35 core/grids.py:37
+msgid "Invalid page size. Choose 25, 50 or 100."
+msgstr "Tamaño de página no válido. Elija 25, 50 o 100."
+
+#: core/lab_profile.py:62
+msgctxt "certificate status"
+msgid "Current"
+msgstr "Vigente"
+
+#: core/lab_profile.py:63
+msgid "Not yet valid"
+msgstr "Aún no válido"
+
+#: core/lab_profile.py:64
+msgid "Expired"
+msgstr "Vencido"
+
+#: core/lab_profile.py:75
+msgid "The laboratory is not set up yet. Run setup_lab first."
+msgstr "El laboratorio aún no está configurado. Ejecute primero setup_lab."
+
+#: core/lab_profile.py:134 core/lab_profile.py:141
+#, python-format
+msgid "The logo is larger than %(size)s KiB."
+msgstr "El logotipo supera los %(size)s KiB."
+
+#: core/lab_profile.py:138
+msgid "The file is empty."
+msgstr "El archivo está vacío."
+
+#: core/lab_profile.py:160 core/lab_profile.py:163
+msgid "Upload a PNG or JPEG image. This file could not be read."
+msgstr "Suba una imagen PNG o JPEG. No se pudo leer este archivo."
+
+#: core/lab_profile.py:167
+#, python-format
+msgid ""
+"The logo is %(width)s × %(height)s pixels. Each side must be between %(minimum)s and %(maximum)s "
+"pixels."
+msgstr ""
+"El logotipo mide %(width)s × %(height)s píxeles. Cada lado debe medir entre %(minimum)s y "
+"%(maximum)s píxeles."
+
+#: core/lab_profile.py:173
+msgid "Save the logo as an RGB or greyscale image and upload it again."
+msgstr "Guarde el logotipo como imagen RGB o en escala de grises y vuelva a subirlo."
+
+#: core/lab_profile.py:254
+msgid "This certificate no longer exists."
+msgstr "Este certificado ya no existe."
+
+#: core/lab_profile.py:269
+#, python-format
+msgid "A laboratory can list at most %(limit)s certificates."
+msgstr "Un laboratorio puede registrar un máximo de %(limit)s certificados."
+
+#: core/lab_profile.py:382
+#, python-format
+msgid ""
+"The %(contact)s was changed after you opened this form. Your input has been kept; reload and "
+"compare the current details before saving again."
+msgstr ""
+"Se modificó el contacto (%(contact)s) desde que abrió el formulario. Se conservó lo que "
+"introdujo. Vuelva a cargar la página y compare los datos actuales antes de guardar de nuevo."
+
+#: core/lab_profile.py:394
+msgid "Give the name of the person or office."
+msgstr "Indique el nombre de la persona u oficina."
+
+#: core/lab_profile_forms.py:34
+msgid "Contact details"
+msgstr "Datos de contacto"
+
+#: core/lab_profile_forms.py:48 core/lab_profile_forms.py:154 templates/core/_contacts_panel.html:19
+#: templates/core/lab_profile.html:29
+msgctxt "laboratory details"
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: core/lab_profile_forms.py:49 templates/core/lab_profile.html:30
+msgid "Website"
+msgstr "Sitio web"
+
+#: core/lab_profile_forms.py:53
+msgid "Optional. The laboratory's street address as clients should see it."
+msgstr "Opcional. La dirección del laboratorio tal como deben verla los clientes."
+
+#: core/lab_profile_forms.py:56
+msgid "Optional. The state, province or region, as clients should see it."
+msgstr "Opcional. El estado, la provincia o la región tal como deben verlo los clientes."
+
+#: core/lab_profile_forms.py:58
+msgid "Optional. As clients should see it, for example 555-0100."
+msgstr "Opcional. Tal como deben verlo los clientes, por ejemplo 555-0100."
+
+#: core/lab_profile_forms.py:59
+msgid "Optional. An address clients can write to."
+msgstr "Opcional. Una dirección a la que puedan escribir los clientes."
+
+#: core/lab_profile_forms.py:61
+msgid "Optional. The full address, starting with https:// or http://."
+msgstr "Opcional. La dirección completa, que empieza por https:// o http://."
+
+#: core/lab_profile_forms.py:71
+msgid "Logo image"
+msgstr "Imagen del logotipo"
+
+#: core/lab_profile_forms.py:76
+#, python-brace-format
+msgid ""
+"A PNG or JPEG file of at most {size} KiB, each side between {minimum} and {maximum} pixels, in "
+"RGB or greyscale colour. The file is kept exactly as uploaded."
+msgstr ""
+"Un archivo PNG o JPEG de hasta {size} KiB, con lados de entre {minimum} y {maximum} píxeles, en "
+"RGB o escala de grises. Se conserva tal como se sube."
+
+#: core/lab_profile_forms.py:86 templates/core/lab_profile.html:35
+msgid "Logo"
+msgstr "Logotipo"
+
+#: core/lab_profile_forms.py:93
+msgid "Certificate"
+msgstr "Certificado"
+
+#: core/lab_profile_forms.py:94
+msgid "Validity"
+msgstr "Validez"
+
+#: core/lab_profile_forms.py:95
+msgid "Listing"
+msgstr "Orden de la lista"
+
+#: core/lab_profile_forms.py:109 templates/core/lab_profile.html:60
+msgid "Issuing authority"
+msgstr "Organismo emisor"
+
+#: core/lab_profile_forms.py:110 templates/core/lab_profile.html:61
+msgid "Program or scope"
+msgstr "Programa o alcance"
+
+#: core/lab_profile_forms.py:111 templates/core/lab_profile.html:62
+msgid "Certificate or laboratory ID"
+msgstr "Identificador del certificado o del laboratorio"
+
+#: core/lab_profile_forms.py:112 templates/core/lab_profile.html:63
+msgid "Valid from"
+msgstr "Válido desde"
+
+#: core/lab_profile_forms.py:113 templates/core/lab_profile.html:64
+msgid "Valid until"
+msgstr "Válido hasta"
+
+#: core/lab_profile_forms.py:114
+msgid "List position"
+msgstr "Posición en la lista"
+
+#: core/lab_profile_forms.py:117
+msgid "The body that issued the certificate, as written on it."
+msgstr "El organismo que emitió el certificado, tal como figura en él."
+
+#: core/lab_profile_forms.py:118
+msgid "Optional. The program or scope named on the certificate."
+msgstr "Opcional. El programa o alcance indicado en el certificado."
+
+#: core/lab_profile_forms.py:120
+msgid "The certificate number or laboratory ID the authority assigned."
+msgstr "El número de certificado o identificador del laboratorio asignado por el organismo."
+
+#: core/lab_profile_forms.py:123
+msgid "Optional. Leave blank when the certificate states no start date."
+msgstr "Opcional. Deje el campo vacío si el certificado no indica una fecha de inicio."
+
+#: core/lab_profile_forms.py:126
+msgid "Optional. Leave blank when the certificate states no end date."
+msgstr "Opcional. Deje el campo vacío si el certificado no indica una fecha de fin."
+
+#: core/lab_profile_forms.py:128
+msgid "Certificates are listed in this order, lowest first."
+msgstr "Los certificados se ordenan por este valor, de menor a mayor."
+
+#: core/lab_profile_forms.py:139 templates/core/_contacts_panel.html:17
+msgid "Name or office"
+msgstr "Nombre u oficina"
+
+#: core/lab_profile_forms.py:143
+msgid ""
+"The person or office, for example Information Security Office. Required when any other detail is "
+"given."
+msgstr ""
+"La persona u oficina, por ejemplo, Oficina de Seguridad de la Información. Es obligatorio si se "
+"proporciona algún otro dato."
+
+#: core/lab_profile_forms.py:148 templates/core/_contacts_panel.html:18
+msgid "Title or role"
+msgstr "Cargo o función"
+
+#: core/lab_profile_forms.py:151
+msgid "Optional. As your laboratory names the role."
+msgstr "Opcional. Tal como el laboratorio denomina el cargo."
+
+#: core/lab_profile_forms.py:164
+msgid "Optional. For example 555-0100."
+msgstr "Opcional. Por ejemplo, 555-0100."
+
+#: core/lab_profile_forms.py:167 core/lab_profile_forms.py:208 core/lab_profile_forms.py:267
+#: core/lab_profile_forms.py:300
+msgid "Reason"
+msgstr "Motivo"
+
+#: core/lab_profile_forms.py:169
+msgid "Kept with the change in the laboratory profile's history."
+msgstr "Se conserva junto con el cambio en el historial del perfil del laboratorio."
+
+#: core/lab_profile_forms.py:183 templates/core/_session_limits_panel.html:13
+msgid "Sign out after no activity for"
+msgstr "Cerrar sesión tras un periodo de inactividad de"
+
+#: core/lab_profile_forms.py:187
+msgid ""
+"Minutes, from 5 to 60. Opening a page, saving or Stay signed in counts as activity; reading or "
+"typing on a page does not."
+msgstr ""
+"Entre 5 y 60 minutos. Abrir una página, guardar o elegir «Mantener la sesión abierta» cuenta como "
+"actividad. Leer o escribir en una página no cuenta."
+
+#: core/lab_profile_forms.py:191 core/lab_profile_forms.py:192 core/session_limits.py:62
+msgid "Choose from 5 to 60 minutes."
+msgstr "Elija entre 5 y 60 minutos."
+
+#: core/lab_profile_forms.py:197 core/security_settings.py:843 core/security_settings.py:852
+#: templates/core/_session_limits_panel.html:14
+msgid "Longest session"
+msgstr "Duración máxima de la sesión"
+
+#: core/lab_profile_forms.py:200
+msgid "Hours, from 1 to 24, counted from sign-in whatever the activity."
+msgstr "Entre 1 y 24 horas desde el inicio de sesión, independientemente de la actividad."
+
+#: core/lab_profile_forms.py:202 core/lab_profile_forms.py:203 core/session_limits.py:64
+msgid "Choose from 1 to 24 hours."
+msgstr "Elija entre 1 y 24 horas."
+
+#: core/lab_profile_forms.py:210 core/lab_profile_forms.py:269 core/lab_profile_forms.py:302
+msgid "Kept with the change in the history on Security settings."
+msgstr "Se conserva junto con el cambio en el historial de Configuración de seguridad."
+
+#: core/lab_profile_forms.py:228 core/second_factor.py:58
+msgid "Every staff account"
+msgstr "Todas las cuentas del personal"
+
+#: core/lab_profile_forms.py:232
+msgid "Every account that is not a client portal account, whatever its role."
+msgstr "Todas las cuentas ajenas al portal de clientes, sea cual sea su rol."
+
+#: core/lab_profile_forms.py:236 core/second_factor.py:59
+msgid "Staff with these roles"
+msgstr "Personal con estos roles"
+
+#: core/lab_profile_forms.py:241
+msgid "Administrators do the work of every role, so choosing any role includes them."
+msgstr ""
+"Los administradores desempeñan las funciones de todos los roles. Elegir cualquier rol los incluye."
+
+#: core/lab_profile_forms.py:245 core/second_factor.py:60
+msgid "Staff who can view patient information"
+msgstr "Personal que puede ver información de pacientes"
+
+#: core/lab_profile_forms.py:249
+msgid ""
+"Staff accounts granted Can view patient information, themselves or through any of their groups, "
+"with or without a role."
+msgstr ""
+"Cuentas del personal con el permiso «Puede ver información de pacientes», directo o por grupo, "
+"tengan o no un rol."
+
+#: core/lab_profile_forms.py:254 core/second_factor.py:61
+msgid "Accounts that can open the admin console"
+msgstr "Cuentas con acceso a la consola de administración"
+
+#: core/lab_profile_forms.py:258
+msgid "Accounts with staff status in the admin console, superusers among them."
+msgstr ""
+"Cuentas con estado de personal en la consola de administración, incluidos los superusuarios."
+
+#: core/lab_profile_forms.py:262 core/second_factor.py:62
+msgid "Client portal accounts"
+msgstr "Cuentas del portal de clientes"
+
+#: core/lab_profile_forms.py:275
+msgid "Accounts that must have one"
+msgstr "Cuentas que deben tener un segundo factor"
+
+#: core/lab_profile_forms.py:278 core/lab_profile_forms.py:308
+msgid "Reason for the change"
+msgstr "Motivo del cambio"
+
+#: core/lab_profile_forms.py:289 core/security_settings_views.py:145
+#: templates/core/_reveal_confirmation_panel.html:18
+msgid "Confirm it is you before the first reveal in a session"
+msgstr "Confirmar la identidad antes de mostrar información por primera vez en una sesión"
+
+#: core/lab_profile_forms.py:293
+msgid ""
+"Staff who can view patient information confirm it is them before they first reveal a patient's "
+"details in each session: their password and, where they have an authenticator app, a code from it "
+"or a recovery code (an account without a password gives the code alone). Later reveals in that "
+"session are not asked."
+msgstr ""
+"El personal autorizado para ver información de pacientes confirma su identidad la primera vez que "
+"muestra los datos de un paciente en cada sesión. Introduce su contraseña y, si tiene una "
+"aplicación de autenticación, un código de esa aplicación o de recuperación. Si la cuenta no tiene "
+"contraseña, basta con el código. No se pide confirmación para volver a mostrar datos en la misma "
+"sesión."
+
+#: core/lab_profile_forms.py:307 core/security_settings_views.py:69
+#: templates/core/_reveal_confirmation_panel.html:8
+msgid "Revealing patient information"
+msgstr "Mostrar información de pacientes"
+
+#: core/lab_profile_forms.py:326
+msgid "Enter your password to confirm it is you."
+msgstr "Introduzca su contraseña para confirmar su identidad."
+
+#: core/lab_profile_forms.py:330
+msgid "Enter a code from your authenticator app, or a recovery code, to confirm it is you."
+msgstr ""
+"Introduzca un código de su aplicación de autenticación o un código de recuperación para confirmar "
+"su identidad."
+
+#: core/lab_profile_forms.py:335
+msgid ""
+"Your account has no password to confirm it is you, so you cannot reveal patient information while "
+"your laboratory asks for this. Set a password on Change password first."
+msgstr ""
+"Su cuenta no tiene contraseña para confirmar su identidad. Mientras el laboratorio exija la "
+"confirmación, no podrá mostrar información de pacientes. Establezca primero una contraseña en "
+"«Cambiar contraseña»."
+
+#: core/lab_profile_forms.py:343
+msgid "your password and a code from your authenticator app (or a recovery code)"
+msgstr "su contraseña y un código de su aplicación de autenticación (o un código de recuperación)"
+
+#: core/lab_profile_forms.py:345
+msgid "a code from your authenticator app (or a recovery code)"
+msgstr "un código de su aplicación de autenticación (o un código de recuperación)"
+
+#: core/lab_profile_forms.py:347
+msgid "your password"
+msgstr "su contraseña"
+
+#: core/lab_profile_forms.py:350
+#, python-format
+msgid ""
+"Enter %(credentials)s. Once you have confirmed, you are not asked again before a reveal until you "
+"sign out or your session ends."
+msgstr ""
+"Introduzca %(credentials)s. Una vez confirmada su identidad, no se le volverá a pedir antes de "
+"mostrar información hasta que cierre sesión o esta termine."
+
+#: core/lab_profile_views.py:94
+#, python-format
+msgid "%(before)s, now %(after)s"
+msgstr "%(before)s, ahora %(after)s"
+
+#: core/lab_profile_views.py:117 core/templatetags/navigation.py:158
+#: templates/core/lab_contact_form.html:11 templates/core/lab_profile_form.html:8
+msgid "Laboratory profile"
+msgstr "Perfil del laboratorio"
+
+#: core/lab_profile_views.py:167
+msgid "No such contact."
+msgstr "No existe ese contacto."
+
+#: core/lab_profile_views.py:245
+msgid "Laboratory profile saved."
+msgstr "Se guardó el perfil del laboratorio."
+
+#: core/lab_profile_views.py:249
+msgid "Edit laboratory profile"
+msgstr "Editar perfil del laboratorio"
+
+#: core/lab_profile_views.py:253
+msgid ""
+"Staff see these details on the profile and client portal accounts on their portal home. The "
+"laboratory name is set when the application is installed and is not changed here."
+msgstr ""
+"El personal ve estos datos en el perfil y los usuarios del portal de clientes en su página de "
+"inicio. El nombre del laboratorio se fija al instalar la aplicación."
+
+#: core/lab_profile_views.py:280
+msgid "Logo saved."
+msgstr "Se guardó el logotipo."
+
+#: core/lab_profile_views.py:285 core/lab_profile_views.py:286 templates/core/lab_profile.html:36
+msgid "Replace logo"
+msgstr "Reemplazar logotipo"
+
+#: core/lab_profile_views.py:285 core/lab_profile_views.py:286 templates/core/lab_profile.html:36
+msgid "Upload logo"
+msgstr "Subir logotipo"
+
+#: core/lab_profile_views.py:290
+msgid ""
+"The logo is shown on the profile and on the client portal home. Earlier logos stay stored, so the "
+"profile history can show them."
+msgstr ""
+"El logotipo se muestra en el perfil y en el inicio del portal de clientes. Se guardan los "
+"logotipos anteriores para mostrarlos en el historial del perfil."
+
+#: core/lab_profile_views.py:310
+msgid "Logo removed."
+msgstr "Se quitó el logotipo."
+
+#: core/lab_profile_views.py:361
+msgid "Certificate saved."
+msgstr "Se guardó el certificado."
+
+#: core/lab_profile_views.py:361
+msgid "Certificate added."
+msgstr "Se añadió el certificado."
+
+#: core/lab_profile_views.py:366
+#, python-format
+msgid "Edit %(certificate)s"
+msgstr "Editar %(certificate)s"
+
+#: core/lab_profile_views.py:368 core/lab_profile_views.py:369 templates/core/lab_profile.html:55
+#: templates/core/lab_profile.html:56
+msgid "Add certificate"
+msgstr "Añadir certificado"
+
+#: core/lab_profile_views.py:372
+msgid ""
+"Record the certificate as issued. It is listed as recorded and nothing is checked against it."
+msgstr ""
+"Registre el certificado tal como se emitió. La aplicación muestra los datos registrados y no los "
+"verifica."
+
+#: core/lab_profile_views.py:392
+#, python-format
+msgid "Removed certificate %(authority)s %(number)s."
+msgstr "Se quitó el certificado %(authority)s %(number)s."
+
+#: core/lookups.py:84
+msgid "Only client-portal users have client records here."
+msgstr "Solo los usuarios del portal de clientes pueden acceder aquí a los registros de clientes."
+
+#: core/lookups.py:181
+msgid "No such lookup."
+msgstr "No existe esa búsqueda."
+
+#: core/models.py:145
+msgid "Security contact"
+msgstr "Contacto de seguridad"
+
+#: core/models.py:146
+msgid "Privacy contact"
+msgstr "Contacto de privacidad"
+
+#: core/models.py:149 templates/core/lab_profile.html:51
+msgid "Laboratory director"
+msgstr "Dirección del laboratorio"
+
+#: core/models.py:379
+msgid "Notice"
+msgstr "Aviso"
+
+#: core/models.py:380
+msgid "Important"
+msgstr "Importante"
+
+#: core/retention.py:16
+msgid "The retention statement changed. Reload and review the current policy."
+msgstr ""
+"La declaración de conservación cambió. Vuelva a cargar la página y revise la política vigente."
+
+#: core/retention.py:19
+msgid "Retention statement must fit 8000 characters."
+msgstr "La declaración de conservación no debe superar los 8000 caracteres."
+
+#: core/retention.py:21
+msgid "Give a change reason of at most 2000 characters."
+msgstr "Indique el motivo del cambio en un máximo de 2000 caracteres."
+
+#: core/retention.py:23
+msgid "Change the statement before saving. Blank means not recorded."
+msgstr "Modifique la declaración antes de guardar. Si la deja vacía, constará como no registrada."
+
+#: core/reveal_confirmation.py:67 templates/core/_reveal_confirmation_panel.html:19
+msgid "Asked once in each session"
+msgstr "Se pide una vez por sesión"
+
+#: core/reveal_confirmation.py:67 templates/core/_reveal_confirmation_panel.html:19
+msgid "Not asked"
+msgstr "No se pide"
+
+#: core/reveal_confirmation.py:84 core/second_factor.py:321
+msgid "Choose yes or no."
+msgstr "Elija sí o no."
+
+#: core/reveal_confirmation.py:93
+msgid ""
+"The confirmation before revealing patient information was changed after you opened this form. "
+"Your input has been kept; reload and compare the current setting before saving again."
+msgstr ""
+"La confirmación para mostrar información de pacientes cambió desde que abrió el formulario. Se "
+"conservó lo que introdujo. Vuelva a cargar la página y compare la configuración actual antes de "
+"guardar de nuevo."
+
+#: core/reveal_confirmation_views.py:92
+msgid "Confirmed. You can reveal patient information until this session ends."
+msgstr "Identidad confirmada. Puede mostrar información de pacientes hasta que termine esta sesión."
+
+#: core/second_factor.py:256
+#, python-format
+msgid "the %(roles)s role"
+msgstr "el rol %(roles)s"
+
+#: core/second_factor.py:258
+msgid "staff with chosen roles"
+msgstr "personal con los roles seleccionados"
+
+#: core/second_factor.py:266
+msgid "every staff account"
+msgstr "todas las cuentas del personal"
+
+#: core/second_factor.py:267
+msgid "staff who can view patient information"
+msgstr "personal que puede ver información de pacientes"
+
+#: core/second_factor.py:268
+msgid "accounts that can open the admin console"
+msgstr "cuentas con acceso a la consola de administración"
+
+#: core/second_factor.py:269
+msgid "client portal accounts"
+msgstr "cuentas del portal de clientes"
+
+#: core/second_factor.py:274 core/security_settings.py:386
+msgid " or "
+msgstr " o "
+
+#: core/second_factor.py:315
+#, python-format
+msgid "Unknown parts of the rule: %(parts)s."
+msgstr "Partes desconocidas de la regla: %(parts)s."
+
+#: core/second_factor.py:325 core/second_factor.py:329
+msgid "Choose from the listed roles."
+msgstr "Elija entre los roles de la lista."
+
+#: core/second_factor.py:358
+msgid ""
+"The second sign-in factor rule was changed after you opened this form. Your input has been kept; "
+"reload and compare the current rule before saving again."
+msgstr ""
+"La regla del segundo factor cambió desde que abrió el formulario. Se conservó lo que introdujo. "
+"Vuelva a cargar la página y compare la regla vigente antes de guardar de nuevo."
+
+#: core/second_factor.py:388
+#, python-format
+msgid "Staff with the %(roles)s role"
+msgstr "Personal con el rol %(roles)s"
+
+#: core/second_factor.py:392
+msgid "Nobody"
+msgstr "Nadie"
+
+#: core/security_settings.py:42
+msgid "This release"
+msgstr "Esta versión"
+
+#: core/security_settings.py:43
+msgid "Application configuration"
+msgstr "Configuración de la aplicación"
+
+#: core/security_settings.py:44
+msgid "Deployment setting"
+msgstr "Configuración del despliegue"
+
+#: core/security_settings.py:45
+msgid "Each person"
+msgstr "Cada persona"
+
+#: core/security_settings.py:46 core/templatetags/navigation.py:188
+msgid "Accounts & roles"
+msgstr "Cuentas y roles"
+
+#: core/security_settings.py:47
+msgid "Not available yet"
+msgstr "Aún no disponible"
+
+#: core/security_settings.py:48
+msgid "Session limits, above"
+msgstr "Límites de sesión, arriba"
+
+#: core/security_settings.py:49
+msgid "Second sign-in factor, above"
+msgstr "Segundo factor de inicio de sesión, arriba"
+
+#: core/security_settings.py:50
+msgid "Revealing patient information, above"
+msgstr "Mostrar información de pacientes, arriba"
+
+#: core/security_settings.py:52
+msgid "Changed in the application configuration"
+msgstr "Modificado en la configuración de la aplicación"
+
+#: core/security_settings.py:307
+#, python-format
+msgid "this deployment loads its settings from %(module)s"
+msgstr "este despliegue carga su configuración desde %(module)s"
+
+#: core/security_settings.py:309
+msgid "this deployment's settings were configured without a settings module"
+msgstr "este despliegue se configuró sin un módulo de configuración"
+
+#: core/security_settings.py:318
+#, python-format
+msgid "this deployment's %(file)s could not be read"
+msgstr "no se pudo leer %(file)s en este despliegue"
+
+#: core/security_settings.py:320 core/security_settings.py:327
+#, python-format
+msgid "this deployment's %(file)s differs from it"
+msgstr "el archivo %(file)s de este despliegue es distinto"
+
+#: core/security_settings.py:324
+msgid "this deployment's config/settings.py does not record config/logging.py"
+msgstr "config/settings.py no registra config/logging.py en este despliegue"
+
+#: core/security_settings.py:341
+#, python-format
+msgid "This page describes this release's configuration, and %(differences)s."
+msgstr "Esta página describe la configuración de esta versión y %(differences)s."
+
+#: core/security_settings.py:342
+msgid " and "
+msgstr " y "
+
+#: core/security_settings.py:344
+msgid "This page describes this release's configuration."
+msgstr "Esta página describe la configuración de esta versión."
+
+#: core/security_settings.py:350
+msgid "the deployment's settings"
+msgstr "la configuración del despliegue"
+
+#: core/security_settings.py:352
+#, python-format
+msgid "Check %(settings)s in %(location)s."
+msgstr "Revise %(settings)s en %(location)s."
+
+#: core/security_settings.py:372
+#, python-format
+msgid "%(count)s week"
+msgid_plural "%(count)s weeks"
+msgstr[0] "%(count)s semana"
+msgstr[1] "%(count)s semanas"
+
+#: core/security_settings.py:374
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s día"
+msgstr[1] "%(count)s días"
+
+#: core/security_settings.py:376
+#, python-format
+msgid "%(count)s hour"
+msgid_plural "%(count)s hours"
+msgstr[0] "%(count)s hora"
+msgstr[1] "%(count)s horas"
+
+#: core/security_settings.py:422
+msgid "This deployment writes email to its console instead of sending it."
+msgstr "Este despliegue escribe los correos en la consola en lugar de enviarlos."
+
+#: core/security_settings.py:424
+msgid "This deployment keeps email in memory instead of sending it."
+msgstr "Este despliegue guarda los correos en memoria en lugar de enviarlos."
+
+#: core/security_settings.py:427
+msgid "This deployment writes email to files instead of sending it."
+msgstr "Este despliegue escribe los correos en archivos en lugar de enviarlos."
+
+#: core/security_settings.py:428
+msgid "This deployment cannot send email: EMAIL_FILE_PATH is not set."
+msgstr "Este despliegue no puede enviar correos porque EMAIL_FILE_PATH no está configurado."
+
+#: core/security_settings.py:429
+msgid "Whether the code reaches the address depends on this deployment's email backend."
+msgstr "La entrega del código depende del sistema de correo del despliegue."
+
+#: core/security_settings.py:436 core/security_settings.py:449 core/security_settings.py:694
+msgid "Sign-in with an emailed code"
+msgstr "Inicio de sesión con un código por correo"
+
+#: core/security_settings.py:437
+msgid "Off"
+msgstr "Desactivado"
+
+#: core/security_settings.py:439
+msgid "Available only while the deployment sends email."
+msgstr "Solo está disponible si el despliegue envía correos."
+
+#: core/security_settings.py:443
+#, python-format
+msgid ""
+"A code emailed to the account's address takes the place of the password and is valid for "
+"%(duration)s. The second factor is still asked for where the account has one."
+msgstr ""
+"Un código enviado a la dirección de la cuenta sustituye a la contraseña y es válido durante "
+"%(duration)s. Si la cuenta tiene un segundo factor, se sigue pidiendo."
+
+#: core/security_settings.py:450
+msgid "On"
+msgstr "Activado"
+
+#: core/security_settings.py:470
+#, python-format
+msgid ""
+"Active staff accounts with one: %(staff_with)s of %(staff)s. Active client portal accounts with "
+"one: %(portal_with)s of %(portal)s."
+msgstr ""
+"Cuentas activas del personal que lo tienen: %(staff_with)s de %(staff)s. Cuentas activas del "
+"portal que lo tienen: %(portal_with)s de %(portal)s."
+
+#: core/security_settings.py:476 core/security_settings.py:487 core/security_settings.py:593
+#: core/security_settings_views.py:68 templates/core/_second_factor_panel.html:9
+msgid "Second sign-in factor"
+msgstr "Segundo factor de inicio de sesión"
+
+#: core/security_settings.py:477
+msgid "Optional"
+msgstr "Opcional"
+
+#: core/security_settings.py:480
+msgid ""
+"An account's holder can add an authenticator app, with recovery codes. The admin role can require "
+"one above. Shared demonstration accounts cannot add one. "
+msgstr ""
+"El titular puede añadir una aplicación de autenticación con códigos de recuperación. El "
+"administrador puede exigirla arriba. Las cuentas de demostración compartidas no pueden añadirla. "
+
+#: core/security_settings.py:488
+#, python-format
+msgid "Required of %(accounts)s"
+msgstr "Obligatorio para %(accounts)s"
+
+#: core/security_settings.py:491
+msgid ""
+"An account the rule covers that has no second factor sets up an authenticator app, with recovery "
+"codes, at its next sign-in and opens nothing else first. A session the rule did not cover at sign-"
+"in is not interrupted; one it covered is sent back to setting one up whenever its account has "
+"none while the rule covers it. Other accounts' holders can add one. Shared demonstration accounts "
+"cannot add one. "
+msgstr ""
+"Una cuenta sujeta a la regla que aún no tiene un segundo factor debe configurar una aplicación de "
+"autenticación con códigos de recuperación antes de continuar en el próximo inicio de sesión. Las "
+"sesiones a las que no se aplicaba la regla al inicio no se interrumpen. Si se aplicaba y la "
+"cuenta deja de tener un segundo factor, debe volver a configurarlo mientras siga sujeta a la "
+"regla. Las demás cuentas pueden añadirlo. Las cuentas de demostración compartidas no pueden "
+"añadirlo. "
+
+#: core/security_settings.py:517
+#, python-format
+msgid ""
+"The rule now covers: %(accounts)s. Their new passwords need %(short_minimum)s characters; "
+"everyone else's need %(long_minimum)s."
+msgstr ""
+"La regla se aplica ahora a %(accounts)s. Sus contraseñas nuevas necesitan %(short_minimum)s "
+"caracteres. Las demás necesitan %(long_minimum)s."
+
+#: core/security_settings.py:526
+#, python-format
+msgid "The rule covers nobody now, so every new password needs %(long_minimum)s characters."
+msgstr ""
+"La regla no se aplica a ninguna cuenta en este momento. Toda contraseña nueva necesita "
+"%(long_minimum)s caracteres."
+
+#: core/security_settings.py:530 core/security_settings.py:587
+msgid "Passwords"
+msgstr "Contraseñas"
+
+#: core/security_settings.py:532
+#, python-format
+msgid ""
+"At least %(long_minimum)s characters, or %(short_minimum)s where a second sign-in factor is "
+"required; common and expected passwords refused"
+msgstr ""
+"Al menos %(long_minimum)s caracteres, o %(short_minimum)s si se exige un segundo factor. Se "
+"rechazan las contraseñas comunes y previsibles."
+
+#: core/security_settings.py:538
+#, python-format
+msgid ""
+"Checked whenever a password is chosen: on the account pages, through an emailed reset link, in "
+"the admin console, at setup, by the changepassword command and for the demonstration's published "
+"passwords; Django's createsuperuser checks it only when it asks for the password, and lets its "
+"operator go past it. %(short_minimum)s characters are enough for an account the second sign-in "
+"factor rule covers when the password is checked, and an account not yet created needs "
+"%(long_minimum)s. %(covered)s Refused: a password on a list of %(password_count)s common "
+"passwords taken from breached ones; one whose letters, where it has at least four, are those of a "
+"common password with only digits, symbols, spaces or letter case changed; one whose letters are "
+"the laboratory's name, this application's name or the account's username, email name, first or "
+"last name with only those changed; one character or a text of fewer than %(long_minimum)s "
+"characters repeated; a run such as 123456789 or qwertyuiop; and one too similar to the account's "
+"username, names or email address as they stand; and one marked as compromised for the account. No "
+"rule asks for kinds of characters, letters of any language, digits, symbols and spaces can be "
+"used, and passwords never expire. A password chosen earlier keeps working, also after the rule "
+"stops covering its account, and meets the rule in force when it is next changed. Each password "
+"form states the rule for its account."
+msgstr ""
+"Se comprueba cada contraseña nueva en las páginas de cuenta, al restablecerla por correo, en la "
+"consola de administración, durante la configuración inicial, con changepassword y al publicar "
+"contraseñas de demostración. El comando createsuperuser de Django solo la comprueba cuando la "
+"solicita y permite continuar. Para una cuenta cubierta por la regla del segundo factor bastan "
+"%(short_minimum)s caracteres al verificar la contraseña. Una cuenta aún no creada necesita "
+"%(long_minimum)s. %(covered)s Se rechazan las contraseñas incluidas en una lista de "
+"%(password_count)s contraseñas comunes expuestas, las de cuatro o más letras que reproducen las "
+"de una contraseña común aunque cambien cifras, símbolos, espacios o mayúsculas, y las que "
+"reproducen de ese modo el nombre del laboratorio, de la aplicación, del usuario, de la dirección "
+"de correo, el nombre o el apellido. También se rechazan los caracteres o textos de menos de "
+"%(long_minimum)s caracteres repetidos, secuencias como 123456789 o qwertyuiop, valores demasiado "
+"parecidos a los datos actuales de la cuenta y las contraseñas marcadas como comprometidas. Se "
+"admiten letras de cualquier idioma, cifras, símbolos y espacios, sin exigir tipos concretos de "
+"caracteres. Las contraseñas no caducan. Una contraseña anterior sigue funcionando aunque la regla "
+"deje de aplicarse a la cuenta. Al cambiarla, se aplica la regla vigente. Cada formulario indica "
+"los requisitos de su cuenta."
+
+#: core/security_settings.py:575 core/security_settings.py:579
+msgid "New accounts"
+msgstr "Cuentas nuevas"
+
+#: core/security_settings.py:580
+msgid "Created by the laboratory"
+msgstr "Creadas por el laboratorio"
+
+#: core/security_settings.py:582
+msgid "Nobody can sign up."
+msgstr "El registro de cuentas no está abierto al público."
+
+#: core/security_settings.py:604 core/security_settings.py:612
+msgid "Changing the second factor"
+msgstr "Cambiar el segundo factor"
+
+#: core/security_settings.py:613
+msgid "Needs a recent re-authentication"
+msgstr "Requiere una autenticación reciente"
+
+#: core/security_settings.py:616
+msgid ""
+"Adding or removing an authenticator app, or seeing or renewing recovery codes, asks a person with "
+"a usable password or a second factor to confirm who they are again unless they did so in the last "
+"5 minutes. An account with neither has no method to confirm with and is not asked."
+msgstr ""
+"Añadir o quitar una aplicación de autenticación, o ver o renovar los códigos de recuperación, "
+"exige confirmar la identidad si la persona tiene una contraseña utilizable o un segundo factor, "
+"salvo si ya lo hizo en los últimos 5 minutos. Si la cuenta no tiene ninguno de los dos, no se "
+"solicita confirmación."
+
+#: core/security_settings.py:628 core/security_settings.py:639
+msgid "Changing access and security settings"
+msgstr "Cambiar el acceso y la configuración de seguridad"
+
+#: core/security_settings.py:640
+msgid "Asks again for the password and second factor the person has"
+msgstr "Vuelve a pedir la contraseña y el segundo factor que tenga la persona"
+
+#: core/security_settings.py:643
+#, python-format
+msgid ""
+"Saving a change to an account or a role in account administration (adding one, its page, an "
+"account's password page, marking a password as compromised, removing an authenticator), or to the "
+"session limits, the second-factor rule or the confirmation before revealing patient information "
+"on this page, asks for the person's password where they have one, and a code from their "
+"authenticator app or a recovery code where they have one, unless they gave them in the last "
+"%(duration)s in that browser and still have that password and that app. A password or code not "
+"accepted is kept in their sign-in history. An account with neither cannot make these changes. "
+"Ending an account's sessions does not ask."
+msgstr ""
+"Al guardar cambios de cuentas o roles en administración (alta, edición, cambio de contraseña, "
+"marcar una contraseña como comprometida o retirar un autenticador), o al modificar aquí los "
+"límites de sesión, la regla del segundo factor o la confirmación para mostrar información de "
+"pacientes, se pide la contraseña si la persona tiene una y un código de su aplicación de "
+"autenticación o de recuperación si tiene un segundo factor. No se vuelven a pedir si los presentó "
+"en ese navegador durante los últimos %(duration)s y aún tiene la misma contraseña y aplicación. "
+"Las contraseñas o los códigos rechazados se anotan en su historial de inicio de sesión. Una "
+"cuenta sin ninguno de los dos métodos no puede hacer estos cambios. Terminar las sesiones de una "
+"cuenta no exige confirmación."
+
+#: core/security_settings.py:659 core/security_settings.py:668
+msgid "Failed sign-ins"
+msgstr "Intentos fallidos de inicio de sesión"
+
+#: core/security_settings.py:670
+msgid ""
+"Refused for a time after 5 failures within 5 minutes for one username or email address, or 10 "
+"failures within a minute from one network address"
+msgstr ""
+"Bloqueo temporal tras 5 fallos en 5 minutos para un usuario o correo, o 10 fallos en un minuto "
+"desde una dirección de red"
+
+#: core/security_settings.py:676
+msgid ""
+"A username and the account's email address are counted separately. An IPv6 /64 network counts as "
+"one address. The counts are kept in the database, so every server process of the deployment "
+"counts the same attempts, under a keyed digest of the name or address rather than the name or "
+"address itself; a count is removed once it expires, never to make room. A completed sign-in with "
+"a second factor, and a password reset through an emailed link, clear the failures counted for the "
+"network address they came from; the reset also clears those counted for the account's email "
+"addresses."
+msgstr ""
+"El nombre de usuario y el correo de la cuenta se cuentan por separado. Una red IPv6 /64 cuenta "
+"como una sola dirección. Los recuentos se guardan en la base de datos bajo un resumen con clave, "
+"sin guardar el nombre o la dirección, y todos los procesos del despliegue cuentan los mismos "
+"intentos. Solo se elimina un recuento al vencer. Un inicio de sesión que se complete con un "
+"segundo factor y un restablecimiento por enlace de correo borran los fallos de la dirección de "
+"red de origen. El restablecimiento borra también los fallos asociados a los correos de la cuenta."
+
+#: core/security_settings.py:705 core/security_settings.py:716
+msgid "Record of sign-ins"
+msgstr "Registro de conexiones"
+
+#: core/security_settings.py:717
+msgid "Sign-in log, and the last sign-in time"
+msgstr "Registro de conexiones y hora del último inicio de sesión"
+
+#: core/security_settings.py:720
+msgid ""
+"The application passes completed sign-ins, refused passwords, wrong codes entered for an existing "
+"account, sign-outs made with Sign out and sessions ended by the session limits, a deactivation, a "
+"new password, the person from another of their sessions or a superuser to its sign-in log "
+"(research_lims.signin), with the username when the account is known. Some refusals are not "
+"passed: a code entered after its emailed sign-in attempt expired, a code for an address with no "
+"account, and a request stopped by the request limit before any check. Where that log goes and how "
+"long it is kept is set by the logging configuration and the host. The database keeps each "
+"account's last sign-in time and, for each session, when it started, the browser and address it "
+"reported at sign-in, when it was last active and when and why it ended. Each person sees their "
+"own open sessions on Where you are signed in, and their past sign-ins, sign-outs and failed "
+"attempts on Sign-in history (Sign-in history)."
+msgstr ""
+"En research_lims.signin se registran los inicios de sesión completados, las contraseñas "
+"rechazadas, los códigos incorrectos de cuentas existentes y los cierres de sesión voluntarios o "
+"provocados por límites, desactivación, una contraseña nueva, otra sesión del titular o un "
+"superusuario. Se incluye el usuario si se conoce la cuenta. No se registran los códigos de "
+"intentos por correo ya vencidos, los de direcciones sin cuenta ni las solicitudes limitadas antes "
+"de verificarse. La configuración del registro y el alojamiento determinan su destino y su "
+"conservación. La base de datos guarda el último inicio de sesión y, por cada sesión, el inicio, "
+"navegador y dirección declarados, la última actividad, y cuándo y por qué terminó. Cada persona "
+"ve sus sesiones activas en «Dónde ha iniciado sesión» y sus conexiones, cierres e intentos "
+"fallidos en «Historial de inicio de sesión»."
+
+#: core/security_settings.py:746
+msgid "Kept in the database; each person reads their own"
+msgstr "Se conserva en la base de datos y cada persona consulta su historial"
+
+#: core/security_settings.py:749
+msgid ""
+"Every sign-in, with what it proved, and every sign-out, with why the session ended; a password, "
+"an authenticator or recovery code or an emailed code not accepted, at sign-in or when a page asks "
+"for it again (also the current password on Change password); an attempt refused by the failed "
+"sign-in limit, at most once a minute for each account, step and address; and a sign-in refused "
+"because the account is deactivated or its password, marked as compromised, was given alone. Each "
+"entry has the time and the browser and address the request reported, never a password, a code or "
+"the username or email address typed. A failed or limited attempt at sign-in is kept only when it "
+"names exactly one account, and a refused sign-in for the account whose password or code was "
+"accepted. The database refuses to change or delete an entry, and entries have no retention "
+"period. Each person reads their own entries of the last 90 days on Sign-in history."
+msgstr ""
+"Se registra cada inicio de sesión, con los factores comprobados, y cada cierre, con su motivo. "
+"También consta el rechazo de contraseñas o códigos (de autenticación, recuperación o correo) al "
+"iniciar sesión o cuando se vuelven a pedir, incluida la contraseña actual al cambiarla. Los "
+"intentos bloqueados por el límite se registran como máximo una vez por minuto, cuenta, paso y "
+"dirección. También se registran los accesos rechazados por desactivación o por usar sin otro "
+"factor una contraseña comprometida. Cada entrada guarda la hora, el navegador y la dirección "
+"declarados por la solicitud, sin guardar contraseñas, códigos ni los usuarios o correos "
+"introducidos. Un intento fallido o limitado solo se guarda si identifica exactamente una cuenta. "
+"Un acceso rechazado se asocia a la cuenta cuya contraseña o código se aceptó. La base de datos "
+"impide modificar o eliminar entradas y no tienen plazo de conservación. Cada persona consulta sus "
+"entradas de los últimos 90 días en el historial de inicio de sesión."
+
+#: core/security_settings.py:786
+#, python-format
+msgid "%(staff_value)s for staff and client portal accounts"
+msgstr "%(staff_value)s para las cuentas del personal y del portal de clientes"
+
+#: core/security_settings.py:789
+#, python-format
+msgid "%(staff_value)s for staff, %(portal_value)s for client portal accounts"
+msgstr "%(staff_value)s para el personal y %(portal_value)s para las cuentas del portal de clientes"
+
+#: core/security_settings.py:802
+#, python-format
+msgid "the address is read from the %(header)s header (ALLAUTH_TRUSTED_CLIENT_IP_HEADER)."
+msgstr "la dirección se lee de la cabecera %(header)s (ALLAUTH_TRUSTED_CLIENT_IP_HEADER)."
+
+#: core/security_settings.py:805
+#, python-format
+msgid "%(count)s trusted proxy"
+msgid_plural "%(count)s trusted proxies"
+msgstr[0] "%(count)s proxy de confianza"
+msgstr[1] "%(count)s proxies de confianza"
+
+#: core/security_settings.py:807
+#, python-format
+msgid ""
+"the address is read from X-Forwarded-For behind %(proxies)s (ALLAUTH_TRUSTED_PROXY_COUNT), or is "
+"the connecting one when a request carries no X-Forwarded-For."
+msgstr ""
+"la dirección se lee de X-Forwarded-For detrás de %(proxies)s (ALLAUTH_TRUSTED_PROXY_COUNT) o es "
+"la dirección de conexión si la solicitud no incluye X-Forwarded-For."
+
+#: core/security_settings.py:812
+msgid ""
+"the address is the connecting one, so behind a proxy every session shows the proxy's address "
+"until ALLAUTH_TRUSTED_PROXY_COUNT or ALLAUTH_TRUSTED_CLIENT_IP_HEADER is set."
+msgstr ""
+"se usa la dirección de conexión. Detrás de un proxy, cada sesión muestra la dirección del proxy "
+"hasta que se configure ALLAUTH_TRUSTED_PROXY_COUNT o ALLAUTH_TRUSTED_CLIENT_IP_HEADER."
+
+#: core/security_settings.py:821 core/security_settings.py:827
+msgid "Sign-out after a period without activity"
+msgstr "Cierre de sesión por inactividad"
+
+#: core/security_settings.py:831
+msgid ""
+"Opening a page, saving, searching or Stay signed in counts as activity; reading or typing on a "
+"page does not. Pages warn 2 minutes before and offer Stay signed in; the admin console does not "
+"warn. Signing in again returns to the page. Set from 5 to 60 minutes."
+msgstr ""
+"Abrir una página, guardar, buscar o elegir «Mantener la sesión abierta» cuenta como actividad. "
+"Leer o escribir no cuenta. Las páginas avisan 2 minutos antes y ofrecen mantener la sesión "
+"abierta. La consola de administración no avisa. Al volver a iniciar sesión se regresa a la "
+"página. El límite se fija entre 5 y 60 minutos."
+
+#: core/security_settings.py:856
+msgid ""
+"Counted from sign-in, whatever the activity. Pages warn 5 minutes before, so that work can be "
+"saved; nothing extends it. Set from 1 to 24 hours. The browser's session cookie expires 24 hours "
+"after the session was last saved: at sign-in, at some account steps such as confirming or "
+"changing the password or setting up a second factor, and when messages too long for their cookie "
+"are kept in it. Opening pages and changing a display preference do not otherwise save it. The "
+"cookie does not extend the session."
+msgstr ""
+"Se cuenta desde el inicio de sesión, sea cual sea la actividad. Las páginas avisan 5 minutos "
+"antes para que se pueda guardar el trabajo. No se puede ampliar. Se fija entre 1 y 24 horas. La "
+"cookie vence 24 horas después del último guardado de la sesión: al iniciar sesión, en pasos como "
+"confirmar la identidad, cambiar la contraseña o configurar un segundo factor, y cuando se guardan "
+"allí mensajes demasiado largos para su cookie. Abrir páginas o cambiar preferencias de "
+"presentación no provoca ese guardado. La cookie no prolonga la sesión."
+
+#: core/security_settings.py:869 core/security_settings.py:877
+msgid "Closing the browser"
+msgstr "Cerrar el navegador"
+
+#: core/security_settings.py:878
+msgid "Ends a password sign-in, unless Remember me was ticked"
+msgstr "Finaliza la sesión con contraseña, salvo si se eligió recordarla"
+
+#: core/security_settings.py:885
+msgid "Some browsers keep a session when they reopen the last one."
+msgstr "Algunos navegadores conservan la sesión al restaurar la última ventana."
+
+#: core/security_settings.py:890 core/security_settings.py:894
+msgid "Deactivating an account"
+msgstr "Desactivar una cuenta"
+
+#: core/security_settings.py:895
+msgid "Ends its sessions at once"
+msgstr "Termina sus sesiones de inmediato"
+
+#: core/security_settings.py:898
+msgid ""
+"Each of its browsers is signed out at its next request. The sessions stay ended if the account is "
+"made active again."
+msgstr ""
+"Cada navegador cierra sesión en la siguiente solicitud. Si la cuenta se reactiva, esas sesiones "
+"siguen cerradas."
+
+#: core/security_settings.py:905 core/security_settings.py:909
+msgid "A new password"
+msgstr "Contraseña nueva"
+
+#: core/security_settings.py:910
+msgid "Ends the account's other sessions at once"
+msgstr "Termina de inmediato las demás sesiones de la cuenta"
+
+#: core/security_settings.py:913
+msgid ""
+"Whoever changes their own password, on the account pages or in the admin console, stays signed in "
+"where they changed it. A password a superuser sets for another account, or a reset by email, ends "
+"every session of that account."
+msgstr ""
+"Quien cambie su propia contraseña en las páginas de cuenta o en la consola de administración "
+"sigue conectado en esa sesión. Si un superusuario establece una contraseña para otra cuenta o se "
+"restablece por correo, se terminan todas las sesiones de esa cuenta."
+
+#: core/security_settings.py:928
+msgid "Each person sees their own open sessions and signs out the others"
+msgstr "Cada persona ve sus sesiones abiertas y puede cerrar las otras"
+
+#: core/security_settings.py:931
+msgid ""
+"Opened from the account menu by staff and client portal accounts. Each session shows the browser "
+"and the address it reported at sign-in; "
+msgstr ""
+"El personal y los usuarios del portal acceden desde el menú de cuenta. Cada sesión muestra el "
+"navegador y la dirección que indicó al iniciar sesión. En concreto, "
+
+#: core/security_settings.py:937
+msgid "A shared demonstration account sees only its own session."
+msgstr "Una cuenta de demostración compartida solo ve su sesión actual."
+
+#: core/security_settings.py:942 core/security_settings.py:946
+msgid "Ending a person's sessions"
+msgstr "Terminar las sesiones de una persona"
+
+#: core/security_settings.py:947 core/security_settings.py:964
+msgid "A superuser, from the account's page in the admin console, with a reason"
+msgstr "Un superusuario, desde la página de la cuenta en administración, con un motivo"
+
+#: core/security_settings.py:950
+msgid ""
+"Every open session of the account ends, except the one in use when superusers end their own "
+"account's sessions, and its browsers go to the sign-in page at their next request. The account "
+"can sign in again unless it is also deactivated. Each ending is kept in the audit history."
+msgstr ""
+"Terminan todas las sesiones abiertas. Si un superusuario termina las de su propia cuenta, se "
+"conserva la que está usando. Los navegadores afectados vuelven a la página de inicio de sesión "
+"con su próxima solicitud. La cuenta puede volver a iniciar sesión salvo si también se desactivó. "
+"Cada cierre queda en el historial de auditoría."
+
+#: core/security_settings.py:959 core/security_settings.py:963
+msgid "A password marked as compromised"
+msgstr "Contraseña marcada como comprometida"
+
+#: core/security_settings.py:967
+msgid ""
+"Every session of the account ends, and the password no longer signs it in on its own: a sign-in "
+"with the password alone is signed out at once. One that also gives an authenticator code, or a "
+"code emailed to the account, opens only Choose a new password until a new password is saved, once "
+"it has set up a second sign-in factor where the laboratory requires one of the account. A reset "
+"through an emailed link, or a password a superuser sets, also lifts the mark; the marked password "
+"cannot be chosen again. Superusers cannot mark their own password, a shared demonstration "
+"account's or one of an account without a password. Where the deployment sends email, the person "
+"is sent a notice of the mark. Each mark is kept in the audit history."
+msgstr ""
+"Se terminan todas las sesiones de la cuenta. Iniciar sesión solo con la contraseña comprometida "
+"provoca un cierre inmediato. Si se proporciona además un código de la aplicación de autenticación "
+"o enviado por correo, solo se abre «Elegir una contraseña nueva» hasta que se guarde. Si el "
+"laboratorio exige un segundo factor, antes debe configurarse. Un restablecimiento por correo o "
+"una contraseña fijada por un superusuario también quitan la marca. La contraseña marcada no puede "
+"volver a elegirse. Los superusuarios no pueden marcar su propia contraseña, la de una cuenta de "
+"demostración compartida ni una cuenta sin contraseña. Si el despliegue envía correos, se avisa a "
+"la persona. Cada marca se registra en el historial de auditoría."
+
+#: core/security_settings.py:985 core/security_settings.py:989
+msgid "Pages kept by the browser"
+msgstr "Páginas guardadas por el navegador"
+
+#: core/security_settings.py:993
+msgid ""
+"Every answer to a signed-in session is marked not to be stored (no-store), so the browser keeps "
+"no copy of a page to show after sign-out. Static files, such as styles and scripts, and the "
+"laboratory's logo are kept."
+msgstr ""
+"Las respuestas a sesiones iniciadas se marcan como no almacenables (no-store) para que el "
+"navegador no pueda mostrar una copia después del cierre de sesión. Sí se guardan los archivos "
+"estáticos, como estilos y scripts, y el logotipo del laboratorio."
+
+#: core/security_settings.py:1002 core/security_settings.py:1007
+msgid "Typing at a sign-out"
+msgstr "Texto introducido al cerrar sesión"
+
+#: core/security_settings.py:1008
+msgid "Kept for 24 hours when a session limit signs the person out"
+msgstr "Se conserva durante 24 horas si un límite de sesión provoca el cierre"
+
+#: core/security_settings.py:1011
+msgid ""
+"What was typed in a form that keeps typing (a client organization's form, and the forms feature "
+"work marks) is kept in the database, for that account in that browser only, never in the "
+"browser's storage, and given back once in the same form when the person signs in again. A form "
+"that names the version of the record it was typed against keeps it, and its save is refused when "
+"the record changed since. Files, passwords and fields that hold patient information are not kept. "
+"Sign out discards it; the scheduled job removes it 24 hours after the sign-out."
+msgstr ""
+"La información introducida en un formulario que conserva la entrada, como el de una organización "
+"cliente, se guarda en la base de datos para esa cuenta y ese navegador, sin usar el "
+"almacenamiento del navegador. Al volver a iniciar sesión aparece una sola vez en el mismo "
+"formulario. Si el formulario indica la versión del registro, la conserva y rechaza guardar si el "
+"registro cambió. No se conservan archivos, contraseñas ni campos con información de pacientes. "
+"«Cerrar sesión» descarta la entrada. La tarea programada la elimina 24 horas después del cierre."
+
+#: core/security_settings.py:1026 core/security_settings.py:1030
+msgid "Session cookie"
+msgstr "Cookie de sesión"
+
+#: core/security_settings.py:1031
+msgid "Sent over HTTPS only and hidden from page scripts"
+msgstr "Solo se envía por HTTPS y se oculta a los scripts de la página"
+
+#: core/security_settings.py:1033
+msgid "Also sent over plain HTTP and hidden from page scripts"
+msgstr "También se envía por HTTP sin cifrar y se oculta a los scripts de la página"
+
+#: core/security_settings.py:1038
+msgid "In this release's configuration that happens only in debug mode, for local development."
+msgstr ""
+"Con la configuración de esta versión, solo ocurre en modo de depuración, para el desarrollo local."
+
+#: core/security_settings.py:1088
+msgid "Confirmation before a reveal"
+msgstr "Confirmación antes de mostrar información"
+
+#: core/security_settings.py:1092
+#, python-format
+msgid ""
+"Staff confirm it is them before the first reveal in each session: their password and, where they "
+"have an authenticator app, a code from it or a recovery code (an account without a password gives "
+"the code alone). A confirmation given in the last %(duration)s for another change counts."
+msgstr ""
+"El personal confirma su identidad antes de mostrar información por primera vez en cada sesión. "
+"Introduce su contraseña y, si tiene una aplicación de autenticación, un código de esa aplicación "
+"o de recuperación. En una cuenta sin contraseña basta con el código. Cuenta también una "
+"confirmación realizada en los últimos %(duration)s para otro cambio."
+
+#: core/security_settings.py:1100
+msgid ""
+"A reveal asks for nothing more than the permission. The admin role can ask staff to confirm it is "
+"them before the first reveal in each session."
+msgstr ""
+"Para mostrar información solo se necesita el permiso. El administrador puede pedir que el "
+"personal confirme su identidad antes de mostrarla por primera vez en cada sesión."
+
+#: core/security_settings.py:1115
+#, python-format
+msgid "%(count)s active staff account"
+msgid_plural "%(count)s active staff accounts"
+msgstr[0] "%(count)s cuenta activa del personal"
+msgstr[1] "%(count)s cuentas activas del personal"
+
+#: core/security_settings.py:1119
+msgid ""
+"A superuser grants it to a person or to a role group, with an optional last day; no role has it "
+"otherwise, the admin role included. Counted: active staff accounts with a laboratory role that "
+"hold it. The second-factor rule above can require a second factor of every holder."
+msgstr ""
+"Un superusuario concede el permiso a una persona o a un grupo de rol, con una fecha de fin "
+"opcional. Ningún rol lo tiene de otro modo, incluido el de administrador. Se cuentan las cuentas "
+"activas del personal con un rol de laboratorio que tienen el permiso. La regla del segundo factor "
+"puede exigirlo a todas esas cuentas."
+
+#: core/security_settings.py:1129
+msgid "Fields that hold patient information"
+msgstr "Campos con información de pacientes"
+
+#: core/security_settings.py:1130
+#, python-format
+msgid "%(count)s field"
+msgid_plural "%(count)s fields"
+msgstr[0] "%(count)s campo"
+msgstr[1] "%(count)s campos"
+
+#: core/security_settings.py:1132
+msgid "None in this release"
+msgstr "Ninguno en esta versión"
+
+#: core/security_settings.py:1135
+msgid ""
+"This application uses participant codes only. There are no fields for a participant's identifying "
+"details. Study assignments and site grants control access to coded records. Keep the key linking "
+"codes to people outside this system."
+msgstr ""
+"La aplicación solo usa códigos de participante. No hay campos para sus datos identificativos. Las "
+"asignaciones de estudio y los permisos de centro controlan el acceso a los registros codificados. "
+"Mantenga fuera del sistema la clave que vincula los códigos con las personas."
+
+#: core/security_settings.py:1143 core/security_settings.py:1195
+msgid "Kept out of"
+msgstr "Se excluye de"
+
+#: core/security_settings.py:1144
+msgid "Email, logs, audit details and kept typing"
+msgstr "Correo electrónico, registros, detalles de auditoría y texto conservado"
+
+#: core/security_settings.py:1147
+msgid ""
+"A notice names a record's number only and is refused if it carries a marked field. The request "
+"log and the sign-in log hold no path, query, form value or record content. A change history says "
+"that a marked field changed, never what it held. Typing kept at a sign-out never keeps a marked "
+"field."
+msgstr ""
+"Los avisos mencionan solo el número del registro y se rechazan si contienen un campo marcado. Los "
+"registros de solicitudes y conexiones no guardan rutas, consultas, valores de formulario ni "
+"contenido del registro. El historial indica que un campo marcado cambió sin guardar su contenido. "
+"El texto conservado al cerrar sesión nunca incluye campos marcados."
+
+#: core/security_settings.py:1156
+msgid "Browser copies"
+msgstr "Copias del navegador"
+
+#: core/security_settings.py:1157
+msgid "Not stored"
+msgstr "No se guardan"
+
+#: core/security_settings.py:1160
+msgid ""
+"Every answer to a signed-in session is marked not to be stored (no-store), so a page that showed "
+"patient information is not kept by the browser after sign-out."
+msgstr ""
+"Las respuestas a sesiones iniciadas se marcan como no almacenables (no-store). Así, el navegador "
+"no conserva una página con información de pacientes después del cierre de sesión."
+
+#: core/security_settings.py:1172
+msgid "Change history"
+msgstr "Historial de cambios"
+
+#: core/security_settings.py:1173
+msgid "Kept, never changed"
+msgstr "Se conserva sin modificaciones"
+
+#: core/security_settings.py:1176
+msgid ""
+"Each change to the laboratory profile, client organizations, accounts, roles and settings is "
+"recorded with who made it, when and, where the page asks, why. The database refuses to change or "
+"delete a recorded change, an access record, a sign-in history entry, a deactivation record or a "
+"file."
+msgstr ""
+"Cada cambio en el perfil del laboratorio, las organizaciones cliente, las cuentas, los roles y la "
+"configuración registra quién lo hizo, cuándo y, donde se solicita, el motivo. La base de datos "
+"impide modificar o eliminar un cambio registrado, un acceso, una entrada del historial de inicio "
+"de sesión, un registro de desactivación o un archivo."
+
+#: core/security_settings.py:1184
+msgid "Access records"
+msgstr "Registros de acceso"
+
+#: core/security_settings.py:1185
+msgid "Recorded for each sensitive read"
+msgstr "Se registra cada consulta de datos sensibles"
+
+#: core/security_settings.py:1188
+msgid ""
+"Each file download, and each read of a record the application marks as sensitive, is recorded "
+"with the account, the time and the request ID, never with what was shown. A page is not sent if "
+"its record cannot be written."
+msgstr ""
+"Cada descarga y cada consulta de un registro marcado como sensible se anota con la cuenta, la "
+"hora y el identificador de la solicitud, sin conservar lo que se mostró. Si no se puede guardar "
+"el acceso, no se envía la página."
+
+#: core/security_settings.py:1196
+msgid "Email, logs and audit details"
+msgstr "Correo electrónico, registros y detalles de auditoría"
+
+#: core/security_settings.py:1199
+msgid ""
+"Email notices name a record's number only. The request log and the sign-in log hold no record "
+"content, typed sign-in name or password. A file's audit details hold its size, type and checksum, "
+"never its name."
+msgstr ""
+"Los avisos por correo solo mencionan el número del registro. Los registros de solicitudes y "
+"conexiones no guardan el contenido del registro, el identificador de acceso ni la contraseña "
+"introducidos. La auditoría de un archivo guarda el tamaño, el tipo y la suma de comprobación, sin "
+"guardar su nombre."
+
+#: core/security_settings.py:1212
+#, python-format
+msgid "Browsers are told to use only HTTPS for %(duration)s (SECURE_HSTS_SECONDS)."
+msgstr "Se indica al navegador que use solo HTTPS durante %(duration)s (SECURE_HSTS_SECONDS)."
+
+#: core/security_settings.py:1215
+msgid "Browsers are not told to keep using HTTPS (SECURE_HSTS_SECONDS is 0)."
+msgstr "No se indica al navegador que siga usando HTTPS (SECURE_HSTS_SECONDS es 0)."
+
+#: core/security_settings.py:1218
+msgid ""
+"The value sent to tell browsers to keep using HTTPS is invalid, so browsers ignore it "
+"(SECURE_HSTS_SECONDS is negative)."
+msgstr ""
+"La indicación de seguir usando HTTPS no es válida y el navegador la ignora (SECURE_HSTS_SECONDS "
+"es negativo)."
+
+#: core/security_settings.py:1221
+msgid "Plain HTTP requests are redirected. "
+msgstr "Se redirigen las solicitudes HTTP sin cifrar. "
+
+#: core/security_settings.py:1222 core/security_settings_views.py:119
+msgid "Required"
+msgstr "Obligatorio"
+
+#: core/security_settings.py:1226 templates/core/_second_factor_panel.html:21
+msgid "Not required"
+msgstr "No obligatorio"
+
+#: core/security_settings.py:1229
+msgid ""
+"Plain HTTP requests are not redirected. In this release's configuration that happens only in "
+"debug mode, for local development."
+msgstr ""
+"No se redirigen las solicitudes HTTP sin cifrar. Con la configuración de esta versión, solo "
+"ocurre en modo de depuración para el desarrollo local."
+
+#: core/security_settings.py:1251 core/security_settings.py:1274
+msgid "Content security policy"
+msgstr "Política de seguridad de contenido"
+
+#: core/security_settings.py:1261
+msgid "The deployment set an empty policy, so pages may load anything."
+msgstr ""
+"El despliegue tiene una política vacía, así que las páginas pueden cargar cualquier recurso."
+
+#: core/security_settings.py:1264
+msgid "The application's default"
+msgstr "Predeterminada de la aplicación"
+
+#: core/security_settings.py:1266
+msgid ""
+"Pages load scripts, styles and fonts only from the application, and images from the application "
+"or embedded in the page (data:)."
+msgstr ""
+"Las páginas solo cargan scripts, estilos y fuentes de la aplicación, e imágenes de la aplicación "
+"o incrustadas en la página (data:)."
+
+#: core/security_settings.py:1270
+msgid "Replaced by the deployment"
+msgstr "Sustituida por el despliegue"
+
+#: core/security_settings.py:1271
+msgid "The deployment's policy decides what pages may load."
+msgstr "La política del despliegue determina qué pueden cargar las páginas."
+
+#: core/security_settings.py:1295
+msgid "Sign-in"
+msgstr "Inicio de sesión"
+
+#: core/security_settings.py:1296
+msgctxt "security settings section"
+msgid "Sessions"
+msgstr "Sesiones"
+
+#: core/security_settings.py:1297
+msgid "Records and history"
+msgstr "Registros e historial"
+
+#: core/security_settings.py:1298
+msgid "Patient information"
+msgstr "Información de pacientes"
+
+#: core/security_settings.py:1299
+msgid "Connection"
+msgstr "Conexión"
+
+#: core/security_settings_views.py:50 core/templatetags/navigation.py:171
+#: templates/core/reveal_confirmation_form.html:10 templates/core/second_factor_form.html:10
+#: templates/core/session_limits_form.html:10
+msgid "Security settings"
+msgstr "Configuración de seguridad"
+
+#: core/security_settings_views.py:66 templates/core/_contacts_panel.html:12
+msgid "Security and privacy contacts"
+msgstr "Contactos de seguridad y privacidad"
+
+#: core/security_settings_views.py:67 templates/core/_session_limits_panel.html:8
+msgid "Session limits"
+msgstr "Límites de sesión"
+
+#: core/security_settings_views.py:71 templates/core/security_settings.html:53
+msgid "About this page"
+msgstr "Acerca de esta página"
+
+#: core/security_settings_views.py:89
+#, python-format
+msgid "%(duration)s without activity"
+msgstr "%(duration)s de inactividad"
+
+#: core/security_settings_views.py:90
+#, python-format
+msgid "longest session %(duration)s"
+msgstr "duración máxima de %(duration)s"
+
+#: core/security_settings_views.py:97
+#, python-format
+msgid "%(current)s (was %(previous)s)"
+msgstr "%(current)s (antes %(previous)s)"
+
+#: core/security_settings_views.py:116
+#, python-format
+msgid "Required: %(roles)s"
+msgstr "Obligatorio: %(roles)s"
+
+#: core/security_settings_views.py:129
+#, python-format
+msgid "Required of: %(accounts)s"
+msgstr "Obligatorio para: %(accounts)s"
+
+#: core/security_settings_views.py:131 core/security_settings_views.py:150
+#, python-format
+msgid "%(current)s (was: %(previous)s)"
+msgstr "%(current)s (antes: %(previous)s)"
+
+#: core/security_settings_views.py:146
+#, python-format
+msgid "Confirm it is you before the first reveal in a session: %(setting)s"
+msgstr "Confirmación de identidad antes del primer acceso de la sesión: %(setting)s"
+
+#: core/security_settings_views.py:194
+msgid "No such session limits."
+msgstr "No existen esos límites de sesión."
+
+#: core/security_settings_views.py:220
+#, python-format
+msgid "%(audience)s session limits saved."
+msgstr "Se guardaron los límites de sesión (%(audience)s)."
+
+#: core/security_settings_views.py:260
+msgid "Second sign-in factor rule saved."
+msgstr "Se guardó la regla del segundo factor de inicio de sesión."
+
+#: core/security_settings_views.py:268 templates/core/_second_factor_panel.html:10
+msgid "Edit second sign-in factor rule"
+msgstr "Editar regla del segundo factor de inicio de sesión"
+
+#: core/security_settings_views.py:299
+msgid "Confirmation before revealing patient information saved."
+msgstr "Se guardó la confirmación antes de mostrar información de pacientes."
+
+#: core/security_settings_views.py:308 templates/core/_reveal_confirmation_panel.html:9
+msgid "Edit confirmation before revealing patient information"
+msgstr "Editar confirmación antes de mostrar información de pacientes"
+
+#: core/session_limits.py:95
+#, python-format
+msgid ""
+"The %(audience)s session limits were changed after you opened this form. Your input has been "
+"kept; reload and compare the current limits before saving again."
+msgstr ""
+"Los límites de sesión (%(audience)s) cambiaron desde que abrió este formulario. Se conservó lo "
+"que introdujo. Vuelva a cargar la página y compare los límites actuales antes de guardar de nuevo."
+
+#: core/templatetags/announcements.py:67
+msgid "Site coordinator"
+msgstr "Coordinador del centro"
+
+#: core/templatetags/announcements.py:68
+msgid "Site coordinator · restricted site"
+msgstr "Coordinador del centro · centro restringido"
+
+#: core/templatetags/announcements.py:80
+msgid "Demo account"
+msgstr "Cuenta de demostración"
+
+#: core/templatetags/announcements.py:81
+msgid "Choose a role to fill the form"
+msgstr "Elija un rol para completar el formulario"
+
+#: core/templatetags/navigation.py:52 core/views.py:294
+msgid "Dashboard"
+msgstr "Panel de control"
+
+#: core/templatetags/navigation.py:55
+msgid "Studies"
+msgstr "Estudios"
+
+#: core/templatetags/navigation.py:84
+msgid "Visits"
+msgstr "Visitas"
+
+#: core/templatetags/navigation.py:91
+msgid "Specimens"
+msgstr "Muestras"
+
+#: core/templatetags/navigation.py:107
+msgid "Discrepancies"
+msgstr "Discrepancias"
+
+#: core/templatetags/navigation.py:114
+msgid "Results"
+msgstr "Resultados"
+
+#: core/templatetags/navigation.py:121
+msgid "Sponsor transfers"
+msgstr "Transferencias al patrocinador"
+
+#: core/templatetags/navigation.py:176 core/views.py:329
+msgid "Record retention"
+msgstr "Conservación de registros"
+
+#: core/templatetags/navigation.py:178
+msgid "Scheduled jobs"
+msgstr "Tareas programadas"
+
+#: core/templatetags/navigation.py:192
+msgctxt "portal navigation"
+msgid "Home"
+msgstr "Inicio"
+
+#: core/templatetags/navigation.py:195
+msgid "Study visits"
+msgstr "Visitas del estudio"
+
+#: core/templatetags/navigation.py:214 core/views.py:34
+msgid "Research"
+msgstr "Investigación"
+
+#: core/templatetags/navigation.py:217 core/views.py:34 templates/core/dashboard.html:77
+msgid "Clients"
+msgstr "Clientes"
+
+#: core/templatetags/navigation.py:220
+msgid "Setup"
+msgstr "Configuración"
+
+#: core/templatetags/ui.py:619
+msgctxt "audit action"
+msgid "Announcement changed"
+msgstr "Anuncio modificado"
+
+#: core/templatetags/ui.py:620
+msgctxt "audit action"
+msgid "Announcement posted"
+msgstr "Anuncio publicado"
+
+#: core/templatetags/ui.py:621
+msgctxt "audit action"
+msgid "Announcement withdrawn"
+msgstr "Anuncio retirado"
+
+#: core/templatetags/ui.py:622
+msgctxt "audit action"
+msgid "Lab profile changed"
+msgstr "Perfil del laboratorio modificado"
+
+#: core/templatetags/ui.py:623
+msgctxt "audit action"
+msgid "Lab logo changed"
+msgstr "Logotipo del laboratorio modificado"
+
+#: core/templatetags/ui.py:624
+msgctxt "audit action"
+msgid "Lab logo removed"
+msgstr "Logotipo del laboratorio retirado"
+
+#: core/templatetags/ui.py:625
+msgctxt "audit action"
+msgid "Lab certificate added"
+msgstr "Certificado del laboratorio añadido"
+
+#: core/templatetags/ui.py:626
+msgctxt "audit action"
+msgid "Lab certificate changed"
+msgstr "Certificado del laboratorio modificado"
+
+#: core/templatetags/ui.py:627
+msgctxt "audit action"
+msgid "Lab certificate removed"
+msgstr "Certificado del laboratorio retirado"
+
+#: core/templatetags/ui.py:628
+msgctxt "audit action"
+msgid "Lab contact changed"
+msgstr "Contacto del laboratorio modificado"
+
+#: core/templatetags/ui.py:629
+msgctxt "audit action"
+msgid "Lab session limits changed"
+msgstr "Límites de sesión del laboratorio modificados"
+
+#: core/templatetags/ui.py:631
+msgctxt "audit action"
+msgid "Lab second factor rule changed"
+msgstr "Regla del segundo factor del laboratorio modificada"
+
+#: core/templatetags/ui.py:634
+msgctxt "audit action"
+msgid "Lab reveal confirmation changed"
+msgstr "Confirmación para mostrar información de pacientes modificada"
+
+#: core/views.py:36
+msgid "Needs a decision"
+msgstr "Requiere una decisión"
+
+#: core/views.py:37
+msgid "Waiting"
+msgstr "En espera"
+
+#: core/views.py:38
+msgid "In review"
+msgstr "En revisión"
+
+#: core/views.py:39
+msgid "Needs attention"
+msgstr "Requiere atención"
+
+#: core/views.py:65
+#, python-format
+msgid "%(count)s study"
+msgid_plural "%(count)s studies"
+msgstr[0] "%(count)s estudio"
+msgstr[1] "%(count)s estudios"
+
+#: core/views.py:66
+#, python-format
+msgid "%(count)s specimen"
+msgid_plural "%(count)s specimens"
+msgstr[0] "%(count)s muestra"
+msgstr[1] "%(count)s muestras"
+
+#: core/views.py:67
+#, python-format
+msgid "%(count)s discrepancy"
+msgid_plural "%(count)s discrepancies"
+msgstr[0] "%(count)s discrepancia"
+msgstr[1] "%(count)s discrepancias"
+
+#: core/views.py:68
+#, python-format
+msgid "%(count)s organization"
+msgid_plural "%(count)s organizations"
+msgstr[0] "%(count)s organización"
+msgstr[1] "%(count)s organizaciones"
+
+#: core/views.py:88
+msgid "Protocol drafts"
+msgstr "Borradores de protocolo"
+
+#: core/views.py:95
+msgid "In preparation"
+msgstr "En preparación"
+
+#: core/views.py:96
+msgid "Review the visit plan before publishing the protocol."
+msgstr "Revise el plan de visitas antes de publicar el protocolo."
+
+#: core/views.py:100
+msgid "Awaiting receipt"
+msgstr "Pendiente de recepción"
+
+#: core/views.py:107
+msgid "Compare the containers received with the shipment manifest."
+msgstr "Compare los recipientes recibidos con el manifiesto del envío."
+
+#: core/views.py:111
+msgid "Open discrepancies"
+msgstr "Discrepancias abiertas"
+
+#: core/views.py:119
+msgid "Check the site reply and the laboratory decision still needed."
+msgstr "Compruebe la respuesta del centro y qué decisión queda pendiente en el laboratorio."
+
+#: core/views.py:134
+msgid "Awaiting result entry"
+msgstr "Pendiente de registrar resultados"
+
+#: core/views.py:135
+msgid "Enter a result for each eligible specimen."
+msgstr "Registre un resultado para cada muestra apta."
+
+#: core/views.py:140
+msgctxt "dashboard queue"
+msgid "Returned for correction"
+msgstr "Devueltos para corrección"
+
+#: core/views.py:141
+msgid "Read the review before entering a new revision."
+msgstr "Lea la revisión antes de registrar una nueva versión."
+
+#: core/views.py:146
+msgid "Quality holds"
+msgstr "Retenciones por calidad"
+
+#: core/views.py:147
+msgid "Check the quality decision before entering a new revision."
+msgstr "Compruebe la decisión de calidad antes de registrar una nueva versión."
+
+#: core/views.py:164
+msgid "Awaiting independent review"
+msgstr "Pendiente de revisión independiente"
+
+#: core/views.py:172
+msgid "A different reviewer must decide on each submitted result."
+msgstr "Cada resultado enviado requiere la decisión de otro revisor."
+
+#: core/views.py:182
+msgid "Affected deliveries"
+msgstr "Entregas afectadas"
+
+#: core/views.py:185
+msgid "The last delivered revision differs from the current release or is on hold."
+msgstr "La última versión entregada difiere de la versión liberada actualmente o está retenida."
+
+#: core/views.py:189
+msgid "Transfer setup"
+msgstr "Configuración de transferencias"
+
+#: core/views.py:192
+msgid "Studies without a transfer specification. Publish tests before mapping them."
+msgstr "Estudios sin especificación de transferencia. Publique las pruebas antes de asignarlas."
+
+#: core/views.py:196
+msgid "Results to prepare"
+msgstr "Resultados por preparar"
+
+#: core/views.py:199
+msgid "Released results for a new file. Check the mapping for any new tests."
+msgstr "Resultados liberados para un archivo nuevo. Compruebe la asignación de las pruebas nuevas."
+
+#: core/views.py:203
+msgid "Prepared files to review"
+msgstr "Archivos preparados por revisar"
+
+#: core/views.py:206
+msgid "Check the file is still current. Never send a superseded preparation."
+msgstr "Compruebe que el archivo sigue vigente. No envíe una preparación reemplazada."
+
+#: core/views.py:210
+msgid "Awaiting sponsor response"
+msgstr "Pendiente de respuesta del patrocinador"
+
+#: core/views.py:213
+msgid "Studies with a handoff awaiting the sponsor's acceptance or rejection."
+msgstr "Estudios con una entrega pendiente de aceptación o rechazo por el patrocinador."
+
+#: core/views.py:217
+msgid "Acknowledgements to review"
+msgstr "Acuses de recibo por revisar"
+
+#: core/views.py:220
+msgid "Studies with unresolved row findings, even after a final sponsor response."
+msgstr ""
+"Estudios con incidencias de filas aún abiertas, incluso tras la respuesta definitiva del "
+"patrocinador."
+
+#: core/views.py:245
+msgid "Active organizations without an active contact"
+msgstr "Organizaciones activas sin contacto activo"
+
+#: core/views.py:253
+msgid "Incomplete"
+msgstr "Incompleto"
+
+#: core/views.py:254
+msgid "Add the people the laboratory deals with there."
+msgstr "Añada las personas con las que trata el laboratorio en esas organizaciones."
+
+#: core/views.py:387
+msgid "What's new is part of the staff workspace."
+msgstr "Novedades forma parte del espacio de trabajo del personal."
+
+#: core/widgets.py:55
+msgid "Select…"
+msgstr "Seleccione…"
+
+#: core/widgets.py:59
+msgctxt "choice outside the list"
+msgid "Other…"
+msgstr "Otro…"
+
+#: core/widgets.py:70
+msgid "Describe the value after choosing \"Other\"."
+msgstr "Describa el valor tras elegir «Otro»."
+
+#: templates/core/_contacts_panel.html:16
+msgid "Contact"
+msgstr "Contacto"
+
+#: templates/core/_contacts_panel.html:35
+msgid ""
+"Who staff turn to about the security of the laboratory's systems and about the privacy of the "
+"personal information it holds. Client portal accounts do not see them. Only the admin role "
+"changes them, with a reason."
+msgstr ""
+"Personas u oficinas a las que el personal acude para cuestiones de seguridad de los sistemas del "
+"laboratorio y privacidad de la información personal que conserva. Las cuentas del portal no los "
+"ven. Solo el administrador puede cambiarlos, con un motivo."
+
+#: templates/core/_reveal_confirmation_panel.html:13 templates/core/security_settings.html:32
+msgid "Setting"
+msgstr "Configuración"
+
+#: templates/core/_reveal_confirmation_panel.html:14 templates/core/security_settings.html:33
+msgid "In force"
+msgstr "En vigor"
+
+#: templates/core/_reveal_confirmation_panel.html:24
+msgid ""
+"When it is asked, staff who can view patient information confirm it is them before they first "
+"reveal a patient's details after signing in: their password and, where they have an authenticator "
+"app, a code from it or a recovery code (an account without a password gives the code alone). Each "
+"reveal is recorded either way. Only the admin role changes this, with a reason."
+msgstr ""
+"Si se pide confirmación, el personal autorizado confirma su identidad antes de mostrar por "
+"primera vez datos de un paciente tras iniciar sesión. Introduce su contraseña y, si tiene una "
+"aplicación de autenticación, un código de esa aplicación o de recuperación. En una cuenta sin "
+"contraseña basta con el código. Cada acceso queda registrado de todos modos. Solo el "
+"administrador puede cambiar esta opción, con un motivo."
+
+#: templates/core/_second_factor_panel.html:14 templates/core/_session_limits_panel.html:12
+msgid "Accounts"
+msgstr "Cuentas"
+
+#: templates/core/_second_factor_panel.html:15
+msgid "Second factor"
+msgstr "Segundo factor"
+
+#: templates/core/_second_factor_panel.html:27
+#, python-format
+msgid "Active accounts required to have one: %(covered)s; without one yet: %(missing)s."
+msgstr "Cuentas activas que deben tenerlo: %(covered)s. De ellas, aún no lo tienen: %(missing)s."
+
+#: templates/core/_second_factor_panel.html:27
+msgid ""
+"A required account without one sets it up at its next sign-in and reaches nothing else first; "
+"sessions the rule did not cover at sign-in are not interrupted. Only the admin role changes this, "
+"with a reason."
+msgstr ""
+"Las cuentas obligadas que aún no lo tienen lo configuran al iniciar sesión de nuevo, antes de "
+"acceder a cualquier otra página. Las sesiones a las que no se aplicaba la regla al inicio no se "
+"interrumpen. Solo el administrador puede cambiarla, con un motivo."
+
+#: templates/core/_session_limits_panel.html:20
+#, python-format
+msgid "%(minutes)s minute"
+msgid_plural "%(minutes)s minutes"
+msgstr[0] "%(minutes)s minuto"
+msgstr[1] "%(minutes)s minutos"
+
+#: templates/core/_session_limits_panel.html:21
+#, python-format
+msgid "%(hours)s hour"
+msgid_plural "%(hours)s hours"
+msgstr[0] "%(hours)s hora"
+msgstr[1] "%(hours)s horas"
+
+#: templates/core/_session_limits_panel.html:27
+msgid ""
+"Pages warn 2 minutes before signing out for no activity and offer Stay signed in, and 5 minutes "
+"before the longest session ends; the admin console does not warn. Set from 5 to 60 minutes and "
+"from 1 to 24 hours. Only the admin role changes them, with a reason."
+msgstr ""
+"Las páginas avisan 2 minutos antes de cerrar por inactividad y ofrecen mantener la sesión "
+"abierta. También avisan 5 minutos antes de alcanzar la duración máxima. La consola de "
+"administración no avisa. Los límites se fijan entre 5 y 60 minutos y entre 1 y 24 horas. Solo el "
+"administrador puede cambiarlos, con un motivo."
+
+#: templates/core/announcement_form.html:11
+#, python-format
+msgid ""
+"This announcement was withdrawn on %(withdrawn_at)s and is no longer shown. It cannot be changed; "
+"post a new announcement instead."
+msgstr ""
+"Este anuncio se retiró el %(withdrawn_at)s y ya no se muestra. No se puede modificar. Publique un "
+"anuncio nuevo."
+
+#: templates/core/announcement_form.html:14 templates/core/lab_contact_form.html:14
+#: templates/core/lab_profile_form.html:12 templates/core/reveal_confirmation_form.html:12
+#: templates/core/second_factor_form.html:12 templates/core/session_limits_form.html:12
+msgid "Changes are audited with before and after values."
+msgstr "Se registran los cambios con los valores anteriores y nuevos."
+
+#: templates/core/announcement_list.html:9
+msgid "Notices for the sign-in page, the staff dashboard and the client portal home page."
+msgstr ""
+"Avisos para la página de inicio de sesión, el panel de control del personal y el inicio del "
+"portal de clientes."
+
+#: templates/core/announcement_list.html:14
+msgid "Filter announcements"
+msgstr "Filtrar anuncios"
+
+#: templates/core/announcement_list.html:15
+msgid "announcements"
+msgstr "anuncios"
+
+#: templates/core/announcement_list.html:15
+msgid "Correct the highlighted filter above."
+msgstr "Corrija el filtro resaltado arriba."
+
+#: templates/core/announcement_list.html:15
+msgid "No announcements match these filters"
+msgstr "Ningún anuncio coincide con estos filtros"
+
+#: templates/core/announcement_list.html:15
+msgid "Change or clear the filters."
+msgstr "Cambie o borre los filtros."
+
+#: templates/core/announcement_list.html:15
+msgid "No announcements yet"
+msgstr "Aún no hay anuncios"
+
+#: templates/core/announcement_list.html:15
+msgid ""
+"Post a notice for the sign-in page, for staff or for client users, for example a holiday closure "
+"or planned maintenance."
+msgstr ""
+"Publique un aviso para la página de inicio de sesión, el personal o los usuarios del portal. Por "
+"ejemplo, un cierre por festivo o mantenimiento programado."
+
+#: templates/core/announcement_list.html:36
+#, python-format
+msgid "Withdraw %(title)s"
+msgstr "Retirar «%(title)s»"
+
+#: templates/core/announcement_list.html:36
+msgid "Withdraw"
+msgstr "Retirar"
+
+#: templates/core/announcement_list.html:46
+msgid "Withdraw announcement"
+msgstr "Retirar anuncio"
+
+#: templates/core/announcement_list.html:46
+msgid ""
+"It stops showing everywhere straight away and cannot be shown again or changed. It stays in this "
+"list with its history."
+msgstr ""
+"Deja de mostrarse de inmediato en todos los lugares y no se puede volver a mostrar ni modificar. "
+"Permanece en esta lista con su historial."
+
+#: templates/core/confirm_before_reveal.html:11
+msgid ""
+"Your laboratory asks you to confirm it is you before you first reveal patient information in a "
+"session."
+msgstr ""
+"Su laboratorio le pide que confirme su identidad antes de mostrar información de pacientes por "
+"primera vez en una sesión."
+
+#: templates/core/confirm_before_reveal.html:14
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: templates/core/confirm_before_reveal.html:15
+msgid ""
+"Each reveal is still recorded with your name and the time. Nothing is revealed until you choose "
+"Reveal again."
+msgstr ""
+"Cada vez que se muestra información, se registra su nombre y la hora. Vuelva a elegir «Mostrar» "
+"para ver la información."
+
+#: templates/core/dashboard.html:4
+msgid "New study"
+msgstr "Nuevo estudio"
+
+#: templates/core/dashboard.html:10 templates/core/dashboard.html:11
+msgid "Your work queues"
+msgstr "Sus colas de trabajo"
+
+#: templates/core/dashboard.html:12 templates/core/dashboard.html:99
+msgid "Queue definitions"
+msgstr "Definición de las colas"
+
+#: templates/core/dashboard.html:16
+#, python-format
+msgid "%(area)s queues"
+msgstr "Colas de %(area)s"
+
+#: templates/core/dashboard.html:23
+#, python-format
+msgid "Oldest %(age)s"
+msgstr "Más antiguo: hace %(age)s"
+
+#: templates/core/dashboard.html:32
+msgid "Nothing is waiting for you right now."
+msgstr "No tiene tareas pendientes en este momento."
+
+#: templates/core/dashboard.html:39
+msgid "Your studies"
+msgstr "Sus estudios"
+
+#: templates/core/dashboard.html:40
+msgid "All studies"
+msgstr "Todos los estudios"
+
+#: templates/core/dashboard.html:43
+msgid "Study"
+msgstr "Estudio"
+
+#: templates/core/dashboard.html:43
+msgid "Protocol"
+msgstr "Protocolo"
+
+#: templates/core/dashboard.html:48
+msgid "Locked"
+msgstr "Bloqueado"
+
+#: templates/core/dashboard.html:48
+msgid "Draft open"
+msgstr "Borrador abierto"
+
+#: templates/core/dashboard.html:48
+msgid "Published"
+msgstr "Publicado"
+
+#: templates/core/dashboard.html:56
+msgid "Visits awaiting dispatch"
+msgstr "Visitas pendientes de envío"
+
+#: templates/core/dashboard.html:57
+msgid "All pending"
+msgstr "Todas las pendientes"
+
+#: templates/core/dashboard.html:60
+msgid "Study and visit"
+msgstr "Estudio y visita"
+
+#: templates/core/dashboard.html:76 templates/core/dashboard.html:77
+msgid "Recently added organizations"
+msgstr "Organizaciones añadidas recientemente"
+
+#: templates/core/dashboard.html:78
+msgid "All client organizations"
+msgstr "Todas las organizaciones cliente"
+
+#: templates/core/dashboard.html:78
+msgid "All organizations"
+msgstr "Todas las organizaciones"
+
+#: templates/core/dashboard.html:79
+msgid "client organizations"
+msgstr "organizaciones cliente"
+
+#: templates/core/dashboard.html:79
+msgid "Organizations appear here once they are added."
+msgstr "Las organizaciones aparecen aquí al añadirlas."
+
+#: templates/core/dashboard.html:83
+msgid "Location"
+msgstr "Ubicación"
+
+#: templates/core/dashboard.html:100
+msgid "A record can appear in more than one queue."
+msgstr "Un registro puede aparecer en más de una cola."
+
+#: templates/core/dashboard.html:102
+#, python-format
+msgid "Oldest since %(oldest)s."
+msgstr "El más antiguo data del %(oldest)s."
+
+#: templates/core/lab_contact_form.html:15
+msgid ""
+"Staff see this contact on the laboratory profile. Client portal accounts do not. Clear every "
+"field to remove it."
+msgstr ""
+"El personal ve este contacto en el perfil del laboratorio. Las cuentas del portal de clientes no "
+"lo ven. Borre todos los campos para quitarlo."
+
+#: templates/core/lab_contact_form.html:19 templates/core/lab_profile.html:18
+#: templates/core/lab_profile_form.html:17 templates/core/record_retention.html:15
+msgid "No laboratory configured"
+msgstr "No hay un laboratorio configurado"
+
+#: templates/core/lab_contact_form.html:19
+msgid "The laboratory is not configured yet, so it has no contacts to change."
+msgstr "El laboratorio aún no está configurado y no tiene contactos que modificar."
+
+#: templates/core/lab_profile.html:13
+msgid ""
+"The address, contact details, logo, certificates, director and security and privacy contacts of "
+"the laboratory."
+msgstr ""
+"Dirección, datos de contacto, logotipo, certificados, dirección del laboratorio y contactos de "
+"seguridad y privacidad."
+
+#: templates/core/lab_profile.html:18
+msgid "The laboratory is not configured yet, so it has no profile."
+msgstr "El laboratorio aún no está configurado y no tiene perfil."
+
+#: templates/core/lab_profile.html:24
+msgid "The laboratory name is set when the application is installed and is not changed here."
+msgstr ""
+"El nombre del laboratorio se establece al instalar la aplicación y no se puede cambiar aquí."
+
+#: templates/core/lab_profile.html:26
+msgid "Laboratory name"
+msgstr "Nombre del laboratorio"
+
+#: templates/core/lab_profile.html:36 templates/core/lab_profile.html:98
+msgid "Remove logo"
+msgstr "Quitar logotipo"
+
+#: templates/core/lab_profile.html:36 templates/core/lab_profile.html:77
+msgctxt "laboratory profile action"
+msgid "Remove"
+msgstr "Quitar"
+
+#: templates/core/lab_profile.html:38
+msgid "Laboratory logo"
+msgstr "Logotipo del laboratorio"
+
+#: templates/core/lab_profile.html:40
+msgid "Size"
+msgstr "Tamaño"
+
+#: templates/core/lab_profile.html:40
+#, python-format
+msgid "%(width)s × %(height)s pixels"
+msgstr "%(width)s × %(height)s píxeles"
+
+#: templates/core/lab_profile.html:44
+msgid "No logo"
+msgstr "Sin logotipo"
+
+#: templates/core/lab_profile.html:44
+msgid "The client portal shows the laboratory name without a logo."
+msgstr "El portal de clientes muestra el nombre del laboratorio sin logotipo."
+
+#: templates/core/lab_profile.html:51
+msgid ""
+"The laboratory director as the laboratory names them. The application checks nothing against it "
+"and it gives no account any right. Only the admin role changes it, with a reason."
+msgstr ""
+"La persona que el laboratorio identifica como su director. La aplicación no usa ese dato para "
+"verificar nada ni para conceder permisos. Solo el administrador puede cambiarlo, con un motivo."
+
+#: templates/core/lab_profile.html:54
+msgid "Certificates"
+msgstr "Certificados"
+
+#: templates/core/lab_profile.html:56
+msgid "certificates"
+msgstr "certificados"
+
+#: templates/core/lab_profile.html:56
+msgid "No certificates recorded"
+msgstr "No hay certificados registrados"
+
+#: templates/core/lab_profile.html:56
+msgid "Record the certifications and accreditations the laboratory holds, with their identifiers."
+msgstr "Registre las certificaciones y acreditaciones del laboratorio con sus identificadores."
+
+#: templates/core/lab_profile.html:77
+#, python-format
+msgid "Remove %(certificate)s"
+msgstr "Quitar «%(certificate)s»"
+
+#: templates/core/lab_profile.html:86
+msgid "How these details are used"
+msgstr "Cómo se usan estos datos"
+
+#: templates/core/lab_profile.html:88
+msgid ""
+"Staff read the whole profile. Client portal accounts see the address, contact details and logo on "
+"their portal home, not the security and privacy contacts or the certificates."
+msgstr ""
+"El personal puede leer todo el perfil. En su página de inicio, las cuentas del portal ven la "
+"dirección, los datos de contacto y el logotipo. Los contactos de seguridad y privacidad y los "
+"certificados son solo para el personal."
+
+#: templates/core/lab_profile.html:89
+msgid ""
+"A certificate's status is worked out from its recorded dates on today's date. Both dates are "
+"included, and a blank date sets no limit."
+msgstr ""
+"El estado del certificado se calcula comparando sus fechas con la de hoy. Se incluyen ambas "
+"fechas. Una fecha sin registrar no impone límite."
+
+#: templates/core/lab_profile.html:90
+msgid ""
+"The application keeps no register of what a certificate covers and checks nothing against any "
+"certificate."
+msgstr ""
+"La aplicación no registra el alcance de los certificados ni realiza comprobaciones con ellos."
+
+#: templates/core/lab_profile.html:95 templates/core/record_retention.html:23
+#: templates/core/security_settings.html:61
+msgid "No changes recorded"
+msgstr "No hay cambios registrados"
+
+#: templates/core/lab_profile.html:95
+msgid ""
+"Changes to the address, contact details, logo, certificates, director and security and privacy "
+"contacts are listed here."
+msgstr ""
+"Aquí se muestran los cambios de dirección, datos de contacto, logotipo, certificados, dirección "
+"del laboratorio y contactos de seguridad y privacidad."
+
+#: templates/core/lab_profile.html:98
+msgid ""
+"The client portal shows the laboratory name without a logo. The image stays stored for the "
+"profile history."
+msgstr ""
+"El portal muestra el nombre del laboratorio sin logotipo. La imagen se conserva en el historial "
+"del perfil."
+
+#: templates/core/lab_profile.html:101
+msgid "Remove certificate"
+msgstr "Quitar certificado"
+
+#: templates/core/lab_profile.html:101
+msgid "It is no longer listed. Its details stay in the profile history."
+msgstr ""
+"El certificado deja de aparecer en la lista. Sus datos se conservan en el historial del perfil."
+
+#: templates/core/lab_profile_form.html:17
+msgid "The laboratory is not configured yet, so it has no profile to change."
+msgstr "El laboratorio aún no está configurado y no tiene un perfil que se pueda modificar."
+
+#: templates/core/record_retention.html:9
+msgid "Edit in administration"
+msgstr "Editar en administración"
+
+#: templates/core/record_retention.html:12
+msgid "Retention statement"
+msgstr "Declaración de conservación"
+
+#: templates/core/record_retention.html:13
+msgid ""
+"This is the laboratory's own statement. The application never deletes or purges records "
+"automatically."
+msgstr ""
+"Esta es la declaración del laboratorio. La aplicación nunca elimina ni purga registros "
+"automáticamente."
+
+#: templates/core/record_retention.html:15
+msgid "The laboratory is not configured yet, so no retention statement exists."
+msgstr "El laboratorio aún no está configurado y no tiene declaración de conservación."
+
+#: templates/core/record_retention.html:19
+msgid "The laboratory has not entered its record-retention statement."
+msgstr "El laboratorio no ha introducido su declaración de conservación de registros."
+
+#: templates/core/record_retention.html:23
+msgid "Changes to the retention statement are listed here with their reasons."
+msgstr "Aquí se muestran los cambios en la declaración de conservación y sus motivos."
+
+#: templates/core/record_retention.html:24
+msgid "Statement changed"
+msgstr "Declaración modificada"
+
+#: templates/core/record_retention.html:24
+msgid "Recorded by"
+msgstr "Registrado por"
+
+#: templates/core/reveal_confirmation_form.html:13
+msgid ""
+"Applies from each session's next reveal. A session that has confirmed already is not asked again "
+"until it ends."
+msgstr ""
+"Se aplica la próxima vez que se muestre información en cada sesión. Si ya se confirmó la "
+"identidad, no se vuelve a pedir hasta que termine la sesión."
+
+#: templates/core/second_factor_form.html:13
+msgid ""
+"Applies at each account's next sign-in: an account the rule covers that has no second factor then "
+"sets up an authenticator app before anything else. Sessions it did not cover at sign-in are not "
+"interrupted."
+msgstr ""
+"Se aplica en el siguiente inicio de sesión de cada cuenta. Las cuentas sujetas a la regla que aún "
+"no tienen un segundo factor deben configurar primero una aplicación de autenticación. No se "
+"interrumpen las sesiones a las que no se aplicaba la regla al inicio."
+
+#: templates/core/security_settings.html:18
+msgid ""
+"What protects sign-in, sessions and patient information in this deployment, and who sets each "
+"part."
+msgstr ""
+"Cómo se protegen el inicio de sesión, las sesiones y la información de pacientes en este "
+"despliegue, y quién configura cada protección."
+
+#: templates/core/security_settings.html:34
+msgid "Set by"
+msgstr "Se define en"
+
+#: templates/core/security_settings.html:55
+msgid ""
+"Each value is read from the running application when the page opens. The admin role changes the "
+"session limits, the second sign-in factor rule and the confirmation before revealing patient "
+"information here; every other value is changed where Set by says."
+msgstr ""
+"Cada valor se lee de la aplicación en ejecución al abrir la página. El administrador cambia aquí "
+"los límites de sesión, la regla del segundo factor y la confirmación antes de mostrar información "
+"de pacientes. Para los demás valores, consulte «Se define en»."
+
+#: templates/core/security_settings.html:56
+msgid ""
+"Set by names where a value is changed: the session limits, the second sign-in factor rule or the "
+"confirmation before revealing patient information on this page, this release's code, the "
+"application's configuration file, a deployment setting (the environment variable named), each "
+"person for their own account, or another page of the application."
+msgstr ""
+"«Se define en» indica dónde se cambia el valor: en esta página para los límites de sesión, el "
+"segundo factor o la confirmación antes de mostrar información de pacientes, en el código de esta "
+"versión, en el archivo de configuración, en un ajuste del despliegue (variable de entorno "
+"indicada), por cada persona en su propia cuenta o en otra página de la aplicación."
+
+#: templates/core/security_settings.html:57
+msgid ""
+"The page states what is in force. It does not rate the deployment or say whether it meets any "
+"rule or standard."
+msgstr ""
+"La página muestra qué está en vigor. No evalúa el despliegue ni indica si cumple una regla o "
+"norma."
+
+#: templates/core/security_settings.html:61
+msgid ""
+"Changes to the security contact, the privacy contact, the session limits, the second sign-in "
+"factor rule and the confirmation before revealing patient information are listed here with their "
+"reasons."
+msgstr ""
+"Aquí se muestran los cambios en los contactos de seguridad y privacidad, los límites de sesión, "
+"la regla del segundo factor y la confirmación antes de mostrar información de pacientes, junto "
+"con sus motivos."
+
+#: templates/core/session_limits_form.html:13
+msgid "Applies to every staff account from its next request."
+msgstr "Se aplica a cada cuenta del personal a partir de su próxima solicitud."
+
+#: templates/core/session_limits_form.html:13
+msgid "Applies to every client portal account from its next request."
+msgstr "Se aplica a cada cuenta del portal de clientes a partir de su próxima solicitud."
+
+#: templates/core/session_limits_form.html:13
+msgid "A session already idle longer than a shortened limit is signed out then."
+msgstr "Si la sesión ya lleva inactiva más tiempo que el nuevo límite, se cierra en ese momento."
+
+#: templates/core/whats_new.html:3
+#, python-format
+msgid "%(count)s new change since your last visit."
+msgid_plural "%(count)s new changes since your last visit."
+msgstr[0] "%(count)s cambio nuevo desde su última visita."
+msgstr[1] "%(count)s cambios nuevos desde su última visita."
+
+#: templates/core/whats_new.html:8
+msgid "Highlights"
+msgstr "Destacados"
+
+#: templates/core/whats_new.html:14 templates/core/whats_new.html:30
+msgid "New"
+msgstr "Nuevo"
+
+#: templates/core/whats_new.html:21
+msgid "Change details"
+msgstr "Detalles del cambio"
+
+#: templates/core/whats_new.html:21
+#, python-format
+msgid "All %(count)s changes"
+msgstr "Los %(count)s cambios"
+
+#: templates/core/whats_new.html:21
+#, python-format
+msgid "(%(count)s new)"
+msgstr "(%(count)s nuevos)"
+
+#: templates/core/whats_new.html:32
+#, python-format
+msgid "Change #%(number)s"
+msgstr "Cambio n.º %(number)s"
+
+#: templates/core/whats_new.html:36
+#, python-format
+msgid "Go to %(page)s"
+msgstr "Ir a %(page)s"
+
+#: templates/core/whats_new.html:37
+msgid "Technical notes"
+msgstr "Notas técnicas"
+
+#: templates/core/whats_new.html:48
+msgid "Changes"
+msgstr "Cambios"
+
+#: templates/core/whats_new.html:49
+msgid "No changes recorded yet"
+msgstr "Aún no hay cambios registrados"
+
+msgctxt "release note label"
+msgid "Added"
+msgstr "Añadido"
+
+msgctxt "release note label"
+msgid "Changed"
+msgstr "Modificado"
+
+msgctxt "release note label"
+msgid "Fixed"
+msgstr "Corregido"
+
+msgctxt "release note label"
+msgid "Removed"
+msgstr "Eliminado"
+
+msgctxt "release note label"
+msgid "Deprecated"
+msgstr "En desuso"
+
+msgctxt "release note label"
+msgid "Security"
+msgstr "Seguridad"
+
+msgctxt "release note label"
+msgid "High impact"
+msgstr "Impacto alto"
+
+msgctxt "release note label"
+msgid "Medium impact"
+msgstr "Impacto medio"
+
+msgctxt "release note label"
+msgid "Low impact"
+msgstr "Impacto bajo"
+
+msgctxt "release note label"
+msgid "Results"
+msgstr "Resultados"
+
+msgctxt "release note label"
+msgid "Specimens"
+msgstr "Muestras"
+
+msgctxt "release note label"
+msgid "Sponsor transfers"
+msgstr "Transferencias al patrocinador"
+
+msgctxt "release note label"
+msgid "Studies"
+msgstr "Estudios"
+
+#: changelog.d/2026-12-14-independent-review.md
+msgctxt "release note"
+msgid "Review each result before release"
+msgstr "Revisar cada resultado antes de liberarlo"
+
+#: changelog.d/2026-12-14-independent-review.md
+msgctxt "release note"
+msgid ""
+"Enter numeric results individually or preview a CSV of first results for one study. Held results "
+"stay out of the review queue. A different person reviews each submitted result. A correction adds "
+"a revision and goes back for review before it can reach a sponsor file."
+msgstr ""
+"Registre resultados numéricos de uno en uno o previsualice un CSV de primeros resultados de un "
+"estudio. Los resultados retenidos quedan fuera de la cola de revisión. Otra persona revisa cada "
+"resultado enviado. Una corrección añade una revisión que debe volver a revisarse antes de "
+"incluirse en un archivo para el patrocinador."
+
+#: changelog.d/2026-12-14-reconcile-receipts.md
+msgctxt "release note"
+msgid "Reconcile a site dispatch with what arrived"
+msgstr "Conciliar el envío del centro con lo recibido"
+
+#: changelog.d/2026-12-14-reconcile-receipts.md
+msgctxt "release note"
+msgid ""
+"A site coordinator can declare a shipment, record a collection time when known and answer the "
+"laboratory's queries in the portal. Staff can record what arrived against the original manifest. "
+"The laboratory can follow up on missing containers or a collection outside the visit window, "
+"track custody and trace a child aliquot to its parent.\n"
+"\n"
+"An open discrepancy blocks result entry. Staff document whether to accept or reject an item "
+"received on timing hold. The list flags open questions that need a new owner when an assignment "
+"ends."
+msgstr ""
+"Un coordinador del centro puede declarar un envío, registrar la hora de recogida si la conoce y "
+"responder a las consultas del laboratorio en el portal. El personal puede registrar lo recibido "
+"frente al manifiesto original. El laboratorio puede investigar recipientes que falten o recogidas "
+"fuera del intervalo de visita, seguir la custodia y rastrear una alícuota hasta su muestra de "
+"origen.\n"
+"\n"
+"Una discrepancia abierta impide registrar resultados. El personal documenta si acepta o rechaza "
+"una muestra retenida por el horario de recogida. La lista señala las incidencias abiertas que "
+"necesitan un nuevo responsable al terminar una asignación."
+
+#: changelog.d/2026-12-14-sponsor-delivery.md
+msgctxt "release note"
+msgid "Track the sponsor file through acceptance"
+msgstr "Dar seguimiento al archivo del patrocinador hasta su aceptación"
+
+#: changelog.d/2026-12-14-sponsor-delivery.md
+msgctxt "release note"
+msgid ""
+"Set the sponsor's CSV headings and test codes. Preview released results and prepare a fixed copy "
+"of the file. After delivery through the agreed channel, record the handoff reference and the "
+"sponsor's reply. Check for delivered results that differ from the current release. A supervisor "
+"can document a verified earlier handoff if a change blocked the file before staff recorded it. "
+"Trace a reissue to the file and revision it replaces."
+msgstr ""
+"Configure los encabezados CSV y los códigos de prueba del patrocinador. Previsualice los "
+"resultados liberados y prepare una copia fija del archivo. Tras entregarla por el canal acordado, "
+"registre la referencia de entrega y la respuesta del patrocinador. Compruebe si algún resultado "
+"entregado difiere de la versión liberada actual. Un supervisor puede documentar una entrega "
+"anterior verificada si un cambio bloqueó el archivo antes de registrarla. Vea qué archivo y "
+"versión sustituye una reemisión."
+
+#: changelog.d/2026-12-14-study-schedule.md
+msgctxt "release note"
+msgid "Plan visits for a coded study"
+msgstr "Planificar visitas de un estudio codificado"
+
+#: changelog.d/2026-12-14-study-schedule.md
+msgctxt "release note"
+msgid ""
+"Create a study and assign its sites and staff. Publish the visit schedule with a window and "
+"specimen requirements for each time point. Register participants by code. An amendment changes "
+"the schedule for new visits while existing visits keep their protocol version.\n"
+"\n"
+"Record a missed or cancelled visit with a reason before dispatch. The dashboard shows your "
+"studies and the first five visits awaiting dispatch."
+msgstr ""
+"Cree un estudio y asigne sus centros y personal. Publique el plan de visitas con un intervalo y "
+"requisitos de muestras para cada momento de recogida. Registre a los participantes por código. "
+"Una enmienda cambia el plan para las visitas nuevas, mientras que las existentes conservan su "
+"versión del protocolo.\n"
+"\n"
+"Registre una visita no realizada o cancelada con un motivo antes del envío. El panel de control "
+"muestra sus estudios y las cinco primeras visitas pendientes de envío."
+
+#: changelog.d/2026-12-15-result-formats.md
+msgctxt "release note"
+msgid "Record qualitative and coded results"
+msgstr "Registrar resultados cualitativos y codificados"
+
+#: changelog.d/2026-12-15-result-formats.md
+msgctxt "release note"
+msgid ""
+"Set a result format for each protocol test. Analysts can enter or import numbers, short "
+"observations and study-defined codes together."
+msgstr ""
+"Defina un formato de resultado para cada prueba del protocolo. Los analistas pueden registrar o "
+"importar juntos números, observaciones breves y códigos definidos por el estudio."
+
+#: changelog.d/2026-12-15-sponsor-reconciliation.md
+msgctxt "release note"
+msgid "Compare sponsor acknowledgements with delivered transfers"
+msgstr "Comparar los acuses de recibo del patrocinador con las transferencias entregadas"
+
+#: changelog.d/2026-12-15-sponsor-reconciliation.md
+msgctxt "release note"
+msgid ""
+"Data managers and supervisors can find missing, unknown, duplicate and rejected releases and "
+"record how they resolved each comparison."
+msgstr ""
+"Los responsables de datos y los supervisores pueden encontrar liberaciones ausentes, "
+"desconocidas, duplicadas o rechazadas y registrar cómo resolvieron cada comparación."
+
+#: changelog.d/2026-12-15-study-closeout.md
+msgctxt "release note"
+msgid "Check and lock a study"
+msgstr "Comprobar y bloquear un estudio"
+
+#: changelog.d/2026-12-15-study-closeout.md
+msgctxt "release note"
+msgid ""
+"Study managers and supervisors can check outstanding work and lock study records. Supervisors can "
+"record an approved reopening for corrections."
+msgstr ""
+"Los responsables del estudio y los supervisores pueden comprobar el trabajo pendiente y bloquear "
+"los registros del estudio. Los supervisores pueden registrar una reapertura aprobada para hacer "
+"correcciones."
+
+#: changelog.d/2026-12-15-workspace-languages.md
+msgctxt "release note"
+msgid "Choose the interface language"
+msgstr "Elegir el idioma de la interfaz"
+
+#: changelog.d/2026-12-15-workspace-languages.md
+msgctxt "release note"
+msgid ""
+"Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site "
+"portal. Your browser remembers the choice for a year. Study codes, sponsor headings, date entry, "
+"decimal notation and the laboratory time zone stay the same."
+msgstr ""
+"Elija inglés, español, alemán o francés al iniciar sesión, en el espacio de trabajo del personal "
+"o en el portal de centros. El navegador recuerda la elección durante un año. Los códigos de "
+"estudio, los encabezados del patrocinador, la introducción de fechas, la notación decimal y la "
+"zona horaria del laboratorio no cambian."
+
+#: core/due.py:38
+msgctxt "due date status"
+msgid "Scheduled"
+msgstr "Programado"
+
+#: templates/core/dashboard.html:60
+msgctxt "dashboard visit column"
+msgid "Scheduled"
+msgstr "Programación"
+
+#: changelog.d/2026-12-14-independent-review.md
+msgctxt "release note"
+msgid ""
+"The import accepts up to 100 rows in a UTF-8 CSV of at most 128 KiB. Download the template from "
+"the import page. Confirmation rechecks eligibility and the entire import is saved together."
+msgstr ""
+"La importación admite hasta 100 filas en un archivo CSV UTF-8 de hasta 128 KiB. Descargue la "
+"plantilla desde la página de importación. La confirmación vuelve a comprobar qué filas pueden "
+"importarse y guarda toda la importación en una sola operación."
+
+#: changelog.d/2026-12-14-study-schedule.md
+msgctxt "release note"
+msgid ""
+"The first release uses Python 3.14, Django 5.2 and PostgreSQL 17. Apply the migrations and "
+"collect static files before setup. Run setup_lab to initialize a laboratory, or use seed_demo in "
+"a separate database for evaluation. The optional daily reset job is destructive and belongs only "
+"on the demonstration database."
+msgstr ""
+"La primera versión usa Python 3.14, Django 5.2 y PostgreSQL 17. Aplique las migraciones y "
+"recopile los archivos estáticos antes de configurar la aplicación. Ejecute setup_lab para "
+"inicializar un laboratorio o use seed_demo en una base de datos separada para la evaluación. La "
+"tarea diaria opcional de restablecimiento elimina datos y solo debe ejecutarse en la base de "
+"datos de demostración."
+
+#: changelog.d/2026-12-15-result-formats.md
+msgctxt "release note"
+msgid ""
+"Run the studies and results migrations. Existing requirements and results remain numeric.\n"
+"Drain all older application instances before creating requirements with the new formats.\n"
+"Older versions cannot read these observations. Once they are in use, keep all instances on\n"
+"a compatible version.\n"
+"\n"
+"The import header and sponsor file layout are unchanged. Leave the unit empty for qualitative\n"
+"and coded results. Agree on code meanings with the sponsor and read codes as text to keep\n"
+"leading zeros."
+msgstr ""
+"Ejecute las migraciones de studies y results. Los requisitos y resultados existentes siguen "
+"siendo numéricos. Retire del servicio todas las instancias antiguas de la aplicación antes de "
+"crear requisitos con los nuevos formatos. Las versiones anteriores no pueden leer estas "
+"observaciones. Una vez que se utilicen, mantenga todas las instancias en una versión compatible.\n"
+"\n"
+"El encabezado de importación y la estructura del archivo para el patrocinador no cambian. Deje la "
+"unidad vacía en los resultados cualitativos y codificados. Acuerde el significado de los códigos "
+"con el patrocinador y léalos como texto para conservar los ceros a la izquierda."
+
+#: changelog.d/2026-12-15-sponsor-reconciliation.md
+msgctxt "release note"
+msgid ""
+"Run migrations before serving this version. The transfers migration 0004 adds append-only "
+"comparisons, findings and reviews. Agree on the UTF-8 CSV header `transfer,release,status` with "
+"the sponsor. Include one reply per delivered release, up to 500 rows and 128 KiB. Keep the "
+"original acknowledgement externally. A comparison records a checksum and findings and leaves the "
+"final transfer response separate."
+msgstr ""
+"Ejecute las migraciones antes de poner en servicio esta versión. La migración 0004 de transfers "
+"añade comparaciones, incidencias y revisiones a las que solo se pueden añadir entradas. Acuerde "
+"con el patrocinador el encabezado CSV UTF-8 `transfer,release,status`. Incluya una respuesta por "
+"cada liberación entregada, con un máximo de 500 filas y 128 KiB. Conserve fuera de la aplicación "
+"el acuse de recibo original. La comparación registra una suma de comprobación y las incidencias. "
+"La respuesta final de la transferencia se mantiene por separado."
+
+#: changelog.d/2026-12-15-study-closeout.md
+msgctxt "release note"
+msgid ""
+"Run migrations before deployment. The studies migration adds a revision counter and protected "
+"closeout history. Finish replacing older application instances and open a fresh checklist before "
+"locking a study. If you roll back to an earlier version, keep study writes paused until all "
+"running instances can enforce locks."
+msgstr ""
+"Ejecute las migraciones antes del despliegue. La migración de studies añade un contador de "
+"revisiones y protege el historial de cierre. Termine de sustituir las instancias antiguas de la "
+"aplicación y abra una lista de comprobación nueva antes de bloquear un estudio. Si vuelve a una "
+"versión anterior, mantenga en pausa las escrituras en los estudios hasta que todas las instancias "
+"en ejecución puedan aplicar los bloqueos."
+
+#: changelog.d/2026-12-15-workspace-languages.md
+msgctxt "release note"
+msgid ""
+"Translations ship with the application. English is the fallback. Contributors need GNU gettext to "
+"rebuild changed catalogs."
+msgstr ""
+"Las traducciones se incluyen con la aplicación. Se usa el inglés cuando falta una traducción. Los "
+"colaboradores necesitan GNU gettext para recompilar los catálogos modificados."
+
+#: core/lab_profile_forms.py:157
+msgid "Optional."
+msgstr "Opcional."

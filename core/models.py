@@ -5,6 +5,7 @@ from django.contrib.postgres.fields import ArrayField
 from django.core.validators import URLValidator
 from django.db import models
 from django.db.models.functions import Now
+from django.utils.translation import gettext_lazy as _
 
 from .request_logging import current_request_id
 
@@ -141,11 +142,11 @@ class LabContact(models.Model):
     """
 
     class Kind(models.TextChoices):
-        SECURITY = "security", "Security contact"
-        PRIVACY = "privacy", "Privacy contact"
+        SECURITY = "security", _("Security contact")
+        PRIVACY = "privacy", _("Privacy contact")
         # Named for the record (controlled documents show it); like the other contacts, nothing
         # is checked against it and it gives no account any right.
-        DIRECTOR = "director", "Laboratory director"
+        DIRECTOR = "director", _("Laboratory director")
 
     kind = models.CharField(max_length=20, choices=Kind.choices, unique=True)
     name = models.CharField("Name or office", max_length=160, blank=True)
@@ -180,8 +181,8 @@ class SessionLimit(models.Model):
     stale-edit check of the form."""
 
     class Audience(models.TextChoices):
-        STAFF = "staff", "Staff"
-        PORTAL = "portal", "Client portal"
+        STAFF = "staff", _("Staff")
+        PORTAL = "portal", _("Client portal")
 
     audience = models.CharField(max_length=20, choices=Audience.choices, unique=True)
     inactivity_minutes = models.PositiveSmallIntegerField("Sign out after no activity for")
@@ -375,8 +376,8 @@ class Announcement(models.Model):
     """
 
     class Tone(models.TextChoices):
-        INFO = "info", "Notice"
-        WARNING = "warning", "Important"
+        INFO = "info", _("Notice")
+        WARNING = "warning", _("Important")
 
     title = models.CharField(max_length=120)
     body = models.TextField(max_length=2000)

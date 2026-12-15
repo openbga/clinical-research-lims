@@ -11,6 +11,8 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Case, CharField, Value, When
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, pgettext_lazy
 
 from accounts.roles import effective_roles, has_role, require_role
 
@@ -23,16 +25,16 @@ BODY_LIMIT = 2000
 
 # audience key: (model field, label)
 AUDIENCES = {
-    "sign_in": ("show_on_sign_in", "Sign-in page"),
-    "staff": ("show_to_staff", "Staff"),
-    "clients": ("show_to_clients", "Client portal"),
+    "sign_in": ("show_on_sign_in", gettext_lazy("Sign-in page")),
+    "staff": ("show_to_staff", gettext_lazy("Staff")),
+    "clients": ("show_to_clients", gettext_lazy("Client portal")),
 }
 # state key: (label, status tone)
 STATES = {
-    "showing": ("Showing", "success"),
-    "scheduled": ("Scheduled", "info"),
-    "ended": ("Ended", "neutral"),
-    "withdrawn": ("Withdrawn", "neutral"),
+    "showing": (gettext_lazy("Showing"), "success"),
+    "scheduled": (pgettext_lazy("announcement status", "Scheduled"), "info"),
+    "ended": (gettext_lazy("Ended"), "neutral"),
+    "withdrawn": (gettext_lazy("Withdrawn"), "neutral"),
 }
 
 
@@ -93,7 +95,7 @@ def _minute(value):
 def _lock(pk):
     row = Announcement.objects.select_for_update().filter(pk=pk).first()
     if row is None:
-        raise ValidationError("This announcement no longer exists.")
+        raise ValidationError(_("This announcement no longer exists."))
     return row
 
 
@@ -107,7 +109,7 @@ def save_announcement(*, actor, instance, expected_state=None):
         check_original_state(old, expected_state)
         if old.withdrawn_at:
             raise ValidationError(
-                "This announcement was withdrawn and cannot be changed. Post a new one instead."
+                _("This announcement was withdrawn and cannot be changed. Post a new one instead.")
             )
         instance.withdrawn_at = None  # only withdraw_announcement sets it
     instance.title = (instance.title or "").strip()
@@ -117,13 +119,13 @@ def save_announcement(*, actor, instance, expected_state=None):
     errors = {}
     for name in ("title", "body"):
         if not getattr(instance, name):
-            errors[name] = "This field is required."
+            errors[name] = _("This field is required.")
     if len(instance.body) > BODY_LIMIT:
-        errors["body"] = f"Use at most {BODY_LIMIT} characters."
+        errors["body"] = _("Use at most %(limit)s characters.") % {"limit": BODY_LIMIT}
     if not audience_labels(instance):
-        errors["audiences"] = "Choose at least one place to show this announcement."
+        errors["audiences"] = _("Choose at least one place to show this announcement.")
     if instance.ends_at and instance.ends_at <= instance.starts_at:
-        errors["ends_at"] = "Show until must be later than Show from."
+        errors["ends_at"] = _("Show until must be later than Show from.")
     if errors:
         raise ValidationError(errors)
     before = snapshot(old) if old else {}
@@ -147,7 +149,7 @@ def withdraw_announcement(*, actor, pk):
     require_role(actor, *ANNOUNCEMENT_ROLES)
     row = _lock(pk)
     if row.withdrawn_at:
-        raise ValidationError("This announcement is already withdrawn.")
+        raise ValidationError(_("This announcement is already withdrawn."))
     before = snapshot(row)
     row.withdrawn_at = timezone.now()
     row.save(update_fields=["withdrawn_at"])

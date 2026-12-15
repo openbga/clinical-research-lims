@@ -7,6 +7,8 @@ target). Dates are compared in the laboratory's time zone (settings.TIME_ZONE).
 from datetime import date, datetime, timedelta
 
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import pgettext
 
 TONES = {"overdue": "danger", "soon": "warning", "ok": "success", "none": "neutral"}
 
@@ -19,16 +21,18 @@ def due_state(due, today=None, soon_days=30, now=None):
     now = now or timezone.now()
     today = today or timezone.localdate(now)
     if due is None:
-        return "none", "Not scheduled"
+        return "none", _("Not scheduled")
     if isinstance(due, datetime):
         if due < now:
             days = (today - timezone.localdate(due)).days
-            return "overdue", f"Overdue {days} d" if days else "Overdue"
+            return "overdue", _("Overdue %(days)s d") % {"days": days} if days else _("Overdue")
         due = timezone.localdate(due)
     elif not isinstance(due, date):
         raise TypeError(f"due_state needs a date or datetime, not {type(due).__name__}")
     if due < today:
-        return "overdue", f"Overdue {(today - due).days} d"
+        return "overdue", _("Overdue %(days)s d") % {"days": (today - due).days}
     if due <= today + timedelta(days=soon_days):
-        return "soon", "Due today" if due == today else f"Due in {(due - today).days} d"
-    return "ok", "Scheduled"
+        return "soon", _("Due today") if due == today else _("Due in %(days)s d") % {
+            "days": (due - today).days
+        }
+    return "ok", pgettext("due date status", "Scheduled")

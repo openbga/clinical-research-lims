@@ -19,6 +19,8 @@ from contextlib import contextmanager
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.utils.translation import get_language, gettext_lazy, pgettext_lazy
+from django.utils.translation import gettext as _
 from PIL import Image, ImageFile, ImageOps
 
 from accounts.roles import has_role, require_role
@@ -57,9 +59,9 @@ PROFILE_ACTIONS = (
 CONTACT_FIELDS = ("name", "title", "email", "phone")
 # state key: (label, status tone)
 CERTIFICATE_STATES = {
-    "current": ("Current", "success"),
-    "not_yet_valid": ("Not yet valid", "info"),
-    "expired": ("Expired", "warning"),
+    "current": (pgettext_lazy("certificate status", "Current"), "success"),
+    "not_yet_valid": (gettext_lazy("Not yet valid"), "info"),
+    "expired": (gettext_lazy("Expired"), "warning"),
 }
 
 
@@ -70,7 +72,7 @@ def can_manage(user):
 def _lock_lab():
     lab = Lab.objects.select_for_update().filter(pk=1).first()
     if lab is None:
-        raise ValidationError("The laboratory is not set up yet. Run setup_lab first.")
+        raise ValidationError(_("The laboratory is not set up yet. Run setup_lab first."))
     return lab
 
 
@@ -128,12 +130,16 @@ def inspect_logo(uploaded):
     """
     name = os.path.basename(getattr(uploaded, "name", "") or "")[:255]
     if uploaded.size > MAX_LOGO_BYTES:
-        raise ValidationError(f"The logo is larger than {MAX_LOGO_BYTES // 1024} KiB.")
+        raise ValidationError(
+            _("The logo is larger than %(size)s KiB.") % {"size": MAX_LOGO_BYTES // 1024}
+        )
     data = uploaded.read()
     if not data:
-        raise ValidationError("The file is empty.")
+        raise ValidationError(_("The file is empty."))
     if len(data) > MAX_LOGO_BYTES:
-        raise ValidationError(f"The logo is larger than {MAX_LOGO_BYTES // 1024} KiB.")
+        raise ValidationError(
+            _("The logo is larger than %(size)s KiB.") % {"size": MAX_LOGO_BYTES // 1024}
+        )
     try:
         with (
             _strict_decoding(),
@@ -150,16 +156,21 @@ def inspect_logo(uploaded):
                 printed.convert("RGBA")
                 width, height = printed.size
     except Exception as exc:  # Pillow raises many types for damaged or oversized images
-        raise ValidationError("Upload a PNG or JPEG image. This file could not be read.") from exc
+        raise ValidationError(
+            _("Upload a PNG or JPEG image. This file could not be read.")
+        ) from exc
     if image_format not in LOGO_FORMATS:  # for example a multi-picture JPEG
-        raise ValidationError("Upload a PNG or JPEG image. This file could not be read.")
+        raise ValidationError(_("Upload a PNG or JPEG image. This file could not be read."))
     if not sized:
         raise ValidationError(
-            f"The logo is {width} × {height} pixels. Each side must be between "
-            f"{MIN_LOGO_SIDE} and {MAX_LOGO_SIDE} pixels."
+            _(
+                "The logo is %(width)s × %(height)s pixels. Each side must be between %(minimum)s"
+                " and %(maximum)s pixels."
+            )
+            % {"width": width, "height": height, "minimum": MIN_LOGO_SIDE, "maximum": MAX_LOGO_SIDE}
         )
     if mode not in LOGO_MODES:
-        raise ValidationError("Save the logo as an RGB or greyscale image and upload it again.")
+        raise ValidationError(_("Save the logo as an RGB or greyscale image and upload it again."))
     return {
         "sha256": hashlib.sha256(data).hexdigest(),
         "image": data,
@@ -240,7 +251,7 @@ def remove_logo(*, actor, expected_state=None):
 def _lock_certificate(pk):
     row = LabCertificate.objects.select_for_update().filter(pk=pk).first()
     if row is None:
-        raise ValidationError("This certificate no longer exists.")
+        raise ValidationError(_("This certificate no longer exists."))
     return row
 
 
@@ -254,7 +265,9 @@ def save_certificate(*, actor, instance, expected_state=None):
         old = _lock_certificate(instance.pk)
         check_original_state(old, expected_state)
     elif LabCertificate.objects.count() >= MAX_CERTIFICATES:
-        raise ValidationError(f"A laboratory can list at most {MAX_CERTIFICATES} certificates.")
+        raise ValidationError(
+            _("A laboratory can list at most %(limit)s certificates.") % {"limit": MAX_CERTIFICATES}
+        )
     for name in ("authority", "program", "number"):
         setattr(instance, name, (getattr(instance, name) or "").strip())
     before = snapshot(old) if old else {}
@@ -351,7 +364,7 @@ def save_contact(*, actor, kind, values, expected_revision, reason):
         raise ValueError(f"Unknown contact {kind!r}.")
     reason = (reason or "").strip()
     if not reason:
-        raise ValidationError({"reason": "A reason is required."})
+        raise ValidationError({"reason": _("A reason is required.")})
     _lock_lab()  # serializes every profile change, the first save of a contact included
     contact = LabContact.objects.select_for_update().filter(kind=kind).first()
     if contact is None:
@@ -360,13 +373,16 @@ def save_contact(*, actor, kind, values, expected_revision, reason):
     # a role removed or an account deactivated while the request waited counts.
     current = get_user_model().objects.filter(pk=actor.pk).first()
     if current is None:
-        raise PermissionDenied("Your role does not permit this action.")
+        raise PermissionDenied(_("Your role does not permit this action."))
     require_role(current, *PROFILE_ROLES)
     if expected_revision is None or contact.revision != expected_revision:
+        label = contact.get_kind_display()
         raise ValidationError(
-            f"The {contact.get_kind_display().lower()} was changed after you opened this form. "
-            "Your input has been kept; reload and compare the current details before saving "
-            "again."
+            _(
+                "The %(contact)s was changed after you opened this form. Your input has been "
+                "kept; reload and compare the current details before saving again."
+            )
+            % {"contact": label.lower() if get_language() == "en" else label}
         )
     before = contact_values(contact)
     for name in CONTACT_FIELDS:
@@ -375,7 +391,7 @@ def save_contact(*, actor, kind, values, expected_revision, reason):
     if after == before:
         return contact, False
     if not after["name"] and any(after.values()):
-        raise ValidationError({"name": "Give the name of the person or office."})
+        raise ValidationError({"name": _("Give the name of the person or office.")})
     contact.full_clean(exclude=["revision"])
     contact.revision += 1
     contact.save()

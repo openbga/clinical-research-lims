@@ -615,9 +615,32 @@ def password_fields(form):
     return "all" if len(passwords) == len(fields) else "some"
 
 
+CORE_ACTION_LABELS = {
+    "announcement.changed": pgettext_lazy("audit action", "Announcement changed"),
+    "announcement.posted": pgettext_lazy("audit action", "Announcement posted"),
+    "announcement.withdrawn": pgettext_lazy("audit action", "Announcement withdrawn"),
+    "lab.profile_changed": pgettext_lazy("audit action", "Lab profile changed"),
+    "lab.logo_changed": pgettext_lazy("audit action", "Lab logo changed"),
+    "lab.logo_removed": pgettext_lazy("audit action", "Lab logo removed"),
+    "lab.certificate_added": pgettext_lazy("audit action", "Lab certificate added"),
+    "lab.certificate_changed": pgettext_lazy("audit action", "Lab certificate changed"),
+    "lab.certificate_removed": pgettext_lazy("audit action", "Lab certificate removed"),
+    "lab.contact_changed": pgettext_lazy("audit action", "Lab contact changed"),
+    "lab.session_limits_changed": pgettext_lazy("audit action", "Lab session limits changed"),
+    "lab.second_factor_rule_changed": pgettext_lazy(
+        "audit action", "Lab second factor rule changed"
+    ),
+    "lab.reveal_confirmation_changed": pgettext_lazy(
+        "audit action", "Lab reveal confirmation changed"
+    ),
+}
+
+
 @register.filter
 def action_label(code):
     """Readable history title for an audit action code: "client.updated" -> "Client updated"."""
+    if code in CORE_ACTION_LABELS:
+        return CORE_ACTION_LABELS[code]
     words = str(code or "").replace(".", " ").replace("_", " ").split()
     return " ".join(words).capitalize()
 
@@ -626,5 +649,6 @@ def action_label(code):
 def role_label(name):
     """Display name of a role group: "client_services" -> "Client services"."""
     from accounts.roles import ROLE_LABELS
+    from accounts.roles import role_label as display_role
 
-    return ROLE_LABELS.get(name, str(name).replace("_", " ").capitalize())
+    return display_role(name) if name in ROLE_LABELS else str(name).replace("_", " ").capitalize()

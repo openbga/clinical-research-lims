@@ -16,6 +16,8 @@ role as the account is held, and records one audit event with the values before 
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection, transaction
+from django.utils.translation import get_language
+from django.utils.translation import gettext as _
 
 from accounts.acting import hold_actor
 from accounts.roles import has_role
@@ -56,8 +58,11 @@ def _check_bounds(new):
     for name, (low, high) in BOUNDS.items():
         value = new.get(name)
         if not isinstance(value, int) or isinstance(value, bool) or not low <= value <= high:
-            unit = "minutes" if name == "inactivity_minutes" else "hours"
-            errors[name] = f"Choose from {low} to {high} {unit}."
+            errors[name] = (
+                _("Choose from 5 to 60 minutes.")
+                if name == "inactivity_minutes"
+                else _("Choose from 1 to 24 hours.")
+            )
     if errors:
         raise ValidationError(errors)
 
@@ -74,20 +79,23 @@ def save_limits(*, actor, audience, new, expected_revision, reason):
         raise ValueError(f"Unknown audience {audience!r}.")
     current = hold_actor(actor)  # before any other lock (accounts.acting)
     if current is None or not can_manage(current):
-        raise PermissionDenied("Your role does not permit this action.")
+        raise PermissionDenied(_("Your role does not permit this action."))
     reason = (reason or "").strip()
     if not reason:
-        raise ValidationError({"reason": "A reason is required."})
+        raise ValidationError({"reason": _("A reason is required.")})
     with connection.cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", list(LIMITS_LOCK))
     limit = SessionLimit.objects.select_for_update().filter(audience=audience).first()
     if limit is None:
         limit = SessionLimit(audience=audience, **DEFAULTS)
     if expected_revision is None or limit.revision != expected_revision:
+        label = limit.get_audience_display()
         raise ValidationError(
-            f"The {limit.get_audience_display().lower()} session limits were changed after you "
-            "opened this form. Your input has been kept; reload and compare the current limits "
-            "before saving again."
+            _(
+                "The %(audience)s session limits were changed after you opened this form. Your "
+                "input has been kept; reload and compare the current limits before saving again."
+            )
+            % {"audience": label.lower() if get_language() == "en" else label}
         )
     _check_bounds(new)
     before = values(limit)

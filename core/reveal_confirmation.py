@@ -34,6 +34,7 @@ Asking for it is the laboratory's choice, offered as a setting.
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection, transaction
+from django.utils.translation import gettext as _
 
 from accounts.acting import hold_actor
 from accounts.roles import has_role
@@ -63,7 +64,7 @@ def rule():
 
 
 def summary(on):
-    return "Asked once in each session" if on else "Not asked"
+    return _("Asked once in each session") if on else _("Not asked")
 
 
 @transaction.atomic
@@ -75,12 +76,12 @@ def save_rule(*, actor, first_reveal, expected_revision, reason):
     session that confirmed already is not asked again."""
     current = hold_actor(actor)  # before any other lock (accounts.acting)
     if current is None or not can_manage(current):
-        raise PermissionDenied("Your role does not permit this action.")
+        raise PermissionDenied(_("Your role does not permit this action."))
     reason = (reason or "").strip()
     if not reason:
-        raise ValidationError({"reason": "A reason is required."})
+        raise ValidationError({"reason": _("A reason is required.")})
     if not isinstance(first_reveal, bool):
-        raise ValidationError({"first_reveal": "Choose yes or no."})
+        raise ValidationError({"first_reveal": _("Choose yes or no.")})
     with connection.cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", list(RULE_LOCK))
     stored = RevealConfirmationRule.objects.select_for_update().filter(pk=1).first()
@@ -88,9 +89,13 @@ def save_rule(*, actor, first_reveal, expected_revision, reason):
         stored = RevealConfirmationRule(pk=1)
     if expected_revision is None or stored.revision != expected_revision:
         raise ValidationError(
-            "The confirmation before revealing patient information was changed after you opened "
-            "this form. Your input has been kept; reload and compare the current setting before "
-            "saving again."
+            _(
+                "The confirmation before revealing patient information was changed after you "
+                "opened "
+                "this form. Your input has been kept; reload and compare the current setting "
+                "before "
+                "saving again."
+            )
         )
     if stored.first_reveal == first_reveal:
         return stored, False

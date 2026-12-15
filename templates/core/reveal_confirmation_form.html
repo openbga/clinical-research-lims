@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load i18n ui %}
 {% comment %}
 Turn on or off the confirmation before the first reveal of patient information in a session (the
 admin role), with a reason: a form in the shared form dialog, a full page without script. The form
@@ -7,10 +7,10 @@ carries the rule's revision the page showed; a change saved in between is refuse
 kept. Context: page_title, form (core.lab_profile_forms.RevealConfirmationRuleForm), cancel_url
 (Security settings). Saving returns to Security settings.
 {% endcomment %}
-{% block breadcrumbs %}{% url 'security-settings' as security_url %}{% breadcrumbs section="Security settings" section_url=security_url %}{% endblock %}
+{% block breadcrumbs %}{% url 'security-settings' as security_url %}{% breadcrumbs section=_("Security settings") section_url=security_url %}{% endblock %}
 {% block content %}
-{% form_page form=form cancel_url=cancel_url submit_label="Save changes" note="Changes are audited with before and after values." %}
-  <p class="vr-form-note">Applies from each session's next reveal. A session that has confirmed already is not asked again until it ends.</p>
+{% form_page form=form cancel_url=cancel_url submit_label=_("Save changes") note=_("Changes are audited with before and after values.") %}
+  <p class="vr-form-note">{% translate "Applies from each session's next reveal. A session that has confirmed already is not asked again until it ends." %}</p>
   {% form_sections form=form %}
 {% endform_page %}
 {% endblock %}
