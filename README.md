@@ -172,6 +172,7 @@ Before using these features, follow the upgrade and recovery procedures for
 | --- | --- |
 | [Product scope](docs/product.md) | Intended users, supported records, design sources and limits |
 | [Workflows](docs/workflows.md) | Demo exercises for study, laboratory and site staff |
+| [File exchanges](docs/exchanges.md) | Synthetic instrument and EDC exercises and an offline sponsor mapping example for maintainers |
 | [Roadmap](docs/roadmap.md) | Available features and proposed work |
 | [Operations](docs/operations.md) | Hosting, backup, restore, mail and the daily demo reset |
 | [Safeguards](docs/safeguards.md) | Record access, accountability, deployment responsibilities and limitations |

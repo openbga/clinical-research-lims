@@ -14,6 +14,7 @@ The first release follows a coded participant's visit from the study schedule to
 - **Sponsor delivery.** Version the CSV headings and test code mapping. Prepare a file from released revisions and record the handoff and the sponsor's final batch response. Identify delivered results that differ from the current release. A supervisor can record a verified earlier handoff. A replacement file traces back to the earlier delivery.
 - **Sponsor reconciliation.** Compare an incoming acknowledgement CSV with releases in the delivered batch. Follow up on missing, duplicate, unknown and rejected rows and record a review of the findings separately from the batch response.
 - **Local file exchanges.** Check instrument results and retry rejected attempts. Package frozen sponsor files and compare EDC receipts. A local receiver exercises [the synthetic INS1 and EDC1 agreements](exchanges.md).
+- **Offline sponsor mapping example.** Check one bundled synthetic batch against an invented guide and reproduce the report and optional JSON locally. See [the worked example](exchanges.md#run-the-offline-sponsor-mapping-example).
 - **Study closeout.** Review unresolved visits, specimen discrepancies, results and sponsor transfers before locking a study. Record an approved reopening for corrections and check the study again before relocking. See the [closeout workflow](workflows.md#close-a-study).
 - **Laboratory operations.** Manage accounts and client organizations, keep an attributed history and open page-specific help. Try the workflow with synthetic data in a daily-reset demo.
 - **Multiple languages.** Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site portal. See [interface languages](../README.md#interface-languages).
@@ -28,4 +29,4 @@ The project has yet to select its next priority.
 
 ## Exploring
 
-- **Submission mappings.** Evaluate an optional export against a sponsor's CDISC implementation guide and controlled terms. The current CSV is a laboratory transfer file.
+- **Sponsor submission mapping evaluation.** Evaluate an optional export against a sponsor's versioned CDISC implementation guide and controlled terms. Agree on mapping and terminology rights, then verify expected outputs and intake with the sponsor. The current CSV is a laboratory transfer file.

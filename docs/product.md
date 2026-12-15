@@ -92,6 +92,9 @@ reopened the study and why. See the [closeout workflow](workflows.md#close-a-stu
   the local receiver. Staff move the files and record the final batch
   decision themselves. Direct connections and regulatory submission datasets are outside
   this release.
+- Maintainers can run an [offline sponsor mapping example](exchanges.md#run-the-offline-sponsor-mapping-example)
+  on bundled invented records. It checks one synthetic batch against an invented guide.
+  A production submission export and sponsor intake are outside its scope.
 - Study closeout applies to the laboratory records in this application. The sponsor's trial
   approval and final analysis stay in the study's other systems.
 - A deployment needs its own risk assessment, operating procedures, validation and

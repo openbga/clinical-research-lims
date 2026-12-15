@@ -206,3 +206,73 @@ channel, custody, retention, recovery and responsibilities. They validate their 
 exchange on their own systems, including preservation of precision and codes, interruptions,
 duplicates and reconciliation. Verify the sender through the agreed channel. The digest
 checks byte identity.
+
+## Run the offline sponsor mapping example
+
+From a source checkout, maintainers can evaluate the invented guide `LAB-EXAMPLE` with
+Python 3.14 (`python3` below). The command reads only the bundled v1 guide, terms,
+mapping and manifest. It needs no application setup or database connection. The
+optional JSON is for local review. Production exports and sponsor intake are outside
+the exercise.
+
+Run these commands from the repository root. The temporary parent directory lets
+each run create a new output directory without overwriting earlier evidence.
+
+```sh
+example_dir=$(mktemp -d)
+python3 tools/submission_evaluation.py --output-dir "$example_dir/report"
+python3 tools/submission_evaluation.py --output-dir "$example_dir/export" --export
+python3 tools/submission_evaluation.py --output-dir "$example_dir/replay" --export
+cmp "$example_dir/report/evaluation.json" "$example_dir/export/evaluation.json"
+cmp "$example_dir/export/evaluation.json" "$example_dir/replay/evaluation.json"
+cmp "$example_dir/export/fixture-export.json" "$example_dir/replay/fixture-export.json"
+shasum -a 256 "$example_dir/export/evaluation.json" "$example_dir/export/fixture-export.json"
+```
+
+The first run writes `evaluation.json` only. The other two also write
+`fixture-export.json` when all required checks pass. Each `cmp` is silent when the
+files match. A failed evaluation exits with status `1` and writes a report with
+diagnostic codes and row ordinals where applicable. Usage and filesystem errors exit
+with status `2`.
+
+### Expected evidence
+
+For batch `TR-000042`, expect `passed` to be true, with three checked rows, zero
+failed rows and an empty diagnostic list. All three releases use one barcode. The
+candidate preserves the original values and includes the mapped values. Collection
+time is empty in this fixture. The guide excludes study day, converted values and
+reasons for absent observations.
+
+| Row | History | Original result | Mapped result |
+| --- | --- | --- | --- |
+| 1 | `REISSUE` after batch `TR-000041` was rejected | `-0.3400` in `AU` | `-0.3400` in `U-SIM-A` with the unit label mapped and the number unchanged |
+| 2 | `CORRECTION` of release `102` | `007` | `C-SIM-X` |
+| 3 | `NEW` | `Band  "Z", café` with two spaces after `Band` | The same Unicode text, including spacing and punctuation |
+
+The report records the versions and SHA-256 digests of the inputs, the frozen CSV
+digest and the candidate JSON digest. The input digests cover the parsed fixtures
+serialized as UTF-8 JSON with sorted keys, two-space indentation and a final LF.
+Compare the printed JSON digests with the values below. The `candidate_sha256`
+in the report should match the digest of the exact `fixture-export.json` bytes.
+
+| Evidence | Expected SHA-256 |
+| --- | --- |
+| Frozen CSV in the report | `c09df7033fc6817fb1c723b82b8aae0f238316f1748240285c3b0501d7e33d7c` |
+| `evaluation.json` | `52021fec444879f308e4c0fa0c020f31826ec541e7f23a23f860f3f42e1d7099` |
+| `fixture-export.json` | `1b1011fe232513bf90113d254057b2bb0257c30e6033305337cde2ef68865073` |
+
+### Before a sponsor evaluation
+
+A passing report shows that the frozen cells agree with the fixture's release and
+protocol facts, the declared mappings cover the included rows, and the observation
+keys and delivery history are internally consistent. Matching digests show that
+those exact bytes can be reproduced.
+
+| Still to verify | What the laboratory and sponsor need |
+| --- | --- |
+| Sponsor requirements and rights | The exact guide and terminology versions, and permission to use and distribute the relevant guide material, terms and mappings |
+| Meaning and coverage | Approved mappings for coded subjects, visits, tests, specimens, units and outcomes. Agree how to handle missing facts and absence, timing, precision, conversions, corrections and reissues. |
+| Intake and reconciliation | Agreed synthetic reference cases with exact expected outputs and intake results, including missing, corrected and reissued observations and mixed outcomes on one barcode. Confirm delivery, access, reconciliation and retention responsibilities. |
+
+Partner-specific suitability stays open until those checks are agreed and run. See the
+[roadmap](roadmap.md#exploring).
