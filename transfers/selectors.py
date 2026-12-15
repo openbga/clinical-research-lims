@@ -5,10 +5,14 @@ from datetime import UTC
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import Exists, OuterRef, Subquery
+from django.utils.crypto import salted_hmac
 from django.utils.translation import gettext as _
+from django.views.decorators.debug import sensitive_variables
 
+from core.concurrency import one_reading
 from results.selectors import released_results
 from studies.locking import with_lock_state
+from studies.masking import masking_state
 from studies.models import Requirement
 
 from .layout import FIELDS, checksum, csv_bytes
@@ -63,19 +67,21 @@ def study_queue(user):
     )
 
 
-def current_spec(study):
+def current_spec(user, study):
     return (
         Specification.objects.select_related("created_by")
-        .filter(study=study)
+        .filter(study=study, study__in=transfer_studies(user))
         .order_by("-version")
         .first()
     )
 
 
-def published_codes(study):
+def published_codes(user, study):
     return list(
         Requirement.objects.filter(
-            plan__protocol__study=study, plan__protocol__published_at__isnull=False
+            plan__protocol__study=study,
+            plan__protocol__study__in=transfer_studies(user),
+            plan__protocol__published_at__isnull=False,
         )
         .order_by("test_code")
         .values_list("test_code", flat=True)
@@ -84,6 +90,7 @@ def published_codes(study):
 
 
 def batches_for(study):
+    """For an already authorized study, including the value-free closeout counts."""
     return Transfer.objects.with_state().filter(specification__study=study)
 
 
@@ -116,10 +123,11 @@ def delivery_history(user, study):
     )
 
 
-def _prior_rows(results):
+def _prior_rows(study, results):
     """At most one row per specimen, across the batches the laboratory actually sent."""
     previous = (
         TransferRow.objects.filter(
+            transfer__specification__study=study,
             result__specimen_id__in=[result.specimen_id for result in results],
             transfer__events__action=State.SENT,
         )
@@ -200,12 +208,14 @@ class Preview:
     token: str
 
 
+@sensitive_variables()
+@one_reading()
 def preview(user, study):
     """Check the release set and produce the same files for preview and preparation.
 
     The preview runs inside the page's single reading. Preparation repeats it
-    after taking the study lock. Any change to the visible rows, mapping version
-    or latest batch invalidates a pending confirmation, even after a void.
+    after taking the study lock. Changes to the rows, mapping, latest batch,
+    protected tests or named grant invalidate a pending confirmation.
     """
     locked = (
         with_lock_state(transfer_studies(user))
@@ -217,7 +227,7 @@ def preview(user, study):
         raise PermissionDenied
     if locked:
         return None
-    spec = current_spec(study)
+    spec = current_spec(user, study)
     batches = batches_for(study)
     if not spec or batches.filter(state=State.PREPARED).exists():
         return None
@@ -229,21 +239,27 @@ def preview(user, study):
     if not results:
         return None
     sites = dict(study.study_sites.values_list("site_id", "code"))
-    prior = _prior_rows(results)
+    prior = _prior_rows(study, results)
     rows = [
         _row(spec, sites, result, prior.get(result.specimen_id), i)
         for i, result in enumerate(results[:BATCH_SIZE], 1)
     ]
     digest = checksum(csv_bytes(spec, rows))
     latest = batches.values_list("pk", flat=True).first()
-    token = checksum(f"{spec.pk}:{latest}:{digest}".encode())
+    protection, grant = masking_state(user, study.pk)
+    token = salted_hmac(
+        "transfers.preview",
+        f"{spec.pk}:{latest}:{digest}:{protection}:{grant}",
+        algorithm="sha256",
+    ).hexdigest()
     return Preview(spec, rows, len(results) > BATCH_SIZE, digest, token)
 
 
 def frozen_rows(user, batch):
-    """Indicate which saved rows have changed without fetching any new result values."""
-    current = released_results(user, batch.specification.study).filter(pk=OuterRef("result_id"))
-    return batch.rows.annotate(release_changed=~Exists(current))
+    """A previously loaded batch cannot authorize its frozen values after revocation."""
+    current = released_results(user).filter(pk=OuterRef("result_id"))
+    rows = batch.rows.filter(transfer__in=transfer_files(user))
+    return rows.annotate(release_changed=~Exists(current))
 
 
 def stale(user, batch):

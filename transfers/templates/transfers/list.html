@@ -4,7 +4,14 @@
 {% block content %}
 {% panel title=_("Sponsor transfers") heading_id="sponsor-transfers-heading" table=True hidden_title=True %}
   {% grid_toolbar label=_("Filter studies") grid="transfers.studies" invalid=filter_form.errors chips=active_filters sort=sort %}
-  {% list_results items=page_obj noun=_("studies") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path no_results_title=_("No studies match these filters") empty_title=_("No studies assigned") empty_body=_("Ask a study manager to assign you to a study.") %}
+  {% if not page_obj and not active and has_studies %}
+    {% translate "No studies available for transfer" as empty_title %}
+    {% translate "Ask a study manager to check your access to protected results." as empty_body %}
+  {% else %}
+    {% translate "No studies assigned" as empty_title %}
+    {% translate "Ask a study manager to assign you to a study." as empty_body %}
+  {% endif %}
+  {% list_results items=page_obj noun=_("studies") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path no_results_title=_("No studies match these filters") empty_title=empty_title empty_body=empty_body %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" data-vr-grid="transfers.studies" data-vr-grid-version="2" aria-labelledby="sponsor-transfers-heading">
         <thead><tr>

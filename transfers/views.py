@@ -20,7 +20,8 @@ from core.concurrency import one_reading, reading_account
 from core.lists import list_response
 from core.models import AccessKind
 from studies.locked_forms import locked_form
-from studies.locking import LOCKED, StudyLocked, is_locked, with_lock_state
+from studies.locking import LOCKED, is_locked, with_lock_state
+from studies.permissions import staff_studies
 
 from . import services
 from .forms import (
@@ -61,9 +62,10 @@ def _refine(queryset, cleaned):
 @require_safe
 def transfer_list(request):
     with one_reading():
+        actor = reading_account(request)
         return list_response(
             request,
-            queryset=study_queue(reading_account(request)),
+            queryset=study_queue(actor),
             columns={
                 key: key
                 for key in (
@@ -86,6 +88,8 @@ def transfer_list(request):
             template="transfers/list.html",
             title=TITLE,
             placeholder=_("Study code, title or sponsor"),
+            # Only the unfiltered empty state needs to distinguish missing assignments.
+            extra={"has_studies": staff_studies(actor).exists},
         )
 
 
@@ -94,12 +98,13 @@ def _mapping(spec):
 
 
 @login_required
+@sensitive_variables()
 @require_safe
 def study_detail(request, pk):
     with one_reading():
         actor = reading_account(request)
         study = get_object_or_404(with_lock_state(transfer_studies(actor)), pk=pk)
-        spec = current_spec(study)
+        spec = current_spec(actor, study)
         batches = (
             delivery_history(actor, study)
             .select_related("specification")
@@ -140,7 +145,7 @@ def study_detail(request, pk):
                 "study": study,
                 "spec": spec,
                 "mapping": _mapping(spec),
-                "has_tests": bool(published_codes(study)),
+                "has_tests": bool(published_codes(actor, study)),
                 "prepared": prepared,
                 "prepared_blocked": prepared and stale(actor, prepared),
                 "latest_changed": latest_changed,
@@ -161,9 +166,17 @@ def study_detail(request, pk):
         )
 
 
+@sensitive_variables()
+@one_reading()
 def _form_response(
-    request, *, title, study, form, label, batch=None, destructive=False, comparison=None
+    request, *, title, study, form, label, batch=None, destructive=False, comparison=None, spec=None
 ):
+    # Form validation and failed writes take place outside the initial reading.
+    # Reauthorize before returning even the submitted text or an error about a file.
+    actor = reading_account(request)
+    if isinstance(form, PriorDeliveryForm):
+        require_role(actor, PRIOR_DELIVERY_ROLE)
+    study = get_object_or_404(with_lock_state(transfer_studies(actor)), pk=study.pk)
     crumbs = [
         (TITLE, reverse("transfer-list")),
         (study.code, reverse("transfer-study", args=[study.pk])),
@@ -175,6 +188,11 @@ def _form_response(
             (str(comparison), reverse("transfer-acknowledgement", args=[batch.pk, comparison.pk]))
         )
     cancel = crumbs[-1][1]
+    target = comparison or batch or spec
+    if study.locked:
+        return locked_form(request, form, cancel, target=target)
+    if target:
+        access.note(request, AccessKind.RECORD, target=target)
     return render(
         request,
         "transfers/form.html",
@@ -195,13 +213,14 @@ def _form_response(
 
 @login_required
 @sensitive_post_parameters()
+@sensitive_variables()
 @require_http_methods(["GET", "HEAD", "POST"])
 def specification(request, pk):
     with one_reading():
         actor = reading_account(request)
         study = get_object_or_404(transfer_studies(actor), pk=pk)
-        current = current_spec(study)
-        codes = published_codes(study)
+        current = current_spec(actor, study)
+        codes = published_codes(actor, study)
         form = SpecificationForm(
             request.POST if request.method == "POST" else None, current=current, codes=codes
         )
@@ -216,9 +235,7 @@ def specification(request, pk):
         return redirect("transfer-study", pk=pk)
     if form.is_valid():
         try:
-            services.save_specification(actor=request.user, study_id=pk, **form.values())
-        except StudyLocked:
-            return locked_form(request, form, back, target=current)
+            services.save_specification(actor=actor, study_id=pk, **form.values())
         except ValidationError as exc:
             form.add_error(None, exc)
         else:
@@ -226,11 +243,10 @@ def specification(request, pk):
                 request, _("Specification saved. Check the next file before preparing it.")
             )
             return redirect("transfer-study", pk=pk)
-    if current:
-        access.note(request, AccessKind.RECORD, target=current)
     return _form_response(
         request,
         study=study,
+        spec=current,
         form=form,
         title=_("Revise specification") if current else _("New specification"),
         label=_("Save specification"),
@@ -238,12 +254,18 @@ def specification(request, pk):
 
 
 @login_required
+@sensitive_post_parameters()
+@sensitive_variables()
 @require_POST
 def prepare(request, pk):
-    get_object_or_404(transfer_studies(request.user), pk=pk)
+    with one_reading():
+        actor = reading_account(request)
+        get_object_or_404(transfer_studies(actor), pk=pk)
     try:
-        batch = services.prepare(actor=request.user, study_id=pk, token=request.POST.get("token"))
+        batch = services.prepare(actor=actor, study_id=pk, token=request.POST.get("token"))
     except ValidationError as exc:
+        with one_reading():
+            get_object_or_404(transfer_studies(reading_account(request)), pk=pk)
         messages.error(request, exc.messages[0])
         return redirect("transfer-study", pk=pk)
     messages.success(
@@ -262,6 +284,7 @@ def _transfer(actor, pk):
 
 
 @login_required
+@sensitive_variables()
 @require_safe
 def detail(request, pk):
     with one_reading():
@@ -383,6 +406,7 @@ _STEPS = {
 
 @login_required
 @sensitive_post_parameters()
+@sensitive_variables()
 @require_http_methods(["GET", "HEAD", "POST"])
 def transition(request, pk, step):
     form_class, required, title, fixed = _STEPS[step]
@@ -420,14 +444,11 @@ def transition(request, pk, step):
                     reference=form.cleaned_data.get("reference", ""),
                     reason=form.cleaned_data.get("reason", ""),
                 )
-        except StudyLocked:
-            return locked_form(request, form, back, target=batch)
         except ValidationError as exc:
             form.add_error(None, exc)
         else:
-            messages.success(request, f"{batch} · {event.label}")
+            messages.success(request, f"{TITLE} · {event.label}")
             return redirect("transfer-detail", pk=pk)
-    access.note(request, AccessKind.RECORD, target=batch)
     return _form_response(
         request,
         title=title,
@@ -473,7 +494,7 @@ def compare(request, pk, edc=False):
                 actor=actor,
                 study_id=batch.specification.study_id,
                 transfer_id=pk,
-                content=form.cleaned_data["file"],
+                content=form.cleaned_data.pop("file"),
                 edc=edc,
             )
         except ValidationError as exc:
@@ -487,7 +508,6 @@ def compare(request, pk, edc=False):
                 )
             return redirect("transfer-acknowledgement", pk=pk, ack_pk=comparison.pk)
     title = _("Compare EDC receipt") if edc else _("Compare acknowledgement")
-    access.note(request, AccessKind.RECORD, target=batch)
     return _form_response(
         request,
         title=title,
@@ -505,6 +525,7 @@ def _comparison(batch, ack_pk):
 
 
 @login_required
+@sensitive_variables()
 @require_safe
 def acknowledgement(request, pk, ack_pk):
     with one_reading():
@@ -553,14 +574,11 @@ def review(request, pk, ack_pk):
                 acknowledgement_id=ack_pk,
                 reason=form.cleaned_data["reason"],
             )
-        except StudyLocked:
-            return locked_form(request, form, back, target=comparison)
         except ValidationError as exc:
             form.add_error(None, exc)
         else:
             messages.success(request, _("Review recorded. The transfer is unchanged."))
             return redirect("transfer-acknowledgement", pk=pk, ack_pk=ack_pk)
-    access.note(request, AccessKind.RECORD, target=comparison)
     return _form_response(
         request,
         title=_("Review acknowledgement"),

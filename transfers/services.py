@@ -5,6 +5,7 @@ from datetime import datetime
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_variables
@@ -49,14 +50,14 @@ def _text(value, name, limit, required=True):
 @transaction.atomic
 def save_specification(*, actor, study_id, expected_version, headers, test_codes, reason):
     actor, study = hold_study(actor, study_id)
-    latest = current_spec(study)
+    latest = current_spec(actor, study)
     if type(expected_version) is not int or expected_version != (latest.version if latest else 0):
         raise ValidationError(
             _("The specification changed. Reload and compare the current version.")
         )
     if batches_for(study).filter(state=State.PREPARED).exists():
         raise ValidationError(OUTSTANDING)
-    validate_mapping(headers, test_codes, required_codes=published_codes(study))
+    validate_mapping(headers, test_codes, required_codes=published_codes(actor, study))
     columns = [[key, headers[key]] for key in FIELDS]
     if latest and columns == latest.columns and test_codes == latest.test_codes:
         raise ValidationError(_("Change a column heading or a test code to save a new version."))
@@ -77,11 +78,12 @@ def save_specification(*, actor, study_id, expected_version, headers, test_codes
     return spec
 
 
+@sensitive_variables()
 @transaction.atomic
 def prepare(*, actor, study_id, token):
     actor, study = hold_study(actor, study_id)
     plan = preview(actor, study)
-    if not plan or plan.token != token:
+    if not plan or not isinstance(token, str) or not constant_time_compare(plan.token, token):
         raise ValidationError(STALE_PREVIEW)
     transfer = Transfer.objects.create(
         specification=plan.specification,
