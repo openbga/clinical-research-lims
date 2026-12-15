@@ -24,6 +24,7 @@ LANGUAGES = {
         "value": "Result value",
         "qc": "Quality control",
         "held": "On hold",
+        "qc_hold": "QC hold",
         "passed": "Passed",
         "save": "Save result",
         "reason": "Give a reason for this change.",
@@ -55,6 +56,7 @@ LANGUAGES = {
         "value": "Valor del resultado",
         "qc": "Control de calidad",
         "held": "En espera",
+        "qc_hold": "Retenido por control de calidad",
         "passed": "Aprobado",
         "save": "Guardar resultado",
         "reason": "Indique el motivo de este cambio.",
@@ -89,6 +91,7 @@ LANGUAGES = {
         "value": "Ergebniswert",
         "qc": "Qualitätskontrolle",
         "held": "Zurückgestellt",
+        "qc_hold": "QK-Sperre",
         "passed": "Bestanden",
         "save": "Ergebnis speichern",
         "reason": "Geben Sie einen Grund für diese Änderung an.",
@@ -125,6 +128,7 @@ LANGUAGES = {
         "value": "Valeur du résultat",
         "qc": "Contrôle qualité",
         "held": "En attente",
+        "qc_hold": "Bloqué pour contrôle qualité",
         "passed": "Conforme",
         "save": "Enregistrer le résultat",
         "reason": "Indiquez le motif de cette modification.",
@@ -152,14 +156,15 @@ LANGUAGES = {
 }
 
 
-def check_help(page, owner, *, key, title, label):
+def check_help(page, owner, *, key, title, label, also=()):
     toggle = owner.locator("[data-vr-documentation-toggle]")
     expect(toggle).to_be_visible()
     toggle.press("Enter")
     drawer = page.locator("#vr-documentation")
     expect(drawer.locator(".vr-help-title")).to_have_text(title)
     expect(drawer.locator(f'[data-vr-documentation-id="results-{key}"]')).to_be_visible()
-    expect(drawer.get_by_text(label, exact=True).first).to_be_visible()
+    for visible_label in (label, *also):
+        expect(drawer.get_by_text(visible_label, exact=True).first).to_be_visible()
     drawer.locator("[data-vr-documentation-close]").press("Enter")
     expect(drawer).to_be_hidden()
     expect(toggle).to_be_focused()
@@ -226,7 +231,9 @@ def test_localized_result_entry_mixed_import_and_review(page, view, language):
     expect(page.locator("html")).to_have_attribute("lang", language)
     expect(page.get_by_role("heading", level=1)).to_have_text(ui["results"])
     expect(page.locator(".vr-table thead th").last).to_contain_text(ui["received"])
-    check_help(page, topbar, key="worklist", title=ui["results"], label=ui["import"])
+    check_help(
+        page, topbar, key="worklist", title=ui["results"], label=ui["import"], also=(ui["qc_hold"],)
+    )
     check_widths(page, view)
     row_link = page.get_by_role("link", name=manual.barcode, exact=True)
     row_link.press("Enter")
@@ -300,6 +307,9 @@ def test_localized_result_entry_mixed_import_and_review(page, view, language):
         event.after["line"]
         for event in AuditEvent.objects.filter(action="result.submitted", after__has_key="line")
     } == {2, 3, 4}
+
+    page.goto(reverse("result-detail", args=[text.pk]))
+    expect(page.locator(".vr-page-meta .vr-status")).to_have_text(ui["qc_hold"])
 
     page.context.clear_cookies()
     sign_in(page, reviewer.username, password)

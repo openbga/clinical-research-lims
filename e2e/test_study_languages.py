@@ -20,6 +20,8 @@ LANGUAGES = {
         "width": 360,
         "studies": "Estudios",
         "visits": "Visitas",
+        "current_version": "Vigente",
+        "qc_hold": "Retenido por control de calidad",
         "format": "Formato del resultado",
         "coded": "Codificado",
         "codes": "Códigos permitidos",
@@ -49,6 +51,8 @@ LANGUAGES = {
         "width": 430,
         "studies": "Studien",
         "visits": "Visiten",
+        "current_version": "Aktuell",
+        "qc_hold": "QK-Sperre",
         "format": "Ergebnisformat",
         "coded": "Kodiert",
         "codes": "Zulässige Codes",
@@ -78,6 +82,8 @@ LANGUAGES = {
         "width": 1280,
         "studies": "Études",
         "visits": "Visites",
+        "current_version": "En vigueur",
+        "qc_hold": "Bloqué pour contrôle qualité",
         "format": "Format du résultat",
         "coded": "Codé",
         "codes": "Codes autorisés",
@@ -158,6 +164,13 @@ def test_study_formats_and_closeout_in_each_language(page, code, missing_closeou
         re.compile(ui["studies"], re.IGNORECASE)
     )
 
+    page.goto(reverse("study-detail", args=[study.pk]))
+    version_link = page.get_by_role("link", name=visit.plan.protocol.label, exact=True)
+    version_row = page.get_by_role("row").filter(has=version_link)
+    expect(version_row.locator(".vr-status")).to_have_text(ui["current_version"])
+    version_link.press("Enter")
+    expect(page.locator(".vr-page-meta .vr-status")).to_have_text(ui["current_version"])
+
     page.goto(reverse("protocol-detail", args=[draft.pk]))
     expect(page.get_by_text(ui["planned"], exact=True)).to_be_visible()
     expect(page.get_by_role("heading", level=1)).to_contain_text("SYN-2")
@@ -198,6 +211,7 @@ def test_study_formats_and_closeout_in_each_language(page, code, missing_closeou
     expect(page.get_by_role("heading", level=1)).to_have_text(ui["closeout"])
     expect(page.get_by_text(ui["blocked"], exact=True)).to_be_visible()
     expect(page.get_by_role("heading", name=ui["checklist"])).to_be_visible()
+    expect(page.get_by_role("rowheader", name=ui["qc_hold"], exact=True)).to_be_visible()
     page.locator(".vr-topbar [data-vr-documentation-toggle]").press("Enter")
     drawer = page.locator("#vr-documentation")
     expect(drawer.locator("[data-vr-documentation-id]")).to_have_attribute(

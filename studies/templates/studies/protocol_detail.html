@@ -4,8 +4,8 @@
   {% url 'study-list' as studies_url %}{% url 'study-detail' study.pk as study_url %}
   {% breadcrumbs section=_("Studies") section_url=studies_url record=study.code record_url=study_url current=protocol.label %}
 {% endblock %}
-{% block page_meta %}{% page_meta %}
-  <li>{% if draft %}{% status label=_("Draft") tone="progress" plain=True %}{% elif protocol == current %}{% status label=_("Current") tone="success" plain=True %}{% else %}{% status label=_("Earlier") tone="neutral" plain=True %}{% endif %}</li>
+{% block page_meta %}{% translate "Current" context "current protocol version" as current_version_status %}{% page_meta %}
+  <li>{% if draft %}{% status label=_("Draft") tone="progress" plain=True %}{% elif protocol == current %}{% status label=current_version_status tone="success" plain=True %}{% else %}{% status label=_("Earlier") tone="neutral" plain=True %}{% endif %}</li>
   <li>{% blocktranslate count count=plans|length %}{{ count }} planned visit{% plural %}{{ count }} planned visits{% endblocktranslate %}</li>
   {% if draft %}<li>{% blocktranslate with revision=protocol.revision %}Draft revision {{ revision }}{% endblocktranslate %}</li>{% endif %}
 {% endpage_meta %}{% endblock %}

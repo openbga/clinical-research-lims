@@ -39,13 +39,14 @@
   {% endpanel %}
   {% endfill %}
   {% panel title=_("Protocol versions") heading_id="versions-heading" table=True class="mb-3" %}
+    {% translate "Current" context "current protocol version" as current_version_status %}
     {% fill actions %}{% if can_edit and current and not draft %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-amend' current.pk %}">{% translate "Start amendment" %}</a>{% endif %}{% endfill %}
     <div class="vr-table-wrap"><table class="table table-hover vr-table">
       <thead><tr><th scope="col">{% translate "Version" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Published" %}</th><th scope="col">{% translate "Published by" %}</th></tr></thead>
       <tbody>{% for version in versions %}
         <tr>
           <th scope="row"><a class="vr-row-link" href="{% url 'protocol-detail' version.pk %}">{{ version.label }}</a></th>
-          <td>{% if not version.published_at %}{% status label=_("Draft") tone="progress" plain=True %}{% elif version == current %}{% status label=_("Current") tone="success" plain=True %}{% else %}{% status label=_("Earlier") tone="neutral" plain=True %}{% endif %}</td>
+          <td>{% if not version.published_at %}{% status label=_("Draft") tone="progress" plain=True %}{% elif version == current %}{% status label=current_version_status tone="success" plain=True %}{% else %}{% status label=_("Earlier") tone="neutral" plain=True %}{% endif %}</td>
           <td>{% if version.published_at %}<time datetime="{{ version.published_at|date:'c' }}">{{ version.published_at|date:"Y-m-d H:i" }}</time>{% else %}{% translate "Pending" %}{% endif %}</td>
           <td>{% if version.published_by %}{{ version.published_by.get_full_name|default:version.published_by.username }}{% else %}—{% endif %}</td>
         </tr>
