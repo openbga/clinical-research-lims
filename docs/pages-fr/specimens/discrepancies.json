@@ -1,0 +1,78 @@
+{
+  "title": "Écarts",
+  "purpose": "Retrouvez les écarts liés aux échantillons qui demandent une vérification ou une résolution documentée.",
+  "summary": "Retrouvez un contenant manquant, vérifiez un prélèvement hors période ou consultez la réponse d’un centre. Ouvrez une ligne pour traiter la demande sur la fiche de l’échantillon.",
+  "tasks": [
+    {
+      "title": "Trouver les écarts qui vous sont attribués",
+      "steps": [
+        "Choisissez [[Qui me sont attribués]] sous [[Statut]].",
+        "Sélectionnez [[Appliquer]], puis ouvrez le code-barres ou le numéro de ligne."
+      ]
+    },
+    {
+      "title": "Vérifier la réponse du centre",
+      "steps": [
+        "Filtrez avec [[Le centre a répondu]].",
+        "Ouvrez la ligne et comparez la réponse au constat interne avant de résoudre l’écart."
+      ]
+    },
+    {
+      "title": "Limiter la liste à un type d’écart",
+      "steps": [
+        "Saisissez un code-barres ou un code d’étude dans [[Rechercher]].",
+        "Sous [[Plus de filtres]], choisissez un [[Type]], puis appliquez le filtre."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le même contenant peut faire l’objet d’une demande sur le moment du prélèvement et d’une demande distincte sur sa réception.",
+    "[[Attribution requise]] inclut les demandes ouvertes sans responsable et celles attribuées à une personne qui ne peut plus les traiter.",
+    "La clôture d’une demande liée à une arrivée non conforme ou imprévue entraîne le rejet du contenant.",
+    "Avant la clôture d’une étude, sélectionnez une [[Étude]] et choisissez [[Tous les écarts non résolus]] pour vérifier les demandes avec et sans réponse."
+  ],
+  "sections": [
+    {
+      "title": "Trouver une demande",
+      "items": [
+        {
+          "label": "Code-barres",
+          "description": "Ouvre la demande sur la fiche de l’échantillon. Un numéro de ligne indique un contenant omis. La recherche peut porter sur une partie du code-barres ou du code d’étude, sans tenir compte de la casse."
+        },
+        {
+          "label": "Statut",
+          "description": "Tous les statuts inclut les demandes closes. Tous les écarts non résolus inclut les demandes avec et sans réponse. Le centre a répondu, Attribution requise et Qui me sont attribués filtrent uniquement les écarts non résolus. Résolu affiche les demandes closes."
+        },
+        {
+          "label": "Type",
+          "description": "Dans Plus de filtres, choisissez Non expédié, Manquant à la réception, Arrivée imprévue, Non conforme à la réception ou Prélèvement hors de la période de visite. Combinez le type avec un statut ou une recherche."
+        },
+        {
+          "label": "Étude",
+          "description": "Le code d’étude relie le contenant au calendrier pertinent. Le filtre Étude permet de sélectionner une des études auxquelles vous avez accès. Combinez-le avec Statut pour vérifier les demandes ouvertes de cette étude."
+        },
+        {
+          "label": "Attribué à",
+          "description": "Indique le responsable enregistré ou Non attribué. Réattribution requise signifie que la personne désignée ne fait plus partie de l’équipe active de réception pour cette étude. Ouvrez la fiche de l’échantillon pour attribuer la demande."
+        },
+        {
+          "label": "Ouvert le",
+          "description": "Heure de création de la demande, en heure locale du laboratoire. Les demandes les plus récentes s’affichent d’abord, sauf si un autre tri a été enregistré."
+        }
+      ]
+    },
+    {
+      "title": "Suivre les écarts",
+      "paragraphs": [
+        "Une réponse du centre laisse la demande ouverte. Sur la fiche de l’échantillon, utilisez Attribuer l’écart pour transférer la responsabilité ou Résoudre l’écart pour consigner une décision. Une réception tardive peut clore la demande liée au contenant manquant. La vérification du moment du prélèvement est indépendante."
+      ]
+    },
+    {
+      "title": "Accès et navigation",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail.",
+        "Sélectionnez un en-tête pour trier les lignes, puis sélectionnez-le à nouveau pour inverser l’ordre. Choisissez 25, 50 ou 100 lignes par page. Par défaut, 25 lignes s’affichent, sauf préférence enregistrée. Colonnes permet de modifier les champs affichés. Toute nouvelle recherche repart de la première page. Tout effacer retire les filtres. Les filtres non valides ne renvoient aucune ligne."
+      ]
+    }
+  ]
+}

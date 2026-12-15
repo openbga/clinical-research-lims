@@ -1,0 +1,96 @@
+{
+  "title": "Rapprocher la visite",
+  "purpose": "Comparez les exigences du protocole, la déclaration du centre et la réception au laboratoire pour une visite.",
+  "summary": "Vérifiez chaque contenant attendu par rapport à l’expédition et à l’arrivée enregistrée. Les arrivées supplémentaires sont recensées séparément des totaux des contenants attendus.",
+  "tasks": [
+    {
+      "title": "Vérifier la déclaration",
+      "steps": [
+        "Vérifiez l’étude, le code du participant et la visite dans l’en-tête.",
+        "Comparez [[Attendus]] avec [[Déclarés]] et [[Contenants attendus et reçus]].",
+        "Utilisez [[Enregistrer l’expédition]] uniquement s’il n’existe pas de déclaration."
+      ]
+    },
+    {
+      "title": "Repérer une différence",
+      "steps": [
+        "Vérifiez le [[Moment du prélèvement]] pour connaître le résultat de la comparaison des dates en heure locale du laboratoire.",
+        "Dans [[Contenants attendus]], ouvrez le code-barres ou le numéro de ligne pour consulter les demandes associées."
+      ]
+    },
+    {
+      "title": "Enregistrer un contenant supplémentaire",
+      "steps": [
+        "Vérifiez d’abord toutes les lignes des contenants attendus.",
+        "Si un code-barres absent du manifeste est arrivé, sélectionnez [[Enregistrer une arrivée imprévue]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Il n’y a qu’un manifeste par visite. Une fois enregistré, il ne peut plus être modifié.",
+    "Un contenant omis reste sur une ligne distincte même si un contenant supplémentaire arrive.",
+    "Un contenant bloqué compte comme reçu. Il ne peut pas figurer dans la liste de travail des résultats tant qu’il est bloqué.",
+    "Une date hors de la période de visite reste visible après la vérification du laboratoire."
+  ],
+  "sections": [
+    {
+      "title": "Visite et expédition",
+      "items": [
+        {
+          "label": "En-tête",
+          "description": "Les codes d’étude et de participant identifient la visite et la date prévue. Le lien Visites du fil d’Ariane ouvre la liste des visites. Le libellé de la visite ramène à sa fiche de planification d’origine."
+        },
+        {
+          "label": "Manifeste de la visite",
+          "description": "Le centre et la version du protocole donnent le contexte. Attendus compte les contenants prévus. Déclarés compte ceux pour lesquels un code-barres a été fourni. Contenants attendus et reçus inclut les arrivées bloquées ou rejetées. Arrivées supplémentaires exclut les aliquotes."
+        },
+        {
+          "label": "Référence du manifeste, Heure d’expédition, Enregistré par et Enregistrement",
+          "description": "La référence d’envoi et l’heure d’expédition proviennent de la déclaration. Enregistré par et Enregistrement indiquent le compte qui a soumis le manifeste et l’heure de l’enregistrement. Le centre ou l’équipe de réception peut enregistrer une seule expédition. L’action est indisponible pour une visite manquée ou annulée."
+        },
+        {
+          "label": "Statut",
+          "description": "En attente d’expédition signifie qu’aucune déclaration n’est enregistrée. Manifeste incomplet signale qu’une ligne manque pour un contenant attendu. Signalez la visite à la supervision. Une arrivée supplémentaire ne peut pas remplacer cette ligne. Écarts ouverts prime sur En attente de réception. Signalez à la supervision tout contenant Bloqué sans demande ouverte. Rapprochée signifie que chaque ligne déclarée a été traitée et qu’aucune demande n’est ouverte. Un contenant manquant peut être rapproché sans réception."
+        }
+      ]
+    },
+    {
+      "title": "Comparer les dates et heures",
+      "items": [
+        {
+          "label": "Période de visite",
+          "description": "Les première et dernière dates autorisées proviennent du calendrier de la visite. Toutes deux sont incluses."
+        },
+        {
+          "label": "Heure de prélèvement",
+          "description": "Heure unique indiquée pour la visite, si elle est connue. Inconnue indique qu’aucune heure n’a été fournie. Ni la réception ni l’expédition ne renseignent ce champ."
+        },
+        {
+          "label": "Fuseau horaire du laboratoire et Vérification de la période",
+          "description": "La comparaison utilise la date locale dans le fuseau horaire du laboratoire enregistré lors de la déclaration. Une date hors de la période ouvre une demande sur le moment du prélèvement pour chaque contenant déclaré. Si l’heure est inconnue, la vérification de la période n’a pas lieu."
+        }
+      ]
+    },
+    {
+      "title": "Lire les lignes",
+      "items": [
+        {
+          "label": "Contenants attendus",
+          "description": "Type et Analyse proviennent de l’exigence prévue. Déclarés indique si un code-barres a été fourni. Reçu indique l’heure de réception. Statut indique la décision du laboratoire. Sélectionnez le contenant pour agir ou vérifier un écart."
+        },
+        {
+          "label": "Arrivées supplémentaires",
+          "description": "Le code-barres absent du manifeste, le type, l’heure de réception et le statut s’affichent ici après l’action Enregistrer une arrivée imprévue. Ces lignes restent séparées des contenants prévus par le protocole."
+        }
+      ]
+    },
+    {
+      "title": "Accès et navigation",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail.",
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études.",
+        "Lorsque l’indication Étude verrouillée apparaît, vous pouvez ouvrir les fiches existantes. L’expédition, la réception et l’enregistrement des arrivées supplémentaires sont bloqués."
+      ]
+    }
+  ]
+}

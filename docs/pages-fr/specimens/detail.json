@@ -1,0 +1,121 @@
+{
+  "title": "Échantillon",
+  "purpose": "Consultez un contenant, sa visite et les écarts ou mouvements qui le concernent.",
+  "summary": "À partir du code-barres ou du numéro de ligne, vérifiez la réception, traitez un écart au laboratoire ou remontez de l’aliquote à son échantillon parent. Les actions dépendent de votre rôle et du statut du contenant.",
+  "tasks": [
+    {
+      "title": "Enregistrer une arrivée",
+      "steps": [
+        "Comparez le code-barres au [[Manifeste de la visite]].",
+        "Si le contenant correspond, sélectionnez [[Enregistrer la réception]]. S’il n’est pas arrivé, sélectionnez [[Signaler comme manquant]]."
+      ]
+    },
+    {
+      "title": "Traiter un écart",
+      "steps": [
+        "Sélectionnez [[Vérifier l’écart]] et comparez le [[Constat interne]] à la [[Réponse du centre]].",
+        "Utilisez [[Attribuer l’écart]] pour confier le suivi à une autre personne ou [[Résoudre l’écart]] pour consigner la décision."
+      ]
+    },
+    {
+      "title": "Retracer le parcours d’un contenant",
+      "steps": [
+        "Lisez l’historique de [[Garde]] dans l’ordre des événements et vérifiez le [[Dernier emplacement enregistré]].",
+        "Sur une aliquote, suivez le lien [[Échantillon parent]]. Sur l’échantillon parent, ouvrez le code-barres de l’aliquote."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un contenant manquant peut encore être réceptionné tant que la demande liée à son absence est ouverte.",
+    "La vérification du moment du prélèvement ne lève pas le blocage d’un contenant non conforme.",
+    "Seul un échantillon primaire accepté peut avoir une aliquote ou un résultat de laboratoire.",
+    "Le centre reçoit des demandes formulées de manière standard. Les constats internes et les résolutions restent réservés au personnel du laboratoire."
+  ],
+  "sections": [
+    {
+      "title": "Fiche de l’échantillon",
+      "items": [
+        {
+          "label": "En-tête",
+          "description": "Vérifiez le statut, le type, l’étude, le code du participant et la visite. Un numéro de ligne remplace le code-barres si le centre n’a pas expédié le contenant. Le lien Échantillons dans le fil d’Ariane ramène à la liste de travail."
+        },
+        {
+          "label": "Code-barres et Analyse",
+          "description": "Identifiant d’origine et code de l’analyse prévue. Les arrivées supplémentaires et les aliquotes n’ont pas d’analyse prévue."
+        },
+        {
+          "label": "Centre et Version du protocole",
+          "description": "Centre et calendrier publié applicable à la visite. Visite ouvre la fiche de l’étude pour cette visite. Manifeste de la visite permet de comparer les contenants attendus et reçus."
+        },
+        {
+          "label": "Dernier emplacement enregistré",
+          "description": "Dernière entrée de l’historique de garde, y compris En cours d’acheminement après l’expédition. L’événement le plus récent reste visible même en cas de rejet."
+        },
+        {
+          "label": "Échantillon parent et Aliquotes",
+          "description": "Suivez le lien vers l’échantillon parent ou le code-barres d’une aliquote pour consulter son historique propre. L’heure de création est affichée pour chaque aliquote."
+        }
+      ]
+    },
+    {
+      "title": "Actions disponibles",
+      "items": [
+        {
+          "label": "Enregistrer la réception ou Signaler comme manquant",
+          "description": "Un contenant déclaré peut être réceptionné ou signalé comme manquant. Si la demande portant sur un contenant manquant est encore ouverte, ce contenant peut être réceptionné avec un motif. Une ligne omise ne peut pas être réceptionnée."
+        },
+        {
+          "label": "Enregistrer un transfert de garde",
+          "description": "Ajoute un mouvement pour un contenant accepté, pour un contenant bloqué, y compris à cause du moment du prélèvement, ou pour une aliquote."
+        },
+        {
+          "label": "Enregistrer une aliquote",
+          "description": "Enregistre une aliquote identifiée séparément et liée à un échantillon primaire accepté. Aucune analyse prévue distincte ne lui est attribuée."
+        },
+        {
+          "label": "Résultat de laboratoire",
+          "description": "Les personnes ayant le rôle « Analyste », « Responsable de la vérification », « Responsable de la supervision du laboratoire » ou « Administration » peuvent ouvrir la page de résultat d’un échantillon primaire accepté sans demande ouverte."
+        }
+      ]
+    },
+    {
+      "title": "Écarts",
+      "items": [
+        {
+          "label": "Statut, Ouvert le et Attribué à",
+          "description": "Chaque demande indique son statut, son auteur, son heure d’ouverture et son responsable enregistré. Réattribution requise signale une demande ouverte dont le responsable ne fait plus partie de l’équipe active de réception. Choisissez Attribuer l’écart pour transférer le suivi."
+        },
+        {
+          "label": "Constat interne et Demande au centre",
+          "description": "Le constat explique la raison de l’ouverture de l’écart. Le portail présente séparément la question standard posée au centre."
+        },
+        {
+          "label": "Réponse du centre et Résolution",
+          "description": "Le texte, le compte responsable et l’heure sont conservés pour les deux. Une réponse du centre laisse la demande ouverte. Résoudre l’écart exige une explication du laboratoire et clôt cette demande."
+        },
+        {
+          "label": "Bloqué en raison du moment du prélèvement",
+          "description": "Une date hors de la période ouvre une demande pour chaque contenant expédié. Sur un contenant reçu qui a ce statut, choisissez Accepter pour la saisie des résultats ou Rejeter l’échantillon, puis indiquez un motif. La décision figure dans l’historique. Tout blocage distinct lié à la réception reste en vigueur."
+        },
+        {
+          "label": "Bloqué, Rejeté et Résolu sans réception",
+          "description": "La clôture d’un écart lié à une arrivée non conforme ou imprévue entraîne le rejet du contenant. Si l’écart lié à un contenant manquant ou omis est clos sans réception, le contenant reste exclu des analyses."
+        }
+      ]
+    },
+    {
+      "title": "Garde et Historique",
+      "paragraphs": [
+        "Garde présente les mouvements dans l’ordre des événements, avec l’heure du mouvement, l’emplacement, le compte qui l’a consigné et l’heure d’enregistrement. Historique indique qui a effectué chaque modification et quand, y compris les changements de statut et l’attribution des demandes. Un mouvement ou une déclaration enregistrés ne peuvent pas être écrasés."
+      ]
+    },
+    {
+      "title": "Accès et navigation",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail.",
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études.",
+        "Lorsque l’indication Étude verrouillée apparaît, vous pouvez toujours consulter la garde, les demandes et leur historique. Les modifications de réception, de garde, d’aliquotes et d’écarts sont bloquées."
+      ]
+    }
+  ]
+}

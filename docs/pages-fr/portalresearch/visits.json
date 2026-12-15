@@ -1,0 +1,113 @@
+{
+  "title": "Visites d’étude",
+  "purpose": "Retrouvez une visite planifiée dans un centre auquel vous avez accès et vérifiez si le laboratoire attend une réponse.",
+  "summary": "Recherchez les visites par étude, centre ou date prévue. Ouvrez une visite pour vérifier les contenants attendus, enregistrer le manifeste du centre ou répondre au laboratoire.",
+  "tasks": [
+    {
+      "title": "Trouver les visites qui demandent une réponse",
+      "steps": [
+        "Sur un téléphone, ouvrez [[Filtrer et trier]].",
+        "Sous [[Statut]], choisissez [[Réponse requise]], puis sélectionnez [[Appliquer]].",
+        "Vérifiez les codes d’étude et de participant, puis sélectionnez le nom de la visite."
+      ]
+    },
+    {
+      "title": "Vérifier les prochaines expéditions",
+      "steps": [
+        "Choisissez [[En attente d’expédition]] sous [[Statut]].",
+        "Ouvrez [[Plus de filtres]] et utilisez [[Planifiée à partir du]] ou [[Planifiée jusqu’au]] pour limiter la période.",
+        "Sélectionnez [[Appliquer]], puis ouvrez une visite pour vérifier les contenants attendus."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Réponse requise]] est prioritaire. Une visite dont le manifeste est enregistré peut encore nécessiter une réponse.",
+    "Les visites [[Manquée]] et [[Annulée]] restent visibles. Le laboratoire doit rétablir une visite avant que le centre puisse enregistrer son expédition.",
+    "[[Rechercher]] porte sur les codes d’étude, les noms de centre, les noms de visite et les temps de visite. Évitez d’y saisir des données de participants ou des codes-barres.",
+    "Si une visite manque, sélectionnez [[Tout effacer]] si des filtres sont actifs, puis demandez au laboratoire de vérifier votre accès au centre et le calendrier."
+  ],
+  "sections": [
+    {
+      "title": "Liste des visites",
+      "paragraphs": [
+        "Un compte portail voit seulement les visites des centres actifs de son organisme actuel qui ont une affectation active à l’étude. L’accès en cours de validité doit couvrir le centre ou l’ensemble de l’organisme. S’il arrive à expiration ou prend fin, les manifestes et les réponses antérieurs deviennent inaccessibles, y compris les vôtres. Si la liste est vide, vérifiez les filtres et contactez le laboratoire."
+      ],
+      "items": [
+        {
+          "label": "Visite",
+          "description": "Nom de la visite et temps de visite, le cas échéant. Sélectionnez le nom pour ouvrir la visite et consulter ses exigences ou les contenants enregistrés."
+        },
+        {
+          "label": "Statut",
+          "description": "Réponse requise signifie qu’au moins une demande ouverte est sans réponse du centre. Sinon, une visite planifiée affiche En attente d’expédition jusqu’à la saisie du manifeste, puis Manifeste enregistré. Les visites Manquée et Annulée ne proposent aucune action d’expédition. Si l’un de ces statuts paraît incorrect, demandez au laboratoire de vérifier le calendrier."
+        },
+        {
+          "label": "Étude",
+          "description": "Code d’étude. Vérifiez-le avec le code du participant pour distinguer les visites de même nom."
+        },
+        {
+          "label": "Participant",
+          "description": "Identifiant codé du participant au sein de l’étude."
+        },
+        {
+          "label": "Planifiée",
+          "description": "Date prévue de la visite, indépendamment de l’expédition et de la réception."
+        },
+        {
+          "label": "Centre",
+          "description": "Nom du centre d’étude du participant."
+        }
+      ]
+    },
+    {
+      "title": "Rechercher et trier les visites",
+      "items": [
+        {
+          "label": "Filtrer et trier",
+          "description": "Sur un téléphone, ouvrez ce panneau pour modifier les filtres, les colonnes ou le tri. Le résumé affiche les filtres actifs."
+        },
+        {
+          "label": "Rechercher",
+          "description": "Saisissez jusqu’à 200 caractères d’un code d’étude, d’un nom de centre, d’un nom de visite ou d’un temps de visite. La recherche inclut les correspondances partielles sans tenir compte de la casse. Le texte saisi apparaît dans l’adresse de la page."
+        },
+        {
+          "label": "Statut",
+          "description": "Toutes les visites est le choix par défaut. Choisissez Réponse requise, En attente d’expédition, Manifeste enregistré, Manquée ou Annulée pour afficher uniquement les visites ayant ce statut."
+        },
+        {
+          "label": "Plus de filtres",
+          "description": "Les filtres Planifiée à partir du et Planifiée jusqu’au incluent les dates saisies. Utilisez l’un ou les deux. Une date invalide ou une date de fin antérieure à la date de début masque les résultats jusqu’à correction."
+        },
+        {
+          "label": "Appliquer",
+          "description": "Combine la recherche et les filtres sélectionnés, en repartant de la première page. Retirez un filtre à l’aide de sa pastille ou sélectionnez Tout effacer pour recommencer."
+        },
+        {
+          "label": "Trier par",
+          "description": "Les visites sont d’abord triées par date prévue croissante. Sélectionnez un en-tête de colonne ou une option de tri sur votre téléphone pour modifier l’ordre. Sélectionnez-le à nouveau pour l’inverser."
+        }
+      ]
+    },
+    {
+      "title": "Disposition et pagination",
+      "items": [
+        {
+          "label": "Colonnes",
+          "description": "Affichez ou masquez les colonnes à l’aide des cases. Visite reste toujours visible. Déplacez les colonnes avec les commandes haut et bas ou en faisant glisser les en-têtes déplaçables. Les modifications s’appliquent immédiatement à votre compte."
+        },
+        {
+          "label": "Réinitialiser les colonnes",
+          "description": "Rétablit la disposition d’origine. Terminé ou Fermer conserve la disposition actuelle."
+        },
+        {
+          "label": "Lignes par page",
+          "description": "Choisissez 25, 50 ou 100 lignes, puis sélectionnez Afficher pour revenir à la première page. La valeur par défaut est 25. Votre compte mémorise le tri et le nombre de lignes par page."
+        },
+        {
+          "label": "Pagination",
+          "description": "Le bas de page indique les lignes affichées et le total. Les liens vers la première page, la précédente, la suivante et la dernière conservent les filtres et le tri."
+        }
+      ]
+    }
+  ]
+}

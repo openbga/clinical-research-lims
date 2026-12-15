@@ -1,0 +1,61 @@
+{
+  "title": "Attribuer l’écart",
+  "purpose": "Désignez la personne chargée de traiter un écart non résolu.",
+  "summary": "Choisissez une personne de l’équipe de réception pour traiter la demande. L’attribution et son motif figurent dans l’historique de la fiche.",
+  "tasks": [
+    {
+      "title": "Attribuer une nouvelle demande",
+      "steps": [
+        "Vérifiez l’échantillon et le constat, puis lisez la réponse du centre, s’il y en a une.",
+        "Dans [[Attribuer à]], choisissez un membre actif de l’équipe.",
+        "Choisissez un [[Motif de l’attribution]], puis sélectionnez [[Attribuer l’écart]]."
+      ]
+    },
+    {
+      "title": "Confier une demande en cours à une autre personne",
+      "steps": [
+        "Vérifiez sur la fiche de l’échantillon qui est actuellement chargé de la demande.",
+        "Choisissez une autre personne et sélectionnez [[Transférer la responsabilité]].",
+        "Enregistrez, puis vérifiez le champ [[Attribué à]] sur la fiche."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La liste comprend uniquement les membres actifs et habilités de cette étude. L’historique conserve les attributions précédentes, même si la personne perd son accès.",
+    "Vous ne pouvez pas réattribuer la demande à la personne qui en est déjà chargée.",
+    "L’attribution laisse l’écart ouvert et ne change pas l’admissibilité de l’échantillon à l’analyse."
+  ],
+  "sections": [
+    {
+      "title": "Lire la demande",
+      "paragraphs": [
+        "L’en-tête identifie la visite et l’échantillon. Le constat interne et, le cas échéant, la réponse enregistrée par le centre sont affichés pour vérification. Une demande close ne peut plus être réattribuée."
+      ]
+    },
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Attribuer à",
+          "description": "Choisissez une autre personne parmi les membres actifs de l’étude ayant le rôle « Réception des échantillons et service aux clients », « Responsable de la supervision du laboratoire » ou « Administrateur ». Si la liste est vide, vérifiez les affectations à l’étude et les rôles."
+        },
+        {
+          "label": "Motif de l’attribution",
+          "description": "Choisissez Faire le suivi auprès du centre, Vérifier la réponse du centre, Transférer la responsabilité ou Corriger l’attribution. Le motif choisi et le compte à l’origine de la modification sont conservés."
+        },
+        {
+          "label": "Attribuer l’écart",
+          "description": "Désigne ou remplace la personne chargée du suivi sur la fiche de l’échantillon et dans la liste des écarts. Le personnel habilité peut toujours résoudre la demande."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "Le verrouillage de l’étude empêche d’attribuer ou de réattribuer des écarts.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, votre saisie peut être consultée sous Texte soumis. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

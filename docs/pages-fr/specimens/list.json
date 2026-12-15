@@ -1,0 +1,94 @@
+{
+  "title": "Échantillons",
+  "purpose": "Retrouvez un échantillon ou une ligne omise dans le manifeste d’une visite.",
+  "summary": "Recherchez un code-barres ou une référence de manifeste pour vérifier une réception, suivre un blocage ou consulter la garde. Utilisez Rechercher une visite si le manifeste n’est pas encore enregistré.",
+  "tasks": [
+    {
+      "title": "Trouver un contenant",
+      "steps": [
+        "Saisissez tout ou partie du code-barres, de la référence du manifeste ou du code d’étude dans [[Rechercher]].",
+        "Sélectionnez [[Appliquer]], puis ouvrez le code-barres."
+      ]
+    },
+    {
+      "title": "Trouver les réceptions en attente",
+      "steps": [
+        "Choisissez [[En attente de réception]] sous [[Statut]] et appliquez le filtre.",
+        "Ouvrez la fiche du contenant pour enregistrer sa réception ou le signaler comme manquant."
+      ]
+    },
+    {
+      "title": "Examiner un blocage",
+      "steps": [
+        "Sélectionnez [[Écarts non résolus]].",
+        "Ouvrez une ligne pour lire le constat et la réponse éventuelle du centre."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un contenant omis est repéré par un numéro de ligne, puisque le centre n’a déclaré aucun code-barres.",
+    "Utilisez [[Rechercher une visite]] si le centre n’a pas encore enregistré l’expédition.",
+    "Un blocage lié au moment du prélèvement empêche la saisie des résultats même après l’enregistrement de la réception."
+  ],
+  "sections": [
+    {
+      "title": "Lire la liste",
+      "items": [
+        {
+          "label": "Code-barres",
+          "description": "Ouvre la fiche de l’échantillon, avec sa visite et son historique de garde. Pour un contenant omis, sélectionnez le numéro de ligne. La recherche porte sur le code-barres, la référence du manifeste ou le code d’étude, sans tenir compte de la casse. Le numéro de ligne est un libellé d’affichage. Il ne peut pas être recherché comme un code-barres."
+        },
+        {
+          "label": "Étude et Centre",
+          "description": "Le code d’étude et le centre de prélèvement identifient la visite. Par défaut, la liste comprend toutes les études accessibles et les lignes sont triées par code-barres, sauf si un autre ordre a été enregistré."
+        },
+        {
+          "label": "Type d’échantillon et Analyse",
+          "description": "Le type décrit le contenant. Le code d’analyse provient d’une exigence du protocole. Les arrivées supplémentaires et les aliquotes n’ont pas d’analyse prévue."
+        },
+        {
+          "label": "Date de réception ou de création",
+          "description": "Heure de réception au laboratoire pour un contenant primaire ou supplémentaire, ou heure de création enregistrée pour une aliquote. Un champ vide indique qu’aucune réception n’a été enregistrée."
+        }
+      ]
+    },
+    {
+      "title": "Statut",
+      "items": [
+        {
+          "label": "En attente de réception",
+          "description": "Un code-barres a été déclaré. Le laboratoire doit encore enregistrer la réception ou signaler le contenant comme manquant."
+        },
+        {
+          "label": "Non expédié et Manquant",
+          "description": "Le centre a omis le contenant ou le laboratoire n’a pas retrouvé le contenant déclaré à la réception. Si la demande est résolue sans réception, le contenant conserve ce statut."
+        },
+        {
+          "label": "Bloqué et Rejeté",
+          "description": "Une arrivée non conforme ou imprévue est bloquée. La résolution de l’écart entraîne le rejet du contenant. Le laboratoire peut aussi rejeter un échantillon reçu après avoir vérifié le moment du prélèvement. Les contenants rejetés sont exclus de la liste de travail des résultats."
+        },
+        {
+          "label": "Bloqué en raison du moment du prélèvement",
+          "description": "Le laboratoire a enregistré la réception, mais la date de prélèvement doit être vérifiée. La saisie des résultats reste bloquée jusqu’à ce que le laboratoire accepte explicitement l’écart de date. Le rejet est définitif."
+        },
+        {
+          "label": "Accepté et Aliquote",
+          "description": "Un contenant primaire accepté peut figurer dans la liste de travail des résultats. Une aliquote liée a son propre historique de garde et ne fait pas l’objet d’un résultat distinct."
+        }
+      ]
+    },
+    {
+      "title": "Autres tâches à traiter",
+      "paragraphs": [
+        "Choisissez Rechercher une visite pour consulter les contenants attendus sans expédition enregistrée. Écarts non résolus ouvre une liste distincte des demandes ouvertes, y compris celles auxquelles le centre a répondu."
+      ]
+    },
+    {
+      "title": "Accès et navigation",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail.",
+        "Sélectionnez un en-tête pour trier les lignes, puis sélectionnez-le à nouveau pour inverser l’ordre. Choisissez 25, 50 ou 100 lignes par page. Par défaut, 25 lignes s’affichent, sauf préférence enregistrée. Colonnes permet de modifier les champs affichés. Toute nouvelle recherche repart de la première page. Tout effacer retire les filtres. Les filtres non valides ne renvoient aucune ligne."
+      ]
+    }
+  ]
+}

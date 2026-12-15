@@ -1,0 +1,98 @@
+{
+  "title": "Enregistrer l’expédition",
+  "purpose": "Consignez la déclaration d’origine unique du centre pour une visite planifiée.",
+  "summary": "Associez chaque contenant attendu à son code-barres et confirmez les omissions. Vérifiez l’ensemble de la déclaration avant de l’enregistrer. La visite accepte un seul manifeste, qui ne pourra plus être modifié.",
+  "tasks": [
+    {
+      "title": "Enregistrer une expédition",
+      "steps": [
+        "Vérifiez les champs [[Étude]], [[Participant]], [[Centre]] et [[Planifiée]] d’après les informations du centre.",
+        "Saisissez la [[Référence du manifeste]] et l’[[Heure de prélèvement]] si elle est connue. Vérifiez l’[[Heure d’expédition]] dans le fuseau du laboratoire indiqué sous [[Période prévue]].",
+        "Saisissez chaque code-barres tel qu’il est imprimé, dans le champ du type d’échantillon et du code d’analyse correspondants.",
+        "Vérifiez votre saisie, puis sélectionnez [[Enregistrer l’expédition]]."
+      ]
+    },
+    {
+      "title": "Déclarer une omission",
+      "steps": [
+        "Laissez un code-barres vide uniquement si le centre n’a pas expédié le contenant.",
+        "Si le centre n’a rien expédié, utilisez sa référence et renseignez l’[[Heure d’expédition]] avec l’heure à laquelle il a consigné l’omission.",
+        "Cochez la case de confirmation sous les champs de code-barres, puis sélectionnez [[Enregistrer l’expédition]].",
+        "Sous [[Demandes du laboratoire]] sur la page de la visite, vérifiez qu’une demande est ouverte pour chaque omission."
+      ]
+    },
+    {
+      "title": "Corriger un problème avant d’enregistrer",
+      "steps": [
+        "Vérifiez les champs signalés. Si un code-barres est indisponible, comparez-le au code imprimé et contactez le laboratoire en cas d’écart.",
+        "Si les informations de la visite sont incorrectes, sélectionnez [[Annuler]] et ouvrez la bonne visite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Utilisez uniquement des codes. Omettez les noms et autres données personnelles dans tous les champs.",
+    "Laissez l’[[Heure de prélèvement]] vide si elle est inconnue. Une date hors de la [[Période prévue]] ouvre une demande sur le moment du prélèvement pour chaque code-barres saisi.",
+    "Une référence peut couvrir plusieurs visites. Chaque visite exige sa propre déclaration et chaque code-barres doit être unique au sein du laboratoire.",
+    "Un code-barres vide ouvre une demande dès que l’omission est confirmée et enregistrée. Utilisez [[Annuler]] si vous devez encore vérifier ce que le centre a expédié.",
+    "Si quelqu’un enregistre le manifeste avant vous, revenez à la visite et vérifiez le [[Manifeste d’expédition]]."
+  ],
+  "sections": [
+    {
+      "title": "Vérifier la visite",
+      "paragraphs": [
+        "Votre accès au portail doit encore couvrir le centre et son organisme. Le centre doit avoir une affectation active à l’étude, et la visite doit être planifiée avec des exigences publiées. Une visite qui a déjà un manifeste ne peut pas en accepter un autre. Le laboratoire doit d’abord rétablir toute visite manquée ou annulée."
+      ],
+      "items": [
+        {
+          "label": "En-tête de la visite",
+          "description": "Nom de la visite et temps de visite, le cas échéant. Étude et Participant affichent les codes de cette visite. Centre donne son nom et son code propre à l’étude. Planifiée indique la date prévue. Ces valeurs sont en lecture seule."
+        },
+        {
+          "label": "Période prévue",
+          "description": "Les première et dernière dates autorisées par le protocole de la visite sont incluses. Si une seule date est indiquée, la période se limite à cette journée. Le fuseau horaire affiché sous les dates est celui du laboratoire."
+        },
+        {
+          "label": "Référence du manifeste",
+          "description": "Référence de l’expédition ou du centre, obligatoire, de 80 caractères maximum. Une même référence de transport peut couvrir plusieurs visites. S’il n’y a pas d’expédition, utilisez une référence codée du centre."
+        },
+        {
+          "label": "Heure de prélèvement",
+          "description": "Date et heure facultatives pour l’ensemble de la visite. Laissez le champ vide si elles sont inconnues. Utilisez l’heure locale du laboratoire. Le prélèvement doit avoir eu lieu au plus tard à l’heure de l’expédition et ne peut pas être dans le futur. La date du prélèvement est comparée à la période prévue indépendamment de la date d’expédition."
+        },
+        {
+          "label": "Heure d’expédition",
+          "description": "Date et heure obligatoires. L’heure locale actuelle du laboratoire est proposée par défaut. Saisissez l’heure réelle d’expédition ou, si rien n’a été expédié, l’heure à laquelle le centre a consigné l’omission. Les heures futures sont refusées."
+        },
+        {
+          "label": "Hors de la période prévue",
+          "description": "Vous pouvez déclarer une heure réelle hors période. Chaque contenant expédié donne alors lieu à une demande sur le moment du prélèvement que le laboratoire doit examiner. Les omissions confirmées font l’objet de demandes distinctes. Consultez Demandes du laboratoire après l’enregistrement."
+        }
+      ]
+    },
+    {
+      "title": "Déclarer chaque contenant attendu",
+      "items": [
+        {
+          "label": "Code-barres",
+          "description": "Chaque champ indique un type d’échantillon et un code d’analyse prévus. Saisissez jusqu’à 80 caractères en commençant par une lettre A à Z ou un chiffre. Les majuscules, les minuscules, les chiffres, le point, le trait de soulignement, les deux-points, la barre oblique, le signe plus et le trait d’union sont autorisés. Respectez la casse d’origine. Une différence de casse ne rend pas un code unique."
+        },
+        {
+          "label": "Confirmer les codes-barres laissés vides",
+          "description": "Un champ vide indique que le contenant n’a pas été expédié. Dès qu’un champ est vide, cochez la case qui confirme toutes les omissions. Vous pouvez laisser tous les champs vides si vous le confirmez. Chaque ligne omise ouvre sa propre demande du laboratoire."
+        },
+        {
+          "label": "Enregistrer l’expédition",
+          "description": "Enregistre la déclaration complète et revient à la visite. Chaque code-barres saisi passe au statut En attente de réception. Chaque omission confirmée apparaît comme Non expédié. Le manifeste ne peut plus être modifié après l’enregistrement. Contactez le laboratoire pour toute correction. Le verrouillage de l’étude empêche l’expédition."
+        },
+        {
+          "label": "Annuler",
+          "description": "Quitte le formulaire sans enregistrer et revient à la visite. Sur la page complète, le nom de la visite ouvre sa fiche et Visites d’étude ouvre la liste."
+        }
+      ],
+      "paragraphs": [
+        "Un code-barres en double ou une omission non confirmée bloque l’ensemble de la déclaration. Corrigez les erreurs avant de réessayer. Si la visite a changé pendant que le formulaire était ouvert, rechargez-la pour vérifier les exigences en vigueur ou le manifeste existant. Contactez le laboratoire si la visite n’est plus accessible.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, votre saisie peut être consultée sous Texte soumis. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

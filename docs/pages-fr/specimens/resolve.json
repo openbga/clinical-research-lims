@@ -1,0 +1,91 @@
+{
+  "title": "Résoudre l’écart",
+  "purpose": "Clôturez un écart en consignant une explication attribuée à votre compte.",
+  "summary": "Vérifiez le constat et la réponse éventuelle du centre avant de clore la demande. Si un échantillon reçu est bloqué en raison du moment du prélèvement, acceptez-le ou rejetez-le et expliquez votre décision.",
+  "tasks": [
+    {
+      "title": "Consigner une décision",
+      "steps": [
+        "Vérifiez le type d’écart et le code-barres ou le numéro de ligne concerné.",
+        "Comparez le constat à la réponse éventuelle du centre et lisez l’effet indiqué.",
+        "Saisissez la [[Résolution]], puis sélectionnez [[Résoudre l’écart]]."
+      ]
+    },
+    {
+      "title": "Statuer sur le moment du prélèvement après réception",
+      "steps": [
+        "Vérifiez la date de prélèvement et la période de visite à la lumière de la réponse du centre.",
+        "Sous [[Décision sur le moment du prélèvement]], choisissez [[Accepter pour la saisie des résultats]] ou [[Rejeter l’échantillon]].",
+        "Expliquez votre décision dans [[Résolution]], puis sélectionnez [[Résoudre l’écart]]."
+      ]
+    },
+    {
+      "title": "Traiter l’arrivée tardive d’un contenant",
+      "steps": [
+        "Si le contenant manquant est arrivé, sélectionnez [[Annuler]].",
+        "Ouvrez [[Enregistrer la réception]] sur la fiche de l’échantillon et expliquez-y l’arrivée tardive."
+      ]
+    },
+    {
+      "title": "Maintenir un blocage",
+      "steps": [
+        "Si la vérification est incomplète, sélectionnez [[Annuler]].",
+        "Revenez à la fiche de l’échantillon pour attribuer la demande ouverte et en assurer le suivi."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La résolution d’une demande sur un contenant manquant sans enregistrer sa réception ferme définitivement cette possibilité pour la ligne concernée.",
+    "La résolution d’un écart lié à une arrivée non conforme ou imprévue entraîne le rejet du contenant.",
+    "Le rejet d’un échantillon bloqué en raison du moment du prélèvement l’exclut définitivement des analyses. La vérification du prélèvement ne lève pas un blocage pour inadéquation.",
+    "La demande reste ouverte après la réponse du centre, jusqu’à ce que le laboratoire la clôture."
+  ],
+  "sections": [
+    {
+      "title": "Avant d’enregistrer",
+      "items": [
+        {
+          "label": "Constat et Réponse du centre",
+          "description": "Confirmez le contenant concerné et lisez le constat interne. Si le centre a répondu, sa réponse est affichée. Vous pouvez clore la demande même sans attribution ni réponse."
+        },
+        {
+          "label": "Décision sur le moment du prélèvement",
+          "description": "Obligatoire uniquement pour un échantillon reçu au statut Bloqué en raison du moment du prélèvement. Aucun choix n’est présélectionné. Accepter pour la saisie des résultats ajoute l’échantillon à la liste de travail des résultats. Rejeter l’échantillon l’exclut des analyses. La décision figure dans l’Historique."
+        },
+        {
+          "label": "Résolution",
+          "description": "Obligatoire, 500 caractères maximum. Expliquez la décision finale avec des codes. La résolution reste sur la fiche du laboratoire avec le compte et l’heure. Une demande close ne peut plus être rouverte."
+        }
+      ]
+    },
+    {
+      "title": "Effets de la clôture",
+      "items": [
+        {
+          "label": "Non expédié",
+          "description": "Le centre a omis le contenant. La ligne reste sans code-barres ni réception."
+        },
+        {
+          "label": "Manquant à la réception",
+          "description": "La recherche prend fin sans réception enregistrée. Si le contenant est arrivé, utilisez Enregistrer la réception."
+        },
+        {
+          "label": "Arrivée imprévue ou Non conforme à la réception",
+          "description": "Le contenant bloqué passe au statut Rejeté et reste exclu des analyses."
+        },
+        {
+          "label": "Prélèvement hors de la période de visite",
+          "description": "La décision sur le moment du prélèvement s’applique uniquement à cet échantillon. Avant réception, la résolution clôt la vérification du moment du prélèvement, mais le contenant reste en attente de réception. Tout statut distinct de contenant manquant, non conforme ou rejeté reste applicable. Si une réponse arrive pendant la vérification, rouvrez la demande et lisez-la avant d’enregistrer."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "L’étude doit être ouverte au moment d’enregistrer une résolution.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, votre saisie peut être consultée sous Texte soumis. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

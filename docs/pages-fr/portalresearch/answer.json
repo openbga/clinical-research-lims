@@ -1,0 +1,86 @@
+{
+  "title": "Répondre à la demande",
+  "purpose": "Envoyez la réponse du centre à une question du laboratoire sur un contenant lié à la visite.",
+  "summary": "Vérifiez que la question concerne la bonne visite et le bon contenant avant de répondre au nom de votre centre. Le laboratoire examine votre réponse et décide quand clore la demande.",
+  "tasks": [
+    {
+      "title": "Répondre au laboratoire",
+      "steps": [
+        "Vérifiez les champs [[Étude]], [[Participant]], [[Centre]] et [[Planifiée]] pour la visite que vous examinez.",
+        "Vérifiez le [[Contenant]] et lisez la [[Question]].",
+        "Rédigez une réponse concise dans [[Réponse du centre]]. Utilisez uniquement des codes et omettez les données personnelles.",
+        "Sélectionnez [[Répondre à la demande]], puis vérifiez la réponse enregistrée sur la page de la visite."
+      ]
+    },
+    {
+      "title": "Vérifier la visite avant de répondre",
+      "steps": [
+        "Sélectionnez [[Annuler]] pour retourner à la visite sans envoyer de réponse.",
+        "Vérifiez le contenant et consultez le [[Manifeste d’expédition]] d’origine si nécessaire.",
+        "Revenez à [[Demandes du laboratoire]] sur la visite pour répondre tant que la demande est ouverte."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le centre ne peut soumettre qu’une seule réponse par demande. Vérifiez-la avant de l’enregistrer.",
+    "Le laboratoire et les personnes autorisées de votre centre peuvent lire cette réponse. Omettez les noms et autres données identifiantes dans [[Réponse du centre]].",
+    "Après votre réponse, la demande reste ouverte pour vérification par le laboratoire. Consultez son statut sur la page de la visite.",
+    "Si quelqu’un a déjà répondu ou si le laboratoire a résolu la demande, rechargez la visite pour consulter le dernier statut.",
+    "Pour une demande liée au prélèvement, comparez l’[[Heure de prélèvement]] à la [[Période prévue]]. Toute autre demande sur le même contenant exige sa propre réponse."
+  ],
+  "sections": [
+    {
+      "title": "Vérifier la demande",
+      "paragraphs": [
+        "Pour répondre, votre accès au portail doit encore couvrir le centre et son organisme, tous deux actifs. Le centre doit toujours être affecté à l’étude. L’action est disponible tant que le centre n’a pas répondu et que le laboratoire n’a pas clos la demande."
+      ],
+      "items": [
+        {
+          "label": "En-tête de la visite",
+          "description": "Nom de la visite et, le cas échéant, temps de visite. Étude et Participant donnent les codes de cette visite. Centre indique son nom et son code dans l’étude. Planifiée indique la date prévue."
+        },
+        {
+          "label": "Contenant",
+          "description": "Code-barres ou numéro de ligne omise, type d’échantillon et code d’analyse si le contenant correspond à une exigence."
+        },
+        {
+          "label": "Demande",
+          "description": "Type d’écart en cours de vérification."
+        },
+        {
+          "label": "Question",
+          "description": "Question du laboratoire à votre centre. Vérifiez la visite et le contenant affichés ci-dessus avant de répondre."
+        },
+        {
+          "label": "Période prévue",
+          "description": "Pour une demande liée au moment du prélèvement, l’intervalle prévu comprend ses deux dates limites et utilise le fuseau horaire affiché du laboratoire."
+        },
+        {
+          "label": "Heure de prélèvement et Heure d’expédition",
+          "description": "Pour une demande liée au moment du prélèvement, comparez l’heure déclarée à l’origine à la période de visite. Hors de la période indique que la date du prélèvement sort de cet intervalle. L’expédition est affichée séparément. Aucune des deux heures ne peut être modifiée ici."
+        }
+      ]
+    },
+    {
+      "title": "Envoyer une réponse",
+      "items": [
+        {
+          "label": "Réponse du centre",
+          "description": "Texte obligatoire, jusqu’à 500 caractères. Une réponse vide ou composée uniquement d’espaces ne peut pas être enregistrée. Utilisez des références codées et omettez les données personnelles."
+        },
+        {
+          "label": "Répondre à la demande",
+          "description": "Enregistre l’unique réponse du centre avec son heure, puis revient à la visite. La demande affiche Le centre a répondu jusqu’à sa résolution par le laboratoire. La réponse ne peut plus être modifiée. Contactez le laboratoire pour corriger une erreur. Le verrouillage de l’étude empêche toute nouvelle réponse."
+        },
+        {
+          "label": "Annuler",
+          "description": "Retourne à la visite sans envoyer de réponse. Sur la page complète, le nom de la visite ouvre sa fiche et Visites d’étude ouvre la liste."
+        }
+      ],
+      "paragraphs": [
+        "Corrigez les erreurs de validation avant de soumettre de nouveau. Si quelqu’un de votre centre a déjà répondu ou si le laboratoire a résolu la demande, cette action prévaut. Rechargez la visite pour vérifier le statut actuel. Contactez le laboratoire si votre accès au centre a changé.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, votre saisie peut être consultée sous Texte soumis. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}
