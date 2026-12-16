@@ -3,11 +3,13 @@
 {% block breadcrumbs %}{% breadcrumbs section="Studies" section_url=list_url current=study.code %}{% endblock %}
 {% block page_meta %}{% page_meta %}
   <li>{% if current %}{% status label="Published" tone="success" plain=True %}{% else %}{% status label="Draft" tone="progress" plain=True %}{% endif %}</li>
-  {% if current %}<li>Version {{ current.label }}</li>{% endif %}
-  {% if current and draft %}<li>Draft {{ draft.label }}</li>{% endif %}
+  {% if schedule %}<li class="vr-break-anywhere">Version {{ schedule.label }}</li>{% endif %}
+  {% if current and draft %}<li class="vr-break-anywhere">Draft {{ draft.label }}</li>{% endif %}
+  <li>{{ plans|length }} planned visit{{ plans|length|pluralize }}</li>
   <li>{{ participant_count }} participant{{ participant_count|pluralize }}</li>
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
+  {% include "studies/study_picker.html" with picker=picker only %}
   {% if can_manage and draft and not current %}
     <a class="btn btn-primary" href="{% url 'protocol-detail' draft.pk %}">Review draft</a>
   {% elif can_manage and not has_site %}
@@ -26,22 +28,23 @@
 {% record_layout %}
   {% fill lead %}
   {% panel title="Study" heading_id="study-heading" %}
-    <dl class="vr-facts">
+    <dl class="vr-facts vr-study-facts">
       {% fact label="Title" value=study.title %}
       {% fact label="Sponsor" value=study.sponsor %}
       {% fact label="Participants" %}<a href="{% url 'participant-list' study.pk %}">Participants ({{ participant_count }})</a>{% endfact %}
+      {% fact label="Participant visits" %}<a href="{{ visits_url }}">Study visits</a>{% endfact %}
       {% if can_transfer %}{% fact label="Sponsor data" %}<a href="{% url 'transfer-study' study.pk %}">Study transfers</a>{% endfact %}{% endif %}
-      {% fact label="Schedule" %}<a href="{{ visits_url }}">Study visits</a>{% endfact %}
     </dl>
   {% endpanel %}
   {% endfill %}
+  {% include "studies/schedule.html" with protocol=schedule plans=plans selected=selected can_edit=can_edit overview=True amendment=draft only %}
   {% panel title="Protocol versions" heading_id="versions-heading" table=True class="mb-3" %}
     {% fill actions %}{% if can_manage and current and not draft %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-amend' current.pk %}">Start amendment</a>{% endif %}{% endfill %}
     <div class="vr-table-wrap"><table class="table table-hover vr-table">
       <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Published</th><th scope="col">Published by</th></tr></thead>
       <tbody>{% for version in versions %}
         <tr>
-          <th scope="row"><a class="vr-row-link" href="{% url 'protocol-detail' version.pk %}">{{ version.label }}</a></th>
+          <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'protocol-detail' version.pk %}">{{ version.label }}</a></th>
           <td>{% if not version.published_at %}{% status label="Draft" tone="progress" plain=True %}{% elif version == current %}{% status label="Current" tone="success" plain=True %}{% else %}{% status label="Earlier" tone="neutral" plain=True %}{% endif %}</td>
           <td>{% if version.published_at %}<time datetime="{{ version.published_at|date:'c' }}">{{ version.published_at|date:"Y-m-d H:i" }}</time>{% else %}Pending{% endif %}</td>
           <td>{% if version.published_by %}{{ version.published_by.get_full_name|default:version.published_by.username }}{% else %}—{% endif %}</td>

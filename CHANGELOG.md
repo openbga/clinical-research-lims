@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-15)
+## December 2026 (2026-12-14 to 2026-12-16)
 
 ### High impact
 
@@ -41,6 +41,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   Set the sponsor's CSV headings and test codes. Preview released results and prepare a fixed copy of the file. After delivery through the agreed channel, record the handoff reference and the sponsor's reply. Check for delivered results that differ from the current release. A supervisor can document a verified earlier handoff if a change blocked the file before staff recorded it. Trace a reissue to the file and revision it replaces.
 
 ### Medium impact
+
+- **Changed:** Review planned visits on the study page (2026-12-16, Studies)
+
+  Choose a study, expand visits to compare requirements and jump to the first incomplete visit in a draft.
 
 - **Changed:** Use the release branch for installations (2026-12-15)
 

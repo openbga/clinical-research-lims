@@ -350,6 +350,7 @@
     var label = labelText(select); // before Tom Select points the <label> at its own control
     var multiple = select.multiple;
     var remote = select.hasAttribute("data-vr-lookup");
+    var promptOnly = remote && !multiple && select.hasAttribute("data-vr-empty-prompt");
     var searchable = multiple || remote || select.options.length > LONG_LIST;
     var empty = Array.prototype.find.call(select.options, function (option) { return option.value === ""; });
     var plugins = {};
@@ -371,7 +372,7 @@
       plugins: plugins,
       maxOptions: null,
       openOnFocus: false, // Tabbing through a form must not pop every menu open.
-      allowEmptyOption: !multiple, // "All", "Not recorded" and the like stay choosable, as natively.
+      allowEmptyOption: !multiple && !promptOnly, // "All", "Not recorded" and the like stay choosable.
       hideSelected: multiple,
       closeAfterSelect: !multiple,
       refreshThrottle: 0,
@@ -401,6 +402,18 @@
     }
     var picker = new window.TomSelect(select, settings);
     if (remote) {
+      // A required lookup with a placeholder has no options until it opens. Tom Select
+      // ignores ArrowDown on an empty menu, so let the keyboard start the first lookup.
+      if (promptOnly) {
+        picker.control.addEventListener("keydown", function (event) {
+          if (picker.isDisabled || picker.isLocked || event.ctrlKey || event.metaKey) return;
+          if (!picker.isOpen && ["ArrowDown", "Enter", " "].includes(event.key)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            picker.open();
+          }
+        }, true);
+      }
       // The first page loads when the menu opens, not on focus: a load that finishes while the
       // control has focus would open the menu by itself (a dialog's first field is focused).
       picker.on("dropdown_open", function () {

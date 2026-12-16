@@ -25,6 +25,19 @@ def reason_field():
     )
 
 
+class StudyPicker(StyledForm, forms.Form):
+    open_study = forms.ModelChoiceField(
+        label="Study",
+        queryset=Study.objects.none(),
+        empty_label="Choose a study",
+        widget=RemoteSelect("study-picker", attrs={"data-vr-empty-prompt": True}),
+    )
+
+    def __init__(self, *args, studies, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["open_study"].queryset = studies
+
+
 class StudyFilter(SearchFilter):
     draft = forms.ChoiceField(
         label="Open draft",

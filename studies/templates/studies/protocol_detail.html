@@ -10,16 +10,27 @@
   {% if draft %}<li>Draft revision {{ protocol.revision }}</li>{% endif %}
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
+  {% include "studies/study_picker.html" with picker=picker only %}
   {% if can_edit %}
-    <a class="btn btn-outline-secondary" href="{% url 'plan-add' protocol.pk %}">{% icon name="plus-lg" %}Add visit</a>
-    {% if ready %}<a class="btn btn-primary" href="{% url 'protocol-publish' protocol.pk %}">Publish protocol</a>{% endif %}
+    {% if ready %}
+      <a class="btn btn-primary" href="{% url 'protocol-publish' protocol.pk %}">Publish protocol</a>
+    {% else %}
+      <a class="btn btn-primary" href="{% url 'plan-add' protocol.pk %}">{% icon name="plus-lg" %}Add visit</a>
+    {% endif %}
   {% elif can_manage and protocol == current and not open_draft %}
     <a class="btn btn-primary" href="{% url 'protocol-amend' protocol.pk %}">Start amendment</a>
   {% endif %}
 {% endblock %}
 {% block content %}
 {% if draft and not ready %}
-  {% notice tone="warning" label="Incomplete schedule" %}Publication requires at least one visit and a specimen requirement for every visit.{% endnotice %}
+  {% notice tone="warning" label="Incomplete schedule" %}
+    {% if missing %}
+      {{ missing|length }} visit{{ missing|length|pluralize }} need{{ missing|length|pluralize:"s," }} a requirement before publication.
+      <a href="#plan-{{ missing.0.pk }}-heading">Go to {{ missing.0 }}</a>
+    {% else %}
+      Add a visit and its specimen requirements before publishing.
+    {% endif %}
+  {% endnotice %}
 {% elif draft %}
   {% notice tone="info" label="Draft" %}Publication freezes this schedule. Existing visits keep their original requirements.{% endnotice %}
 {% elif protocol != current %}
@@ -27,12 +38,11 @@
 {% elif open_draft %}
   {% notice tone="info" label="Amendment in progress" %}<a href="{% url 'protocol-detail' open_draft.pk %}">Draft {{ open_draft.label }}</a> does not change this schedule until published.{% endnotice %}
 {% endif %}
-{% page_toc items=toc %}
 {% record_layout %}
   {% fill lead %}
   {% panel title="Protocol" heading_id="protocol-heading" %}
     {% fill actions %}{% if can_edit %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-edit' protocol.pk %}">Edit version</a>{% endif %}{% endfill %}
-    <dl class="vr-facts">
+    <dl class="vr-facts vr-study-facts">
       {% fact label="Study" %}<a href="{% url 'study-detail' study.pk %}">{{ study.title }}</a>{% endfact %}
       {% fact label="Sponsor" value=study.sponsor %}
       {% if not draft %}
@@ -42,30 +52,7 @@
     </dl>
   {% endpanel %}
   {% endfill %}
-  {% for plan in plans %}
-    {% panel title=plan.name heading_id=plan.heading_id table=True class="mb-3" %}
-      {% fill title %}{{ plan }}{% endfill %}
-      {% fill count %}Day {{ plan.day }} · {{ plan.early_days }}d early / {{ plan.late_days }}d late{% endfill %}
-      {% fill actions %}{% if can_edit %}
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'plan-edit' plan.pk %}">Edit visit<span class="visually-hidden"> {{ plan }}</span></a>
-        {% if not plan.requirements.all %}<a class="btn btn-sm btn-outline-danger" href="{% url 'plan-remove' plan.pk %}">Remove visit<span class="visually-hidden"> {{ plan }}</span></a>{% endif %}
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'requirement-add' plan.pk %}">Add requirement<span class="visually-hidden"> to {{ plan }}</span></a>
-      {% endif %}{% endfill %}
-      {% list_results items=plan.requirements.all empty_title="No requirements" empty_body="Add a specimen type, test code and reporting unit for each expected container." %}
-      <div class="vr-table-wrap"><table class="table table-hover vr-table">
-        <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th><th scope="col">Unit</th>{% if can_edit %}<th scope="col">Action</th>{% endif %}</tr></thead>
-        <tbody>{% for item in plan.requirements.all %}
-          <tr>
-            <th scope="row">{% if can_edit %}<a class="vr-row-link" href="{% url 'requirement-edit' item.pk %}">{{ item.test_code }}<span class="visually-hidden"> in {{ plan }}</span></a>{% else %}{{ item.test_code }}{% endif %}</th>
-            <td>{{ item.specimen_type }}</td>
-            <td>{{ item.unit }}</td>
-            {% if can_edit %}<td><a class="btn btn-sm btn-outline-danger" href="{% url 'requirement-remove' item.pk %}">Remove<span class="visually-hidden"> {{ item.test_code }} from {{ plan }}</span></a></td>{% endif %}
-          </tr>
-        {% endfor %}</tbody>
-      </table></div>
-      {% endlist_results %}
-    {% endpanel %}
-  {% endfor %}
+  {% include "studies/schedule.html" with protocol=protocol ready=ready plans=plans selected=selected can_edit=can_edit only %}
   {% history_panel events=history newest_first=True heading_id="history-heading" count=history|length %}{% endhistory_panel %}
 {% endrecord_layout %}
 {% endblock %}

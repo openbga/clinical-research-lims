@@ -259,9 +259,13 @@ def draft_action(request, studies, data, pk):
     note = " · ".join(str(obj) for obj in (label, plan, item) if obj)
 
     def save(values):
-        service(
+        saved = service(
             actor=request.user, study_id=draft.study_id, protocol_id=draft.pk, **target, **values
         )
+        # Reopen the affected visit, even if editing its day moved it in the schedule.
+        if action not in ("protocol-edit", "plan-remove"):
+            visit = saved if action == "plan-add" else plan
+            return reverse("protocol-detail", args=[draft.pk], query={"plan": visit.pk})
         return back
 
     return _show(
