@@ -57,8 +57,11 @@ uv run python manage.py check
 uv run python manage.py makemigrations --check --dry-run
 uv run python manage.py changelog --check
 uv run python manage.py collectstatic --noinput
-uv run pytest
+uv run pytest tests/test_dockerignore.py  # Include the affected test files as well.
 ```
+
+Run the tests for affected applications and shared behaviour locally. Record the tested commit,
+commands and results on the pull request. Run `uv run pytest` for the complete application suite.
 
 PostgreSQL must allow the configured user to create a separate test database. To run concurrent
 test sessions, set `TEST_DATABASE_NAME` to a unique disposable database name beginning with
@@ -77,7 +80,26 @@ uv run --group e2e python manage.py collectstatic --noinput
 uv run --group e2e pytest -c e2e/pytest.ini e2e
 ```
 
+When iterating, replace the final `e2e` argument with the affected journey files.
 On Linux, add `--with-deps` to the browser installation command.
+
+### GitHub checks
+
+For CI-only edits, the quick job checks workflow YAML and the diff without installing
+the application or running its tests. Release candidates still receive full verification.
+
+Each pull request gets a `quick` job with Ruff, Django checks, release note validation, a site
+build and focused tests. Keep unfinished work in draft. Marking a draft ready rechecks the
+merge result. [Test selection](tools/ci/pr_checks.py) sends changes to shared logic, migrations,
+permissions, dependencies and unknown paths through full verification when ready. Check all
+selected jobs at the current revision before merging.
+
+The **Release checks** workflow runs the full PostgreSQL suite, Chromium journeys and container
+smoke test every Friday at 02:30 UTC. Before publishing a release, coordinate a manual run
+on the integrated candidate. Enter the full reviewed commit SHA. The run fails if the selected
+ref has moved. Confirm that `full-result` succeeded and record the run link. A changed candidate needs
+fresh evidence.
+A failed integration run blocks promotion until the failure is resolved.
 
 ### Packaging and publication
 
@@ -87,8 +109,6 @@ and downloaded bytes of a prepared transfer.
 
 Use `python3 tools/website/build.py` to build the presentation site locally. The Pages
 workflow publishes only changes to the site, its assets, the roadmap or the workflow itself.
-Run the single **Release checks** workflow manually on an integrated candidate. It covers
-Django, PostgreSQL and the site build. Browser journeys and container checks run locally.
 
 ## Pull requests
 

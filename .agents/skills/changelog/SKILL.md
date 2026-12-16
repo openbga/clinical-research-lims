@@ -94,8 +94,8 @@ uv run python manage.py changelog          # writes CHANGELOG.md from changelog.
 uv run python manage.py changelog --check  # fails when an entry is invalid or CHANGELOG.md is stale
 ```
 
-Commit the entry and the regenerated `CHANGELOG.md` together. The manual release check runs the
-`application` job, and reviewers check for an entry when behavior changes.
+Commit the entry and the regenerated `CHANGELOG.md` together. The `quick` job runs the check on
+pull requests and release candidates. Reviewers check for an entry when behavior changes.
 `tests/test_changelog.py` covers parsing, ordering and the page.
 
 ## A branch that edited CHANGELOG.md by hand
