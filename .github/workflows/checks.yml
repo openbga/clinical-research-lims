@@ -1,18 +1,76 @@
 name: Release checks
-
-# Run once per integrated candidate. Iterate on individual changes locally.
 on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  schedule:
+    - cron: "30 2 * * 5"
   workflow_dispatch:
+    inputs:
+      candidate:
+        description: Full reviewed commit SHA for this release
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-checks-${{ github.ref }}
-  cancel-in-progress: true
+  # One manual candidate at a time, even if dispatched from different refs.
+  group: checks-${{ github.event.pull_request.number || github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: research_lims
+          POSTGRES_PASSWORD: research_lims
+          POSTGRES_DB: research_lims
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U research_lims" --health-interval 5s --health-retries 10
+    env:
+      DEBUG: "true"
+      DATABASE_URL: postgresql://research_lims:research_lims@127.0.0.1:5432/research_lims
+    steps:
+      - name: Check the reviewed release candidate
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: test "$CANDIDATE" = "$GITHUB_SHA"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+      - run: uv sync --locked
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run python manage.py check
+      - run: uv run python manage.py makemigrations --check --dry-run
+      - run: uv run python manage.py changelog --check
+      - run: uv run python manage.py collectstatic --noinput
+      - run: python3 tools/website/build.py
+      - name: Run focused tests and select full verification
+        id: scope
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+        run: uv run python tools/ci/pr_checks.py
+      - name: Require an explicit selection
+        env:
+          FULL: ${{ steps.scope.outputs.full }}
+        run: test "$FULL" = true || test "$FULL" = false
+
   application:
+    needs: quick
+    if: needs.quick.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     services:
@@ -35,15 +93,70 @@ jobs:
         with:
           version: "0.13.13"
       - run: uv sync --locked
-      - run: uv run ruff check . && uv run ruff format --check .
-      - run: uv run python manage.py check
-      - run: uv run python manage.py makemigrations --check --dry-run
-      - name: CHANGELOG.md matches changelog.d/
-        run: uv run python manage.py changelog --check
       - run: uv run python manage.py migrate --noinput
       - name: Collect static assets for template-serving tests
         run: uv run python manage.py collectstatic --noinput
       - name: PostgreSQL application suite
         run: uv run pytest -q
-      - name: Check the presentation site
-        run: python3 tools/website/build.py
+
+  browser:
+    needs: quick
+    if: needs.quick.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: research_lims
+          POSTGRES_PASSWORD: research_lims
+          POSTGRES_DB: research_lims
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U research_lims" --health-interval 5s --health-retries 10
+    env:
+      DEBUG: "true"
+      DATABASE_URL: postgresql://research_lims:research_lims@127.0.0.1:5432/research_lims
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+      - run: uv sync --locked --group e2e
+      - run: uv run --group e2e playwright install --with-deps chromium
+      - run: uv run --group e2e python manage.py collectstatic --noinput
+      - run: uv run --group e2e pytest -c e2e/pytest.ini e2e
+
+  container-smoke:
+    needs: quick
+    if: needs.quick.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Migrate a disposable trial and verify readiness
+        run: |
+          docker compose --profile app up --build --wait web
+          curl --fail --silent --show-error http://127.0.0.1:8000/health/
+          curl --fail --silent --show-error http://127.0.0.1:8000/ready/
+          curl --fail --silent --show-error http://127.0.0.1:8000/accounts/login/ --output /dev/null
+      - name: Stop the disposable trial
+        if: always()
+        run: docker compose --profile app down --volumes
+
+  # Only full runs queue this final status. Reject failed or unexpectedly skipped jobs.
+  full-result:
+    needs: [quick, application, browser, container-smoke]
+    if: always() && needs.quick.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every selected job
+        env:
+          SUCCESS: >-
+            ${{ needs.quick.result == 'success' && needs.application.result == 'success'
+                && needs.browser.result == 'success' && needs.container-smoke.result == 'success' }}
+        run: test "$SUCCESS" = true

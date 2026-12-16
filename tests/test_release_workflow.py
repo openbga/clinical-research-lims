@@ -1,4 +1,4 @@
-"""Keep the full application check manual and the Pages build scoped to published files."""
+"""Keep candidate checks comprehensive and the Pages build scoped to published files."""
 
 import re
 import tomllib
@@ -15,10 +15,16 @@ def load_workflow(filename):
     return yaml.load((WORKFLOWS / filename).read_text(), Loader=yaml.BaseLoader)
 
 
-def test_one_manual_application_job_runs_the_whole_suite():
+def test_candidate_verification_includes_the_whole_application_suite():
     workflow = load_workflow("checks.yml")
-    assert set(workflow["on"]) == {"workflow_dispatch"}
-    assert list(workflow["jobs"]) == ["application"]
+    assert set(workflow["on"]) == {"workflow_dispatch", "schedule", "pull_request"}
+    assert any(
+        "playwright install" in step.get("run", "") for step in workflow["jobs"]["browser"]["steps"]
+    )
+    assert any(
+        "docker compose" in step.get("run", "")
+        for step in workflow["jobs"]["container-smoke"]["steps"]
+    )
     job = workflow["jobs"]["application"]
     assert job["services"]["postgres"]["image"] == "postgres:17"
     assert "uv run pytest -q" in [step.get("run") for step in job["steps"]]
