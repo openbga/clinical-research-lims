@@ -515,6 +515,5 @@ Run server tests with PostgreSQL, collect static files before testing templates,
 and portal journeys at desktop and phone widths. Use a separate database for restore checks. The
 contributor guide lists the test commands. [Contributing](../CONTRIBUTING.md)
 
-Run the manual release check once for an integrated candidate. The Pages workflow
-publishes changes to the website, its shared assets and the roadmap from `main`. The
-[contributor guide](../CONTRIBUTING.md) lists local checks.
+Release PRs into `main` run the [release checks](../CONTRIBUTING.md#github-checks).
+The Pages workflow publishes the website, its shared assets and the roadmap from `main`.

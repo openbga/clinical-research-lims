@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14)
+## December 2026 (2026-12-14 to 2026-12-15)
 
 ### High impact
 
@@ -39,3 +39,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 - **Added:** Track the sponsor file through acceptance (2026-12-14, Sponsor transfers)
 
   Set the sponsor's CSV headings and test codes. Preview released results and prepare a fixed copy of the file. After delivery through the agreed channel, record the handoff reference and the sponsor's reply. Check for delivered results that differ from the current release. A supervisor can document a verified earlier handoff if a change blocked the file before staff recorded it. Trace a reissue to the file and revision it replaces.
+
+### Medium impact
+
+- **Changed:** Use the release branch for installations (2026-12-15)
+
+  New clones open on the development branch. Use main for released versions.
+
+  <details><summary>Technical notes</summary>
+
+  The Docker trial instructions and both deployment templates select main explicitly.
+  If your installer clones the repository without specifying a branch, add --branch main.
+
+  </details>
