@@ -45,3 +45,14 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 - **Changed:** Review planned visits on the study page (2026-12-16, Studies)
 
   Choose a study, expand visits to compare requirements and jump to the first incomplete visit in a draft.
+
+- **Changed:** Use the release branch for installations (2026-12-15)
+
+  New clones open on the development branch. Use main for released versions.
+
+  <details><summary>Technical notes</summary>
+
+  The Docker trial instructions and both deployment templates select main explicitly.
+  If your installer clones the repository without specifying a branch, add --branch main.
+
+  </details>

@@ -24,9 +24,13 @@ updates promptly.
 
 ## What is checked
 
-The release check is manual. It verifies the locked Python environment, formatting, Django
-configuration and migrations, changelog, browser assets and PostgreSQL application tests.
-The [contributor guide](CONTRIBUTING.md) includes the local browser and container checks.
+GitHub secret scanning and push protection are enabled. The [secret scan](.github/workflows/secrets.yml)
+checks incoming commits on pull requests and pushes to `develop` and `main`. It uses Gitleaks'
+default rules and path exclusions, plus exact synthetic test values in [`.gitleaks.toml`](.gitleaks.toml).
+
+[Release checks](CONTRIBUTING.md#github-checks) run on ready pull requests into `main`
+and on manual candidates. They cover the locked Python environment, formatting, Django
+configuration and migrations, changelog, application tests, browser journeys and a container trial.
 Review dependency updates and evaluate the exact image and environment before deployment.
 The project does not attest to a laboratory's configuration or validation.
 

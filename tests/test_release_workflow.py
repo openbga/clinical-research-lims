@@ -1,6 +1,7 @@
 """Keep candidate checks comprehensive and the Pages build scoped to published files."""
 
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -17,7 +18,6 @@ def load_workflow(filename):
 
 def test_candidate_verification_includes_the_whole_application_suite():
     workflow = load_workflow("checks.yml")
-    assert set(workflow["on"]) == {"workflow_dispatch", "schedule", "pull_request"}
     assert any(
         "playwright install" in step.get("run", "") for step in workflow["jobs"]["browser"]["steps"]
     )
@@ -35,7 +35,9 @@ def test_candidate_verification_includes_the_whole_application_suite():
 
 
 def test_pages_responds_only_to_release_website_changes_or_a_manual_run():
-    events = load_workflow("pages.yml")["on"]
+    workflow = load_workflow("pages.yml")
+    assert workflow["jobs"]["deploy"]["if"] == "github.ref == 'refs/heads/main'"
+    events = workflow["on"]
     assert set(events) == {"workflow_dispatch", "push"}
     assert events["push"]["branches"] == ["main"]
     paths = set(events["push"]["paths"])
@@ -48,7 +50,7 @@ def test_pages_responds_only_to_release_website_changes_or_a_manual_run():
 
 
 def test_actions_are_pinned_and_source_checkout_does_not_persist_credentials():
-    for filename in ("checks.yml", "pages.yml"):
+    for filename in ("checks.yml", "pages.yml", "secrets.yml"):
         workflow = load_workflow(filename)
         assert workflow["permissions"] == {"contents": "read"}
         for job in workflow["jobs"].values():
@@ -57,3 +59,61 @@ def test_actions_are_pinned_and_source_checkout_does_not_persist_credentials():
                     assert re.fullmatch(r"[\w.-]+/[\w.-]+@[a-f0-9]{40}", action)
                     if action.startswith("actions/checkout@"):
                         assert step["with"]["persist-credentials"] == "false"
+
+
+def test_only_release_candidates_run_application_checks():
+    workflow = load_workflow("checks.yml")
+    events = workflow["on"]
+    assert set(events) == {"pull_request", "workflow_dispatch"}
+    assert events["pull_request"]["branches"] == ["main"]
+    assert set(events["pull_request"]["types"]) >= {
+        "opened",
+        "synchronize",
+        "reopened",
+        "ready_for_review",
+        "converted_to_draft",
+        "edited",
+    }
+    assert "pull_request" in workflow["concurrency"]["cancel-in-progress"]
+    jobs = workflow["jobs"]
+    assert "!github.event.pull_request.draft" in jobs["candidate"]["if"]
+    assert "github.event.changes.base" in jobs["candidate"]["if"]
+    gate = jobs["full-result"]
+    assert set(gate["needs"]) == {"candidate", "application", "browser", "container-smoke"}
+    assert gate["if"] == "always() && needs.candidate.result != 'skipped'"
+    assert "deferred checks" in gate["name"]
+    assert gate["steps"][0]["run"] == 'test "$SUCCESS" = true'
+    for job in gate["needs"]:
+        assert f"needs.{job}.result == 'success'" in gate["steps"][0]["env"]["SUCCESS"]
+    for job in ("application", "browser", "container-smoke"):
+        assert jobs[job]["needs"] == "candidate"
+        assert "if" not in jobs[job]
+
+
+def test_manual_run_refuses_a_stale_candidate():
+    workflow = load_workflow("checks.yml")
+    assert workflow["on"]["workflow_dispatch"]["inputs"]["candidate"]["required"] == "true"
+    verify = workflow["jobs"]["candidate"]["steps"][0]
+    assert verify["if"] == "github.event_name == 'workflow_dispatch'"
+    assert verify["env"]["CANDIDATE"] == "${{ inputs.candidate }}"
+    for sha, expected in (("a" * 40, 0), ("b" * 40, 1)):
+        step = subprocess.run(
+            ["sh", "-c", verify["run"]], env={"CANDIDATE": "a" * 40, "GITHUB_SHA": sha}
+        )
+        assert step.returncode == expected
+
+
+def test_render_services_keep_the_release_branch_when_the_default_changes():
+    for path in ("render.yaml", "render.demo.yaml"):
+        services = yaml.safe_load((ROOT / path).read_text())["services"]
+        assert services and all(service["branch"] == "main" for service in services)
+
+
+def test_secret_scan_covers_incoming_commits_and_the_integrated_result():
+    workflow = load_workflow("secrets.yml")
+    for event in ("push", "pull_request"):
+        assert set(workflow["on"][event]["branches"]) == {"develop", "main"}
+    job = workflow["jobs"]["secrets"]
+    assert job["name"] == "secret scan"
+    assert job["steps"][0]["with"]["fetch-depth"] == "0"
+    assert "--redact" in job["steps"][-1]["run"]

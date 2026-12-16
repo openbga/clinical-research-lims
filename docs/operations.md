@@ -275,8 +275,8 @@ sign-in log hold no path, query string, body or form value.
 
 Validate the image that will actually run, including its dependencies and configuration.
 An image built later from the same Dockerfile can include newer operating-system packages.
-Run the [release check](../.github/workflows/checks.yml) manually on the integrated candidate.
-Verify a successful `full-result` on the exact revision before publishing. Follow the
+Verify a successful `full-result` for the current [release candidate](../.github/workflows/checks.yml)
+on the PR into `main` before publishing. Follow the
 [contributor guide](../CONTRIBUTING.md#packaging-and-publication) for the local trial.
 
 ## Public demonstration
