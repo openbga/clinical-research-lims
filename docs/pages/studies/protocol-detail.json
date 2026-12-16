@@ -11,14 +11,15 @@
       "title": "Complete a draft",
       "steps": [
         "Select [[Add visit]] and enter the study day and allowed window.",
-        "On the visit, select [[Add requirement]] once per expected container.",
-        "Review every test code and reporting unit before selecting [[Publish protocol]]."
+        "Follow the link in [[Incomplete schedule]] to reach a visit that still needs a requirement.",
+        "Select [[Add requirement]] once per expected container.",
+        "Use [[Expand all]] for a multi-visit review. Check test codes and units before selecting [[Publish protocol]]."
       ]
     },
     {
       "title": "Correct the draft",
       "steps": [
-        "Select [[Edit visit]] to change a name, time point or planned window.",
+        "Expand the visit, then select [[Edit visit]] to change its name, time point or window.",
         "Open a test code to edit its requirement. Use [[Remove]] to drop it.",
         "To remove an entire visit, remove its requirements first.",
         "To correct the sponsor’s version label before publication, select [[Edit version]]."
@@ -42,12 +43,24 @@
       "title": "Reading the schedule",
       "items": [
         {
+          "label": "Go to study",
+          "description": "Choose a study by code, title or sponsor. The menu shows matching codes and titles in code order, 20 at a time. Select Go to study to open the record. The menu searches all studies you can access, regardless of list filters."
+        },
+        {
           "label": "Protocol",
           "description": "Review the study, sponsor and version label. Published versions identify the person and time of publication. A draft shows its current revision."
         },
         {
           "label": "Planned visits",
-          "description": "Ordered by study day. Each heading identifies the visit and optional time point. The early and late allowances extend the window around the target date."
+          "description": "Visits appear in study day order. The name and optional time point identify each visit. Early and late days extend its window around the target date. Exact day means both allowances are zero."
+        },
+        {
+          "label": "Expand all and Collapse all",
+          "description": "For two or more visits, expand every visit to compare requirements or collapse them to scan the schedule. You can open several visits individually. The first visit opens by default."
+        },
+        {
+          "label": "Incomplete schedule",
+          "description": "An empty schedule needs a visit. Otherwise the notice counts visits without requirements and links to the first one. Needs requirement stays visible when a visit is collapsed."
         },
         {
           "label": "Requirements",
@@ -64,7 +77,7 @@
       "items": [
         {
           "label": "Draft",
-          "description": "Add or edit visits and requirements. Removing a visit requires an empty requirement list. Publish protocol appears when the schedule is complete."
+          "description": "Use Add visit or expand a visit to edit it and its requirements. Saving a visit or requirement reopens that visit. Remove visit requires an empty requirement list. Publish protocol appears when every visit has a requirement."
         },
         {
           "label": "Current",
@@ -98,6 +111,14 @@
     "studies/views.py",
     "studies/templates/studies/protocol_detail.html",
     "studies/protocols.py",
-    "studies/tests/test_protocols.py"
+    "studies/tests/test_protocols.py",
+    "studies/forms.py",
+    "studies/lookups.py",
+    "studies/templates/studies/study_picker.html",
+    "static/js/study-navigation.js",
+    "studies/tests/test_views.py",
+    "studies/templates/studies/schedule.html",
+    "studies/actions.py",
+    "e2e/test_studies_journey.py"
   ]
 }

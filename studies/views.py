@@ -5,7 +5,8 @@ from functools import partial, wraps
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models import Count, Exists, F, OuterRef, Q, Subquery
-from django.shortcuts import get_object_or_404, render
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_safe
 
@@ -17,7 +18,7 @@ from core.lists import list_response, return_list_params
 from core.models import AccessKind, AuditEvent
 from results.permissions import EXPORT_ROLES
 
-from .forms import StudyFilter, VisitFilter
+from .forms import StudyFilter, StudyPicker, VisitFilter
 from .models import Participant, Protocol, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
 from .scheduling import has_specimen_activity, remaining_plans
@@ -85,6 +86,12 @@ def _read_record(request, template, record, **context):
 
 @study_read
 def study_list(request, studies):
+    if request.GET.get("open_study"):
+        picker = StudyPicker(request.GET, studies=studies)
+        if not picker.is_valid():
+            raise Http404
+        return redirect("study-detail", pk=picker.cleaned_data["open_study"].pk)
+
     versions = Protocol.objects.filter(study_id=OuterRef("pk"))
     rows = studies.annotate(
         draft=Exists(versions.filter(published_at=None)),
@@ -109,8 +116,27 @@ def study_list(request, studies):
         template="studies/study_list.html",
         title="Studies",
         placeholder="Study code, title or sponsor",
-        extra={"can_manage": has_role(request.user, *MANAGERS)},
+        extra={
+            "can_manage": has_role(request.user, *MANAGERS),
+            "picker": StudyPicker(studies=studies),
+        },
     )
+
+
+def _schedule(request, protocol):
+    """Read one authorized version, including the requirements under each visit."""
+    plans = list(protocol.plans.prefetch_related("requirements")) if protocol else []
+    missing = [plan for plan in plans if not plan.requirements.all()]
+    selected = next((p for p in plans if str(p.pk) == request.GET.get("plan")), None)
+    return {
+        "plans": plans,
+        "missing": missing,
+        "ready": bool(plans) and not missing,
+        "selected": selected,
+        "can_edit": bool(
+            protocol and not protocol.published_at and has_role(request.user, *MANAGERS)
+        ),
+    }
 
 
 @study_read
@@ -119,6 +145,11 @@ def study_detail(request, studies, pk):
     versions = list(study.protocols.select_related("published_by"))
     current = next((v for v in versions if v.published_at is not None), None)
     draft = next((v for v in versions if v.published_at is None), None)
+    # Keep the schedule used for registration visible during an amendment.
+    schedule = current or draft
+    visit_details = _schedule(request, schedule)
+    if schedule:
+        access.note(request, AccessKind.RECORD, target=schedule)
     sites = list(study.study_sites.select_related("site__client"))
     team = list(study.members.select_related("user").order_by("-is_active", "user__username"))
     active = any(s.is_active and s.site.is_active and s.site.client.is_active for s in sites)
@@ -127,6 +158,9 @@ def study_detail(request, studies, pk):
         "study_detail",
         study,
         study=study,
+        picker=StudyPicker(studies=studies),
+        schedule=schedule,
+        **visit_details,
         page_title=study.code,
         list_url=reverse("study-list", query=return_list_params(request, StudyFilter)),
         can_manage=has_role(request.user, *MANAGERS),
@@ -143,6 +177,7 @@ def study_detail(request, studies, pk):
         history=_audit_rows(study, sites, team),
         toc=[
             ("study-heading", "Study"),
+            ("schedule-heading", "Planned visits"),
             ("versions-heading", "Protocol versions"),
             ("sites-heading", "Investigator sites"),
             ("team-heading", "Study team"),
@@ -156,14 +191,6 @@ def protocol_detail(request, studies, pk):
     protocol = get_object_or_404(
         Protocol.objects.select_related("study", "published_by"), study__in=studies, pk=pk
     )
-    plans = list(protocol.plans.prefetch_related("requirements"))
-    for plan in plans:
-        plan.heading_id = f"plan-{plan.pk}-heading"
-    draft = protocol.published_at is None
-    can_edit = draft and has_role(request.user, *MANAGERS)
-    toc = [("protocol-heading", "Protocol")]
-    toc.extend((p.heading_id, str(p)) for p in plans)
-    toc.append(("history-heading", "History"))
     return _read_record(
         request,
         "protocol_detail",
@@ -171,15 +198,13 @@ def protocol_detail(request, studies, pk):
         page_title=f"{protocol.study.code} · {protocol.label}",
         study=protocol.study,
         protocol=protocol,
-        draft=draft,
-        plans=plans,
-        can_edit=can_edit,
+        picker=StudyPicker(studies=studies),
+        draft=protocol.published_at is None,
+        **_schedule(request, protocol),
         current=protocol.study.current_protocol(),
         open_draft=protocol.study.protocols.filter(published_at=None).first(),
         can_manage=has_role(request.user, *MANAGERS),
-        ready=bool(plans) and all(p.requirements.all() for p in plans),
         history=_audit_rows(protocol),
-        toc=toc if len(toc) >= 4 else [],
     )
 
 

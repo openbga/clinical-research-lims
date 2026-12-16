@@ -5038,6 +5038,140 @@ details.card:not([open]) > summary.card-header {
   }
 }
 
+/* Study navigation and the planned visits of one protocol. */
+.vr-study-picker {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vr-space-2);
+  width: 21rem;
+  max-width: 100%;
+}
+
+/* Without the remote lookup, study codes in the list still open every assigned study. */
+.vr-study-picker:not(:has(.tomselected)) {
+  display: none;
+}
+
+.vr-study-picker .vr-field {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+  .vr-page-actions:has(.vr-study-picker) {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .vr-page-header-row:has(.vr-study-picker) > :first-child {
+    flex-basis: 25%;
+  }
+
+  .vr-page-actions:has(.vr-study-picker) {
+    flex-wrap: nowrap;
+  }
+
+  .vr-study-picker {
+    min-width: 0;
+  }
+
+  .vr-page-actions:has(.vr-study-picker) .btn {
+    white-space: nowrap;
+  }
+}
+
+.vr-study-picker .ts-control .item {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vr-schedule .card-title,
+.vr-plan-name {
+  overflow-wrap: anywhere;
+}
+
+.vr-planned-visit + .vr-planned-visit {
+  border-top: var(--vr-border-width) solid var(--vr-border);
+}
+
+.vr-planned-visit[open] .vr-plan-name {
+  color: var(--vr-pen);
+}
+
+.vr-planned-visit > summary:not(.card-header) {
+  display: grid;
+  grid-template-columns: auto 6rem minmax(0, 1fr) 11rem 10rem;
+  align-items: center;
+  gap: var(--vr-space-1) var(--vr-space-3);
+  width: 100%;
+  min-height: var(--vr-touch-target);
+  padding-block: var(--vr-space-2);
+}
+
+.vr-plan-day {
+  color: var(--vr-pen);
+  font-variant-numeric: tabular-nums;
+}
+
+.vr-plan-name {
+  font-size: var(--vr-font-size-4);
+}
+
+.vr-plan-window,
+.vr-plan-count {
+  color: var(--vr-text-muted);
+  font-size: var(--vr-font-size-2);
+  font-weight: var(--vr-font-weight-medium);
+}
+
+.vr-plan-count {
+  text-align: right;
+}
+
+.vr-plan-details {
+  margin: 0 0 var(--vr-space-3) var(--vr-space-6);
+  border-left: var(--vr-border-width-lg) solid var(--vr-selection);
+}
+
+.vr-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--vr-space-2);
+  padding: 0 var(--vr-space-3) var(--vr-space-2);
+}
+
+@media (max-width: 767.98px) {
+  .vr-study-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vr-planned-visit > summary:not(.card-header) {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: var(--vr-space-2);
+  }
+
+  .vr-plan-window,
+  .vr-plan-count {
+    grid-column: 2 / -1;
+    text-align: left;
+  }
+
+  .vr-plan-details {
+    margin-left: 0;
+    border-left: 0;
+  }
+
+  .vr-plan-actions,
+  .vr-plan-details .vr-table-wrap {
+    padding-inline: 0;
+  }
+}
+
 /* ---- Tooltips (Bootstrap, from title attributes; controls.js) --------------------------------- */
 
 .tooltip {

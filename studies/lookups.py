@@ -30,6 +30,10 @@ def studies_for_staff(request):
     return staff_studies(request.user)
 
 
+def study_label(study):
+    return f"{study.code} · {study.title}"
+
+
 def register_lookups():
     register(
         Lookup(
@@ -54,5 +58,14 @@ def register_lookups():
             studies_for_staff,
             ("code", "title", "sponsor"),
             ("code", "pk"),
+        )
+    )
+    register(
+        Lookup(
+            "study-picker",
+            studies_for_staff,
+            ("code", "title", "sponsor"),
+            ("code", "pk"),
+            label=study_label,
         )
     )
