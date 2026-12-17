@@ -35,6 +35,16 @@ definitions and a protected password file. The examples use service names `resea
 and `research_lims_restore`. Give the second service its own empty database on an isolated
 instance. Confirm the database and host before running a restore.
 
+Before the dump, point the application at the source database. Save its trigger inventory
+with the protected backup records. Use a new file for each backup and keep the schema
+unchanged until the dump finishes.
+
+```sh
+python manage.py trigger_inventory > source-triggers.jsonl
+```
+
+Check that the command succeeded before taking the dump.
+
 ```sh
 pg_dump --dbname=service=research_lims_source --format=directory --jobs=4 --no-owner --file=clinical-research-lims.dump
 ```
@@ -91,10 +101,27 @@ supply an isolated restored database.
       or encode(sha256(b.data), 'hex') <> a.sha256;
    select count(*) from core_lablogo where encode(sha256(image), 'hex') <> sha256;
    ```
-4. Compare non-internal triggers against the original database and verify the restore
-   serves `/ready/`. Sign in and open a known study. Check the visit's original version
-   and the custody events on a specimen. Compare a saved sponsor file's SHA-256 with its
-   pre-backup digest. Record the result of the drill.
+4. With the application still pointed at the isolated restore, compare its triggers
+   with the inventory from the same backup.
+
+   ```sh
+   python manage.py trigger_inventory --check source-triggers.jsonl
+   ```
+
+   A difference or an unreadable inventory gives a nonzero exit status. To locate
+   differences, run `python manage.py trigger_inventory > restored-triggers.jsonl`
+   and `diff -u source-triggers.jsonl restored-triggers.jsonl`. Investigate each
+   difference before using the restore.
+
+   Each line identifies one non-internal trigger by schema, table and name. It gives
+   the PostgreSQL firing mode (`O` for normal, `D` for disabled, `R` for replica only,
+   `A` for always) and SHA-256 hashes of the trigger and its function definition.
+   Temporary tables are excluded. Use matching PostgreSQL versions because PostgreSQL
+   renders the definitions. A match only establishes agreement with the source.
+   Check the source configuration and test the restored application separately.
+5. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
+   visit's original version and the custody events on a specimen. Compare a saved
+   sponsor file's SHA-256 with its pre-backup digest. Record the result of the drill.
 
 ## Recover production
 
