@@ -35,24 +35,27 @@ definitions and a protected password file. The examples use service names `resea
 and `research_lims_restore`. Give the second service its own empty database on an isolated
 instance. Confirm the database and host before running a restore.
 
-Before the dump, point the application at the source database. Save its trigger inventory
-with the protected backup records. Use a new file for each backup and keep the schema
-unchanged until the dump finishes.
+Before the dump, point the application at the source database. Suspend writes and
+schema changes while recording the [source counts](#verify-the-restore), saving the
+inventories and taking the dump so they all describe the same records. Save each
+inventory in a new file with the protected backup records.
 
 ```sh
 python manage.py trigger_inventory > source-triggers.jsonl
+python manage.py transfer_inventory > source-transfers.json
 ```
 
-Check that the command succeeded before taking the dump.
+Check that both commands succeeded before taking the dump. Allow time for the transfer
+check to read every frozen sponsor file across all studies, including voided transfers.
+Run it only as an authorized database operator. It writes the file count and a single
+SHA-256 digest covering each transfer ID and file checksum, without exporting CSV data.
 
 ```sh
 pg_dump --dbname=service=research_lims_source --format=directory --jobs=4 --no-owner --file=clinical-research-lims.dump
 ```
 
 Encrypt and copy the backup to its destination. Record the time, application revision and
-database version. To compare source and restored counts, suspend writes while taking the
-dump and recording the source counts. Queries issued separately from the dump can otherwise
-see a different snapshot.
+database version.
 
 ## Restore into an isolated database
 
@@ -119,7 +122,19 @@ supply an isolated restored database.
    Temporary tables are excluded. Use matching PostgreSQL versions because PostgreSQL
    renders the definitions. A match only establishes agreement with the source.
    Check the source configuration and test the restored application separately.
-5. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
+5. Compare the frozen sponsor files with the inventory from the same backup.
+
+   ```sh
+   python manage.py transfer_inventory --check source-transfers.json
+   ```
+
+   On both databases the command uses the original headings and rows to reproduce
+   each CSV in memory and check its saved checksum. The comparison also catches
+   missing or extra transfers and files that changed along with their checksums.
+   A database with no transfers matches only an inventory of zero transfers.
+   Investigate any nonzero exit status before using the restore. A match says
+   nothing about handoff events or whether the sponsor received the file.
+6. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
    visit's original version and the custody events on a specimen. Compare a saved
    sponsor file's SHA-256 with its pre-backup digest. Record the result of the drill.
 

@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-16)
+## December 2026 (2026-12-14 to 2026-12-17)
 
 ### High impact
 
@@ -41,6 +41,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   Set the sponsor's CSV headings and test codes. Preview released results and prepare a fixed copy of the file. After delivery through the agreed channel, record the handoff reference and the sponsor's reply. Check for delivered results that differ from the current release. A supervisor can document a verified earlier handoff if a change blocked the file before staff recorded it. Trace a reissue to the file and revision it replaces.
 
 ### Medium impact
+
+- **Added:** Check frozen sponsor files after a restore (2026-12-17)
+
+  Database operators can verify that every frozen sponsor CSV matches the file in the source database.
+
+  <details><summary>Technical notes</summary>
+
+  Suspend writes while saving the output of `python manage.py transfer_inventory` and taking the backup. On the isolated restore, run `python manage.py transfer_inventory --check FILE` with that inventory.
+
+  </details>
 
 - **Added:** Compare database triggers after a restore (2026-12-16)
 
