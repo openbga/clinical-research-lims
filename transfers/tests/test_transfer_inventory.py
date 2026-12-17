@@ -3,6 +3,7 @@
 import json
 from hashlib import sha256
 from io import StringIO
+from unittest.mock import patch
 
 import pytest
 from django.core.management import call_command
@@ -96,3 +97,52 @@ def test_empty_archive_requires_a_valid_baseline(tmp_path):
         inventory("--check", str(source))
     source.write_text(inventory(), encoding="utf-8")
     assert inventory("--check", str(source)) == "Transfer inventories match.\n"
+
+
+@pytest.mark.parametrize("change", [{"action": State.ACCEPTED}, {"reason": "Recheck\nΔ"}])
+def test_event_inventory_detects_changed_reply_with_same_id_and_time(prepared, tmp_path, change):
+    scope = {**prepared.scope, "transfer_id": prepared.batch.pk}
+    record_step(**scope, action=State.SENT, reference="Private handoff")
+    source = tmp_path / "source.json"
+    with transaction.atomic():
+        reply = record_step(
+            **scope, action=State.REJECTED, reference="Private reply", reason="Review requested"
+        )
+        files = inventory()
+        history = inventory("--include-events")
+        source.write_text(history, encoding="utf-8")
+        assert (
+            inventory("--include-events", "--check", str(source)) == "Transfer inventories match.\n"
+        )
+        transaction.set_rollback(True)
+
+    # Recreate the restored row without ever updating an append-only record.
+    for field, value in change.items():
+        setattr(reply, field, value)
+    with patch("django.utils.timezone.now", return_value=reply.recorded_at):
+        reply.save(force_insert=True)
+    assert inventory() == files
+    current = json.loads(inventory("--include-events"))
+    original = json.loads(history)
+    assert current["events"] == original["events"] == 2
+    assert current["events_sha256"] != original["events_sha256"]
+    assert len(bytes.fromhex(original.pop("events_sha256"))) == 32
+    assert original == {**json.loads(files), "events": 2}
+    with pytest.raises(CommandError, match="inventories differ") as error:
+        inventory("--include-events", "--check", str(source))
+    assert "Private" not in str(error.value)
+
+
+def test_event_inventory_requires_the_same_option_even_without_events(prepared, tmp_path):
+    source = tmp_path / "source.json"
+    source.write_text(inventory(), encoding="utf-8")
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory("--include-events", "--check", str(source))
+    source.write_text(inventory("--include-events"), encoding="utf-8")
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory("--check", str(source))
+    record_step(
+        **prepared.scope, transfer_id=prepared.batch.pk, action=State.VOID, reason="Reissue"
+    )
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory("--include-events", "--check", str(source))

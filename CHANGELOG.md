@@ -62,6 +62,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check sponsor transfer history after a restore (2026-12-17)
+
+  Database operators can compare recorded handoffs, voids and sponsor replies with the source database after a restore.
+
+  <details><summary>Technical notes</summary>
+
+  Use `python manage.py transfer_inventory --include-events` before backup and `python manage.py transfer_inventory --include-events --check FILE` on the isolated restore. Omit `--include-events` for existing inventories that cover only files.
+
+  </details>
+
 - **Added:** Compare database triggers after a restore (2026-12-16)
 
   Operators can check whether a restored database preserves the triggers that protect study and account history.
