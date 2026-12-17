@@ -41,14 +41,22 @@ inventories and taking the dump so they all describe the same records. Save each
 inventory in a new file with the protected backup records.
 
 ```sh
+python manage.py file_inventory > source-files.json
 python manage.py trigger_inventory > source-triggers.jsonl
 python manage.py transfer_inventory > source-transfers.json
 ```
 
-Check that both commands succeeded before taking the dump. Allow time for the transfer
-check to read every frozen sponsor file across all studies, including voided transfers.
-Run it only as an authorized database operator. It writes the file count and a single
-SHA-256 digest covering each transfer ID and file checksum, without exporting CSV data.
+Run these commands only as an authorized database operator. Check that all three
+succeeded before taking the dump. Allow time to read every stored file.
+
+- `file_inventory` checks all attachments and laboratory logos, including withdrawn
+  files and earlier logos. PostgreSQL checks the byte count and SHA-256 checksum of
+  each file. The command writes a count and a combined SHA-256 digest of record IDs
+  and file checksums for each group. It omits file names and contents.
+- `trigger_inventory` records the database triggers described below.
+- `transfer_inventory` checks frozen sponsor files across all studies, including
+  voided transfers. It writes the file count and a single SHA-256 digest covering
+  each transfer ID and file checksum, without exporting CSV data.
 
 ```sh
 pg_dump --dbname=service=research_lims_source --format=directory --jobs=4 --no-owner --file=clinical-research-lims.dump
@@ -95,15 +103,16 @@ supply an isolated restored database.
    union all select 'access records', count(*) from core_accessrecord
    union all select 'sign-in history', count(*) from accounts_signinevent;
    ```
-3. Check stored files and logos. Both queries should return zero.
+3. Compare attachments and laboratory logos with the inventory from the same backup.
 
-   ```sql
-   select count(*) from attachments_attachment a
-   left join attachments_attachmentblob b on b.attachment_id = a.id
-   where b.data is null or octet_length(b.data) <> a.size
-      or encode(sha256(b.data), 'hex') <> a.sha256;
-   select count(*) from core_lablogo where encode(sha256(image), 'hex') <> sha256;
+   ```sh
+   python manage.py file_inventory --check source-files.json
    ```
+
+   The command repeats the size and checksum checks. Comparison with the source
+   also detects missing or extra files and replacements with updated checksums.
+   Investigate any nonzero exit status before using the restore. A match covers
+   file contents and record IDs only. Check ownership and withdrawal history separately.
 4. With the application still pointed at the isolated restore, compare its triggers
    with the inventory from the same backup.
 
