@@ -62,6 +62,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check result history after a restore (2026-12-17)
+
+  Database operators can detect changed values, recorded precision and review decisions even when record counts match.
+
+  <details><summary>Technical notes</summary>
+
+  Before backup, run `python manage.py result_inventory > source-results.json` while writes are suspended. On the isolated restore, run `python manage.py result_inventory --check source-results.json`. Protect the inventory with the backup.
+
+  </details>
+
 - **Added:** Check sponsor row links after a restore (2026-12-17)
 
   Database operators can detect changed links to results and earlier deliveries even when the sponsor CSV stays identical.

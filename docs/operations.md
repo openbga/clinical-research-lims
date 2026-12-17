@@ -43,10 +43,11 @@ inventory in a new file with the protected backup records.
 ```sh
 python manage.py file_inventory > source-files.json
 python manage.py trigger_inventory > source-triggers.jsonl
+python manage.py result_inventory > source-results.json
 python manage.py transfer_inventory --include-events --include-row-links --include-specifications > source-transfers.json
 ```
 
-Run these commands only as an authorized database operator. Check that all three
+Run these commands only as an authorized database operator. Check that all four
 succeeded before taking the dump. Allow time to read every stored file.
 
 - `file_inventory` checks all attachments and laboratory logos, including withdrawn
@@ -54,6 +55,9 @@ succeeded before taking the dump. Allow time to read every stored file.
   each file. The command writes a count and a combined SHA-256 digest of record IDs
   and file checksums for each group. It omits file names and contents.
 - `trigger_inventory` records the database triggers described below.
+- `result_inventory` reads every result revision and review decision across all
+  studies, including results that never went to a sponsor. It writes only a
+  count and a combined SHA-256 digest for each of the two tables.
 - `transfer_inventory` checks frozen sponsor files across all studies, including
   voided transfers. It writes the file count and a SHA-256 digest covering each
   transfer ID and file checksum. With `--include-events`, it also writes a count
@@ -166,7 +170,21 @@ supply an isolated restored database.
    Use the same options on both databases. For an older inventory, omit any option
    you did not use before backup. Without options, only the files are checked.
    Investigate any nonzero exit status before using the restore.
-6. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
+6. Compare the result history with the inventory from the same backup.
+
+   ```sh
+   python manage.py result_inventory --check source-results.json
+   ```
+
+   A result recorded as 3.40 could appear as 3.4 after a change to its recorded
+   precision. The result count and a frozen sponsor file could still match.
+   This comparison checks both the stored number and its precision, along with
+   the specimen link, revision, test, unit, QC status, reasons, decisions,
+   record IDs, author and reviewer IDs and timestamps. It includes earlier
+   revisions, returns, holds and results awaiting review. A match establishes
+   agreement with the source. Check the linked specimens and accounts separately.
+   Investigate any nonzero exit status before using the restore.
+7. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
    visit's original version and the custody events on a specimen. Compare a saved
    sponsor file's SHA-256 with its pre-backup digest. Record the result of the drill.
 
