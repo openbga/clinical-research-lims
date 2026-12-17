@@ -42,6 +42,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Medium impact
 
+- **Added:** Compare database triggers after a restore (2026-12-16)
+
+  Operators can check whether a restored database preserves the triggers that protect study and account history.
+
+  <details><summary>Technical notes</summary>
+
+  Save the output of `python manage.py trigger_inventory` before backup. On the isolated restore, run `python manage.py trigger_inventory --check FILE` with that inventory.
+
+  </details>
+
 - **Changed:** Review planned visits on the study page (2026-12-16, Studies)
 
   Choose a study, expand visits to compare requirements and jump to the first incomplete visit in a draft.
