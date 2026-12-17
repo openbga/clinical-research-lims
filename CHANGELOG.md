@@ -72,6 +72,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check sponsor specifications after a restore (2026-12-17)
+
+  Database operators can detect changes to sponsor mappings and transfer preparation records even when the CSV files match.
+
+  <details><summary>Technical notes</summary>
+
+  Add `--include-specifications` to `python manage.py transfer_inventory` before backup and again with `--check FILE` on the isolated restore. Omit this option for older inventories.
+
+  </details>
+
 - **Added:** Check sponsor transfer history after a restore (2026-12-17)
 
   Database operators can compare recorded handoffs, voids and sponsor replies with the source database after a restore.

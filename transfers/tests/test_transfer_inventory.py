@@ -193,3 +193,70 @@ def test_row_links_option_is_independent_and_required_for_empty_baseline(tmp_pat
     )
     with pytest.raises(CommandError, match="inventories differ"):
         inventory("--check", str(source))
+
+
+@pytest.mark.parametrize("with_file", [False, True])
+def test_changed_mapping_with_or_without_a_frozen_file(team, tmp_path, with_file):
+    release_result(team.first, team.analyst, team.reviewer)
+    source = tmp_path / "source.json"
+    with transaction.atomic():
+        spec = configure(team, reason="Private reason\nΔ")
+        if with_file:
+            batch = prepare(**team.scope, token=preview(team.manager, team.study).token)
+            row = batch.rows.get()
+        files = inventory()
+        baseline = inventory("--include-specifications")
+        source.write_text(baseline, encoding="utf-8")
+        before = json.loads(baseline)
+        assert "Private" not in baseline
+        assert before["specifications"] == 1
+        assert before["transfers"] == int(with_file)
+        transaction.set_rollback(True)
+
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory("--include-specifications", "--check", str(source))
+    spec.test_codes["MX1"] = "NEW1"
+    with patch("django.utils.timezone.now", return_value=spec.created_at):
+        spec.save(force_insert=True)
+    if with_file:
+        with patch("django.utils.timezone.now", return_value=batch.prepared_at):
+            batch.save(force_insert=True)
+        row.save(force_insert=True)
+    assert inventory() == files
+    after = json.loads(inventory("--include-specifications"))
+    assert after["specifications_sha256"] != before["specifications_sha256"]
+    assert after["preparations_sha256"] == before["preparations_sha256"]
+    with pytest.raises(CommandError, match="inventories differ") as error:
+        inventory("--include-specifications", "--check", str(source))
+    assert "NEW1" not in str(error.value)
+
+
+@pytest.mark.parametrize("field", ["specification", "prepared_by", "prepared_at"])
+def test_preparation_comparison_with_identical_csv_and_row_links(ready, tmp_path, field):
+    t = ready
+    configure(t, version=1, codes={"MX1": "A1", "MX2": "B2"})
+    source = tmp_path / "source.json"
+    legacy = ("--include-events", "--include-row-links")
+    options = (*legacy, "--include-specifications")
+    with transaction.atomic():
+        batch = prepare(**t.scope, token=preview(t.manager, t.study).token)
+        row = batch.rows.get()
+        original = inventory(*legacy)
+        source.write_text(inventory(*options), encoding="utf-8")
+        assert inventory(*options, "--check", str(source)) == "Transfer inventories match.\n"
+        transaction.set_rollback(True)
+
+    # Both versions have the same headings and map the exported test identically.
+    changes = {"specification": t.spec, "prepared_by": t.analyst, "prepared_at": t.spec.created_at}
+    setattr(batch, field, changes[field])
+    with patch("django.utils.timezone.now", return_value=batch.prepared_at):
+        batch.save(force_insert=True)
+    row.save(force_insert=True)
+    assert inventory(*legacy) == original
+    before = json.loads(source.read_text(encoding="utf-8"))
+    after = json.loads(inventory(*options))
+    assert before["preparations_sha256"] != after["preparations_sha256"]
+    assert before["specifications_sha256"] == after["specifications_sha256"]
+    assert before["specifications"] == 2
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory(*options, "--check", str(source))

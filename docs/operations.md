@@ -43,7 +43,7 @@ inventory in a new file with the protected backup records.
 ```sh
 python manage.py file_inventory > source-files.json
 python manage.py trigger_inventory > source-triggers.jsonl
-python manage.py transfer_inventory --include-events --include-row-links > source-transfers.json
+python manage.py transfer_inventory --include-events --include-row-links --include-specifications > source-transfers.json
 ```
 
 Run these commands only as an authorized database operator. Check that all three
@@ -59,8 +59,10 @@ succeeded before taking the dump. Allow time to read every stored file.
   transfer ID and file checksum. With `--include-events`, it also writes a count
   and a separate digest for all handoffs, voids and sponsor replies. With
   `--include-row-links`, it adds a row count and a digest of the links between
-  transfer rows, results and earlier deliveries. The inventory omits individual
-  IDs, CSV contents, references and reasons.
+  transfer rows, results and earlier deliveries. With `--include-specifications`,
+  it counts all specification versions and produces separate digests for the
+  specifications and the preparation records. The inventory omits individual
+  IDs, mappings, CSV contents, references and reasons.
 
 ```sh
 pg_dump --dbname=service=research_lims_source --format=directory --jobs=4 --no-owner --file=clinical-research-lims.dump
@@ -135,10 +137,10 @@ supply an isolated restored database.
    Temporary tables are excluded. Use matching PostgreSQL versions because PostgreSQL
    renders the definitions. A match only establishes agreement with the source.
    Check the source configuration and test the restored application separately.
-5. Compare frozen sponsor files, event history and row links with the source inventory.
+5. Compare the sponsor transfer inventory with the source.
 
    ```sh
-   python manage.py transfer_inventory --include-events --include-row-links --check source-transfers.json
+   python manage.py transfer_inventory --include-events --include-row-links --include-specifications --check source-transfers.json
    ```
 
    On both databases the command uses the original headings and rows to reproduce
@@ -153,8 +155,16 @@ supply an isolated restored database.
    change. It does not verify the contents of the linked result or establish
    whether the sponsor received the file.
 
+   A sponsor test code can change in a restored specification without changing
+   the cells already saved in a file. The specification digest covers every version,
+   even those with no files. It includes the specification and study IDs, version
+   number, ordered columns, test code mapping, reason, creator ID and creation time.
+   The preparation digest ties each transfer ID to its specification ID, preparer
+   ID and preparation time. A match shows agreement with the source. Confirm the
+   mapping with the sponsor separately.
+
    Use the same options on both databases. For an older inventory, omit any option
-   you did not use before backup. Without either option, only the files are checked.
+   you did not use before backup. Without options, only the files are checked.
    Investigate any nonzero exit status before using the restore.
 6. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
    visit's original version and the custody events on a specimen. Compare a saved
