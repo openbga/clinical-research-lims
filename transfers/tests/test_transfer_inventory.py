@@ -146,3 +146,50 @@ def test_event_inventory_requires_the_same_option_even_without_events(prepared, 
     )
     with pytest.raises(CommandError, match="inventories differ"):
         inventory("--include-events", "--check", str(source))
+
+
+@pytest.mark.parametrize("field", ["result_id", "previous_id", "ordinal", "pk"])
+def test_row_links_detect_changes_with_identical_files_and_events(prepared, tmp_path, field):
+    t = prepared
+    record_step(**t.scope, transfer_id=t.batch.pk, action=State.SENT, reference="First delivery")
+    release_result(t.first, t.analyst, t.reviewer, reason="Correction")
+    source = tmp_path / "source.json"
+    options = ("--include-events", "--include-row-links")
+    with transaction.atomic():
+        correction = prepare(**t.scope, token=preview(t.manager, t.study).token)
+        row = correction.rows.get()
+        assert row.previous_id == t.batch.rows.get().pk
+        original = inventory("--include-events")
+        source.write_text(inventory(*options), encoding="utf-8")
+        assert inventory(*options, "--check", str(source)) == "Transfer inventories match.\n"
+        transaction.set_rollback(True)
+
+    # Reinsert the same frozen cells with just one different database field.
+    correction.save(force_insert=True)
+    changes = {"result_id": t.released.pk, "previous_id": None, "ordinal": 2, "pk": None}
+    setattr(row, field, changes[field])
+    row.save(force_insert=True)
+    assert inventory("--include-events") == original
+    before = json.loads(source.read_text(encoding="utf-8"))
+    after = json.loads(inventory(*options))
+    assert before["rows"] == after["rows"] == 2
+    assert before["row_links_sha256"] != after["row_links_sha256"]
+    assert len(bytes.fromhex(before.pop("row_links_sha256"))) == 32
+    assert before == {**json.loads(original), "rows": 2}
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory(*options, "--check", str(source))
+
+
+def test_row_links_option_is_independent_and_required_for_empty_baseline(tmp_path):
+    source = tmp_path / "source.json"
+    source.write_text(inventory("--include-row-links"), encoding="utf-8")
+    assert json.loads(source.read_text(encoding="utf-8")) == {
+        **json.loads(inventory()),
+        "rows": 0,
+        "row_links_sha256": sha256(b"").hexdigest(),
+    }
+    assert (
+        inventory("--include-row-links", "--check", str(source)) == "Transfer inventories match.\n"
+    )
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory("--check", str(source))

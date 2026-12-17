@@ -62,6 +62,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check sponsor row links after a restore (2026-12-17)
+
+  Database operators can detect changed links to results and earlier deliveries even when the sponsor CSV stays identical.
+
+  <details><summary>Technical notes</summary>
+
+  Add `--include-row-links` to `python manage.py transfer_inventory` before backup and again with `--check FILE` on the isolated restore. Omit this option when checking older inventories.
+
+  </details>
+
 - **Added:** Check sponsor transfer history after a restore (2026-12-17)
 
   Database operators can compare recorded handoffs, voids and sponsor replies with the source database after a restore.

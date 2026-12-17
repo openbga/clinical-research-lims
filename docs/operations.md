@@ -43,7 +43,7 @@ inventory in a new file with the protected backup records.
 ```sh
 python manage.py file_inventory > source-files.json
 python manage.py trigger_inventory > source-triggers.jsonl
-python manage.py transfer_inventory --include-events > source-transfers.json
+python manage.py transfer_inventory --include-events --include-row-links > source-transfers.json
 ```
 
 Run these commands only as an authorized database operator. Check that all three
@@ -57,8 +57,10 @@ succeeded before taking the dump. Allow time to read every stored file.
 - `transfer_inventory` checks frozen sponsor files across all studies, including
   voided transfers. It writes the file count and a SHA-256 digest covering each
   transfer ID and file checksum. With `--include-events`, it also writes a count
-  and a separate digest for all handoffs, voids and sponsor replies. The inventory
-  omits CSV contents, references and reasons.
+  and a separate digest for all handoffs, voids and sponsor replies. With
+  `--include-row-links`, it adds a row count and a digest of the links between
+  transfer rows, results and earlier deliveries. The inventory omits individual
+  IDs, CSV contents, references and reasons.
 
 ```sh
 pg_dump --dbname=service=research_lims_source --format=directory --jobs=4 --no-owner --file=clinical-research-lims.dump
@@ -133,21 +135,26 @@ supply an isolated restored database.
    Temporary tables are excluded. Use matching PostgreSQL versions because PostgreSQL
    renders the definitions. A match only establishes agreement with the source.
    Check the source configuration and test the restored application separately.
-5. Compare frozen sponsor files and their event history with the source inventory.
+5. Compare frozen sponsor files, event history and row links with the source inventory.
 
    ```sh
-   python manage.py transfer_inventory --include-events --check source-transfers.json
+   python manage.py transfer_inventory --include-events --include-row-links --check source-transfers.json
    ```
 
    On both databases the command uses the original headings and rows to reproduce
    each CSV in memory and check its saved checksum. The comparison also catches
    missing or extra transfers and files that changed along with their checksums.
    The event digest covers each event ID, transfer ID, actor ID, action, recording
-   time, prior delivery time, reference and reason. A match confirms agreement with
-   the source records. It cannot establish whether the sponsor received the file.
+   time, prior delivery time, reference and reason.
 
-   Use the same options on both databases. For a backup made without
-   `--include-events`, omit it during comparison too. This checks only the files.
+   The row digest covers each row ID, transfer ID, position in the file, result ID
+   and previous row ID, if any. A correction can lose its link to an earlier
+   delivery while the frozen CSV stays identical. The row comparison detects that
+   change. It does not verify the contents of the linked result or establish
+   whether the sponsor received the file.
+
+   Use the same options on both databases. For an older inventory, omit any option
+   you did not use before backup. Without either option, only the files are checked.
    Investigate any nonzero exit status before using the restore.
 6. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
    visit's original version and the custody events on a specimen. Compare a saved
