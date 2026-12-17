@@ -52,6 +52,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check restored attachments and laboratory logos (2026-12-17)
+
+  Database operators can compare restored files with the originals, including withdrawn attachments and earlier logos.
+
+  <details><summary>Technical notes</summary>
+
+  Suspend writes while saving the output of `python manage.py file_inventory` and taking the backup. On the isolated restore, run `python manage.py file_inventory --check FILE` with that inventory.
+
+  </details>
+
 - **Added:** Compare database triggers after a restore (2026-12-16)
 
   Operators can check whether a restored database preserves the triggers that protect study and account history.
