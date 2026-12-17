@@ -1,4 +1,4 @@
-"""Compare frozen sponsor CSVs and optional event history across a backup and restore."""
+"""Compare frozen sponsor CSVs, events and row links across a backup and restore."""
 
 import json
 from datetime import UTC
@@ -11,7 +11,7 @@ from django.db.models import Prefetch
 
 from core.concurrency import one_reading
 from transfers.layout import checksum, csv_bytes
-from transfers.models import Event, Specification, Transfer
+from transfers.models import Event, Specification, Transfer, TransferRow
 
 
 def _event_inventory():
@@ -34,8 +34,21 @@ def _event_inventory():
     return {"events": count, "events_sha256": digest.hexdigest()}
 
 
+def _row_link_inventory():
+    # CSV cells retain their original text even if a restored foreign key differs.
+    links = TransferRow.objects.order_by("pk").values_list(
+        "pk", "transfer_id", "ordinal", "result_id", "previous_id"
+    )
+    digest = sha256()
+    count = 0
+    for link in links.iterator():
+        digest.update((json.dumps(link, separators=(",", ":")) + "\n").encode("ascii"))
+        count += 1
+    return {"rows": count, "row_links_sha256": digest.hexdigest()}
+
+
 @one_reading()
-def transfer_inventory(*, include_events=False):
+def transfer_inventory(*, include_events=False, include_row_links=False):
     # Read only frozen inputs. Fetch specifications separately so a missing one
     # cannot silently exclude a transfer through an inner join.
     batches = (
@@ -60,6 +73,8 @@ def transfer_inventory(*, include_events=False):
     inventory = {"transfers": count, "sha256": archive.hexdigest()}
     if include_events:
         inventory.update(_event_inventory())
+    if include_row_links:
+        inventory.update(_row_link_inventory())
     return json.dumps(inventory) + "\n"
 
 
@@ -75,9 +90,17 @@ class Command(BaseCommand):
             action="store_true",
             help="Include handoffs, voids and sponsor replies. Use the same option with --check.",
         )
+        parser.add_argument(
+            "--include-row-links",
+            action="store_true",
+            help="Hash row IDs, positions and links to transfers, results and previous rows. "
+            "Use the same option with --check.",
+        )
 
-    def handle(self, *args, check=None, include_events=False, **options):
-        current = transfer_inventory(include_events=include_events)
+    def handle(self, *args, check=None, include_events=False, include_row_links=False, **options):
+        current = transfer_inventory(
+            include_events=include_events, include_row_links=include_row_links
+        )
         if check is None:
             self.stdout.write(current)
             return
