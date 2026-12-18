@@ -15,6 +15,8 @@ FORM_SURFACES = {
     "study-site-change": "lg",
     "study-member-add": "lg",
     "study-member-change": "lg",
+    "study-range-record": "lg",
+    "study-range-correct": "lg",
     "study-masking-protect": "lg",
     "study-masking-grant": "lg",
     "study-masking-revoke": "lg",

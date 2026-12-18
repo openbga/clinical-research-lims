@@ -3,7 +3,8 @@
 from django import template
 from django.utils.html import format_html
 
-from results.models import InstrumentStatus
+from results.models import InstrumentStatus, RangeIndicator
+from results.ranges import limits
 from results.selectors import TONES, State
 
 register = template.Library()
@@ -23,3 +24,16 @@ def instrument_status(state):
 def result_history_title(value):
     """Keep spacing-only corrections distinguishable inside the shared history item."""
     return format_html('<span class="vr-verbatim">{}</span>', value)
+
+
+@register.filter
+def range_label(indicator):
+    return RangeIndicator(indicator).label
+
+
+@register.filter
+def range_summary(entry):
+    label = entry.get_range_indicator_display()
+    if entry.reference_range_id:
+        return f"{label} · {limits(entry.reference_range)}"
+    return label

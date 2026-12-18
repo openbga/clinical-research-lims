@@ -39,7 +39,13 @@ def seed_records(ctx):
             save_specification(
                 **owner,
                 expected_version=spec.version,
-                headers={**DEFAULT_HEADERS, "test": "ASSAY"},
+                headers={
+                    **DEFAULT_HEADERS,
+                    "test": "ASSAY",
+                    "range_lower": "RANGE_LOWER",
+                    "range_upper": "RANGE_UPPER",
+                    "range_indicator": "RANGE_INDICATOR",
+                },
                 test_codes=spec.test_codes,
-                reason="Use the sponsor’s ASSAY heading for the next transfer.",
+                reason="Use the sponsor’s ASSAY heading and include reference ranges.",
             )

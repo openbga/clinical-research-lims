@@ -1,9 +1,15 @@
 """Shared constraints for text the lab sends unchanged in a sponsor transfer."""
 
+import re
 import unicodedata
 
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
+
+# Results and their limits share the same exact, signed decimal format.
+MAX_DIGITS = 24
+MAX_DECIMALS = 12
+DECIMAL = re.compile(rf"-?[0-9]{{1,{MAX_DIGITS - MAX_DECIMALS}}}(?:\.[0-9]{{1,{MAX_DECIMALS}}})?")
 
 
 def validate_export_text(value):

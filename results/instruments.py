@@ -30,7 +30,7 @@ PROFILE = "INS1"
 SOURCE = "SIM01"
 COLUMNS = ("profile", "study", "source", "run", "attempt", *csv_entry.Row._fields)
 HEADER = (",".join(COLUMNS) + "\r\n").encode("ascii")
-SALT = "results.instrument.INS1.v2"
+SALT = "results.instrument.INS1.v3"
 LAST_ATTEMPT = 9999
 EXHAUSTED = gettext_lazy(
     "This run has reached attempt 9999. Keep the source files and receipts. "

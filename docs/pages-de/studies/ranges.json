@@ -1,0 +1,53 @@
+{
+  "title": "Referenzbereiche",
+  "purpose": "Legen Sie Grenzen für veröffentlichte numerische Tests fest und prüfen Sie diese.",
+  "summary": "Prüfen Sie, welche Grenzen für einen Test an einem Entnahmetag gelten. Fügen Sie eine Version für ein neues Datum hinzu oder korrigieren Sie einen früheren Eintrag.",
+  "tasks": [
+    {
+      "title": "Grenzen festlegen",
+      "steps": [
+        "Suchen Sie Code und Einheit unter [[Veröffentlichte numerische Tests]].",
+        "Wählen Sie [[Referenzbereich erfassen]] und geben Sie Datum, Grenzen, Quelle und Grund an."
+      ]
+    },
+    {
+      "title": "Eintrag korrigieren",
+      "steps": [
+        "Prüfen Sie Test, Einheit, Version und Startdatum im [[Versionsverlauf]].",
+        "Wählen Sie bei dieser Version [[Referenzbereich korrigieren]]. Prüfen Sie den Ersatz und erklären Sie die Korrektur."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Das letzte zutreffende Startdatum hat Vorrang. Bei unbekanntem Entnahmezeitpunkt gilt das Eingangsdatum.",
+    "Die ursprüngliche Version und alle eingereichten Ergebnisse bleiben bei einer Korrektur erhalten.",
+    "Bei einer gesperrten Studie ist nur die Ansicht möglich."
+  ],
+  "sections": [
+    {
+      "title": "Tests und Versionen",
+      "items": [
+        {
+          "label": "Veröffentlichte numerische Tests",
+          "description": "Eine Zeile pro genauem Code und Einheit, auch für ältere Protokolle. Nach Code und Einheit sortiert. Fehlen Zeilen, veröffentlichen Sie zuerst einen numerischen Test."
+        },
+        {
+          "label": "Referenzbereich erfassen",
+          "description": "Beginnt eine Version an einem eigenen Datum. Für jeden Code und jede Einheit beginnt die Zählung bei 1. Ohne passende Grenzen wird ein neues numerisches Ergebnis ohne Bereich erfasst."
+        },
+        {
+          "label": "Versionsverlauf",
+          "description": "Jeder Eintrag zeigt Test, Einheit, Version, Startdatum, Grenzen, Quelle, Autor, Zeitpunkt, Grund und mögliche Ersetzungen. Ein Strich bedeutet keine Grenze auf dieser Seite. Beide Bereiche zeigen zehn Einträge pro Seite. Die neueste Änderung steht am Ende der ersten Verlaufsseite."
+        },
+        {
+          "label": "Referenzbereich korrigieren",
+          "description": "Ersetzen Sie einen noch nicht ersetzten Eintrag. Ändert sich der Indikator, sehen Personen mit Zugriff auf den Wert unter Ergebnisse einen Hinweis zur betroffenen Freigabe."
+        },
+        {
+          "label": "Zugriff",
+          "description": "Zugewiesene Studienleitungen und Laboraufsichten sowie Administratoren können Bereiche prüfen. Sie können Bereiche nur bei offener Studie erfassen oder korrigieren."
+        }
+      ]
+    }
+  ]
+}

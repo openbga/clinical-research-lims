@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load i18n ui result_ui %}
 {% block breadcrumbs %}
   {% url 'result-list' as results_url %}
   {% if instrument %}
@@ -46,7 +46,13 @@
               <th scope="row" class="text-wrap vr-break-anywhere">{{ row.specimen.barcode }}{% if row.test_request.grouped %} · {{ row.test_code }}{% endif %}</th>
               <td>{{ forloop.counter|add:"1" }}</td>
               <td class="text-wrap vr-break-anywhere"><span>{{ row.test_code }}<br><span class="vr-muted small">{{ row.test_request.requirement.get_result_format_display }}</span></span></td>
-              <td><strong class="vr-verbatim">{{ row.display_value }}</strong></td>
+              <td class="text-wrap vr-break-anywhere">
+                <strong class="vr-verbatim">{{ row.display_value }}</strong>
+                {% if row.range_indicator %}
+                  <div class="small">{{ row|range_summary }}</div>
+                  {% include "results/_range_date.html" with day=row.range_on specimen=row.specimen only %}
+                {% endif %}
+              </td>
               <td>{% if row.qc == "hold" %}{% status label=row.get_qc_display tone="hold" plain=True %}{% else %}{% status label=row.get_qc_display tone="success" plain=True %}{% endif %}</td>
               <td class="vr-wrap vr-break-anywhere">{{ row.reason|default:"—" }}</td>
             </tr>

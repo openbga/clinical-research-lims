@@ -207,6 +207,10 @@ def test_old_writers_backfill_singleton_reversal_and_reapplication(restore_schem
     old_entry(old, old_line(old, "SWITCHED"))
     assert_pairs(old.apps)
     assert requests.get(specimen_id=incoming.pk).pk == early.pk
+    # Exercise an old writer during the additive range upgrade too.
+    migrate(("results", "0008_result_range"))
+    overlap = old_entry(old, old_line(old, "RANGES"))
+    assert Result.objects.get(pk=overlap.pk).range_on is None
     assert Result.objects.get(pk=original.pk).value == "0.012300"
     assert Result.objects.get(test_code="MX2").value == "007"
 
@@ -278,12 +282,25 @@ def test_reverse_stops_before_changing_guards_or_history(restore_schema, team, u
     assert_constraint(paired=True)
     assert list(Request.objects.order_by("pk").values()) == requests
     assert list(RequestDisposition.objects.values()) == decisions
-    values = dict(specimen=line, entered_by=team.analyst, qc="pass", revision=1)
+    # The failed reverse stops at 0007, after later columns have been removed.
+    historical = migrate(SWITCHED).get_model("results.Result")
+    values = dict(specimen_id=line.pk, entered_by_id=team.analyst.pk, qc="pass", revision=1)
     numeric = dict(test_code="MX1", unit="AU", number=1, decimal_places=0)
     if used == "group":
-        Result.objects.create(**values, **numeric)
-        Result.objects.create(**values, test_code="MX2", code="007")
+        historical.objects.create(**values, **numeric)
+        historical.objects.create(**values, test_code="MX2", code="007")
         assert line.results.count() == 2
     else:
         with pytest.raises(DatabaseError, match="Reopen"):
-            Result.objects.create(**values, **numeric)
+            historical.objects.create(**values, **numeric)
+
+
+@pytest.mark.django_db(transaction=True)
+def test_range_snapshot_blocks_reverse(restore_schema, team):
+    from results.tests.factories import release_result
+
+    result = release_result(team.specimen, team.analyst, team.reviewer)
+    with pytest.raises(DatabaseError, match="recorded result ranges"):
+        migrate(SWITCHED)
+    result.refresh_from_db()
+    assert result.range_indicator == "none" and result.range_on

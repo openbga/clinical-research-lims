@@ -39,6 +39,14 @@
   ],
   "sections": [
     {
+      "title": "Reference range",
+      "paragraphs": [
+        "Numeric results use the limits for the study, test and unit on the collection date. If collection time is unknown, the receipt date is shown and used instead.",
+        "Low means below the lower limit and High means above the upper limit. Within range includes the limits. No range means no limits applied. This comparison does not determine quality or clinical significance.",
+        "Check the indicator as you type. When amending, compare the recorded range with the one for the new revision. If the range changes while you work, reopen the form."
+      ]
+    },
+    {
       "title": "Entry and revision",
       "paragraphs": [
         "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
@@ -55,9 +63,9 @@
         {"label": "Coded", "description": "Choose one code from the visit’s published list. The laboratory sends the exact code to the sponsor, including case and leading zeros. Only numeric results have a unit."},
         {"label": "Quality control", "description": "Required for every revision. Passed sends the record for independent review. On hold records the value and blocks review until a later revision passes. The laboratory makes this decision."},
         {"label": "Reason", "description": "Up to 500 characters. Required for every hold and every new revision after the first. Optional for a first entry that passed. Omit personal identifiers. The reason remains visible in the record history."},
-        {"label": "Save result or Save revision", "description": "Save the entry with your account and time. An amendment must change the value, numeric precision or quality disposition. If another entry was saved first, reopen the record and compare the latest revision before entering yours. Cancel leaves the record unchanged."}
+        {"label": "Save result or Save revision", "description": "Save the entry with your account and time. An amendment must change the value, precision, reference range or QC disposition. If another entry was saved first, reopen the record and compare the latest revision before entering yours. Cancel leaves the record unchanged."}
       ]
     }
   ],
-  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
+  "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

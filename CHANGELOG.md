@@ -8,6 +8,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### High impact
 
+- **Added:** Reference ranges for numeric results (2026-12-17, Results)
+
+  Check numeric results against study limits, review releases affected by corrections and include ranges in sponsor files.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before starting the new application. Earlier revisions keep their original values without a range. Reopen pending entry forms and preview imports again.
+
+  </details>
+
 - **Added:** Check and lock a study (2026-12-15, Studies)
 
   Study managers and supervisors can check outstanding work and lock study records. Supervisors can record an approved reopening for corrections.

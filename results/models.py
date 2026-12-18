@@ -6,11 +6,16 @@ from django.db.models import Q
 from django.utils.translation import pgettext, pgettext_lazy
 
 from studies.models import validate_code
-from studies.validators import validate_export_text
+from studies.validators import MAX_DECIMALS, MAX_DIGITS, validate_export_text
 
-MAX_DECIMALS = 12
-MAX_DIGITS = 24
 MAX_QUALITATIVE = 100
+
+
+class RangeIndicator(models.TextChoices):
+    LOW = "low", pgettext_lazy("reference range", "Low")
+    HIGH = "high", pgettext_lazy("reference range", "High")
+    WITHIN = "within", pgettext_lazy("reference range", "Within range")
+    NONE = "none", pgettext_lazy("reference range", "No range")
 
 
 class Quality(models.TextChoices):
@@ -78,6 +83,14 @@ class Result(models.Model):
         validators=[validate_code, validate_export_text],
     )
     unit = models.CharField(max_length=100, blank=True)
+    # A null date distinguishes pre-upgrade revisions from a recorded "No range".
+    range_on = models.DateField(null=True, blank=True)
+    reference_range = models.ForeignKey(
+        "studies.ReferenceRange", on_delete=models.PROTECT, null=True, blank=True
+    )
+    range_indicator = models.CharField(
+        max_length=6, choices=RangeIndicator, blank=True, default="", db_default=""
+    )
     qc = models.CharField(max_length=4, choices=Quality.choices)
     reason = models.CharField(max_length=500, blank=True)
     entered_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
@@ -101,6 +114,24 @@ class Result(models.Model):
                     & (Q(code="") & ~Q(qualitative="") | Q(qualitative="") & ~Q(code=""))
                 ),
                 name="result_one_observation",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(range_on__isnull=True, reference_range__isnull=True, range_indicator="")
+                    | Q(number__isnull=False, range_on__isnull=False)
+                    & (
+                        Q(reference_range__isnull=True, range_indicator=RangeIndicator.NONE)
+                        | Q(
+                            reference_range__isnull=False,
+                            range_indicator__in=[
+                                RangeIndicator.LOW,
+                                RangeIndicator.HIGH,
+                                RangeIndicator.WITHIN,
+                            ],
+                        )
+                    )
+                ),
+                name="result_range_snapshot",
             ),
             models.CheckConstraint(condition=Q(qc__in=Quality.values), name="result_valid_quality"),
             models.CheckConstraint(

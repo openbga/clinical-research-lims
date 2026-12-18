@@ -2115,3 +2115,134 @@ msgid "%(count)s visit needs a requirement before publication."
 msgid_plural "%(count)s visits need a requirement before publication."
 msgstr[0] "Vor der Veröffentlichung benötigt %(count)s Visite eine Anforderung."
 msgstr[1] "Vor der Veröffentlichung benötigen %(count)s Visiten eine Anforderung."
+
+#: actions.py
+msgid "Record range"
+msgstr "Referenzbereich erfassen"
+
+#: actions.py
+msgid "Correct range"
+msgstr "Referenzbereich korrigieren"
+
+#: actions.py
+msgid "Enter one or both limits. Submitted results keep their original limits."
+msgstr "Geben Sie eine oder beide Grenzen ein. Eingereichte Ergebnisse behalten die ursprünglichen Grenzen."
+
+#: actions.py
+#, python-format
+msgid "Replaces version %(version)s. Submitted results keep their original limits."
+msgstr "Ersetzt Version %(version)s. Eingereichte Ergebnisse behalten die ursprünglichen Grenzen."
+
+#: forms.py
+msgid "Effective from"
+msgstr "Gültig ab"
+
+#: forms.py
+msgid "First collection date covered. Use the receipt date if collection time is unknown."
+msgstr "Erster gültiger Entnahmetag. Bei unbekanntem Entnahmezeitpunkt gilt das Eingangsdatum."
+
+#: forms.py
+msgid "Lower limit"
+msgstr "Untergrenze"
+
+#: forms.py
+msgid "Upper limit"
+msgstr "Obergrenze"
+
+#: forms.py
+msgid "Source"
+msgstr "Quelle"
+
+#: models.py
+msgid "Laboratory"
+msgstr "Labor"
+
+#: ranges.py
+msgid "The ranges changed. Open Reference ranges again and check the versions."
+msgstr "Die Bereiche haben sich geändert. Öffnen Sie Referenzbereiche erneut und prüfen Sie die Versionen."
+
+#: ranges.py
+msgid "Enter a decimal number."
+msgstr "Geben Sie eine Dezimalzahl ein."
+
+#: ranges.py
+msgid "Choose a published numeric test with its original unit."
+msgstr "Wählen Sie einen veröffentlichten numerischen Test mit seiner ursprünglichen Einheit."
+
+#: ranges.py
+msgid "Enter a date."
+msgstr "Geben Sie ein Datum ein."
+
+#: ranges.py
+msgid "A range already starts on this date. Correct that version instead."
+msgstr "An diesem Datum beginnt bereits ein Bereich. Korrigieren Sie diese Version."
+
+#: ranges.py
+msgid "Enter at least one limit."
+msgstr "Geben Sie mindestens eine Grenze ein."
+
+#: ranges.py
+msgid "The upper limit must be at least the lower limit."
+msgstr "Die Obergrenze muss mindestens so hoch wie die Untergrenze sein."
+
+#: templatetags/study_history.py
+msgid "Reference range recorded"
+msgstr "Referenzbereich erfasst"
+
+#: templatetags/study_history.py
+msgid "Reference range corrected"
+msgstr "Referenzbereich korrigiert"
+
+#: views.py templates/studies/study_detail.html
+msgid "Reference ranges"
+msgstr "Referenzbereiche"
+
+#: views.py templates/studies/study_detail.html
+msgid "Numeric tests"
+msgstr "Numerische Tests"
+
+#: templates/studies/ranges.html
+msgid "You can review the ranges. Recording or correcting a range requires an open study."
+msgstr "Sie können die Bereiche prüfen. Zum Erfassen oder Korrigieren muss die Studie offen sein."
+
+#: templates/studies/ranges.html
+msgid "Published numeric tests"
+msgstr "Veröffentlichte numerische Tests"
+
+#: templates/studies/ranges.html
+msgid "No published numeric tests"
+msgstr "Keine veröffentlichten numerischen Tests"
+
+#: templates/studies/ranges.html
+msgid "Publish a protocol with a numeric test before recording a range."
+msgstr "Veröffentlichen Sie vor dem Erfassen eines Bereichs ein Protokoll mit einem numerischen Test."
+
+#: templates/studies/ranges.html
+msgid "tests"
+msgstr "Tests"
+
+#: templates/studies/ranges.html
+msgid "versions"
+msgstr "Versionen"
+
+#: templates/studies/ranges.html
+msgid "The collection date determines which limits apply. If collection time is unknown, the receipt date applies. A correction keeps earlier results unchanged."
+msgstr "Das Entnahmedatum bestimmt die Grenzen. Bei unbekanntem Entnahmezeitpunkt gilt das Eingangsdatum. Frühere Ergebnisse bleiben bei einer Korrektur unverändert."
+
+#: templates/studies/ranges.html
+msgid "Version history"
+msgstr "Versionsverlauf"
+
+#: templates/studies/ranges.html
+msgid "No ranges recorded"
+msgstr "Keine Bereiche erfasst"
+
+#: templates/studies/_range_action.html
+#, python-format
+msgid "Replaces version %(version)s"
+msgstr "Ersetzt Version %(version)s"
+
+#: templates/studies/_range_action.html
+#, python-format
+msgid "Replaced by version %(version)s"
+msgstr "Ersetzt durch Version %(version)s"

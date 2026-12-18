@@ -1,0 +1,7 @@
+{% load i18n %}
+{% if item.replaces_id %}{% blocktranslate with version=item.replaces.version %}Replaces version {{ version }}{% endblocktranslate %}{% endif %}
+{% if item.replacement %}
+  {% blocktranslate with version=item.replacement.version %}Replaced by version {{ version }}{% endblocktranslate %}
+{% elif not study.locked %}
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'study-range-correct' study.pk item.pk %}">{% translate "Correct range" %}<span class="visually-hidden"> {{ item.test_code }} {{ item.unit }} · {% blocktranslate with version=item.version %}Version {{ version }}{% endblocktranslate %}</span></a>
+{% endif %}

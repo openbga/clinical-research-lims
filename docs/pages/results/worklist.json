@@ -51,6 +51,13 @@
   ],
   "sections": [
     {
+      "title": "Reference range",
+      "paragraphs": [
+        "Low means below the lower limit and High means above the upper limit. Within range includes the limits. No range means no limits applied. This comparison does not determine quality or clinical significance.",
+        "Review corrected range appears when a correction would change a released result’s indicator. Open the result and check the saved limits before deciding whether to amend it. Masking hides both the indicator and this warning."
+      ]
+    },
+    {
       "title": "Scope and search",
       "paragraphs": [
         "Select Study to limit the list to one study in scope. Combine this with Status to follow up on one closeout check. Status filters include masked results. A study lock preserves your current read access.",
@@ -73,5 +80,5 @@
       ]
     }
   ],
-  "sources": ["studies/forms.py", "studies/locking.py", "results/urls.py", "results/instrument_views.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/services.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
+  "sources": ["results/ranges.py", "results/tests/test_ranges.py", "studies/forms.py", "studies/locking.py", "results/urls.py", "results/instrument_views.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/services.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

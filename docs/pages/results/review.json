@@ -30,6 +30,14 @@
   ],
   "sections": [
     {
+      "title": "Recorded range",
+      "paragraphs": [
+        "Numeric results use the limits for the study, test and unit on the collection date. If collection time is unknown, the receipt date is shown and used instead.",
+        "Low means below the lower limit and High means above the upper limit. Within range includes the limits. No range means no limits applied. This comparison does not determine quality or clinical significance.",
+        "The revision keeps its original range version and indicator even after a correction. Older entries without a recorded comparison show no indicator. Qualitative and coded results have no range."
+      ]
+    },
+    {
       "title": "Independent review",
       "paragraphs": [
         "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
@@ -46,5 +54,5 @@
       ]
     }
   ],
-  "sources": ["studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
+  "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

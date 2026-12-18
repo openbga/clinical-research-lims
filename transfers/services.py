@@ -15,7 +15,7 @@ from core.audit import record_event
 from studies.locking import advance_activity
 
 from . import acknowledgements
-from .layout import EDC_PROFILE, FIELDS, checksum, edc_bytes, validate_mapping, verified_csv
+from .layout import EDC_PROFILE, checksum, column_keys, edc_bytes, validate_mapping, verified_csv
 from .models import (
     Acknowledgement,
     AcknowledgementFinding,
@@ -58,7 +58,7 @@ def save_specification(*, actor, study_id, expected_version, headers, test_codes
     if batches_for(study).filter(state=State.PREPARED).exists():
         raise ValidationError(OUTSTANDING)
     validate_mapping(headers, test_codes, required_codes=published_codes(actor, study))
-    columns = [[key, headers[key]] for key in FIELDS]
+    columns = [[key, headers[key]] for key in column_keys(headers)]
     if latest and columns == latest.columns and test_codes == latest.test_codes:
         raise ValidationError(_("Change a column heading or a test code to save a new version."))
     spec = Specification.objects.create(

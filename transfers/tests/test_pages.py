@@ -11,9 +11,9 @@ from core.models import AccessKind, AccessRecord
 from results.tests.factories import release_result
 from studies.models import Study, StudyMember
 from studies.tests.factories import make_visit
-from transfers import forms, layout, selectors, services, views
+from transfers import layout
 from transfers.forms import SpecificationForm
-from transfers.layout import DEFAULT_HEADERS, FIELDS
+from transfers.layout import DEFAULT_HEADERS, REQUIRED_FIELDS
 from transfers.models import Event, Specification, State, Transfer
 from transfers.selectors import preview
 from transfers.services import prepare, record_step
@@ -201,21 +201,22 @@ def test_new_columns_require_a_new_version_without_changing_the_archive(client, 
     t = team
     client.force_login(t.manager)
     release_result(t.first, t.analyst, t.reviewer)
-    field_order = tuple(FIELDS)
+    field_order = tuple(REQUIRED_FIELDS)
     older_fields = {
-        key: label for key, label in FIELDS.items() if key not in {"collected_at", "prior_revision"}
+        key: label
+        for key, label in REQUIRED_FIELDS.items()
+        if key not in {"collected_at", "prior_revision"}
     }
     with monkeypatch.context() as older:
         # Replacing the mapping preserves column order when the mock is removed.
-        for module in (forms, layout, selectors, services, views):
-            older.setattr(module, "FIELDS", older_fields)
+        older.setattr(layout, "REQUIRED_FIELDS", older_fields)
         configure(t, headers={key: DEFAULT_HEADERS[key] for key in older_fields})
         batch = prepare(**t.scope, token=preview(t.manager, t.study).token)
         record_step(**t.scope, transfer_id=batch.pk, action=State.SENT, reference="EX-OLD")
         original = client.get(url("download", batch)).content
         wrapped = client.get(url("edc-download", batch)).content
         assert wrapped == f"EDC1,{batch},1,1,{batch.checksum}\r\n".encode() + original
-    assert tuple(FIELDS) == field_order
+    assert tuple(REQUIRED_FIELDS) == field_order
     assert b"COLLECTED_AT" not in original
     assert b"confirm the updated file columns" in client.get(url("study", t.study)).content
     spec_url = url("specification", t.study)

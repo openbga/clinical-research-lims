@@ -1,0 +1,116 @@
+"""Compare only numeric observations, using the original collection calendar."""
+
+from collections import defaultdict
+
+from django.db.models import Case, F, OuterRef, Q, Subquery, Value, When
+from django.db.models.functions import Coalesce
+from django.utils import timezone
+from django.utils.translation import gettext as _
+
+from studies.models import ResultFormat
+from studies.ranges import current_ranges
+
+from .models import Decision, RangeIndicator, Result
+
+
+def index_ranges(study_id, requests):
+    """One read per study, including when an import repeats a test on many specimens."""
+    codes = {
+        row.requirement.test_code
+        for row in requests
+        if row.requirement.result_format == ResultFormat.NUMERIC
+    }
+    by_test = defaultdict(list)
+    versions = current_ranges(study_id).filter(test_code__in=codes).order_by("-effective_on")
+    for version in versions:
+        by_test[version.test_code, version.unit].append(version)
+    return by_test
+
+
+def applicable(request, versions):
+    requirement = request.requirement
+    if requirement.result_format != ResultFormat.NUMERIC:
+        return None, None
+    specimen = request.specimen
+    shipment = getattr(specimen.visit, "shipment", None)
+    day = (shipment and shipment.collection_date) or timezone.localdate(specimen.received_at)
+    candidates = versions[requirement.test_code, requirement.unit]
+    return day, next((r for r in candidates if r.effective_on <= day), None)
+
+
+def for_entry(request, study_id):
+    return applicable(request, index_ranges(study_id, [request]))
+
+
+def compare(number, version):
+    if version is None:
+        return RangeIndicator.NONE
+    if version.lower is not None and number < version.lower:
+        return RangeIndicator.LOW
+    if version.upper is not None and number > version.upper:
+        return RangeIndicator.HIGH
+    return RangeIndicator.WITHIN
+
+
+def limits(version):
+    if version is None:
+        return RangeIndicator.NONE.label
+    lower, upper = version.lower_text, version.upper_text
+    if not upper:
+        text = f"≥ {lower}"
+    elif not lower:
+        text = f"≤ {upper}"
+    else:
+        text = f"{lower} – {upper}"
+    return _("%(limits)s %(unit)s (version %(version)s)") % {
+        "limits": text,
+        "unit": version.unit,
+        "version": version.version,
+    }
+
+
+def with_indicators(requests):
+    """Worklist only. Never return numbers or expose either signal on a masked row.
+
+    A correction may move a start date, bringing a different version into force
+    or leaving no applicable limits. A new schedule alone is not a correction.
+    """
+    applicable_versions = (
+        current_ranges(OuterRef("specimen__visit__participant__study_id"))
+        .filter(
+            test_code=OuterRef("test_code"),
+            unit=OuterRef("unit"),
+            effective_on__lte=OuterRef("range_on"),
+        )
+        .order_by("-effective_on")
+        .annotate(
+            indicator=Case(
+                When(lower__gt=OuterRef("number"), then=Value(RangeIndicator.LOW)),
+                When(upper__lt=OuterRef("number"), then=Value(RangeIndicator.HIGH)),
+                default=Value(RangeIndicator.WITHIN),
+            )
+        )
+    )
+    latest = Result.objects.filter(
+        specimen_id=OuterRef("specimen_id"), test_code=OuterRef("requirement__test_code")
+    ).order_by("-revision")
+    checked = latest.alias(
+        corrected=Subquery(applicable_versions.values("replaces_id")[:1]),
+        now_indicator=Coalesce(
+            Subquery(applicable_versions.values("indicator")[:1]), Value(RangeIndicator.NONE)
+        ),
+    ).annotate(
+        needs_review=Case(
+            When(
+                Q(reference_range__replacement__isnull=False) | Q(corrected__isnull=False),
+                review__decision=Decision.RELEASE,
+                range_on__isnull=False,
+                then=~Q(range_indicator=F("now_indicator")),
+            ),
+            default=False,
+        )
+    )
+    return requests.annotate(
+        indicator=Case(When(is_masked=False, then=Subquery(latest.values("range_indicator")[:1]))),
+        range_review=Case(When(is_masked=False, then=Subquery(checked.values("needs_review")[:1]))),
+    )

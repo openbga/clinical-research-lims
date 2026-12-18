@@ -1156,11 +1156,38 @@
     }
   });
 
+  // Match the server's signed decimal syntax and compare in trillionths. No
+  // binary rounding, including at the largest supported result magnitude.
+  function initRange(output) {
+    if (output.dataset.ready) return;
+    var input = output.closest("form").querySelector('input[name="value"]');
+    if (!input) return;
+    output.dataset.ready = "true";
+    function scaled(text) {
+      var parts = text.split(".");
+      return BigInt(parts[0] + (parts[1] || "").padEnd(12, "0"));
+    }
+    function showIndicator() {
+      var text = input.value.trim();
+      var limits = output.dataset;
+      if (!/^-?[0-9]{1,12}(?:\.[0-9]{1,12})?$/.test(text)) {
+        output.textContent = "";
+        return;
+      }
+      var value = scaled(text);
+      output.textContent = limits.lower && value < scaled(limits.lower) ? limits.low :
+        limits.upper && value > scaled(limits.upper) ? limits.high : limits.within;
+    }
+    input.addEventListener("input", showIndicator);
+    showIndicator();
+  }
+
   // ---------------------------------------------------------------- init
 
   function init(scope) {
     scope = scope || document;
     each(scope, "form", function (form) { form.noValidate = true; });
+    each(scope, "[data-range-limits]", initRange);
     each(scope, "select", initSelect);
     each(scope, "input[data-vr-suggest]", initSuggest);
     each(scope, "input[data-vr-date]", initDate);

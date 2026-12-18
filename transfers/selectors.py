@@ -10,13 +10,13 @@ from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_variables
 
 from core.concurrency import one_reading
-from results.models import Result
+from results.models import RangeIndicator, Result
 from results.selectors import released_results
 from studies.locking import with_lock_state
 from studies.masking import masking_state
 from studies.models import Requirement
 
-from .layout import FIELDS, checksum, csv_bytes
+from .layout import checksum, column_keys, csv_bytes
 from .models import Acknowledgement, Specification, State, Transfer, TransferRow
 from .permissions import transfer_studies
 
@@ -160,6 +160,7 @@ def _next_results(user, study):
         released_results(user, study)
         .exclude(Exists(taken))
         .select_related(
+            "reference_range",
             "specimen__visit__participant",
             "specimen__visit__plan__protocol",
             "specimen__visit__shipment",
@@ -209,7 +210,21 @@ def _row(spec, sites, result, previous, ordinal):
         cells["prior_batch"] = str(previous.transfer)
         cells["prior_release"] = str(previous.result_id)
         cells["prior_revision"] = previous.cells["revision"]
-    return TransferRow(result=result, ordinal=ordinal, previous=previous, cells=cells)
+    # Project only agreed columns. The range belongs to the submitted revision,
+    # including when the laboratory has since replaced its limits.
+    limits = result.reference_range
+    cells.update(
+        range_lower=limits.lower_text if limits else "",
+        range_upper=limits.upper_text if limits else "",
+        range_indicator=result.range_indicator
+        or (RangeIndicator.NONE if result.number is not None else ""),
+    )
+    return TransferRow(
+        result=result,
+        ordinal=ordinal,
+        previous=previous,
+        cells={key: cells[key] for key, _ in spec.columns},
+    )
 
 
 @dataclass(frozen=True)
@@ -244,9 +259,9 @@ def preview(user, study):
     batches = batches_for(study)
     if not spec or batches.filter(state=State.PREPARED).exists():
         return None
-    # A new source field requires explicit sign-off. Frozen files always use
+    # A new required field needs explicit sign-off. Frozen files always use
     # the exact column list saved with their original specification.
-    if list(dict(spec.columns)) != list(FIELDS):
+    if [key for key, _ in spec.columns] != column_keys(dict(spec.columns)):
         raise ValidationError(_("Revise the specification to confirm the updated file columns."))
     results = list(_next_results(user, study)[: BATCH_SIZE + 1])
     if not results:

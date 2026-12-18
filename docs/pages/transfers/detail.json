@@ -204,6 +204,10 @@
           "description": "The sponsor’s test code appears above the frozen numeric measurement, qualitative text observation or laboratory result code. Measurements keep their original units. The CSV unit is blank for qualitative and coded results. Import results as text to preserve exact spacing, leading zeros in codes and trailing decimal zeros in measurements."
         },
         {
+          "label": "Reference range",
+          "description": "Shows only the limits and indicator included in the file specification. They come from the released revision, even after a range correction. The indicator codes are low, within, high and none (no recorded range). A dash means the selected fields are blank."
+        },
+        {
           "label": "Release / revision",
           "description": "The release identifier and revision number above the protocol version."
         },
@@ -271,6 +275,8 @@
     "transfers/tests/test_acknowledgements.py",
     "studies/locking.py",
     "studies/masking.py",
-    "transfers/tests/test_request_deliveries.py"
+    "transfers/tests/test_request_deliveries.py",
+    "results/models.py",
+    "transfers/tests/test_reference_ranges.py"
   ]
 }

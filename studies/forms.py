@@ -1,5 +1,7 @@
 """Staff scheduling forms. Protocol edits carry the revision of the entire draft."""
 
+from decimal import Decimal
+
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
@@ -11,9 +13,19 @@ from core.lab_profile_forms import GroupedForm
 from core.lookups import RemoteSelect
 
 from .lookups import eligible_staff, sites_for_setup
-from .models import Participant, Requirement, ResultFormat, Study, StudySite, Visit, VisitPlan
+from .models import (
+    Participant,
+    RangeSource,
+    Requirement,
+    ResultFormat,
+    Study,
+    StudySite,
+    Visit,
+    VisitPlan,
+)
 from .protocols import move_destinations
 from .scheduling import remaining_plans
+from .validators import DECIMAL
 
 DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
 
@@ -401,3 +413,38 @@ class VisitStatusForm(ReasonForm):
                 initial=Visit.Status.SCHEDULED,
                 widget=forms.HiddenInput,
             )
+
+
+class LimitField(forms.CharField):
+    widget = forms.NumberInput
+
+    def to_python(self, value):
+        text = super().to_python(value)
+        if not text:
+            return None
+        if not DECIMAL.fullmatch(text):
+            raise forms.ValidationError(
+                _("Enter a number with up to 12 digits before and 12 after the decimal point.")
+            )
+        return Decimal(text)
+
+
+class RangeForm(StyledForm, forms.Form):
+    expected_version = forms.IntegerField(min_value=0, widget=forms.HiddenInput)
+    effective_on = forms.DateField(
+        label=_("Effective from"),
+        widget=DATE,
+        help_text=_(
+            "First collection date covered. Use the receipt date if collection time is unknown."
+        ),
+    )
+    lower = LimitField(label=_("Lower limit"), required=False)
+    upper = LimitField(label=_("Upper limit"), required=False)
+    source = forms.ChoiceField(label=_("Source"), choices=[("", "—"), *RangeSource.choices])
+    reason = reason_field()
+
+    def __init__(self, *args, unit, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in ("lower", "upper"):
+            self.fields[name].widget.attrs["unit"] = unit
+        self.fields["reason"].widget.attrs["autocomplete"] = "off"
