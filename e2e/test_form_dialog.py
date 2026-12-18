@@ -402,6 +402,8 @@ def _research_dialog_paths():
     )
     staff_targets = {
         "study-create": [],
+        "study-range-record": [aurora.pk, accepted.requirement_id],
+        "study-range-correct": [aurora.pk, aurora.reference_ranges.get(replacement=None).pk],
         "study-site-add": [orbit.pk],
         "study-site-change": [orbit.study_sites.get().pk],
         "study-member-add": [orbit.pk],
