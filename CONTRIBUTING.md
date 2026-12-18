@@ -131,6 +131,10 @@ On Linux, add `--with-deps` to the browser installation command.
 
 On `develop`, GitHub runs security checks only. Review the diff, local results and
 [security checks](SECURITY.md#what-is-checked) for the current revision before merging.
+The project's public demonstration follows `develop` on both Render services (web and reset
+job) and deploys each commit once its GitHub checks pass, on `develop` the secret scan. This is
+set on the Render services; the checked-in Blueprints stay on `main` for laboratories. Keep
+both services on the same branch and trigger ([Public demonstration](docs/operations.md#public-demonstration)).
 
 Open a release PR from `develop` to `main`. Once the PR is ready, GitHub checks the
 merge result, including the PostgreSQL suite, browser journeys and a container smoke

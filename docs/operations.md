@@ -505,6 +505,14 @@ database connection and signing key. Set both demo passwords when configuring it
 schedule is 08:00 UTC daily. Change the schedule and the public reset notice together. The regular
 `render.yaml` deploy button creates no reset job.
 
-Deploy the same approved commit to the web service and the reset job. Deploy the web
-service first so it applies migrations. Confirm the database is ready before running the
-reset job. New seed data appears on the next successful reset.
+The project's public demonstration follows `develop` on both Render services. Each commit is
+deployed automatically once its GitHub checks pass (on `develop`, the secret scan). This is set
+on the Render services, not in the checked-in Blueprints, which stay on `main` with automatic
+deploys off for laboratories. The web service applies migrations before it serves the new
+commit, and the reset job refuses a schema from another commit, so keep both services on the
+same branch and deploy trigger. New seed data appears on the next successful reset; run the
+reset job once to see it sooner.
+
+With automatic deploys off, deploy the same approved commit to the web service and the reset
+job. Deploy the web service first so it applies migrations. Confirm the database is ready
+before running the reset job.
