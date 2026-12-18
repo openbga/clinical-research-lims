@@ -53,6 +53,7 @@ def test_record_dispatch_receipt_and_custody(client, receiver, visit):
         "received_at": "2020-02-01T10:00",
         "location": "Dock",
         "decision": "accepted",
+        "temperature": "unknown",
     }
     shown(client.post(receipt, {**data, "barcode": "ABC2"}), "does not match")
     assert client.post(receipt, data).url == detail

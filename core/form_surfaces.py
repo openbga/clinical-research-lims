@@ -35,6 +35,7 @@ FORM_SURFACES = {
     "visit-create": "lg",
     "visit-status": "lg",
     "specimen-dispatch": "lg",
+    "specimen-correct-arrival": "lg",
     "specimen-receive": "lg",
     "specimen-missing": "lg",
     "specimen-unexpected": "lg",

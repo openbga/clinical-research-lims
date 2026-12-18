@@ -8,6 +8,7 @@
       "steps": [
         "Compruebe los códigos de prueba y use [[Escanear o introducir código de barras]] para indicar el código impreso exacto.",
         "Compruebe la [[Hora de recepción]] e introduzca el [[Lugar de recepción]].",
+        "Revise [[Temperatura a la llegada]] y [[Estado de la muestra]].",
         "Elija [[Aceptar]] en [[Decisión sobre la idoneidad]] y seleccione [[Registrar recepción]]."
       ]
     },
@@ -72,6 +73,34 @@
         "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
         "El estudio debe seguir abierto para registrar una recepción.",
         "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra los valores no vacíos que el formulario puede mostrar. Si no hay ninguno, vuelve al registro. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    },
+    {
+      "title": "Estado a la llegada",
+      "items": [
+        {
+          "label": "Condición requerida",
+          "description": "Condición de transporte y almacenamiento del protocolo de la visita. Puede faltar en calendarios anteriores."
+        },
+        {
+          "label": "Temperatura a la llegada",
+          "description": "Elija Según lo requerido, Fuera de lo requerido o Se desconoce. Sin condición de protocolo solo se aplica Se desconoce."
+        },
+        {
+          "label": "Referencia del registrador de temperatura",
+          "description": "Referencia interna opcional de hasta 80 caracteres. Use solo códigos."
+        },
+        {
+          "label": "Estado de la muestra",
+          "description": "Seleccione todos los estados aplicables o deje el campo vacío. El centro ve los estados elegidos y el de la temperatura. Los archivos del promotor pueden incluir los códigos de estado."
+        },
+        {
+          "label": "Nota para Otro",
+          "description": "Obligatoria para Otro. En los demás casos déjela vacía. Use solo códigos, hasta 240 caracteres. Las notas y referencias del registrador se quedan en el laboratorio."
+        }
+      ],
+      "paragraphs": [
+        "Para retener un recipiente por no ser apto, indique al menos un estado o una temperatura fuera de lo requerido. Puede aceptar un recipiente con un estado registrado."
       ]
     }
   ]

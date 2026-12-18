@@ -141,6 +141,13 @@
           "description": "Send one reply for this question on behalf of the site. Questions about the same container may need separate replies. This action is available for open, unanswered questions while the study is unlocked. Reload the visit if someone else already responded or the laboratory closed it."
         }
       ]
+    },
+    {
+      "title": "Condition on arrival",
+      "paragraphs": [
+        "The latest temperature state and recorded conditions also appear with the site question. A receipt can predate these records. The original manifest stays unchanged.",
+        "If the laboratory corrects an arrival while you are replying, reopen the question and check the new details before sending."
+      ]
     }
   ],
   "sources": [
@@ -160,6 +167,7 @@
     "studies/scheduling.py",
     "studies/locking.py",
     "specimens/templatetags/specimen_ui.py",
-    "e2e/test_grouped_dispatch.py"
+    "e2e/test_grouped_dispatch.py",
+    "specimens/tests/test_arrivals.py"
   ]
 }

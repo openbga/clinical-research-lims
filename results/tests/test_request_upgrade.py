@@ -279,8 +279,13 @@ def test_reverse_stops_before_changing_guards_or_history(restore_schema, team, u
         )
     requests = list(Request.objects.order_by("pk").values())
     decisions = list(RequestDisposition.objects.values())
+    # Check each independent rollback guard. Either app can be migrated first.
+    with pytest.raises(DatabaseError, match="recorded storage conditions"):
+        migrate(("studies", "0009_reference_range"))
+    line.requirement.refresh_from_db()
+    assert line.requirement.storage_condition == "ambient"
     with pytest.raises(DatabaseError, match="request-aware release"):
-        migrate(*LEGACY)
+        migrate(FILLED)
     assert SWITCHED in MigrationExecutor(connection).loader.applied_migrations
     assert_constraint(paired=True)
     assert list(Request.objects.order_by("pk").values()) == requests

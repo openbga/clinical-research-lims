@@ -4,9 +4,19 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-17)
+## December 2026 (2026-12-14 to 2026-12-18)
 
 ### High impact
+
+- **Added:** Record specimen condition on arrival (2026-12-18, Specimens)
+
+  Check arrivals against the protocol, share conditions with the site and optionally include condition codes in sponsor files.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before use. Earlier protocols and receipts keep unspecified conditions. Set the required condition before publishing a draft.
+
+  </details>
 
 - **Added:** Reference ranges for numeric results (2026-12-17, Results)
 

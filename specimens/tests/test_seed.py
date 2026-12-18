@@ -24,6 +24,10 @@ def test_fresh_seed_includes_scoped_records_and_rerun_is_idempotent(monkeypatch)
     assert portal_discrepancies(hospital).get().kind == "not_sent"
     assert portal_discrepancies(site).filter(answered_at__isnull=False).count() == 1
     assert not portal_specimens(site).filter(parent__isnull=False).exists()
+    held = portal_specimens(site).get(barcode="AUR-006-B")
+    assert held.requirement.storage_condition == "frozen" and held.status == "held"
+    assert "Outside the requirement" in held.discrepancies.get().display_question
+    assert eligible_specimens().get(barcode="AUR-001-A").arrival.conditions == ["haemolysed"]
     count = Specimen.objects.count()
     call_command("seed_demo", verbosity=0)
     assert Specimen.objects.count() == count

@@ -1,12 +1,12 @@
 """Specimen selection by audience. A portal sees only visit-level, site-facing facts."""
 
-from django.db.models import Exists, OuterRef
+from django.db.models import Exists, OuterRef, Prefetch
 
 from accounts.models import User
 from accounts.roles import has_role
 from studies.permissions import portal_visits, staff_studies
 
-from .models import Discrepancy, Specimen
+from .models import Arrival, Discrepancy, Specimen
 from .permissions import READ_ROLES, RECEIVE_ROLES
 
 
@@ -47,6 +47,15 @@ def with_owner_status(issues):
 
 def staff_discrepancies(user):
     return Discrepancy.objects.filter(specimen__in=staff_specimens(user))
+
+
+def current_arrival(path="arrivals"):
+    """Load the latest site-facing facts only, even on visits with many corrections."""
+    return Prefetch(
+        path,
+        queryset=Arrival.objects.only("specimen_id", "temperature", "conditions")[:1],
+        to_attr="current_arrivals",
+    )
 
 
 def portal_specimens(user):

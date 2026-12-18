@@ -4,7 +4,9 @@ from dataclasses import dataclass
 from datetime import UTC
 
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Exists, OuterRef, Q, Subquery
+from django.db.models import Exists, F, Func, OuterRef, Q, Subquery, TextField, Value
+from django.db.models.fields.json import KT
+from django.db.models.functions import Coalesce
 from django.utils.crypto import salted_hmac
 from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_variables
@@ -12,6 +14,7 @@ from django.views.decorators.debug import sensitive_variables
 from core.concurrency import one_reading
 from results.models import RangeIndicator, Result
 from results.selectors import released_results
+from specimens.models import Arrival
 from studies.locking import with_lock_state
 from studies.masking import masking_state
 from studies.models import Requirement
@@ -101,6 +104,30 @@ def batches_for(study):
     return Transfer.objects.with_state().filter(specification__study=study)
 
 
+def _condition_codes(specimen_id):
+    """One CSV cell per container. Read just the latest codes, never the receipt notes."""
+    latest = Arrival.objects.filter(specimen_id=OuterRef(specimen_id)).order_by("-pk")
+    codes = Func(
+        Subquery(latest.values("conditions")[:1]),
+        Value(","),
+        function="ARRAY_TO_STRING",
+        output_field=TextField(),
+    )
+    return Coalesce(codes, Value(""), output_field=TextField())
+
+
+def _with_condition_changes(rows):
+    # Compare only the codes the file disclosed. An omitted column, a logger change
+    # or a correction to another receipt field cannot invalidate a preparation.
+    return rows.alias(frozen_condition=KT("cells__specimen_condition")).annotate(
+        condition_changed=Q(
+            cells__has_key="specimen_condition",
+            result__specimen__visit__participant__study_id=F("transfer__specification__study_id"),
+        )
+        & ~Q(frozen_condition=_condition_codes("result__specimen_id"))
+    )
+
+
 def _changed_rows(user):
     """A pending amendment suspends a release. Only a later handoff clears its flag.
 
@@ -114,7 +141,9 @@ def _changed_rows(user):
         result__test_code=OuterRef("result__test_code"),
         transfer_id__gt=OuterRef("transfer_id"),
     )
-    return sent.exclude(Exists(later)).exclude(result__in=released_results(user))
+    return _with_condition_changes(sent.exclude(Exists(later))).filter(
+        ~Q(result__in=released_results(user)) | Q(condition_changed=True)
+    )
 
 
 def delivery_history(user, study):
@@ -219,6 +248,8 @@ def _row(spec, sites, result, previous, ordinal):
         range_indicator=result.range_indicator
         or (RangeIndicator.NONE if result.number is not None else ""),
     )
+    if "specimen_condition" in dict(spec.columns):
+        cells["specimen_condition"] = result.specimen_condition
     return TransferRow(
         result=result,
         ordinal=ordinal,
@@ -263,7 +294,10 @@ def preview(user, study):
     # the exact column list saved with their original specification.
     if [key for key, _ in spec.columns] != column_keys(dict(spec.columns)):
         raise ValidationError(_("Revise the specification to confirm the updated file columns."))
-    results = list(_next_results(user, study)[: BATCH_SIZE + 1])
+    pending = _next_results(user, study)
+    if "specimen_condition" in dict(spec.columns):
+        pending = pending.annotate(specimen_condition=_condition_codes("specimen_id"))
+    results = list(pending[: BATCH_SIZE + 1])
     if not results:
         return None
     sites = dict(study.study_sites.values_list("site_id", "code"))
@@ -288,9 +322,13 @@ def frozen_rows(user, batch):
     """A previously loaded batch cannot authorize its frozen values after revocation."""
     current = released_results(user).filter(pk=OuterRef("result_id"))
     rows = batch.rows.filter(transfer__in=transfer_files(user))
-    return rows.annotate(release_changed=~Exists(current))
+    return _with_condition_changes(rows).annotate(release_changed=~Exists(current))
 
 
 def stale(user, batch):
-    """Do not send a frozen preparation after any included release is superseded."""
-    return frozen_rows(user, batch).filter(release_changed=True).exists()
+    """Do not send a preparation if its releases or included specimen conditions changed."""
+    return (
+        frozen_rows(user, batch)
+        .filter(Q(release_changed=True) | Q(condition_changed=True))
+        .exists()
+    )

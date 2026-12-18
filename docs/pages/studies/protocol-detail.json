@@ -19,7 +19,7 @@
     {
       "title": "Find gaps in the schedule",
       "steps": [
-        "Follow the link in [[Incomplete schedule]] to the first visit without a requirement.",
+        "Follow the link in [[Incomplete schedule]] to a visit missing a requirement or condition.",
         "For several visits, use [[Expand all]] to compare the expected containers and tests."
       ]
     },
@@ -42,7 +42,7 @@
   ],
   "good_to_know": [
     "Assigned study managers and laboratory supervisors can edit an open draft. Administrators can edit drafts in any open study.",
-    "The [[Incomplete schedule]] notice remains until you have at least one planned visit and each visit has at least one specimen requirement.",
+    "To clear [[Incomplete schedule]], add at least one visit, a container for every visit and a transport and storage condition for every container.",
     "Visits already scheduled keep their published test assignments to containers and their result formats.",
     "Protection follows the local test code, even if capitalization changes. After publication, review genuinely new codes for separate protection.",
     "The first test identifies the container. Tests on the same container share one barcode."
@@ -69,11 +69,15 @@
         },
         {
           "label": "Incomplete schedule",
-          "description": "An empty schedule needs a visit. Otherwise the notice counts visits without requirements and links to the first one. Needs requirement stays visible when a visit is collapsed."
+          "description": "An empty schedule needs a visit. Otherwise the notice counts visits without requirements and links to the first one. Needs requirement stays visible when a visit is collapsed. Once every visit has a container, the notice links to the first visit missing a required condition."
         },
         {
           "label": "Test code, Container and Specimen type",
           "description": "Each row is one test. Container shows the first test’s code on every row that shares it. The visit heading counts each physical container once. No requirements means the visit has no expected containers."
+        },
+        {
+          "label": "Required condition",
+          "description": "The protocol sets one transport and storage condition for all tests on the container. Not specified means the original schedule did not record one. An amendment leaves existing visits unchanged. If the condition is missing, edit the first test before adding or moving a test or editing an additional test."
         },
         {
           "label": "Result format",
@@ -118,7 +122,7 @@
         },
         {
           "label": "Add test, Move test and Remove",
-          "description": "Add test is on the first test’s menu and inherits its specimen type. A test can move only to another container of the same type in this planned visit, or to its own container if grouped. Move or remove additional tests before moving or removing the first test. A test already on its own cannot move without another eligible destination."
+          "description": "Add test is on the first test’s menu and inherits its specimen type. A test can move only to another container with the same specimen type and required condition in this planned visit, or to its own container if grouped. Move or remove additional tests before moving or removing the first test. A test already on its own cannot move without another eligible destination."
         }
       ]
     },
@@ -152,6 +156,7 @@
     "static/js/study-navigation.js",
     "studies/tests/test_views.py",
     "studies/templates/studies/schedule.html",
-    "e2e/test_studies_journey.py"
+    "e2e/test_studies_journey.py",
+    "studies/tests/test_storage_conditions.py"
   ]
 }

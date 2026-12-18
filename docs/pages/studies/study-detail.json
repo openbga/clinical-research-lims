@@ -114,6 +114,10 @@
           "description": "Each row shows a test code, container, specimen type and result format. Tests with the same container code share a barcode and count as one container. Needs requirement marks a visit that prevents publication."
         },
         {
+          "label": "Required condition",
+          "description": "The protocol sets one transport and storage condition for all tests on the container. Not specified means the original schedule did not record one. An amendment leaves existing visits unchanged. If the condition is missing, edit the first test before adding or moving a test or editing an additional test."
+        },
+        {
           "label": "Add visit and Edit visit",
           "description": "In the first draft of an open study, managers, supervisors and administrators can add a visit or expand one to change its timing. Saving takes you to that visit on the protocol page. Use Review draft to work on an amendment."
         },
@@ -123,7 +127,7 @@
         },
         {
           "label": "Actions",
-          "description": "On the first test, choose Add test to share its container. Move test offers other containers of the same type in this visit. Move or remove additional tests before moving or removing the first. Each action requires a reason."
+          "description": "On the first test, choose Add test to share its container. Move test offers other containers with the same specimen type and required condition in this visit. Move or remove additional tests before moving or removing the first. Each action requires a reason."
         },
         {
           "label": "Access history",
@@ -186,6 +190,7 @@
     "studies/actions.py",
     "e2e/test_studies_journey.py",
     "studies/tests/test_protocol_grouping_views.py",
-    "studies/ranges.py"
+    "studies/ranges.py",
+    "studies/tests/test_storage_conditions.py"
   ]
 }

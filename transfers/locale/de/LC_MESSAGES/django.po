@@ -326,10 +326,10 @@ msgid "The transfer changed. Check the latest rows before preparing a file."
 msgstr "Der Transfer hat sich geändert. Prüfen Sie die aktuellen Zeilen, bevor Sie eine Datei vorbereiten."
 
 msgid ""
-"A release has changed. Void this preparation only if it is still unsent. If "
+"A release or specimen condition has changed. Void this preparation only if it is still unsent. If "
 "delivery already took place, a supervisor can record it with the delivery "
 "reference."
-msgstr "Eine Freigabe hat sich geändert. Annullieren Sie die Vorbereitung nur, wenn die Datei noch nicht gesendet wurde. Ist sie bereits zugestellt, kann die Laboraufsicht die Lieferung mit der Lieferreferenz dokumentieren."
+msgstr "Eine Freigabe oder ein Probenzustand hat sich geändert. Annullieren Sie die Vorbereitung nur, wenn die Datei noch nicht gesendet wurde. Ist sie bereits zugestellt, kann die Laboraufsicht die Lieferung mit der Lieferreferenz dokumentieren."
 
 msgid ""
 "Record the handoff or void the prepared transfer before revising the "
@@ -579,10 +579,8 @@ msgstr "Zu prüfende Vergleiche anzeigen"
 msgid "Historical results"
 msgstr "Historische Ergebnisse"
 
-msgid ""
-"One or more rows in this archive differ from the current release or have no "
-"eligible release."
-msgstr "Mindestens eine Zeile in diesem Archiv weicht von der aktuellen Freigabe ab oder hat keine übermittlungsfähige Freigabe."
+msgid "A release or specimen condition in this archive has changed."
+msgstr "Eine Freigabe oder ein Probenzustand in diesem Archiv hat sich geändert."
 
 #, python-format
 msgid ""
@@ -845,9 +843,9 @@ msgstr "Gelieferte Dateien bleiben in den jeweiligen Transferdatensätzen zum He
 
 #, python-format
 msgid ""
-"Do not send <a href=\"%(prepared_url)s\">%(prepared)s</a>. A release has "
+"Do not send <a href=\"%(prepared_url)s\">%(prepared)s</a>. A release or specimen condition has "
 "changed. Void an unsent file or ask a supervisor to record a prior delivery."
-msgstr "Senden Sie <a href=\"%(prepared_url)s\">%(prepared)s</a> nicht. Eine Freigabe hat sich geändert. Annullieren Sie die ungesendete Datei oder bitten Sie die Laboraufsicht, eine frühere Lieferung zu dokumentieren."
+msgstr "Senden Sie <a href=\"%(prepared_url)s\">%(prepared)s</a> nicht. Eine Freigabe oder ein Probenzustand hat sich geändert. Annullieren Sie die ungesendete Datei oder bitten Sie die Laboraufsicht, eine frühere Lieferung zu dokumentieren."
 
 #, python-format
 msgid ""
@@ -1042,18 +1040,11 @@ msgstr "Bitten Sie die Studienleitung, Ihren Zugriff auf die geschützten Ergebn
 
 #: transfers/templates/transfers/study.html:35
 #, python-format
-msgid ""
-"For at least one requested test, the last delivered revision differs from the current "
-"release or no release is eligible. Check <a href=\"%(changed_url)s\">%(transfer)s</a> and "
-"follow up with the sponsor. A correction appears in the preview only after release."
-msgstr ""
-"Bei mindestens einem angeforderten Test weicht die zuletzt zugestellte Revision von der "
-"aktuellen Freigabe ab oder es gibt keine geeignete Freigabe. Prüfen Sie <a "
-"href=\"%(changed_url)s\">%(transfer)s</a> und klären Sie den Vorgang mit dem Sponsor. Eine "
-"Korrektur erscheint erst nach der Freigabe in der Vorschau."
+msgid "A release or specimen condition has changed since the last delivery. Check <a href=\"%(changed_url)s\">%(transfer)s</a> and follow up with the sponsor. A result correction appears in the preview only after release."
+msgstr "Seit der letzten Lieferung hat sich eine Freigabe oder ein Probenzustand geändert. Prüfen Sie <a href=\"%(changed_url)s\">%(transfer)s</a> und wenden Sie sich an den Sponsor. Eine Ergebniskorrektur erscheint erst nach Freigabe in der Vorschau."
 
-msgid "Optional range headings"
-msgstr "Optionale Überschriften für den Referenzbereich"
+msgid "Optional column headings"
+msgstr "Optionale Spaltenüberschriften"
 
 msgid "Range lower limit"
 msgstr "Untergrenze des Referenzbereichs"
@@ -1074,3 +1065,9 @@ msgstr "Untergrenze %(value)s"
 #, python-format
 msgid "Upper limit %(value)s"
 msgstr "Obergrenze %(value)s"
+
+msgid "Specimen condition"
+msgstr "Probenzustand"
+
+msgid "Condition changed"
+msgstr "Probenzustand geändert"

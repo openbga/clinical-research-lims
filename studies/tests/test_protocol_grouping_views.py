@@ -33,7 +33,9 @@ def test_history_distinguishes_repeated_tests_after_plan_rename_and_removal(
     ]
     for revision, plan in [(1, morning), (3, evening)]:
         first, second = [
-            plan.requirements.create(test_code=code, specimen_type="Matrix A", unit="AU")
+            plan.requirements.create(
+                test_code=code, storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+            )
             for code in ("MX1", "MX2")
         ]
         added = protocols.save_requirement(
@@ -68,7 +70,7 @@ def test_history_distinguishes_repeated_tests_after_plan_rename_and_removal(
         history = _audit_rows(draft)
     client.force_login(manager)
     html = client.get(url("protocol-detail", draft)).content.decode()
-    test = "MX3 · Matrix A · Numeric · AU"
+    test = "MX3 · Matrix A · Ambient · Numeric · AU"
     for plan in [morning, evening]:
         added = f"{plan} · {test} · Container MX1"
         moved = f"{added} → {test} · Container MX2"
@@ -163,9 +165,14 @@ def test_only_explicit_scoped_destinations_and_fresh_revisions_can_move_tests(gr
     old, plan = grouped
     first, other = plan.requirements.filter(container=None)
     test, sibling = first.additional_tests.all()
-    different = plan.requirements.create(test_code="DIFFERENT", specimen_type="Matrix B", unit="AU")
+    different = plan.requirements.create(
+        test_code="DIFFERENT", storage_condition="ambient", specimen_type="Matrix B", unit="AU"
+    )
     foreign = plan.protocol.plans.create(name="Other", day=2).requirements.create(
-        test_code="NOT-HERE", specimen_type=first.specimen_type, unit="AU"
+        test_code="NOT-HERE",
+        storage_condition="ambient",
+        specimen_type=first.specimen_type,
+        unit="AU",
     )
     path = url("requirement-move", test)
     response = client.get(path)
@@ -331,7 +338,13 @@ def test_many_groups_and_paged_visit_counts_have_bounded_queries(
     old, plan = grouped
     # Repeated specimen type is intentional. Each first test represents a different container.
     roots = Requirement.objects.bulk_create(
-        Requirement(plan=plan, test_code=f"Z{i:02}", specimen_type="Matrix A", unit="Q")
+        Requirement(
+            plan=plan,
+            test_code=f"Z{i:02}",
+            storage_condition="ambient",
+            specimen_type="Matrix A",
+            unit="Q",
+        )
         for i in range(30)
     )
     Requirement.objects.bulk_create(
@@ -339,6 +352,7 @@ def test_many_groups_and_paged_visit_counts_have_bounded_queries(
             plan=plan,
             container=root,
             test_code=f"{root.test_code}A",
+            storage_condition="ambient",
             specimen_type=root.specimen_type,
             result_format="qualitative",
         )

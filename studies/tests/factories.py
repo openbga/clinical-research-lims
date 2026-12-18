@@ -45,8 +45,20 @@ def make_visit(*staff_users, site=None, study=None, code="TRIAL-01", scheduled_o
         plan = VisitPlan.objects.create(
             protocol=protocol, day=1, name="Baseline", timepoint="Morning"
         )
-        Requirement.objects.create(plan=plan, specimen_type="Matrix A", test_code="MX1", unit="AU")
-        Requirement.objects.create(plan=plan, specimen_type="Matrix B", test_code="MX2", unit="AU")
+        Requirement.objects.create(
+            plan=plan,
+            storage_condition="ambient",
+            specimen_type="Matrix A",
+            test_code="MX1",
+            unit="AU",
+        )
+        Requirement.objects.create(
+            plan=plan,
+            storage_condition="ambient",
+            specimen_type="Matrix B",
+            test_code="MX2",
+            unit="AU",
+        )
         protocol.published_at = timezone.now()
         protocol.published_by = publisher
         protocol.save()

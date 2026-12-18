@@ -152,7 +152,7 @@ def test_one_timing_decision_governs_every_test(visit, receiver, site_user, clie
     shown(client.get(route("specimen-receive", item)), CODES, "Timing hold")
     receipt = arrival(item)
     if outcome == "held":
-        receipt.update(decision="held", reason="Receipt hold")
+        receipt.update(decision="held", conditions=["clotted"], reason="Receipt hold")
     item = services.receive(actor=receiver, **receipt)
     assert item.status == ("held" if outcome == "held" else "timing")
     assert not eligible_specimens().exists()

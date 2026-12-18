@@ -104,6 +104,7 @@ STAFF_NAV = (
             "reconcile-visit",
             "specimen-detail",
             "specimen-dispatch",
+            "specimen-correct-arrival",
             "specimen-receive",
             "specimen-missing",
             "specimen-unexpected",

@@ -7,7 +7,7 @@
       "title": "Añadir un recipiente previsto",
       "steps": [
         "Compruebe el estudio, la versión y la visita indicados en el formulario.",
-        "Introduzca el [[Tipo de muestra]] y el [[Código de prueba]]. Elija el [[Formato del resultado]].",
+        "Introduzca el [[Tipo de muestra]] y el [[Código de prueba]]. Elija la [[Condición requerida]] y el [[Formato del resultado]].",
         "Para Numérico, indique la [[Unidad]]. Para Codificado, introduzca los [[Códigos permitidos]] en orden, uno por línea. Para Cualitativo, deje ambos campos vacíos.",
         "Seleccione [[Añadir requisito]] y revise la nueva fila en el protocolo."
       ]
@@ -33,6 +33,10 @@
         {
           "label": "Tipo de muestra",
           "description": "Obligatorio, hasta 80 caracteres. Una prueba adicional hereda el tipo de muestra de la primera y lo muestra en solo lectura. Si cambia el tipo en la primera prueba, se actualizan todas las del recipiente."
+        },
+        {
+          "label": "Condición requerida",
+          "description": "Elija Temperatura ambiente, Refrigerado, Congelado o Ultracongelado para el transporte y almacenamiento. Cambie la condición en la primera prueba para actualizar todas las pruebas del recipiente. Si falta la condición, edite la primera prueba antes de añadir o mover una prueba o de editar una prueba adicional."
         },
         {
           "label": "Código de prueba",

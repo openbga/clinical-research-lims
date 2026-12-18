@@ -16,7 +16,7 @@
       "title": "Revisar una especificación",
       "steps": [
         "Parta de la especificación guardada. Compruebe las pruebas y las columnas nuevas antes de cambiar otros encabezados.",
-        "En [[Encabezados opcionales del intervalo]], escriba un encabezado por cada columna del intervalo que necesite el patrocinador. Borre un encabezado para omitir la columna.",
+        "En [[Encabezados de columnas opcionales]], nombre las columnas de intervalo o estado de la muestra que pida el patrocinador. Borre el encabezado para omitir la columna.",
         "Explique el cambio en [[Motivo de esta versión]] y seleccione [[Guardar especificación]].",
         "Compruebe la siguiente vista previa en la página del estudio. Las transferencias existentes conservan su formato original."
       ]
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "title": "Encabezados opcionales del intervalo",
+      "title": "Encabezados de columnas opcionales",
       "paragraphs": [
         "El CSV añade cada columna que nombre aquí. Siga las mismas reglas que para los demás encabezados. Deje el encabezado en blanco para omitir la columna. Las transferencias anteriores conservan sus columnas.",
         "Los límites y el indicador corresponden a la revisión liberada, incluso después de corregir el intervalo. Los tres campos quedan en blanco para los resultados cualitativos y codificados."
@@ -150,6 +150,10 @@
         {
           "label": "Indicador del intervalo",
           "description": "En los resultados numéricos, low significa por debajo del límite inferior, high por encima del superior y within dentro del intervalo, incluidos los límites. El código none indica que no se registró un intervalo."
+        },
+        {
+          "label": "Estado de la muestra",
+          "description": "Códigos del estado a la llegada vigentes al preparar el archivo, separados por comas en una celda. En blanco si no hay códigos registrados. Se excluyen la temperatura, la referencia del registrador y las notas."
         }
       ]
     },

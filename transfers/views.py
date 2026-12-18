@@ -291,7 +291,9 @@ def detail(request, pk):
         actor = reading_account(request)
         batch = _transfer(actor, pk)
         rows = list(frozen_rows(actor, batch).select_related("result", "previous"))
-        superseded = batch.state != State.VOID and any(row.release_changed for row in rows)
+        superseded = batch.state != State.VOID and any(
+            row.release_changed or row.condition_changed for row in rows
+        )
         blocked = batch.state == State.PREPARED and superseded
         locked = is_locked(batch.specification.study_id)
         downloadable = batch.delivered or (

@@ -29,7 +29,7 @@ from studies.permissions import staff_studies
 from . import forms, services
 from .models import ASSIGNMENT_REASONS, Discrepancy, Specimen
 from .permissions import READ_ROLES, RECEIVE_ROLES, can_receive
-from .selectors import staff_discrepancies, staff_specimens, with_owner_status
+from .selectors import current_arrival, staff_discrepancies, staff_specimens, with_owner_status
 
 VISIT_RELATED = ("participant__study", "participant__site", "plan__protocol", "shipment")
 SPECIMEN_RELATED = ("requirement", "parent", *("visit__" + field for field in VISIT_RELATED))
@@ -52,6 +52,8 @@ QUERY_FIELDS = {
 }
 
 HISTORY_TITLES = {
+    "specimen.arrival_recorded": gettext_lazy("Condition on arrival"),
+    "specimen.arrival_corrected": gettext_lazy("Arrival condition corrected"),
     "specimen.registered": gettext_lazy("Specimen registered"),
     "specimen.missing": gettext_lazy("Specimen missing"),
     "specimen.received": gettext_lazy("Specimen received"),
@@ -156,6 +158,7 @@ def reconcile(request, pk):
     lines = list(
         visit.specimens.filter(parent__isnull=True)
         .select_related("requirement")
+        .prefetch_related(current_arrival())
         .order_by("requirement_id", "pk")
     )
     planned = {line.requirement_id: line for line in lines if line.requirement_id}
@@ -194,6 +197,7 @@ def reconcile(request, pk):
 
 def _history(specimen, issues):
     """Distinguish concurrent questions on one specimen without repeating their free text."""
+    arrivals = {row.pk: row for row in specimen.arrivals.all()}
     kinds = {str(row.pk): row.get_kind_display() for row in issues}
     events = list(
         AuditEvent.objects.filter(
@@ -222,6 +226,15 @@ def _history(specimen, issues):
                 event.detail += " · " + _("Assigned to %(owner)s") % {"owner": staff_label(owner)}
             if decision := statuses.get(event.after.get("timing_decision")):
                 event.detail += " · " + _("Timing decision · %(decision)s") % {"decision": decision}
+        elif entry := arrivals.get(event.after.get("arrival")):
+            event.detail = entry.summary
+            if entry.logger_reference:
+                event.detail += (
+                    " · " + _("Temperature logger reference") + " · " + entry.logger_reference
+                )
+            if entry.note:
+                event.detail += " · " + _("Note for Other") + " · " + entry.note
+            event.display_reason = entry.reason
         elif status := statuses.get(event.after.get("status")):
             prior = statuses.get(event.before.get("status"))
             event.detail = (
@@ -238,7 +251,9 @@ def _history(specimen, issues):
 def detail(request, pk):
     actor = reading_account(request)
     require_role(actor, *READ_ROLES)
-    specimen = get_object_or_404(staff_specimens(actor).select_related(*SPECIMEN_RELATED), pk=pk)
+    specimen = get_object_or_404(
+        staff_specimens(actor).select_related(*SPECIMEN_RELATED).prefetch_related("arrivals"), pk=pk
+    )
     locked = is_locked(specimen.visit.participant.study_id)
     access.note(request, AccessKind.RECORD, target=specimen)
     access.note(request, AccessKind.HISTORY, target=specimen)
@@ -301,6 +316,11 @@ ACTIONS = {
         forms.UnexpectedForm,
         services.record_unexpected,
     ),
+    "specimen-correct-arrival": (
+        gettext_lazy("Correct arrival condition"),
+        forms.CorrectionForm,
+        services.correct_arrival,
+    ),
     "specimen-receive": (gettext_lazy("Record receipt"), forms.ReceiptForm, services.receive),
     "specimen-missing": (gettext_lazy("Mark missing"), forms.MissingForm, services.mark_missing),
     "specimen-aliquot": (
@@ -336,6 +356,8 @@ def _available(name, visit, specimen, issue):
         return hasattr(visit, "shipment")
     if issue:
         return not issue.resolved_at
+    if name == "specimen-correct-arrival":
+        return bool(specimen.arrival)
     if name == "specimen-missing":
         return specimen.status == Specimen.Status.DECLARED
     if name == "specimen-aliquot":
@@ -386,12 +408,23 @@ def action(request, pk):
                 specimen = get_object_or_404(
                     staff_specimens(actor)
                     .select_related(*SPECIMEN_RELATED)
-                    .prefetch_related("requirement__additional_tests"),
+                    .prefetch_related("requirement__additional_tests", "arrivals"),
                     pk=pk,
                 )
                 target = {"specimen_id": pk}
             visit = specimen.visit
             kwargs = {"initial": {"expected_revision": (issue or specimen).revision}}
+            if name in ("specimen-receive", "specimen-correct-arrival"):
+                kwargs["required_condition"] = getattr(
+                    specimen.requirement, "storage_condition", ""
+                )
+                if name == "specimen-correct-arrival" and (entry := specimen.arrival):
+                    kwargs["initial"].update(
+                        temperature=entry.temperature,
+                        conditions=entry.conditions,
+                        logger_reference=entry.logger_reference,
+                        note=entry.note,
+                    )
             if name == "discrepancy-assign":
                 kwargs["study"] = visit.participant.study
             elif name == "discrepancy-resolve":

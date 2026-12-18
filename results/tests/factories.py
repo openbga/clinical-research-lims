@@ -32,9 +32,12 @@ def make_grouped_visit(*staff_users, site=None, code="GROUP-01"):
     study = Study.objects.create(code=code, title="Example group", sponsor="Example sponsor")
     protocol = Protocol.objects.create(study=study, number=1, label="Version 1")
     plan = VisitPlan.objects.create(protocol=protocol, name="Baseline", day=1)
-    first = plan.requirements.create(specimen_type="Matrix A", test_code="MX1", unit="AU")
+    first = plan.requirements.create(
+        storage_condition="ambient", specimen_type="Matrix A", test_code="MX1", unit="AU"
+    )
     first.additional_tests.create(
         plan=plan,
+        storage_condition="ambient",
         specimen_type=first.specimen_type,
         test_code="MX2",
         result_format=ResultFormat.CODED,
@@ -42,11 +45,14 @@ def make_grouped_visit(*staff_users, site=None, code="GROUP-01"):
     )
     first.additional_tests.create(
         plan=plan,
+        storage_condition="ambient",
         specimen_type=first.specimen_type,
         test_code="MX3",
         result_format=ResultFormat.QUALITATIVE,
     )
-    plan.requirements.create(specimen_type=first.specimen_type, test_code="MX4", unit="AU")
+    plan.requirements.create(
+        storage_condition="ambient", specimen_type=first.specimen_type, test_code="MX4", unit="AU"
+    )
     protocol.published_at = timezone.now()
     protocol.published_by = (
         staff_users[0] if staff_users else worker("study_manager", f"publisher{study.pk}")

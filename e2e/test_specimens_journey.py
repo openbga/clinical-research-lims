@@ -51,6 +51,8 @@ def test_review_a_timing_hold_and_trace_a_child(page, view):
     expect(dialog).to_contain_text("Timing hold")
     field(dialog, "Scan or enter barcode").fill("M-B")
     field(dialog, "Receipt location").fill("Dock")
+    pick(field(dialog, "Temperature on arrival"), "as_required")
+    pick(field(dialog, "Specimen condition"), "haemolysed")
     pick(field(dialog, "Suitability decision"), "accepted")
     save = dialog.get_by_role("button", name="Record receipt")
     save.click()
@@ -61,6 +63,18 @@ def test_review_a_timing_hold_and_trace_a_child(page, view):
     expect(dialog).to_be_hidden()
     expect(page.get_by_text("Timing hold", exact=True)).to_be_visible()
     expect(page.get_by_role("link", name="Record aliquot")).to_have_count(0)
+
+    expect(page.get_by_text("As required · Haemolysed", exact=True).first).to_be_visible()
+    page.get_by_role("link", name="Correct arrival condition").press("Enter")
+    help_for(page, dialog, "correct-arrival")
+    pick(field(dialog, "Temperature on arrival"), "outside")
+    field(dialog, "Reason for correction").fill("LOG-02")
+    dialog.get_by_role("button", name="Correct arrival condition").press("Enter")
+    expect(dialog).to_be_hidden()
+    expect(
+        page.get_by_text("Outside the requirement · Haemolysed", exact=True).first
+    ).to_be_visible()
+    expect(page.get_by_text("LOG-02", exact=True)).to_be_visible()
 
     page.goto(reverse("discrepancy-list", query={"state": "open", "kind": "window"}))
     help_for(page, toolbar, "discrepancies")
@@ -111,6 +125,7 @@ def test_review_a_timing_hold_and_trace_a_child(page, view):
     field(dialog, "Scan or enter barcode").fill("B" * 80)
     field(dialog, "Receipt location").fill("Dock")
     field(dialog, "Reason for hold or late receipt").fill("Arrived separately.")
+    pick(field(dialog, "Temperature on arrival"), "unknown")
     pick(field(dialog, "Suitability decision"), "accepted")
     dialog.get_by_role("button", name="Record receipt").click()
     expect(dialog).to_be_hidden()

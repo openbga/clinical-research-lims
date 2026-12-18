@@ -326,10 +326,10 @@ msgid "The transfer changed. Check the latest rows before preparing a file."
 msgstr "La transferencia cambió. Compruebe las filas actualizadas antes de preparar un archivo."
 
 msgid ""
-"A release has changed. Void this preparation only if it is still unsent. If "
+"A release or specimen condition has changed. Void this preparation only if it is still unsent. If "
 "delivery already took place, a supervisor can record it with the delivery "
 "reference."
-msgstr "Una liberación cambió. Anule esta preparación solo si el archivo aún no se ha enviado. Si ya se entregó, un supervisor puede registrar la entrega con su referencia."
+msgstr "Cambió una liberación o el estado de una muestra. Anule esta preparación solo si el archivo aún no se ha enviado. Si ya se entregó, un supervisor puede registrar la entrega con su referencia."
 
 msgid ""
 "Record the handoff or void the prepared transfer before revising the "
@@ -579,10 +579,8 @@ msgstr "Mostrar comparaciones por revisar"
 msgid "Historical results"
 msgstr "Resultados históricos"
 
-msgid ""
-"One or more rows in this archive differ from the current release or have no "
-"eligible release."
-msgstr "Una o más filas de este archivo difieren de la liberación vigente o no tienen una liberación apta."
+msgid "A release or specimen condition in this archive has changed."
+msgstr "Cambió una liberación o el estado de una muestra de este archivo."
 
 #, python-format
 msgid ""
@@ -845,9 +843,9 @@ msgstr "Los archivos entregados se pueden seguir descargando desde sus registros
 
 #, python-format
 msgid ""
-"Do not send <a href=\"%(prepared_url)s\">%(prepared)s</a>. A release has "
+"Do not send <a href=\"%(prepared_url)s\">%(prepared)s</a>. A release or specimen condition has "
 "changed. Void an unsent file or ask a supervisor to record a prior delivery."
-msgstr "No envíe <a href=\"%(prepared_url)s\">%(prepared)s</a>. Una liberación cambió. Anule el archivo si no se envió o pida a un supervisor que registre la entrega anterior."
+msgstr "No envíe <a href=\"%(prepared_url)s\">%(prepared)s</a>. Cambió una liberación o el estado de una muestra. Anule el archivo si no se envió o pida a un supervisor que registre la entrega anterior."
 
 #, python-format
 msgid ""
@@ -1042,18 +1040,11 @@ msgstr "Pida a un responsable del estudio que compruebe su acceso a los resultad
 
 #: transfers/templates/transfers/study.html:35
 #, python-format
-msgid ""
-"For at least one requested test, the last delivered revision differs from the current "
-"release or no release is eligible. Check <a href=\"%(changed_url)s\">%(transfer)s</a> and "
-"follow up with the sponsor. A correction appears in the preview only after release."
-msgstr ""
-"En al menos una prueba solicitada, la última revisión entregada difiere del resultado "
-"liberado vigente o no hay ninguna liberación apta. Consulte <a "
-"href=\"%(changed_url)s\">%(transfer)s</a> y haga el seguimiento con el patrocinador. Una "
-"corrección solo aparece en la vista previa tras su liberación."
+msgid "A release or specimen condition has changed since the last delivery. Check <a href=\"%(changed_url)s\">%(transfer)s</a> and follow up with the sponsor. A result correction appears in the preview only after release."
+msgstr "Desde la última entrega cambió una liberación o el estado de una muestra. Consulte <a href=\"%(changed_url)s\">%(transfer)s</a> y haga el seguimiento con el patrocinador. Las correcciones de resultados aparecen en la vista previa tras su liberación."
 
-msgid "Optional range headings"
-msgstr "Encabezados opcionales del intervalo"
+msgid "Optional column headings"
+msgstr "Encabezados de columnas opcionales"
 
 msgid "Range lower limit"
 msgstr "Límite inferior del intervalo"
@@ -1074,3 +1065,9 @@ msgstr "Límite inferior %(value)s"
 #, python-format
 msgid "Upper limit %(value)s"
 msgstr "Límite superior %(value)s"
+
+msgid "Specimen condition"
+msgstr "Estado de la muestra"
+
+msgid "Condition changed"
+msgstr "Estado de la muestra modificado"

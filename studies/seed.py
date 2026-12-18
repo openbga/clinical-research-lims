@@ -53,6 +53,7 @@ def _initial_schedule(manager, study):
                 expected_revision=draft.revision,
                 plan_id=plan.pk,
                 specimen_type=matrix,
+                storage_condition="frozen" if code == "MX2" else "ambient",
                 test_code=code,
                 unit="AU",
             )

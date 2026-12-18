@@ -16,7 +16,7 @@
       "title": "Spezifikation überarbeiten",
       "steps": [
         "Gehen Sie von der gespeicherten Zuordnung aus. Prüfen Sie neue Tests und neue Spalten, bevor Sie andere Überschriften ändern.",
-        "Geben Sie unter [[Optionale Überschriften für den Referenzbereich]] für jede benötigte Spalte eine Überschrift ein. Löschen Sie die Überschrift, um eine Spalte wegzulassen.",
+        "Geben Sie unter [[Optionale Spaltenüberschriften]] Überschriften für die gewünschten Angaben zu Referenzbereich oder Probenzustand ein. Löschen Sie die Überschrift, um die Spalte wegzulassen.",
         "Begründen Sie die Änderung unter [[Grund für diese Version]] und wählen Sie [[Spezifikation speichern]].",
         "Prüfen Sie die nächste Vorschau auf der Studienseite. Bereits gespeicherte Transferdateien behalten ihre ursprüngliche Struktur."
       ]
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "title": "Optionale Überschriften für den Referenzbereich",
+      "title": "Optionale Spaltenüberschriften",
       "paragraphs": [
         "Die CSV-Datei enthält am Ende jede hier benannte Spalte. Es gelten dieselben Regeln für Überschriften wie oben. Lassen Sie die Überschrift leer, um die Spalte wegzulassen. Frühere Transfers behalten ihre ursprünglichen Spalten.",
         "Grenzen und Indikator stammen auch nach Korrektur des Referenzbereichs aus der freigegebenen Revision. Bei qualitativen und codierten Ergebnissen bleiben alle drei Felder leer."
@@ -150,6 +150,10 @@
         {
           "label": "Bereichsindikator",
           "description": "Bei numerischen Ergebnissen bedeutet low unterhalb der Untergrenze, high oberhalb der Obergrenze und within im Bereich einschließlich der Grenzen. Der Code none bedeutet, dass kein Referenzbereich erfasst wurde."
+        },
+        {
+          "label": "Probenzustand",
+          "description": "Bei der Vorbereitung aktuelle Codes zum Zustand bei Eingang, durch Kommas in einer Zelle getrennt. Ohne erfasste Codes bleibt sie leer. Temperatur, Loggerreferenz und Notizen werden nicht übertragen."
         }
       ]
     },

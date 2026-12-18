@@ -98,7 +98,7 @@
         },
         {
           "label": "Affected deliveries",
-          "description": "At least one test request’s last delivered revision differs from its current release or has no eligible release. The notice links to the most recent affected file. A later recorded handoff of the current release for that request clears its earlier flag. Use Show affected transfers to check all files with outstanding changes."
+          "description": "For at least one request, the last delivered release differs from the current release, is no longer eligible or includes specimen condition codes that have changed. The notice links to the most recent affected file. A later recorded handoff of the current release for that request clears its earlier flag. Use Show affected transfers to check all files with outstanding changes."
         },
         {
           "label": "Locked and Transfer archive",
@@ -112,6 +112,10 @@
         {
           "label": "Specimen",
           "description": "The barcode opens the source specimen. Its type appears below. Several rows may share that barcode, one for each included test release. Identify the observation by the barcode and mapped test code. Use the release ID to reconcile it with the sponsor."
+        },
+        {
+          "label": "Specimen condition",
+          "description": "If the specification includes it, each row shows the latest arrival codes under the barcode, separated by commas. A dash means the CSV cell is blank. A code change requires a fresh preview and blocks an unsent file containing the old codes."
         },
         {
           "label": "Site / participant",

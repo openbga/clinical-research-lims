@@ -32,7 +32,7 @@
 {% if latest_changed %}
   {% url 'transfer-detail' latest_changed.pk as changed_url %}
   {% notice tone="warning" label=_("Affected deliveries") %}
-    {% blocktranslate with transfer=latest_changed %}For at least one requested test, the last delivered revision differs from the current release or no release is eligible. Check <a href="{{ changed_url }}">{{ transfer }}</a> and follow up with the sponsor. A correction appears in the preview only after release.{% endblocktranslate %}
+    {% blocktranslate with transfer=latest_changed %}A release or specimen condition has changed since the last delivery. Check <a href="{{ changed_url }}">{{ transfer }}</a> and follow up with the sponsor. A result correction appears in the preview only after release.{% endblocktranslate %}
     {% if not changes_only %}<a href="?changed=yes#transfers-heading">{% translate "Show affected transfers" %}</a>{% endif %}
   {% endnotice %}
 {% endif %}
@@ -49,7 +49,7 @@
         <p>{% translate "Delivered files remain available for download from their transfer records." %}</p>
       {% elif prepared_blocked %}
         {% url 'transfer-detail' prepared.pk as prepared_url %}
-        <p>{% blocktranslate %}Do not send <a href="{{ prepared_url }}">{{ prepared }}</a>. A release has changed. Void an unsent file or ask a supervisor to record a prior delivery.{% endblocktranslate %}</p>
+        <p>{% blocktranslate %}Do not send <a href="{{ prepared_url }}">{{ prepared }}</a>. A release or specimen condition has changed. Void an unsent file or ask a supervisor to record a prior delivery.{% endblocktranslate %}</p>
       {% elif prepared %}
         {% url 'transfer-detail' prepared.pk as prepared_url %}
         <p>{% blocktranslate %}Record the handoff for <a href="{{ prepared_url }}">{{ prepared }}</a> or void it before preparing another file or changing the specification.{% endblocktranslate %}</p>

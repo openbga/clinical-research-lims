@@ -80,6 +80,7 @@ def exchange_study():
         expected_revision=2,
         plan_id=plan.pk,
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="MX1",
         unit="AU",
     )
@@ -88,6 +89,7 @@ def exchange_study():
         expected_revision=3,
         plan_id=plan.pk,
         specimen_type="Matrix B",
+        storage_condition="ambient",
         test_code="MX2",
         result_format="coded",
         allowed_codes=["007", "008"],

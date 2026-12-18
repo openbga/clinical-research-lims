@@ -34,7 +34,7 @@
     {
       "title": "When this form is available",
       "paragraphs": [
-        "Only a laboratory supervisor assigned to the study, or an administrator with that role’s access, can use this form. It requires a prepared file that has been blocked because at least one release changed or became unavailable. Ordinary handoff and download remain unavailable while the preparation is blocked. A current named grant is also required in a study with protected tests. Earlier delivery or preparation does not provide access to the file.",
+        "Only a laboratory supervisor assigned to the study, or an administrator with that role’s access, can use this form. The prepared file must be blocked because a release changed, became unavailable or the included specimen condition codes changed. Ordinary handoff and download remain unavailable while the preparation is blocked. A current named grant is also required in a study with protected tests. Earlier delivery or preparation does not provide access to the file.",
         "Use the actual delivery time in the external evidence, regardless of when a release changed. The warning shows when the file was prepared. Confirm the exact file, format and SHA-256 delivered. If there is any doubt, cancel and confirm what happened before proceeding."
       ]
     },
@@ -90,6 +90,8 @@
     "studies/locking.py",
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
-    "studies/masking.py"
+    "studies/masking.py",
+    "specimens/models.py",
+    "transfers/tests/test_request_deliveries.py"
   ]
 }

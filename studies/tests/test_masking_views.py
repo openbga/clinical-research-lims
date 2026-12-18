@@ -565,7 +565,14 @@ def test_panels_page_independently_with_a_fixed_query_budget(
     count = PAGE_SIZE + 1
     codes = [f"CODE-{i:03}" for i in range(count * 2)]
     Requirement.objects.bulk_create(
-        Requirement(plan=plan, test_code=code, specimen_type="Matrix", unit="AU") for code in codes
+        Requirement(
+            plan=plan,
+            test_code=code,
+            storage_condition="ambient",
+            specimen_type="Matrix",
+            unit="AU",
+        )
+        for code in codes
     )
     protocols.publish_protocol(
         **t.scope, protocol_id=draft.pk, expected_revision=draft.revision, reason="New local codes"

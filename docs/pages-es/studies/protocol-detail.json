@@ -15,7 +15,7 @@
     {
       "title": "Detectar omisiones en el calendario",
       "steps": [
-        "Siga el enlace en [[Calendario incompleto]] para ir a la primera visita sin requisitos.",
+        "Siga el enlace en [[Calendario incompleto]] a una visita a la que le falte un requisito o una condición.",
         "Si hay varias visitas, use [[Expandir todo]] para comparar los recipientes y las pruebas previstos."
       ]
     },
@@ -38,7 +38,7 @@
   ],
   "good_to_know": [
     "El responsable del estudio y el supervisor del laboratorio asignados pueden editar un borrador abierto. Los administradores pueden editar borradores de cualquier estudio abierto.",
-    "El aviso [[Calendario incompleto]] se mantiene hasta que haya al menos una visita planificada y cada visita tenga al menos un requisito de muestra.",
+    "Para resolver el aviso [[Calendario incompleto]], añada al menos una visita, un recipiente por visita y una condición de transporte y almacenamiento por recipiente.",
     "Las visitas ya programadas conservan la asignación publicada de pruebas a recipientes y sus formatos de resultado.",
     "La protección sigue al código de prueba local, aunque cambien las mayúsculas o minúsculas. Tras publicar, revise los códigos nuevos para protegerlos por separado.",
     "La primera prueba identifica el recipiente. Las pruebas de un mismo recipiente comparten un código de barras."
@@ -65,11 +65,15 @@
         },
         {
           "label": "Calendario incompleto",
-          "description": "Un calendario vacío necesita una visita. En los demás casos, el aviso cuenta las visitas sin requisitos y enlaza con la primera. Falta un requisito sigue visible al contraer la visita."
+          "description": "Un calendario vacío necesita una visita. En los demás casos, el aviso cuenta las visitas sin requisitos y enlaza con la primera. Falta un requisito sigue visible al contraer la visita. Cuando cada visita tiene un recipiente, el aviso enlaza con la primera visita a la que le falta una condición requerida."
         },
         {
           "label": "Código de prueba, Recipiente y Tipo de muestra",
           "description": "Cada fila corresponde a una prueba. Recipiente muestra el código de la primera prueba en todas las filas que comparten ese recipiente. El encabezado de la visita cuenta cada recipiente físico una vez. No hay requisitos indica que no hay recipientes previstos."
+        },
+        {
+          "label": "Condición requerida",
+          "description": "El protocolo define una condición de transporte y almacenamiento para todas las pruebas del recipiente. Sin especificar indica que el calendario original no la registró. Una enmienda no cambia las visitas ya programadas. Si falta la condición, edite la primera prueba antes de añadir o mover una prueba o de editar una prueba adicional."
         },
         {
           "label": "Formato del resultado",
@@ -114,7 +118,7 @@
         },
         {
           "label": "Añadir prueba, Mover prueba y Quitar",
-          "description": "Añadir prueba está en el menú de la primera prueba y hereda su tipo de muestra. Una prueba solo se puede mover a otro recipiente del mismo tipo en la misma visita prevista o a uno propio si comparte recipiente. Mueva o quite las pruebas adicionales antes de mover o quitar la primera. Una prueba que ya tiene recipiente propio requiere otro destino apto."
+          "description": "Añadir prueba está en el menú de la primera prueba y hereda su tipo de muestra. Una prueba solo se puede mover a otro recipiente con el mismo tipo de muestra y la misma condición requerida en la misma visita prevista o a uno propio si comparte recipiente. Mueva o quite las pruebas adicionales antes de mover o quitar la primera. Una prueba que ya tiene recipiente propio requiere otro destino apto."
         }
       ]
     },

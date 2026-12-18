@@ -57,7 +57,7 @@ succeeded before taking the dump. Allow time to read every stored file.
   each file. The command writes a count and a combined SHA-256 digest of record IDs
   and file checksums for each group. It omits file names and contents.
 - `trigger_inventory` records the database triggers described below.
-- `specimen_inventory` reads all manifests, specimens, custody events and
+- `specimen_inventory` reads all manifests, specimens, arrival observations, custody events and
   discrepancies across all studies. It writes only a count and a combined
   SHA-256 digest for each table. Barcodes, locations and query text stay
   out of the output.

@@ -64,6 +64,11 @@ def seed_records(ctx):
                     reason="follow_up",
                 )
                 continue
+            conditions = []
+            if index == 5:
+                conditions = ["label_damaged"]
+            elif index == 0 and number == 0:
+                conditions = ["haemolysed"]
             item = services.receive(
                 actor=receiver,
                 specimen_id=item.pk,
@@ -72,6 +77,9 @@ def seed_records(ctx):
                 received_at=sent + timedelta(hours=1),
                 location="Receiving desk",
                 decision=Specimen.Status.HELD if index == 5 else Specimen.Status.ACCEPTED,
+                temperature="outside" if index == 5 else "as_required",
+                conditions=conditions,
+                logger_reference="LOG-006" if index == 5 else "",
                 reason="Label requires confirmation." if index == 5 else "",
             )
             if item.status == Specimen.Status.HELD:

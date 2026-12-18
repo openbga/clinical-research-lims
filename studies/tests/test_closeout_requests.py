@@ -78,7 +78,7 @@ def test_physical_absence_or_rejection_settles_every_test_on_that_container(grou
     if exception != "omitted":
         acceptance = arrival(shared)
         if exception == "held":
-            acceptance.update(decision="held", reason="Check container")
+            acceptance.update(decision="held", conditions=["clotted"], reason="Check container")
         receiving.receive(actor=t.supervisor, **acceptance)
         outstanding(t, visits=1, queries=1)
     else:

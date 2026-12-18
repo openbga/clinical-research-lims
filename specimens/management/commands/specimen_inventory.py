@@ -1,15 +1,16 @@
 """Compare specimen history across a backup and restore."""
 
 from core.management.inventory import HistoryInventoryCommand
-from specimens.models import CustodyEvent, Discrepancy, Shipment, Specimen
+from specimens.models import Arrival, CustodyEvent, Discrepancy, Shipment, Specimen
 
 
 class Command(HistoryInventoryCommand):
-    help = "Print or compare counts and digests of manifests, specimens, custody and discrepancies."
+    help = "Print or compare counts and digests of specimen records and their history."
     label = "specimen"
     tables = {
         "manifests": Shipment,
         "specimens": Specimen,
+        "arrivals": Arrival,
         "custody_events": CustodyEvent,
         "discrepancies": Discrepancy,
     }

@@ -8,6 +8,7 @@
       "steps": [
         "Vérifiez les codes d’analyse affichés et utilisez [[Scanner ou saisir le code-barres]] pour indiquer le code imprimé exact.",
         "Vérifiez l’[[Heure de réception]] et saisissez le [[Lieu de réception]].",
+        "Vérifiez [[Température à l’arrivée]] et [[État de l’échantillon]].",
         "Choisissez [[Accepter]] dans [[Décision sur l’aptitude à l’analyse]], puis sélectionnez [[Enregistrer la réception]]."
       ]
     },
@@ -72,6 +73,34 @@
         "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
         "L’étude doit être ouverte au moment d’enregistrer la réception.",
         "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    },
+    {
+      "title": "État à l’arrivée",
+      "items": [
+        {
+          "label": "Condition requise",
+          "description": "Condition de transport et de stockage du protocole de la visite. Elle peut manquer dans les anciens calendriers."
+        },
+        {
+          "label": "Température à l’arrivée",
+          "description": "Choisissez Conforme, Hors exigence ou Inconnue. En l’absence de condition requise, seule la valeur Inconnue s’applique."
+        },
+        {
+          "label": "Référence de l’enregistreur de température",
+          "description": "Référence interne facultative de 80 caractères maximum. Utilisez uniquement des codes."
+        },
+        {
+          "label": "État de l’échantillon",
+          "description": "Sélectionnez tous les états applicables ou laissez le champ vide. Le centre voit les états choisis et celui de la température. Les fichiers du promoteur peuvent inclure les codes d’état."
+        },
+        {
+          "label": "Note pour Autre",
+          "description": "Obligatoire pour Autre, vide sinon. Utilisez des codes uniquement, 240 caractères maximum. Les notes et références de l’enregistreur restent au laboratoire."
+        }
+      ],
+      "paragraphs": [
+        "Pour bloquer un contenant non conforme, indiquez au moins un état ou une température hors exigence. Vous pouvez accepter un contenant avec un état enregistré."
       ]
     }
   ]

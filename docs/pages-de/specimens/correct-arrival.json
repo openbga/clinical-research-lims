@@ -1,0 +1,62 @@
+{
+  "title": "Eingangszustand korrigieren",
+  "purpose": "Die Korrektur erhält das Original und ändert die Eignungsentscheidung nicht.",
+  "summary": "Korrigieren Sie den Temperaturstatus oder Probenzustand eines eingegangenen Behälters. Das Labor bewahrt jede Fassung auf.",
+  "tasks": [
+    {
+      "title": "Eingangszustand korrigieren",
+      "steps": [
+        "Prüfen Sie [[Temperatur bei Eingang]] und [[Probenzustand]].",
+        "Geben Sie einen Code unter [[Grund für die Korrektur]] ein.",
+        "Wählen Sie [[Eingangszustand korrigieren]]."
+      ]
+    },
+    {
+      "title": "Aufzeichnungsgerät prüfen",
+      "steps": [
+        "Vergleichen Sie [[Kennung des Temperaturloggers]] mit dem Gerätecode.",
+        "Wenn alle Angaben stimmen, wählen Sie [[Abbrechen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Korrektur erhält das Original und ändert die Eignungsentscheidung nicht.",
+    "Bei Sonstige erforderlich, sonst leer lassen. Nur Codes mit bis zu 240 Zeichen. Anmerkungen und Loggerkennungen bleiben im Labor.",
+    "Wählen Sie alle zutreffenden Angaben oder lassen Sie das Feld leer. Das Prüfzentrum sieht Auswahl und Temperaturstatus. Sponsordateien können die Zustandscodes enthalten."
+  ],
+  "sections": [
+    {
+      "title": "Zustand bei Eingang",
+      "paragraphs": [
+        "Zugewiesenes Eingangspersonal und Laborleitungen sowie Administratoren können erfasste Eingänge bei offener Studie korrigieren. Nach gleichzeitiger Änderung neu laden.",
+        "Eine Sperre wegen Nichteignung erfordert mindestens eine Zustandsangabe oder eine abweichende Temperatur. Sie können einen Behälter auch mit Zustandsangabe annehmen."
+      ],
+      "items": [
+        {
+          "label": "Vorgeschriebene Bedingung",
+          "description": "Transport- und Lagerbedingung im Protokoll des Besuchs. Bei älteren Plänen kann sie fehlen."
+        },
+        {
+          "label": "Temperatur bei Eingang",
+          "description": "Wählen Sie Wie vorgeschrieben, Abweichend von der Vorgabe oder Unbekannt. Ohne Vorgabe gilt nur Unbekannt."
+        },
+        {
+          "label": "Kennung des Temperaturloggers",
+          "description": "Optionale interne Kennung mit bis zu 80 Zeichen. Nur Codes verwenden."
+        },
+        {
+          "label": "Probenzustand",
+          "description": "Wählen Sie alle zutreffenden Angaben oder lassen Sie das Feld leer. Das Prüfzentrum sieht Auswahl und Temperaturstatus. Sponsordateien können die Zustandscodes enthalten."
+        },
+        {
+          "label": "Anmerkung zu Sonstige",
+          "description": "Bei Sonstige erforderlich, sonst leer lassen. Nur Codes mit bis zu 240 Zeichen. Anmerkungen und Loggerkennungen bleiben im Labor."
+        },
+        {
+          "label": "Grund für die Korrektur",
+          "description": "Pflichtfeld. Mindestens eine Angabe ändern und mit Codes begründen, bis zu 500 Zeichen. Der Grund bleibt im Laborverlauf."
+        }
+      ]
+    }
+  ]
+}

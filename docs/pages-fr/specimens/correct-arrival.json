@@ -1,0 +1,62 @@
+{
+  "title": "Corriger l’état à l’arrivée",
+  "purpose": "La correction conserve l’original et ne modifie pas la décision d’aptitude.",
+  "summary": "Corrigez l’état enregistré de la température ou de l’échantillon d’un contenant reçu. Le laboratoire conserve chaque version.",
+  "tasks": [
+    {
+      "title": "Corriger l’état à l’arrivée",
+      "steps": [
+        "Vérifiez [[Température à l’arrivée]] et [[État de l’échantillon]].",
+        "Indiquez un code dans [[Motif de la correction]].",
+        "Sélectionnez [[Corriger l’état à l’arrivée]]."
+      ]
+    },
+    {
+      "title": "Vérifier l’appareil",
+      "steps": [
+        "Comparez [[Référence de l’enregistreur de température]] au code de l’appareil.",
+        "Si tout correspond, sélectionnez [[Annuler]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La correction conserve l’original et ne modifie pas la décision d’aptitude.",
+    "Obligatoire pour Autre, vide sinon. Utilisez des codes uniquement, 240 caractères maximum. Les notes et références de l’enregistreur restent au laboratoire.",
+    "Sélectionnez tous les états applicables ou laissez le champ vide. Le centre voit les états choisis et celui de la température. Les fichiers du promoteur peuvent inclure les codes d’état."
+  ],
+  "sections": [
+    {
+      "title": "État à l’arrivée",
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs affectés à l’étude ainsi que les administrateurs peuvent corriger une arrivée enregistrée tant que l’étude reste ouverte. Rechargez en cas de modification simultanée.",
+        "Pour bloquer un contenant non conforme, indiquez au moins un état ou une température hors exigence. Vous pouvez accepter un contenant avec un état enregistré."
+      ],
+      "items": [
+        {
+          "label": "Condition requise",
+          "description": "Condition de transport et de stockage du protocole de la visite. Elle peut manquer dans les anciens calendriers."
+        },
+        {
+          "label": "Température à l’arrivée",
+          "description": "Choisissez Conforme, Hors exigence ou Inconnue. En l’absence de condition requise, seule la valeur Inconnue s’applique."
+        },
+        {
+          "label": "Référence de l’enregistreur de température",
+          "description": "Référence interne facultative de 80 caractères maximum. Utilisez uniquement des codes."
+        },
+        {
+          "label": "État de l’échantillon",
+          "description": "Sélectionnez tous les états applicables ou laissez le champ vide. Le centre voit les états choisis et celui de la température. Les fichiers du promoteur peuvent inclure les codes d’état."
+        },
+        {
+          "label": "Note pour Autre",
+          "description": "Obligatoire pour Autre, vide sinon. Utilisez des codes uniquement, 240 caractères maximum. Les notes et références de l’enregistreur restent au laboratoire."
+        },
+        {
+          "label": "Motif de la correction",
+          "description": "Obligatoire. Modifiez au moins une donnée et justifiez avec des codes uniquement, 500 caractères maximum. Le motif reste dans l’historique du laboratoire."
+        }
+      ]
+    }
+  ]
+}

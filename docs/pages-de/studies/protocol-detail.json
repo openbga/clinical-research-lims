@@ -15,7 +15,7 @@
     {
       "title": "Lücken im Visitenplan finden",
       "steps": [
-        "Folgen Sie dem Link unter [[Unvollständiger Besuchsplan]] zur ersten Visite ohne Probenanforderung.",
+        "Folgen Sie dem Link unter [[Unvollständiger Besuchsplan]] zu einer Visite mit fehlender Probenanforderung oder Bedingung.",
         "Bei mehreren Visiten vergleichen Sie die erwarteten Behälter und Tests mit [[Alle ausklappen]]."
       ]
     },
@@ -38,7 +38,7 @@
   ],
   "good_to_know": [
     "Die zugewiesene Studienleitung und Laboraufsicht dürfen einen offenen Entwurf bearbeiten. Administratoren dürfen Entwürfe jeder offenen Studie bearbeiten.",
-    "Der Hinweis [[Unvollständiger Besuchsplan]] bleibt, bis es mindestens eine Visite gibt und jede Visite mindestens eine Probenanforderung hat.",
+    "Der Hinweis [[Unvollständiger Besuchsplan]] bleibt, bis es mindestens eine Visite, je Visite einen Behälter und für jeden Behälter eine Transport- und Lagerbedingung gibt.",
     "Bereits geplante Visiten behalten die veröffentlichte Zuordnung der Tests zu den Behältern und ihre Ergebnisformate.",
     "Der Schutz folgt dem lokalen Testcode, auch bei geänderter Groß- oder Kleinschreibung. Prüfen Sie nach der Veröffentlichung, welche neuen Codes gesonderten Schutz brauchen.",
     "Der erste Test kennzeichnet den Behälter. Tests auf demselben Behälter teilen sich einen Barcode."
@@ -65,11 +65,15 @@
         },
         {
           "label": "Unvollständiger Besuchsplan",
-          "description": "Fügen Sie einem leeren Plan eine Visite hinzu. Andernfalls nennt der Hinweis die Anzahl der Visiten ohne Probenanforderung und verlinkt die erste. Anforderung fehlt bleibt beim Einklappen der Visite sichtbar."
+          "description": "Fügen Sie einem leeren Plan eine Visite hinzu. Andernfalls nennt der Hinweis die Anzahl der Visiten ohne Probenanforderung und verlinkt die erste. Anforderung fehlt bleibt beim Einklappen der Visite sichtbar. Hat jede Visite einen Behälter, führt der Link zur ersten Visite mit fehlender Bedingung."
         },
         {
           "label": "Testcode, Behälter und Probenart",
           "description": "Jede Zeile steht für einen Test. Unter Behälter steht in jeder Zeile mit demselben Behälter der Code des ersten Tests. Die Visitenüberschrift zählt jeden Behälter einmal. Keine Probenanforderungen bedeutet, dass keine Behälter erwartet werden."
+        },
+        {
+          "label": "Vorgeschriebene Bedingung",
+          "description": "Das Protokoll legt eine Transport- und Lagerbedingung für alle Tests des Behälters fest. Nicht angegeben bedeutet, dass der ursprüngliche Plan keine Bedingung enthielt. Bereits geplante Visiten bleiben bei einer Änderung unverändert. Fehlt die Bedingung, bearbeiten Sie zuerst den ersten Test. Danach können Sie Tests hinzufügen, verschieben oder zusätzliche Tests bearbeiten."
         },
         {
           "label": "Ergebnisformat",
@@ -114,7 +118,7 @@
         },
         {
           "label": "Test hinzufügen, Test verschieben und Entfernen",
-          "description": "Test hinzufügen steht im Menü des ersten Tests und übernimmt dessen Probenart. Ein Test kann nur in einen anderen Behälter derselben Art in dieser geplanten Visite oder, wenn er gruppiert ist, in einen eigenen Behälter verschoben werden. Verschieben oder entfernen Sie zuerst die zusätzlichen Tests. Ein Test im eigenen Behälter braucht ein anderes zulässiges Ziel."
+          "description": "Test hinzufügen steht im Menü des ersten Tests und übernimmt dessen Probenart. Ein Test kann nur in einen anderen Behälter mit gleicher Probenart und gleicher vorgeschriebener Bedingung in dieser geplanten Visite oder, wenn er gruppiert ist, in einen eigenen Behälter verschoben werden. Verschieben oder entfernen Sie zuerst die zusätzlichen Tests. Ein Test im eigenen Behälter braucht ein anderes zulässiges Ziel."
         }
       ]
     },

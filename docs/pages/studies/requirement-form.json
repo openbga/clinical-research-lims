@@ -12,7 +12,7 @@
       "title": "Add an expected container",
       "steps": [
         "Check the study, version and visit named in the form.",
-        "Enter [[Specimen type]] and [[Test code]], then choose [[Result format]].",
+        "Enter [[Specimen type]] and [[Test code]]. Choose [[Required condition]] and [[Result format]].",
         "For Numeric, enter [[Unit]]. For Coded, enter [[Allowed codes]] in order, one per line. For Qualitative, leave both fields empty.",
         "Select [[Add requirement]] and review the new row on the protocol."
       ]
@@ -38,6 +38,10 @@
         {
           "label": "Specimen type",
           "description": "Required, up to 80 characters. A shared test inherits the first test’s specimen type and shows it read-only. Editing the type on the first test updates every test on that container."
+        },
+        {
+          "label": "Required condition",
+          "description": "Choose Ambient, Refrigerated, Frozen or Deep frozen for transport and storage. Change the condition on the first test to update every test on the container. If the condition is missing, edit the first test before adding or moving a test or editing an additional test."
         },
         {
           "label": "Test code",
@@ -105,6 +109,7 @@
     "studies/tests/test_protocol_grouping_views.py",
     "e2e/test_protocol_grouping.py",
     "studies/views.py",
-    "studies/templates/studies/schedule.html"
+    "studies/templates/studies/schedule.html",
+    "studies/tests/test_storage_conditions.py"
   ]
 }

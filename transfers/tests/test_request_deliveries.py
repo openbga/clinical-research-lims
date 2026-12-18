@@ -12,9 +12,11 @@ from accounts.roles import MASKING_CAPABILITY
 from results.models import Decision, Disposition, Quality
 from results.services import decide_request, review_result, submit_result
 from results.tests.factories import make_grouped_team, release_result
+from specimens.models import Arrival
+from specimens.services import correct_arrival
 from studies import masking
 from transfers import selectors
-from transfers.layout import edc_bytes
+from transfers.layout import DEFAULT_HEADERS, edc_bytes
 from transfers.models import State
 from transfers.selectors import delivery_history, frozen_rows, preview, stale, study_queue
 from transfers.services import prepare, record_prior_delivery, record_step
@@ -250,3 +252,77 @@ def test_protecting_a_closed_sibling_still_restricts_the_entire_archive(shared, 
         t.number.pk,
         t.code.pk,
     ]
+
+
+def test_condition_corrections_affect_only_files_with_the_codes(shared, client):
+    t = shared
+
+    def correct(*codes, logger=""):
+        t.specimen.refresh_from_db()
+        correct_arrival(
+            actor=t.supervisor,
+            specimen_id=t.specimen.pk,
+            expected_revision=t.specimen.revision,
+            temperature="unknown",
+            conditions=codes,
+            note="EX-NOTE" if "other" in codes else "",
+            logger_reference=logger,
+            reason="EX-CHECK",
+        )
+
+    Arrival.objects.create(
+        specimen=t.specimen, recorded_by=t.supervisor, conditions=["clotted"], temperature="unknown"
+    )
+    # A pre-existing specification omits the column and ignores corrections.
+    first = _prepare(t)
+    assert all("specimen_condition" not in row.cells for row in first.rows.all())
+    correct()
+    _send(t, first)
+    record_step(
+        **t.scope,
+        transfer_id=first.pk,
+        action=State.REJECTED,
+        reference="EX-1",
+        reason="Include condition codes",
+    )
+    configure(
+        t, version=1, codes=CODES, headers=DEFAULT_HEADERS | {"specimen_condition": "CONDITION"}
+    )
+    empty = preview(t.manager, t.study)
+    assert [row.cells["specimen_condition"] for row in empty.rows] == ["", ""]
+    correct("other", "haemolysed", logger="EX-LOGGER")
+    with pytest.raises(ValidationError, match="latest rows"):
+        prepare(**t.scope, token=empty.token)
+    client.force_login(t.manager)
+    study_page = client.get(reverse("transfer-study", args=[t.study.pk])).content
+    batch = _prepare(t)
+    detail = reverse("transfer-detail", args=[batch.pk])
+    for page in (study_page, client.get(detail).content):
+        assert page.count(b"haemolysed,other") == 2
+        assert b'<th scope="col">Reference range</th>' not in page
+    package = edc_bytes(batch, batch.rows.all())
+    assert package.count(b'"haemolysed,other"') == 2 and b'"CONDITION"' in package
+    assert b"EX-NOTE" not in package and b"EX-LOGGER" not in package and b"EX-CHECK" not in package
+    correct("haemolysed", "other", logger="EX-REVISED")
+    assert not stale(t.manager, batch)
+    correct("lipaemic")
+    assert stale(t.manager, batch)
+    page = client.get(detail).content
+    for row in batch.rows.all():
+        markup = page.split(f'id="transfer-row-{row.pk}"'.encode())[1].split(b"</tr>")[0]
+        assert b"Condition changed" in markup and b"Release changed" not in markup
+    for route in ("transfer-download", "transfer-edc-download"):
+        assert client.get(reverse(route, args=[batch.pk])).url == detail
+    with pytest.raises(ValidationError, match="Void"):
+        _send(t, batch)
+    record_step(**t.scope, transfer_id=batch.pk, action=State.VOID, reason="Corrected")
+    updated = _prepare(t)
+    _send(t, updated)
+    archive = reverse("transfer-download", args=[updated.pk])
+    original = client.get(archive).content
+    assert original.count(b'"lipaemic"') == 2
+    assert not study_queue(t.manager).get().changed_since_delivery
+    correct()
+    assert study_queue(t.manager).get().changed_since_delivery
+    assert delivery_history(t.manager, t.study).get(changed_since_delivery=True) == updated
+    assert client.get(archive).content == original

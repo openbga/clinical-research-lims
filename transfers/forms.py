@@ -74,7 +74,7 @@ class SpecificationForm(GroupedForm, StyledForm, forms.Form):
                 [(self.fields_by_key[key], "col-md-4") for key in REQUIRED_FIELDS],
             ),
             (
-                _("Optional range headings"),
+                _("Optional column headings"),
                 [(self.fields_by_key[key], "col-md-4") for key in OPTIONAL_FIELDS],
             ),
             (_("Version history"), [("reason", "col-12")]),

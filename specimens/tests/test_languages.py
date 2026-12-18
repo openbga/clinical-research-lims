@@ -133,6 +133,7 @@ def test_receiving_keeps_original_manifest_and_audit_data(
         "received_at": "2020-01-03T13:00",
         "location": "Dock  09",
         "decision": "accepted",
+        "temperature": "unknown",
     }
     shown(client.post(record_receipt, {**receipt, "barcode": "00-MIXED-9"}), mismatch, "Dock  09")
     assert client.post(record_receipt, receipt).url == detail

@@ -32,6 +32,7 @@ def test_validate_format_and_each_exact_code_before_saving(draft, staff):
         "expected_revision": 2,
         "plan_id": plan.pk,
         "specimen_type": "Matrix A",
+        "storage_condition": "ambient",
         "test_code": "EX1",
     }
     for result_format, unit, codes, field in [
@@ -106,6 +107,8 @@ def test_database_checks_shape_and_publication_rechecks_code_contents(draft):
     ]:
         with pytest.raises(DatabaseError), transaction.atomic():
             plan.requirements.update(**changes)
+    assert item.storage_condition == ""
+    plan.requirements.update(storage_condition="frozen")
     for codes in [["A", "a"], ["+invalid"], ["A", "  "]]:
         plan.requirements.update(result_format="coded", unit="", allowed_codes=codes)
         with pytest.raises(ValidationError) as exc:
@@ -132,7 +135,9 @@ def test_protocol_amendment_preserves_order_and_prior_formats(manager, client):
     assert copied.allowed_codes == item.allowed_codes
     client.force_login(manager)
     page = client.get(reverse("protocol-detail", args=[published.pk]))
-    assert "Numeric · AU → MX1 · Matrix A · Coded · 007, A-2, 010" in page.content.decode()
+    assert (
+        "Numeric · AU → MX1 · Matrix A · Ambient · Coded · 007, A-2, 010" in page.content.decode()
+    )
     assert "Numeric · AU" in client.get(reverse("visit-detail", args=[visit.pk])).content.decode()
     form = client.get(reverse("requirement-edit", args=[copied.pk])).context["form"]
     assert form["allowed_codes"].value() == "007\nA-2\n010"
@@ -145,6 +150,7 @@ def test_coded_form_keeps_input_and_handles_crlf(draft, client):
     posted = {
         "expected_revision": 2,
         "specimen_type": "Matrix A",
+        "storage_condition": "ambient",
         "test_code": "MX",
         "result_format": "coded",
         "unit": "AU",

@@ -292,6 +292,12 @@ def draft_action(request, studies, data, pk):
         plan = item.plan
         draft = plan.protocol
         target = {"plan_id": plan.pk}
+        # Legacy drafts have no condition to inherit until the first test is edited.
+        if not item.storage_condition and (
+            action in ("requirement-test-add", "requirement-move")
+            or (action == "requirement-edit" and item.container_id is not None)
+        ):
+            raise Http404(_("Edit the first test to set the required condition."))
         if action == "requirement-test-add":
             if data is None and item.container_id is not None:
                 raise Http404

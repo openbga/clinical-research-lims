@@ -9,6 +9,12 @@
   {% if request.resolver_match.url_name == "specimen-dispatch" %}
     <p>{% blocktranslate with start=visit.window_from|date:"Y-m-d" end=visit.window_to|date:"Y-m-d" %}Visit window in laboratory local time, {{ start }} through {{ end }}.{% endblocktranslate %}</p>
   {% endif %}
+  {% if form.temperature and specimen.requirement_id %}
+    <p><strong>{% translate "Required condition" %}</strong> · {{ specimen.requirement.get_storage_condition_display|default:_("Not specified") }}</p>
+  {% endif %}
+  {% if request.resolver_match.url_name == "specimen-correct-arrival" %}
+    {% notice tone="neutral" label=_("Condition on arrival") %}{% translate "The original stays in the history. A correction leaves the suitability decision unchanged." %}{% endnotice %}
+  {% endif %}
   {% if timing_hold %}
     {% notice tone="warning" label=_("Timing hold") %}{% translate "Choosing Accept records receipt and keeps this specimen on timing hold. Review the collection question to accept or reject the specimen." %}{% endnotice %}
   {% endif %}

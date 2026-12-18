@@ -287,11 +287,21 @@ class ResultFormat(models.TextChoices):
 class Requirement(models.Model):
     """One scheduled test. The first test also identifies its expected container."""
 
+    class StorageCondition(models.TextChoices):
+        AMBIENT = "ambient", _("Ambient")
+        REFRIGERATED = "refrigerated", _("Refrigerated")
+        FROZEN = "frozen", _("Frozen")
+        DEEP_FROZEN = "deep_frozen", _("Deep frozen")
+
     plan = models.ForeignKey(VisitPlan, on_delete=models.PROTECT, related_name="requirements")
     container = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.PROTECT, related_name="additional_tests"
     )
     specimen_type = models.CharField(max_length=80, validators=[validate_export_text])
+    # Keep earlier schedules truthful. New drafts require a choice before publication.
+    storage_condition = models.CharField(
+        max_length=12, choices=StorageCondition, default="", db_default=""
+    )
     test_code = models.CharField(max_length=40, validators=[validate_code])
     result_format = models.CharField(
         max_length=11,
@@ -348,6 +358,10 @@ class Requirement(models.Model):
             ):
                 errors["container"] = _(
                     "Choose a container of the same specimen type in this planned visit."
+                )
+            elif first.storage_condition != self.storage_condition:
+                errors["storage_condition"] = _(
+                    "All tests on a container must share the same required condition."
                 )
         if self.result_format == ResultFormat.NUMERIC:
             if not self.unit or not self.unit.strip():

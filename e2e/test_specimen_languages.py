@@ -215,6 +215,7 @@ def test_localized_dispatch_query_and_reconciliation(page, view, language):
     page.get_by_role("link", name=ui["receipt"], exact=True).press("Enter")
     field(dialog, ui["scan"]).fill("OTHER-00")
     field(dialog, ui["receipt_location"]).fill("Dock  07")
+    pick(dialog.locator('select[name="temperature"]'), "unknown")
     pick(field(dialog, ui["suitability"]), "accepted")
     save = dialog.get_by_role("button", name=ui["receipt"], exact=True)
     save.press("Enter")

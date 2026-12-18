@@ -402,6 +402,8 @@ def _research_dialog_paths():
     )
     staff_targets = {
         "study-create": [],
+        "study-range-record": [aurora.pk, accepted.requirement_id],
+        "study-range-correct": [aurora.pk, aurora.reference_ranges.get(replacement=None).pk],
         "study-site-add": [orbit.pk],
         "study-site-change": [orbit.study_sites.get().pk],
         "study-member-add": [orbit.pk],
@@ -427,6 +429,7 @@ def _research_dialog_paths():
         "visit-create": [pending.participant_id],
         "visit-status": [pending.pk],
         "specimen-dispatch": [pending.pk],
+        "specimen-correct-arrival": [accepted.pk],
         "specimen-receive": [in_transit.pk],
         "specimen-missing": [in_transit.pk],
         "specimen-unexpected": [in_transit.visit_id],

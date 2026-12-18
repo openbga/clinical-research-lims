@@ -31,8 +31,9 @@ from .selectors import batches_for, current_spec, preview, published_codes, stal
 
 STALE_PREVIEW = gettext_lazy("The transfer changed. Check the latest rows before preparing a file.")
 STALE_BATCH = gettext_lazy(
-    "A release has changed. Void this preparation only if it is still unsent. "
-    "If delivery already took place, a supervisor can record it with the delivery reference."
+    "A release or specimen condition has changed. Void this preparation only if it is still "
+    "unsent. If delivery already took place, a supervisor can record it with the delivery "
+    "reference."
 )
 OUTSTANDING = gettext_lazy(
     "Record the handoff or void the prepared transfer before revising the specification."

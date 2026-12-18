@@ -33,29 +33,38 @@
           {% endif %}
           {% list_results items=plan.containers empty_title=_("No requirements") empty_body=requirements_empty_body %}
           <div class="vr-table-wrap overflow-visible"><table class="table table-hover vr-table" aria-labelledby="plan-{{ plan.pk }}-heading">
-            <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Result format" %}</th>{% if can_edit %}<th scope="col">{% translate "Actions" %}</th>{% endif %}</tr></thead>
+            <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Required condition" %}</th><th scope="col">{% translate "Result format" %}</th>{% if can_edit %}<th scope="col">{% translate "Actions" %}</th>{% endif %}</tr></thead>
             <tbody>{% for container in plan.containers %}{% for item in container.tests %}
               <tr>
-                <th scope="row" class="text-wrap vr-break-anywhere">{% if can_edit %}<a class="vr-row-link vr-break-anywhere" href="{% url 'requirement-edit' item.pk %}">{{ item.test_code }}<span class="visually-hidden">{% blocktranslate with plan=plan %} in {{ plan }}{% endblocktranslate %}</span></a>{% else %}{{ item.test_code }}{% endif %}</th>
+                <th scope="row" class="text-wrap vr-break-anywhere">{% if can_edit and container.storage_condition or can_edit and not item.container_id %}<a class="vr-row-link vr-break-anywhere" href="{% url 'requirement-edit' item.pk %}">{{ item.test_code }}<span class="visually-hidden">{% blocktranslate with plan=plan %} in {{ plan }}{% endblocktranslate %}</span></a>{% else %}{{ item.test_code }}{% endif %}</th>
                 <td class="text-wrap vr-break-anywhere">{{ container.test_code }}</td>
                 <td class="text-wrap vr-break-anywhere">{{ item.specimen_type }}</td>
+                <td class="text-wrap vr-break-anywhere">{{ item.get_storage_condition_display|default:_("Not specified") }}
+                  {% if can_edit and not container.storage_condition %}<div class="small">{% translate "Edit the first test to set the required condition." %}</div>{% endif %}
+                </td>
                 <td class="vr-wrap vr-break-anywhere"><span>{{ item.get_result_format_display }}{% if item.unit %} · {{ item.unit }}{% elif item.allowed_codes %}<br>{{ item.allowed_codes|join:", " }}{% endif %}</span></td>
                 {% if can_edit %}<td>
                   {% capture as actions_label %}{% translate "Actions" %}<span class="visually-hidden">{% blocktranslate with code=item.test_code plan=plan %} for {{ code }} in {{ plan }}{% endblocktranslate %}</span>{% endcapture %}
                   {% more_actions label=actions_label small=True %}
                     {% if not item.container_id %}
-                      <li><a class="dropdown-item" href="{% url 'requirement-test-add' item.pk %}">{% translate "Add test" %}</a></li>
+                      {% if container.storage_condition %}
+                        <li><a class="dropdown-item" href="{% url 'requirement-test-add' item.pk %}">{% translate "Add test" %}</a></li>
+                      {% else %}
+                        <li><button type="button" class="dropdown-item" disabled>{% translate "Add test" %}</button></li>
+                      {% endif %}
                     {% endif %}
                     {% if not item.container_id and container.tests|length > 1 %}
                       <li><button type="button" class="dropdown-item" disabled>{% translate "Move test" %}</button></li>
                       <li><button type="button" class="dropdown-item" disabled>{% translate "Remove" context "remove protocol requirement" %}</button></li>
                       <li class="dropdown-item-text small text-wrap">{% translate "Move or remove the additional tests before moving or removing the first test." %}</li>
                     {% else %}
-                      {% if item.container_id or container.can_join %}
+                      {% if not container.storage_condition %}
+                        <li><button type="button" class="dropdown-item" disabled>{% translate "Move test" %}</button></li>
+                      {% elif item.container_id or container.can_join %}
                         <li><a class="dropdown-item" href="{% url 'requirement-move' item.pk %}">{% translate "Move test" %}</a></li>
                       {% else %}
                         <li><button type="button" class="dropdown-item" disabled>{% translate "Move test" %}</button></li>
-                        <li class="dropdown-item-text small text-wrap">{% translate "There is no other container of this type in this visit." %}</li>
+                        <li class="dropdown-item-text small text-wrap">{% translate "No other container in this visit has the same specimen type and required condition." %}</li>
                       {% endif %}
                       <li><a class="dropdown-item" href="{% url 'requirement-remove' item.pk %}">{% translate "Remove" context "remove protocol requirement" %}<span class="visually-hidden">{% blocktranslate with code=item.test_code plan=plan %} {{ code }} from {{ plan }}{% endblocktranslate %}</span></a></li>
                     {% endif %}

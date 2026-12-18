@@ -12,7 +12,7 @@ from django.db.models.functions import Coalesce
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy, pgettext_lazy
 
-from .layout import OPTIONAL_FIELDS
+from .layout import RANGE_FIELDS
 
 
 class Specification(models.Model):
@@ -114,7 +114,7 @@ class TransferRow(models.Model):
 
     @property
     def has_range_columns(self):
-        return not self.cells.keys().isdisjoint(OPTIONAL_FIELDS)
+        return not self.cells.keys().isdisjoint(RANGE_FIELDS)
 
 
 DELIVERY_LABELS = {

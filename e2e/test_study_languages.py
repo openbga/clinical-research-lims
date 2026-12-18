@@ -23,6 +23,8 @@ LANGUAGES = {
         "visits": "Visitas",
         "current_version": "Vigente",
         "qc_hold": "Retenido por control de calidad",
+        "condition": "Condición requerida",
+        "frozen": "Congelado",
         "format": "Formato del resultado",
         "coded": "Codificado",
         "codes": "Códigos permitidos",
@@ -58,6 +60,8 @@ LANGUAGES = {
         "visits": "Visiten",
         "current_version": "Aktuell",
         "qc_hold": "QK-Sperre",
+        "condition": "Vorgeschriebene Bedingung",
+        "frozen": "Gefroren",
         "format": "Ergebnisformat",
         "coded": "Kodiert",
         "codes": "Zulässige Codes",
@@ -93,6 +97,8 @@ LANGUAGES = {
         "visits": "Visites",
         "current_version": "En vigueur",
         "qc_hold": "Bloqué pour contrôle qualité",
+        "condition": "Condition requise",
+        "frozen": "Congelé",
         "format": "Format du résultat",
         "coded": "Codé",
         "codes": "Codes autorisés",
@@ -203,6 +209,7 @@ def test_study_formats_and_closeout_in_each_language(page, code, missing_closeou
     expect(editor).to_be_focused()
     editor.press("Enter")
 
+    pick(field(dialog, ui["condition"]), label=ui["frozen"])
     pick(field(dialog, ui["format"]), label=ui["coded"])
     codes = field(dialog, ui["codes"])
     codes.fill("007\nA-2")
@@ -217,11 +224,13 @@ def test_study_formats_and_closeout_in_each_language(page, code, missing_closeou
     unit.fill("")
     save.press("Enter")
     expect(dialog).to_be_hidden()
+    expect(page.locator("table")).to_contain_text(ui["frozen"])
     expect(page.locator("table")).to_contain_text(ui["coded"])
     expect(page.locator("table")).to_contain_text("007, A-2")
     expect(page.get_by_text(ui["revision"], exact=True)).to_be_visible()
     expect(page.get_by_text("Unchanged synthetic reason", exact=True)).to_be_visible()
     item.refresh_from_db()
+    assert item.storage_condition == "frozen"
     assert item.result_format == "coded"
     assert item.allowed_codes == ["007", "A-2"]
     check_layout(page, ui["width"])

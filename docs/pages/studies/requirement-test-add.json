@@ -11,7 +11,7 @@
       "title": "Check the container",
       "steps": [
         "Check the planned visit, time point and first test code above the form.",
-        "Check the inherited [[Specimen type]]."
+        "Check the inherited [[Specimen type]] and [[Required condition]]."
       ]
     },
     {
@@ -35,6 +35,10 @@
         {
           "label": "Specimen type",
           "description": "Read-only. Change it on the first test to update every test on the container."
+        },
+        {
+          "label": "Required condition",
+          "description": "Read-only. If the transport and storage condition is missing or needs a change, edit the first test before adding another."
         },
         {
           "label": "Test code",
@@ -87,6 +91,7 @@
     "studies/tests/test_protocol_grouping_views.py",
     "e2e/test_protocol_grouping.py",
     "studies/views.py",
-    "studies/templates/studies/schedule.html"
+    "studies/templates/studies/schedule.html",
+    "studies/tests/test_storage_conditions.py"
   ]
 }

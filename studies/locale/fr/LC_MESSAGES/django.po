@@ -1943,13 +1943,9 @@ msgstr "Un changement de type d’échantillon s’applique à toutes les analys
 msgid "Destination container"
 msgstr "Contenant de destination"
 
-#: studies/forms.py:314
-msgid ""
-"The first test code identifies each container. Only other containers of the same type in "
-"this visit are listed."
-msgstr ""
-"Le code de la première analyse identifie chaque contenant. Seuls les autres contenants du "
-"même type de cette visite sont affichés."
+#: forms.py
+msgid "The first test code identifies each container. Only containers with the same specimen type and required condition in this visit are listed."
+msgstr "Le code de la première analyse identifie le contenant. Seuls les contenants de cette visite de même type d’échantillon et de même condition requise sont proposés."
 
 #: studies/forms.py:319
 msgid "This destination is unavailable. Reload the draft and choose again."
@@ -1997,9 +1993,9 @@ msgstr ""
 msgid "This test already has its own container."
 msgstr "Cette analyse a déjà son propre contenant."
 
-#: studies/protocols.py:296
-msgid "Choose another container of the same type in this visit."
-msgstr "Choisissez un autre contenant du même type pour cette visite."
+#: protocols.py
+msgid "Choose a container with the same specimen type and required condition in this visit."
+msgstr "Choisissez un contenant de cette visite de même type d’échantillon et de même condition requise."
 
 #: studies/templates/studies/_closeout_summary.html:5
 #: studies/templates/studies/closeout.html:12
@@ -2035,9 +2031,9 @@ msgstr "Actions"
 msgid " for %(code)s in %(plan)s"
 msgstr " pour %(code)s dans %(plan)s"
 
-#: studies/templates/studies/protocol_detail.html:89
-msgid "There is no other container of this type in this visit."
-msgstr "Aucun autre contenant de ce type n’est prévu pour cette visite."
+#: templates/studies/schedule.html
+msgid "No other container in this visit has the same specimen type and required condition."
+msgstr "Aucun autre contenant de cette visite n’a le même type d’échantillon et la même condition requise."
 
 #: studies/templates/studies/protocol_detail.html:100
 #, python-format
@@ -2246,3 +2242,51 @@ msgstr "Remplace la version %(version)s"
 #, python-format
 msgid "Replaced by version %(version)s"
 msgstr "Remplacée par la version %(version)s"
+
+#: models.py
+msgid "Ambient"
+msgstr "Température ambiante"
+
+#: models.py
+msgid "Refrigerated"
+msgstr "Réfrigéré"
+
+#: models.py
+msgid "Frozen"
+msgstr "Congelé"
+
+#: models.py
+msgid "Deep frozen"
+msgstr "Surgelé"
+
+#: models.py
+msgid "All tests on a container must share the same required condition."
+msgstr "Toutes les analyses d’un contenant doivent avoir la même condition requise."
+
+#: forms.py templates/studies/schedule.html templates/studies/visit_detail.html
+msgid "Required condition"
+msgstr "Condition requise"
+
+#: forms.py
+msgid "Choose a condition"
+msgstr "Choisir une condition"
+
+#: forms.py
+msgid "Choose the transport and storage condition for the whole container."
+msgstr "Choisissez la condition de transport et de conservation pour tout le contenant."
+
+#: forms.py
+msgid "Edit the first test to change the transport and storage condition."
+msgstr "Modifiez la première analyse pour changer la condition de transport et de conservation."
+
+#: templates/studies/schedule.html templates/studies/visit_detail.html
+msgid "Not specified"
+msgstr "Non précisée"
+
+#: protocols.py templates/studies/protocol_detail.html
+msgid "Set the required transport and storage condition on each container before publication."
+msgstr "Avant la publication, indiquez la condition de transport et de conservation requise pour chaque contenant."
+
+#: actions.py protocols.py templates/studies/schedule.html
+msgid "Edit the first test to set the required condition."
+msgstr "Modifiez la première analyse pour définir la condition requise."
