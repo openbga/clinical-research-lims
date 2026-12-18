@@ -39,13 +39,21 @@ from .models import (
     Disposition,
     InstrumentReason,
     Quality,
+    RepeatReason,
+    RepeatRequest,
     RequestDisposition,
     Result,
     ResultReview,
     TestRequest,
 )
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
-from .selectors import State, result_worklist, with_request_masking, with_result_state
+from .selectors import (
+    State,
+    reportable_observations,
+    result_worklist,
+    with_request_masking,
+    with_result_state,
+)
 
 STALE = gettext_lazy("This result changed. Open the test request again and check its status.")
 
@@ -103,7 +111,7 @@ def _reason(reason, *, required):
 
 
 def _roles(intent):
-    if intent == "entry":
+    if intent in ("entry", "repeat"):
         return ENTRY_ROLES
     if intent == "review" or intent in Disposition.values:
         return REVIEW_ROLES
@@ -114,9 +122,9 @@ def _roles(intent):
 def _latest(actor, request, study_id, intent):
     require_result_access(actor, study_id, request.requirement.test_code)
     revisions = request.results()
-    if intent != "entry" and revisions.filter(entered_by=actor).exists():
+    if intent not in ("entry", "repeat") and revisions.filter(entered_by=actor).exists():
         raise PermissionDenied(_("Another person must review this result."))
-    return revisions.select_related("review").order_by("-revision").first()
+    return revisions.select_related("review__reported", "repeat").order_by("-revision").first()
 
 
 def _confirmation_scope(actor, study_id, intent):
@@ -152,6 +160,7 @@ def _proof(actor, request, study_id, intent, latest, sequence):
         latest.pk if latest else 0,
         latest.revision if latest else 0,
         latest.review.pk if latest and hasattr(latest, "review") else 0,
+        latest.repeat.pk if latest and hasattr(latest, "repeat") else 0,
         sequence,
         masking_state(actor, study_id),
     ]
@@ -241,6 +250,8 @@ def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_se
         raise ValidationError(STALE, code="stale")
     if (action == Disposition.CLOSE) != (intent == Disposition.REOPEN):
         raise ValidationError(_("Check whether this test request is open or closed."))
+    if latest and hasattr(latest, "repeat") and intent != "entry":
+        raise ValidationError(STALE, code="stale")
     return actor, request, latest
 
 
@@ -254,7 +265,9 @@ def _require_completed_review(latest):
 
 @sensitive_variables()
 def _observation(request, value, qc, reason, previous=None):
-    _require_completed_review(previous)
+    repeating = previous and hasattr(previous, "repeat")
+    if not repeating:
+        _require_completed_review(previous)
     if qc not in Quality.values:
         raise ValidationError({"qc": _("Choose a quality control disposition.")})
     requirement = request.requirement
@@ -267,14 +280,18 @@ def _observation(request, value, qc, reason, previous=None):
         **_value(requirement, value),
         reason=_reason(reason, required=previous is not None or qc == Quality.HOLD),
     )
+    if previous:
+        result.repeat_count = previous.repeat_count + int(repeating)
+        result.observation = result.repeat_count + 1 if repeating else previous.reported.observation
     if result.number is not None:
         result.range_on, result.reference_range = request.entry_range
         result.range_indicator = ranges.compare(result.number, result.reference_range)
     if (
         previous
+        and not repeating
         and previous.released_at
         and (result.value, qc, result.reference_range_id)
-        == (previous.value, previous.qc, previous.reference_range_id)
+        == (previous.reported.value, previous.reported.qc, previous.reported.reference_range_id)
     ):
         raise ValidationError(
             _("An amendment must change the value, precision, reference range or QC disposition.")
@@ -299,6 +316,38 @@ def _append(actor, result, *, batch=None, instrument=None, line=None):
 
 @sensitive_variables()
 @transaction.atomic
+def request_repeat(
+    *,
+    actor,
+    request_id,
+    expected_revision,
+    expected_sequence=0,
+    category,
+    note="",
+    token=None,
+):
+    actor, request, latest = _lock(
+        actor, request_id, None, "repeat", expected_revision, expected_sequence, token
+    )
+    if not latest:
+        raise ValidationError(_("Record a result before requesting a repeat."))
+    if category not in RepeatReason.values:
+        raise ValidationError({"category": _("Choose a repeat reason.")})
+    if not isinstance(note, str) or "\x00" in note or len(note.strip()) > 500:
+        raise ValidationError({"note": _("Enter up to 500 characters.")})
+    if not note.strip() and category in (RepeatReason.SPONSOR, RepeatReason.OTHER):
+        raise ValidationError({"note": _("Give the sponsor reference or explain the reason.")})
+    repeat = RepeatRequest.objects.create(
+        after=latest, category=category, note=note.strip(), actor=actor
+    )
+    record_event(
+        actor=actor, action="result.repeat_requested", obj=request, after={"repeat": repeat.pk}
+    )
+    return repeat
+
+
+@sensitive_variables()
+@transaction.atomic
 def submit_result(
     *,
     actor,
@@ -307,14 +356,18 @@ def submit_result(
     value,
     qc,
     expected_revision,
+    repeat_id=None,
     expected_sequence=0,
     reason="",
     token=None,
 ):
-    """A first entry, correction after a return, resolution of a hold, or proposed amendment."""
+    """Append one entry. A pending repeat must be confirmed explicitly."""
     actor, request, previous = _lock(
         actor, request_id, specimen_id, "entry", expected_revision, expected_sequence, token
     )
+    pending = getattr(previous, "repeat", None)
+    if (pending.pk if pending else None) != repeat_id or (pending and type(repeat_id) is not int):
+        raise ValidationError(STALE, code="stale")
     observation = _observation(request, value, qc, reason, previous)
     return _append(actor, observation)
 
@@ -499,20 +552,30 @@ def review_result(
     expected_revision,
     expected_sequence=0,
     decision,
+    reported_id=None,
     reason="",
     token=None,
 ):
     """Decide only on the current QC-passed observation. A return never overwrites the entry."""
-    actor, _request, result = _lock(
+    actor, request, result = _lock(
         actor, request_id, specimen_id, "review", expected_revision, expected_sequence, token
     )
     if result is None or result.qc != Quality.PASS or hasattr(result, "review"):
         raise ValidationError(_("This test request has no result awaiting review."))
     if decision not in Decision.values:
         raise ValidationError({"decision": _("Choose a review decision.")})
-    reason = _reason(reason, required=decision == Decision.RETURN)
+    choose = decision == Decision.RELEASE and result.repeat_count > 0
+    if choose:
+        eligible = reportable_observations(
+            request.results().select_related("review").order_by("revision")
+        )
+        if type(reported_id) is not int or reported_id not in {row.pk for row in eligible}:
+            raise ValidationError({"reported_id": _("Choose a reported observation.")})
+    elif reported_id is not None:
+        raise ValidationError(_("Choose an observation only when releasing a repeat."))
+    reason = _reason(reason, required=choose or decision == Decision.RETURN)
     review = ResultReview.objects.create(
-        result=result, reviewer=actor, decision=decision, reason=reason
+        result=result, reviewer=actor, decision=decision, reason=reason, reported_id=reported_id
     )
     record_event(
         actor=actor,

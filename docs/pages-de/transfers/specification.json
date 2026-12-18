@@ -16,7 +16,7 @@
       "title": "Spezifikation überarbeiten",
       "steps": [
         "Gehen Sie von der gespeicherten Zuordnung aus. Prüfen Sie neue Tests und neue Spalten, bevor Sie andere Überschriften ändern.",
-        "Geben Sie unter [[Optionale Spaltenüberschriften]] Überschriften für die gewünschten Angaben zu Referenzbereich oder Probenzustand ein. Löschen Sie die Überschrift, um die Spalte wegzulassen.",
+        "Benennen Sie unter [[Optionale Spaltenüberschriften]] die gewünschten Spalten für Referenzbereich, Probenzustand oder Wiederholungen. Lassen Sie die Überschrift leer, um die Spalte wegzulassen.",
         "Begründen Sie die Änderung unter [[Grund für diese Version]] und wählen Sie [[Spezifikation speichern]].",
         "Prüfen Sie die nächste Vorschau auf der Studienseite. Bereits gespeicherte Transferdateien behalten ihre ursprüngliche Struktur."
       ]
@@ -96,7 +96,7 @@
         },
         {
           "label": "Ursprüngliches Ergebnis",
-          "description": "Der exakte freigegebene Wert einschließlich nachgestellter Dezimalnullen im Messwert, Leerzeichen in qualitativen Beobachtungen und führender Nullen in Laborergebniscodes. Die Zuordnung zum Sponsorcode betrifft nur den Test."
+          "description": "Der exakte freigegebene Wert einschließlich nachgestellter Dezimalnullen im Messwert, Leerzeichen in qualitativen Beobachtungen und führender Nullen in Laborergebniscodes. Die Zuordnung zum Sponsorcode betrifft nur den Test. Nach einer Wiederholung enthält die Datei nur den von der prüfenden Person gewählten Wert und gegebenenfalls den zugehörigen Referenzbereich."
         },
         {
           "label": "Ursprüngliche Einheit",
@@ -108,7 +108,7 @@
         },
         {
           "label": "Ergebnisrevision",
-          "description": "Revision des freigegebenen Ergebnisses für diesen Testauftrag."
+          "description": "Revision des freigegebenen Ergebnisses für diesen Testauftrag. Die Revision kennzeichnet die Freigabeentscheidung, auch wenn die prüfende Person eine frühere Beobachtung gewählt hat."
         },
         {
           "label": "Freigabezeit (UTC)",
@@ -136,7 +136,7 @@
       "title": "Optionale Spaltenüberschriften",
       "paragraphs": [
         "Die CSV-Datei enthält am Ende jede hier benannte Spalte. Es gelten dieselben Regeln für Überschriften wie oben. Lassen Sie die Überschrift leer, um die Spalte wegzulassen. Frühere Transfers behalten ihre ursprünglichen Spalten.",
-        "Grenzen und Indikator stammen auch nach Korrektur des Referenzbereichs aus der freigegebenen Revision. Bei qualitativen und codierten Ergebnissen bleiben alle drei Felder leer."
+        "Grenzen und Indikator stammen auch nach Korrektur des Referenzbereichs aus der gewählten Beobachtung. Bei qualitativen und codierten Ergebnissen bleiben alle drei Felder leer."
       ],
       "items": [
         {
@@ -154,6 +154,10 @@
         {
           "label": "Probenzustand",
           "description": "Bei der Vorbereitung aktuelle Codes zum Zustand bei Eingang, durch Kommas in einer Zelle getrennt. Ohne erfasste Codes bleibt sie leer. Temperatur, Loggerreferenz und Notizen werden nicht übertragen."
+        },
+        {
+          "label": "Anzahl der Wiederholungen",
+          "description": "Anzahl der bei der Freigabe für diesen Testauftrag erfassten zusätzlichen Beobachtungen. Die erste Beobachtung und Korrekturen zählen nicht mit. Ohne Wiederholungen steht hier 0."
         }
       ]
     },

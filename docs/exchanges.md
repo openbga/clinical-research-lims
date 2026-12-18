@@ -108,16 +108,23 @@ The first handoff for a request is `NEW`. When a batch is rejected, sending the 
 release again is `REISSUE`. Sending a later release is `CORRECTION` if that request
 has a prior handoff. Use the previous transfer and release ID carried in the row to
 match the earlier delivery, even when the sponsor test mapping has changed. The
-default columns are `PRIOR_BATCH` and `PRIOR_RELEASE`. A pending correction affects
-only its test request and blocks any unsent preparation containing the earlier release.
+default columns are `PRIOR_BATCH` and `PRIOR_RELEASE`. A pending correction or repeat
+affects only its test request and blocks any unsent preparation containing the earlier release.
 A void preparation creates no delivery history.
 
 Closure without a result stays in the laboratory's request history. It produces no
 observation or sponsor row. Agree with the sponsor on repeated barcodes, use of the
 prior release references for replacements, and a separate way to report absence.
 
+After a repeat, the sponsor receives only the observation the reviewer chose. The
+release ID, revision and release time identify the decision even when the reviewer
+chose an earlier observation. Repeat reasons and the reviewer’s justification stay
+in the laboratory’s history. A heading for **Repeat count** adds the number of
+additional observations at release. A test with no repeats has `0`. A correction
+of an observation leaves this count unchanged.
+
 A specification can add any of three range columns by giving each a heading.
-Lower and upper limits use the released revision’s original decimal precision and unit.
+Lower and upper limits use the reported observation’s original decimal precision and unit.
 An absent limit is empty. The indicator is `low`, `within` (limits included), `high`
 or `none` for a numeric result without a recorded range, including earlier revisions.
 All three cells are empty for qualitative and coded results. A later range correction

@@ -446,6 +446,7 @@ def _research_dialog_paths():
         "result-entry": [accepted.pk],
         "result-review": [review.pk],
         "result-request-entry": [pending_entry.pk],
+        "result-request-repeat": [review.test_requests.get().pk],
         "result-request-review": [review.test_requests.get().pk],
         "result-request-close": [pending_entry.pk],
         "result-request-reopen": [closed.pk],

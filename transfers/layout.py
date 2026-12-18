@@ -45,7 +45,10 @@ RANGE_FIELDS = {
     "range_upper": gettext_lazy("Range upper limit"),
     "range_indicator": gettext_lazy("Range indicator"),
 }
-OPTIONAL_FIELDS = RANGE_FIELDS | {"specimen_condition": gettext_lazy("Specimen condition")}
+OPTIONAL_FIELDS = RANGE_FIELDS | {
+    "specimen_condition": gettext_lazy("Specimen condition"),
+    "repeat_count": gettext_lazy("Repeat count"),
+}
 FIELDS = REQUIRED_FIELDS | OPTIONAL_FIELDS
 DEFAULT_HEADERS = {key: key.upper() for key in REQUIRED_FIELDS}
 EDC_PROFILE = "EDC1"

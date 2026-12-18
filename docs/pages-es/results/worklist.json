@@ -33,9 +33,9 @@
       ]
     },
     {
-      "title": "Buscar resultados retenidos o devueltos",
+      "title": "Buscar retenciones, devoluciones o repeticiones",
       "steps": [
-        "Elija [[Retenido por control de calidad]] o [[Devuelto]] en [[Estado]].",
+        "Elija [[Retenido por control de calidad]], [[Devuelto]] o [[Pendiente de repetición]] en [[Estado]].",
         "Seleccione [[Aplicar]] y abra la fila de una prueba a la que tenga acceso para leer el motivo."
       ]
     }
@@ -81,7 +81,11 @@
         },
         {
           "label": "Estado",
-          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto permite registrar una corrección como nueva revisión. Si nunca se ha liberado un resultado de la solicitud, un revisor independiente también puede cerrarla sin resultado. Liberado indica que la revisión actual superó la revisión independiente. Cerrada sin resultado suspende el registro hasta que se reabra la solicitud desde su ficha. El estado corresponde solo a esta prueba."
+          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto permite registrar una corrección como nueva revisión. Si nunca se ha liberado un resultado de la solicitud, un revisor independiente también puede cerrarla sin resultado. Liberado indica que un revisor aprobó un valor para su transferencia. Tras una repetición, el indicador corresponde a la observación elegida. Cerrada sin resultado suspende el registro hasta que se reabra la solicitud desde su ficha. El estado corresponde solo a esta prueba."
+        },
+        {
+          "label": "Pendiente de repetición",
+          "description": "Se ha solicitado una repetición. Abra la prueba para registrar la nueva observación. Se bloquean la revisión, las nuevas transferencias de esta prueba y el cierre del estudio hasta que se resuelva la repetición."
         },
         {
           "label": "Estudio",

@@ -20,7 +20,7 @@
       "title": "Revise a layout",
       "steps": [
         "Start with the saved mapping. Check new tests and any new columns before changing other headings.",
-        "Under [[Optional column headings]], name any range or specimen condition column the sponsor needs. Clear a heading to omit the column.",
+        "Under [[Optional column headings]], name the columns the sponsor needs for ranges, specimen condition or repeat count. Clear a heading to omit that column.",
         "Explain the change in [[Reason for this version]] and choose [[Save specification]].",
         "Check the next preview on the study page. Existing transfer files keep their original layout."
       ]
@@ -100,7 +100,7 @@
         },
         {
           "label": "Original result",
-          "description": "The exact released value, including trailing decimal zeros in a measurement, spacing in a qualitative observation or leading zeros in a laboratory result code. The sponsor test code mapping applies only to the test."
+          "description": "The exact released value, including trailing decimal zeros in a measurement, spacing in a qualitative observation or leading zeros in a laboratory result code. The sponsor test code mapping applies only to the test. After a repeat, only the value the reviewer chose and its range can appear in the file."
         },
         {
           "label": "Original unit",
@@ -112,7 +112,7 @@
         },
         {
           "label": "Result revision",
-          "description": "The revision of this test request’s released result."
+          "description": "The revision of this test request’s released result. The revision identifies the release decision even if the reviewer chose an earlier observation."
         },
         {
           "label": "Released at (UTC)",
@@ -140,7 +140,7 @@
       "title": "Optional column headings",
       "paragraphs": [
         "The CSV appends each column you name here. Use the same heading rules as above. Leave a heading blank to omit that column. Earlier transfers keep their original columns.",
-        "Limits and indicators come from the released revision, even after a range correction. All three fields are blank for qualitative and coded results."
+        "Limits and indicators come from the reported observation, even after a range correction. All three fields are blank for qualitative and coded results."
       ],
       "items": [
         {
@@ -158,6 +158,10 @@
         {
           "label": "Specimen condition",
           "description": "Latest arrival condition codes when the file is prepared, separated by commas in one cell. Blank if no codes were recorded. The file excludes temperature, logger reference and notes."
+        },
+        {
+          "label": "Repeat count",
+          "description": "Number of additional observations recorded for this test request at release. The first observation and corrections do not count. A test with no repeats shows 0."
         }
       ]
     },

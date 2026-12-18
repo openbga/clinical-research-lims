@@ -61,9 +61,9 @@ succeeded before taking the dump. Allow time to read every stored file.
   discrepancies, storage units, boxes and current placements across all studies. It writes only a count and a combined
   SHA-256 digest for each table. Barcodes, locations and query text stay
   out of the output.
-- `result_inventory` reads every result revision and review decision across all
+- `result_inventory` reads every result revision, repeat request and review decision across all
   studies, including results that never went to a sponsor. It writes only a
-  count and a combined SHA-256 digest for each of the two tables.
+  count and a combined SHA-256 digest for each table.
 - `transfer_inventory` checks frozen sponsor files across all studies, including
   voided transfers. It writes the file count and a SHA-256 digest covering each
   transfer ID and file checksum. With `--include-events`, it also writes a count

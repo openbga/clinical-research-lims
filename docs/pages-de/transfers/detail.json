@@ -108,7 +108,7 @@
         },
         {
           "label": "Nicht senden",
-          "description": "Eine Freigabe ist nicht mehr geeignet oder die in der Datei enthaltenen Codes zum Probenzustand haben sich geändert. Download und Übergabe sind blockiert. Ist die Datei noch ungesendet, verwerfen Sie heruntergeladene Kopien und annullieren Sie den Transfer, bevor Sie zur Studie zurückkehren. Wurde sie bereits geliefert, sichern Sie die Referenz und informieren Sie die Laboraufsicht. Eine ausstehende Korrektur setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
+          "description": "Eine Freigabe ist nicht mehr geeignet oder die in der Datei enthaltenen Codes zum Probenzustand haben sich geändert. Download und Übergabe sind blockiert. Ist die Datei noch ungesendet, verwerfen Sie heruntergeladene Kopien und annullieren Sie den Transfer, bevor Sie zur Studie zurückkehren. Wurde sie bereits geliefert, sichern Sie die Referenz und informieren Sie die Laboraufsicht. Eine ausstehende Korrektur oder Wiederholung setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
         },
         {
           "label": "Antwort ausstehend",
@@ -201,15 +201,19 @@
         },
         {
           "label": "Test / Ergebnis",
-          "description": "Über dem fixierten numerischen Messwert, der qualitativen Textbeobachtung oder dem Laborergebniscode steht der Testcode des Sponsors. Messwerte behalten ihre ursprüngliche Einheit. Bei qualitativen und codierten Ergebnissen bleibt die Einheit in der CSV-Datei leer. Importieren Sie Ergebnisse als Text, damit Leerzeichen, führende Nullen in Codes und nachgestellte Dezimalnullen in Messwerten erhalten bleiben."
+          "description": "Über dem fixierten numerischen Messwert, der qualitativen Textbeobachtung oder dem Laborergebniscode steht der Testcode des Sponsors. Messwerte behalten ihre ursprüngliche Einheit. Bei qualitativen und codierten Ergebnissen bleibt die Einheit in der CSV-Datei leer. Importieren Sie Ergebnisse als Text, damit Leerzeichen, führende Nullen in Codes und nachgestellte Dezimalnullen in Messwerten erhalten bleiben. Nach einer Wiederholung enthält die Datei nur den von der prüfenden Person gewählten Wert und gegebenenfalls den zugehörigen Referenzbereich."
+        },
+        {
+          "label": "Anzahl der Wiederholungen",
+          "description": "Falls vereinbart, steht unter dem gemeldeten Wert die Anzahl der zusätzlichen Beobachtungen zum Zeitpunkt der Freigabe. Korrekturen zählen nicht mit. Ohne Wiederholungen steht hier 0."
         },
         {
           "label": "Referenzbereich",
-          "description": "Zeigt nur die in der Dateispezifikation gewählten Grenzen und den Indikator. Auch nach einer Korrektur stammen sie aus der freigegebenen Revision. Die Codes sind low, within, high und none (kein erfasster Bereich). Ein Strich bedeutet, dass die gewählten Felder leer sind."
+          "description": "Zeigt nur die in der Dateispezifikation gewählten Grenzen und den Indikator. Auch nach einer Korrektur stammen sie aus der gewählten Beobachtung. Die Codes sind low, within, high und none (kein erfasster Bereich). Ein Strich bedeutet, dass die gewählten Felder leer sind."
         },
         {
           "label": "Freigabe / Revision",
-          "description": "Die Freigabe-ID und die Revisionsnummer stehen oberhalb der Protokollversion."
+          "description": "Die Freigabe-ID und die Revisionsnummer stehen oberhalb der Protokollversion. Die Revision kennzeichnet die Freigabeentscheidung, auch wenn die prüfende Person eine frühere Beobachtung gewählt hat."
         },
         {
           "label": "Lieferung",

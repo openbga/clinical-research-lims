@@ -30,19 +30,21 @@ from .forms import (
     DispositionForm,
     EntryForm,
     ImportForm,
+    RepeatForm,
     ReviewForm,
     WorklistFilter,
     discard_uploads,
 )
 from .models import Decision, Disposition, Quality, TestRequest
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
-from .selectors import State, entry_studies, file_studies, result_worklist
+from .selectors import State, entry_studies, file_studies, reportable_observations, result_worklist
 from .services import (
     STALE,
     confirm_import,
     confirmation_token,
     decide_request,
     preview_import,
+    request_repeat,
     review_result,
     submit_result,
 )
@@ -119,27 +121,37 @@ def _record(request, pk, *, legacy, intent=None):
     roles = effective_roles(actor)
     can_enter = bool(roles.intersection(ENTRY_ROLES))
     can_review = bool(roles.intersection(REVIEW_ROLES))
-    if intent and not (can_enter if intent == "entry" else can_review):
+    if intent and not (can_enter if intent in ("entry", "repeat") else can_review):
         raise PermissionDenied
     revisions = list(
         row.results()
-        .select_related("entered_by", "review__reviewer", "reference_range")
+        .select_related(
+            "entered_by",
+            "review__reviewer",
+            "reference_range",
+            "review__reported__entered_by",
+            "review__reported__reference_range",
+            "repeat__actor",
+        )
         .order_by("revision")
     )
     is_entrant = any(r.entered_by_id == actor.pk for r in revisions)
-    if intent and intent != "entry" and is_entrant:
+    if intent and intent not in ("entry", "repeat") and is_entrant:
         raise PermissionDenied
     prior_release = next((r for r in reversed(revisions[:-1]) if r.released_at), None)
     actions = {}
     if can_enter:
         entry = {
             State.NEW: _("Record result"),
+            State.REPEAT: _("Record repeat"),
             State.RELEASED: _("Amend result"),
             State.RETURNED: _("Correct result"),
             State.HOLD: _("Update held result"),
         }.get(row.result_state)
         if entry:
             actions["entry"] = entry
+        if revisions and row.result_state not in (State.CLOSED, State.REPEAT):
+            actions["repeat"] = _("Request repeat")
     if can_review and not is_entrant:
         if row.result_state == State.REVIEW:
             actions["review"] = _("Review result")
@@ -147,9 +159,12 @@ def _record(request, pk, *, legacy, intent=None):
             actions["reopen"] = Disposition.REOPEN.label
         elif not prior_release and row.result_state in (State.NEW, State.HOLD, State.RETURNED):
             actions["close"] = Disposition.CLOSE.label
+    latest = revisions[-1] if revisions else None
     return {
         **context,
-        "latest": revisions[-1] if revisions else None,
+        "latest": latest,
+        "current": latest.reported if latest else None,
+        "repeat_count": latest.repeat_count if latest else 0,
         "revisions": revisions,
         "prior_release": prior_release,
         "is_entrant": is_entrant,
@@ -187,8 +202,11 @@ def result_detail(request, pk, *, legacy=False):
                     url = reverse(f"result-{action}", args=[pk])
                 else:
                     url = reverse(f"result-request-{action}", args=[row.pk])
-                secondary = action == "close" and "entry" in context["actions"]
-                context["secondary" if secondary else "primary"] = {"url": url, "label": label}
+                if action == "repeat" and len(context["actions"]) > 1:
+                    context["repeat_action"] = {"url": url, "label": label}
+                else:
+                    secondary = action == "close" and "entry" in context["actions"]
+                    context["secondary" if secondary else "primary"] = {"url": url, "label": label}
         context["history"] = _history(row, context["revisions"])
         if row.result_state == State.CLOSED:
             context["closure"] = context["history"][-1]
@@ -214,6 +232,7 @@ def _action_form(request, context, intent):
         context["legacy"]
         and data is not None
         and not row.disposition_sequence
+        and not (latest and (latest.repeat_count or hasattr(latest, "repeat")))
         and "token" not in data
         and "expected_sequence" not in data
     )
@@ -225,8 +244,13 @@ def _action_form(request, context, intent):
             requirement=row.requirement,
             latest=latest,
         )
+    if intent == "repeat":
+        return RepeatForm(data, initial=initial)
     if intent == "review":
-        return ReviewForm(data, initial=initial, legacy_post=legacy_post)
+        observations = (
+            reportable_observations(context["revisions"]) if context["repeat_count"] else ()
+        )
+        return ReviewForm(data, initial=initial, legacy_post=legacy_post, observations=observations)
     return DispositionForm(data, initial=initial)
 
 
@@ -256,6 +280,8 @@ def _show_action(request, context, form, intent, *, locked=False, stale=False):
         row = context["test_request"]
         day, version = ranges.for_entry(row, row.specimen.visit.participant.study_id)
         context.update(range_on=day, version=version, limits=ranges.limits(version))
+    if intent == "review" and context["repeat_count"]:
+        access.note(request, AccessKind.HISTORY, target=context["test_request"])
     if intent == "review" and context["prior_release"]:
         access.note(request, AccessKind.RECORD, target=context["prior_release"])
     if intent == Disposition.REOPEN:
@@ -280,7 +306,7 @@ def _show_action(request, context, form, intent, *, locked=False, stale=False):
 
 
 @sensitive_variables()
-def _save_action(actor, row, intent, data, *, legacy):
+def _save_action(actor, row, intent, data, *, legacy, latest):
     target = {"specimen_id": row.specimen_id} if legacy else {"request_id": row.pk}
     if intent == "review":
         decision = review_result(actor=actor, **target, **data)
@@ -289,7 +315,12 @@ def _save_action(actor, row, intent, data, *, legacy):
             if decision.decision == Decision.RELEASE
             else _("Result returned for correction.")
         )
+    if intent == "repeat":
+        request_repeat(actor=actor, **target, **data)
+        return _("Repeat requested.")
     if intent == "entry":
+        if latest and hasattr(latest, "repeat"):
+            data = {**data, "repeat_id": latest.repeat.pk}
         entry = submit_result(actor=actor, **target, **data)
         return (
             _("Result on QC hold.")
@@ -320,7 +351,12 @@ def result_action(request, pk, *, intent, legacy=False):
     if form.is_valid():
         try:
             message = _save_action(
-                request.user, context["test_request"], intent, form.cleaned_data, legacy=legacy
+                request.user,
+                context["test_request"],
+                intent,
+                form.cleaned_data,
+                legacy=legacy,
+                latest=context["latest"],
             )
         except StudyLocked:
             locked = True

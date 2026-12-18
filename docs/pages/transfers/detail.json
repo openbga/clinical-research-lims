@@ -112,7 +112,7 @@
         },
         {
           "label": "Do not send",
-          "description": "A release is no longer eligible or the specimen condition codes in the file have changed. Download and handoff are blocked. Discard any downloaded copy and void the unsent file before reviewing the study again. If it was already delivered, retain the reference and alert your supervisor. A pending correction pauses eligibility for that test request. An unsent preparation containing its earlier release is blocked, and eligible releases of other tests can still be used in a later preparation."
+          "description": "A release is no longer eligible or the specimen condition codes in the file have changed. Download and handoff are blocked. Discard any downloaded copy and void the unsent file before reviewing the study again. If it was already delivered, retain the reference and alert your supervisor. A pending correction or repeat pauses eligibility for that test request. An unsent preparation containing its earlier release is blocked, and eligible releases of other tests can still be used in a later preparation."
         },
         {
           "label": "Awaiting response",
@@ -205,15 +205,19 @@
         },
         {
           "label": "Test / result",
-          "description": "The sponsor’s test code appears above the frozen numeric measurement, qualitative text observation or laboratory result code. Measurements keep their original units. The CSV unit is blank for qualitative and coded results. Import results as text to preserve exact spacing, leading zeros in codes and trailing decimal zeros in measurements."
+          "description": "The sponsor’s test code appears above the frozen numeric measurement, qualitative text observation or laboratory result code. Measurements keep their original units. The CSV unit is blank for qualitative and coded results. Import results as text to preserve exact spacing, leading zeros in codes and trailing decimal zeros in measurements. After a repeat, only the value the reviewer chose and its range can appear in the file."
+        },
+        {
+          "label": "Repeat count",
+          "description": "If included, the number of additional observations at release appears below the reported value. It excludes corrections. A test with no repeats shows 0."
         },
         {
           "label": "Reference range",
-          "description": "Shows only the limits and indicator included in the file specification. They come from the released revision, even after a range correction. The indicator codes are low, within, high and none (no recorded range). A dash means the selected fields are blank."
+          "description": "Shows only the limits and indicator included in the file specification. They come from the reported observation, even after a range correction. The indicator codes are low, within, high and none (no recorded range). A dash means the selected fields are blank."
         },
         {
           "label": "Release / revision",
-          "description": "The release identifier and revision number above the protocol version."
+          "description": "The release identifier and revision number above the protocol version. The revision identifies the release decision even if the reviewer chose an earlier observation."
         },
         {
           "label": "Delivery",

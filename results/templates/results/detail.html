@@ -8,6 +8,7 @@
   {% if latest %}<li>{% blocktranslate with revision=latest.revision %}Revision {{ revision }}{% endblocktranslate %}</li>{% endif %}
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
+  {% if repeat_action %}<a class="btn btn-outline-secondary" href="{{ repeat_action.url }}">{{ repeat_action.label }}</a>{% endif %}
   {% if secondary %}<a class="btn btn-outline-secondary" href="{{ secondary.url }}">{{ secondary.label }}</a>{% endif %}
   {% if primary %}<a class="btn btn-primary" href="{{ primary.url }}">{{ primary.label }}</a>{% endif %}
 {% endblock %}
@@ -16,14 +17,16 @@
 {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
 {% if test_request.is_masked %}
   {% notice tone="info" label=_("Masked") %}{% translate "You can see the status of this test. Ask a study manager for access to protected results." %}{% endnotice %}
+{% elif test_request.result_state == "repeat" %}
+  {% notice tone="hold" label=_("Awaiting repeat") %}{{ latest.repeat.get_category_display }}{% if latest.repeat.note %} · {{ latest.repeat.note }}{% endif %}<p>{% translate "Transfers of this test are paused until independent release." %}</p>{% endnotice %}
 {% elif test_request.result_state == "returned" %}
   {% notice tone="warning" label=returned_label %}{{ latest.review.reason }}{% endnotice %}
 {% elif test_request.result_state == "hold" %}
-  {% notice tone="hold" label=_("QC hold") %}{{ latest.reason }}{% endnotice %}
+  {% notice tone="hold" label=_("QC hold") %}{{ current.reason }}{% endnotice %}
 {% elif test_request.result_state == "review" and is_entrant %}
   {% notice tone="info" label=_("Independent review") %}{% translate "You entered a revision of this result. Another person must review it." %}{% endnotice %}
 {% endif %}
-{% if prior_release and not latest.released_at %}
+{% if prior_release and not latest.released_at and test_request.result_state != "repeat" %}
   {% notice tone="hold" label=_("Amendment pending") %}{% blocktranslate with revision=prior_release.revision %}Revision {{ revision }} remains in the history. Transfers of this test are paused until an independent reviewer releases the amendment. Other eligible tests can still be sent. Any unsent file containing the previous release is stale.{% endblocktranslate %}{% endnotice %}
 {% endif %}
 {% record_layout aside_label=_("Study visit") %}
@@ -36,18 +39,25 @@
         {% fact label=_("Result format") value=test_request.requirement.get_result_format_display %}
         {% if closure %}{% fact label=_("Closure reason") value=closure.reason wide=True %}{% endif %}
         {% if latest %}
-          {% if closure %}{% translate "Last unreleased value" as value_label %}{% else %}{% translate "Result value" as value_label %}{% endif %}
-          {% fact label=value_label wide=True %}<strong class="vr-verbatim">{{ latest.display_value }}</strong>{% endfact %}
-          {% if latest.range_indicator %}
+          {% if repeat_count or latest.repeat %}{% fact label=_("Repeat count") %}{{ repeat_count }}{% endfact %}{% endif %}
+          {% if latest.review.reported_id %}
+            {% fact label=_("Reported observation") wide=True value=current.observation_label class="vr-verbatim" %}
+            {% translate "Review reason" context "result review" as choice_label %}
+            {% fact label=choice_label wide=True value=latest.review.reason %}
+          {% else %}
+            {% if closure %}{% translate "Last unreleased value" as value_label %}{% else %}{% translate "Result value" as value_label %}{% endif %}
+            {% fact label=value_label wide=True %}<strong class="vr-verbatim">{{ current.display_value }}</strong>{% endfact %}
+          {% endif %}
+          {% if current.range_indicator %}
             {% fact label=_("Reference range") wide=True %}
-              {{ latest|range_summary }}
-              {% include "results/_range_date.html" with day=latest.range_on specimen=specimen only %}
+              {{ current|range_summary }}
+              {% include "results/_range_date.html" with day=current.range_on specimen=specimen only %}
             {% endfact %}
           {% endif %}
-          {% fact label=_("Quality control") value=latest.get_qc_display %}
-          {% fact label=_("Entered by") %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
-          {% fact label=_("Entered") %}<time datetime="{{ latest.entered_at|date:'c' }}">{{ latest.entered_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
-          {% if latest.reason %}{% fact label=_("Entry reason") wide=True value=latest.reason %}{% endif %}
+          {% fact label=_("Quality control") value=current.get_qc_display %}
+          {% fact label=_("Entered by") %}{{ current.entered_by.get_full_name|default:current.entered_by.get_username }}{% endfact %}
+          {% fact label=_("Entered") %}<time datetime="{{ current.entered_at|date:'c' }}">{{ current.entered_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+          {% if current.reason %}{% fact label=_("Entry reason") wide=True value=current.reason %}{% endif %}
           {% if latest.review %}
             {% fact label=_("Reviewed by") %}{{ latest.review.reviewer.get_full_name|default:latest.review.reviewer.get_username }}{% endfact %}
             {% translate "Reviewed" context "result review time" as reviewed_label %}
@@ -79,13 +89,19 @@
         {% if entry.action == "close" %}{% translate "Closed without result" as decision %}{% else %}{% translate "Request reopened" as decision %}{% endif %}
         {% history_item title=decision at=entry.recorded_at actor=entry.actor by=_("Recorded by") reason=entry.reason %}
       {% else %}
-        {% history_item title=entry.history_title|result_history_title detail=entry|range_summary at=entry.entered_at actor=entry.entered_by by=_("Entered by") reason=entry.reason %}
+        {% if repeat_count or latest.repeat %}
+          {% blocktranslate with number=entry.observation title=entry.history_title asvar observation_title %}Observation {{ number }} · {{ title }}{% endblocktranslate %}
+        {% endif %}
+        {% history_item title=observation_title|default:entry.history_title|result_history_title detail=entry|range_summary at=entry.entered_at actor=entry.entered_by by=_("Entered by") reason=entry.reason %}
         {% if entry.review %}
           {% if entry.review.decision == "release" %}
-            {% history_item title=_("Released for transfer") at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
+            {% history_item title=_("Released for transfer") detail=entry.review.reported.observation_label at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
           {% else %}
             {% history_item title=returned_label at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
           {% endif %}
+        {% endif %}
+        {% if entry.repeat %}
+          {% history_item title=_("Repeat requested") detail=entry.repeat.get_category_display at=entry.repeat.requested_at actor=entry.repeat.actor by=_("Recorded by") reason=entry.repeat.note %}
         {% endif %}
       {% endif %}
     {% endfor %}

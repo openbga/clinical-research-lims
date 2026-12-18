@@ -15,6 +15,8 @@ from transfers.models import State
 from transfers.selectors import preview
 from transfers.services import prepare, record_step
 
+from .conftest import configure
+
 
 def test_mixed_formats_preserve_original_csv_bytes_and_correction_links(prepared, client):
     t = prepared
@@ -85,3 +87,23 @@ def test_mixed_formats_preserve_original_csv_bytes_and_correction_links(prepared
     assert corrected.cells["prior_release"] == str(original.pk)
     assert corrected.cells["result"] == "010"
     assert download(t.batch) == old and download(batch) == saved
+
+
+def test_repeat_count_excludes_corrections_and_preserves_prior_layout(prepared, client):
+    t = prepared
+    original = csv_bytes(t.batch.specification, t.batch.rows.all())
+    record_step(**t.scope, transfer_id=t.batch.pk, action=State.SENT, reference="EX-FIRST")
+    configure(t, version=1, headers=DEFAULT_HEADERS | {"repeat_count": "REPEATS"})
+    release_result(t.first, t.analyst, t.reviewer, value="-0.3410", reason="Correct last digit")
+    plan = preview(t.manager, t.study)
+    client.force_login(t.manager)
+    before = client.get(reverse("transfer-study", args=[t.study.pk]))
+    batch = prepare(**t.scope, token=plan.token)
+    after = client.get(reverse("transfer-detail", args=[batch.pk]))
+    for page in (before, after):
+        assert "Repeat count · 0" in page.content.decode()
+    content = csv_bytes(batch.specification, batch.rows.all())
+    (row,) = csv.DictReader(io.StringIO(content.decode()))
+    assert (row["REVISION"], row["CHANGE"], row["REPEATS"]) == ("2", "CORRECTION", "0")
+    assert b"REPEATS" not in original
+    assert csv_bytes(t.batch.specification, t.batch.rows.all()) == original

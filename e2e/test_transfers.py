@@ -44,6 +44,11 @@ def test_reissue_and_accept_sponsor_file(page, sign_in_as, view):
     rows = list(csv.DictReader(io.StringIO(content.decode())))
     assert len(rows) == 6 and all(row["STUDY"] == "AURORA-01" for row in rows)
     assert all(row["ASSAY"] and row["CHANGE"] == "REISSUE" for row in rows)
+    repeated = [row for row in rows if row["REPEAT_COUNT"] != "0"]
+    assert [(row["SPECIMEN"], row["RESULT"], row["REPEAT_COUNT"]) for row in repeated] == [
+        ("AUR-002-A", "4.16", "1")
+    ]
+    assert all(row["RESULT"] != "4.20" for row in rows)
     assert {"low", "within", "high"} <= {row["RANGE_INDICATOR"] for row in rows}
     assert any(row["RANGE_LOWER"] and row["RANGE_UPPER"] for row in rows)
     assert {row["SPECIMEN"] for row in rows if row["SPECIMEN_CONDITION"] == "haemolysed"} == {
@@ -83,6 +88,7 @@ def test_revise_layout_and_void_unsent_file(page, sign_in_as):
     field(dialog, "Range upper limit").fill("")
     field(dialog, "Range indicator").fill("FLAG")
     field(dialog, "Specimen condition").fill("")
+    field(dialog, "Repeat count").fill("")
     field(dialog, "Reason for this version").fill("Update collection heading and use flag only")
     dialog.get_by_role("button", name="Save specification").click()
     expect(page.get_by_text("Specification saved.", exact=False)).to_be_visible()
@@ -90,7 +96,7 @@ def test_revise_layout_and_void_unsent_file(page, sign_in_as):
     with page.expect_download() as pending:
         page.get_by_role("link", name="Download CSV", exact=True).first.click()
     header = next(csv.reader(io.StringIO(pending.value.path().read_text())))
-    assert "SPECIMEN_CONDITION" not in header
+    assert "SPECIMEN_CONDITION" not in header and "REPEAT_COUNT" not in header
     assert header[-1] == "FLAG" and "RANGE_LOWER" not in header and "RANGE_UPPER" not in header
     page.get_by_role("link", name="Void transfer", exact=True).first.click()
     check_help(page, "void", dialog=True)

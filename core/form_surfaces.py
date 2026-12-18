@@ -52,6 +52,7 @@ FORM_SURFACES = {
     "result-entry": "lg",
     "result-review": "lg",
     "result-request-entry": "lg",
+    "result-request-repeat": "lg",
     "result-request-review": "lg",
     "result-request-close": "lg",
     "result-request-reopen": "lg",

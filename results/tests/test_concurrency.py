@@ -253,3 +253,26 @@ def test_a_close_cannot_bypass_a_concurrent_independent_review(decision):
     assert ResultReview.objects.get(result=result).decision == decision
     assert not RequestDisposition.objects.exists()
     assert StudyActivity.objects.get().revision == 2
+
+
+@pytest.mark.django_db(transaction=True)
+def test_repeat_and_review_cannot_both_act_on_the_same_snapshot(team):
+    target = team.specimen.test_requests.get()
+    submit_result(
+        actor=team.analyst, request_id=target.pk, expected_revision=0, value="1.00", qc="pass"
+    )
+
+    def proof(actor, intent):
+        scope = dict(actor=actor, request_id=target.pk)
+        return dict(
+            **scope, expected_revision=1, token=services.confirmation_token(**scope, intent=intent)
+        )
+
+    repeat = proof(team.analyst, "repeat")
+    review = proof(team.reviewer, "review")
+    refused, saved = _race(
+        lambda: services.request_repeat(**repeat, category="qc"),
+        lambda: review_result(**review, decision="release"),
+    )
+    assert "changed" in refused and saved == "saved"
+    assert ResultReview.objects.count() + services.RepeatRequest.objects.count() == 1

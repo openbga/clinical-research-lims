@@ -97,23 +97,42 @@ def with_indicators(requests):
     latest = Result.objects.filter(
         specimen_id=OuterRef("specimen_id"), test_code=OuterRef("requirement__test_code")
     ).order_by("-revision")
-    checked = latest.alias(
-        corrected=Subquery(applicable_versions.values("replaces_id")[:1]),
-        now_indicator=Coalesce(
-            Subquery(applicable_versions.values("indicator")[:1]), Value(RangeIndicator.NONE)
-        ),
-    ).annotate(
-        needs_review=Case(
-            When(
-                Q(reference_range__replacement__isnull=False) | Q(corrected__isnull=False),
-                review__decision=Decision.RELEASE,
-                range_on__isnull=False,
-                then=~Q(range_indicator=F("now_indicator")),
+    # Compare the chosen measurement with its original limits and entry date.
+    # The release decision itself belongs to the newest request revision.
+    checked = (
+        Result.objects.filter(pk=OuterRef("selected"))
+        .alias(
+            corrected=Subquery(applicable_versions.values("replaces_id")[:1]),
+            now_indicator=Coalesce(
+                Subquery(applicable_versions.values("indicator")[:1]), Value(RangeIndicator.NONE)
             ),
-            default=False,
+        )
+        .annotate(
+            needs_review=Case(
+                When(
+                    Q(reference_range__replacement__isnull=False) | Q(corrected__isnull=False),
+                    range_on__isnull=False,
+                    then=~Q(range_indicator=F("now_indicator")),
+                ),
+                default=False,
+            )
         )
     )
+    latest = latest.annotate(
+        selected=Coalesce("review__reported_id", "pk"),
+        selected_indicator=Coalesce("review__reported__range_indicator", "range_indicator"),
+        review_flag=Case(
+            When(
+                review__decision=Decision.RELEASE,
+                repeat__isnull=True,
+                then=Subquery(checked.values("needs_review")[:1]),
+            ),
+            default=False,
+        ),
+    )
     return requests.annotate(
-        indicator=Case(When(is_masked=False, then=Subquery(latest.values("range_indicator")[:1]))),
-        range_review=Case(When(is_masked=False, then=Subquery(checked.values("needs_review")[:1]))),
+        indicator=Case(
+            When(is_masked=False, then=Subquery(latest.values("selected_indicator")[:1]))
+        ),
+        range_review=Case(When(is_masked=False, then=Subquery(latest.values("review_flag")[:1]))),
     )

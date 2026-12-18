@@ -26,6 +26,14 @@
         "Saisissez la [[Valeur du résultat]] et renseignez à nouveau le [[Contrôle qualité]].",
         "Expliquez la modification dans [[Motif]] et sélectionnez [[Enregistrer la révision]]."
       ]
+    },
+    {
+      "title": "Saisir la nouvelle mesure",
+      "steps": [
+        "Sur la demande d’analyse, vérifiez le motif de la répétition et sélectionnez [[Saisir la répétition]].",
+        "Saisissez la [[Valeur du résultat]] et renseignez à nouveau le [[Contrôle qualité]].",
+        "Ajoutez un [[Motif]] pour la nouvelle saisie et sélectionnez [[Enregistrer la révision]]."
+      ]
     }
   ],
   "good_to_know": [
@@ -50,11 +58,15 @@
         "Si un verrouillage empêche l’enregistrement et que vous avez encore accès, Texte soumis affiche votre saisie. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer.",
         "Le verrouillage d’une étude empêche les saisies et les modifications. Contactez la personne responsable de la supervision du laboratoire si une correction est nécessaire.",
         "Les analystes et les responsables de la supervision du laboratoire affectés à l’étude peuvent saisir des résultats. Les administrateurs peuvent le faire dans toutes les études. Saisir un résultat lance la première observation. Actualiser le résultat bloqué, Corriger le résultat et Modifier le résultat ajoutent une révision après un blocage, un renvoi ou une libération, respectivement. La saisie est indisponible tant qu’une révision attend une vérification. Les analyses protégées exigent aussi une autorisation nominative en cours de validité, y compris pour mettre à jour un résultat bloqué, corriger un résultat renvoyé ou modifier un résultat que vous aviez saisi.",
-        "Le code-barres et le code d’analyse identifient l’observation. Vérifiez l’étude, la version du protocole, la visite, le type d’échantillon et le format du résultat. Une révision indique le dernier numéro de révision, la valeur saisie, l’unité éventuelle, la conclusion du contrôle qualité, la personne qui a saisi le résultat et tout motif de saisie ou de décision.",
+        "Vérifiez l’étude, la version du protocole, la visite, le type d’échantillon et le format du résultat. Une révision indique le dernier numéro de révision, la valeur saisie, l’unité éventuelle, la conclusion du contrôle qualité, la personne qui a saisi le résultat et tout motif de saisie ou de décision.",
         "Vérifiez le code d’analyse et le code-barres. Un contenant peut regrouper plusieurs demandes de formats et de statuts différents. Une personne autorisée doit rouvrir une demande close avant la reprise de la saisie.",
         "Si la demande change pendant la saisie, Modifications non enregistrées peut afficher le Texte soumis à titre de référence. Sélectionnez Ouvrir la demande d’analyse et vérifiez son statut avant de reprendre."
       ],
       "items": [
+        {
+          "label": "Saisir la répétition",
+          "description": "Chaque répétition crée une observation numérotée, même si sa valeur est identique à une précédente. Les révisions se suivent pour toute la demande. Une modification porte sur l’observation retenue à la libération. Après un blocage ou un renvoi, corrigez la dernière saisie."
+        },
         {
           "label": "Valeur du résultat",
           "description": "Obligatoire pour tous les formats. Saisissez une observation réelle. Distinguez le travail non réalisé des décisions de contrôle qualité. Omettez les données identifiantes et les affectations de traitement."

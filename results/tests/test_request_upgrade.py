@@ -210,10 +210,12 @@ def test_old_writers_backfill_singleton_reversal_and_reapplication(restore_schem
     old_entry(old, old_line(old, "SWITCHED"))
     assert_pairs(old.apps)
     assert requests.get(specimen_id=incoming.pk).pk == early.pk
-    # Exercise an old writer during the additive range upgrade too.
-    migrate(("results", "0008_result_range"))
+    # Exercise an old writer after the additive range and repeat upgrades.
+    migrate(("results", "0009_repeat_analysis"))
     overlap = old_entry(old, old_line(old, "RANGES"))
-    assert Result.objects.get(pk=overlap.pk).range_on is None
+    entry = Result.objects.get(pk=overlap.pk)
+    assert entry.range_on is None
+    assert (entry.observation, entry.repeat_count) == (1, 0)
     assert Result.objects.get(pk=original.pk).value == "0.012300"
     assert Result.objects.get(test_code="MX2").value == "007"
 
@@ -333,5 +335,6 @@ def test_range_snapshot_blocks_reverse(restore_schema, team):
                 pytest.fail("The reverse migration did not wait for the first result")
         with pytest.raises(DatabaseError, match="recorded result ranges"):
             rollback.result(timeout=15)
-    result.refresh_from_db()
+    # The failed reverse stops at 0008, before the repeat columns exist.
+    result.refresh_from_db(fields=["range_on", "range_indicator"])
     assert result.range_indicator == "none" and result.range_on

@@ -165,6 +165,27 @@ decisions. To correct a closure reason, reopen the request and close it again wi
 corrected reason. In a locked study, an authorized supervisor or administrator must
 first [reopen the study](#close-a-study).
 
+## Repeat a test
+
+Open `AUR-002-A` in **Results** in the demonstration. The reviewer chose observation 1
+(`4.16 AU`). The second reading (`4.20 AU`), the QC reason and the reviewer's explanation
+remain in the history. The next sponsor file for `AURORA-01` shows `4.16` and a repeat count of 1.
+
+1. As an analyst or supervisor, open a test with a measurement and choose **Request repeat**.
+   Give the sponsor reference for a sponsor request or a note for **Other**. This pauses
+   new transfers of the test and blocks study closeout.
+2. Find the request under **Awaiting repeat**. Choose **Record repeat**, enter the new value,
+   QC decision and reason, and save. Each repeat gets a new observation number. A correction
+   keeps the observation number. Revisions count all entries for the request.
+3. As a reviewer or supervisor who entered none of the measurements, choose **Review result**.
+   For release, choose the **Reported observation** and explain why in **Reason**. Only the
+   latest revision of each observation is eligible, and it must have passed QC without a
+   return. To return the latest entry for correction, leave the choice blank and give a reason.
+
+An amendment after release revises the selected observation. A new release has its own ID,
+even when the reviewer selects the original observation again. The sponsor gets only the
+selected value with its original precision and any agreed range fields.
+
 ## Mask selected study results
 
 Masking starts when a manager protects a local test code. To try it, use an open synthetic

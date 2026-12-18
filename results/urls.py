@@ -19,6 +19,12 @@ urlpatterns = [
         name="result-request-entry",
     ),
     path(
+        "requests/<int:pk>/repeat/",
+        views.result_action,
+        {"intent": "repeat"},
+        name="result-request-repeat",
+    ),
+    path(
         "requests/<int:pk>/review/",
         views.result_action,
         {"intent": "review"},

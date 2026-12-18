@@ -1,14 +1,23 @@
 {
   "title": "Revisar resultado",
   "purpose": "Libere para transferencia una revisión verificada de forma independiente o devuélvala con un motivo.",
-  "summary": "Compruebe la versión del resultado que aparece en pantalla. Su decisión se aplica solo a esa revisión y queda registrada en el historial del resultado.",
+  "summary": "Revise el registro actual. Tras una repetición, elija qué observación comunicar y explique su elección.",
   "tasks": [
     {
-      "title": "Liberar una revisión",
+      "title": "Liberar un resultado sin repeticiones",
       "steps": [
         "Compruebe el código de barras, el código de prueba, el estudio y la visita.",
         "Compruebe el [[Formato del resultado]] y compare el [[Valor registrado]] con su fuente. Si es una modificación, compruebe también la [[Liberación anterior]].",
         "Elija [[Liberar]] en [[Decisión]] y seleccione [[Registrar decisión]]."
+      ]
+    },
+    {
+      "title": "Elegir el valor que se comunicará tras una repetición",
+      "steps": [
+        "Compruebe todas las observaciones y los motivos de repetición en el historial de la solicitud.",
+        "Elija [[Liberar]] y seleccione la [[Observación comunicada]].",
+        "Justifique su elección en [[Motivo]].",
+        "Seleccione [[Registrar decisión]]."
       ]
     },
     {
@@ -51,11 +60,15 @@
         },
         {
           "label": "Decisión",
-          "description": "Obligatoria. Liberar acepta la revisión para transferencia. Devolver para corregir registra una solicitud de nueva revisión. Ambas decisiones conservan el valor original."
+          "description": "Obligatoria. Liberar permite transferir el valor elegido. Devolver para corregir solicita una nueva revisión. Ambas decisiones conservan las mediciones originales."
+        },
+        {
+          "label": "Observación comunicada",
+          "description": "Tras una repetición, elija una observación para la liberación. Compruebe juntos el número de observación, la revisión y el valor. Solo se puede seleccionar la última revisión de cada observación. Se excluyen las revisiones retenidas o devueltas. Para una devolución, deje el campo en blanco. El archivo del patrocinador incluye solo el valor elegido."
         },
         {
           "label": "Motivo",
-          "description": "Obligatorio para una devolución y opcional para una liberación. Hasta 500 caracteres. Omita los identificadores personales. El motivo de una devolución aparece encima del resultado y en el historial."
+          "description": "Obligatorio para una devolución o una liberación tras una repetición. Opcional en los demás casos. Hasta 500 caracteres. Omita los identificadores personales. El motivo de una devolución aparece encima del resultado y en el historial."
         },
         {
           "label": "Registrar decisión",

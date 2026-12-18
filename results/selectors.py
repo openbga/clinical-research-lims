@@ -25,6 +25,7 @@ from .permissions import ENTRY_ROLES, EXPORT_ROLES, READ_ROLES
 
 class State(models.TextChoices):
     NEW = "new", _("Awaiting entry")
+    REPEAT = "repeat", _("Awaiting repeat")
     HOLD = "hold", _("QC hold")
     REVIEW = "review", _("Awaiting review")
     RETURNED = "returned", _("Returned")
@@ -34,6 +35,7 @@ class State(models.TextChoices):
 
 TONES = {
     State.NEW: "neutral",
+    State.REPEAT: "warning",
     State.HOLD: "hold",
     State.REVIEW: "progress",
     State.RETURNED: "warning",
@@ -94,6 +96,7 @@ def with_result_state(requests):
         )
         .annotate(
             state=Case(
+                When(repeat__isnull=False, then=Value(State.REPEAT)),
                 When(qc=Quality.HOLD, then=Value(State.HOLD)),
                 When(review__decision=Decision.RETURN, then=Value(State.RETURNED)),
                 When(review__decision=Decision.RELEASE, then=Value(State.RELEASED)),
@@ -109,6 +112,16 @@ def with_result_state(requests):
             default=Coalesce(Subquery(latest.values("state")[:1]), Value(State.NEW)),
         ),
     )
+
+
+def reportable_observations(revisions):
+    """Only the last revision of each observation, never a hold or a returned entry."""
+    current = {row.observation: row for row in revisions}
+    return [
+        row
+        for row in current.values()
+        if row.qc == Quality.PASS and (not hasattr(row, "review") or row.released_at)
+    ]
 
 
 def released_results(user, study=None):
@@ -137,6 +150,7 @@ def _current_releases(specimens):
     )
     return Result.objects.filter(
         specimen__in=specimens,
+        repeat__isnull=True,
         qc=Quality.PASS,
         review__decision=Decision.RELEASE,
     ).exclude(Exists(newer))

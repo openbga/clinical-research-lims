@@ -1,0 +1,62 @@
+{
+  "title": "Solicitar repetición",
+  "purpose": "Registre por qué esta prueba requiere otra medición en la misma muestra.",
+  "summary": "Solicite otra observación para esta prueba y conserve las mediciones previas. Si hubo un error de registro, corrija la observación existente.",
+  "tasks": [
+    {
+      "title": "Solicitar otra medición",
+      "steps": [
+        "Compruebe el código de barras, el código de prueba y el [[Valor registrado]].",
+        "Elija el [[Motivo de la repetición]].",
+        "En [[Referencia o nota]], indique la referencia del patrocinador para [[Solicitud del patrocinador]] o explique el motivo para [[Otro]].",
+        "Seleccione [[Solicitar repetición]]."
+      ]
+    },
+    {
+      "title": "Registrar la medición repetida",
+      "steps": [
+        "Cuando disponga de la medición, abra la solicitud de prueba y seleccione [[Registrar repetición]].",
+        "Introduzca el valor, la decisión de control de calidad y el motivo y seleccione [[Guardar revisión]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La repetición suspende las nuevas transferencias de esta prueba hasta la liberación independiente. Se bloquea todo archivo sin enviar que incluya la liberación anterior.",
+    "El estado [[Pendiente de repetición]] impide la revisión y el cierre del estudio.",
+    "Quien haya registrado un valor en esta solicitud no puede elegir qué observación comunicar."
+  ],
+  "sections": [
+    {
+      "title": "Solicitud y acceso",
+      "paragraphs": [
+        "Compare el código de barras y el de prueba con el estudio, la versión del protocolo, la visita, el tipo de muestra y el formato del resultado. Antes de solicitar la repetición, compruebe el estado, la revisión, el valor registrado, el intervalo si lo hay, la decisión de control de calidad, el autor y los motivos.",
+        "Los analistas y supervisores del laboratorio asignados pueden solicitar una repetición en un estudio abierto. Los administradores pueden hacerlo en cualquier estudio abierto. Una prueba protegida requiere además una autorización nominativa vigente.",
+        "Puede pedir otra medición tras una retención, devolución o liberación, o mientras el resultado esté pendiente de revisión. La solicitud debe estar abierta y sin otra repetición pendiente."
+      ]
+    },
+    {
+      "title": "Motivo e historial",
+      "paragraphs": [
+        "Si la solicitud cambia mientras trabaja, Cambios sin guardar puede mostrar el Texto enviado como referencia. Seleccione Abrir solicitud de prueba y compruebe el estado antes de volver a empezar."
+      ],
+      "items": [
+        {
+          "label": "Motivo de la repetición",
+          "description": "Elija un motivo entre Fallo del control de calidad, Fallo del instrumento, Fuera del intervalo de medición, Problema con la muestra, Solicitud del patrocinador y Otro."
+        },
+        {
+          "label": "Referencia o nota",
+          "description": "Hasta 500 caracteres. Se requiere la referencia del patrocinador o una explicación si elige Otro. Es opcional para los demás motivos. Omita datos identificativos y asignaciones de tratamiento."
+        },
+        {
+          "label": "Solicitar repetición",
+          "description": "Añade el motivo, la nota si la hay, su cuenta y la hora al historial de la prueba. El siguiente registro inicia una nueva observación numerada. Las demás pruebas del mismo recipiente conservan su estado."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la solicitud de prueba sin registrar una decisión."
+        }
+      ]
+    }
+  ]
+}

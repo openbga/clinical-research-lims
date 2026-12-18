@@ -1,14 +1,23 @@
 {
   "title": "Vérifier le résultat",
   "purpose": "Libérez une révision vérifiée de manière indépendante en vue de son transfert, ou renvoyez-la avec un motif.",
-  "summary": "Vérifiez la révision affichée. Votre décision s’applique uniquement à cette révision et figure dans l’historique du résultat.",
+  "summary": "Vérifiez la révision actuelle. Après une répétition, choisissez l’observation à communiquer et justifiez votre choix.",
   "tasks": [
     {
-      "title": "Libérer une révision",
+      "title": "Libérer un résultat sans répétition",
       "steps": [
         "Vérifiez le code-barres, le code d’analyse, l’étude et la visite.",
         "Vérifiez le [[Format du résultat]] et comparez la [[Valeur saisie]] avec votre source. Pour une modification, vérifiez aussi la [[Libération précédente]].",
         "Choisissez [[Libérer]] sous [[Décision]] et sélectionnez [[Enregistrer la décision]]."
+      ]
+    },
+    {
+      "title": "Choisir la valeur à communiquer après une répétition",
+      "steps": [
+        "Consultez les observations et les motifs de répétition dans l’historique de la demande.",
+        "Choisissez [[Libérer]] et sélectionnez l’[[Observation retenue]].",
+        "Justifiez votre choix dans [[Motif]].",
+        "Sélectionnez [[Enregistrer la décision]]."
       ]
     },
     {
@@ -51,11 +60,15 @@
         },
         {
           "label": "Décision",
-          "description": "Obligatoire. Libérer accepte la révision en vue d’un transfert. Renvoyer pour correction enregistre une demande de nouvelle révision. Les deux décisions préservent la valeur d’origine."
+          "description": "Obligatoire. Libérer permet de transférer la valeur retenue. Renvoyer pour correction demande une nouvelle révision. Les deux décisions conservent les mesures initiales."
+        },
+        {
+          "label": "Observation retenue",
+          "description": "Après une répétition, sélectionnez une observation pour la libération. Vérifiez ensemble le numéro d’observation, la révision et la valeur. Seule la dernière révision de chaque observation peut être choisie. Les révisions bloquées ou renvoyées sont exclues. Laissez le champ vide pour un renvoi. Le fichier du promoteur contient uniquement la valeur retenue."
         },
         {
           "label": "Motif",
-          "description": "Obligatoire pour un renvoi et facultatif pour une libération. Jusqu’à 500 caractères. Omettez les identifiants personnels. Le motif d’un renvoi apparaît au-dessus du résultat et dans son historique."
+          "description": "Obligatoire pour un renvoi ou une libération après une répétition. Facultatif dans les autres cas. Jusqu’à 500 caractères. Omettez les identifiants personnels. Le motif d’un renvoi apparaît au-dessus du résultat et dans son historique."
         },
         {
           "label": "Enregistrer la décision",

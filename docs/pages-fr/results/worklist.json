@@ -33,9 +33,9 @@
       ]
     },
     {
-      "title": "Trouver les résultats bloqués ou renvoyés",
+      "title": "Trouver les blocages, les renvois ou les répétitions",
       "steps": [
-        "Choisissez [[Bloqué pour contrôle qualité]] ou [[Renvoyé]] sous [[Statut]].",
+        "Choisissez [[Bloqué pour contrôle qualité]], [[Renvoyé]] ou [[En attente de répétition]] sous [[Statut]].",
         "Sélectionnez [[Appliquer]], puis ouvrez la ligne d’une analyse à laquelle vous avez accès pour lire le motif."
       ]
     }
@@ -81,7 +81,11 @@
         },
         {
           "label": "Statut",
-          "description": "En attente de saisie indique que l’observation reste à saisir. Bloqué pour contrôle qualité exige une nouvelle révision par un analyste avant la vérification. En attente de vérification exige une décision indépendante. Le statut Renvoyé permet de saisir une correction dans une nouvelle révision. Si aucun résultat de la demande n’a été libéré, un vérificateur indépendant peut aussi la clore sans résultat. Libéré indique que la révision actuelle a passé la vérification. Close sans résultat suspend la saisie jusqu’à la réouverture de la demande depuis sa fiche. Ce statut concerne uniquement cette analyse."
+          "description": "En attente de saisie indique que l’observation reste à saisir. Bloqué pour contrôle qualité exige une nouvelle révision par un analyste avant la vérification. En attente de vérification exige une décision indépendante. Le statut Renvoyé permet de saisir une correction dans une nouvelle révision. Si aucun résultat de la demande n’a été libéré, un vérificateur indépendant peut aussi la clore sans résultat. Libéré indique qu’un vérificateur a approuvé une valeur pour le transfert. Après une répétition, l’indicateur correspond à l’observation retenue. Close sans résultat suspend la saisie jusqu’à la réouverture de la demande depuis sa fiche. Ce statut concerne uniquement cette analyse."
+        },
+        {
+          "label": "En attente de répétition",
+          "description": "Une répétition a été demandée. Ouvrez l’analyse pour saisir la nouvelle observation. La vérification, les nouveaux transferts de cette analyse et la clôture de l’étude restent bloqués tant que la répétition est en attente."
         },
         {
           "label": "Étude",

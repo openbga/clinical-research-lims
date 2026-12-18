@@ -8,6 +8,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### High impact
 
+- **Added:** Choose the reported result after repeat analysis (2026-12-18, Results)
+
+  Record why a test was repeated and keep every measurement with the independent reviewer’s choice and justification.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations and retire older workers before requesting repeats or adding the repeat count to sponsor files. Use the same version of result_inventory before and after a restore. Reopen pending result forms.
+
+  </details>
+
 - **Added:** Record specimen condition on arrival (2026-12-18, Specimens)
 
   Check arrivals against the protocol, share conditions with the site and optionally include condition codes in sponsor files.

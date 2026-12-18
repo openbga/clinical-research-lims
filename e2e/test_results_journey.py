@@ -142,3 +142,48 @@ def test_paste_keeps_entire_result_for_validation(page, sign_in_as):
     expect(page.get_by_text(f"{allowed} AU", exact=True)).to_be_visible()
     assert Result.objects.get(specimen__barcode="AUR-007-A").value == allowed
     assert page.console_errors == []
+
+
+def test_report_original_after_repeat(page, sign_in_as, view):
+    sign_in_as("analyst")
+    page.goto(reverse("result-list", query={"state": "review"}))
+    page.get_by_role("link", name="AUR-004-B", exact=True).click()
+    detail = page.url
+    dialog = page.locator("#vr-form-dialog")
+    page.get_by_role("link", name="Request repeat", exact=True).first.press("Enter")
+    expect(dialog).to_be_visible()
+    _check_help(page, dialog, "repeat")
+    pick(field(dialog, "Repeat reason"), "sponsor")
+    dialog.get_by_role("button", name="Request repeat", exact=True).click()
+    expect(dialog.get_by_text("Give the sponsor reference or explain the reason.")).to_be_visible()
+    field(dialog, "Reference or note").fill("EX-45")
+    dialog.get_by_role("button", name="Request repeat", exact=True).click()
+    expect(page.get_by_text("Repeat requested.", exact=True)).to_be_visible()
+    page.get_by_role("link", name="Record repeat", exact=True).first.press("Enter")
+    field(dialog, "Result value").fill("5.040")
+    pick(field(dialog, "Quality control"), "pass")
+    field(dialog, "Reason").fill("Second reading")
+    dialog.get_by_role("button", name="Save revision").click()
+    expect(page.get_by_text("Result saved for independent review.")).to_be_visible()
+    sign_out(page, who="^Account$" if view.phone else "^Demo Analyst$")
+
+    sign_in_as("reviewer")
+    page.goto(detail)
+    page.get_by_role("link", name="Review result", exact=True).first.press("Enter")
+    expect(dialog.get_by_text("Sponsor request · EX-45")).to_be_visible()
+    pick(field(dialog, "Decision"), "release")
+    field(dialog, "Reason").fill("Original reading confirmed")
+    dialog.get_by_role("button", name="Record decision").click()
+    expect(dialog.get_by_text("Choose a reported observation.")).to_be_visible()
+    expect(field(dialog, "Reason")).to_have_value("Original reading confirmed")
+    selected = "Observation 1 · Revision 1 · 5.01 AU"
+    pick(field(dialog, "Reported observation"), label=selected)
+    dialog.get_by_role("button", name="Record decision").click()
+    expect(page.get_by_text("Result released.", exact=True)).to_be_visible()
+    facts = page.locator("dl.vr-facts").first
+    expect(facts).to_contain_text(selected)
+    expect(facts).to_contain_text("Original reading confirmed")
+    expect(facts).not_to_contain_text("5.040")
+    expect(page.locator(".vr-timeline").first).to_contain_text("5.040 AU")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.console_errors == []
