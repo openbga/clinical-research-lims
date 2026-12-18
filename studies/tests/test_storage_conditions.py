@@ -118,3 +118,57 @@ def test_amendment_updates_whole_group_and_only_new_visits(manager, staff, clien
     ) == ["deep_frozen"] * 3 + ["ambient"]
     with pytest.raises(DatabaseError), transaction.atomic():
         new.requirements().update(storage_condition="frozen")
+
+
+def test_set_condition_on_first_test_before_working_with_a_legacy_group(study, manager, client):
+    draft = study.protocols.get()
+    plan = draft.plans.create(name="Baseline", day=1)
+    fields = dict(specimen_type="Matrix A", unit="AU")
+    first = plan.requirements.create(**fields, test_code="MX1")
+    member = plan.requirements.create(**fields, test_code="MX2", container=first)
+    separate = plan.requirements.create(**fields, test_code="MX3")
+    client.force_login(manager)
+    path = reverse("protocol-detail", args=[draft.pk])
+    edit = reverse("requirement-edit", args=[first.pk])
+    blocked = [
+        reverse("requirement-edit", args=[member.pk]),
+        reverse("requirement-test-add", args=[first.pk]),
+        reverse("requirement-move", args=[member.pk]),
+    ]
+    html = client.get(path).content.decode()
+    assert edit in html and "Edit the first test to set the required condition." in html
+    assert reverse("requirement-remove", args=[member.pk]) in html
+    assert reverse("requirement-remove", args=[separate.pk]) in html
+    assert reverse("requirement-move", args=[separate.pk]) not in html
+    for url in blocked:
+        assert url not in html and client.get(url).status_code == 404
+        assert client.post(url, {"expected_revision": 1}).status_code == 404
+    assert not protocols.move_destinations(member).exists()
+    with pytest.raises(ValidationError, match="Edit the first test"):
+        protocols.move_test(
+            actor=manager,
+            study_id=study.pk,
+            protocol_id=draft.pk,
+            expected_revision=1,
+            plan_id=plan.pk,
+            requirement_id=member.pk,
+            container_id=None,
+            reason="Separate",
+        )
+    saved = client.post(
+        edit,
+        {
+            **fields,
+            "test_code": first.test_code,
+            "expected_revision": 1,
+            "storage_condition": "frozen",
+            "reason": "Confirm condition",
+        },
+    )
+    assert saved.status_code == 302
+    member.refresh_from_db()
+    assert member.storage_condition == "frozen"
+    html = client.get(path).content.decode()
+    for url in blocked:
+        assert url in html and client.get(url).status_code == 200
+    assert reverse("requirement-move", args=[separate.pk]) not in html

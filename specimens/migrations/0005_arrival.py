@@ -77,9 +77,24 @@ class Migration(migrations.Migration):
                 "constraints": [
                     models.CheckConstraint(
                         condition=models.Q(
-                            ("temperature__in", ("as_required", "outside", "unknown"))
+                            ("temperature__in", ["as_required", "outside", "unknown"])
                         ),
                         name="specimens_arrival_temperature",
+                    ),
+                    models.CheckConstraint(
+                        condition=models.Q(
+                            conditions__contained_by=[
+                                "haemolysed",
+                                "lipaemic",
+                                "icteric",
+                                "clotted",
+                                "leaked",
+                                "insufficient_volume",
+                                "label_damaged",
+                                "other",
+                            ]
+                        ),
+                        name="specimens_arrival_condition_codes",
                     ),
                     models.CheckConstraint(
                         condition=models.Q(

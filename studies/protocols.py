@@ -281,6 +281,8 @@ def _require_no_dependents(item):
 
 def move_destinations(item):
     """Only other first tests in this authorized draft visit can receive the test."""
+    if not item.storage_condition:
+        return item.plan.requirements.none()
     return (
         item.plan.requirements.filter(
             container__isnull=True,
@@ -308,6 +310,8 @@ def move_test(
     actor, draft = _draft(actor, study_id, protocol_id, expected_revision)
     item = _item(_plan(draft, plan_id), requirement_id)
     _require_no_dependents(item)
+    if not item.storage_condition:
+        raise ValidationError(_("Edit the first test to set the required condition."))
     before = _schedule_snapshot(item)
     if container_id is None:
         if item.container_id is None:

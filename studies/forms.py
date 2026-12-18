@@ -368,7 +368,7 @@ class MoveTestForm(ReasonForm):
     def __init__(self, *args, item, **kwargs):
         super().__init__(*args, **kwargs)
         choices = []
-        if item.container_id is not None:
+        if item.container_id is not None and item.storage_condition:
             choices.append(("separate", _("Separate container")))
         choices.extend(
             (str(first.pk), f"{first.test_code} · {first.specimen_type}")

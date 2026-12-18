@@ -7,7 +7,14 @@ from core.forms import SearchFilter, StyledForm
 from core.lookups import staff_label
 from studies.forms import StudyScopeFilter
 
-from .models import ASSIGNMENT_REASONS, Arrival, Discrepancy, Specimen, validate_barcode
+from .models import (
+    ASSIGNMENT_REASONS,
+    Condition,
+    Discrepancy,
+    Specimen,
+    Temperature,
+    validate_barcode,
+)
 from .selectors import receiving_team
 from .templatetags.specimen_ui import container_codes
 
@@ -149,14 +156,14 @@ class RevisionForm(SpecimenForm):
 class ArrivalForm(SpecimenForm):
     temperature = forms.ChoiceField(
         label=_("Temperature on arrival"),
-        choices=[("", _("Choose a temperature state.")), *Arrival.Temperature.choices],
+        choices=[("", _("Choose a temperature state.")), *Temperature.choices],
     )
     logger_reference = forms.CharField(
         label=_("Temperature logger reference"), max_length=80, required=False, help_text=CODES_ONLY
     )
     conditions = forms.MultipleChoiceField(
         label=_("Specimen condition"),
-        choices=Arrival.Condition.choices,
+        choices=Condition.choices,
         required=False,
         help_text=_(
             "Choose all that apply. The site sees these conditions and the temperature state."
@@ -172,7 +179,7 @@ class ArrivalForm(SpecimenForm):
     def __init__(self, *args, required_condition=None, **kwargs):
         super().__init__(*args, **kwargs)
         if not required_condition:
-            self.fields["temperature"].initial = Arrival.Temperature.UNKNOWN
+            self.fields["temperature"].initial = Temperature.UNKNOWN
             self.fields["temperature"].disabled = True
             self.fields["temperature"].help_text = _("No required condition was specified.")
 
@@ -202,6 +209,7 @@ class ReceiptForm(RevisionForm, ArrivalForm):
     location = forms.CharField(label=_("Receipt location"), max_length=120)
     decision = forms.ChoiceField(
         label=_("Suitability decision"),
+        help_text=_("A hold needs a condition or a temperature outside the requirement."),
         choices=[
             ("", _("Choose a decision")),
             ("accepted", _("Accept")),

@@ -40,6 +40,13 @@ def test_receipt_checks_apply_to_the_whole_transaction(receiver, declared):
     assert declared.can_receive and not declared.arrivals.exists()
     assert not declared.discrepancies.exists() and declared.custody_events.count() == 1
     assert AuditEvent.objects.count() == before
+    with (
+        pytest.raises(DatabaseError, match="specimens_arrival_condition_codes"),
+        transaction.atomic(),
+    ):
+        Arrival.objects.create(
+            specimen=declared, temperature="unknown", recorded_by=receiver, conditions=["unlisted"]
+        )
 
 
 def test_held_arrival_and_correction_in_site_scope(

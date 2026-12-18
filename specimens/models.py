@@ -204,23 +204,25 @@ class Specimen(models.Model):
         return self.identifier
 
 
+class Temperature(models.TextChoices):
+    AS_REQUIRED = "as_required", gettext_lazy("As required")
+    OUTSIDE = "outside", gettext_lazy("Outside the requirement")
+    UNKNOWN = "unknown", gettext_lazy("Not known")
+
+
+class Condition(models.TextChoices):
+    HAEMOLYSED = "haemolysed", gettext_lazy("Haemolysed")
+    LIPAEMIC = "lipaemic", gettext_lazy("Lipaemic")
+    ICTERIC = "icteric", gettext_lazy("Icteric")
+    CLOTTED = "clotted", gettext_lazy("Clotted")
+    LEAKED = "leaked", gettext_lazy("Leaked")
+    INSUFFICIENT = "insufficient_volume", gettext_lazy("Insufficient volume")
+    LABEL = "label_damaged", gettext_lazy("Label damaged")
+    OTHER = "other", gettext_lazy("Other")
+
+
 class Arrival(models.Model):
     """One receipt observation followed by any corrections, newest first."""
-
-    class Temperature(models.TextChoices):
-        AS_REQUIRED = "as_required", gettext_lazy("As required")
-        OUTSIDE = "outside", gettext_lazy("Outside the requirement")
-        UNKNOWN = "unknown", gettext_lazy("Not known")
-
-    class Condition(models.TextChoices):
-        HAEMOLYSED = "haemolysed", gettext_lazy("Haemolysed")
-        LIPAEMIC = "lipaemic", gettext_lazy("Lipaemic")
-        ICTERIC = "icteric", gettext_lazy("Icteric")
-        CLOTTED = "clotted", gettext_lazy("Clotted")
-        LEAKED = "leaked", gettext_lazy("Leaked")
-        INSUFFICIENT = "insufficient_volume", gettext_lazy("Insufficient volume")
-        LABEL = "label_damaged", gettext_lazy("Label damaged")
-        OTHER = "other", gettext_lazy("Other")
 
     specimen = models.ForeignKey(Specimen, on_delete=models.PROTECT, related_name="arrivals")
     temperature = models.CharField(max_length=12, choices=Temperature)
@@ -235,11 +237,15 @@ class Arrival(models.Model):
         ordering = ["-pk"]
         constraints = [
             models.CheckConstraint(
-                condition=Q(temperature__in=("as_required", "outside", "unknown")),
+                condition=Q(temperature__in=Temperature.values),
                 name="specimens_arrival_temperature",
             ),
             models.CheckConstraint(
-                condition=Q(conditions__contains=["other"]) ^ Q(note=""),
+                condition=Q(conditions__contained_by=Condition.values),
+                name="specimens_arrival_condition_codes",
+            ),
+            models.CheckConstraint(
+                condition=Q(conditions__contains=[Condition.OTHER]) ^ Q(note=""),
                 name="specimens_arrival_other_note",
             ),
         ]
@@ -247,7 +253,7 @@ class Arrival(models.Model):
     @property
     def summary(self):
         """Only the state and controlled labels may accompany a site question."""
-        labels = [str(self.Condition(code).label) for code in self.conditions]
+        labels = [str(Condition(code).label) for code in self.conditions]
         return " · ".join([self.get_temperature_display(), *labels])
 
 

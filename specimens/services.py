@@ -30,10 +30,12 @@ from .models import (
     QUESTIONS,
     WINDOW_FINDING,
     Arrival,
+    Condition,
     CustodyEvent,
     Discrepancy,
     Shipment,
     Specimen,
+    Temperature,
     validate_barcode,
 )
 from .permissions import RECEIVE_ROLES
@@ -286,27 +288,27 @@ def mark_missing(*, actor, specimen_id, expected_revision, reason):
 
 
 def _record_arrival(actor, specimen, temperature, conditions, logger_reference, note, *, reason=""):
-    if temperature not in Arrival.Temperature.values:
+    if temperature not in Temperature.values:
         raise ValidationError({"temperature": _("Choose a temperature state.")})
-    if temperature != Arrival.Temperature.UNKNOWN and not (
+    if temperature != Temperature.UNKNOWN and not (
         specimen.requirement_id and specimen.requirement.storage_condition
     ):
         raise ValidationError({"temperature": _("No required condition was specified.")})
     if not isinstance(conditions, (tuple, list)) or any(
-        code not in Arrival.Condition.values for code in conditions
+        code not in Condition.values for code in conditions
     ):
         raise ValidationError({"conditions": _("Choose conditions from the list.")})
     # Keep one stable order for comparisons and sponsor files.
-    codes = [code for code in Arrival.Condition.values if code in conditions]
+    codes = [code for code in Condition.values if code in conditions]
     if (
         specimen.status == Status.HELD
         and specimen.requirement_id
-        and not (codes or temperature == Arrival.Temperature.OUTSIDE)
+        and not (codes or temperature == Temperature.OUTSIDE)
     ):
         raise ValidationError(
             {"conditions": _("A hold needs a condition or a temperature outside the requirement.")}
         )
-    if Arrival.Condition.OTHER in codes:
+    if Condition.OTHER in codes:
         note = _text(note, "note", 240)
     elif note.strip():
         raise ValidationError({"note": _("Use a note only for Other.")})
@@ -374,7 +376,7 @@ def receive(
     location,
     decision,
     reason="",
-    temperature=Arrival.Temperature.UNKNOWN,
+    temperature=Temperature.UNKNOWN,
     conditions=(),
     logger_reference="",
     note="",
@@ -424,7 +426,7 @@ def record_unexpected(
     received_at,
     location,
     reason,
-    temperature=Arrival.Temperature.UNKNOWN,
+    temperature=Temperature.UNKNOWN,
     conditions=(),
     logger_reference="",
     note="",
