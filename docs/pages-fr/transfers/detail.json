@@ -46,7 +46,7 @@
   "good_to_know": [
     "Le téléchargement récupère une copie. Vous livrez le fichier par le canal convenu en dehors de l’application.",
     "[[Télécharger le CSV archivé]] et [[Télécharger le paquet EDC archivé]] peuvent être proposés ensemble. Consultez le justificatif pour vérifier le format envoyé.",
-    "Le message [[Résultats historiques]] signale une libération modifiée ou suspendue. Consultez les lignes figées et les archives vérifiées disponibles.",
+    "[[Résultats historiques]] signale une libération modifiée ou suspendue, ou un changement des codes d’état de l’échantillon du fichier. Vérifiez les lignes figées.",
     "[[Consigner la réponse]] s’applique à l’ensemble du fichier. Clarifiez d’abord avec le promoteur toute réponse divergente.",
     "Si [[Fichier indisponible]] s’affiche, le contrôle d’intégrité a échoué. Consultez l’historique et prévenez la personne qui supervise le laboratoire avant d’utiliser une copie."
   ],
@@ -108,7 +108,7 @@
         },
         {
           "label": "Ne pas envoyer",
-          "description": "Une libération n’est plus admissible. Le téléchargement et la consignation de la remise sont bloqués. Si le fichier n’a pas été envoyé, supprimez les copies téléchargées et annulez-le avant de retourner à l’étude. S’il a déjà été livré, gardez sa référence et prévenez votre responsable de la supervision du laboratoire. Une correction en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
+          "description": "Une libération n’est plus admissible ou les codes d’état de l’échantillon du fichier ont changé. Le téléchargement et la consignation de la remise sont bloqués. Si le fichier n’a pas été envoyé, supprimez les copies téléchargées et annulez-le avant de retourner à l’étude. S’il a déjà été livré, gardez sa référence et prévenez votre responsable de la supervision du laboratoire. Une correction en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
         },
         {
           "label": "En attente de réponse",
@@ -128,7 +128,7 @@
         },
         {
           "label": "Résultats historiques",
-          "description": "Certaines lignes seraient désormais exclues d’un nouveau transfert. Ouvrez le lien vers l’étude pour consulter les libérations actuelles."
+          "description": "Une libération ou l’état d’un échantillon du fichier a changé. Ouvrez le lien vers l’étude pour consulter les libérations actuelles."
         },
         {
           "label": "Annulé",
@@ -184,6 +184,10 @@
           "description": "Le code-barres ouvre l’échantillon source. Son type s’affiche en dessous. Plusieurs lignes peuvent partager le code-barres, une par libération incluse. Identifiez l’observation par le code-barres et le code d’analyse du promoteur. Utilisez l’identifiant de libération pour le rapprochement avec le promoteur."
         },
         {
+          "label": "État de l’échantillon",
+          "description": "Si les codes figurent sous le code-barres, ils indiquent l’état à réception consigné lors de la préparation. Un tiret indique une cellule CSV vide. Le fichier exclut la température, la référence de l’enregistreur et les notes."
+        },
+        {
           "label": "Centre / participant",
           "description": "Code du centre dans l’étude et identifiant codé du participant."
         },
@@ -214,6 +218,10 @@
         {
           "label": "Libération modifiée",
           "description": "La libération enregistrée dans le fichier n’est plus la libération actuelle. La valeur d’origine reste visible pour comparaison. Seules les valeurs libérées peuvent s’afficher. L’avertissement peut rester dans une archive même après la livraison d’une correction. L’avertissement s’applique à cette demande d’analyse, y compris lorsque le même code-barres figure sur d’autres libérations."
+        },
+        {
+          "label": "État de l’échantillon modifié",
+          "description": "Les codes enregistrés diffèrent du dernier relevé de réception. Ouvrez l’échantillon pour les comparer. Une correction préserve l’archive et ne déclenche aucune réémission. Si le fichier a été livré, contactez le promoteur."
         }
       ]
     },

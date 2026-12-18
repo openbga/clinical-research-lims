@@ -40,11 +40,12 @@ REQUIRED_FIELDS = {
     "prior_release": gettext_lazy("Previous release ID"),
     "prior_revision": gettext_lazy("Previous result revision"),
 }
-OPTIONAL_FIELDS = {
+RANGE_FIELDS = {
     "range_lower": gettext_lazy("Range lower limit"),
     "range_upper": gettext_lazy("Range upper limit"),
     "range_indicator": gettext_lazy("Range indicator"),
 }
+OPTIONAL_FIELDS = RANGE_FIELDS | {"specimen_condition": gettext_lazy("Specimen condition")}
 FIELDS = REQUIRED_FIELDS | OPTIONAL_FIELDS
 DEFAULT_HEADERS = {key: key.upper() for key in REQUIRED_FIELDS}
 EDC_PROFILE = "EDC1"

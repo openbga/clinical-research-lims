@@ -23,7 +23,7 @@ from core.models import AccessKind, AuditEvent
 from .forms import StudyFilter, StudyPicker, VisitFilter
 from .locking import is_locked, with_lock_state
 from .masking import can_manage_masking
-from .models import Participant, Protocol, ResultFormat, StudySite, Visit
+from .models import Participant, Protocol, Requirement, ResultFormat, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
 from .ranges import published_numeric
 from .scheduling import has_specimen_activity, remaining_plans
@@ -50,12 +50,14 @@ def _schedule_text(values, *, include_plan=True):
         result_format = ResultFormat(values.get("result_format", ResultFormat.NUMERIC))
         details = values["unit"] or ", ".join(values.get("allowed_codes", []))
         container = values.get("container_code")
+        condition = values.get("storage_condition")
         return " · ".join(
             part
             for part in (
                 values.get("plan_label") if include_plan else "",
                 values["test_code"],
                 values["specimen_type"],
+                str(Requirement.StorageCondition(condition).label) if condition else "",
                 str(result_format.label),
                 details,
                 _("Container %(code)s") % {"code": container} if container else "",
@@ -158,19 +160,26 @@ def _schedule(request, protocol):
         items = plan.requirements.all()
         containers = {item.pk: item for item in items if item.container_id is None}
         plan.containers = list(containers.values())
-        by_type = Counter(first.specimen_type for first in plan.containers)
+        groups = Counter(
+            (first.specimen_type, first.storage_condition) for first in plan.containers
+        )
         for first in plan.containers:
             first.tests = [first]
-            first.can_join = by_type[first.specimen_type] > 1
+            first.can_join = groups[first.specimen_type, first.storage_condition] > 1
         for item in items:
             if item.container_id is not None:
                 containers[item.container_id].tests.append(item)
     missing = [plan for plan in plans if not plan.containers]
+    unset = next(
+        (plan for plan in plans if any(not first.storage_condition for first in plan.containers)),
+        None,
+    )
     selected = next((p for p in plans if str(p.pk) == request.GET.get("plan")), None)
     return {
         "plans": plans,
         "missing": missing,
-        "ready": bool(plans) and not missing,
+        "unset_condition": unset,
+        "ready": bool(plans) and not missing and unset is None,
         "selected": selected,
     }
 

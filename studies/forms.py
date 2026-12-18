@@ -265,9 +265,17 @@ class RequirementForm(DraftForm):
 
     class Meta:
         model = Requirement
-        fields = ["specimen_type", "test_code", "result_format", "unit", "allowed_codes"]
+        fields = [
+            "specimen_type",
+            "storage_condition",
+            "test_code",
+            "result_format",
+            "unit",
+            "allowed_codes",
+        ]
         labels = {
             "specimen_type": _("Specimen type"),
+            "storage_condition": _("Required condition"),
             "test_code": _("Test code"),
             "result_format": _("Result format"),
             "unit": _("Unit"),
@@ -275,6 +283,9 @@ class RequirementForm(DraftForm):
         help_texts = {
             "specimen_type": _(
                 "A new requirement starts a separate container, even for the same type."
+            ),
+            "storage_condition": _(
+                "Choose the transport and storage condition for the whole container."
             ),
             "test_code": (
                 _(
@@ -292,7 +303,14 @@ class RequirementForm(DraftForm):
         super().__init__(*args, reason_required=container is not None, **kwargs)
         first = container or self.instance.container
         specimen_type = self.fields["specimen_type"]
+        condition = self.fields["storage_condition"]
+        condition.choices = [("", _("Choose a condition")), *Requirement.StorageCondition.choices]
         if first:
+            self.initial["storage_condition"] = first.storage_condition
+            condition.disabled = True
+            condition.help_text = _(
+                "Edit the first test to change the transport and storage condition."
+            )
             self.initial["specimen_type"] = first.specimen_type
             specimen_type.disabled = True
             specimen_type.help_text = _(
@@ -337,7 +355,8 @@ class MoveTestForm(ReasonForm):
         coerce=lambda value: None if value == "separate" else int(value),
         help_text=_(
             "The first test code identifies each container. "
-            "Only other containers of the same type in this visit are listed."
+            "Only containers with the same specimen type and required condition "
+            "in this visit are listed."
         ),
         error_messages={
             "invalid_choice": _(

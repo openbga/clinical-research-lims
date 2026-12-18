@@ -23,6 +23,20 @@ examples below. Use a [local copy](../README.md#try-it-with-docker) for a privat
    receipt leaves the container missing and permanently closes receipt for that line.
    Only an accepted, expected specimen without open discrepancies can move to result entry.
 
+## Condition on arrival
+
+As a laboratory supervisor, open `AUR-006-B` in **Specimens**. The protocol requires
+**Frozen**. The receiving team recorded **Outside the requirement** and **Label damaged**
+and held the container. As site coordinator, check the receipt time and current condition
+on the visit and read the laboratory question. The logger reference and laboratory notes
+stay private. A correction keeps the earlier observation and its author in **History**.
+It does not change the suitability decision.
+
+Compare `AUR-001-A`, accepted with **Haemolysed** recorded. As a data manager, open
+`AURORA-01` in **Sponsor transfers** and check the preview. The second specification
+includes the optional `SPECIMEN_CONDITION` heading. The file carries `haemolysed` for this
+container.
+
 ## One visit from site to sponsor
 
 Use the follow-up visit for participant `O-001` on `ORBIT-02`. It is scheduled for the reset
@@ -34,7 +48,7 @@ or reject it before the laboratory can close the question.
 | Sign in as | Action | Check |
 | --- | --- | --- |
 | Site coordinator | Open the follow-up in Study visits. Enter an invented dispatch reference and a new barcode for each expected line. Check the collection time if entered. | The manifest lists what the site declared. Dates use the laboratory time zone. |
-| Accessioning and client services | Find the shipment in Specimens by its reference. Record receipt of the expected containers. Use an invented location and choose **Accept**. | Receipt is distinct from dispatch. Check Discrepancies if an accepted container is absent from the results worklist. |
+| Accessioning and client services | Find the shipment in Specimens by its reference. Record receipt of the expected containers. Enter a location, select **Temperature on arrival** and choose **Accept**. | Receipt is distinct from dispatch. Check Discrepancies if an accepted container is absent from the results worklist. |
 | Analyst | Find one eligible barcode in Results. Enter a synthetic numeric value, such as `6.250`, and choose **Passed**. | The protocol supplies the unit. A passed entry awaits another person. A hold requires a reason. |
 | Reviewer | Open the submitted revision. Check its visit and value. Select **Release** to include the example in the sponsor file. | A return stays out of sponsor files. Revisions preserve the original precision. |
 | Data manager | In Sponsor transfers, open ORBIT-02. Review the mapping, prepare the next file and inspect the download. | The released example appears once. The container without a released result is absent. |
@@ -66,7 +80,9 @@ actual delivery time, a reference and the reason for the late entry. The history
 the delivery and recording times. Never use this action to send a blocked file. Under
 **Affected deliveries**, choose **Show affected transfers** to review every flagged file.
 Compare the last handoff for each affected test request with its current release, if one
-is eligible. Only a later recorded handoff for that same request clears its flag.
+is eligible. A later handoff for the same request clears a release change flag. If a file included
+specimen conditions, check for corrected codes too. That flag clears when the latest handoff
+matches the current codes.
 Coordinate any replacement with the sponsor.
 
 ## Set up a new study
@@ -83,7 +99,7 @@ An administrator has access across studies. Superuser status alone does not conf
 2. As **Study manager**, create a study with its sponsor and first protocol label. Assign
    staff, link the site and enter its sponsor site code.
 3. Add visit plans with study day and calendar windows. On each plan, choose **Add requirement**
-   for each expected container. Enter its specimen type and test code, then set the
+   for each expected container. Enter its specimen type, required transport and storage condition and test code, then set the
    **Result format**. Use the [grouping actions](#group-tests-on-one-container) if tests
    share a container. Check the draft's expected containers, tests, code lists and units,
    then choose **Publish protocol**.
@@ -98,12 +114,12 @@ An administrator has access across studies. Superuser status alone does not conf
 
 In a protocol draft, use **Add requirement** to create a separate expected container
 and its first test. To share it, open **Actions** on the first test and select **Add test**.
-The new test inherits the specimen type and has its own test code and result format.
+The new test inherits the specimen type and required condition and has its own test code and result format.
 The **Container** column identifies the group by its first test code. Edit the specimen
-type on that first test.
+type and required condition on that first test.
 
 Use **Move test** to choose **Separate container** or another container of the same
-specimen type in the same planned visit. Requirements with the same specimen type
+specimen type and required condition in the same planned visit. Requirements with the same specimen type
 stay on separate containers until you group them. Move or remove any additional tests
 before moving or removing the first test. Give a reason for each saved change. New
 requirement edits record the planned visit name and time point at the time of the edit,

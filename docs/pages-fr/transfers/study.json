@@ -94,7 +94,7 @@
         },
         {
           "label": "Livraisons concernées",
-          "description": "Pour au moins une demande d’analyse, la dernière révision remise diffère de la libération actuelle, ou aucune libération n’est admissible. L’avis mène au dernier fichier concerné. L’enregistrement d’une remise ultérieure de la libération actuelle pour cette demande lève le signalement précédent. Sélectionnez Afficher les transferts concernés pour consulter tous les fichiers dont les changements restent à traiter."
+          "description": "Pour au moins une demande, la dernière libération remise diffère de la libération actuelle, n’est plus admissible ou contient des codes d’état de l’échantillon qui ont changé. L’avis mène au dernier fichier concerné. L’enregistrement d’une remise ultérieure de la libération actuelle pour cette demande lève le signalement précédent. Sélectionnez Afficher les transferts concernés pour consulter tous les fichiers dont les changements restent à traiter."
         },
         {
           "label": "Verrouillée et Archives des transferts",
@@ -108,6 +108,10 @@
         {
           "label": "Échantillon",
           "description": "Le code-barres ouvre l’échantillon source. Son type s’affiche en dessous. Plusieurs lignes peuvent partager le code-barres, une par libération incluse. Identifiez l’observation par le code-barres et le code d’analyse du promoteur. Utilisez l’identifiant de libération pour le rapprochement avec le promoteur."
+        },
+        {
+          "label": "État de l’échantillon",
+          "description": "Si la spécification le prévoit, les codes d’état à réception actuels figurent sous le code-barres, séparés par des virgules. Un tiret indique une cellule CSV vide. En cas de modification, vérifiez un nouvel aperçu. Le fichier non envoyé avec les anciens codes est bloqué."
         },
         {
           "label": "Centre / participant",

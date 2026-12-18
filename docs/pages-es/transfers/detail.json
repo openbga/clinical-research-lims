@@ -46,7 +46,7 @@
   "good_to_know": [
     "La descarga conserva el estado actual del archivo. La entrega se realiza fuera de la aplicación.",
     "[[Descargar CSV archivado]] y [[Descargar paquete EDC archivado]] pueden estar disponibles a la vez. Consulte el justificante para comprobar qué formato se envió.",
-    "Si aparece [[Resultados históricos]], alguna liberación cambió o está retenida. Consulte las filas guardadas y, si están disponibles, los archivos verificados.",
+    "[[Resultados históricos]] indica una liberación modificada o retenida, o un cambio en los códigos del estado de la muestra del archivo. Revise las filas guardadas.",
     "[[Registrar respuesta]] se aplica a todo el archivo. Si recibió respuestas distintas, aclárelas primero con el patrocinador.",
     "Si aparece [[Archivo no disponible]], el archivo no pasó una comprobación de integridad. Consulte el historial y avise al supervisor antes de usar una copia."
   ],
@@ -108,7 +108,7 @@
         },
         {
           "label": "No enviar",
-          "description": "Una liberación dejó de ser apta. Se bloquean la descarga y el registro habitual de entrega. Si aún no se envió el archivo, deseche las copias descargadas y anúlelo antes de volver al estudio. Si ya se entregó, conserve la referencia y avise a su supervisor. Una corrección pendiente suspende la posibilidad de transferir esa solicitud de prueba. Si una preparación sin enviar contiene la liberación anterior, queda bloqueada. Las liberaciones aptas de otras pruebas pueden incluirse en una preparación posterior."
+          "description": "Una liberación dejó de ser apta o cambiaron los códigos del estado de la muestra incluidos en el archivo. Se bloquean la descarga y el registro habitual de entrega. Si aún no se envió el archivo, deseche las copias descargadas y anúlelo antes de volver al estudio. Si ya se entregó, conserve la referencia y avise a su supervisor. Una corrección pendiente suspende la posibilidad de transferir esa solicitud de prueba. Si una preparación sin enviar contiene la liberación anterior, queda bloqueada. Las liberaciones aptas de otras pruebas pueden incluirse en una preparación posterior."
         },
         {
           "label": "Pendiente de respuesta",
@@ -128,7 +128,7 @@
         },
         {
           "label": "Resultados históricos",
-          "description": "Algunas filas ya no cumplen los requisitos de una nueva transferencia. Consulte el estudio vinculado para comprobar las liberaciones vigentes."
+          "description": "Cambió una liberación o el estado de una muestra del archivo. Consulte el estudio vinculado para comprobar las liberaciones vigentes."
         },
         {
           "label": "Anulado",
@@ -184,6 +184,10 @@
           "description": "El código de barras abre la muestra de origen. Debajo aparece su tipo. Varias filas pueden compartir el código de barras, una por cada liberación incluida. Identifique la observación por los códigos de barras y de prueba del patrocinador. Use el identificador de liberación para conciliarla con el patrocinador."
         },
         {
+          "label": "Estado de la muestra",
+          "description": "Si se incluyen, los códigos bajo cada código de barras indican el estado a la llegada registrado al preparar el archivo. Un guion indica una celda vacía del CSV. Se excluyen la temperatura, la referencia del registrador y las notas."
+        },
+        {
           "label": "Centro / participante",
           "description": "El código del centro en el estudio y el identificador codificado del participante."
         },
@@ -214,6 +218,10 @@
         {
           "label": "Liberación modificada",
           "description": "La liberación guardada dejó de estar vigente. Puede consultar el valor original para comparar. Los valores que siguen pendientes de revisión quedan fuera. El aviso puede seguir en un archivo anterior aunque ya se haya entregado una corrección. El aviso se aplica a esta solicitud de prueba, incluso si hay otras liberaciones para el mismo código de barras."
+        },
+        {
+          "label": "Estado de la muestra modificado",
+          "description": "Los códigos guardados difieren del último registro de llegada. Abra la muestra para compararlos. La corrección conserva el archivo y no genera una reemisión. Si ya se entregó, consulte al patrocinador."
         }
       ]
     },

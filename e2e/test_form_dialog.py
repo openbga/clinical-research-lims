@@ -427,6 +427,7 @@ def _research_dialog_paths():
         "visit-create": [pending.participant_id],
         "visit-status": [pending.pk],
         "specimen-dispatch": [pending.pk],
+        "specimen-correct-arrival": [accepted.pk],
         "specimen-receive": [in_transit.pk],
         "specimen-missing": [in_transit.pk],
         "specimen-unexpected": [in_transit.visit_id],

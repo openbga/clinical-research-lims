@@ -8,6 +8,7 @@ urlpatterns = [
     path("visit/<int:pk>/dispatch/", views.action, name="specimen-dispatch"),
     path("visit/<int:pk>/unexpected/", views.action, name="specimen-unexpected"),
     path("<int:pk>/", views.detail, name="specimen-detail"),
+    path("<int:pk>/arrival/", views.action, name="specimen-correct-arrival"),
     path("<int:pk>/receive/", views.action, name="specimen-receive"),
     path("<int:pk>/missing/", views.action, name="specimen-missing"),
     path("<int:pk>/aliquot/", views.action, name="specimen-aliquot"),

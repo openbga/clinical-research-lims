@@ -87,6 +87,7 @@ def grouped(team):
         plan_id=plan.pk,
         expected_revision=2,
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="MX1",
         unit="AU",
     )
@@ -115,6 +116,7 @@ def grouped(team):
         expected_revision=8,
         test_code="MX7",
         specimen_type="Matrix A",
+        storage_condition="ambient",
         unit="AU",
     )
     protocols.publish_protocol(**scope, expected_revision=9, reason="Review synthetic plan")

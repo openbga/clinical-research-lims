@@ -35,6 +35,7 @@ def receive(staff, line, *, hold=False):
         received_at=timezone.now(),
         location="Receiving",
         decision=Specimen.Status.HELD if hold else Specimen.Status.ACCEPTED,
+        conditions=["clotted"] if hold else [],
         reason="Container needs review" if hold else "",
     )
 

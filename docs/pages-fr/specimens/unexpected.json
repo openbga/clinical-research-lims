@@ -63,6 +63,27 @@
         "Le verrouillage de l’étude empêche d’enregistrer une nouvelle arrivée.",
         "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
       ]
+    },
+    {
+      "title": "État à l’arrivée",
+      "items": [
+        {
+          "label": "Température à l’arrivée",
+          "description": "Choisissez Conforme, Hors exigence ou Inconnue. En l’absence de condition requise, seule la valeur Inconnue s’applique."
+        },
+        {
+          "label": "Référence de l’enregistreur de température",
+          "description": "Référence interne facultative de 80 caractères maximum. Utilisez uniquement des codes."
+        },
+        {
+          "label": "État de l’échantillon",
+          "description": "Sélectionnez tous les états applicables ou laissez le champ vide. Le centre voit les états choisis et celui de la température. Les fichiers du promoteur peuvent inclure les codes d’état."
+        },
+        {
+          "label": "Note pour Autre",
+          "description": "Obligatoire pour Autre, vide sinon. Utilisez des codes uniquement, 240 caractères maximum. Les notes et références de l’enregistreur restent au laboratoire."
+        }
+      ]
     }
   ]
 }

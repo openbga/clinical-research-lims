@@ -23,7 +23,7 @@
     }
   ],
   "good_to_know": [
-    "Publication requires at least one visit and one expected container for every visit.",
+    "Publication requires at least one visit and one expected container for every visit. Each container needs a transport and storage condition.",
     "Visits already scheduled keep their original test assignments to containers, result formats and allowed codes.",
     "A published version can only be revised by starting an amendment.",
     "Existing protection follows its local test code into the new version. Check any different codes after publication if they should be protected."
@@ -42,7 +42,7 @@
         },
         {
           "label": "Publish protocol",
-          "description": "Checks grouping, specimen types and each test’s result format, unit or code list. Publication records who published and when, then freezes the schedule. Registration requires an active linked site. Protection follows each local code, including changes in case. Review new codes for separate protection after publication."
+          "description": "Checks grouping, specimen types and each test’s result format, unit or code list. Publication records who published and when, then freezes the schedule. Registration requires an active linked site. Protection follows each local code, including changes in case. Review new codes for separate protection after publication. All tests on a container must share its required condition."
         },
         {
           "label": "Existing participants",
@@ -81,6 +81,7 @@
     "studies/masking.py",
     "studies/templates/studies/protocol_detail.html",
     "studies/tests/test_protocol_grouping.py",
-    "studies/tests/test_protocol_grouping_views.py"
+    "studies/tests/test_protocol_grouping_views.py",
+    "studies/tests/test_storage_conditions.py"
   ]
 }

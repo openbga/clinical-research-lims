@@ -7,7 +7,7 @@
       "title": "Einen erwarteten Behälter hinzufügen",
       "steps": [
         "Prüfen Sie Studie, Version und Visite im Formular.",
-        "Geben Sie [[Probenart]] und [[Testcode]] ein. Wählen Sie das [[Ergebnisformat]].",
+        "Geben Sie [[Probenart]] und [[Testcode]] ein. Wählen Sie [[Vorgeschriebene Bedingung]] und [[Ergebnisformat]].",
         "Geben Sie bei Numerisch die [[Einheit]] ein. Tragen Sie bei Kodiert unter [[Zulässige Codes]] je einen Code pro Zeile in Auswahlreihenfolge ein. Lassen Sie bei Qualitativ beide Felder leer.",
         "Wählen Sie [[Probenanforderung hinzufügen]] und prüfen Sie die neue Zeile im Protokoll."
       ]
@@ -33,6 +33,10 @@
         {
           "label": "Probenart",
           "description": "Pflichtfeld, bis zu 80 Zeichen. Ein zusätzlicher Test übernimmt die Probenart des ersten Tests. Das Feld ist dann schreibgeschützt. Eine Änderung beim ersten Test gilt für alle Tests des Behälters."
+        },
+        {
+          "label": "Vorgeschriebene Bedingung",
+          "description": "Wählen Sie für Transport und Lagerung Raumtemperatur, Gekühlt, Gefroren oder Tiefgefroren. Eine Änderung beim ersten Test gilt für alle Tests des Behälters."
         },
         {
           "label": "Testcode",

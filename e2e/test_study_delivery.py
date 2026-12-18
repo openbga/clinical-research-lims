@@ -51,6 +51,7 @@ def test_site_to_sponsor_delivery(page: Page, sign_in_as, view: View):
     page.get_by_role("link", name="Record receipt", exact=True).first.click()
     field(dialog, "Scan or enter barcode").fill(barcode)
     field(dialog, "Receipt location").fill("Example receiving desk")
+    pick(field(dialog, "Temperature on arrival"), "unknown")
     pick(field(dialog, "Suitability decision"), "accepted")
     dialog.get_by_role("button", name="Record receipt").click()
     expect(page.locator(".vr-page-meta")).to_contain_text("Accepted")

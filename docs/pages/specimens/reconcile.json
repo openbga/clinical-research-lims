@@ -96,6 +96,19 @@
         "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies.",
         "When Study locked appears you can open existing records. Dispatch, receipt and recording additional arrivals are unavailable."
       ]
+    },
+    {
+      "title": "Condition on arrival",
+      "items": [
+        {
+          "label": "Required condition",
+          "description": "Transport and storage condition in the visit’s protocol. Earlier schedules can lack this information."
+        },
+        {
+          "label": "Condition on arrival",
+          "description": "The latest temperature state and recorded conditions also appear with the site question. A receipt can predate these records. The original manifest stays unchanged."
+        }
+      ]
     }
   ],
   "sources": [
@@ -114,6 +127,7 @@
     "specimens/templates/specimens/reconcile.html",
     "studies/locking.py",
     "specimens/templatetags/specimen_ui.py",
-    "specimens/tests/test_grouped_containers.py"
+    "specimens/tests/test_grouped_containers.py",
+    "specimens/tests/test_arrivals.py"
   ]
 }

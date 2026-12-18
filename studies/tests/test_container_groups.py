@@ -12,7 +12,9 @@ from studies.models import Requirement
 def plan(study):
     plan = study.protocols.get().plans.create(name="Baseline", day=1)
     for code in ("MX1", "MX2", "MX3"):
-        plan.requirements.create(test_code=code, specimen_type="Matrix A", unit="AU")
+        plan.requirements.create(
+            test_code=code, storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+        )
     return plan
 
 
@@ -24,8 +26,12 @@ def test_only_direct_same_plan_same_type_links_are_valid(plan):
     with pytest.raises(ProtectedError):
         first.delete()
     other = plan.protocol.plans.create(name="Follow-up", day=2)
-    foreign = other.requirements.create(test_code="MX1", specimen_type="Matrix A", unit="AU")
-    different = plan.requirements.create(test_code="MX4", specimen_type="Matrix B", unit="AU")
+    foreign = other.requirements.create(
+        test_code="MX1", storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+    )
+    different = plan.requirements.create(
+        test_code="MX4", storage_condition="ambient", specimen_type="Matrix B", unit="AU"
+    )
     for target in [third, second, foreign, different]:
         third.container = target
         with pytest.raises(ValidationError) as error:
@@ -41,7 +47,11 @@ def test_only_direct_same_plan_same_type_links_are_valid(plan):
             connection.check_constraints()
     with pytest.raises(DatabaseError), transaction.atomic():
         plan.requirements.create(
-            test_code="mx1", specimen_type=first.specimen_type, container=first, unit="AU"
+            test_code="mx1",
+            storage_condition="ambient",
+            specimen_type=first.specimen_type,
+            container=first,
+            unit="AU",
         )
     assert first.additional_tests.get() == second
     assert plan.requirements.filter(container__isnull=True).count() == 3

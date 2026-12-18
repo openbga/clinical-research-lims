@@ -20,7 +20,7 @@
       "title": "Revise a layout",
       "steps": [
         "Start with the saved mapping. Check new tests and any new columns before changing other headings.",
-        "Under [[Optional range headings]], enter a heading for each range column the sponsor needs. Clear a heading to omit that column.",
+        "Under [[Optional column headings]], name any range or specimen condition column the sponsor needs. Clear a heading to omit the column.",
         "Explain the change in [[Reason for this version]] and choose [[Save specification]].",
         "Check the next preview on the study page. Existing transfer files keep their original layout."
       ]
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "title": "Optional range headings",
+      "title": "Optional column headings",
       "paragraphs": [
         "The CSV appends each column you name here. Use the same heading rules as above. Leave a heading blank to omit that column. Earlier transfers keep their original columns.",
         "Limits and indicators come from the released revision, even after a range correction. All three fields are blank for qualitative and coded results."
@@ -154,6 +154,10 @@
         {
           "label": "Range indicator",
           "description": "For numeric results, low means below the lower limit, high means above the upper limit and within includes the limits. The code none means no range was recorded."
+        },
+        {
+          "label": "Specimen condition",
+          "description": "Latest arrival condition codes when the file is prepared, separated by commas in one cell. Blank if no codes were recorded. The file excludes temperature, logger reference and notes."
         }
       ]
     },

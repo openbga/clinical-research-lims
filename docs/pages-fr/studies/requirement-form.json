@@ -7,7 +7,7 @@
       "title": "Ajouter un contenant attendu",
       "steps": [
         "Vérifiez l’étude, la version et la visite indiquées dans le formulaire.",
-        "Saisissez le [[Type d’échantillon]] et le [[Code d’analyse]], puis choisissez le [[Format du résultat]].",
+        "Saisissez le [[Type d’échantillon]] et le [[Code d’analyse]]. Choisissez la [[Condition requise]] et le [[Format du résultat]].",
         "En Numérique, renseignez [[Unité]]. En Codé, renseignez [[Codes autorisés]] dans l’ordre, à raison d’un par ligne. En Qualitatif, laissez les deux champs vides.",
         "Sélectionnez [[Ajouter une exigence]] et vérifiez la nouvelle ligne dans le protocole."
       ]
@@ -33,6 +33,10 @@
         {
           "label": "Type d’échantillon",
           "description": "Obligatoire, 80 caractères au maximum. Une analyse supplémentaire hérite du type d’échantillon de la première et l’affiche en lecture seule. Modifier le type sur la première analyse met à jour toutes celles du contenant."
+        },
+        {
+          "label": "Condition requise",
+          "description": "Choisissez Température ambiante, Réfrigéré, Congelé ou Surgelé pour le transport et la conservation. Modifiez la condition sur la première analyse pour mettre à jour toutes les analyses du contenant."
         },
         {
           "label": "Code d’analyse",

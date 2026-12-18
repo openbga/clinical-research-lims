@@ -46,7 +46,7 @@
   "good_to_know": [
     "Ein Download verändert den Transferstatus nicht. Liefern Sie die Datei außerhalb der Anwendung.",
     "[[Archiv-CSV herunterladen]] und [[Archiviertes EDC-Paket herunterladen]] können beide verfügbar sein. Prüfen Sie im Liefernachweis, welches Format gesendet wurde.",
-    "Der Hinweis [[Historische Ergebnisse]] zeigt geänderte oder zurückgehaltene Freigaben an. Prüfen Sie die festgeschriebenen Zeilen und verfügbare, geprüfte Archive.",
+    "[[Historische Ergebnisse]] weist auf eine geänderte oder zurückgehaltene Freigabe oder auf geänderte Codes zum Probenzustand hin. Prüfen Sie die gespeicherten Zeilen.",
     "[[Antwort dokumentieren]] gilt für die gesamte Datei. Klären Sie uneinheitliche Antworten zuerst mit dem Sponsor.",
     "Bei [[Datei nicht verfügbar]] ist eine Integritätsprüfung fehlgeschlagen. Prüfen Sie den Verlauf und informieren Sie die Laboraufsicht, bevor Sie eine Kopie verwenden."
   ],
@@ -108,7 +108,7 @@
         },
         {
           "label": "Nicht senden",
-          "description": "Mindestens eine Freigabe ist nicht mehr übermittlungsfähig. Download und Übergabe sind blockiert. Ist die Datei noch ungesendet, verwerfen Sie heruntergeladene Kopien und annullieren Sie den Transfer, bevor Sie zur Studie zurückkehren. Wurde sie bereits geliefert, sichern Sie die Referenz und informieren Sie die Laboraufsicht. Eine ausstehende Korrektur setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
+          "description": "Eine Freigabe ist nicht mehr geeignet oder die in der Datei enthaltenen Codes zum Probenzustand haben sich geändert. Download und Übergabe sind blockiert. Ist die Datei noch ungesendet, verwerfen Sie heruntergeladene Kopien und annullieren Sie den Transfer, bevor Sie zur Studie zurückkehren. Wurde sie bereits geliefert, sichern Sie die Referenz und informieren Sie die Laboraufsicht. Eine ausstehende Korrektur setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
         },
         {
           "label": "Antwort ausstehend",
@@ -128,7 +128,7 @@
         },
         {
           "label": "Historische Ergebnisse",
-          "description": "Einige Zeilen sind für einen neuen Transfer nicht mehr übermittlungsfähig. Prüfen Sie die aktuellen Freigaben in der verlinkten Studie."
+          "description": "Eine gespeicherte Freigabe oder ein Probenzustand hat sich geändert. Prüfen Sie die aktuellen Freigaben in der verlinkten Studie."
         },
         {
           "label": "Annulliert",
@@ -184,6 +184,10 @@
           "description": "Der Barcode öffnet die Ausgangsprobe. Darunter steht die Probenart. Mehrere Zeilen können denselben Barcode tragen, je eine pro enthaltener Testfreigabe. Verwenden Sie Barcode und zugeordneten Sponsor-Testcode, um das Ergebnis zuzuordnen. Verwenden Sie zur Abstimmung mit dem Sponsor die Freigabe-ID."
         },
         {
+          "label": "Probenzustand",
+          "description": "Die optionalen Codes unter dem Barcode zeigen den bei Vorbereitung gespeicherten Eingangszustand. Ein Strich bedeutet ein leeres CSV-Feld. Temperatur, Loggerreferenz und Notizen werden nicht übertragen."
+        },
+        {
           "label": "Prüfzentrum / teilnehmende Person",
           "description": "Prüfzentrumscode innerhalb der Studie und codierte Kennung der teilnehmenden Person."
         },
@@ -214,6 +218,10 @@
         {
           "label": "Freigabe geändert",
           "description": "Diese gespeicherte Freigabe ist nicht mehr aktuell. Der ursprüngliche Wert bleibt zum Vergleich sichtbar. Werte, deren Prüfung noch aussteht, erscheinen hier nie. Ein älteres Archiv kann den Hinweis auch nach Lieferung einer Korrektur weiter anzeigen. Der Hinweis gilt für diesen Testauftrag, auch wenn weitere Freigaben denselben Barcode haben."
+        },
+        {
+          "label": "Probenzustand geändert",
+          "description": "Die gespeicherten Codes weichen vom aktuellen Eingangseintrag ab. Öffnen Sie die Probe zum Vergleich. Die Korrektur lässt das Archiv unverändert und löst keine Neuausgabe aus. Klären Sie bereits gelieferte Dateien mit dem Sponsor."
         }
       ]
     },

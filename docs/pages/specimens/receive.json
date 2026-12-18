@@ -12,6 +12,7 @@
       "steps": [
         "Check the listed test codes and use [[Scan or enter barcode]] to match the exact printed code.",
         "Check [[Receipt time]] and enter [[Receipt location]].",
+        "Check [[Temperature on arrival]] and [[Specimen condition]].",
         "Choose [[Accept]] in [[Suitability decision]] and select [[Record receipt]]."
       ]
     },
@@ -77,6 +78,34 @@
         "The study must still be open when you record receipt.",
         "If a lock stops your save and you still have access, Submitted text shows any nonblank values the form can display. If there are none, you return to the record. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
+    },
+    {
+      "title": "Condition on arrival",
+      "items": [
+        {
+          "label": "Required condition",
+          "description": "Transport and storage condition in the visit’s protocol. Earlier schedules can lack this information."
+        },
+        {
+          "label": "Temperature on arrival",
+          "description": "Choose As required, Outside the requirement or Not known. Without a protocol condition only Not known applies."
+        },
+        {
+          "label": "Temperature logger reference",
+          "description": "Optional laboratory reference, up to 80 characters. Use codes only."
+        },
+        {
+          "label": "Specimen condition",
+          "description": "Choose all that apply or leave blank. Sites see the selected labels and temperature state. Sponsor files can include the condition codes."
+        },
+        {
+          "label": "Note for Other",
+          "description": "Required for Other and blank otherwise. Use codes only, up to 240 characters. Notes and logger references stay in the laboratory."
+        }
+      ],
+      "paragraphs": [
+        "To hold a matched container as unsuitable, record at least one condition or a temperature outside the requirement. You can accept a container with a condition."
+      ]
     }
   ],
   "sources": [
@@ -97,6 +126,7 @@
     "studies/locking.py",
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
-    "specimens/templatetags/specimen_ui.py"
+    "specimens/templatetags/specimen_ui.py",
+    "specimens/tests/test_arrivals.py"
   ]
 }

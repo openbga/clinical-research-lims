@@ -29,6 +29,7 @@ from .models import (
     NO_BARCODE_FINDING,
     QUESTIONS,
     WINDOW_FINDING,
+    Arrival,
     CustodyEvent,
     Discrepancy,
     Shipment,
@@ -284,9 +285,99 @@ def mark_missing(*, actor, specimen_id, expected_revision, reason):
     return _open(actor, specimen, Kind.MISSING, reason)
 
 
+def _record_arrival(actor, specimen, temperature, conditions, logger_reference, note, *, reason=""):
+    if temperature not in Arrival.Temperature.values:
+        raise ValidationError({"temperature": _("Choose a temperature state.")})
+    if temperature != Arrival.Temperature.UNKNOWN and not (
+        specimen.requirement_id and specimen.requirement.storage_condition
+    ):
+        raise ValidationError({"temperature": _("No required condition was specified.")})
+    if not isinstance(conditions, (tuple, list)) or any(
+        code not in Arrival.Condition.values for code in conditions
+    ):
+        raise ValidationError({"conditions": _("Choose conditions from the list.")})
+    # Keep one stable order for comparisons and sponsor files.
+    codes = [code for code in Arrival.Condition.values if code in conditions]
+    if (
+        specimen.status == Status.HELD
+        and specimen.requirement_id
+        and not (codes or temperature == Arrival.Temperature.OUTSIDE)
+    ):
+        raise ValidationError(
+            {"conditions": _("A hold needs a condition or a temperature outside the requirement.")}
+        )
+    if Arrival.Condition.OTHER in codes:
+        note = _text(note, "note", 240)
+    elif note.strip():
+        raise ValidationError({"note": _("Use a note only for Other.")})
+    values = {
+        "temperature": temperature,
+        "conditions": codes,
+        "logger_reference": _text(logger_reference, "logger_reference", 80)
+        if logger_reference.strip()
+        else "",
+        "note": note.strip(),
+    }
+    if reason:
+        previous = specimen.arrival
+        if not previous:
+            raise ValidationError(_("There is no recorded condition to correct."))
+        if all(getattr(previous, key) == value for key, value in values.items()):
+            raise ValidationError(_("Change at least one arrival detail."))
+    entry = Arrival.objects.create(specimen=specimen, recorded_by=actor, reason=reason, **values)
+    record_event(
+        actor=actor,
+        obj=specimen,
+        action="specimen.arrival_corrected" if reason else "specimen.arrival_recorded",
+        after={"arrival": entry.pk},
+    )
+
+
+@transaction.atomic
+def correct_arrival(
+    *,
+    actor,
+    specimen_id,
+    expected_revision,
+    temperature,
+    reason,
+    conditions=(),
+    logger_reference="",
+    note="",
+):
+    actor = hold_actor(actor)
+    specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
+    if not specimen.received_at or specimen.parent_id:
+        raise ValidationError(_("There is no recorded condition to correct."))
+    _record_arrival(
+        actor,
+        specimen,
+        temperature,
+        conditions,
+        logger_reference,
+        note,
+        reason=_text(reason, "reason"),
+    )
+    _touch(specimen)
+    specimen.discrepancies.filter(resolved_at__isnull=True).update(revision=F("revision") + 1)
+    return specimen
+
+
 @transaction.atomic
 def receive(
-    *, actor, specimen_id, expected_revision, barcode, received_at, location, decision, reason=""
+    *,
+    actor,
+    specimen_id,
+    expected_revision,
+    barcode,
+    received_at,
+    location,
+    decision,
+    reason="",
+    temperature=Arrival.Temperature.UNKNOWN,
+    conditions=(),
+    logger_reference="",
+    note="",
 ):
     """Accept a matched arrival or hold it. A late arrival closes its original missing query."""
     actor = hold_actor(actor)
@@ -317,13 +408,27 @@ def receive(
     specimen.received_at = received_at
     _transition(actor, specimen, decision, action="specimen.received")
     _movement(actor, specimen, Movement.RECEIPT, received_at, location)
+    _record_arrival(actor, specimen, temperature, conditions, logger_reference, note)
     if decision == Status.HELD:
         _open(actor, specimen, Kind.UNSUITABLE, reason)
     return specimen
 
 
 @transaction.atomic
-def record_unexpected(*, actor, visit_id, barcode, specimen_type, received_at, location, reason):
+def record_unexpected(
+    *,
+    actor,
+    visit_id,
+    barcode,
+    specimen_type,
+    received_at,
+    location,
+    reason,
+    temperature=Arrival.Temperature.UNKNOWN,
+    conditions=(),
+    logger_reference="",
+    note="",
+):
     """Extras have no link to a planned test. They always open a hold."""
     actor = hold_actor(actor)
     visit = _visit(actor, visit_id, *RECEIVE_ROLES)
@@ -339,6 +444,7 @@ def record_unexpected(*, actor, visit_id, barcode, specimen_type, received_at, l
         status=Status.HELD,
     )
     _movement(actor, specimen, Movement.RECEIPT, received_at, location)
+    _record_arrival(actor, specimen, temperature, conditions, logger_reference, note)
     _open(actor, specimen, Kind.UNEXPECTED, reason)
     return specimen
 
@@ -357,7 +463,7 @@ def _lock_query(actor, discrepancy_id, *, portal=False, expected_revision=_UNSET
 
 
 @transaction.atomic
-def answer_query(*, actor, discrepancy_id, answer):
+def answer_query(*, actor, discrepancy_id, answer, expected_arrival=_UNSET):
     actor = hold_actor(actor)
     if actor is None or actor.client_id is None:
         raise PermissionDenied
@@ -366,6 +472,8 @@ def answer_query(*, actor, discrepancy_id, answer):
         raise PermissionDenied
     if issue.answered_at:
         raise ValidationError(_("A site reply has already been recorded."))
+    if expected_arrival is not _UNSET and expected_arrival != getattr(specimen.arrival, "pk", None):
+        raise ValidationError(STALE)
     issue.answer = _text(answer, "answer")
     issue.answered_at = timezone.now()
     issue.answered_by = actor

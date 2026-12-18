@@ -51,7 +51,13 @@ def test_create_a_study_and_schedule_a_visit_from_the_forms(manager, client):
     assert (
         client.post(
             url("requirement-add", plan),
-            {"specimen_type": "Matrix A", "test_code": "MX", "unit": "AU", "expected_revision": 2},
+            {
+                "specimen_type": "Matrix A",
+                "storage_condition": "frozen",
+                "test_code": "MX",
+                "unit": "AU",
+                "expected_revision": 2,
+            },
         ).status_code
         == 302
     )
@@ -288,7 +294,9 @@ def test_draft_schedule_loads_all_requirements_in_one_query(study, manager, clie
     assert b"No planned visits" in client.get(url("study-detail", study)).content
     for day in reversed(range(1, 32)):
         plan = draft.plans.create(day=day, name=f"Visit {day}")
-        plan.requirements.create(test_code=f"TEST-{day}", specimen_type="Matrix", unit="AU")
+        plan.requirements.create(
+            test_code=f"TEST-{day}", storage_condition="ambient", specimen_type="Matrix", unit="AU"
+        )
     for path in (url("study-detail", study), url("protocol-detail", draft)):
         with CaptureQueriesContext(connection) as captured:
             response = client.get(path)
@@ -306,7 +314,9 @@ def test_study_schedule_groups_tests_after_a_move_and_hides_locked_draft_control
     draft = study.protocols.get()
     plan = draft.plans.create(name="Baseline", day=1)
     first, second = [
-        plan.requirements.create(test_code=code, specimen_type="Matrix A", unit="AU")
+        plan.requirements.create(
+            test_code=code, storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+        )
         for code in ("MX1", "MX2")
     ]
     # A moved test can have a lower primary key than its container.

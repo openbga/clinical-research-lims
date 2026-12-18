@@ -190,7 +190,12 @@ def test_holds_are_excluded_after_closure_and_cannot_be_relabelled(visit, receiv
     first = visit.specimens.first()
     held = services.receive(
         actor=receiver,
-        **{**arrival(first), "decision": "held", "reason": "Review required"},
+        **{
+            **arrival(first),
+            "decision": "held",
+            "conditions": ["clotted"],
+            "reason": "Review required",
+        },
     )
     extra = services.record_unexpected(
         actor=receiver,

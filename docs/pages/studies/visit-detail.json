@@ -52,6 +52,10 @@
           "description": "One row per planned container. Container shows its first test’s code. Specimen type applies to every test on the row. Requested tests and result formats lists every test code and format and any numeric unit. Open the linked protocol version for the allowed codes of a coded test. The visit keeps its original test assignments after an amendment."
         },
         {
+          "label": "Required condition",
+          "description": "The protocol sets one transport and storage condition for all tests on the container. Not specified means the original schedule did not record one. An amendment leaves existing visits unchanged."
+        },
+        {
           "label": "Reconcile specimens",
           "description": "Opens the dispatch and receipt workspace for a scheduled visit. Available actions depend on the staff role."
         },
@@ -92,6 +96,7 @@
     "studies/tests/test_result_formats.py",
     "studies/locking.py",
     "studies/tests/test_protocol_grouping_views.py",
-    "studies/tests/test_container_groups.py"
+    "studies/tests/test_container_groups.py",
+    "studies/tests/test_storage_conditions.py"
   ]
 }

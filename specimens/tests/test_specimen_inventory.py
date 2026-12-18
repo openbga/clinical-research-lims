@@ -12,7 +12,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from specimens import services
-from specimens.models import CustodyEvent, Specimen
+from specimens.models import Arrival, CustodyEvent, Specimen
 
 from .factories import arrival, manifest
 
@@ -49,24 +49,27 @@ def source(visit, site_user, receiver, tmp_path):
             second.refresh_from_db()
             services.receive(actor=receiver, **arrival(second), reason="Arrived separately")
             specimens = list(visit.specimens.order_by("pk"))
+            arrivals = list(Arrival.objects.all())
             events = list(CustodyEvent.objects.order_by("pk"))
             issue.refresh_from_db()
             path.write_text(inventory(), encoding="utf-8")
             transaction.set_rollback(True)
 
-        yield path, shipment, specimens, events, issue
+        yield path, shipment, specimens, arrivals, events, issue
 
 
 @pytest.mark.parametrize(
-    "group", [None, "manifests", "specimens", "custody_events", "discrepancies"]
+    "group", [None, "manifests", "specimens", "arrivals", "custody_events", "discrepancies"]
 )
 def test_restore_with_identical_counts_and_ids(source, group):
-    path, shipment, specimens, events, issue = source
+    path, shipment, specimens, arrivals, events, issue = source
     if group == "manifests":
         shipment.reference = "OTHER-REF"
     elif group == "specimens":
         _, other_parent, aliquot = specimens
         aliquot.parent = other_parent
+    elif group == "arrivals":
+        arrivals[0].conditions = ["leaked"]
     elif group == "custody_events":
         aliquot_event = next(event for event in events if event.kind == CustodyEvent.Kind.ALIQUOT)
         aliquot_event.location = "Shelf B"
@@ -75,12 +78,19 @@ def test_restore_with_identical_counts_and_ids(source, group):
 
     shipment.save(force_insert=True)
     Specimen.objects.bulk_create(specimens)
+    Arrival.objects.bulk_create(arrivals)
     CustodyEvent.objects.bulk_create(events)
     issue.save(force_insert=True)
 
     before = json.loads(path.read_text(encoding="utf-8"))
     after = json.loads(inventory())
-    counts = {"manifests": 1, "specimens": 3, "custody_events": 5, "discrepancies": 1}
+    counts = {
+        "manifests": 1,
+        "specimens": 3,
+        "arrivals": 2,
+        "custody_events": 5,
+        "discrepancies": 1,
+    }
     assert after.keys() == counts.keys()
     for key, count in counts.items():
         digest = after[key]["sha256"]

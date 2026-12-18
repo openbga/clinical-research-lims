@@ -19,7 +19,7 @@ from core.concurrency import one_reading, reading_account
 from core.lists import list_response, return_list_params
 from core.models import AccessKind
 from specimens.forms import AnswerForm, DispatchForm
-from specimens.selectors import portal_discrepancies, portal_specimens
+from specimens.selectors import current_arrival, portal_discrepancies, portal_specimens
 from specimens.services import answer_query, dispatch
 from studies.locked_forms import locked_form
 from studies.locking import StudyLocked, is_locked
@@ -101,13 +101,14 @@ def visit_detail(request, pk):
                 portal_discrepancies(user)
                 .filter(specimen__visit=visit)
                 .select_related("specimen", "specimen__requirement")
+                .prefetch_related(current_arrival("specimen__arrivals"))
                 .order_by("opened_at", "pk")
             )
             context["specimens"] = (
                 portal_specimens(user)
                 .filter(visit=visit)
                 .select_related("requirement")
-                .prefetch_related("requirement__additional_tests")
+                .prefetch_related("requirement__additional_tests", current_arrival())
                 .order_by("requirement_id", "pk")
             )
         elif visit.status == Visit.Status.SCHEDULED:
@@ -196,11 +197,16 @@ def answer(request, pk):
         query = get_object_or_404(
             portal_discrepancies(user)
             .select_related("specimen__requirement")
-            .prefetch_related("specimen__requirement__additional_tests"),
+            .prefetch_related(
+                "specimen__requirement__additional_tests", current_arrival("specimen__arrivals")
+            ),
             pk=pk,
         )
         visit = get_object_or_404(visits_for(user), pk=query.specimen.visit_id)
-        form = AnswerForm(request.POST if request.method == "POST" else None)
+        form = AnswerForm(
+            request.POST if request.method == "POST" else None,
+            initial={"expected_arrival": getattr(query.specimen.arrival, "pk", None)},
+        )
         back = reverse("portal-visit", args=[visit.pk])
         if is_locked(visit.participant.study_id):
             return locked_form(request, form, back, target=query)

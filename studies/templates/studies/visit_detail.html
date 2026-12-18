@@ -37,11 +37,12 @@
   {% panel title=_("Expected containers") count=requirements|length table=True class="mb-3" %}
     {% list_results items=requirements empty_title=_("No expected containers") empty_body=_("Check the schedule with the study manager.") %}
     <div class="vr-table-wrap"><table class="table vr-table">
-      <thead><tr><th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Requested tests and result formats" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Required condition" %}</th><th scope="col">{% translate "Requested tests and result formats" %}</th></tr></thead>
       <tbody>{% for requirement in requirements %}
         <tr>
           <th scope="row" class="text-wrap vr-break-anywhere">{{ requirement.test_code }}</th>
           <td class="text-wrap vr-break-anywhere">{{ requirement.specimen_type }}</td>
+          <td class="text-wrap vr-break-anywhere">{{ requirement.get_storage_condition_display|default:_("Not specified") }}</td>
           <td class="vr-break-anywhere">
             <ul class="list-unstyled mb-0">{% for test in requirement.tests %}
               <li>{{ test.test_code }} · {{ test.get_result_format_display }}{% if test.unit %} · {{ test.unit }}{% endif %}</li>

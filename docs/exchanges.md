@@ -116,12 +116,25 @@ Closure without a result stays in the laboratory's request history. It produces 
 observation or sponsor row. Agree with the sponsor on repeated barcodes, use of the
 prior release references for replacements, and a separate way to report absence.
 
-A new specification can add any of three optional columns by giving each a heading.
+A specification can add any of three range columns by giving each a heading.
 Lower and upper limits use the released revision’s original decimal precision and unit.
 An absent limit is empty. The indicator is `low`, `within` (limits included), `high`
 or `none` for a numeric result without a recorded range, including earlier revisions.
 All three cells are empty for qualitative and coded results. A later range correction
 leaves released rows and previously prepared files unchanged.
+
+A heading for **Specimen condition** adds the latest recorded condition codes at
+preparation, repeated for each included test on that container. The codes appear in
+this order in one quoted cell, separated by commas without spaces, for example
+`"haemolysed,label_damaged"`. The available codes are `haemolysed`, `lipaemic`,
+`icteric`, `clotted`, `leaked`, `insufficient_volume`, `label_damaged` and `other`.
+An empty cell means no codes were recorded. The file excludes the temperature state,
+logger reference and notes.
+
+A change to these codes blocks an unsent preparation that includes them. Void it
+and check a fresh preview. For an earlier delivery, the archive keeps the original
+codes. Check **Affected deliveries** and agree on follow-up with the sponsor.
+A condition correction alone does not create a new release or reissue.
 
 ## EDC1 package and reply
 

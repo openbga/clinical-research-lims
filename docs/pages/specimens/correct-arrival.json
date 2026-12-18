@@ -1,0 +1,87 @@
+{
+  "id": "specimens-correct-arrival",
+  "routes": [
+    "specimen-correct-arrival"
+  ],
+  "title": "Correct arrival condition",
+  "purpose": "A correction keeps the original and leaves the suitability decision unchanged.",
+  "summary": "Correct the recorded temperature state or specimen condition for one received container. The laboratory keeps each version.",
+  "tasks": [
+    {
+      "title": "Correct arrival condition",
+      "steps": [
+        "Check [[Temperature on arrival]] and [[Specimen condition]].",
+        "Enter a code in [[Reason for correction]].",
+        "Select [[Correct arrival condition]]."
+      ]
+    },
+    {
+      "title": "Check the recording device",
+      "steps": [
+        "Compare [[Temperature logger reference]] with the device code.",
+        "If all details match, select [[Cancel]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A correction keeps the original and leaves the suitability decision unchanged.",
+    "Required for Other and blank otherwise. Use codes only, up to 240 characters. Notes and logger references stay in the laboratory.",
+    "Choose all that apply or leave blank. Sites see the selected labels and temperature state. Sponsor files can include the condition codes."
+  ],
+  "sections": [
+    {
+      "title": "Condition on arrival",
+      "paragraphs": [
+        "Receiving staff and supervisors on the study, and administrators, can correct an existing arrival record while the study is open. Reload after a concurrent change.",
+        "To hold a matched container as unsuitable, record at least one condition or a temperature outside the requirement. You can accept a container with a condition."
+      ],
+      "items": [
+        {
+          "label": "Required condition",
+          "description": "Transport and storage condition in the visit’s protocol. Earlier schedules can lack this information."
+        },
+        {
+          "label": "Temperature on arrival",
+          "description": "Choose As required, Outside the requirement or Not known. Without a protocol condition only Not known applies."
+        },
+        {
+          "label": "Temperature logger reference",
+          "description": "Optional laboratory reference, up to 80 characters. Use codes only."
+        },
+        {
+          "label": "Specimen condition",
+          "description": "Choose all that apply or leave blank. Sites see the selected labels and temperature state. Sponsor files can include the condition codes."
+        },
+        {
+          "label": "Note for Other",
+          "description": "Required for Other and blank otherwise. Use codes only, up to 240 characters. Notes and logger references stay in the laboratory."
+        },
+        {
+          "label": "Reason for correction",
+          "description": "Required. Change at least one detail and explain why using codes only, up to 500 characters. The reason stays in the laboratory history."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/views.py",
+    "specimens/models.py",
+    "specimens/forms.py",
+    "specimens/selectors.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "specimens/tests/test_views.py",
+    "specimens/tests/test_services.py",
+    "specimens/tests/test_collection.py",
+    "specimens/templates/specimens/action.html",
+    "templates/includes/form_page.html",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py",
+    "specimens/tests/test_arrivals.py"
+  ]
+}

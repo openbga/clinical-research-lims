@@ -4,6 +4,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
+from django.contrib.postgres.fields import ArrayField
 from django.core.validators import RegexValidator
 from django.db import models
 from django.db.models import F, Q
@@ -181,6 +182,12 @@ class Specimen(models.Model):
         }[self.status]
 
     @property
+    def arrival(self):
+        if hasattr(self, "current_arrivals"):
+            return next(iter(self.current_arrivals), None)
+        return self.arrivals.first()
+
+    @property
     def can_move(self):
         return self.status in (
             self.Status.ACCEPTED,
@@ -195,6 +202,53 @@ class Specimen(models.Model):
 
     def __str__(self):
         return self.identifier
+
+
+class Arrival(models.Model):
+    """One receipt observation followed by any corrections, newest first."""
+
+    class Temperature(models.TextChoices):
+        AS_REQUIRED = "as_required", gettext_lazy("As required")
+        OUTSIDE = "outside", gettext_lazy("Outside the requirement")
+        UNKNOWN = "unknown", gettext_lazy("Not known")
+
+    class Condition(models.TextChoices):
+        HAEMOLYSED = "haemolysed", gettext_lazy("Haemolysed")
+        LIPAEMIC = "lipaemic", gettext_lazy("Lipaemic")
+        ICTERIC = "icteric", gettext_lazy("Icteric")
+        CLOTTED = "clotted", gettext_lazy("Clotted")
+        LEAKED = "leaked", gettext_lazy("Leaked")
+        INSUFFICIENT = "insufficient_volume", gettext_lazy("Insufficient volume")
+        LABEL = "label_damaged", gettext_lazy("Label damaged")
+        OTHER = "other", gettext_lazy("Other")
+
+    specimen = models.ForeignKey(Specimen, on_delete=models.PROTECT, related_name="arrivals")
+    temperature = models.CharField(max_length=12, choices=Temperature)
+    logger_reference = models.CharField(max_length=80, blank=True)
+    conditions = ArrayField(models.CharField(max_length=20, choices=Condition), blank=True)
+    note = models.CharField(max_length=240, blank=True)
+    reason = models.CharField(max_length=500, blank=True)
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(temperature__in=("as_required", "outside", "unknown")),
+                name="specimens_arrival_temperature",
+            ),
+            models.CheckConstraint(
+                condition=Q(conditions__contains=["other"]) ^ Q(note=""),
+                name="specimens_arrival_other_note",
+            ),
+        ]
+
+    @property
+    def summary(self):
+        """Only the state and controlled labels may accompany a site question."""
+        labels = [str(self.Condition(code).label) for code in self.conditions]
+        return " · ".join([self.get_temperature_display(), *labels])
 
 
 ASSIGNMENT_REASONS = {
@@ -269,9 +323,14 @@ class Discrepancy(models.Model):
 
     @property
     def display_question(self):
-        if self.question == QUESTIONS.get(self.kind):
-            return _(self.question)
-        return self.question
+        question = _(self.question) if self.question == QUESTIONS.get(self.kind) else self.question
+        if self.kind in (self.Kind.UNSUITABLE, self.Kind.UNEXPECTED, self.Kind.WINDOW):
+            if entry := self.specimen.arrival:
+                return _("%(question)s Current arrival record · %(summary)s") % {
+                    "question": question,
+                    "summary": entry.summary,
+                }
+        return question
 
     @property
     def display_finding(self):

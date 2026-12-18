@@ -160,7 +160,9 @@ def test_visit_and_query_counts_distinguish_terminal_and_incomplete_activity(clo
     assert sheet(t.manager, t.study).counts["visits"] == 1
     pending = t.visit.specimens.get(status="declared")
     receiving.receive(
-        actor=t.supervisor, **{**arrival(pending), "decision": "held"}, reason="Check receipt"
+        actor=t.supervisor,
+        **{**arrival(pending), "decision": "held", "conditions": ["clotted"]},
+        reason="Check receipt",
     )
     held = sheet(t.manager, t.study)
     assert held.counts["visits"] == held.counts["queries"] == 1

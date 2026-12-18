@@ -94,7 +94,7 @@
         },
         {
           "label": "Betroffene Lieferungen",
-          "description": "Bei mindestens einem Testauftrag weicht die zuletzt gelieferte Revision von der aktuellen Freigabe ab, oder es gibt keine geeignete Freigabe mehr. Der Hinweis verlinkt zur jüngsten betroffenen Datei. Eine später erfasste Übergabe der aktuellen Freigabe für diesen Auftrag hebt die frühere Kennzeichnung auf. Wählen Sie Betroffene Transfers anzeigen, um alle Dateien mit offenen Änderungen zu prüfen."
+          "description": "Bei mindestens einem Testauftrag weicht die zuletzt gelieferte Freigabe von der aktuellen ab, ist nicht mehr geeignet oder enthält geänderte Codes zum Probenzustand. Der Hinweis verlinkt zur jüngsten betroffenen Datei. Eine später erfasste Übergabe der aktuellen Freigabe für diesen Auftrag hebt die frühere Kennzeichnung auf. Wählen Sie Betroffene Transfers anzeigen, um alle Dateien mit offenen Änderungen zu prüfen."
         },
         {
           "label": "Gesperrt und Transferarchiv",
@@ -108,6 +108,10 @@
         {
           "label": "Probe",
           "description": "Der Barcode öffnet die Ausgangsprobe. Darunter steht die Probenart. Mehrere Zeilen können denselben Barcode tragen, je eine pro enthaltener Testfreigabe. Verwenden Sie Barcode und zugeordneten Sponsor-Testcode, um das Ergebnis zuzuordnen. Verwenden Sie zur Abstimmung mit dem Sponsor die Freigabe-ID."
+        },
+        {
+          "label": "Probenzustand",
+          "description": "Wenn vereinbart, stehen unter dem Barcode die aktuellen Codes zum Zustand bei Eingang, durch Kommas getrennt. Ein Strich bedeutet ein leeres CSV-Feld. Geänderte Codes erfordern eine neue Vorschau und sperren eine ungesendete Datei mit den alten Codes."
         },
         {
           "label": "Prüfzentrum / teilnehmende Person",

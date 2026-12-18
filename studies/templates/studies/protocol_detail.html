@@ -30,6 +30,9 @@
     {% if missing %}
       {% blocktranslate count count=missing|length %}{{ count }} visit needs a requirement before publication.{% plural %}{{ count }} visits need a requirement before publication.{% endblocktranslate %}
       <a href="#plan-{{ missing.0.pk }}-heading">{% blocktranslate with plan=missing.0 %}Go to {{ plan }}{% endblocktranslate %}</a>
+    {% elif unset_condition %}
+      {% translate "Set the required transport and storage condition on each container before publication." %}
+      <a href="#plan-{{ unset_condition.pk }}-heading">{% blocktranslate with plan=unset_condition %}Go to {{ plan }}{% endblocktranslate %}</a>
     {% else %}
       {% translate "Add a visit and its specimen requirements before publishing." %}
     {% endif %}

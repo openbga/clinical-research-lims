@@ -57,6 +57,7 @@ def test_publish_register_cancel_and_restore(page: Page, view: View):
     expect(page.get_by_role("link", name="Publish protocol")).to_have_count(0)
     open_form("Add requirement")
     field(dialog, "Specimen type").fill("Matrix A")
+    pick(field(dialog, "Required condition"), value="frozen")
     field(dialog, "Test code").fill("M1")
     field(dialog, "Unit").fill("AU")
     save("Add requirement")
@@ -76,6 +77,7 @@ def test_publish_register_cancel_and_restore(page: Page, view: View):
     save("Add participant")
     page.get_by_role("link", name="Baseline").first.click()
     expect(page.get_by_text("2026-09-04", exact=True)).to_be_visible()
+    expect(page.get_by_text("Frozen", exact=True)).to_be_visible()
     expect(page.get_by_role("link", name="Reconcile specimens").first).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth") <= view.viewport["width"]
 
@@ -119,6 +121,7 @@ def test_publish_register_cancel_and_restore(page: Page, view: View):
         received_at=timezone.now(),
         location="Receiving",
         decision=Specimen.Status.HELD,
+        conditions=["clotted"],
         reason="Review requested",
     )
     page.goto(reverse("visit-list", query={"attention": "open"}))
@@ -148,7 +151,9 @@ def test_choose_study_compare_visits_and_finish_the_missing_requirement(page: Pa
     protocol = study.protocols.get()
     for point in ("Morning", "Evening"):
         plan = protocol.plans.create(day=1, name="Baseline", timepoint=point)
-        plan.requirements.create(test_code=point, specimen_type="Matrix A", unit="AU")
+        plan.requirements.create(
+            test_code=point, storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+        )
     followup = protocol.plans.create(day=7, name="Follow-up", early_days=1, late_days=2)
     published = make_visit(manager).participant.study
     sign_in(page, manager.username, password)
@@ -189,6 +194,7 @@ def test_choose_study_compare_visits_and_finish_the_missing_requirement(page: Pa
     page.get_by_role("link", name="Add requirement to Follow-up").press("Enter")
     dialog = page.locator("#vr-form-dialog")
     field(dialog, "Specimen type").fill("Matrix B")
+    pick(field(dialog, "Required condition"), value="deep_frozen")
     field(dialog, "Test code").fill("MX3")
     field(dialog, "Unit").fill("AU")
     dialog.get_by_role("button", name="Add requirement").click()
@@ -222,7 +228,9 @@ def test_long_version_and_requirement_fit_the_schedule(page: Page):
     )
     draft = study.protocols.get()
     plan = draft.plans.create(day=-1, name="N" * 80, timepoint="T" * 60)
-    plan.requirements.create(test_code="X" * 40, specimen_type="M" * 80, unit="U" * 30)
+    plan.requirements.create(
+        test_code="X" * 40, storage_condition="ambient", specimen_type="M" * 80, unit="U" * 30
+    )
     sign_in(page, manager.username, password)
     for width in (360, 1280):
         page.set_viewport_size({"width": width, "height": 800})

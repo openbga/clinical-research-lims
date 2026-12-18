@@ -20,7 +20,9 @@ def draft(study, manager):
     protocol = study.protocols.get()
     plan = protocol.plans.create(name="Visit A", day=1)
     for code, matrix in [("MX1", "Matrix A"), ("MX2", "Matrix A"), ("MX3", "Matrix B")]:
-        plan.requirements.create(test_code=code, specimen_type=matrix, unit="AU")
+        plan.requirements.create(
+            test_code=code, storage_condition="ambient", specimen_type=matrix, unit="AU"
+        )
     return dict(actor=manager, study_id=study.pk, protocol_id=protocol.pk), plan
 
 
@@ -29,7 +31,12 @@ def test_explicit_grouping_keeps_the_tests_distinct_and_records_each_change(draf
     first, second, _ = plan.requirements.all()
     edit = dict(**scope, plan_id=plan.pk)
     separate = protocols.save_requirement(
-        **edit, expected_revision=1, specimen_type=first.specimen_type, test_code="MX4", unit="AU"
+        **edit,
+        expected_revision=1,
+        storage_condition="ambient",
+        specimen_type=first.specimen_type,
+        test_code="MX4",
+        unit="AU",
     )
     assert separate.container_id is None
     item = protocols.save_requirement(
@@ -76,8 +83,12 @@ def test_only_first_test_sets_shared_type_and_dependents_must_move_or_be_removed
 ):
     scope, plan = draft
     first, other, _ = plan.requirements.all()
-    first.additional_tests.create(plan=plan, test_code="MX4", specimen_type="Matrix A", unit="Q")
-    first.additional_tests.create(plan=plan, test_code="MX5", specimen_type="Matrix A", unit="R")
+    first.additional_tests.create(
+        plan=plan, test_code="MX4", storage_condition="ambient", specimen_type="Matrix A", unit="Q"
+    )
+    first.additional_tests.create(
+        plan=plan, test_code="MX5", storage_condition="ambient", specimen_type="Matrix A", unit="R"
+    )
     child, last = first.additional_tests.all()
     edit = dict(**scope, plan_id=plan.pk, expected_revision=1, reason="Correct the schedule")
     change = dict(**edit, requirement_id=first.pk)
@@ -133,10 +144,16 @@ def test_no_self_nested_cross_plan_same_or_wrong_type_destination_or_ordinary_mo
     scope, plan = draft
     first, other, different = plan.requirements.all()
     member = first.additional_tests.create(
-        plan=plan, test_code="MX4", specimen_type=first.specimen_type, unit="Q"
+        plan=plan,
+        test_code="MX4",
+        storage_condition="ambient",
+        specimen_type=first.specimen_type,
+        unit="Q",
     )
     later = plan.protocol.plans.create(name="Visit B", day=2)
-    foreign = later.requirements.create(test_code="MX1", specimen_type="Matrix A", unit="AU")
+    foreign = later.requirements.create(
+        test_code="MX1", storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+    )
     elsewhere = make_visit(manager).requirements().first()
     edit = dict(**scope, plan_id=plan.pk, expected_revision=1, reason="Correct the container")
     for destination in (first, member, different, foreign, elsewhere):
@@ -181,10 +198,16 @@ def test_publication_checks_every_group_and_every_members_format_before_commit(d
     scope, plan = draft
     first, second, other = plan.requirements.all()
     child = first.additional_tests.create(
-        plan=plan, test_code="MX4", specimen_type=first.specimen_type, unit="Q"
+        plan=plan,
+        test_code="MX4",
+        storage_condition="ambient",
+        specimen_type=first.specimen_type,
+        unit="Q",
     )
     later = plan.protocol.plans.create(name="Visit B", day=2)
-    foreign = later.requirements.create(test_code="MX1", specimen_type="Matrix A", unit="AU")
+    foreign = later.requirements.create(
+        test_code="MX1", storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+    )
     publish = dict(**scope, expected_revision=1, reason="Schedule checked")
     # Deliberately validate before the deferred database check in each savepoint.
     for target, changes, field in [
@@ -244,9 +267,15 @@ def test_amendment_remaps_every_plan_and_keeps_earlier_visits_and_exact_codes(dr
         reason="Add code",
     )
     later = plan.protocol.plans.create(name="Visit B", day=2)
-    root = later.requirements.create(test_code="MX2", specimen_type="Matrix A", unit="AU")
+    root = later.requirements.create(
+        test_code="MX2", storage_condition="ambient", specimen_type="Matrix A", unit="AU"
+    )
     root.additional_tests.create(
-        plan=later, test_code="MX1", specimen_type="Matrix A", result_format="qualitative"
+        plan=later,
+        test_code="MX1",
+        storage_condition="ambient",
+        specimen_type="Matrix A",
+        result_format="qualitative",
     )
     published = protocols.publish_protocol(**scope, expected_revision=3, reason="Schedule checked")
     old = make_visit(study=published.study, site=site)

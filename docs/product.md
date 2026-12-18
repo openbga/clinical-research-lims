@@ -19,7 +19,7 @@ a code refers to and keeps that key outside the LIMS.
 A **study** has a sponsor, assigned staff and investigator sites. The study manager publishes
 a protocol version with visit plans. Each plan has a relative day, a time point if needed,
 a calendar window and one or more expected containers. A container can group several
-test requirements. Each requirement specifies one test and its result format, with a unit
+test requirements with the same transport and storage condition. Each requirement specifies one test and its result format, with a unit
 for a numeric result or allowed values for a coded result. Day 1 is the participant's
 reference day. The preceding day is day −1.
 

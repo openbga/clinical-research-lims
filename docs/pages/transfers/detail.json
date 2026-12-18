@@ -50,7 +50,7 @@
   "good_to_know": [
     "Downloading leaves the file in its current state. No file is transmitted by this application.",
     "[[Download archive CSV]] and [[Download archived EDC package]] can both be available. Use your delivery evidence to check which format was sent.",
-    "If [[Historical results]] appears, at least one release has changed or is on hold. Review the frozen rows and any verified archives available for download.",
+    "[[Historical results]] flags a changed or held release or a change to the specimen condition codes in the file. Review the saved rows.",
     "[[Record response]] applies to the whole file. Resolve any mixed reply with the sponsor first.",
     "If you see [[File unavailable]], the file failed an integrity check. Consult the saved history and alert your supervisor before relying on a copy."
   ],
@@ -112,7 +112,7 @@
         },
         {
           "label": "Do not send",
-          "description": "A release is no longer eligible. Download and handoff are blocked. Discard any downloaded copy and void the unsent file before reviewing the study again. If it was already delivered, retain the reference and alert your supervisor. A pending correction pauses eligibility for that test request. An unsent preparation containing its earlier release is blocked, and eligible releases of other tests can still be used in a later preparation."
+          "description": "A release is no longer eligible or the specimen condition codes in the file have changed. Download and handoff are blocked. Discard any downloaded copy and void the unsent file before reviewing the study again. If it was already delivered, retain the reference and alert your supervisor. A pending correction pauses eligibility for that test request. An unsent preparation containing its earlier release is blocked, and eligible releases of other tests can still be used in a later preparation."
         },
         {
           "label": "Awaiting response",
@@ -132,7 +132,7 @@
         },
         {
           "label": "Historical results",
-          "description": "Some rows would no longer qualify for a new transfer. Check the linked study for current releases."
+          "description": "A saved release or specimen condition has changed. Check the linked study for current releases."
         },
         {
           "label": "Voided",
@@ -188,6 +188,10 @@
           "description": "The barcode opens the source specimen. Its type appears below. Several rows may share that barcode, one for each included test release. Identify the observation by the barcode and mapped test code. Use the release ID to reconcile it with the sponsor."
         },
         {
+          "label": "Specimen condition",
+          "description": "When included, the codes under each barcode reflect the condition at receipt as recorded when the file was prepared. A dash means the CSV cell is blank. The file omits temperature, logger reference and notes."
+        },
+        {
           "label": "Site / participant",
           "description": "The study’s site code and the participant’s coded identifier."
         },
@@ -218,6 +222,10 @@
         {
           "label": "Release changed",
           "description": "This saved release is no longer current. The original value remains visible for comparison. Unreviewed values never appear. An earlier archive can retain this warning even after a correction has been delivered. The warning applies to this test request, including when there are other releases on the barcode."
+        },
+        {
+          "label": "Condition changed",
+          "description": "The saved codes differ from the latest arrival record. Open the specimen to compare them. A correction leaves the archive unchanged and does not trigger a reissue. Follow up with the sponsor for a delivered file."
         }
       ]
     },

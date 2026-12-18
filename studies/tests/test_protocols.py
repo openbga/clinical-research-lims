@@ -32,6 +32,7 @@ def test_publishing_requires_a_complete_schedule_and_review_of_last_change(setup
         expected_revision=2,
         plan_id=plan.pk,
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="X",
         unit="AU",
     )
@@ -41,6 +42,7 @@ def test_publishing_requires_a_complete_schedule_and_review_of_last_change(setup
             expected_revision=3,
             plan_id=plan.pk,
             specimen_type="Matrix B",
+            storage_condition="ambient",
             test_code="x",
             unit="AU",
         )
@@ -82,6 +84,7 @@ def test_draft_change_reasons_required_and_only_remove_empty_visits(setup, study
         expected_revision=3,
         plan_id=plan.pk,
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="X",
         unit="AU",
     )
@@ -92,6 +95,7 @@ def test_draft_change_reasons_required_and_only_remove_empty_visits(setup, study
         requirement_id=item.pk,
         reason="Correct unit",
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="X",
         unit="AU/L",
     )
@@ -219,6 +223,7 @@ def test_exported_text_is_validated_before_it_can_be_frozen(setup, unsafe):
         expected_revision=2,
         plan_id=plan.pk,
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="X",
         unit="AU",
     )
@@ -236,6 +241,7 @@ def test_correct_draft_label_preserves_schedule_and_invalidates_old_publication_
         expected_revision=2,
         plan_id=plan.pk,
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="X",
         unit="AU",
     )

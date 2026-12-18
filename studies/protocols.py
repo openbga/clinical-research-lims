@@ -130,11 +130,20 @@ def _save_change(actor, draft, record, action, *, before=None, reason="", remove
             raise ValidationError(_("Change at least one field before saving."))
         record.save()
         after = _schedule_snapshot(record)
-        if test and before and before["specimen_type"] != record.specimen_type:
+        if (
+            test
+            and before
+            and (
+                before["specimen_type"] != record.specimen_type
+                or before["storage_condition"] != record.storage_condition
+            )
+        ):
             members = record.additional_tests.filter(plan_id=record.plan_id)
             affected = list(members.values_list("pk", flat=True))
             if affected:
-                members.update(specimen_type=record.specimen_type)
+                members.update(
+                    specimen_type=record.specimen_type, storage_condition=record.storage_condition
+                )
                 after["additional_test_ids"] = affected
     if action == "protocol.test_moved":
         # Make both ends legible even when this test starts or ends on its own.
@@ -204,6 +213,7 @@ def save_requirement(
     plan_id,
     test_code,
     specimen_type=None,
+    storage_condition=None,
     unit="",
     result_format=ResultFormat.NUMERIC,
     allowed_codes=(),
@@ -222,7 +232,12 @@ def save_requirement(
         first = _item(plan, container_id)
         if first.container_id is not None:
             raise ValidationError(_("Add a test to the first test on the container."))
-        item = Requirement(plan=plan, container=first, specimen_type=first.specimen_type)
+        item = Requirement(
+            plan=plan,
+            container=first,
+            specimen_type=first.specimen_type,
+            storage_condition=first.storage_condition,
+        )
         action = "protocol.test_added"
     else:
         item = Requirement(plan=plan)
@@ -245,6 +260,8 @@ def save_requirement(
         isinstance(code, str) for code in allowed_codes
     ):
         raise ValidationError({"allowed_codes": _("Enter a list of text codes.")})
+    if storage_condition is not None:
+        item.storage_condition = storage_condition
     item.result_format = result_format
     item.allowed_codes = list(allowed_codes)
     item.specimen_type, item.test_code, item.unit = (
@@ -265,7 +282,11 @@ def _require_no_dependents(item):
 def move_destinations(item):
     """Only other first tests in this authorized draft visit can receive the test."""
     return (
-        item.plan.requirements.filter(container__isnull=True, specimen_type=item.specimen_type)
+        item.plan.requirements.filter(
+            container__isnull=True,
+            specimen_type=item.specimen_type,
+            storage_condition=item.storage_condition,
+        )
         .exclude(pk=item.pk)
         .exclude(pk=item.container_id)
     )
@@ -296,7 +317,12 @@ def move_test(
         first = move_destinations(item).filter(pk=container_id).first()
         if first is None:
             raise ValidationError(
-                {"container_id": _("Choose another container of the same type in this visit.")}
+                {
+                    "container_id": _(
+                        "Choose a container with the same specimen type and required "
+                        "condition in this visit."
+                    )
+                }
             )
         item.container = first
     return _save_change(actor, draft, item, "protocol.test_moved", before=before, reason=reason)
@@ -336,6 +362,13 @@ def publish_protocol(*, actor, study_id, protocol_id, expected_revision, reason)
         for item in plan.requirements.all():
             # The parent is loaded above. Requirement.clean checks both ends of every
             # link, including missing, nested and cross-plan references.
+            if not item.storage_condition:
+                raise ValidationError(
+                    _(
+                        "Set the required transport and storage condition on each "
+                        "container before publication."
+                    )
+                )
             item.clean_fields(exclude=["plan", "container"])
             item.clean()
     reason = require_reason(reason)

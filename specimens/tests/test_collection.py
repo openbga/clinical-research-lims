@@ -226,7 +226,12 @@ def test_window_and_unsuitable_decisions_are_independent(receiver, visit):
     for line in (first, second):
         held = services.receive(
             actor=receiver,
-            **{**arrival(line), "decision": "held", "reason": "Manual review needed"},
+            **{
+                **arrival(line),
+                "decision": "held",
+                "conditions": ["clotted"],
+                "reason": "Manual review needed",
+            },
         )
         timing = held.discrepancies.get(kind="window")
         unsuitable = held.discrepancies.get(kind="unsuitable")

@@ -110,6 +110,10 @@
           "description": "Jede Zeile zeigt Testcode, Behälter, Probenart und Ergebnisformat. Tests mit demselben Behältercode teilen sich einen Barcode und zählen als ein Behälter. Anforderung fehlt kennzeichnet eine Visite, die die Veröffentlichung verhindert."
         },
         {
+          "label": "Vorgeschriebene Bedingung",
+          "description": "Das Protokoll legt eine Transport- und Lagerbedingung für alle Tests des Behälters fest. Nicht angegeben bedeutet, dass der ursprüngliche Plan keine Bedingung enthielt. Bereits geplante Visiten bleiben bei einer Änderung unverändert."
+        },
+        {
           "label": "Visite hinzufügen und Visite bearbeiten",
           "description": "Im ersten Entwurf einer offenen Studie können Studienleitung, Laboraufsicht und Administration eine Visite hinzufügen oder ausklappen und den Zeitpunkt ändern. Nach dem Speichern öffnet sich die Visite im Protokoll. Für Änderungen am veröffentlichten Plan wählen Sie Entwurf prüfen."
         },
@@ -119,7 +123,7 @@
         },
         {
           "label": "Aktionen",
-          "description": "Mit Test hinzufügen beim ersten Test nutzen Sie denselben Behälter für mehrere Tests. Test verschieben bietet andere Behälter derselben Art in dieser Visite an. Verschieben oder entfernen Sie zusätzliche Tests vor dem ersten. Jede Aktion erfordert einen Grund."
+          "description": "Mit Test hinzufügen beim ersten Test nutzen Sie denselben Behälter für mehrere Tests. Test verschieben bietet andere Behälter mit gleicher Probenart und gleicher vorgeschriebener Bedingung in dieser Visite an. Verschieben oder entfernen Sie zusätzliche Tests vor dem ersten. Jede Aktion erfordert einen Grund."
         },
         {
           "label": "Zugriffsverlauf",

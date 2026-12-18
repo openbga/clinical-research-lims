@@ -38,7 +38,7 @@
 {% endif %}
 {% if historical %}
   {% notice tone="warning" label=_("Historical results") %}
-    {% translate "One or more rows in this archive differ from the current release or have no eligible release." %} {% if locked %}{% blocktranslate %}Review the <a href="{{ study_url }}">transfer archive</a> for later deliveries.{% endblocktranslate %}{% else %}{% blocktranslate with code=study.code %}Check <a href="{{ study_url }}">{{ code }}</a> for current releases before preparing another file.{% endblocktranslate %}{% endif %}
+    {% translate "A release or specimen condition in this archive has changed." %} {% if locked %}{% blocktranslate %}Review the <a href="{{ study_url }}">transfer archive</a> for later deliveries.{% endblocktranslate %}{% else %}{% blocktranslate with code=study.code %}Check <a href="{{ study_url }}">{{ code }}</a> for current releases before preparing another file.{% endblocktranslate %}{% endif %}
   {% endnotice %}
 {% endif %}
 {% page_toc items=toc %}

@@ -7,7 +7,7 @@ from core.forms import SearchFilter, StyledForm
 from core.lookups import staff_label
 from studies.forms import StudyScopeFilter
 
-from .models import ASSIGNMENT_REASONS, Discrepancy, Specimen, validate_barcode
+from .models import ASSIGNMENT_REASONS, Arrival, Discrepancy, Specimen, validate_barcode
 from .selectors import receiving_team
 from .templatetags.specimen_ui import container_codes
 
@@ -128,6 +128,7 @@ class DispatchForm(SpecimenForm):
 
 
 class AnswerForm(SpecimenForm):
+    expected_arrival = forms.IntegerField(required=False, widget=forms.HiddenInput)
     answer = forms.CharField(
         max_length=500,
         widget=SHORT_NOTE,
@@ -145,7 +146,53 @@ class RevisionForm(SpecimenForm):
     )
 
 
-class ReceiptForm(RevisionForm):
+class ArrivalForm(SpecimenForm):
+    temperature = forms.ChoiceField(
+        label=_("Temperature on arrival"),
+        choices=[("", _("Choose a temperature state.")), *Arrival.Temperature.choices],
+    )
+    logger_reference = forms.CharField(
+        label=_("Temperature logger reference"), max_length=80, required=False, help_text=CODES_ONLY
+    )
+    conditions = forms.MultipleChoiceField(
+        label=_("Specimen condition"),
+        choices=Arrival.Condition.choices,
+        required=False,
+        help_text=_(
+            "Choose all that apply. The site sees these conditions and the temperature state."
+        ),
+    )
+    note = forms.CharField(
+        label=_("Note for Other"),
+        max_length=240,
+        required=False,
+        help_text=_("Required only for Other. Use codes only. Laboratory staff only."),
+    )
+
+    def __init__(self, *args, required_condition=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not required_condition:
+            self.fields["temperature"].initial = Arrival.Temperature.UNKNOWN
+            self.fields["temperature"].disabled = True
+            self.fields["temperature"].help_text = _("No required condition was specified.")
+
+
+class CorrectionForm(RevisionForm, ArrivalForm):
+    reason = forms.CharField(
+        label=_("Reason for correction"), max_length=500, widget=SHORT_NOTE, help_text=CODES_ONLY
+    )
+
+
+class ReceiptForm(RevisionForm, ArrivalForm):
+    field_order = [
+        "barcode",
+        "received_at",
+        "location",
+        "temperature",
+        "logger_reference",
+        "conditions",
+        "note",
+    ]
     barcode = forms.CharField(
         label=_("Scan or enter barcode"), max_length=80, validators=[validate_barcode]
     )
@@ -184,7 +231,8 @@ class MissingForm(RevisionForm):
     )
 
 
-class UnexpectedForm(SpecimenForm):
+class UnexpectedForm(ArrivalForm):
+    field_order = ["barcode", "specimen_type", "received_at", "location"]
     barcode = forms.CharField(label=_("Barcode"), max_length=80, validators=[validate_barcode])
     specimen_type = forms.CharField(max_length=120, label=_("Specimen type"))
     received_at = forms.DateTimeField(

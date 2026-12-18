@@ -94,7 +94,7 @@
         },
         {
           "label": "Entregas afectadas",
-          "description": "La última revisión entregada de al menos una solicitud de prueba difiere de la liberación actual o no tiene una liberación apta. El aviso enlaza con el archivo afectado más reciente. Registrar una entrega posterior de la liberación actual para esa solicitud elimina el aviso anterior. Use Mostrar transferencias afectadas para consultar todos los archivos con cambios pendientes."
+          "description": "En al menos una solicitud, la última liberación entregada difiere de la actual, dejó de ser apta o incluye códigos de estado de la muestra que han cambiado. El aviso enlaza con el archivo afectado más reciente. Registrar una entrega posterior de la liberación actual para esa solicitud elimina el aviso anterior. Use Mostrar transferencias afectadas para consultar todos los archivos con cambios pendientes."
         },
         {
           "label": "Bloqueado y Archivo de transferencias",
@@ -108,6 +108,10 @@
         {
           "label": "Muestra",
           "description": "El código de barras abre la muestra de origen. Debajo aparece su tipo. Varias filas pueden compartir el código de barras, una por cada liberación incluida. Identifique la observación por los códigos de barras y de prueba del patrocinador. Use el identificador de liberación para conciliarla con el patrocinador."
+        },
+        {
+          "label": "Estado de la muestra",
+          "description": "Si la especificación incluye este campo, bajo el código de barras aparecen los códigos de llegada vigentes, separados por comas. Un guion indica una celda vacía del CSV. Si cambian los códigos, revise una nueva vista previa. El archivo pendiente con los códigos anteriores queda bloqueado."
         },
         {
           "label": "Centro / participante",

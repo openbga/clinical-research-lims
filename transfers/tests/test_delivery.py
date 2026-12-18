@@ -388,6 +388,7 @@ def test_an_amended_protocol_cannot_relabel_an_earlier_release_or_file(prepared)
         expected_revision=2,
         plan_id=plan.pk,
         specimen_type="Matrix C",
+        storage_condition="ambient",
         test_code="MX3",
         unit="AU",
     )

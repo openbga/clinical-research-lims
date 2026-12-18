@@ -127,6 +127,34 @@
         "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies.",
         "When Study locked appears you can still review custody, queries and their history. Changes to receipt, custody, aliquots and discrepancies are unavailable."
       ]
+    },
+    {
+      "title": "Condition on arrival",
+      "items": [
+        {
+          "label": "Required condition",
+          "description": "Transport and storage condition in the visit’s protocol. Earlier schedules can lack this information."
+        },
+        {
+          "label": "Condition on arrival",
+          "description": "The latest temperature state and recorded conditions also appear with the site question. A receipt can predate these records. The original manifest stays unchanged."
+        },
+        {
+          "label": "Temperature logger reference",
+          "description": "Optional laboratory reference, up to 80 characters. Use codes only."
+        },
+        {
+          "label": "Note for Other",
+          "description": "Required for Other and blank otherwise. Use codes only, up to 240 characters. Notes and logger references stay in the laboratory."
+        },
+        {
+          "label": "Correct arrival condition",
+          "description": "Receiving staff and supervisors on the study, and administrators, can correct an existing arrival record while the study is open. Reload after a concurrent change."
+        }
+      ],
+      "paragraphs": [
+        "A correction keeps the original and leaves the suitability decision unchanged."
+      ]
     }
   ],
   "sources": [
@@ -149,6 +177,7 @@
     "results/templates/results/detail.html",
     "specimens/templatetags/specimen_ui.py",
     "specimens/tests/test_grouped_containers.py",
-    "results/permissions.py"
+    "results/permissions.py",
+    "specimens/tests/test_arrivals.py"
   ]
 }

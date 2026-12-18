@@ -93,6 +93,7 @@ def test_owner_manager_and_coordinator_start_the_first_study(page, monkeypatch):
     save("Add visit")
     follow("Add requirement to Baseline")
     field(dialog, "Specimen type").fill("Matrix A")
+    pick(field(dialog, "Required condition"), value="frozen")
     field(dialog, "Test code").fill("MX1")
     field(dialog, "Unit").fill("AU")
     save("Add requirement")

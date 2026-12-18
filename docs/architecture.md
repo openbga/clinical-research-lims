@@ -46,7 +46,7 @@ changes to the schedule. Published plans are protected at the database boundary.
 amendment copies the schedule into a new draft. Existing visit references and transfers
 retain their historical meaning, including the container groups, result formats, units
 and allowed codes on the original requirements. Groups are explicit within a plan and
-share a specimen type. The first test identifies the expected container.
+share a specimen type and required transport and storage condition. The first test identifies the expected container.
 
 For a write, hold the acting account before the study row and recheck the active assignment.
 Operations that touch the same work then lock the applicable visits, specimens and test
@@ -54,7 +54,9 @@ requests in that order. Site dispatch and laboratory reconciliation share the sa
 service decisions. The database enforces one original dispatch per visit and one primary
 line per expected container. Each recorded expected line, including an omission, gets
 one immutable request per test from the published group. Extra containers and aliquots
-have no scheduled requests.
+have no scheduled requests. Receipt observations and their corrections are append-only.
+The portal reads the latest temperature state and condition labels. The manifest remains
+the original dispatch.
 
 A result revision holds one observation in the published format for its specimen and test.
 A numeric revision keeps its decimal places and unit. A qualitative or coded revision has

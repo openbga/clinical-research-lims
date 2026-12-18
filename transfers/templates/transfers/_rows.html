@@ -19,6 +19,10 @@
         <th scope="row" class="vr-wrap">
           <a class="vr-row-link" href="{% url 'specimen-detail' row.result.specimen_id %}">{{ row.cells.specimen }}<span class="visually-hidden"> · {{ row.cells.test }}</span></a><br>
           <span class="vr-muted small">{{ row.cells.material }}</span>
+          {% if "specimen_condition" in row.cells %}
+            <span class="d-block small text-break">{% translate "Specimen condition" %} · {{ row.cells.specimen_condition|default:"—" }}</span>
+            {% if row.condition_changed %}{% status label=_("Condition changed") tone="warning" plain=True %}{% endif %}
+          {% endif %}
         </th>
         <td>{{ row.cells.site }}<br>{{ row.cells.participant }}</td>
         <td>{{ row.cells.visit }}{% if row.cells.timepoint %}<br>{{ row.cells.timepoint }}{% endif %}</td>

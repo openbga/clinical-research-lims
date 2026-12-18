@@ -1,0 +1,62 @@
+{
+  "title": "Corregir estado a la llegada",
+  "purpose": "La corrección conserva el original y no cambia la decisión de idoneidad.",
+  "summary": "Corrija el estado registrado de la temperatura o de la muestra de un recipiente recibido. El laboratorio conserva cada versión.",
+  "tasks": [
+    {
+      "title": "Corregir estado a la llegada",
+      "steps": [
+        "Revise [[Temperatura a la llegada]] y [[Estado de la muestra]].",
+        "Introduzca un código en [[Motivo de la corrección]].",
+        "Seleccione [[Corregir estado a la llegada]]."
+      ]
+    },
+    {
+      "title": "Comprobar el dispositivo",
+      "steps": [
+        "Compare [[Referencia del registrador de temperatura]] con el código del dispositivo.",
+        "Si todo coincide, seleccione [[Cancelar]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La corrección conserva el original y no cambia la decisión de idoneidad.",
+    "Obligatoria para Otro. En los demás casos déjela vacía. Use solo códigos, hasta 240 caracteres. Las notas y referencias del registrador se quedan en el laboratorio.",
+    "Seleccione todos los estados aplicables o deje el campo vacío. El centro ve los estados elegidos y el de la temperatura. Los archivos del promotor pueden incluir los códigos de estado."
+  ],
+  "sections": [
+    {
+      "title": "Estado a la llegada",
+      "paragraphs": [
+        "El personal de recepción y los supervisores del estudio, y los administradores, pueden corregir un registro de llegada existente mientras el estudio esté abierto. Recargue tras un cambio simultáneo.",
+        "Para retener un recipiente por no ser apto, indique al menos un estado o una temperatura fuera de lo requerido. Puede aceptar un recipiente con un estado registrado."
+      ],
+      "items": [
+        {
+          "label": "Condición requerida",
+          "description": "Condición de transporte y almacenamiento del protocolo de la visita. Puede faltar en calendarios anteriores."
+        },
+        {
+          "label": "Temperatura a la llegada",
+          "description": "Elija Según lo requerido, Fuera de lo requerido o Se desconoce. Sin condición de protocolo solo se aplica Se desconoce."
+        },
+        {
+          "label": "Referencia del registrador de temperatura",
+          "description": "Referencia interna opcional de hasta 80 caracteres. Use solo códigos."
+        },
+        {
+          "label": "Estado de la muestra",
+          "description": "Seleccione todos los estados aplicables o deje el campo vacío. El centro ve los estados elegidos y el de la temperatura. Los archivos del promotor pueden incluir los códigos de estado."
+        },
+        {
+          "label": "Nota para Otro",
+          "description": "Obligatoria para Otro. En los demás casos déjela vacía. Use solo códigos, hasta 240 caracteres. Las notas y referencias del registrador se quedan en el laboratorio."
+        },
+        {
+          "label": "Motivo de la corrección",
+          "description": "Obligatorio. Cambie al menos un dato y explique el motivo con códigos, hasta 500 caracteres. Se conserva en el historial del laboratorio."
+        }
+      ]
+    }
+  ]
+}

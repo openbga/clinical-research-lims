@@ -15,6 +15,9 @@
     {% if specimen.status == "accepted" and not open_issues %}
       <a class="btn btn-outline-secondary" href="{% url 'specimen-aliquot' specimen.pk %}">{% translate "Record aliquot" %}</a>
     {% endif %}
+    {% if specimen.arrival %}
+      <a class="btn btn-outline-secondary" href="{% url 'specimen-correct-arrival' specimen.pk %}">{% translate "Correct arrival condition" %}</a>
+    {% endif %}
     {% if specimen.can_move %}
       <a class="btn btn-outline-secondary" href="{% url 'specimen-custody' specimen.pk %}">{% translate "Record custody transfer" %}</a>
     {% endif %}
@@ -56,6 +59,16 @@
             {% endfact %}
           {% else %}
             {% fact label=_("Tests") value=specimen.requirement|container_codes empty=_("No scheduled test") %}
+          {% endif %}
+          {% if specimen.requirement_id %}
+            {% fact label=_("Required condition") value=specimen.requirement.get_storage_condition_display empty=_("Not specified") %}
+          {% endif %}
+          {% if specimen.received_at and not specimen.parent_id %}
+            {% with entry=specimen.arrival %}
+              {% fact label=_("Condition on arrival") value=entry.summary empty=_("Not recorded") %}
+              {% if entry.logger_reference %}{% fact label=_("Temperature logger reference") value=entry.logger_reference %}{% endif %}
+              {% if entry.note %}{% fact label=_("Note for Other") value=entry.note %}{% endif %}
+            {% endwith %}
           {% endif %}
           {% fact label=_("Site") value=visit.participant.site.name %}
           {% fact label=_("Protocol version") value=visit.plan.protocol.label %}

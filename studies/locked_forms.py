@@ -28,6 +28,14 @@ def locked_form(request, form, back, *, target=None):
                 or isinstance(field.field.widget, forms.PasswordInput)
             ):
                 continue
+            if isinstance(field.field, forms.MultipleChoiceField):
+                choices = dict(field.field.choices)
+                values = form.data.getlist(field.html_name)
+                if values:
+                    submitted.append(
+                        (field.label, ", ".join(str(choices.get(v, v)) for v in values))
+                    )
+                continue
             text = form.data.get(field.html_name)
             if text and text.strip():
                 if isinstance(field.field, forms.ChoiceField):

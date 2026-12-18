@@ -15,7 +15,7 @@
     {
       "title": "Repérer les visites incomplètes",
       "steps": [
-        "Suivez le lien dans [[Calendrier incomplet]] pour accéder à la première visite sans exigence.",
+        "Suivez le lien dans [[Calendrier incomplet]] vers une visite à laquelle il manque une exigence ou une condition.",
         "Pour plusieurs visites, utilisez [[Tout déplier]] pour comparer les contenants et les analyses attendus."
       ]
     },
@@ -38,7 +38,7 @@
   ],
   "good_to_know": [
     "Le responsable de l’étude et le responsable de la supervision du laboratoire affectés peuvent modifier un brouillon ouvert. Les administrateurs le peuvent pour toute étude ouverte.",
-    "L’avis [[Calendrier incomplet]] s’affiche jusqu’à ce que le brouillon comporte au moins une visite et que chaque visite ait au moins une exigence.",
+    "Pour lever l’avis [[Calendrier incomplet]], ajoutez au moins une visite, un contenant par visite et une condition de transport et de conservation par contenant.",
     "Les visites déjà programmées conservent la répartition publiée des analyses par contenant et leurs formats de résultat.",
     "La protection suit le code d’analyse local, même si la casse change. Après la publication, vérifiez quels nouveaux codes exigent une protection distincte.",
     "La première analyse identifie le contenant. Les analyses d’un même contenant partagent un code-barres."
@@ -65,11 +65,15 @@
         },
         {
           "label": "Calendrier incomplet",
-          "description": "Un calendrier vide nécessite une visite. Sinon, l’avis indique le nombre de visites sans exigence et propose un lien vers la première. La mention Exigence manquante reste visible quand la visite est repliée."
+          "description": "Un calendrier vide nécessite une visite. Sinon, l’avis indique le nombre de visites sans exigence et propose un lien vers la première. La mention Exigence manquante reste visible quand la visite est repliée. Quand chaque visite a un contenant, le lien mène à la première visite sans condition requise."
         },
         {
           "label": "Code d’analyse, Contenant et Type d’échantillon",
           "description": "Chaque ligne correspond à une analyse. Contenant affiche le code de la première analyse sur toutes les lignes qui partagent ce contenant. L’en-tête de la visite compte chaque contenant une seule fois. Aucune exigence indique qu’aucun contenant n’est attendu."
+        },
+        {
+          "label": "Condition requise",
+          "description": "Le protocole fixe une condition de transport et de conservation pour toutes les analyses du contenant. Non précisée signifie que le calendrier initial n’en indiquait aucune. Un amendement laisse les visites déjà programmées inchangées."
         },
         {
           "label": "Format du résultat",
@@ -114,7 +118,7 @@
         },
         {
           "label": "Ajouter une analyse, Déplacer l’analyse et Retirer",
-          "description": "Ajouter une analyse figure dans le menu de la première analyse et reprend son type d’échantillon. Une analyse peut rejoindre un autre contenant du même type lors de cette visite prévue, ou être placée dans son propre contenant si elle en partage un. Déplacez ou retirez les analyses supplémentaires avant la première. Une analyse déjà seule doit avoir un autre contenant admissible."
+          "description": "Ajouter une analyse figure dans le menu de la première analyse et reprend son type d’échantillon. Une analyse peut rejoindre un autre contenant de même type d’échantillon et de même condition requise lors de cette visite prévue, ou être placée dans son propre contenant si elle en partage un. Déplacez ou retirez les analyses supplémentaires avant la première. Une analyse déjà seule doit avoir un autre contenant admissible."
         }
       ]
     },

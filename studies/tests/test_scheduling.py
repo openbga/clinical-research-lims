@@ -25,6 +25,7 @@ def scheduled_plan(manager, draft, *, day, name, timepoint=""):
         expected_revision=draft.revision + 1,
         plan_id=plan.pk,
         specimen_type="Matrix A",
+        storage_condition="ambient",
         test_code="X",
         unit="AU",
     )

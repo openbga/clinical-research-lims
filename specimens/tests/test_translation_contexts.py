@@ -98,7 +98,12 @@ def test_staff_and_site_dispatch_timestamps_keep_their_own_labels(
     item = visit.specimens.get(requirement__test_code="MX1")
     services.receive(
         actor=receiver,
-        **{**arrival(item), "decision": Specimen.Status.HELD, "reason": "EX-HOLD"},
+        **{
+            **arrival(item),
+            "decision": Specimen.Status.HELD,
+            "conditions": ["clotted"],
+            "reason": "EX-HOLD",
+        },
     )
     issue = item.discrepancies.get()
     services.resolve_query(
