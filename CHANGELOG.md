@@ -28,6 +28,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Share released results with investigator sites (2026-12-18, Studies)
+
+  Study managers and supervisors can select tests and name the site accounts that may read released results for their participants.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before enabling site access. Every test starts hidden. When signing is required, unsigned releases stay out of the portal.
+
+  </details>
+
 - **Added:** Sign each result release (2026-12-18, Results)
 
   Administrators can require reviewers to sign each release with their password. The result history keeps every signed revision.

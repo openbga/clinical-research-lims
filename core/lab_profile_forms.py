@@ -286,7 +286,7 @@ class ReleaseSigningRuleForm(ConfirmIdentity, GroupedForm, forms.Form):
         widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
         help_text=gettext_lazy(
             "Reviewers enter their password again to approve each release. "
-            "Changing this setting leaves earlier releases and signatures intact."
+            "Turning this off can make earlier unsigned releases visible to site recipients."
         ),
     )
     reason = forms.CharField(

@@ -1,0 +1,59 @@
+{
+  "title": "Ergebnisdetails",
+  "purpose": "Prüfen Sie einen Test und die Angaben zur Freigabe.",
+  "summary": "Lesen Sie das Ergebnis für diese Person und Visite. Sie müssen für die Studie an diesem Prüfzentrum als Empfänger benannt sein.",
+  "tasks": [
+    {
+      "title": "Freigabe prüfen",
+      "steps": [
+        "Prüfen Sie Person, Studie und Prüfzentrum, bevor Sie den [[Wert]] lesen.",
+        "Prüfen Sie die Uhrzeit unter [[Freigegeben]] und vergleichen Sie die Revisionsnummer mit Ihren Unterlagen."
+      ]
+    },
+    {
+      "title": "Behälter zuordnen",
+      "steps": [
+        "Wählen Sie [[Visite]], um [[Barcode oder Zeile]] mit den erfassten Behältern abzugleichen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sie sehen nur die letzte freigegebene Revision. Eine ausstehende, gesperrte oder zurückgegebene Eingabe zeigt keinen neuen Wert.",
+    "[[Kein Ergebnis berichtet]] bedeutet, dass das Labor den Auftrag ohne Ergebnis geschlossen hat. Der Grund bleibt intern.",
+    "Wenn ein Ergebnis fehlt, lassen Sie das Labor Ihren Zugriff und die Freigabe des Tests für Prüfzentren prüfen."
+  ],
+  "sections": [
+    {
+      "title": "Ein Ergebnis lesen",
+      "paragraphs": [
+        "Sie benötigen eine gültige Zugriffsberechtigung für das Prüfzentrum und müssen für dieses Zentrum und diese Studie als Empfänger benannt sein. Organisation, Prüfzentrum und Studienzuordnung müssen aktiv sein. Nur freigegebene Tests erscheinen, geschützte Tests bleiben verborgen. Das Labor protokolliert den Zugriff."
+      ],
+      "items": [
+        {
+          "label": "Test, Barcode oder Zeile",
+          "description": "Die Überschrift nennt den Testcode. Die Behälterkennung ordnet ihn dem Versand zu."
+        },
+        {
+          "label": "Teilnehmende Person, Studie, Prüfzentrum, Visite",
+          "description": "Prüfen Sie Teilnehmenden- und Studiencode sowie das Prüfzentrum. Über Visitennamen und Zeitpunkt gelangen Sie zum Zeitplan und zu den Behältern."
+        },
+        {
+          "label": "Wert, Kein Ergebnis berichtet",
+          "description": "Messwert und Einheit, Text oder Code wie erfasst. Bei einem geschlossenen Auftrag bleiben Wert und Grund leer."
+        },
+        {
+          "label": "Referenzbereich",
+          "description": "Bei Zahlen gegebenenfalls die bei der Eingabe erfassten Grenzen, Version und Einstufung. Ohne Bereich galten keine Grenzen. Das Portal bietet keine klinische Bewertung."
+        },
+        {
+          "label": "Freigegeben, Revision, Signatur",
+          "description": "Freigabezeit in der Zeitzone des Labors und Revisionsnummer. Bei signierten Freigaben sehen Sie zusätzlich Name, Zeitpunkt und Bedeutung der Signatur. Bei Signaturpflicht bleiben unsignierte Werte verborgen. Kann die Signatur nicht geprüft werden, wenden Sie sich an das Labor."
+        },
+        {
+          "label": "Ergebnisse",
+          "description": "Zurück zur Liste mit den Filtern aus dem Ergebnislink."
+        }
+      ]
+    }
+  ]
+}

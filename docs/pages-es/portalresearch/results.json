@@ -1,0 +1,80 @@
+{
+  "title": "Resultados",
+  "purpose": "Busque resultados que el laboratorio comparte con sus centros.",
+  "summary": "Busque resultados por participante, visita o fecha de liberación. Solo los destinatarios designados para un centro del estudio pueden abrir esta página.",
+  "tasks": [
+    {
+      "title": "Buscar resultados de un participante",
+      "steps": [
+        "Elija un [[Código del participante]] y, si es preciso, una [[Visita]]. Seleccione [[Aplicar]].",
+        "Seleccione el código de prueba para abrir el resultado."
+      ]
+    },
+    {
+      "title": "Consultar un período de liberación",
+      "steps": [
+        "Abra [[Más filtros]], indique [[Liberado desde]] o [[Liberado hasta]] y seleccione [[Aplicar]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo aparece la última revisión liberada. Una entrada pendiente, retenida o devuelta nunca muestra un valor nuevo.",
+    "[[Sin resultado comunicado]] indica que el laboratorio cerró la solicitud sin resultado. El motivo es privado.",
+    "Si un resultado desaparece, pida al laboratorio que compruebe su acceso y si el estudio aún comparte la prueba."
+  ],
+  "sections": [
+    {
+      "title": "Filtrar y ordenar",
+      "items": [
+        {
+          "label": "Buscar",
+          "description": "Busca por parte del código de estudio, nombre del centro o código de prueba sin distinguir mayúsculas. La búsqueda aparece en la dirección. Elija al participante en la lista aparte."
+        },
+        {
+          "label": "Código del participante, Visita",
+          "description": "Al principio aparecen todos los participantes y visitas. Elija un código por estudio y centro o una visita por nombre, momento, estudio y versión del protocolo. Solo se ofrecen opciones con filas visibles."
+        },
+        {
+          "label": "Más filtros, Liberado desde, Liberado hasta",
+          "description": "Una o ambas fechas, inclusive, según la hora del laboratorio. Las fechas excluyen solicitudes cerradas sin liberación. Una opción no válida o un período invertido oculta todas las filas hasta corregirse."
+        },
+        {
+          "label": "Aplicar, Borrar todo",
+          "description": "Combina los filtros y vuelve a la primera página. Quite un filtro con su etiqueta o bórrelos todos. Si no aparecen filas, consulte el acceso con el laboratorio."
+        },
+        {
+          "label": "Filtrar y ordenar, Columnas, Filas por página",
+          "description": "El orden inicial es por participante. Vuelva a seleccionar un encabezado para invertir el orden. En el teléfono, abra Filtrar y ordenar. Puede mostrar, ocultar o mover columnas salvo Prueba. La cuenta recuerda el diseño, el orden y el tamaño de página (25, 50 o 100). La paginación conserva los filtros."
+        }
+      ]
+    },
+    {
+      "title": "Consultar un resultado",
+      "paragraphs": [
+        "Necesita acceso vigente al centro y una designación como destinatario para ese centro y estudio. La organización, el centro y su vínculo con el estudio deben estar activos. Solo se muestran pruebas compartidas, nunca las protegidas. El laboratorio registra el acceso."
+      ],
+      "items": [
+        {
+          "label": "Prueba",
+          "description": "Seleccione el código de prueba para abrir el resultado."
+        },
+        {
+          "label": "Participante, Estudio, Centro, Visita",
+          "description": "Compruebe los códigos del participante y del estudio y el nombre del centro. Seleccione la visita y su momento para revisar el calendario y los recipientes."
+        },
+        {
+          "label": "Valor, Sin resultado comunicado",
+          "description": "Medición y unidad, texto o código tal como se registraron. Las solicitudes cerradas no muestran valor ni motivo."
+        },
+        {
+          "label": "Intervalo de referencia",
+          "description": "En valores numéricos, los límites, la versión y la comparación registrados al introducir el valor. Sin intervalo significa que no se aplicaron límites. El portal no interpreta los resultados clínicamente."
+        },
+        {
+          "label": "Liberado, Revisión, Firma",
+          "description": "Hora de liberación en la zona del laboratorio y número de revisión. Si hay firma, se muestra quién aprobó el resultado, la hora y el significado de la firma. Si es obligatoria, se ocultan los valores sin firma. Si no puede verificarse, contacte al laboratorio."
+        }
+      ]
+    }
+  ]
+}

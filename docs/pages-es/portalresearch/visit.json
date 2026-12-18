@@ -25,7 +25,7 @@
     "[[Manifiesto registrado]] confirma que se guardó la declaración. Consulte [[Recibido]] en cada recipiente para ver la hora real de recepción.",
     "[[Fuera del intervalo]] compara la fecha de toma con el intervalo planificado. Un envío tardío por sí solo no abre una consulta sobre el momento de la toma.",
     "Cuando el centro responde, el laboratorio revisa la consulta. Solo el laboratorio puede resolverla.",
-    "El portal muestra los códigos programados y el estado de los recipientes. Los resultados, las decisiones sobre solicitudes y las notas internas quedan en el laboratorio."
+    "Solo los destinatarios designados ven los [[Resultados]] de las pruebas que este estudio comparte con el centro."
   ],
   "sections": [
     {
@@ -143,6 +143,30 @@
       "paragraphs": [
         "El último estado de temperatura y las condiciones registradas también aparecen junto a la pregunta del centro. La recepción puede ser anterior a esos registros. El manifiesto original no cambia.",
         "Si el laboratorio corrige una llegada mientras responde, vuelva a abrir la pregunta y revise los datos antes de enviar."
+      ]
+    },
+    {
+      "title": "Resultados",
+      "paragraphs": [
+        "Necesita acceso vigente al centro y una designación como destinatario para ese centro y estudio. La organización, el centro y su vínculo con el estudio deben estar activos. Solo se muestran pruebas compartidas, nunca las protegidas. El laboratorio registra el acceso."
+      ],
+      "items": [
+        {
+          "label": "Prueba, Código de barras o línea",
+          "description": "Seleccione el código de prueba para abrir el resultado. El título es el código de prueba. El identificador del recipiente lo vincula al envío."
+        },
+        {
+          "label": "Valor, Sin resultado comunicado",
+          "description": "Medición y unidad, texto o código tal como se registraron. Las solicitudes cerradas no muestran valor ni motivo."
+        },
+        {
+          "label": "Intervalo de referencia",
+          "description": "En valores numéricos, los límites, la versión y la comparación registrados al introducir el valor. Sin intervalo significa que no se aplicaron límites. El portal no interpreta los resultados clínicamente."
+        },
+        {
+          "label": "Liberado, Revisión, Firma",
+          "description": "Hora de liberación en la zona del laboratorio y número de revisión. Si hay firma, se muestra quién aprobó el resultado, la hora y el significado de la firma. Si es obligatoria, se ocultan los valores sin firma. Si no puede verificarse, contacte al laboratorio."
+        }
       ]
     }
   ]

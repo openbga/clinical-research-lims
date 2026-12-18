@@ -1,0 +1,102 @@
+{
+  "id": "portalresearch-results",
+  "routes": [
+    "portal-results"
+  ],
+  "title": "Results",
+  "purpose": "Find results the laboratory shares with your sites.",
+  "summary": "Find results by participant, visit or release date. Only recipients named for a study site can open this page.",
+  "tasks": [
+    {
+      "title": "Find a participant’s results",
+      "steps": [
+        "Choose a [[Participant code]] and, if needed, a [[Visit]]. Select [[Apply]].",
+        "Select the test code to open the result."
+      ]
+    },
+    {
+      "title": "Check a release period",
+      "steps": [
+        "Open [[More filters]], set [[Released from]] or [[Released to]] and select [[Apply]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only the latest released revision appears. A pending entry, hold or return never reveals a new value.",
+    "[[No result reported]] means the laboratory closed the request without a result. The reason stays private.",
+    "If a result disappears, ask the laboratory to check your access and whether the study still shares the test."
+  ],
+  "sections": [
+    {
+      "title": "Filter and sort",
+      "items": [
+        {
+          "label": "Search",
+          "description": "Match part of a study code, site name or test code, ignoring case. The search appears in the address. Choose a participant from the separate list."
+        },
+        {
+          "label": "Participant code, Visit",
+          "description": "Initially all participants and visits. Select a code by study and site or select a visit by name, time point, study and protocol version. Only choices with visible rows appear."
+        },
+        {
+          "label": "More filters, Released from, Released to",
+          "description": "Either date or both, inclusive in laboratory time. Date filters exclude requests closed without release. An invalid choice or reversed period hides all rows until corrected."
+        },
+        {
+          "label": "Apply, Clear all",
+          "description": "Combine filters and return to page one. Remove a filter with its chip or clear all filters. If no rows remain, check access with the laboratory."
+        },
+        {
+          "label": "Filter and sort, Columns, Rows per page",
+          "description": "Initially sorted by participant. Select a sortable heading again to reverse the order. On a phone, open Filter and sort. Show, hide or move columns except Test. The account remembers layout, sort and page size (25, 50 or 100). Paging keeps filters."
+        }
+      ]
+    },
+    {
+      "title": "Read a result",
+      "paragraphs": [
+        "You need a current site grant and a named recipient assignment for that site and study. The organization, site and study link must be active. Only tests the study shares with sites appear. Protected tests are excluded. The laboratory records access."
+      ],
+      "items": [
+        {
+          "label": "Test",
+          "description": "Select the test code to open the result."
+        },
+        {
+          "label": "Participant, Study, Site, Visit",
+          "description": "Check the participant and study codes and site name. Select the visit name and time point to check the schedule and containers."
+        },
+        {
+          "label": "Value, No result reported",
+          "description": "The reported measurement and unit, text or code exactly as recorded. A closed request shows no value or reason."
+        },
+        {
+          "label": "Reference range",
+          "description": "When recorded for a number, the limits, version and comparison at entry. No range means no limits applied. The portal offers no clinical interpretation."
+        },
+        {
+          "label": "Released, Revision, Signature",
+          "description": "Release time in the laboratory time zone and revision number. A signed release also shows who approved it, the signing time and the meaning. When signing is required, unsigned values are hidden. If the signature cannot be verified, contact the laboratory."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "results/site_results.py",
+    "studies/site_results.py",
+    "results/models.py",
+    "results/templatetags/result_ui.py",
+    "portalresearch/templates/portalresearch/_signature.html",
+    "portalresearch/tests/test_results.py",
+    "core/access.py",
+    "portalresearch/templates/portalresearch/_result_cells.html",
+    "portalresearch/templates/portalresearch/result_list.html",
+    "portalresearch/forms.py",
+    "core/lists.py",
+    "core/grids.py",
+    "core/preferences.py",
+    "templates/includes/grid_toolbar.html"
+  ]
+}

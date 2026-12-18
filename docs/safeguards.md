@@ -15,7 +15,7 @@ Keep identifying information out of codes, notes, uploaded files and query respo
 | Boundary | What the application does | What the operator needs to decide |
 | --- | --- | --- |
 | Staff | A role permits an action. An active study assignment narrows the records. Administrators can work across studies. | Who may administer the deployment, assign staff and perform each job. Review access after personnel changes. |
-| Site portal | Requires an active portal grant and an active study link for the site. A grant can expire. Sites can declare dispatches and answer queries. The portal shows planned test codes and physical records within the site's scope. Results, request decisions and sponsor files stay in the staff workspace. On 2026-12-18 the maintainers decided that named site accounts may see released results for tests a study shows to sites. This is [planned](roadmap.md#released-results-in-the-site-portal), not built. | Whether a whole organization should have access or only named sites. Each site sees the participant codes for visits within its scope. |
+| Site portal | Requires an active portal grant and an active study link for the site. A grant can expire. Sites can declare dispatches and answer queries. The portal shows planned test codes and physical records within the site's scope. Only named recipients can read [released results](workflows.md#share-released-results-with-sites) of selected tests. A closure shows no reason. Protected results and sponsor files stay in the laboratory workspace. | Whether a whole organization should have access or only named sites. Each site sees the participant codes for visits within its scope. |
 | Result masking | A study can protect results for selected local test codes. A current named grant is required in addition to the usual role and study scope. | Choose the codes, authorized managers and recipients under the study's own policy. Keep treatment allocation, identity keys and trial unblinding outside the application. |
 | Visit and receipt | A visit keeps its planned protocol version. The original manifest, physical receipt and custody are separate records. An open discrepancy on a container blocks all of its test requests. | Define the acceptable visit windows and the process for resolving an exception. No software decision establishes specimen suitability. |
 | Storage | Staff with specimen access can see unit and box occupancy across the laboratory. The grid shows barcodes only for studies they can access. A unit records its assigned condition. The application does not measure temperature or raise alarms. | Decide how to monitor conditions, handle exceptions and protect downloaded inventories. Keep study details out of shared unit names and codes. |
@@ -60,8 +60,7 @@ Use HTTPS. Downloaded files, screenshots and files saved by a user remain outsid
 cache policy.
 
 Changes and their associated audit events are committed together. Access records cover
-sensitive detail pages and downloads that call the access recorder. List rows and searches
-are not individual access events. History protection through PostgreSQL restricts ordinary
+sensitive detail pages and downloads that call the access recorder. Opening the portal results list records access against the portal grant. Individual list rows and search terms are not recorded. History protection through PostgreSQL restricts ordinary
 updates and deletes. A database owner with power over the schema can change those protections.
 Independent review records a decision on a revision. When the laboratory requires
 [signatures](workflows.md#sign-a-result-release), each release also records the approval

@@ -344,7 +344,7 @@ def _research_dialog_paths():
     from results.services import decide_request
     from specimens.models import Discrepancy, Specimen, StorageBox, StorageUnit
     from studies import masking
-    from studies.models import Study, Visit
+    from studies.models import SiteTestDecision, Study, Visit
     from studies.protocols import save_requirement
     from transfers.models import State
     from transfers.selectors import batches_for, preview
@@ -400,7 +400,19 @@ def _research_dialog_paths():
         transfer_id=sent.pk,
         content=f"transfer,release,status\n{sent},{sent.rows.first().cells['release']},rejected\n".encode(),
     )
+    portal_user = User.objects.get(username="demo_client")
     staff_targets = {
+        "study-site-results-show": [
+            orbit.pk,
+            orbit.current_protocol().plans.get(day=1).requirements.get(test_code="MX1").pk,
+        ],
+        "study-site-results-hide": [aurora.pk, SiteTestDecision.objects.get(study=aurora).pk],
+        "study-site-results-add": [orbit.pk, orbit.study_sites.get().pk, portal_user.pk],
+        "study-site-results-remove": [
+            aurora.pk,
+            aurora.study_sites.get(code="S01").pk,
+            portal_user.pk,
+        ],
         "study-create": [],
         "study-range-record": [aurora.pk, accepted.requirement_id],
         "study-range-correct": [aurora.pk, aurora.reference_ranges.get(replacement=None).pk],

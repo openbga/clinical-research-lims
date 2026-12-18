@@ -25,7 +25,7 @@
     "[[Versandmanifest erfasst]] bestätigt die Versandmeldung. Die tatsächliche Eingangszeit eines Behälters sehen Sie unter [[Eingegangen]].",
     "[[Außerhalb des Zeitfensters]] bezieht sich auf das Entnahmedatum. Ein späterer Versand allein löst keine Rückfrage zum Entnahmezeitpunkt aus.",
     "Nach der Antwort des Prüfzentrums prüft das Labor die Rückfrage. Nur das Labor kann sie lösen.",
-    "Das Portal zeigt geplante Testcodes und Behälterstatus. Ergebnisse, Entscheidungen zu Testaufträgen und interne Notizen bleiben beim Labor."
+    "Nur benannte Empfänger sehen [[Ergebnisse]] für Tests, die die Studie mit dem Prüfzentrum teilt."
   ],
   "sections": [
     {
@@ -143,6 +143,30 @@
       "paragraphs": [
         "Der aktuelle Temperaturstatus und der erfasste Zustand erscheinen auch bei der Frage an das Prüfzentrum. Ältere Eingänge können ohne diese Angaben vorliegen. Das Originalmanifest bleibt unverändert.",
         "Korrigiert das Labor während Ihrer Antwort den Eingang, öffnen Sie die Frage erneut und prüfen Sie vor dem Senden die neuen Angaben."
+      ]
+    },
+    {
+      "title": "Ergebnisse",
+      "paragraphs": [
+        "Sie benötigen eine gültige Zugriffsberechtigung für das Prüfzentrum und müssen für dieses Zentrum und diese Studie als Empfänger benannt sein. Organisation, Prüfzentrum und Studienzuordnung müssen aktiv sein. Nur freigegebene Tests erscheinen, geschützte Tests bleiben verborgen. Das Labor protokolliert den Zugriff."
+      ],
+      "items": [
+        {
+          "label": "Test, Barcode oder Zeile",
+          "description": "Wählen Sie den Testcode, um das Ergebnis zu öffnen. Die Überschrift nennt den Testcode. Die Behälterkennung ordnet ihn dem Versand zu."
+        },
+        {
+          "label": "Wert, Kein Ergebnis berichtet",
+          "description": "Messwert und Einheit, Text oder Code wie erfasst. Bei einem geschlossenen Auftrag bleiben Wert und Grund leer."
+        },
+        {
+          "label": "Referenzbereich",
+          "description": "Bei Zahlen gegebenenfalls die bei der Eingabe erfassten Grenzen, Version und Einstufung. Ohne Bereich galten keine Grenzen. Das Portal bietet keine klinische Bewertung."
+        },
+        {
+          "label": "Freigegeben, Revision, Signatur",
+          "description": "Freigabezeit in der Zeitzone des Labors und Revisionsnummer. Bei signierten Freigaben sehen Sie zusätzlich Name, Zeitpunkt und Bedeutung der Signatur. Bei Signaturpflicht bleiben unsignierte Werte verborgen. Kann die Signatur nicht geprüft werden, wenden Sie sich an das Labor."
+        }
       ]
     }
   ]

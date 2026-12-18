@@ -1,0 +1,89 @@
+{
+  "id": "studies-study-site-results",
+  "routes": [
+    "study-site-results"
+  ],
+  "title": "Site results",
+  "purpose": "Decide which results to share with each site’s named portal accounts.",
+  "summary": "Choose the tests shown to sites and the portal accounts that can see results at each site. Review earlier decisions.",
+  "tasks": [
+    {
+      "title": "Share a test",
+      "steps": [
+        "Check [[Result recipients]] for every site.",
+        "Find the code in [[Published tests]] and select [[Show to sites]]."
+      ]
+    },
+    {
+      "title": "Give a site account access",
+      "steps": [
+        "Check [[Visible tests]].",
+        "Find the account and site in [[Eligible accounts]]. Select [[Add recipient]]."
+      ]
+    },
+    {
+      "title": "Restrict access",
+      "steps": [
+        "For one account at a site, select [[Remove recipient]].",
+        "For a test at every site, select [[Hide from sites]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "All tests start hidden. Protecting a test hides it immediately and prevents showing it again.",
+    "A recipient sees only released results at the selected site, including earlier visits. A closed request shows no value or reason.",
+    "While the study is locked, you can hide tests or remove recipients. Showing a test or adding a recipient requires an open study."
+  ],
+  "sections": [
+    {
+      "title": "Site results",
+      "paragraphs": [
+        "Study managers and laboratory supervisors need an active study assignment to make these decisions. Administrators can manage all studies.",
+        "Check the study code and lock status. The totals include all visible codes and all named account and site pairs, even inactive ones."
+      ],
+      "items": [
+        {
+          "label": "Visible tests",
+          "description": "Test code, time and author of the current decision. Hide from sites ends display for this code in all versions and sites. An empty list means no test results are shared."
+        },
+        {
+          "label": "Result recipients",
+          "description": "Account, site code, name and organization, status and optional last day. Active requires a current portal grant for that site, an active account, organization, site and study link, and an unexpired recipient designation. Remove recipient ends that designation, even if inactive. An empty list gives nobody access."
+        },
+        {
+          "label": "Published tests",
+          "description": "In an open study, Show to sites is available once per hidden, unprotected local code from any published version, regardless of case. It covers every version of that code."
+        },
+        {
+          "label": "Eligible accounts",
+          "description": "In an open study, Add recipient is available for each current portal account and study site pair without active result access. Check site links and portal grants if nobody appears."
+        },
+        {
+          "label": "Decision history",
+          "description": "Each decision keeps the code or account and site, the last day if selected, the reason, author and time. Test protected explains an automatic removal from the portal. The masking reason stays in Result masking."
+        }
+      ]
+    },
+    {
+      "title": "Access and navigation",
+      "paragraphs": [
+        "Use the heading links in an open study. Each list has its own pages of ten rows. The newest decisions are on the first page, in time order. Opening this page records access to the study and its history."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/site_result_views.py",
+    "studies/site_results.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/tests/test_site_result_views.py",
+    "studies/locking.py",
+    "clients/portal.py",
+    "accounts/grant_ends.py",
+    "studies/templates/studies/site_results.html",
+    "studies/templatetags/study_history.py",
+    "templates/includes/pagination.html",
+    "studies/masking.py"
+  ]
+}

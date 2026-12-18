@@ -1,0 +1,78 @@
+{
+  "id": "studies-study-site-results-remove",
+  "routes": [
+    "study-site-results-remove"
+  ],
+  "title": "Remove recipient",
+  "purpose": "End result access for one portal account at one study site.",
+  "summary": "End result access for one portal account at one study site.",
+  "tasks": [
+    {
+      "title": "Record the decision",
+      "steps": [
+        "Check the study, site code, organization and account.",
+        "Enter a [[Reason]] and confirm your identity if asked.",
+        "Select [[Remove recipient]]."
+      ]
+    },
+    {
+      "title": "Leave without saving",
+      "steps": [
+        "Select [[Cancel]]. Discard your changes if prompted."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Removal is immediate. Other sites and the account’s existing access to visits and queries are unaffected.",
+    "While the study is locked, you can hide tests or remove recipients. Showing a test or adding a recipient requires an open study.",
+    "Earlier decisions remain in the history. You cannot recall what someone has already seen."
+  ],
+  "sections": [
+    {
+      "title": "Site results",
+      "paragraphs": [
+        "Study managers and laboratory supervisors need an active study assignment to make these decisions. Administrators can manage all studies.",
+        "Check the study, site code, organization and account.",
+        "A recipient sees only released results at the selected site, including earlier visits. A closed request shows no value or reason."
+      ],
+      "items": [
+        {
+          "label": "Remove recipient",
+          "description": "Removal is immediate. Other sites and the account’s existing access to visits and queries are unaffected."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Omit identifying details, treatment assignments and results. The history keeps the reason with your account and the time."
+        }
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Enter your password and authenticator or recovery code if requested. Saving returns to Site results and records the change. Cancel leaves the settings unchanged."
+      ],
+      "items": [
+        {
+          "label": "Decision not saved",
+          "description": "Correct any field errors. If the study, settings or selection changed, choose Review current settings and open the action again. Unsaved input may appear for reference."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/site_result_views.py",
+    "studies/site_results.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/tests/test_site_result_views.py",
+    "studies/locking.py",
+    "clients/portal.py",
+    "accounts/grant_ends.py",
+    "studies/forms.py",
+    "studies/templates/studies/site_result_form.html",
+    "accounts/confirmation.py",
+    "templates/includes/form_sections.html",
+    "templates/includes/form_actions.html"
+  ]
+}

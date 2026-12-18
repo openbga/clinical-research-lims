@@ -61,6 +61,11 @@ STAFF_NAV = (
             "study-ranges",
             "study-range-record",
             "study-range-correct",
+            "study-site-results",
+            "study-site-results-show",
+            "study-site-results-hide",
+            "study-site-results-add",
+            "study-site-results-remove",
             "study-masking",
             "study-masking-protect",
             "study-masking-grant",
@@ -247,6 +252,7 @@ PORTAL_NAV = (
             "portal-answer",
         ),
     ),
+    NavItem("portal-results", gettext_lazy("Results"), "portal-results", routes=("portal-result",)),
 )
 
 # Work destinations, not a second authorization policy. Staff may still follow related-record
@@ -435,6 +441,13 @@ def nav_item(context, key):
 def portal_nav_item(context, key):
     """One client-portal top-bar item, marked current when the page belongs to it."""
     return _item_context(context, key, portal=True)
+
+
+@register.simple_tag
+def portal_results_available(user):
+    from results.site_results import has_site_results
+
+    return has_site_results(user)
 
 
 @register.inclusion_tag("includes/section_tabs.html", takes_context=True)

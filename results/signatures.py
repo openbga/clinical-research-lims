@@ -74,6 +74,16 @@ def approve(row, review):
 
 
 @sensitive_variables()
+def matches(row, review, signature):
+    return (
+        signoffs.intact(signature)
+        and signature.meaning == SignOff.Meaning.APPROVED
+        and signature.signed_by_id == review.reviewer_id
+        and signoffs.signed(signature).get("record") == _facts(row, review)
+    )
+
+
+@sensitive_variables()
 def attach_signatures(row, revisions):
     """Read once for the authorized, unmasked history, including superseded releases."""
     releases = {r.pk: r for r in revisions if r.released_at}
@@ -81,11 +91,5 @@ def attach_signatures(row, revisions):
         record_type=Result._meta.label_lower, record_id__in=releases
     ):
         revision = releases[signature.record_id]
-        review = revision.review
-        signature.matches = (
-            signoffs.intact(signature)
-            and signature.meaning == SignOff.Meaning.APPROVED
-            and signature.signed_by_id == review.reviewer_id
-            and signoffs.signed(signature).get("record") == _facts(row, review)
-        )
+        signature.matches = matches(row, revision.review, signature)
         revision.signature = signature

@@ -6,6 +6,7 @@ from decimal import Decimal
 from accounts.models import User
 from core import release_signing
 from studies.ranges import record_range
+from studies.site_results import set_recipient, set_visibility
 
 from .models import Decision, Quality
 from .services import request_repeat, review_result, submit_result
@@ -36,6 +37,23 @@ def seed_records(ctx):
         effective_on=ctx.day - timedelta(days=15),
         lower=Decimal("2.00"),
         source="laboratory",
+    )
+    set_visibility(
+        actor=setup["actor"],
+        study_id=setup["study_id"],
+        test_code="MX1",
+        shown=True,
+        reason="Share the synthetic MX1 releases with the study sites.",
+        expected_revision=0,
+    )
+    set_recipient(
+        actor=setup["actor"],
+        study_id=setup["study_id"],
+        study_site_id=ctx.created["studies"]["AURORA-01"].study_sites.get(code="S01").pk,
+        user_id=User.objects.get(username="demo_client").pk,
+        granted=True,
+        reason="Example recipient for S01.",
+        expected_revision=0,
     )
     original = record_range(
         **setup,

@@ -18,7 +18,7 @@ a sponsor file?
 | Task | What the application records |
 | --- | --- |
 | Set up a study | Staff assignments and site codes, published protocol versions, visit windows and one or more requested tests per expected container. An amendment leaves scheduled visits linked to their original version. |
-| Coordinate with investigator sites | Coded participant visits, dispatch manifests with optional collection time, missing items and site replies to queries. Site users see only the sites their grant covers. |
+| Coordinate with investigator sites | Coded participant visits, dispatch manifests with optional collection time, missing items and site replies to queries. Named recipients can [read released results](docs/workflows.md#share-released-results-with-sites) for selected tests at their sites. |
 | Reconcile receipt | Expected, declared and received containers side by side, barcode history, holds, discrepancy owners, custody and child aliquots. |
 | Review results | Exact decimals, short qualitative observations and codes from the published protocol. Preview a CSV of up to 100 first results for one study. QC holds prevent release. An independent account reviews each release. Eligible requests can be closed with a reason. |
 | Mask selected results | An authorized manager chooses local test codes for a study and grants access to named staff. Staff who already have access to **Results** for the study can still see test status. See [Result masking](docs/workflows.md#mask-selected-study-results). |
@@ -28,8 +28,7 @@ a sponsor file?
 
 Use participant codes only. Keep names, re-identification keys and treatment allocations outside
 this system. The [scope](docs/product.md) explains the limits, including direct electronic data
-capture (EDC) connections. Collection kits and released results for investigator sites are
-planned on the [roadmap](docs/roadmap.md) and not built yet. Evaluate the
+capture (EDC) connections. Collection kits are on the [roadmap](docs/roadmap.md). Evaluate the
 [safeguards](docs/safeguards.md) and validate the intended use before relying on it for a study.
 
 ## Interface languages
@@ -85,7 +84,7 @@ you provide a separate `DEMO_ADMIN_PASSWORD`. Public announcements require disti
 | --- | --- |
 | `demo_supervisor` | Dashboard, all assigned-study queues and client directory |
 | `demo_study_manager` | Study setup, protocol versions, participant registration and visits |
-| `demo_client` | Visits and dispatch at Example Dermatology Associates |
+| `demo_client` | Visits, dispatch and released MX1 results at Example Dermatology Associates |
 | `demo_client_site` | Portal access limited to one site of Example Community Hospital |
 | `demo_client_services` | Receipt, discrepancies, custody and site contacts |
 | `demo_analyst` | Result entry, CSV import and returned results |

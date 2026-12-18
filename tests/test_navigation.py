@@ -21,7 +21,7 @@ from django.urls.resolvers import URLResolver
 from django.views.defaults import bad_request
 
 from accounts.models import User
-from clients.models import Client
+from clients.models import Client, ClientSite, PortalAccess
 from core.templatetags.navigation import (
     ACCOUNT_ROUTES,
     ITEMS,
@@ -34,6 +34,7 @@ from core.templatetags.navigation import (
     STAFF_SECTIONS,
 )
 from studies.models import Study
+from studies.site_results import set_recipient
 
 pytestmark = pytest.mark.django_db
 
@@ -107,13 +108,28 @@ def admin_user(staff):
 
 
 @pytest.fixture
-def client_user(db):
-    return User.objects.create_user(
+def client_user(admin_user):
+    user = User.objects.create_user(
         "nav-client",
         "nav-client@example.invalid",
         "test-password-729!",
         client=Client.objects.create(name="Example Clinic"),
     )
+    # Results is a portal destination only for named recipients with current site access.
+    site = ClientSite.objects.create(client=user.client, name="Example site")
+    PortalAccess.objects.create(user=user, client=user.client, whole_organization=True)
+    study = Study.objects.create(code="NAV-02", title="Example study", sponsor="Example sponsor")
+    link = study.study_sites.create(site=site, code="SITE-01")
+    set_recipient(
+        actor=admin_user,
+        study_id=study.pk,
+        study_site_id=link.pk,
+        user_id=user.pk,
+        granted=True,
+        expected_revision=0,
+        reason="Receive results at this site",
+    )
+    return user
 
 
 def route_names(resolver=None, namespace=None):

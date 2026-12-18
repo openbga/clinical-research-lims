@@ -25,7 +25,7 @@
     "[[Manifeste enregistré]] confirme la déclaration. Pour connaître l’heure réelle de réception d’un contenant, consultez la colonne [[Reçu]].",
     "[[Hors de la période]] concerne la date du prélèvement. Une expédition ultérieure ne déclenche pas à elle seule une demande sur le moment du prélèvement.",
     "Après la réponse du centre, le laboratoire vérifie la demande. Seul le laboratoire peut la résoudre.",
-    "Le portail affiche les codes prévus et le statut des contenants. Les résultats, les décisions sur les demandes et les notes internes restent au laboratoire."
+    "Seuls les destinataires désignés voient les [[Résultats]] des analyses que cette étude partage avec le centre."
   ],
   "sections": [
     {
@@ -143,6 +143,30 @@
       "paragraphs": [
         "Les derniers états de température et de l’échantillon figurent aussi avec la question au centre. La réception peut être antérieure à ces données. Le manifeste original reste inchangé.",
         "Si le laboratoire corrige une arrivée pendant votre réponse, rouvrez la question et vérifiez les nouvelles données avant l’envoi."
+      ]
+    },
+    {
+      "title": "Résultats",
+      "paragraphs": [
+        "Vous devez avoir accès au centre et être destinataire pour ce centre et cette étude. L’organisme, le centre et son rattachement à l’étude doivent être actifs. Seules les analyses partagées apparaissent. Les analyses protégées restent masquées. Le laboratoire enregistre les accès."
+      ],
+      "items": [
+        {
+          "label": "Analyse, Code-barres ou ligne",
+          "description": "Sélectionnez le code d’analyse pour ouvrir le résultat. Le titre donne le code d’analyse. L’identifiant du contenant le relie à l’expédition."
+        },
+        {
+          "label": "Valeur, Aucun résultat communiqué",
+          "description": "Mesure avec unité, texte ou code tels qu’enregistrés. Une demande close ne présente ni valeur ni motif."
+        },
+        {
+          "label": "Intervalle de référence",
+          "description": "Pour un nombre, les limites, la version et la comparaison enregistrées à la saisie, le cas échéant. Sans intervalle, aucune limite ne s’appliquait. Le portail ne donne pas d’interprétation clinique."
+        },
+        {
+          "label": "Libéré, Révision, Signature",
+          "description": "Heure de libération dans le fuseau du laboratoire et numéro de révision. Pour un résultat signé, le nom de la personne ayant approuvé, la date et la signification de la signature apparaissent. Si la signature est obligatoire, les valeurs non signées restent masquées. Si la vérification échoue, contactez le laboratoire."
+        }
       ]
     }
   ]

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url child=_("Site results") child_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+{% if form %}
+  {% notice tone="warning" label=label class="vr-break-anywhere" %}
+    {% if intent == "show" %}
+      {% translate "All active recipients in this study will see released results for this code at their sites, across all protocol versions." %}
+    {% elif intent == "hide" %}
+      {% translate "This immediately hides results for this code from every site in the study." %}
+    {% elif intent == "add" %}
+      {% translate "This account will see released results for every test shown to this site, including earlier visits and tests shown later." %}
+    {% else %}
+      {% translate "This immediately ends result access for this account at this study site. Its other portal access stays the same." %}
+    {% endif %}
+  {% endnotice %}
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title destructive=destructive class="vr-break-anywhere" note=study.code %}
+    {% form_sections form=form %}
+  {% endform_page %}
+{% else %}
+  {% notice tone="warning" label=_("Decision not saved") blocking=True %}
+    {% translate "The selection or confirmation changed. Review the current settings before making a new decision." %}
+    <dl class="vr-facts">
+      {% if last_day %}{% fact label=_("Last day") class="vr-verbatim" value=last_day %}{% endif %}
+      {% if reason %}{% fact label=_("Reason") class="vr-verbatim" wide=True value=reason %}{% endif %}
+    </dl>
+    <p><a href="{{ cancel_url }}">{% translate "Review current settings" %}</a></p>
+  {% endnotice %}
+  {% form_actions cancel_url=cancel_url no_submit=True %}{% endform_actions %}
+{% endif %}
+{% endblock %}

@@ -29,7 +29,7 @@
     "[[Manifest recorded]] confirms the declaration. Check [[Received]] on each container for an actual receipt time.",
     "[[Outside window]] compares the collection date with the scheduled window. A later dispatch alone does not trigger a timing query.",
     "After a site reply the laboratory reviews the question. Only the laboratory can resolve it.",
-    "The portal shows scheduled codes and container status. Results, request decisions and internal notes stay with laboratory staff."
+    "Only named recipients see [[Results]] for the tests this study shares with the site."
   ],
   "sections": [
     {
@@ -148,6 +148,30 @@
         "The latest temperature state and recorded conditions also appear with the site question. A receipt can predate these records. The original manifest stays unchanged.",
         "If the laboratory corrects an arrival while you are replying, reopen the question and check the new details before sending."
       ]
+    },
+    {
+      "title": "Results",
+      "paragraphs": [
+        "You need a current site grant and a named recipient assignment for that site and study. The organization, site and study link must be active. Only tests the study shares with sites appear. Protected tests are excluded. The laboratory records access."
+      ],
+      "items": [
+        {
+          "label": "Test, Barcode or line",
+          "description": "Select the test code to open the result. The heading is the test code. The container identifier links it to the dispatch."
+        },
+        {
+          "label": "Value, No result reported",
+          "description": "The reported measurement and unit, text or code exactly as recorded. A closed request shows no value or reason."
+        },
+        {
+          "label": "Reference range",
+          "description": "When recorded for a number, the limits, version and comparison at entry. No range means no limits applied. The portal offers no clinical interpretation."
+        },
+        {
+          "label": "Released, Revision, Signature",
+          "description": "Release time in the laboratory time zone and revision number. A signed release also shows who approved it, the signing time and the meaning. When signing is required, unsigned values are hidden. If the signature cannot be verified, contact the laboratory."
+        }
+      ]
     }
   ],
   "sources": [
@@ -168,6 +192,14 @@
     "studies/locking.py",
     "specimens/templatetags/specimen_ui.py",
     "e2e/test_grouped_dispatch.py",
-    "specimens/tests/test_arrivals.py"
+    "specimens/tests/test_arrivals.py",
+    "results/site_results.py",
+    "studies/site_results.py",
+    "results/models.py",
+    "results/templatetags/result_ui.py",
+    "portalresearch/templates/portalresearch/_signature.html",
+    "portalresearch/tests/test_results.py",
+    "core/access.py",
+    "portalresearch/templates/portalresearch/_result_cells.html"
   ]
 }

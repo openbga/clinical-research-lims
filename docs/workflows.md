@@ -164,8 +164,8 @@ scheduled visits.
 
 At dispatch and receipt, record one physical line for the container. It carries one
 barcode when supplied and one custody history. Site users with a current grant see the
-local test codes and physical information for their in-scope visits. Results and request
-decisions stay in the laboratory workspace. A hold or open discrepancy on the container
+local test codes and physical information for their in-scope visits. [Sharing results](#share-released-results-with-sites)
+is a separate decision for each test code. A hold or open discrepancy on the container
 blocks all its tests. A resolved absence or rejection is handled through specimen
 reconciliation and settles the physical item for all its tests.
 
@@ -203,6 +203,33 @@ remain in the history. The next sponsor file for `AURORA-01` shows `4.16` and a 
 An amendment after release revises the selected observation. A new release has its own ID,
 even when the reviewer selects the original observation again. The sponsor gets only the
 selected value with its original precision and any agreed range fields.
+
+## Share released results with sites
+
+1. As a study manager or laboratory supervisor, open the study and choose **Site results**.
+   Check the study code, visible tests and named recipients. Every test starts hidden.
+2. Choose **Show to sites** beside a published test code. Give a reason and confirm.
+   The setting covers all protocol versions, including earlier visits and differences
+   in letter case. Protecting a test automatically hides it from every site.
+3. Choose **Add recipient** beside the account and study site. Check the site carefully.
+   Give a reason and optionally set the last day of access. A recipient can see every
+   visible test at that study site, including tests added later. A current portal grant
+   and active study site link are also required. If either lapses and is restored, a
+   still-current recipient decision applies again.
+4. In the demo, sign in as `demo_client` and open **Results**. Filter by participant,
+   visit or release date. For `A-002`, open the baseline `MX1` result. Revision 2
+   reports the selected observation, `4.16 AU`. Follow the visit link to see the
+   result alongside the containers. The list, visit and result openings record access.
+
+The portal keeps the latest released value visible during a correction. An unsigned
+release stays hidden while signatures are required, even if it predates that setting.
+Turning the setting off allows eligible unsigned releases to appear again. A closed
+request shows **No result reported** without the reason. The portal makes no clinical
+assessment and sends no correction notice.
+
+Check **Site portal** on the staff result to see which revision recipients can read.
+Use **Hide from sites** or **Remove recipient** to restrict access immediately, even
+after closeout. These actions preserve history and cannot recall copies already made.
 
 ## Mask selected study results
 

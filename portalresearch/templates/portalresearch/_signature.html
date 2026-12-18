@@ -1,0 +1,3 @@
+{% load i18n %}
+{% translate "Approved" %} · {{ signature.signer_name }} ·
+<time datetime="{{ signature.signed_at|date:'c' }}">{{ signature.signed_at|date:"Y-m-d H:i:s T" }}</time>

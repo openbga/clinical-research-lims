@@ -51,7 +51,7 @@
       "items": [
         {
           "label": "Open study visits",
-          "description": "Opens the visit list for sites currently available to you. You can record a dispatch, review the original manifest or answer a query. The organization, site and link to the study must all be active. Laboratory results and staff notes stay private."
+          "description": "Opens the visit list for sites currently available to you. You can record a dispatch, review the original manifest or answer a query. The organization, site and link to the study must all be active. Only named recipients with current site access can open Results for tests shared by the study. Staff notes stay private."
         },
         {
           "label": "Site access required",
@@ -165,6 +165,8 @@
     "templates/layouts/portal.html",
     "portalresearch/views.py",
     "portalresearch/tests/test_portal.py",
-    "studies/permissions.py"
+    "studies/permissions.py",
+    "results/site_results.py",
+    "studies/site_results.py"
   ]
 }
