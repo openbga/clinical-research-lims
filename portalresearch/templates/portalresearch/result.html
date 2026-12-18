@@ -1,0 +1,31 @@
+{% extends "layouts/portal.html" %}
+{% load i18n result_ui ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("Results") section_url=list_url %}{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if row.release %}{% status label=_("Released") tone="success" %}{% else %}{% status label=_("No result reported") tone="neutral" %}{% endif %}</li>
+  <li>{% translate "Participant" %} <span class="vr-id vr-id-wrap">{{ participant.code }}</span></li>
+  <li>{% translate "Study" %} <span class="vr-id vr-id-wrap">{{ participant.study.code }}</span></li>
+  <li>{% translate "Site" %} {{ participant.site.name }}</li>
+{% endpage_meta %}{% endblock %}
+{% block content %}
+{% record_layout %}
+  {% fill lead %}
+    {% panel title=_("Result details") %}
+      <dl class="vr-facts">
+        {% if row.release %}
+          {% with value=row.release.reported %}
+            {% fact label=_("Value") value=value.display_value class="vr-verbatim vr-break-anywhere" wide=True %}
+            {% if value.range_indicator %}{% fact label=_("Reference range") wide=True %}{{ value|range_summary }}{% endfact %}{% endif %}
+          {% endwith %}
+          {% fact label=_("Released") %}<time datetime="{{ row.released_at|date:'c' }}">{{ row.released_at|date:"Y-m-d H:i:s T" }}</time>{% endfact %}
+          {% fact label=_("Revision") value=row.release.revision %}
+          {% if row.signature %}{% fact label=_("Signature") wide=True %}{% include "portalresearch/_signature.html" with signature=row.signature only %}{% endfact %}{% endif %}
+        {% endif %}
+        {% fact label=_("Visit") %}<a href="{% url 'portal-visit' visit.pk %}">{{ visit.label }}</a>{% endfact %}
+        {% fact label=_("Barcode or line") value=row.specimen.display_identifier class="vr-id vr-id-wrap" %}
+      </dl>
+    {% endpanel %}
+  {% endfill %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=row.requirement.test_code %}{% endblock %}

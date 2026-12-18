@@ -33,11 +33,11 @@
       "items": [
         {
           "label": "Suspend site",
-          "description": "Blocks new registrations and additional visit scheduling at this site, and removes its study visits from the site portal. Assigned staff retain the records."
+          "description": "Blocks new registrations and additional visit scheduling at this site, and removes its study visits from the site portal. Assigned staff retain the records. This also hides this site’s results from its recipients."
         },
         {
           "label": "Restore site",
-          "description": "Requires an active organization and site. A portal user still needs an active grant covering that location."
+          "description": "Requires an active organization and site. A portal user still needs an active grant covering that location. Review the named recipients before restoring the link. Those still eligible regain access to released results for visible tests at this site."
         },
         {
           "label": "Reason",
@@ -74,6 +74,7 @@
     "studies/tests/test_permissions.py",
     "studies/locking.py",
     "studies/locked_forms.py",
-    "studies/templates/studies/locked_form.html"
+    "studies/templates/studies/locked_form.html",
+    "studies/site_results.py"
   ]
 }

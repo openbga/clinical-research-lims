@@ -1,0 +1,59 @@
+{
+  "title": "Detalles del resultado",
+  "purpose": "Consulte una prueba y los datos de su liberación.",
+  "summary": "Consulte el resultado del participante para esta visita. Debe ser destinatario del estudio en este centro.",
+  "tasks": [
+    {
+      "title": "Comprobar una liberación",
+      "steps": [
+        "Compruebe el participante, el estudio y el centro antes de leer el [[Valor]].",
+        "Consulte la hora en [[Liberado]] y coteje el número de revisión con sus registros."
+      ]
+    },
+    {
+      "title": "Identificar un recipiente",
+      "steps": [
+        "Seleccione [[Visita]] para comparar el [[Código de barras o línea]] con los recipientes registrados."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo aparece la última revisión liberada. Una entrada pendiente, retenida o devuelta nunca muestra un valor nuevo.",
+    "[[Sin resultado comunicado]] indica que el laboratorio cerró la solicitud sin resultado. El motivo es privado.",
+    "Si un resultado desaparece, pida al laboratorio que compruebe su acceso y si el estudio aún comparte la prueba."
+  ],
+  "sections": [
+    {
+      "title": "Consultar un resultado",
+      "paragraphs": [
+        "Necesita acceso vigente al centro y una designación como destinatario para ese centro y estudio. La organización, el centro y su vínculo con el estudio deben estar activos. Solo se muestran pruebas compartidas, nunca las protegidas. El laboratorio registra el acceso."
+      ],
+      "items": [
+        {
+          "label": "Prueba, Código de barras o línea",
+          "description": "El título es el código de prueba. El identificador del recipiente lo vincula al envío."
+        },
+        {
+          "label": "Participante, Estudio, Centro, Visita",
+          "description": "Compruebe los códigos del participante y del estudio y el nombre del centro. Seleccione la visita y su momento para revisar el calendario y los recipientes."
+        },
+        {
+          "label": "Valor, Sin resultado comunicado",
+          "description": "Medición y unidad, texto o código tal como se registraron. Las solicitudes cerradas no muestran valor ni motivo."
+        },
+        {
+          "label": "Intervalo de referencia",
+          "description": "En valores numéricos, los límites, la versión y la comparación registrados al introducir el valor. Sin intervalo significa que no se aplicaron límites. El portal no interpreta los resultados clínicamente."
+        },
+        {
+          "label": "Liberado, Revisión, Firma",
+          "description": "Hora de liberación en la zona del laboratorio y número de revisión. Si hay firma, se muestra quién aprobó el resultado, la hora y el significado de la firma. Si es obligatoria, se ocultan los valores sin firma. Si no puede verificarse, contacte al laboratorio."
+        },
+        {
+          "label": "Resultados",
+          "description": "Vuelve a la lista con los filtros del enlace al resultado."
+        }
+      ]
+    }
+  ]
+}

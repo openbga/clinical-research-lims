@@ -84,12 +84,12 @@
       "paragraphs": [
         "Earlier releases keep their original status. Turning signatures off preserves every existing signature.",
         "If someone else has changed the setting, the form keeps your choice and reason. Reload the page and compare the new setting before trying again.",
-        "The rule applies to new releases only. Returning a result for correction does not require a signature. A reviewer without a password cannot sign a result."
+        "While signatures are required, the site portal hides all unsigned releases, including earlier ones. Turning the rule off can make them visible again. Returning a result for correction does not require a signature. A reviewer without a password cannot sign a result."
       ]
     }
   ],
   "sources": [
-    "config/urls.py",
+    "results/site_results.py", "config/urls.py",
     "core/security_settings_views.py",
     "core/release_signing.py",
     "core/lab_profile_forms.py",

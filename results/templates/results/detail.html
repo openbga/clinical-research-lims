@@ -36,6 +36,15 @@
       <dl class="vr-facts">
         {% fact label=_("Specimen") %}<a href="{% url 'specimen-detail' specimen.pk %}">{{ specimen.barcode }}</a> · {{ specimen.specimen_type }}{% endfact %}
         {% fact label=_("Test") value=test_request.requirement.test_code %}
+        {% fact label=_("Site portal") %}
+          {% if site_publication.release_revision %}
+            {% blocktranslate with number=site_publication.release_revision %}Recipients can see revision {{ number }}{% endblocktranslate %}
+          {% elif site_publication %}
+            {% translate "Recipients see “No result reported”" %}
+          {% else %}
+            {% translate "No result visible to sites" %}
+          {% endif %}
+        {% endfact %}
         {% fact label=_("Result format") value=test_request.requirement.get_result_format_display %}
         {% if closure %}{% fact label=_("Closure reason") value=closure.reason wide=True %}{% endif %}
         {% if latest %}

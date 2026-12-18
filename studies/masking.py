@@ -35,6 +35,7 @@ from .models import (
     StudyMember,
 )
 from .permissions import MANAGERS, lock_study_scope, staff_studies
+from .site_results import hide_on_protection
 
 RESULT_ROLES = {*READ_ROLES, *EXPORT_ROLES, "admin"}
 STALE = _("Result masking changed. Review the current settings before confirming again.")
@@ -362,6 +363,7 @@ def decide(*, actor, study_id, intent, token, reason, test_code="", user_id=None
     advance_activity(study.pk)
     decision.save(force_insert=True)
     if intent == "protect":
+        hide_on_protection(study, decision)
         action, key = "study.test_protected", "protection"
     else:
         action = (

@@ -57,6 +57,31 @@
     {% endlist_results %}
   {% endpanel %}
 
+  {% endif %}
+  {% if site_results %}
+  {% panel title=_("Results") count=site_results|length table=True class="mb-3" %}
+    <div class="vr-table-wrap"><table class="table vr-table">
+      <thead><tr>
+        <th scope="col">{% translate "Test" %}</th>
+        <th scope="col">{% translate "Barcode or line" %}</th>
+        <th scope="col">{% translate "Value" %}</th>
+        <th scope="col">{% translate "Reference range" %}</th>
+        <th scope="col">{% translate "Released" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for row in site_results %}
+        <tr>
+          <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'portal-result' row.pk %}">{{ row.requirement.test_code }}</a></th>
+          <td><span class="vr-id vr-id-wrap">{{ row.specimen.display_identifier }}</span></td>
+          {% include "portalresearch/_result_cells.html" with row=row only %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  {% endpanel %}
+  {% endif %}
+
+  {% if visit.shipment %}
   {% panel title=_("Laboratory queries") heading_id="queries-heading" count=questions|length table=True %}
     {% list_results items=questions empty_title=_("No queries for this visit") empty_body=_("If the laboratory needs more information, its question will appear here.") %}
       <div class="vr-table-wrap"><table class="table vr-table">

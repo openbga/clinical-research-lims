@@ -201,6 +201,30 @@ class AccessForm(ConfirmIdentity, GroupedForm, ReasonForm):
     groups = ((_("Study access"), ["reason"]),)
 
 
+class SiteResultForm(ConfirmIdentity, GroupedForm, StyledForm, forms.Form):
+    groups = ((_("Site results"), ["reason"]),)
+    token = forms.CharField(max_length=64, strip=False, widget=forms.HiddenInput)
+    reason = reason_field()
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["reason"].widget.attrs["autocomplete"] = "off"
+        self.fields["reason"].help_text = _(
+            "Saved in the site results history. Leave out identifying details, results "
+            "and treatment assignments."
+        )
+
+
+class AddRecipientForm(SiteResultForm):
+    groups = ((_("Site results"), ["last_day", "reason"]),)
+    last_day = forms.DateField(
+        label=_("Last day"),
+        required=False,
+        widget=DATE,
+        help_text=_("Choose today or a later day, or leave blank for no end date."),
+    )
+
+
 class MaskingForm(ConfirmIdentity, GroupedForm, StyledForm, forms.Form):
     groups = ((_("Result masking"), ["reason"]),)
     token = forms.CharField(max_length=64, strip=False, widget=forms.HiddenInput)

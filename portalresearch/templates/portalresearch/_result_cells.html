@@ -1,0 +1,15 @@
+{% load i18n result_ui %}
+{% if row.release %}
+  {% with value=row.release.reported %}
+    <td class="vr-wrap"><span class="vr-verbatim vr-break-anywhere">{{ value.display_value }}</span></td>
+    <td class="vr-wrap">{% if value.range_indicator %}{{ value|range_summary }}{% else %}—{% endif %}</td>
+    <td class="vr-wrap">
+      <div>
+        <time datetime="{{ row.released_at|date:'c' }}">{{ row.released_at|date:"Y-m-d H:i T" }}</time> · {% translate "Revision" %} {{ row.release.revision }}
+        {% if row.signature %}<div class="small vr-break-anywhere">{% include "portalresearch/_signature.html" with signature=row.signature only %}</div>{% endif %}
+      </div>
+    </td>
+  {% endwith %}
+{% else %}
+  <td class="vr-wrap">{% translate "No result reported" %}</td><td>—</td><td>—</td>
+{% endif %}

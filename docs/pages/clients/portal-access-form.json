@@ -69,7 +69,7 @@
       "title": "Research access",
       "paragraphs": [
         "A visit requires current access to its site. The organization, site and link between the site and the study must all be active. That check applies each time someone opens a visit or manifest, records a dispatch or answers a query.",
-        "If a site is removed from the account's access, its earlier visits, manifests and replies become unavailable to this account. Their history stays with the laboratory. The portal does not display laboratory results or staff notes."
+        "If a site is removed from the account's access, its earlier visits, manifests and replies become unavailable to this account. Their history stays with the laboratory. Only named recipients with current site access can open Results for tests shared by the study. Staff notes stay private."
       ]
     },
     {
@@ -114,6 +114,9 @@
     "clients/templates/clients/portal_access_form.html",
     "portalresearch/views.py",
     "portalresearch/tests/test_portal.py",
-    "studies/permissions.py"
+    "studies/permissions.py",
+    "results/site_results.py",
+    "studies/site_results.py",
+    "templates/layouts/portal.html"
   ]
 }

@@ -511,3 +511,58 @@ class ReferenceRange(models.Model):
     @property
     def upper_text(self):
         return "" if self.upper is None else f"{self.upper:.{self.upper_places}f}"
+
+
+class SiteTestDecision(models.Model):
+    """One decision per change, across all published spellings of a local test code."""
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT)
+    test_code = models.CharField(max_length=40, validators=[validate_code])
+    revision = models.PositiveBigIntegerField()
+    shown = models.BooleanField()
+    protection = models.OneToOneField(ProtectedTest, null=True, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(
+                "study", Upper("test_code"), "revision", name="site_test_revision"
+            ),
+            models.CheckConstraint(
+                condition=~Q(reason="") & Q(revision__gt=0), name="site_test_evidence"
+            ),
+        ]
+
+
+class SiteRecipientDecision(models.Model):
+    """Named access to releases for exactly one study and investigator site."""
+
+    study_site = models.ForeignKey(StudySite, on_delete=models.PROTECT)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    revision = models.PositiveBigIntegerField()
+    granted = models.BooleanField()
+    ends_at = models.DateTimeField(null=True, blank=True)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    @property
+    def last_day(self):
+        from accounts.grant_ends import last_day_of
+
+        return last_day_of(self.ends_at)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(
+                fields=("study_site", "user", "revision"), name="site_recipient_revision"
+            ),
+            models.CheckConstraint(
+                condition=~Q(reason="") & Q(revision__gt=0) & (Q(granted=True) | Q(ends_at=None)),
+                name="site_recipient_evidence",
+            ),
+        ]

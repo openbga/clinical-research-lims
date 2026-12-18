@@ -9,6 +9,7 @@
   {% if intent == "protect" %}
     {% notice tone="warning" label=_("Permanent protection") class="vr-break-anywhere" %}
       <p>{% blocktranslate with code=test_code study=study.code %}Protecting {{ code }} in {{ study }} cannot be undone. It covers every past and future result for this local code, including different letter cases and earlier protocol versions.{% endblocktranslate %}</p>
+      <p>{% translate "If this test is shown to sites, protection immediately hides its results from all sites and records the change." %}</p>
       <p>{% translate "Only people with a grant and the right role will be able to work with these results or any instrument or sponsor file for this study, including archives. Earlier downloads cannot be recalled." %}</p>
     {% endnotice %}
   {% elif intent == "grant" %}

@@ -1,0 +1,63 @@
+{
+  "title": "Ajouter un destinataire",
+  "purpose": "Désignez un compte du portail pour consulter les résultats libérés des analyses visibles dans un centre de l’étude.",
+  "summary": "Désignez un compte du portail pour consulter les résultats libérés des analyses visibles dans un centre de l’étude.",
+  "tasks": [
+    {
+      "title": "Enregistrer la décision",
+      "steps": [
+        "Vérifiez l’étude, le code du centre, l’organisme et le compte.",
+        "Si nécessaire, choisissez le [[Dernier jour]].",
+        "Indiquez le [[Motif]] et confirmez votre identité si nécessaire.",
+        "Sélectionnez [[Ajouter un destinataire]]."
+      ]
+    },
+    {
+      "title": "Quitter sans enregistrer",
+      "steps": [
+        "Sélectionnez [[Annuler]]. Abandonnez les modifications si nécessaire."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le compte doit avoir accès au centre sur le portail. Les analyses rendues visibles par la suite sont automatiquement incluses.",
+    "Après verrouillage, vous pouvez masquer des analyses ou retirer des destinataires. Afficher des analyses ou ajouter des destinataires exige une étude ouverte.",
+    "Les décisions antérieures restent dans l’historique. Vous ne pouvez pas retirer les informations déjà consultées."
+  ],
+  "sections": [
+    {
+      "title": "Résultats pour les centres",
+      "paragraphs": [
+        "Les responsables d’étude et superviseurs de laboratoire affectés à l’étude ainsi que les administrateurs peuvent prendre ces décisions.",
+        "Vérifiez l’étude, le code du centre, l’organisme et le compte.",
+        "Le destinataire voit uniquement les résultats libérés du centre choisi, y compris les visites passées. Une demande close n’affiche ni valeur ni motif."
+      ],
+      "items": [
+        {
+          "label": "Ajouter un destinataire",
+          "description": "Le compte doit avoir accès au centre sur le portail. Les analyses rendues visibles par la suite sont automatiquement incluses."
+        },
+        {
+          "label": "Dernier jour",
+          "description": "Facultatif. Choisissez aujourd’hui ou une date ultérieure dans les 100 prochaines années. L’accès expire au début du lendemain dans le fuseau du laboratoire. Laissez vide pour une durée illimitée. Pour changer la date, retirez le destinataire et ajoutez-le à nouveau."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 500 caractères maximum. Omettez les données identifiantes, les traitements attribués et les résultats. L’historique conserve le motif, votre compte et l’heure."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Saisissez votre mot de passe et le code d’authentification ou de récupération si nécessaire. L’enregistrement consigne la modification et ramène aux résultats pour les centres. Annuler conserve les paramètres existants."
+      ],
+      "items": [
+        {
+          "label": "Décision non enregistrée",
+          "description": "Corrigez les erreurs des champs. Si l’étude, les paramètres ou le choix ont changé, sélectionnez Vérifier les paramètres actuels puis ouvrez de nouveau l’action. Les saisies non enregistrées peuvent rester visibles pour consultation."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{% extends "layouts/portal.html" %}
+{% load i18n ui %}
+{% block content %}
+{% panel title=_("Results") heading_id="portal-results-heading" table=True hidden_title=True %}
+  {% grid_toolbar label=_("Filter results") grid="portalresearch.results" %}
+  {% list_results items=page_obj noun=_("results") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No results to show") empty_body=_("Only results the laboratory shares with your sites appear here. Contact the laboratory if a result is missing.") %}
+    {% chosen_query_string as list_query %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" data-vr-grid="portalresearch.results" data-vr-grid-version="1" aria-labelledby="portal-results-heading">
+        <thead><tr>
+          {% sort_header label=_("Test") asc="test" desc="-test" col="test" locked=True %}
+          {% sort_header label=_("Participant") asc="participant" desc="-participant" col="participant" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Visit") asc="visit" desc="-visit" col="visit" %}
+          <th scope="col" data-vr-col="value">{% translate "Value" %}</th>
+          <th scope="col" data-vr-col="range">{% translate "Reference range" %}</th>
+          {% sort_header label=_("Released") asc="released" desc="-released" col="released" first="desc" %}
+        </tr></thead>
+        <tbody>
+        {% for row in page_obj %}
+          {% with visit=row.specimen.visit participant=row.specimen.visit.participant %}
+          <tr>
+            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'portal-result' row.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ row.requirement.test_code }}<span class="visually-hidden">{% blocktranslate with code=participant.code label=visit.label %} for {{ code }} at {{ label }}{% endblocktranslate %}</span></a></th>
+            <td><span class="vr-id vr-id-wrap">{{ participant.code }}</span></td>
+            <td class="vr-wrap"><div><span class="vr-id vr-id-wrap">{{ participant.study.code }}</span><span class="vr-sub vr-break-anywhere">{{ participant.site.name }}</span></div></td>
+            <td class="vr-wrap"><a href="{% url 'portal-visit' visit.pk %}">{{ visit.label }}</a></td>
+            {% include "portalresearch/_result_cells.html" with row=row only %}
+          </tr>
+          {% endwith %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

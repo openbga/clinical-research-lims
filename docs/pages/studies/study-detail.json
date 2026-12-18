@@ -73,6 +73,10 @@
           "description": "Set and review limits for published numeric tests. Assigned study managers and supervisors, and administrators, can review ranges. They can record or correct ranges only while the study is open."
         },
         {
+          "label": "Site results",
+          "description": "Assigned study managers and supervisors, and administrators, choose visible tests and recipients at each site. They can review the decision history and restrict access even after study lock."
+        },
+        {
           "label": "Study closeout",
           "description": "Assigned study managers and laboratory supervisors can review outstanding work, record a lock and read the decision history. An assigned supervisor can reopen a locked study for an approved correction. Administrators can do both."
         },
@@ -191,6 +195,8 @@
     "e2e/test_studies_journey.py",
     "studies/tests/test_protocol_grouping_views.py",
     "studies/ranges.py",
-    "studies/tests/test_storage_conditions.py"
+    "studies/tests/test_storage_conditions.py",
+    "studies/site_results.py",
+    "studies/site_result_views.py"
   ]
 }

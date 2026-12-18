@@ -1,0 +1,80 @@
+{
+  "title": "Résultats",
+  "purpose": "Trouvez les résultats que le laboratoire partage avec vos centres.",
+  "summary": "Cherchez les résultats par participant, visite ou date de libération. Seuls les destinataires désignés pour un centre de l’étude peuvent ouvrir cette page.",
+  "tasks": [
+    {
+      "title": "Trouver les résultats d’un participant",
+      "steps": [
+        "Choisissez un [[Code du participant]] et, si nécessaire, une [[Visite]]. Sélectionnez [[Appliquer]].",
+        "Sélectionnez le code d’analyse pour ouvrir le résultat."
+      ]
+    },
+    {
+      "title": "Vérifier une période de libération",
+      "steps": [
+        "Ouvrez [[Plus de filtres]], indiquez [[Libéré à partir du]] ou [[Libéré jusqu’au]] et sélectionnez [[Appliquer]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seule la dernière révision libérée apparaît. Une saisie en attente, bloquée ou renvoyée ne révèle aucune nouvelle valeur.",
+    "[[Aucun résultat communiqué]] signifie que le laboratoire a clos la demande sans résultat. Le motif reste confidentiel.",
+    "Si un résultat disparaît, demandez au laboratoire de vérifier vos droits et si l’étude partage toujours cette analyse."
+  ],
+  "sections": [
+    {
+      "title": "Filtrer et trier",
+      "items": [
+        {
+          "label": "Rechercher",
+          "description": "Saisissez une partie du code d’étude, du nom de centre ou du code d’analyse sans tenir compte des majuscules. La recherche figure dans l’adresse. Choisissez le participant dans la liste séparée."
+        },
+        {
+          "label": "Code du participant, Visite",
+          "description": "Au départ, tous les participants et visites. Choisissez le code par étude et centre ou la visite par nom, moment, étude et version du protocole. Seuls les choix avec des lignes visibles apparaissent."
+        },
+        {
+          "label": "Plus de filtres, Libéré à partir du, Libéré jusqu’au",
+          "description": "Une date ou les deux, bornes comprises, à l’heure du laboratoire. Un filtre de date exclut les demandes closes sans libération. Un choix incorrect ou des dates inversées masquent les lignes jusqu’à correction."
+        },
+        {
+          "label": "Appliquer, Tout effacer",
+          "description": "Combine les filtres et revient en première page. Retirez une pastille ou effacez tous les filtres. Si la liste reste vide, vérifiez votre accès avec le laboratoire."
+        },
+        {
+          "label": "Filtrer et trier, Colonnes, Lignes par page",
+          "description": "Tri initial par participant. Sélectionnez à nouveau un en-tête pour inverser le tri. Sur téléphone, ouvrez Filtrer et trier. Affichez, masquez ou déplacez les colonnes sauf Analyse. Le compte mémorise la présentation, le tri et la taille de page (25, 50 ou 100). Les filtres persistent entre les pages."
+        }
+      ]
+    },
+    {
+      "title": "Lire un résultat",
+      "paragraphs": [
+        "Vous devez avoir accès au centre et être destinataire pour ce centre et cette étude. L’organisme, le centre et son rattachement à l’étude doivent être actifs. Seules les analyses partagées apparaissent. Les analyses protégées restent masquées. Le laboratoire enregistre les accès."
+      ],
+      "items": [
+        {
+          "label": "Analyse",
+          "description": "Sélectionnez le code d’analyse pour ouvrir le résultat."
+        },
+        {
+          "label": "Participant, Étude, Centre, Visite",
+          "description": "Vérifiez les codes du participant et de l’étude et le nom du centre. Sélectionnez le nom de la visite et son moment pour vérifier le calendrier et les contenants."
+        },
+        {
+          "label": "Valeur, Aucun résultat communiqué",
+          "description": "Mesure avec unité, texte ou code tels qu’enregistrés. Une demande close ne présente ni valeur ni motif."
+        },
+        {
+          "label": "Intervalle de référence",
+          "description": "Pour un nombre, les limites, la version et la comparaison enregistrées à la saisie, le cas échéant. Sans intervalle, aucune limite ne s’appliquait. Le portail ne donne pas d’interprétation clinique."
+        },
+        {
+          "label": "Libéré, Révision, Signature",
+          "description": "Heure de libération dans le fuseau du laboratoire et numéro de révision. Pour un résultat signé, le nom de la personne ayant approuvé, la date et la signification de la signature apparaissent. Si la signature est obligatoire, les valeurs non signées restent masquées. Si la vérification échoue, contactez le laboratoire."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Ergebnisse",
+  "purpose": "Finden Sie Ergebnisse, die das Labor Ihren Prüfzentren zeigt.",
+  "summary": "Suchen Sie nach Person, Visite oder Freigabedatum. Nur für ein Prüfzentrum benannte Empfänger können diese Seite öffnen.",
+  "tasks": [
+    {
+      "title": "Ergebnisse einer Person finden",
+      "steps": [
+        "Wählen Sie einen [[Teilnehmendencode]] und bei Bedarf eine [[Visite]]. Wählen Sie [[Anwenden]].",
+        "Wählen Sie den Testcode, um das Ergebnis zu öffnen."
+      ]
+    },
+    {
+      "title": "Freigabezeitraum prüfen",
+      "steps": [
+        "Öffnen Sie [[Weitere Filter]], setzen Sie [[Freigegeben ab]] oder [[Freigegeben bis]] und wählen Sie [[Anwenden]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sie sehen nur die letzte freigegebene Revision. Eine ausstehende, gesperrte oder zurückgegebene Eingabe zeigt keinen neuen Wert.",
+    "[[Kein Ergebnis berichtet]] bedeutet, dass das Labor den Auftrag ohne Ergebnis geschlossen hat. Der Grund bleibt intern.",
+    "Wenn ein Ergebnis fehlt, lassen Sie das Labor Ihren Zugriff und die Freigabe des Tests für Prüfzentren prüfen."
+  ],
+  "sections": [
+    {
+      "title": "Filtern und sortieren",
+      "items": [
+        {
+          "label": "Suchen",
+          "description": "Sucht nach Teilen des Studiencodes, Zentrumsnamens oder Testcodes unabhängig von der Großschreibung. Der Suchtext steht in der Adresse. Nutzen Sie für Personen die eigene Auswahl."
+        },
+        {
+          "label": "Teilnehmendencode, Visite",
+          "description": "Anfangs alle Personen und Visiten. Wählen Sie einen Code nach Studie und Prüfzentrum oder eine Visite nach Name, Zeitpunkt, Studie und Protokollversion. Nur Optionen mit sichtbaren Einträgen erscheinen."
+        },
+        {
+          "label": "Weitere Filter, Freigegeben ab, Freigegeben bis",
+          "description": "Ein oder beide Daten einschließlich in Laborzeit. Datumsfilter schließen Aufträge ohne Freigabe aus. Bei ungültiger Auswahl oder vertauschten Daten bleiben die Zeilen bis zur Korrektur verborgen."
+        },
+        {
+          "label": "Anwenden, Alle zurücksetzen",
+          "description": "Kombiniert die Filter und kehrt zur ersten Seite zurück. Entfernen Sie einzelne Filter über ihre Markierung oder alle auf einmal. Bei leerer Liste lassen Sie den Zugriff vom Labor prüfen."
+        },
+        {
+          "label": "Filtern und sortieren, Spalten, Zeilen pro Seite",
+          "description": "Zunächst nach Person sortiert. Erneute Auswahl einer sortierbaren Überschrift kehrt die Reihenfolge um. Am Telefon Filtern und sortieren öffnen. Spalten außer Test lassen sich verschieben, ein- und ausblenden. Das Konto merkt sich Anordnung, Sortierung und Seitengröße (25, 50 oder 100). Filter bleiben beim Blättern erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Ein Ergebnis lesen",
+      "paragraphs": [
+        "Sie benötigen eine gültige Zugriffsberechtigung für das Prüfzentrum und müssen für dieses Zentrum und diese Studie als Empfänger benannt sein. Organisation, Prüfzentrum und Studienzuordnung müssen aktiv sein. Nur freigegebene Tests erscheinen, geschützte Tests bleiben verborgen. Das Labor protokolliert den Zugriff."
+      ],
+      "items": [
+        {
+          "label": "Test",
+          "description": "Wählen Sie den Testcode, um das Ergebnis zu öffnen."
+        },
+        {
+          "label": "Teilnehmende Person, Studie, Prüfzentrum, Visite",
+          "description": "Prüfen Sie Teilnehmenden- und Studiencode sowie das Prüfzentrum. Über Visitennamen und Zeitpunkt gelangen Sie zum Zeitplan und zu den Behältern."
+        },
+        {
+          "label": "Wert, Kein Ergebnis berichtet",
+          "description": "Messwert und Einheit, Text oder Code wie erfasst. Bei einem geschlossenen Auftrag bleiben Wert und Grund leer."
+        },
+        {
+          "label": "Referenzbereich",
+          "description": "Bei Zahlen gegebenenfalls die bei der Eingabe erfassten Grenzen, Version und Einstufung. Ohne Bereich galten keine Grenzen. Das Portal bietet keine klinische Bewertung."
+        },
+        {
+          "label": "Freigegeben, Revision, Signatur",
+          "description": "Freigabezeit in der Zeitzone des Labors und Revisionsnummer. Bei signierten Freigaben sehen Sie zusätzlich Name, Zeitpunkt und Bedeutung der Signatur. Bei Signaturpflicht bleiben unsignierte Werte verborgen. Kann die Signatur nicht geprüft werden, wenden Sie sich an das Labor."
+        }
+      ]
+    }
+  ]
+}

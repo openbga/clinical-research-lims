@@ -1,0 +1,75 @@
+{
+  "id": "portalresearch-result",
+  "routes": [
+    "portal-result"
+  ],
+  "title": "Result details",
+  "purpose": "Check one test and its release details.",
+  "summary": "Read the result for this participant and visit. You must be a named recipient for the study at this site.",
+  "tasks": [
+    {
+      "title": "Check a release",
+      "steps": [
+        "Check the participant, study and site before reading the [[Value]].",
+        "Check [[Released]] for the release time and compare the revision number with your records."
+      ]
+    },
+    {
+      "title": "Match a container",
+      "steps": [
+        "Select [[Visit]] to compare the [[Barcode or line]] with the containers on file."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only the latest released revision appears. A pending entry, hold or return never reveals a new value.",
+    "[[No result reported]] means the laboratory closed the request without a result. The reason stays private.",
+    "If a result disappears, ask the laboratory to check your access and whether the study still shares the test."
+  ],
+  "sections": [
+    {
+      "title": "Read a result",
+      "paragraphs": [
+        "You need a current site grant and a named recipient assignment for that site and study. The organization, site and study link must be active. Only tests the study shares with sites appear. Protected tests are excluded. The laboratory records access."
+      ],
+      "items": [
+        {
+          "label": "Test, Barcode or line",
+          "description": "The heading is the test code. The container identifier links it to the dispatch."
+        },
+        {
+          "label": "Participant, Study, Site, Visit",
+          "description": "Check the participant and study codes and site name. Select the visit name and time point to check the schedule and containers."
+        },
+        {
+          "label": "Value, No result reported",
+          "description": "The reported measurement and unit, text or code exactly as recorded. A closed request shows no value or reason."
+        },
+        {
+          "label": "Reference range",
+          "description": "When recorded for a number, the limits, version and comparison at entry. No range means no limits applied. The portal offers no clinical interpretation."
+        },
+        {
+          "label": "Released, Revision, Signature",
+          "description": "Release time in the laboratory time zone and revision number. A signed release also shows who approved it, the signing time and the meaning. When signing is required, unsigned values are hidden. If the signature cannot be verified, contact the laboratory."
+        },
+        {
+          "label": "Results",
+          "description": "Return to the list with any filters from the result link."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "results/site_results.py",
+    "studies/site_results.py",
+    "results/models.py",
+    "results/templatetags/result_ui.py",
+    "portalresearch/templates/portalresearch/_signature.html",
+    "portalresearch/tests/test_results.py",
+    "core/access.py",
+    "portalresearch/templates/portalresearch/result.html"
+  ]
+}

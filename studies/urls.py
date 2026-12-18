@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import actions, closeout_views, masking_views, views
+from . import actions, closeout_views, masking_views, site_result_views, views
 
 urlpatterns = [
     path("", views.study_list, name="study-list"),
@@ -10,6 +10,31 @@ urlpatterns = [
     path("<int:pk>/ranges/record/<int:target>/", actions.range_action, name="study-range-record"),
     path("<int:pk>/ranges/correct/<int:target>/", actions.range_action, name="study-range-correct"),
     path("<int:pk>/closeout/", closeout_views.study_closeout, name="study-closeout"),
+    path("<int:pk>/site-results/", site_result_views.overview, name="study-site-results"),
+    path(
+        "<int:pk>/site-results/show/<int:target>/",
+        site_result_views.change,
+        {"intent": "show"},
+        name="study-site-results-show",
+    ),
+    path(
+        "<int:pk>/site-results/hide/<int:target>/",
+        site_result_views.change,
+        {"intent": "hide"},
+        name="study-site-results-hide",
+    ),
+    path(
+        "<int:pk>/site-results/add/<int:link>/<int:target>/",
+        site_result_views.change,
+        {"intent": "add"},
+        name="study-site-results-add",
+    ),
+    path(
+        "<int:pk>/site-results/remove/<int:link>/<int:target>/",
+        site_result_views.change,
+        {"intent": "remove"},
+        name="study-site-results-remove",
+    ),
     path("<int:pk>/masking/", masking_views.overview, name="study-masking"),
     path(
         "<int:pk>/masking/protect/<int:target>/",

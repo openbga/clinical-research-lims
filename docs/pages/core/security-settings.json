@@ -123,7 +123,7 @@
       "items": [
         {
           "label": "Require a signature for each result release",
-          "description": "When signatures are required, reviewers must enter their password again to release each result, including corrections. This applies to every study. The setting starts off in a new laboratory and on in the demo. Earlier releases keep their original status. Turning signatures off preserves every existing signature."
+          "description": "When signatures are required, reviewers must enter their password again to release each result, including corrections. This applies to every study. The setting starts off in a new laboratory and on in the demo. Earlier releases keep their original status. Turning signatures off preserves every existing signature. While signatures are required, the site portal hides all unsigned releases, including earlier ones. Turning the rule off can make them visible again."
         },
         {
           "label": "Edit",
@@ -186,7 +186,7 @@
     }
   ],
   "sources": [
-    "core/security_settings_views.py",
+    "results/site_results.py", "core/security_settings_views.py",
     "core/security_settings.py",
     "core/session_limits.py",
     "core/second_factor.py",

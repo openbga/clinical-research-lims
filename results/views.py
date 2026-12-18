@@ -48,6 +48,7 @@ from .services import (
     review_result,
     submit_result,
 )
+from .site_results import site_publication
 
 COLUMNS = {
     "specimen": "specimen__barcode",
@@ -221,6 +222,7 @@ def result_detail(request, pk, *, legacy=False):
                     secondary = action == "close" and "entry" in context["actions"]
                     context["secondary" if secondary else "primary"] = {"url": url, "label": label}
         signatures.attach_signatures(row, context["revisions"])
+        context["site_publication"] = site_publication(row, context["revisions"])
         context["history"] = _history(row, context["revisions"])
         if row.result_state == State.CLOSED:
             context["closure"] = context["history"][-1]

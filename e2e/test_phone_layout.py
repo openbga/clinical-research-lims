@@ -59,7 +59,7 @@ STAFF = [
 # The client portal's pages: the portal account's home, and the home of an account narrowed to
 # the sites of its organization.
 PORTAL = {
-    "demo_client": ["/portal/", "/portal/research/"],
+    "demo_client": ["/portal/", "/portal/research/", "/portal/research/results/"],
     "demo_client_site": ["/portal/", "/portal/research/"],
 }
 
@@ -160,6 +160,7 @@ LISTS = [
     "/results/",
     "/results/instruments/",
     "/transfers/",
+    "/portal/research/results/",
 ]
 THUMBBAR = 64  # the phone bottom bar, --vr-thumbbar-height
 SHEET = "Filter and sort"
@@ -227,7 +228,7 @@ def test_list_rows_come_first_behind_one_filter_and_sort_button(page: Page, demo
     study = Study.objects.get(code="AURORA-01")
     for path in LISTS:
         url = path.format(study=study.pk)
-        account = "demo_admin"
+        account = "demo_client" if path.startswith("/portal/") else "demo_admin"
         if account != signed_in:
             page.context.clear_cookies()
             sign_in(page, account, demo.password)

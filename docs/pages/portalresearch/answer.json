@@ -45,7 +45,7 @@
         },
         {
           "label": "Container",
-          "description": "The barcode or omitted line number, specimen type and all scheduled test codes when the container matches a requirement. The question concerns one physical container. Its scheduled codes identify the line. Results and request decisions are available only to authorized laboratory staff."
+          "description": "The barcode or omitted line number, specimen type and all scheduled test codes when the container matches a requirement. The question concerns one physical container. Its scheduled codes identify the line. Only named recipients with current site access can open Results for tests shared by the study. Staff notes stay private."
         },
         {
           "label": "Query",
@@ -112,6 +112,9 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "specimens/templatetags/specimen_ui.py",
-    "specimens/tests/test_arrivals.py"
+    "specimens/tests/test_arrivals.py",
+    "results/site_results.py",
+    "studies/site_results.py",
+    "templates/layouts/portal.html"
   ]
 }

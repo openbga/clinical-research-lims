@@ -4,9 +4,12 @@ The study and specimen selectors supply the same site boundary for list, record,
 manifest. The specimen services recheck the actor, grant, assignment and state on writes.
 """
 
+from functools import partial
+
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -18,6 +21,7 @@ from core import access
 from core.concurrency import one_reading, reading_account
 from core.lists import list_response, return_list_params
 from core.models import AccessKind
+from results.site_results import has_site_results, hydrate_results, site_results
 from specimens.forms import AnswerForm, DispatchForm
 from specimens.selectors import current_arrival, portal_discrepancies, portal_specimens
 from specimens.services import answer_query, dispatch
@@ -25,7 +29,7 @@ from studies.locked_forms import locked_form
 from studies.locking import StudyLocked, is_locked
 from studies.models import Visit
 
-from .forms import VisitFilter
+from .forms import ResultFilter, VisitFilter
 from .selectors import visits_for
 
 COLUMNS = {
@@ -96,6 +100,9 @@ def visit_detail(request, pk):
             "page_title": visit.label,
             "list_url": reverse("research-portal", query=return_list_params(request, VisitFilter)),
         }
+        if has_site_results(user):
+            rows = site_results(user).filter(specimen__visit=visit).order_by("requirement_id")
+            context["site_results"] = hydrate_results(rows)
         if hasattr(visit, "shipment"):
             context["questions"] = (
                 portal_discrepancies(user)
@@ -232,3 +239,74 @@ def answer(request, pk):
         "portalresearch/action.html",
         {**context, "page_title": _("Answer query"), "form": form, "query": query},
     )
+
+
+@transaction.non_atomic_requests
+@client_required
+@require_safe
+def result_list(request):
+    with one_reading():
+        user = reading_account(request)
+        if not has_site_results(user):
+            raise Http404
+        rows = site_results(user)
+        response = list_response(
+            request,
+            queryset=rows,
+            columns={
+                "test": "requirement__test_code",
+                "study": "specimen__visit__participant__study__code",
+                "participant": "specimen__visit__participant__code",
+                "visit": "specimen__visit__plan__name",
+                "released": "released_at",
+            },
+            default_sort="participant",
+            form_class=partial(ResultFilter, rows=rows),
+            search_fields=(
+                "requirement__test_code",
+                "specimen__visit__participant__study__code",
+                "specimen__visit__participant__site__name",
+            ),
+            filter_fields={
+                "participant": "specimen__visit__participant_id",
+                "visit": "specimen__visit__plan_id",
+            },
+            date_fields=(("released", "released_at"),),
+            template="portalresearch/result_list.html",
+            title=_("Results"),
+            placeholder=_("Study code, site or test code"),
+            inline=("participant", "visit"),
+            more=("released_from", "released_to"),
+            prepare_page=hydrate_results,
+        )
+        if response.status_code == 200:
+            # The current site grant identifies the list, even when no results matched.
+            access.note(request, AccessKind.RECORD, target=user.portal_access)
+        return response
+
+
+@transaction.non_atomic_requests
+@client_required
+@require_safe
+def result_detail(request, pk):
+    with one_reading():
+        user = reading_account(request)
+        row = get_object_or_404(site_results(user), pk=pk)
+        if not hydrate_results([row]):
+            raise Http404
+        access.note(request, AccessKind.RECORD, target=row)
+        if row.release:
+            access.note(request, AccessKind.RECORD, target=row.release)
+        return render(
+            request,
+            "portalresearch/result.html",
+            {
+                "page_title": row.requirement.test_code,
+                "row": row,
+                "visit": row.specimen.visit,
+                "participant": row.specimen.visit.participant,
+                "list_url": reverse(
+                    "portal-results", query=return_list_params(request, ResultFilter)
+                ),
+            },
+        )

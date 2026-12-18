@@ -95,7 +95,10 @@ checks acceptance of each current release. See [Study closeout](workflows.md#clo
 
 The dashboard uses the same study-scoped queries as the worklists. Counts are computed
 in one database reading and follow the unit of the destination list. The site portal
-checks the current client grant and the study's active site link. Keep identifying keys
+checks the current client grant and the study's active site link. Site results also require
+a current recipient decision for that account and study site and a visible, unprotected
+test code. The portal uses the latest release while corrections await review. Sponsor
+preparation pauses during that interval. Keep identifying keys
 and treatment assignments out of all tables, including free text. See
 [Safeguards](safeguards.md) and the [study workflow](workflows.md).
 
