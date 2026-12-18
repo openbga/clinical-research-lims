@@ -142,11 +142,27 @@ def test_authorized_links_decisions_and_manager_only_history(console, client):
         ("protocol-detail", t.visit.plan.protocol),
         ("study-closeout", t.study),
     ]:
-        content = client.get(reverse(name, args=[record.pk])).content.decode()
+        response = client.get(reverse(name, args=[record.pk]))
+        content = response.content.decode()
         assert t.path not in content and "Private" not in content
         if name == "study-detail":
-            assert "Test protected" in content and "Result access revoked" in content
-            assert "MX1" not in content and "Result access granted" in content
+            # The published schedule shows all test codes. History cannot identify which
+            # one is protected, even if the reader can see the schedule.
+            schedule = render_to_string(
+                "studies/schedule.html",
+                {
+                    "protocol": response.context["schedule"],
+                    "plans": response.context["plans"],
+                    "selected": response.context["selected"],
+                    "can_edit": response.context["can_edit_schedule"],
+                    "amendment": response.context["draft"],
+                    "overview": True,
+                },
+            ).strip()
+            assert "MX1" in schedule and "MX2" in schedule and schedule in content
+            remaining = content.replace(schedule, "", 1)
+            assert "Test protected" in remaining and "Result access revoked" in remaining
+            assert "MX1" not in remaining and "Result access granted" in remaining
 
 
 def test_revoking_before_protection_keeps_ordinary_file_access(closeout_received, client):
