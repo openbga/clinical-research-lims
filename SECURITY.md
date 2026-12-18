@@ -31,6 +31,7 @@ default rules and path exclusions, plus exact synthetic test values in [`.gitlea
 [Release checks](CONTRIBUTING.md#github-checks) run on ready pull requests into `main`
 and on manual candidates. They cover the locked Python environment, formatting, Django
 configuration and migrations, changelog, application tests, browser journeys and a container trial.
+A push to `develop` runs only that container trial, as the `deploy check`, with the demonstration reset.
 Review dependency updates and evaluate the exact image and environment before deployment.
 The project does not attest to a laboratory's configuration or validation.
 

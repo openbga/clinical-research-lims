@@ -1,5 +1,9 @@
 name: Release checks
+# A push to develop runs only the deploy check: the public demonstration deploys that commit
+# once its checks pass. Pull requests into main and manual runs check a release candidate.
 on:
+  push:
+    branches: [develop]
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
@@ -21,8 +25,8 @@ concurrency:
 jobs:
   candidate:
     if: >-
-      github.event_name != 'pull_request' ||
-      (!github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base))
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     services:
@@ -120,17 +124,30 @@ jobs:
       - run: uv run --group e2e python manage.py collectstatic --noinput
       - run: uv run --group e2e pytest -c e2e/pytest.ini e2e
 
+  # Also the deploy check for a push to develop, which runs no other job: it builds the image
+  # Render builds, migrates a fresh database, runs the demonstration reset job's command and
+  # checks the started application.
   container-smoke:
+    name: deploy check
     needs: candidate
+    if: always() && (needs.candidate.result == 'success' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Migrate a disposable trial and verify readiness
+      - name: Build the image, migrate a disposable trial and start it
+        run: docker compose --profile app up --build --wait web
+      - name: Check that the models have no missing migrations
+        run: docker compose exec -T web python manage.py makemigrations --check --dry-run
+      - name: Run the demonstration reset job's command
         run: |
-          docker compose --profile app up --build --wait web
+          DEMO_PASSWORD="$(openssl rand -hex 16)" DEMO_ADMIN_PASSWORD="$(openssl rand -hex 16)" \
+            docker compose exec -T -e ALLOW_DEMO_RESET=true -e DEMO_PASSWORD -e DEMO_ADMIN_PASSWORD \
+            web python manage.py reset_demo --noinput --announce-accounts
+      - name: Verify health and readiness
+        run: |
           curl --fail --silent --show-error http://127.0.0.1:8000/health/
           curl --fail --silent --show-error http://127.0.0.1:8000/ready/
           curl --fail --silent --show-error http://127.0.0.1:8000/accounts/login/ --output /dev/null

@@ -566,5 +566,6 @@ Run server tests with PostgreSQL, collect static files before testing templates,
 and portal journeys at desktop and phone widths. Use a separate database for restore checks. The
 contributor guide lists the test commands. [Contributing](../CONTRIBUTING.md)
 
-Release PRs into `main` run the [release checks](../CONTRIBUTING.md#github-checks).
+Release PRs into `main` run the [release checks](../CONTRIBUTING.md#github-checks). A push to
+`develop` runs only their `deploy check`, which gates the public demonstration's deployment.
 The Pages workflow publishes the website, its shared assets and the roadmap from `main`.

@@ -129,16 +129,19 @@ On Linux, add `--with-deps` to the browser installation command.
 
 ### GitHub checks
 
-On `develop`, GitHub runs security checks only. Review the diff, local results and
+Pull requests into `develop` run security checks only. Review the diff, local results and
 [security checks](SECURITY.md#what-is-checked) for the current revision before merging.
+A push to `develop` also runs the `deploy check` from the [release checks](.github/workflows/checks.yml):
+it builds the container image, migrates a fresh database, checks for missing migrations, runs
+the demonstration reset and checks `/health/` and `/ready/` (about three minutes).
 The project's public demonstration follows `develop` on both Render services (web and reset
-job) and deploys each commit once its GitHub checks pass, on `develop` the secret scan. This is
+job) and deploys each commit once its GitHub checks pass: on `develop`, the secret scan and the
+deploy check. A failed check keeps the demonstration on its last good commit. This is
 set on the Render services; the checked-in Blueprints stay on `main` for laboratories. Keep
 both services on the same branch and trigger ([Public demonstration](docs/operations.md#public-demonstration)).
 
 Open a release PR from `develop` to `main`. Once the PR is ready, GitHub checks the
-merge result, including the PostgreSQL suite, browser journeys and a container smoke
-test. Confirm `full-result` succeeded for the current candidate before release. If a
+merge result, including the PostgreSQL suite, browser journeys and the deploy check. Confirm `full-result` succeeded for the current candidate before release. If a
 separate release check is needed, run [the workflow](.github/workflows/checks.yml)
 manually and enter the full reviewed commit SHA. It fails if the ref has moved.
 
