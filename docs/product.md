@@ -81,8 +81,14 @@ reopened the study and why. See the [closeout workflow](workflows.md#close-a-stu
   values and result explanations inside the application. Trial blinding and unblinding
   remain the responsibility of the study team outside the application.
 - Study operations such as consent, randomization, enrollment decisions and adverse event
-  reporting stay in the study's other systems. There is no collection kit inventory,
-  assembly or distribution.
+  reporting stay in the study's other systems.
+- Collection kits are not built. On 2026-12-18 the maintainers brought kit materials and
+  lots, kit contents, assembly, shipment to sites, site stock and tracing a container to its
+  kit into scope. The [roadmap](roadmap.md#collection-materials-and-lots) plans them.
+- Investigator sites do not see results yet. On 2026-12-18 the maintainers decided that
+  named site accounts may see released results for the tests a study shows to sites. The
+  [roadmap](roadmap.md#released-results-in-the-site-portal) plans this. It is not built.
+  Protected tests stay out of the portal.
 - The application records laboratory decisions. It does not determine specimen suitability,
   calculate clinical interpretations, recommend treatment or issue diagnostic reports.
 - A sponsor CSV can be mapped to a study agreement. Agree on the meaning of local result

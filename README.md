@@ -27,8 +27,9 @@ a sponsor file?
 | Close a study | Outstanding work across visits, discrepancies, results and sponsor transfers. Attributed decisions preserve the reason for locking and the approval reference for reopening. |
 
 Use participant codes only. Keep names, re-identification keys and treatment allocations outside
-this system. The [scope](docs/product.md) explains the limits, including kit management and
-direct electronic data capture (EDC) connections. Evaluate the
+this system. The [scope](docs/product.md) explains the limits, including direct electronic data
+capture (EDC) connections. Collection kits and released results for investigator sites are
+planned on the [roadmap](docs/roadmap.md) and not built yet. Evaluate the
 [safeguards](docs/safeguards.md) and validate the intended use before relying on it for a study.
 
 ## Interface languages

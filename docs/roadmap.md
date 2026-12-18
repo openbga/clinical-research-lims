@@ -21,7 +21,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Next
 
-Take the items in order: Next first, then Later. Results with reference ranges, the condition of what arrived and where it is stored come first because a laboratory evaluating the product looks for them on its first visit. Repeat analysis and signed release follow because sponsors and inspectors ask how a reported value was chosen and who approved it. Study metrics and the access review give the study manager and the administrator the oversight a sponsor expects of a service provider. Later items build on these.
+Take the items in order: Next first, then Later. Results with reference ranges, the condition of what arrived and where it is stored come first because a laboratory evaluating the product looks for them on its first visit. Repeat analysis and signed release follow because sponsors and inspectors ask how a reported value was chosen and who approved it. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Released results in the site portal, and how sites learn of corrections, come straight after signed release: investigators are expected to review central laboratory values promptly, and by then the portal can show the range, indicator and signature with each value. Study metrics and the access review give the study manager and the administrator the oversight a sponsor expects of a service provider. Kits follow, in the order their records depend on each other: collection materials and lots, then kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
 
 Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only records once a study is locked. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
 
@@ -35,7 +35,7 @@ Analysts and reviewers need to see whether a numeric result is inside the range 
 - **Sponsor file:** three new transfer fields: range lower limit, range upper limit and range indicator. Make them optional in a specification, so earlier versions stay valid and continue to produce the same columns. A data manager or supervisor (`data_manager`, `supervisor`) adds them in a new specification version.
 - **Basis:** [EMA reflection paper on laboratories analysing clinical trial samples (EMA/INS/GCP/532137/2010), §6.7](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=9) expects normal ranges for safety tests to be set before analysis. [CDISC SDTMIG v3.3, LB](https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html) carries the range in original units and a reference range indicator for each result.
 - **Depends on:** nothing unbuilt.
-- **Leaves out:** ranges by sex or age band, because the application keeps no participant demographics ([Exploring](#exploring)); alert limits, which are a later item; unit conversion and standard units; and any display of results to sites.
+- **Leaves out:** ranges by sex or age band, because the application keeps no participant demographics ([Exploring](#exploring)); alert limits, which are a later item; and unit conversion and standard units. Sites see the range and indicator with each released result once [released results in the site portal](#released-results-in-the-site-portal) is built.
 - **Done means:** in the demo, the seeded study has a range for one numeric test and seeded results below, inside and above it. Each shows its indicator on the result list and detail. A replacement range flags an affected release. A new specification version with the three fields produces a file with them, while a file prepared from the earlier version keeps its columns. An account without a masking grant sees no indicator for a protected test.
 - **Size:** medium.
 
@@ -85,13 +85,41 @@ Analysts sometimes measure a specimen again. The laboratory must keep every meas
 When a reviewer releases a result, the release becomes an electronic signature that shows who signed, when and what it means, and stays linked to the exact revision.
 
 - **Records:** with the laboratory setting on, a reviewer (`reviewer`, `supervisor`) types their password again to release. Each release writes a sign-off through the existing `core.signoffs` module with the meaning Approved. It records the signed facts (study, participant code, visit, test, value, unit, revision and decision), the signer's name, username and roles, and the time.
-- **Pages:** the result detail and request history show the signature: printed name, date and time with time zone, meaning, and whether the signed facts still match the record. When a page releases several results together, one password entry signs each result separately.
+- **Pages:** the result detail and request history show the signature: printed name, date and time with time zone, meaning, and whether the signed facts still match the record. When a page releases several results together, one password entry signs each result separately. When [released results in the site portal](#released-results-in-the-site-portal) is built, the portal shows the same name, time and meaning with each signed result.
 - **Rules:** a wrong password signs nothing and the failed attempt is recorded. A sign-off is never changed or removed. A correction is released and signed again. The administrator turns the setting on or off with a reason, and the change is recorded. It is off in a new deployment and on in the demo. The safeguards page continues to say that the application does not claim a validated electronic signature.
 - **Basis:** [21 CFR 11.50, 11.70 and 11.200(a)](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11) (the signature shows the name, time and meaning, is linked to its record and needs the password again in a new session); [EMA guideline on computerised systems and electronic data in clinical trials (EMA/INS/GCP/112288/2023), §4.8](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-and-electronic-data-clinical-trials_en.pdf#page=15) (authentication, an unbreakable link to the record and a timestamp); [FDA, Electronic Systems, Electronic Records, and Electronic Signatures in Clinical Investigations: Questions and Answers (October 2024)](https://www.fda.gov/media/166215/download).
 - **Depends on:** nothing unbuilt.
 - **Leaves out:** signatures on study locks and sponsor handoffs (a later item), certificate-based signatures for open systems, and the letter a laboratory sends a regulator about its signatures.
 - **Done means:** in the demo, the reviewer releases a seeded result by typing the password and the detail page shows the signature. A wrong password releases nothing. A corrected and re-released result shows two signatures, each tied to its own revision.
 - **Size:** medium.
+
+### Released results in the site portal
+
+Investigators need prompt access to the central laboratory's values for their own participants, and a protocol can withhold tests that could unblind them. The laboratory decides, test by test, what each study shows to sites, and only named site accounts see it.
+
+- **Records:** a study manager or supervisor (`study_manager`, `supervisor`) turns on **Show to sites** for a published local test code in a study, with a reason. Every test starts off. The same roles name the portal accounts at each study site that may see results for the study (result recipients), with a reason and an optional last day. Each change is an audit event.
+- **Rules:** a site sees the current released revision of a visible test, and nothing else. It never sees an entered, held, returned or unreleased revision. When signing is on, a revision appears only once signed. Results are shown only for participants at the account's granted sites, and only while the account is a named recipient with a current grant and an active study site link. A protected test cannot be shown to sites. Protecting a test that is shown turns display off and records why. Turning a test off hides it at once. A closed request shows "No result reported" without the laboratory's reason. The portal shows values as recorded and makes no clinical judgement.
+- **Portal:** a **Results** page lists released results for the account's visits, with filters for participant code, visit and release date. The visit page shows the results beside its containers. Each result shows its value, unit, release time and revision number. It also shows the reference range and indicator once ranges are built, the signer's name, time and meaning when the release was signed, and an alert mark once alert values are built. Opening the Results page, a visit with results or a result is an access record in the client capacity.
+- **Staff pages:** the study page lists visible tests and recipients with their history, and the result detail says whether sites can see the result.
+- **Basis:** [ICH E6(R3), §2.12.3](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=23) (investigators get timely access to central laboratory data, and the protocol can limit access to protect blinding) and [§3.16.1(k)](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=39) (data that may unblind is not shared); [EMA reflection paper, §6.13](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=12) (data sent to the investigator as agreed with the sponsor) and [§6.20](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=17) (data that may unblind goes only to an agreed contact); [WHO GCLP, §13.1.5](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=21) (results provided to the sponsor and investigator).
+- **Depends on:** nothing unbuilt. The range, indicator and signature appear here once [reference ranges](#reference-ranges-on-numeric-results) and [signed release](#signed-release-of-results) are built.
+- **Leaves out:** notice of corrections (the next item), a downloadable report (a later item), and any review or comment by the investigator in the portal ([Exploring](#exploring)).
+- **Done means:** in the demo, one test of the seeded study is shown to sites and the site account is named as a recipient. That account sees the released results for its site only. A held result and a test that is not shown do not appear, and a protected test cannot be turned on. Opening a result writes an access record. Removing the recipient hides the page.
+- **Size:** medium.
+
+### Corrected results for sites
+
+A site that has seen a result must learn when the laboratory corrects it, without study data travelling by email.
+
+- **Records:** each recipient's acknowledgement that they have seen a correction: account, time and revision. An acknowledgement is never changed.
+- **Portal:** a released correction of a result shown to the site marks the result **Corrected** with its date. It shows the earlier released value and revision beside the new one. While a correction is pending, the current value carries "Correction in progress" without the new value. The portal home lists corrections the account has not yet acknowledged, and **Mark as seen** records the acknowledgement.
+- **Staff pages:** the study page lists corrections shown to sites and which recipients have not acknowledged them, so the laboratory can follow up by telephone.
+- **Rules:** an optional email notice, off by default, says only that the account has corrected results to review and links to sign-in. It carries no study code, participant code, test or value. A correction of a test that is no longer shown is not displayed.
+- **Basis:** [WHO GCLP, §13.3.1](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=22) (corrections issued as amendments that say what changed); [ICH E6(R3), §4.2.4](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=45) (corrections attributed and justified); [EMA reflection paper, §6.13](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=12) (data used for decisions about a participant kept so the basis can be checked).
+- **Depends on:** [Released results in the site portal](#released-results-in-the-site-portal).
+- **Leaves out:** telephone follow-up records, which use the alert notification record once that is built.
+- **Done means:** in the demo, a seeded result shown to the site is corrected and re-released. The site account sees both values and an unacknowledged correction on the portal home. Marking it seen clears it from the list and from the staff list.
+- **Size:** small.
 
 ### Study metrics by site
 
@@ -119,21 +147,117 @@ The administrator checks at set intervals that each account still needs its role
 - **Done means:** in the demo, the administrator sees every seeded account with its roles and studies, records a review with one account marked changed, and downloads both CSVs. A supervisor cannot open the page.
 - **Size:** small.
 
+### Collection materials and lots
+
+Kits are built from tubes, containers and packaging that the laboratory buys in lots with expiry dates. A kit must not leave with an expired or withdrawn component.
+
+- **Records:** a supervisor (`supervisor`) keeps a list of collection materials: code, description, unit, storage condition and whether the material expires. Staff with `client_services` or `supervisor` record each lot received: material, lot number, expiry date where the material expires, quantity, date received and a supplier reference. Adjustments to the quantity on hand (count correction, damage) need a reason.
+- **States:** available, quarantined with a reason, withdrawn (for example after a recall) with a reason, expired (from the date) and used up. A supervisor moves a lot between available, quarantined and withdrawn.
+- **Rules:** the lot number is unique for each material. A correction keeps the original values with a reason. These records belong to the laboratory, not to a study. Receiving staff, study managers and supervisors can read them.
+- **Pages:** a **Kit materials** page lists materials with stock on hand. It has a list of lots expiring within a number of days the laboratory sets (60 to start with), and each lot has its history.
+- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (kit components stored to keep them intact, with attention to expiry dates); [WHO GCLP, §11.3.3](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18) (the materials, packaging and storage requirements for kits documented).
+- **Depends on:** nothing unbuilt.
+- **Leaves out:** purchasing and supplier records, and stock of anything that is not a kit component.
+- **Done means:** in the demo, three materials are seeded. A lot expiring within 30 days appears on the expiring list, and a quarantined lot shows its reason. A count correction without a reason is refused.
+- **Size:** small.
+
+### Kit contents for a protocol visit
+
+The kit a site uses for a visit holds what that visit's published specimen requirements ask for, and the sponsor agrees its contents.
+
+- **Records:** a study manager or supervisor (`study_manager`, `supervisor`) defines a kit for a visit plan of a published protocol version. A kit line is generated for each expected container in the plan and cannot be removed. Each line names the collection material and quantity, and the definition adds other components such as a requisition sheet, absorbent material, a secondary container and a transport box. A definition has a code, a version, the sponsor's agreement reference and a reason.
+- **States:** draft, approved and retired. An approved definition is never edited. A change creates a new version, and the earlier one stays valid for the visits it was approved for. A protocol amendment that changes a plan's containers needs a new kit version for the new protocol version.
+- **Rules:** a kit cannot include a container the plan does not expect. The components of a kit for refrigerated or frozen specimens should cover transport under that condition, and the page reminds the manager of this; the software does not judge it. Changes are audit events. A locked study cannot gain or change kits.
+- **Pages:** a **Kits** tab on the study page lists definitions by protocol version and visit, with each definition's lines and history. In the site portal, the visit page names the kit version to use.
+- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (a documented agreement on what each kit holds); [WHO GCLP, §11.3.2–11.3.3](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18) (kit logistics documented in a plan the sponsor approves); [WHO, Guidance on regulations for the transport of infectious substances 2023–2024, §6.2](https://www.who.int/publications/b/71576) (triple packaging for clinical specimens, which a kit's transport components provide).
+- **Depends on:** [Collection materials and lots](#collection-materials-and-lots).
+- **Leaves out:** kits for unscheduled visits and kits that serve several visits.
+- **Done means:** in the demo, the seeded study has an approved kit for its baseline visit with a line for each expected container, a requisition sheet and a transport box. The amended protocol's kit is a new version, and the earlier kit stays listed for version 1 visits. The site sees the kit to use on a baseline visit.
+- **Size:** small.
+
+### Kit assembly with container codes and label sheets
+
+Staff assemble kits in batches, give each container a code before it leaves the laboratory and check each batch before it is stocked.
+
+- **Records:** staff with `client_services` or `supervisor` assemble a number of kits for an approved kit definition. They choose a lot for each component, and the page suggests the earliest expiry first. Each kit gets a kit code, and each container line gets a container code generated by the application and reserved so that no other kit or specimen can take it. The kit's expiry is the earliest expiry among its lots. Lot quantities fall in the same transaction.
+- **States:** assembled, then checked or rejected by a second person with `client_services` or `supervisor` who did not assemble the batch. A rejection needs a reason. Checked kits are in stock. Codes of rejected kits are voided and never reused.
+- **Label sheet:** a printable page for each batch. Each label carries a kit code or container code as text and as a Code 128 barcode drawn by the application, with the study code, visit name and specimen type. Labels carry no participant code, which the site adds at collection. A reprint needs a reason and is recorded.
+- **Rules:** a lot that is expired, quarantined, withdrawn or short cannot be chosen. A withdrawn lot lists the kits that contain it. Assembly is refused for a locked study.
+- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (quality control that each kit has the right components and readable labelling) and [§6.9](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=10) (labels that identify each sample unequivocally); [WHO GCLP, §11.3.1 and §11.3.4](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18).
+- **Depends on:** [Kit contents for a protocol visit](#kit-contents-for-a-protocol-visit).
+- **Leaves out:** printing directly to label printers ([Exploring](#exploring)) and assembly by scanning component barcodes.
+- **Done means:** in the demo, a batch of five baseline kits is assembled and checked by another account. The label sheet shows five kit codes and their container codes, and the lots on hand have fallen. A lot past its expiry cannot be chosen, and the assembler cannot check their own batch.
+- **Size:** medium.
+
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
 
+### Sending kits to sites
+
+Staff send checked kits to a study site, and the site confirms in the portal what arrived.
+
+- **Records:** staff with `client_services` or `supervisor` record a kit shipment to an active study site: the kits in stock, courier reference and dispatch time. The site's address on file is the destination. A site coordinator with a current grant for the site confirms receipt in the portal: date received, and each kit as received, missing or damaged with a note.
+- **States:** kits move from in stock to sent, then to at site, missing or damaged. A shipment is sent, confirmed or confirmed with problems. Staff close a problem with a resolution, such as a replacement shipment.
+- **Rules:** a kit can be on one open shipment. Kits for a locked study or an inactive site link cannot be sent. A shipment with no confirmation after a number of days the laboratory sets (14 to start with) appears in a staff queue. An optional email notice tells site accounts that a kit shipment is on its way. It carries only a sign-in link, no study details.
+- **Pages:** a **Kit shipments** list for staff with filters by study, site and state, and the shipment detail with its kits. In the portal, an **Incoming kits** list and the confirmation form.
+- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (shipment details and destinations agreed); [WHO GCLP, §11.3.3](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18) (timing and means of distribution to the site, and the checks made).
+- **Depends on:** [Kit assembly with container codes and label sheets](#kit-assembly-with-container-codes-and-label-sheets).
+- **Leaves out:** courier bookings and tracking ([Exploring](#exploring)).
+- **Done means:** in the demo, staff send three kits to a seeded site. The site account confirms two received and one damaged, and staff see the problem and resolve it.
+- **Size:** medium.
+
+### Received containers traced to their kit
+
+When a container arrives, receiving shows which kit it came from and warns if the kit had expired, belonged to another visit or did not come from the laboratory.
+
+- **Records:** a study setting, **This study uses laboratory kits**, turned on by a study manager or supervisor with a reason. When a site declares a dispatch, a barcode equal to a reserved container code links the specimen to its kit and kit line, and the kit becomes used.
+- **Rules:** at receipt, staff with `client_services` or `supervisor` see the kit code, kit expiry and component lots. These cases are flagged: the kit expired before the collection date (or the dispatch date when collection time is unknown); the kit or kit line belongs to another visit plan or specimen type; the kit was never sent to that site; or the study uses kits and the barcode is not a kit code. Each flag opens a discrepancy that the site sees as a query. The container can be accepted only with a reason, as with a timing hold. A withdrawn lot lists the specimens collected with it.
+- **Pages:** the specimen detail and visit reconciliation page show the kit, and the discrepancy list can be filtered by kit problems.
+- **Basis:** [EMA reflection paper, §6.9](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=10) (each sample's movement tracked, with problems raised with the site) and [§6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (expiry dates); [WHO GCLP, §11.1.1–11.1.2](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18).
+- **Depends on:** [Sending kits to sites](#sending-kits-to-sites).
+- **Leaves out:** any decision on whether the specimen is suitable, which stays with the laboratory.
+- **Done means:** in the demo, a container from a seeded kit is received and shows its kit and lots. A container from an expired kit opens a query and needs a reason to accept. A barcode that is not a kit code is flagged in the kit study.
+- **Size:** medium.
+
+### Site kit stock and resupply requests
+
+Sites need enough unexpired kits for their coming visits, and the laboratory needs to see which sites will run short.
+
+- **Records:** a study manager or supervisor can set a minimum number of usable kits for each study site and kit definition. A site coordinator records kits discarded at the site (expired, damaged or other, with a reason) and requests kits: kit definition, quantity, needed-by date and a note. A request is requested, accepted, sent (linked to a kit shipment), declined with a reason, or cancelled by the site.
+- **Pages:** a **Kit resupply** list for staff shows, by site and kit: usable kits, kits expiring within 30 days, used and discarded kits, and scheduled visits in the next 30 days that need the kit. It lists sites below their minimum or with fewer usable kits than coming visits, and open requests. In the portal, the coordinator sees the same counts for their sites and their own requests.
+- **Rules:** counts come from kit and visit records and are not stored. A site sees only its own sites. A request from an account without a current grant is refused.
+- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (provision for resupplying kits at short notice); [WHO GCLP, §11.3.2](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18).
+- **Depends on:** [Received containers traced to their kit](#received-containers-traced-to-their-kit) for used kits.
+- **Leaves out:** automatic shipments and forecasting beyond scheduled visits.
+- **Done means:** in the demo, a seeded site has two usable kits, a minimum of three and three visits due, and appears on the resupply list. Its coordinator requests five kits, staff accept the request and send them, and the counts update.
+- **Size:** medium.
+
 ### Alert values and recorded site notification
 
-Some results must reach the investigator quickly. The laboratory records that the site was told, by whom and how, without putting the value in an email or in the portal.
+Some results must reach the investigator quickly. The laboratory records that the site was told, by whom and how, without putting the value in an email.
 
 - **Records:** a study manager or supervisor (`study_manager`, `supervisor`) records alert limits for a numeric test, versioned in the same way as its reference range. A submitted result beyond an alert limit enters an **Alert values to notify** queue for reviewers and supervisors (`reviewer`, `supervisor`) with study scope. The notification record holds the site, the contact chosen from the site's client contacts or typed as a role, the channel (telephone, fax, secure message or in person), the time, whether the value was read back, and a note.
 - **States:** to notify, notified, or not notified with a reason (for example, a repeat is under way). A correction to a notification keeps the original.
-- **Rules:** notification records hold no result value. The value stays on the result. Study information stays out of email, so the queue is a dashboard queue and sends nothing. Closeout treats an alert with no notification record as unresolved. A protected test's alert is visible only to accounts with a grant.
+- **Portal:** for a test shown to sites, a released result beyond an alert limit carries an **Alert value** mark. The visit page shows the time and channel of the laboratory's notification. A result that is not released does not appear, even after a telephone notification.
+- **Rules:** notification records hold no result value. The value stays on the result. The portal mark never replaces the notification record. Study information stays out of email, so the queue is a dashboard queue and sends nothing. Closeout treats an alert with no notification record as unresolved. A protected test's alert is visible only to accounts with a grant.
 - **Basis:** [EMA reflection paper, §6.7](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=9) (clinically significant deviations communicated to the sponsor and investigator as quickly as possible); [ICH E6(R3), Annex 1 §2.7.1(c)](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=17) and [§3.16.1(k)](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=39) (investigator care for clinically significant laboratory values and timely access to central laboratory data).
-- **Depends on:** [Reference ranges on numeric results](#reference-ranges-on-numeric-results).
-- **Leaves out:** showing results or alerts in the site portal ([Exploring](#exploring)) and automatic messages.
-- **Done means:** in the demo, a seeded result beyond its alert limit appears in the queue. The reviewer records a telephone notification with read-back and the queue clears. Closeout lists an alert with no record.
+- **Depends on:** [Reference ranges on numeric results](#reference-ranges-on-numeric-results) and [released results in the site portal](#released-results-in-the-site-portal).
+- **Leaves out:** automatic messages, and alerts in the portal before a result is released.
+- **Done means:** in the demo, a seeded result beyond its alert limit appears in the queue. The reviewer records a telephone notification with read-back and the queue clears. After release, the site account sees the alert mark and the notification time. Closeout lists an alert with no record.
+- **Size:** medium.
+
+### Site result reports
+
+Sites file a laboratory report with the participant's records. The laboratory keeps an exact copy of every report it issued.
+
+- **Records:** a result recipient downloads a report for a visit, or a cumulative report for a participant code. A report holds the released results of tests shown to sites, with range, indicator, signature and alert mark where those exist, the laboratory's name and the time of issue. Each issued report is kept as a frozen file with a checksum, the revisions it contains, the account and the time.
+- **Rules:** a report contains only what the account could see in the portal at that moment. When a result in an issued report is later corrected, the report is marked superseded in the portal and on the staff list, and the correction notice names it. Staff with study scope can open every issued report for the study. Each download is an access record.
+- **Pages:** a printable page with a matching CSV. In the portal, a **Reports** list of the account's issued reports. In the staff workspace, a list for each study.
+- **Basis:** [WHO GCLP, §13.1.5–13.1.6](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=21) (copies provided to the investigator and a copy of every issued result kept) and [§13.3.1](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=22) (corrections as amendments); [ICH E6(R3), Appendix C](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=62) (normal ranges and sample records among the essential records).
+- **Depends on:** [Corrected results for sites](#corrected-results-for-sites).
+- **Leaves out:** signing the report as a document, and sending it automatically.
+- **Done means:** in the demo, the site account downloads a visit report that matches the portal. After a correction, the report shows as superseded and a new report includes the corrected value. Staff see both issued reports.
 - **Size:** medium.
 
 ### Retention and disposition of retained specimens
@@ -216,9 +340,10 @@ A laboratory validating its deployment needs the product's requirements, the tes
 ## Exploring
 
 - **Sponsor submission mapping evaluation.** Evaluate an optional export against a sponsor's versioned CDISC implementation guide and controlled terms. Agree on mapping and terminology rights, then verify expected outputs and intake with the sponsor. The current CSV is a laboratory transfer file.
-- **Results and alerts for investigator sites.** Show released results, ranges and alert values to the site in the portal or as a signed report. The release keeps results in the staff workspace, so this waits for a maintainer decision and for the sponsor's rules on what may unblind a site.
+- **Investigator review recorded in the portal.** Let an investigator record in the portal that they reviewed a result, and their assessment of it. ICH E6(R3) §2.12.2–2.12.3 makes that review the investigator's duty and its record part of the site's source records, which the investigator defines. No guidance found asks the laboratory's system to hold it, so this waits for a sponsor or site that needs it.
 - **Read-only access for the sponsor.** Give sponsor staff a view of status and metrics for their studies. This waits for a decision on how sponsor accounts and blinding arrangements are handled.
 - **Reference ranges by sex or age band.** Choose a range from a participant's range group. This waits for a decision on whether the application may hold sex or an age band for a coded participant.
 - **Single sign-on.** Sign staff in through the laboratory's identity provider with OpenID Connect while keeping the second-factor and session rules. This needs an identity provider for verification.
 - **Storage temperature monitoring.** Import readings and excursions from a monitoring system for each storage unit. This needs a monitoring system's export format.
-- **Labels and courier tracking.** Print barcode labels for aliquots and boxes, and follow a shipment through a courier's interface. This waits for label formats, printers and a courier account.
+- **Label printers and courier tracking.** Print kit, aliquot and box labels directly on a label printer, beyond the printable label sheets, and follow kit and specimen shipments through a courier's interface. This waits for the printer models and label formats laboratories use, and for a courier account.
+- **Kit use checked by a partner site.** Try kit shipments, receipt confirmation and resupply with a real investigator site before relying on them in a study. This waits for a partner site.
