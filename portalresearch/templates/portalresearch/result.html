@@ -2,19 +2,36 @@
 {% load i18n result_ui ui %}
 {% block breadcrumbs %}{% breadcrumbs section=_("Results") section_url=list_url %}{% endblock %}
 {% block page_meta %}{% page_meta %}
-  <li>{% if row.release %}{% status label=_("Released") tone="success" %}{% else %}{% status label=_("No result reported") tone="neutral" %}{% endif %}</li>
+  <li>{% if row.previous_id %}{% status label=_("Corrected") tone="info" %}{% elif row.release %}{% status label=_("Released") tone="success" %}{% else %}{% status label=_("No result reported") tone="neutral" %}{% endif %}</li>
   <li>{% translate "Participant" %} <span class="vr-id vr-id-wrap">{{ participant.code }}</span></li>
   <li>{% translate "Study" %} <span class="vr-id vr-id-wrap">{{ participant.study.code }}</span></li>
   <li>{% translate "Site" %} {{ participant.site.name }}</li>
 {% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if needs_review and not locked %}
+    {% url "portal-correction-seen" row.pk row.release_id as seen_url %}
+    {% post_button action=seen_url label=_("Mark as seen") variant="primary" %}
+  {% endif %}
+{% endblock %}
 {% block content %}
+{% if row.correction_pending %}
+  {% notice tone="warning" label=_("Correction in progress") %}{% translate "The last released value remains visible until the laboratory releases a correction." %}{% endnotice %}
+{% endif %}
+{% if locked %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "The visit and its records are read-only. Contact the laboratory if a correction is needed." %}{% endnotice %}
+{% endif %}
 {% record_layout %}
   {% fill lead %}
-    {% panel title=_("Result details") %}
+    {% panel title=_("Result details") heading_id=release_anchor %}
       <dl class="vr-facts">
         {% if row.release %}
           {% with value=row.release.reported %}
             {% fact label=_("Value") value=value.display_value class="vr-verbatim vr-break-anywhere" wide=True %}
+            {% if row.previous %}
+              {% fact label=_("Previous release") wide=True %}<span class="vr-verbatim vr-break-anywhere">{{ row.previous.reported.display_value }}</span> · {% translate "Revision" %} {{ row.previous.revision }}{% endfact %}
+            {% elif row.previous_id %}
+              {% fact label=_("Previous release") wide=True %}{% translate "The previous release cannot be verified. Contact the laboratory." %}{% endfact %}
+            {% endif %}
             {% if value.range_indicator %}{% fact label=_("Reference range") wide=True %}{{ value|range_summary }}{% endfact %}{% endif %}
           {% endwith %}
           {% fact label=_("Released") %}<time datetime="{{ row.released_at|date:'c' }}">{{ row.released_at|date:"Y-m-d H:i:s T" }}</time>{% endfact %}
@@ -26,6 +43,33 @@
       </dl>
     {% endpanel %}
   {% endfill %}
+  {% if earlier %}
+    {% panel title=_("Earlier corrections to review") heading_id="earlier-heading" table=True %}
+      <div class="vr-table-wrap">
+        <table class="table vr-table" aria-labelledby="earlier-heading">
+          <thead><tr>
+            <th scope="col">{% translate "Revision" %}</th>
+            <th scope="col">{% translate "Corrected" %}</th>
+            <th scope="col">{% translate "Value" %}</th>
+            <th scope="col">{% translate "Previous release" %}</th>
+            {% if not locked %}<th scope="col">{% translate "Action" %}</th>{% endif %}
+          </tr></thead>
+          <tbody>{% for item in earlier %}
+            <tr id="correction-{{ item.release_id }}">
+              <th scope="row">{{ item.release_revision }}</th>
+              <td class="vr-wrap"><time datetime="{{ item.released_at|date:'c' }}">{{ item.released_at|date:"Y-m-d H:i T" }}</time></td>
+              <td class="vr-wrap vr-break-anywhere"><span class="vr-verbatim">{{ item.release.reported.display_value }}</span></td>
+              <td class="vr-wrap vr-break-anywhere"><div><span class="vr-verbatim">{{ item.previous.reported.display_value }}</span> · {% translate "Revision" %} {{ item.previous.revision }}</div></td>
+              {% if not locked %}
+                {% url "portal-correction-seen" item.pk item.release_id as earlier_url %}
+                <td>{% post_button action=earlier_url label=_("Mark as seen") small=True %}</td>
+              {% endif %}
+            </tr>
+          {% endfor %}</tbody>
+        </table>
+      </div>
+    {% endpanel %}
+  {% endif %}
 {% endrecord_layout %}
 {% endblock %}
 {% block record_foot %}{% record_foot identifier=row.requirement.test_code %}{% endblock %}

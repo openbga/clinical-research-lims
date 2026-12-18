@@ -1,7 +1,7 @@
 {
   "title": "Résultats pour les centres",
   "purpose": "Choisissez les analyses et les comptes concernés par le partage des résultats libérés sur le portail de cette étude.",
-  "summary": "Choisissez les analyses visibles et les comptes du portail autorisés à voir les résultats dans chaque centre. Consultez les décisions antérieures.",
+  "summary": "Choisissez les analyses partagées et les comptes autorisés à voir les résultats de chaque centre. Consultez les décisions antérieures et vérifiez qui doit encore confirmer la lecture des corrections.",
   "tasks": [
     {
       "title": "Partager une analyse",
@@ -23,12 +23,20 @@
         "Pour un compte d’un centre, sélectionnez [[Retirer le destinataire]].",
         "Pour une analyse dans tous les centres, sélectionnez [[Masquer aux centres]]."
       ]
+    },
+    {
+      "title": "Suivre les corrections",
+      "steps": [
+        "Consultez [[Corrections à consulter]] pour savoir quels destinataires n’ont pas encore confirmé la lecture de chaque correction.",
+        "Pour un suivi par téléphone, vérifiez le centre et le compte afin de savoir qui appeler."
+      ]
     }
   ],
   "good_to_know": [
     "Les analyses sont masquées au départ. Protéger une analyse la masque immédiatement et empêche de la rendre à nouveau visible.",
     "Le destinataire voit uniquement les résultats libérés du centre choisi, y compris les visites passées. Une demande close n’affiche ni valeur ni motif.",
-    "Après verrouillage, vous pouvez masquer des analyses ou retirer des destinataires. Afficher des analyses ou ajouter des destinataires exige une étude ouverte."
+    "Après verrouillage, vous pouvez masquer des analyses ou retirer des destinataires. Afficher des analyses ou ajouter des destinataires exige une étude ouverte.",
+    "Les destinataires confirment seulement la lecture de la correction. L’évaluation de l’investigateur reste distincte. Aucune confirmation n’est possible quand l’étude est verrouillée."
   ],
   "sections": [
     {
@@ -58,6 +66,13 @@
           "label": "Historique des décisions",
           "description": "Chaque décision conserve le code ou le compte et le centre, le dernier jour éventuel, le motif, l’auteur et l’heure. Analyse protégée explique un retrait automatique du portail. Le motif du masquage reste dans Masquage des résultats."
         }
+      ]
+    },
+    {
+      "title": "Corrections à consulter",
+      "paragraphs": [
+        "Chaque ligne présente une correction et un destinataire actif qui n’en a pas encore confirmé la lecture. Les corrections les plus récentes apparaissent en premier. La ligne disparaît quand le compte confirme la lecture de la révision ou perd son accès. La section disparaît quand il ne reste aucune correction en attente.",
+        "Avant d’appeler le centre, vérifiez le code d’analyse, le compte, les codes du centre et du participant, la visite, l’heure de libération et la révision. La liste omet les valeurs. Si aucune correction n’est disponible sur une page, consultez une autre page."
       ]
     },
     {

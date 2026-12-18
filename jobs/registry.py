@@ -45,6 +45,7 @@ JOBS_BY_NAME = {job.name: job for job in JOBS}
 # topic -> dotted path of `prepare(notice) -> outbox.Prepared | None` (None: no longer applies).
 NOTICE_TOPICS = {
     "accounts.security": "accounts.security_notices.prepare_security_notice",
+    "results.correction": "results.correction_notices.prepare",
 }
 
 

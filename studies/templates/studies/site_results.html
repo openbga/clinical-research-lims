@@ -54,6 +54,7 @@
     {% endlist_results %}
     {% fill footer %}{% translate "Check the recipient’s last day, portal grant and study site link if access is inactive." %}{% endfill %}
   {% endpanel %}
+  {% include "portalresearch/_corrections.html" with corrections=corrections request=request staff=True only %}
   {% if not study.locked %}
     {% panel title=_("Published tests") heading_id="published-heading" focus_heading=True count=published.paginator.count table=True class="mb-3" %}
       {% list_results items=published paginate=False empty_title=_("No more tests to show") empty_body=_("Only hidden, unprotected codes from published protocols appear here.") %}

@@ -225,11 +225,30 @@ The portal keeps the latest released value visible during a correction. An unsig
 release stays hidden while signatures are required, even if it predates that setting.
 Turning the setting off allows eligible unsigned releases to appear again. A closed
 request shows **No result reported** without the reason. The portal makes no clinical
-assessment and sends no correction notice.
+assessment.
 
 Check **Site portal** on the staff result to see which revision recipients can read.
 Use **Hide from sites** or **Remove recipient** to restrict access immediately, even
 after closeout. These actions preserve history and cannot recall copies already made.
+
+## Review corrected results at a site
+
+1. In the demo, sign in as `demo_client`. On the portal home page, find **Corrections to
+   review**. Open the `MX1` result for participant `A-002` at baseline. Compare revision 2
+   (`2.36 AU`) with the previous release (`2.63 AU`). **Corrected** stays on the result
+   after you acknowledge it. **Correction in progress** means the laboratory has started
+   further work. You can still see the last release.
+2. Select **Mark as seen**. The laboratory keeps your account, the release and the time.
+   Opening a page alone never clears a correction. If several corrections arrived, check
+   each earlier pair of values separately. Each recipient answers for their own account.
+3. As `demo_study_manager`, open **Site results** in `AURORA-01`. **Corrections to review**
+   lists current recipients who still need to respond, for telephone follow-up. After
+   the only recipient marks the correction as seen, the panel disappears.
+
+The lists cover all releases shared under the current site and test settings, including
+earlier visits. Both releases must meet the signature rule to appear together. Protecting
+or hiding a test removes it from both lists. A locked study allows reading only.
+[Optional email reminders](operations.md#email) carry a sign-in link and no study details.
 
 ## Mask selected study results
 

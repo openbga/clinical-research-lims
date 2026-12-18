@@ -188,6 +188,7 @@ EMAIL_BACKEND = os.environ.get(
     else "django.core.mail.backends.dummy.EmailBackend",
 )
 STARTUP_EMAIL_BACKEND = EMAIL_BACKEND
+SITE_CORRECTION_EMAILS = os.environ.get("SITE_CORRECTION_EMAILS", "false").lower() == "true"
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")

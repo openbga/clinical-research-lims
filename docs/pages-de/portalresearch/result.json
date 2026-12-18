@@ -1,13 +1,20 @@
 {
   "title": "Ergebnisdetails",
   "purpose": "Prüfen Sie einen Test und die Angaben zur Freigabe.",
-  "summary": "Lesen Sie das Ergebnis für diese Person und Visite. Sie müssen für die Studie an diesem Prüfzentrum als Empfänger benannt sein.",
+  "summary": "Als benannter Empfänger für dieses Prüfzentrum der Studie können Sie das freigegebene Ergebnis der Visite lesen und bestätigen, dass Sie die einzelnen Korrekturen gesehen haben.",
   "tasks": [
     {
       "title": "Freigabe prüfen",
       "steps": [
         "Prüfen Sie Person, Studie und Prüfzentrum, bevor Sie den [[Wert]] lesen.",
         "Prüfen Sie die Uhrzeit unter [[Freigegeben]] und vergleichen Sie die Revisionsnummer mit Ihren Unterlagen."
+      ]
+    },
+    {
+      "title": "Ein korrigiertes Ergebnis prüfen",
+      "steps": [
+        "Vergleichen Sie die beiden freigegebenen Werte und prüfen Sie die Revisionsnummern.",
+        "Wählen Sie für die geprüfte Revision [[Als gesehen markieren]]. Nutzen Sie für eine frühere Korrektur die Schaltfläche in der jeweiligen Zeile."
       ]
     },
     {
@@ -18,15 +25,17 @@
     }
   ],
   "good_to_know": [
-    "Sie sehen nur die letzte freigegebene Revision. Eine ausstehende, gesperrte oder zurückgegebene Eingabe zeigt keinen neuen Wert.",
+    "Bei [[Korrektur läuft]] sehen Sie weiterhin den zuletzt vom Labor freigegebenen Wert.",
     "[[Kein Ergebnis berichtet]] bedeutet, dass das Labor den Auftrag ohne Ergebnis geschlossen hat. Der Grund bleibt intern.",
-    "Wenn ein Ergebnis fehlt, lassen Sie das Labor Ihren Zugriff und die Freigabe des Tests für Prüfzentren prüfen."
+    "Wenn ein Ergebnis fehlt, lassen Sie das Labor Ihren Zugriff und die Freigabe des Tests für Prüfzentren prüfen.",
+    "Jeder Empfänger bestätigt einzeln. Nach Ihrer Bestätigung verschwindet diese Revision aus Ihrer Liste und aus der Liste des Labors für Ihr Konto."
   ],
   "sections": [
     {
       "title": "Ein Ergebnis lesen",
       "paragraphs": [
-        "Sie benötigen eine gültige Zugriffsberechtigung für das Prüfzentrum und müssen für dieses Zentrum und diese Studie als Empfänger benannt sein. Organisation, Prüfzentrum und Studienzuordnung müssen aktiv sein. Nur freigegebene Tests erscheinen, geschützte Tests bleiben verborgen. Das Labor protokolliert den Zugriff."
+        "Sie benötigen eine gültige Zugriffsberechtigung für das Prüfzentrum und müssen für dieses Zentrum und diese Studie als Empfänger benannt sein. Organisation, Prüfzentrum und Studienzuordnung müssen aktiv sein. Nur freigegebene Tests erscheinen, geschützte Tests bleiben verborgen. Das Labor protokolliert den Zugriff.",
+        "Das Öffnen des Ergebnisses allein entfernt die Korrektur nicht aus Ihrer Liste. Sie können nur bestätigen, solange die Studie offen ist, Sie Zugriff haben und beide Freigaben die Signaturanforderungen erfüllen. Ist die Revision nicht mehr verfügbar, öffnen Sie das Ergebnis erneut oder wenden Sie sich an das Labor."
       ],
       "items": [
         {
@@ -52,6 +61,26 @@
         {
           "label": "Ergebnisse",
           "description": "Zurück zur Liste mit den Filtern aus dem Ergebnislink."
+        },
+        {
+          "label": "Korrektur läuft",
+          "description": "Das Labor arbeitet an einer Korrektur. Bis zur nächsten Freigabe bleibt der zuletzt freigegebene Wert sichtbar. Das Portal zeigt weder ausstehende Werte noch Begründungen."
+        },
+        {
+          "label": "Korrigiert",
+          "description": "Das Freigabedatum zeigt, wann das Labor die Korrektur freigegeben hat. Bei nicht freigegebenen Einträgen kann die Nummerierung Lücken aufweisen."
+        },
+        {
+          "label": "Vorherige Freigabe",
+          "description": "Wert und Revision der vorherigen Freigabe. Ist die frühere Signatur ungültig oder fehlt eine erforderliche Signatur, bleibt die Korrektur gekennzeichnet. Sie können dann weder den vorherigen Wert sehen noch die Korrektur bestätigen."
+        },
+        {
+          "label": "Frühere offene Korrekturen",
+          "description": "Jede Zeile zeigt eine noch offene frühere Korrektur mit Revision, Freigabezeitpunkt, korrigiertem Wert und dem ersetzten Wert samt Revision. Bestätigen Sie die frühere Revision in der jeweiligen Zeile. Die Hauptaktion gilt nur für die neueste Freigabe."
+        },
+        {
+          "label": "Als gesehen markieren",
+          "description": "Bei jeder Bestätigung speichert das Labor Ihr Konto, den Zeitpunkt und die genaue Revision. Sie können die Bestätigung nicht rückgängig machen. Sie bestätigen nur, dass Sie die Korrektur gesehen haben. Die Bewertung durch die Prüfperson erfolgt separat."
         }
       ]
     }

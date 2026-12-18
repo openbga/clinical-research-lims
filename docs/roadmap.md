@@ -7,6 +7,7 @@ The first release follows a coded participant's visit from the study schedule to
 - **Study setup.** Assign staff and investigator sites, publish a protocol schedule and amend it. Each scheduled visit keeps its original version, visit window and specimen requirements. Authorized laboratory staff can cancel a visit before specimen activity or mark it missed once its window opens.
 - **Site portal.** A coordinator can see visits at authorized sites, declare what was sent and answer a laboratory query. A site grant can end on a specified day.
 - **Released results in the site portal.** Study managers and supervisors [select tests and recipients](workflows.md#share-released-results-with-sites). Named recipients see current releases for their own study sites, including ranges and signatures. Protected tests stay hidden.
+- **Corrected results for sites.** Named recipients [compare releases and mark each correction as seen](workflows.md#review-corrected-results-at-a-site). Study managers and supervisors see which accounts still need to respond. Optional emails link to sign-in without study details.
 - **Receiving.** Check each expected container against the dispatch and what arrived. Flag collection times outside the window, record missing and unexpected items, assign discrepancies and keep a history of custody and child aliquots.
 - **Condition on arrival and required storage condition.** Each new protocol specifies transport and storage conditions. Staff can record and correct [arrival conditions](workflows.md#condition-on-arrival), share them with sites and include specimen condition codes in sponsor files.
 - **Storage locations for retained specimens.** Trace accepted containers and aliquots through storage units and box positions, including after closeout. Find a barcode or download a [study inventory](workflows.md#find-a-retained-specimen).
@@ -27,23 +28,9 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Next
 
-Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Correction notices come next so investigators can identify changes to results they have seen. Study metrics and the access review give the study manager and the administrator the oversight a sponsor expects of a service provider. Kits follow, in the order their records depend on each other: collection materials and lots, then kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
+Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Study metrics and the access review give the study manager and the administrator the oversight a sponsor expects of a service provider. Kits follow, in the order their records depend on each other: collection materials and lots, then kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
 
 Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
-
-### Corrected results for sites
-
-A site that has seen a result must learn when the laboratory corrects it, without study data travelling by email.
-
-- **Records:** each recipient's acknowledgement that they have seen a correction: account, time and revision. An acknowledgement is never changed.
-- **Portal:** a released correction of a result shown to the site marks the result **Corrected** with its date. It shows the earlier released value and revision beside the new one. While a correction is pending, the current value carries "Correction in progress" without the new value. The portal home lists corrections the account has not yet acknowledged, and **Mark as seen** records the acknowledgement.
-- **Staff pages:** the study page lists corrections shown to sites and which recipients have not acknowledged them, so the laboratory can follow up by telephone.
-- **Rules:** an optional email notice, off by default, says only that the account has corrected results to review and links to sign-in. It carries no study code, participant code, test or value. A correction of a test that is no longer shown is not displayed.
-- **Basis:** [WHO GCLP, §13.3.1](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=22) (corrections issued as amendments that say what changed); [ICH E6(R3), §4.2.4](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=45) (corrections attributed and justified); [EMA reflection paper, §6.13](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=12) (data used for decisions about a participant kept so the basis can be checked).
-- **Depends on:** [Released results in the site portal](workflows.md#share-released-results-with-sites).
-- **Leaves out:** telephone follow-up records, which use the alert notification record once that is built.
-- **Done means:** in the demo, a seeded result shown to the site is corrected and re-released. The site account sees both values and an unacknowledged correction on the portal home. Marking it seen clears it from the list and from the staff list.
-- **Size:** small.
 
 ### Study metrics by site
 
@@ -179,7 +166,7 @@ Sites file a laboratory report with the participant's records. The laboratory ke
 - **Rules:** a report contains only what the account could see in the portal at that moment. When a result in an issued report is later corrected, the report is marked superseded in the portal and on the staff list, and the correction notice names it. Staff with study scope can open every issued report for the study. Each download is an access record.
 - **Pages:** a printable page with a matching CSV. In the portal, a **Reports** list of the account's issued reports. In the staff workspace, a list for each study.
 - **Basis:** [WHO GCLP, §13.1.5–13.1.6](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=21) (copies provided to the investigator and a copy of every issued result kept) and [§13.3.1](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=22) (corrections as amendments); [ICH E6(R3), Appendix C](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=62) (normal ranges and sample records among the essential records).
-- **Depends on:** [Corrected results for sites](#corrected-results-for-sites).
+- **Depends on:** [Corrected results for sites](workflows.md#review-corrected-results-at-a-site).
 - **Leaves out:** signing the report as a document, and sending it automatically.
 - **Done means:** in the demo, the site account downloads a visit report that matches the portal. After a correction, the report shows as superseded and a new report includes the corrected value. Staff see both issued reports.
 - **Size:** medium.

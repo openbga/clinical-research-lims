@@ -23,6 +23,7 @@ from core.page_docs import (
 # Each exclusion is deliberately named: a newly mounted page must acquire help.
 # Actions/downloads are explained on their invoking page, not a second endpoint.
 NON_PAGE_ROUTES = {
+    "portal-correction-seen": "Mark one correction as seen from the result (POST)",
     "storage-download": "Download the study inventory in CSV format",
     "result-template": "Header for the first-result import",
     "instrument-template": "Download the instrument file template from the check page",

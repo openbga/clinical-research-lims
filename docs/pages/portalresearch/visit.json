@@ -22,6 +22,13 @@
         "Check [[Containers]] for the latest receipt status and any unexpected arrivals.",
         "Under [[Laboratory queries]], select [[Answer query]] beside the question you can answer."
       ]
+    },
+    {
+      "title": "Check a corrected result",
+      "steps": [
+        "Select the test code for a result marked [[Corrected]].",
+        "Compare the two released values and check the revision numbers."
+      ]
     }
   ],
   "good_to_know": [
@@ -170,6 +177,18 @@
         {
           "label": "Released, Revision, Signature",
           "description": "Release time in the laboratory time zone and revision number. A signed release also shows who approved it, the signing time and the meaning. When signing is required, unsigned values are hidden. If the signature cannot be verified, contact the laboratory."
+        },
+        {
+          "label": "Correction in progress",
+          "description": "The last released value stays visible while the laboratory works on a correction. Pending values and reasons stay private."
+        },
+        {
+          "label": "Corrected",
+          "description": "The release date tells you when the laboratory issued the correction. Revision numbers can skip entries the laboratory never released."
+        },
+        {
+          "label": "Previous release",
+          "description": "The value and revision released just before the correction. If the earlier signature is invalid or a required signature is missing, the result still shows Corrected. You cannot see the earlier value or acknowledge that correction."
         }
       ]
     }

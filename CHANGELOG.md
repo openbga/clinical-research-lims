@@ -28,6 +28,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Review corrected results with sites (2026-12-18, Studies)
+
+  Site recipients can compare released values and mark corrections as seen. Study managers and supervisors can see who still needs to respond.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations to store acknowledgements. Optional email reminders are off by default. Set SITE_CORRECTION_EMAILS=true on the web and jobs services to enable them.
+
+  </details>
+
 - **Added:** Share released results with investigator sites (2026-12-18, Studies)
 
   Study managers and supervisors can select tests and name the site accounts that may read released results for their participants.

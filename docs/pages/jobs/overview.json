@@ -90,6 +90,10 @@
         {
           "label": "Notices that need attention",
           "description": "A table of failed notices and notices waiting to be retried, newest first, at most 25. Columns: Recorded (when), Record (the record's page for those you may open, Account notice for a person's own sign-in factor notices, or Not available to you), For (the recipient's name or username, never an email address, or a dash), Notice (what it was about, for example Password marked as compromised, Authenticator added, Authenticator removed, New recovery codes), Status (Failed or Waiting to retry), Attempts, Last error and Next attempt (for notices waiting to retry). Nothing needs attention is the empty state."
+        },
+        {
+          "label": "Result corrected",
+          "description": "The laboratory can enable these email notices for site recipients. Each message links to sign-in and contains no study details. This table hides the record and the recipient."
         }
       ]
     }
@@ -100,6 +104,7 @@
     "jobs/registry.py",
     "jobs/selectors.py",
     "jobs/models.py",
-    "jobs/templates/jobs/overview.html"
+    "jobs/templates/jobs/overview.html",
+    "results/correction_notices.py"
   ]
 }

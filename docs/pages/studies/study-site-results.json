@@ -5,7 +5,7 @@
   ],
   "title": "Site results",
   "purpose": "Decide which results to share with each site’s named portal accounts.",
-  "summary": "Choose the tests shown to sites and the portal accounts that can see results at each site. Review earlier decisions.",
+  "summary": "Choose which tests to share with sites and who can see results at each site. Review earlier decisions and check who still needs to acknowledge corrections.",
   "tasks": [
     {
       "title": "Share a test",
@@ -27,12 +27,20 @@
         "For one account at a site, select [[Remove recipient]].",
         "For a test at every site, select [[Hide from sites]]."
       ]
+    },
+    {
+      "title": "Follow up on corrections",
+      "steps": [
+        "In [[Corrections to review]], find the recipients who still need to confirm they saw a correction.",
+        "Use the site and account to identify whom to call if you need to follow up."
+      ]
     }
   ],
   "good_to_know": [
     "All tests start hidden. Protecting a test hides it immediately and prevents showing it again.",
     "A recipient sees only released results at the selected site, including earlier visits. A closed request shows no value or reason.",
-    "While the study is locked, you can hide tests or remove recipients. Showing a test or adding a recipient requires an open study."
+    "While the study is locked, you can hide tests or remove recipients. Showing a test or adding a recipient requires an open study.",
+    "A recipient confirms only that they saw a correction. Investigator assessment is separate. Recipients cannot confirm while the study is locked."
   ],
   "sections": [
     {
@@ -65,6 +73,13 @@
       ]
     },
     {
+      "title": "Corrections to review",
+      "paragraphs": [
+        "Each row shows one correction and one active recipient who has yet to acknowledge it. The newest corrections appear first. A row disappears when the recipient confirms that revision or loses access. The section disappears when no corrections remain.",
+        "Check the test code, account, site code, participant code, visit, release time and revision before calling the site. The list omits values. If a page has no available corrections, try another page."
+      ]
+    },
+    {
       "title": "Access and navigation",
       "paragraphs": [
         "Use the heading links in an open study. Each list has its own pages of ten rows. The newest decisions are on the first page, in time order. Opening this page records access to the study and its history."
@@ -84,6 +99,11 @@
     "studies/templates/studies/site_results.html",
     "studies/templatetags/study_history.py",
     "templates/includes/pagination.html",
-    "studies/masking.py"
+    "studies/masking.py",
+    "results/site_results.py",
+    "portalresearch/templates/portalresearch/result.html",
+    "portalresearch/templates/portalresearch/_corrections.html",
+    "results/acknowledgements.py",
+    "results/models.py"
   ]
 }

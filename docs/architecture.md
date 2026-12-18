@@ -492,7 +492,13 @@ possible ([jobs/locks.py](../jobs/locks.py)), so an attempt never waits while ho
 writer needs. A failed attempt is counted and retried later; delivery is at least once. [The
 outbox](../jobs/outbox.py)
 
-The one notice topic today is `accounts.security`: the compromised mark, the admin console's
+With `SITE_CORRECTION_EMAILS=true`, a corrected release queues a `results.correction` notice
+for each current recipient at the site if the test is visible. Each attempt checks the
+[portal correction](../results/correction_notices.py) again under the recipient's access gate
+and shared locks on the account, study, organization, site and signing rule. Only an unseen
+correction still visible to that account triggers the generic sign-in reminder.
+
+For `accounts.security`, the compromised mark, the admin console's
 authenticator removal and the person's own two-factor pages record one notice per change, with
 event codes, the actor kind, factor types and the time. allauth's Activate, Generate and Deactivate
 views are served by `accounts.mfa_views` at allauth's paths and names (`accounts/mfa_urls.py`,

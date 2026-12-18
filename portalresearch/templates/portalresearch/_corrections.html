@@ -1,0 +1,36 @@
+{% load i18n ui %}
+{% if corrections %}
+  {% panel title=_("Corrections to review") heading_id="corrections-heading" focus_heading=True count=corrections.paginator.count table=True class="mb-3" %}
+    {% list_results items=corrections paginate=False empty_title=_("No corrections available on this page") %}
+      <div class="vr-table-wrap">
+        <table class="table table-hover vr-table" aria-labelledby="corrections-heading">
+          <thead><tr>
+            <th scope="col">{% translate "Test" %}</th>
+            {% if staff %}<th scope="col">{% translate "Account" %}</th>{% else %}<th scope="col">{% translate "Study" %}</th>{% endif %}
+            <th scope="col">{% translate "Site" %}</th>
+            <th scope="col">{% translate "Participant" %}</th>
+            <th scope="col">{% translate "Visit" %}</th>
+            <th scope="col">{% translate "Corrected" %}</th>
+          </tr></thead>
+          <tbody>
+          {% for item in corrections %}
+            {% with visit=item.specimen.visit participant=item.specimen.visit.participant %}
+              <tr>
+                <th scope="row" class="vr-wrap vr-break-anywhere">
+                  {% if staff %}{{ item.requirement.test_code }}{% else %}<a class="vr-row-link" href="{% url 'portal-result' item.pk %}#correction-{{ item.release_id }}">{{ item.requirement.test_code }}<span class="visually-hidden"> · {{ participant.code }} · {{ visit.label }} · {% translate "Revision" %} {{ item.release_revision }}</span></a>{% endif %}
+                </th>
+                <td class="vr-wrap vr-break-anywhere">{% if staff %}{{ item.recipient_name }}{% else %}{{ participant.study.code }}{% endif %}</td>
+                <td class="vr-wrap vr-break-anywhere">{% if staff %}{{ item.site_code }}{% else %}{{ participant.site.name }}{% endif %}</td>
+                <td><span class="vr-id vr-id-wrap">{{ participant.code }}</span></td>
+                <td class="vr-wrap vr-break-anywhere">{{ visit.label }}</td>
+                <td class="vr-wrap"><div><time datetime="{{ item.released_at|date:'c' }}">{{ item.released_at|date:"Y-m-d H:i T" }}</time><span class="vr-sub">{% translate "Revision" %} {{ item.release_revision }}</span></div></td>
+              </tr>
+            {% endwith %}
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endlist_results %}
+    {% pagination page_obj=corrections noun=_("corrections") page_parameter="corrections" fragment="corrections-heading" fixed_size=True %}
+  {% endpanel %}
+{% endif %}

@@ -94,7 +94,8 @@ reopened the study and why. See the [closeout workflow](workflows.md#close-a-stu
   kit into scope. The [roadmap](roadmap.md#collection-materials-and-lots) plans them.
 - Named recipients can [read released results](workflows.md#share-released-results-with-sites)
   for selected tests at their own study sites. Protected tests stay out of the portal.
-  The portal does not send correction notices or record investigator review.
+  The portal records when recipients [mark corrections as seen](workflows.md#review-corrected-results-at-a-site).
+  Investigator assessments stay outside the application.
 - The application records laboratory decisions. It does not determine specimen suitability,
   calculate clinical interpretations, recommend treatment or issue diagnostic reports.
 - A sponsor CSV can be mapped to a study agreement. Agree on the meaning of local result

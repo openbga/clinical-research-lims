@@ -15,10 +15,17 @@
       "steps": [
         "Öffnen Sie [[Weitere Filter]], setzen Sie [[Freigegeben ab]] oder [[Freigegeben bis]] und wählen Sie [[Anwenden]]."
       ]
+    },
+    {
+      "title": "Ein korrigiertes Ergebnis prüfen",
+      "steps": [
+        "Wählen Sie bei einem Ergebnis mit dem Hinweis [[Korrigiert]] den Testcode.",
+        "Vergleichen Sie die beiden freigegebenen Werte und prüfen Sie die Revisionsnummern."
+      ]
     }
   ],
   "good_to_know": [
-    "Sie sehen nur die letzte freigegebene Revision. Eine ausstehende, gesperrte oder zurückgegebene Eingabe zeigt keinen neuen Wert.",
+    "Bei [[Korrektur läuft]] sehen Sie weiterhin den zuletzt vom Labor freigegebenen Wert.",
     "[[Kein Ergebnis berichtet]] bedeutet, dass das Labor den Auftrag ohne Ergebnis geschlossen hat. Der Grund bleibt intern.",
     "Wenn ein Ergebnis fehlt, lassen Sie das Labor Ihren Zugriff und die Freigabe des Tests für Prüfzentren prüfen."
   ],
@@ -73,6 +80,18 @@
         {
           "label": "Freigegeben, Revision, Signatur",
           "description": "Freigabezeit in der Zeitzone des Labors und Revisionsnummer. Bei signierten Freigaben sehen Sie zusätzlich Name, Zeitpunkt und Bedeutung der Signatur. Bei Signaturpflicht bleiben unsignierte Werte verborgen. Kann die Signatur nicht geprüft werden, wenden Sie sich an das Labor."
+        },
+        {
+          "label": "Korrektur läuft",
+          "description": "Das Labor arbeitet an einer Korrektur. Bis zur nächsten Freigabe bleibt der zuletzt freigegebene Wert sichtbar. Das Portal zeigt weder ausstehende Werte noch Begründungen."
+        },
+        {
+          "label": "Korrigiert",
+          "description": "Das Freigabedatum zeigt, wann das Labor die Korrektur freigegeben hat. Bei nicht freigegebenen Einträgen kann die Nummerierung Lücken aufweisen."
+        },
+        {
+          "label": "Vorherige Freigabe",
+          "description": "Wert und Revision der vorherigen Freigabe. Ist die frühere Signatur ungültig oder fehlt eine erforderliche Signatur, bleibt die Korrektur gekennzeichnet. Sie können dann weder den vorherigen Wert sehen noch die Korrektur bestätigen."
         }
       ]
     }

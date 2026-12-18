@@ -1,21 +1,29 @@
 """An investigator reads only the releases assigned to this account and site."""
 
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from secrets import token_urlsafe
+from threading import Barrier
 
 import pytest
+from django.core.exceptions import PermissionDenied
+from django.db import DatabaseError, connections, transaction
 from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
 from clients.models import ClientSite, PortalAccess
 from core import release_signing
-from core.models import AccessCapacity, AccessRecord
+from core.models import AccessCapacity, AccessRecord, AuditEvent
+from results.acknowledgements import mark_seen
+from results.models import CorrectionAcknowledgement
 from results.services import decide_request, review_result, submit_result
+from results.site_results import outstanding_corrections, unseen_corrections
 from results.tests.factories import make_grouped_team, release_result, worker
 from results.tests.test_ranges import limits, main
 from specimens.tests.factories import make_specimen
+from studies.models import StudyCloseout
 from studies.site_results import set_recipient, set_visibility
 from studies.tests.factories import make_visit
 
@@ -237,3 +245,315 @@ def test_no_unreleased_value_or_reason_reaches_the_site(client, recipient, state
         page = client.get(url)
         assert b"92.100" not in page.content and b"Private" not in page.content
         assert team.detail_url not in page.content.decode()
+
+
+def corrected(team):
+    release_result(team.numeric, team.analyst, team.reviewer)
+    return release_result(
+        team.numeric, team.analyst, team.reviewer, value="1.1100", reason="Private source"
+    )
+
+
+def seen_url(team, release):
+    return reverse("portal-correction-seen", args=[team.numeric.pk, release.pk])
+
+
+def test_each_release_stays_until_seen_and_records_exact_history(client, recipient):
+    team = recipient
+    changed = corrected(team)
+    latest = release_result(
+        team.numeric, team.analyst, team.reviewer, value="4.200", reason="Private source"
+    )
+    home = reverse("portal:home")
+    pending = client.get(home)
+    assert [r.release_id for r in pending.context["corrections"]] == [latest.pk, changed.pk]
+    assert AccessRecord.objects.filter(
+        request_ref=pending["X-Request-ID"], account=team.account
+    ).exists()
+    assert b"4.200" not in pending.content
+    assert client.get(seen_url(team, changed)).status_code == 405
+    for url in (team.detail_url, team.visit_url, team.list_url):
+        response = client.get(url)
+        text = main(response)
+        for expected in (b"Corrected", b"1.1100 AU", b"4.200 AU", b"Previous release"):
+            assert expected in text
+        assert b"Private" not in response.content
+    assert b"3.40 AU" in main(client.get(team.detail_url))
+    assert client.post(seen_url(team, changed)).status_code == 302
+    seen = CorrectionAcknowledgement.objects.get()
+    assert seen.release == changed and seen.user == team.account and seen.seen_at
+    event = AuditEvent.objects.get(action="result.correction_seen")
+    assert event.object_id == str(seen.pk) and event.actor == team.account
+    assert event.after == {"release": changed.pk}
+    assert client.post(seen_url(team, changed)).status_code == 404
+    assert b"3.40 AU" not in main(client.get(team.detail_url))
+    assert [r.release_id for r in unseen_corrections(team.account)] == [latest.pk]
+    with pytest.raises(DatabaseError), transaction.atomic():
+        CorrectionAcknowledgement.objects.update(release=latest)
+    with pytest.raises(DatabaseError), transaction.atomic():
+        seen.delete()
+    assert client.post(seen_url(team, latest)).status_code == 302
+    assert b"corrections-heading" not in main(client.get(home))
+    assert b"Mark as seen" not in main(client.get(team.detail_url))
+    assert not outstanding_corrections(team.supervisor, team.study.pk).exists()
+
+
+def test_pending_and_returned_values_never_replace_the_previous_release(client, recipient):
+    team = recipient
+    first = release_result(team.numeric, team.analyst, team.reviewer)
+    submit_result(
+        actor=team.analyst,
+        request_id=team.numeric.pk,
+        value="92.100",
+        qc="pass",
+        expected_revision=1,
+        reason="Private evidence",
+    )
+    assert client.post(seen_url(team, first)).status_code == 404
+    for url in (team.list_url, team.visit_url, team.detail_url):
+        page = client.get(url)
+        assert b"Correction in progress" in main(page) and b"3.40 AU" in main(page)
+        assert b"92.100" not in page.content and b"Private" not in page.content
+    review_result(
+        actor=team.reviewer,
+        request_id=team.numeric.pk,
+        decision="return",
+        expected_revision=2,
+        reason="Private concern",
+    )
+    assert not unseen_corrections(team.account).exists()
+    release_result(team.numeric, team.analyst, team.reviewer, value="2.003", reason="Rechecked")
+    detail = main(client.get(team.detail_url))
+    assert b"3.40 AU" in detail and b"2.003 AU" in detail and b"92.100" not in detail
+    assert b"Correction in progress" not in detail
+
+
+def test_acknowledgement_is_personal_and_limited_to_current_recipients(client, recipient):
+    team = recipient
+    second = User.objects.create_user(
+        "another", email="two@example.invalid", client=team.account.client
+    )
+    grant = PortalAccess.objects.create(user=second, client=team.account.client)
+    grant.sites.add(team.visit.participant.site)
+    set_recipient(
+        actor=team.supervisor,
+        study_id=team.study.pk,
+        study_site_id=team.recipient.study_site_id,
+        user_id=second.pk,
+        granted=True,
+        expected_revision=team.recipient.pk,
+        reason="Cover",
+    )
+    changed = corrected(team)
+    url = seen_url(team, changed)
+    staff = reverse("study-site-results", args=[team.study.pk])
+    client.force_login(team.supervisor)
+    response = client.get(staff)
+    assert {row.recipient_id for row in response.context["corrections"]} == {
+        team.account.pk,
+        second.pk,
+    }
+    assert b"1.1100" not in response.content
+    assert client.post(url).status_code == 403
+    client.force_login(team.analyst)
+    assert client.get(staff).status_code == 403
+    client.force_login(team.account)
+    assert client.post(url).status_code == 302
+    assert [r.recipient_id for r in outstanding_corrections(team.supervisor, team.study.pk)] == [
+        second.pk
+    ]
+    client.force_login(second)
+    assert b"corrections-heading" in main(client.get(reverse("portal:home")))
+    grant.sites.clear()
+    assert client.post(url).status_code == 404
+    assert not outstanding_corrections(team.supervisor, team.study.pk).exists()
+    assert CorrectionAcknowledgement.objects.count() == 1
+
+
+@pytest.mark.parametrize("loss", ["locked", "hidden", "different_client", "recipient", "link"])
+def test_correction_rechecks_authorization_after_the_page_opens(client, recipient, loss):
+    team = recipient
+    changed = corrected(team)
+    assert b"Mark as seen" in main(client.get(team.detail_url))
+    if loss == "locked":
+        StudyCloseout.objects.create(
+            study=team.study,
+            actor=team.supervisor,
+            revision=1,
+            locked=True,
+            checklist={},
+            reason="Close study",
+        )
+    elif loss == "hidden":
+        set_visibility(
+            actor=team.supervisor,
+            study_id=team.study.pk,
+            test_code="MX1",
+            shown=False,
+            expected_revision=team.visibility.pk,
+            reason="Restrict",
+        )
+    elif loss == "different_client":
+        other = make_visit(code="OTHER")
+        account = User.objects.create_user(
+            "elsewhere", email="other@example.invalid", client=other.participant.site.client
+        )
+        PortalAccess.objects.create(user=account, client=account.client, whole_organization=True)
+        client.force_login(account)
+    elif loss == "recipient":
+        set_recipient(
+            actor=team.supervisor,
+            study_id=team.study.pk,
+            user_id=team.account.pk,
+            study_site_id=team.recipient.study_site_id,
+            granted=False,
+            expected_revision=team.recipient.pk,
+            reason="End assignment",
+        )
+    else:
+        team.study.study_sites.update(is_active=False)
+    response = client.post(seen_url(team, changed))
+    if loss == "locked":
+        assert response.status_code == 302
+        detail = main(client.get(team.detail_url))
+        assert b"Study locked" in detail and b"Mark as seen" not in detail
+    else:
+        assert response.status_code == 404 and client.get(team.detail_url).status_code == 404
+        assert b"corrections-heading" not in main(client.get(reverse("portal:home")))
+    assert not CorrectionAcknowledgement.objects.exists()
+
+
+def test_earlier_unsigned_value_stays_hidden_under_signing_rule(client, recipient):
+    team = recipient
+    release_result(team.numeric, team.analyst, team.reviewer)
+    release_signing.save_rule(
+        actor=worker("admin"), enabled=True, expected_revision=0, reason="Require signatures"
+    )
+    password = token_urlsafe(20)
+    team.reviewer.set_password(password)
+    team.reviewer.save()
+    changed = submit_result(
+        actor=team.analyst,
+        request_id=team.numeric.pk,
+        value="8.000",
+        qc="pass",
+        reason="Corrected",
+        expected_revision=1,
+    )
+    review_result(
+        actor=team.reviewer,
+        request_id=team.numeric.pk,
+        decision="release",
+        expected_revision=2,
+        confirm_password=password,
+    )
+    for url in (team.detail_url, team.list_url, team.visit_url):
+        page = main(client.get(url))
+        assert b"8.000 AU" in page and b"3.40 AU" not in page
+    assert not unseen_corrections(team.account).exists()
+    assert client.post(seen_url(team, changed)).status_code == 404
+
+
+@pytest.mark.django_db(transaction=True)
+def test_concurrent_tabs_record_one_acknowledgement(recipient):
+    team = recipient
+    release = corrected(team)
+    start = Barrier(2)
+
+    def attempt():
+        try:
+            start.wait(timeout=10)
+            mark_seen(actor=team.account, request_id=team.numeric.pk, release_id=release.pk)
+            return True
+        except PermissionDenied:
+            return False
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(attempt) for _ in range(2)]
+        assert sum(f.result(timeout=20) for f in futures) == 1
+    assert CorrectionAcknowledgement.objects.count() == 1
+    assert AuditEvent.objects.filter(action="result.correction_seen").count() == 1
+
+
+def test_invalid_current_signature_also_blocks_earlier_notices(client, recipient, monkeypatch):
+    from results import signatures
+
+    team = recipient
+    release_signing.save_rule(
+        actor=worker("admin"), enabled=True, expected_revision=0, reason="Require signatures"
+    )
+    password = token_urlsafe(20)
+    team.reviewer.set_password(password)
+    team.reviewer.save()
+    releases = []
+    for revision, value in enumerate(("1.00", "2.00", "3.00"), 1):
+        releases.append(
+            submit_result(
+                actor=team.analyst,
+                request_id=team.numeric.pk,
+                value=value,
+                qc="pass",
+                expected_revision=revision - 1,
+                reason="Rechecked",
+            )
+        )
+        review_result(
+            actor=team.reviewer,
+            request_id=team.numeric.pk,
+            decision="release",
+            expected_revision=revision,
+            confirm_password=password,
+        )
+    home = reverse("portal:home")
+    assert len(client.get(home).context["corrections"]) == 2
+    matches = signatures.matches
+    monkeypatch.setattr(
+        signatures,
+        "matches",
+        lambda row, review, signature: (
+            review.result_id != releases[-1].pk and matches(row, review, signature)
+        ),
+    )
+    assert client.get(team.detail_url).status_code == 404
+    assert client.get(home).context["corrections"].paginator.count == 0
+    assert client.post(seen_url(team, releases[1])).status_code == 404
+    client.force_login(team.supervisor)
+    assert not client.get(reverse("study-site-results", args=[team.study.pk])).context[
+        "corrections"
+    ]
+
+
+def test_seen_and_audit_commit_together(recipient, monkeypatch):
+    team = recipient
+    release = corrected(team)
+
+    def fail(**kwargs):
+        raise RuntimeError("Audit failed")
+
+    monkeypatch.setattr("results.acknowledgements.record_event", fail)
+    with pytest.raises(RuntimeError, match="Audit failed"):
+        mark_seen(actor=team.account, request_id=team.numeric.pk, release_id=release.pk)
+    assert not CorrectionAcknowledgement.objects.exists()
+
+
+@pytest.mark.django_db(transaction=True)
+def test_correction_queues_batch_each_page(client, recipient, django_assert_max_num_queries):
+    team = recipient
+    for _ in range(11):
+        visit = make_visit(study=team.study, site=team.visit.participant.site)
+        row = make_specimen(visit).test_requests.get(requirement__test_code="MX1")
+        release_result(row, team.analyst, team.reviewer)
+        release_result(row, team.analyst, team.reviewer, value="8.00", reason="Correction")
+    home = reverse("portal:home")
+    staff = reverse("study-site-results", args=[team.study.pk])
+    # Include the first staff visit's preference write, both decision histories
+    # and the fixed cost of loading correction releases and signatures.
+    for user, url, limit in ((team.account, home, 35), (team.supervisor, staff, 51)):
+        client.force_login(user)
+        with django_assert_max_num_queries(limit):
+            page = client.get(url).context["corrections"]
+        assert len(page) == 10 and page.paginator.count == 11
+        last = client.get(url, {"corrections": 2}).context["corrections"]
+        assert len(last) == 1 and last[0].release_id not in {r.release_id for r in page}

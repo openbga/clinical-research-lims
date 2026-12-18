@@ -5,13 +5,21 @@
   ],
   "title": "Client portal home",
   "purpose": "See what the laboratory has on file for your organization, the sites and contacts your account may see, and how to reach the laboratory.",
-  "summary": "Check the details the laboratory has for your organization or open study visits at sites your account can access. Contact the laboratory to correct a detail or ask about a missing site.",
+  "summary": "Check your organization’s details and open study visits at your sites. If you receive results, you can also find corrections waiting for you.",
   "tasks": [
     {
       "title": "Check visits and shipments",
       "steps": [
         "Select [[Open study visits]] for your sites. Look for visits awaiting a manifest or a reply.",
         "If a visit is missing, check [[Sites]] and ask the laboratory to confirm your site access and the study assignment."
+      ]
+    },
+    {
+      "title": "Check a corrected result",
+      "steps": [
+        "Under [[Corrections to review]], select the test code for the participant and visit you want to check.",
+        "Compare the two released values and check the revision numbers.",
+        "On the result page, select [[Mark as seen]] for the revision you checked."
       ]
     },
     {
@@ -29,13 +37,8 @@
     {
       "title": "Contact the laboratory",
       "steps": [
-        "Read the [[Your laboratory]] panel and use its phone number, email or address."
-      ]
-    },
-    {
-      "title": "Correct a detail or a contact",
-      "steps": [
-        "Contact the laboratory using the details in [[Your laboratory]]. It makes the change."
+        "Read the [[Your laboratory]] panel and use its phone number, email or address.",
+        "To correct a detail or a contact, ask the laboratory to update its records."
       ]
     }
   ],
@@ -73,6 +76,14 @@
           "label": "Announcements",
           "description": "Laboratory announcements showing now for client portal accounts, newest first. Nothing is drawn when there are none."
         }
+      ]
+    },
+    {
+      "title": "Corrections to review",
+      "paragraphs": [
+        "Only named recipients see corrections for shared tests at sites they can still access. Each row identifies a released correction you have yet to acknowledge. The newest appear first, ten per page. The list disappears when none remain.",
+        "Check the study, site, participant code, visit, revision and correction time in the laboratory’s time zone. Select the test code to open the result. The laboratory records access. If a page has no available corrections, try another page.",
+        "Email notices are off by default. If the laboratory turns them on, they contain a sign-in link and no study details. Check the portal even if you receive no email."
       ]
     },
     {
@@ -167,6 +178,11 @@
     "portalresearch/tests/test_portal.py",
     "studies/permissions.py",
     "results/site_results.py",
-    "studies/site_results.py"
+    "studies/site_results.py",
+    "results/correction_notices.py",
+    "portalresearch/templates/portalresearch/result.html",
+    "portalresearch/templates/portalresearch/_corrections.html",
+    "results/acknowledgements.py",
+    "results/models.py"
   ]
 }

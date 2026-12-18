@@ -58,6 +58,7 @@ ENTRANCE_ROUTES = {
 
 # Not pages: POST-only actions that redirect, and downloads, PDFs, archives and probes.
 NON_PAGE_ROUTES = {
+    "portal-correction-seen",
     "storage-download",
     "result-template",
     "instrument-template",

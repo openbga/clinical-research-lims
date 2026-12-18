@@ -1,13 +1,21 @@
 {
   "title": "Accueil du portail client",
   "purpose": "Consultez les données enregistrées par le laboratoire pour votre organisme, les centres et contacts accessibles à votre compte, ainsi que les coordonnées du laboratoire.",
-  "summary": "Vérifiez les données de votre organisme ou ouvrez les visites d’étude de vos centres. Contactez le laboratoire pour corriger une information ou vous renseigner sur un centre qui manque.",
+  "summary": "Vérifiez les informations de votre organisme et ouvrez les visites d’étude de vos centres. Si vous recevez des résultats, vous trouverez aussi les corrections en attente.",
   "tasks": [
     {
       "title": "Consulter les visites et les expéditions",
       "steps": [
         "Sélectionnez [[Ouvrir les visites d’étude]] pour vos centres. Repérez celles qui attendent un manifeste ou une réponse.",
         "Si une visite manque, vérifiez [[Centres]] et demandez au laboratoire de confirmer votre accès au centre et son rattachement à l’étude."
+      ]
+    },
+    {
+      "title": "Vérifier un résultat corrigé",
+      "steps": [
+        "Sous [[Corrections à consulter]], ouvrez l’analyse du participant et de la visite à vérifier.",
+        "Comparez les deux valeurs libérées et vérifiez les numéros de révision.",
+        "Sur la page du résultat, sélectionnez [[Marquer comme vu]] pour la révision vérifiée."
       ]
     },
     {
@@ -25,13 +33,8 @@
     {
       "title": "Contacter le laboratoire",
       "steps": [
-        "Ouvrez le panneau [[Votre laboratoire]] et utilisez le numéro de téléphone, l’e-mail ou l’adresse postale."
-      ]
-    },
-    {
-      "title": "Corriger une information ou un contact",
-      "steps": [
-        "Utilisez les coordonnées de [[Votre laboratoire]] pour contacter le laboratoire. Le laboratoire effectuera la modification."
+        "Ouvrez le panneau [[Votre laboratoire]] et utilisez le numéro de téléphone, l’e-mail ou l’adresse postale.",
+        "Pour corriger une information ou un contact, demandez au laboratoire de mettre ses dossiers à jour."
       ]
     }
   ],
@@ -69,6 +72,14 @@
           "label": "Annonces",
           "description": "Annonces du laboratoire visibles à ce moment pour les comptes du portail client, de la plus récente à la plus ancienne. En l’absence d’annonce, la section ne s’affiche pas."
         }
+      ]
+    },
+    {
+      "title": "Corrections à consulter",
+      "paragraphs": [
+        "Seuls les destinataires désignés voient les corrections des analyses partagées des centres auxquels ils ont toujours accès. Chaque ligne indique une correction libérée dont vous devez encore confirmer la lecture. Les plus récentes figurent en premier, dix par page. La liste disparaît quand il n’en reste aucune.",
+        "Vérifiez l’étude, le centre, le code du participant, la visite, la révision et l’heure de correction dans le fuseau horaire du laboratoire. Sélectionnez le code d’analyse pour ouvrir le résultat. Le laboratoire enregistre l’accès. Si aucune correction n’est disponible sur une page, consultez une autre page.",
+        "Les avis par e-mail sont désactivés par défaut. Si le laboratoire les active, ils contiennent un lien de connexion et aucune donnée d’étude. Consultez le portail même si vous ne recevez aucun e-mail."
       ]
     },
     {

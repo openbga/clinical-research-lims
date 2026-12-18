@@ -18,6 +18,13 @@
         "Consulte [[Recipientes]] para ver el estado de la recepción y las llegadas imprevistas.",
         "En [[Consultas del laboratorio]], seleccione [[Responder consulta]] junto a la pregunta que puede responder."
       ]
+    },
+    {
+      "title": "Comprobar un resultado corregido",
+      "steps": [
+        "Seleccione el código de prueba de un resultado marcado como [[Corregido]].",
+        "Compare los dos valores liberados y compruebe los números de revisión."
+      ]
     }
   ],
   "good_to_know": [
@@ -166,6 +173,18 @@
         {
           "label": "Liberado, Revisión, Firma",
           "description": "Hora de liberación en la zona del laboratorio y número de revisión. Si hay firma, se muestra quién aprobó el resultado, la hora y el significado de la firma. Si es obligatoria, se ocultan los valores sin firma. Si no puede verificarse, contacte al laboratorio."
+        },
+        {
+          "label": "Corrección en curso",
+          "description": "El laboratorio está preparando una corrección. El último valor liberado sigue visible hasta que el laboratorio libere otro. El portal oculta los valores pendientes y los motivos."
+        },
+        {
+          "label": "Corregido",
+          "description": "La fecha de liberación indica cuándo emitió el laboratorio la corrección. Puede haber saltos en la numeración si el laboratorio no liberó alguna revisión."
+        },
+        {
+          "label": "Liberación anterior",
+          "description": "El valor y la revisión de la liberación anterior. Si la firma anterior no es válida o falta una firma obligatoria, el resultado sigue marcado como corregido, pero no puede ver el valor anterior ni confirmar la corrección."
         }
       ]
     }

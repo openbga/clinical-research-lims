@@ -19,10 +19,17 @@
       "steps": [
         "Open [[More filters]], set [[Released from]] or [[Released to]] and select [[Apply]]."
       ]
+    },
+    {
+      "title": "Check a corrected result",
+      "steps": [
+        "Select the test code for a result marked [[Corrected]].",
+        "Compare the two released values and check the revision numbers."
+      ]
     }
   ],
   "good_to_know": [
-    "Only the latest released revision appears. A pending entry, hold or return never reveals a new value.",
+    "When you see [[Correction in progress]], the result still shows the last value the laboratory released.",
     "[[No result reported]] means the laboratory closed the request without a result. The reason stays private.",
     "If a result disappears, ask the laboratory to check your access and whether the study still shares the test."
   ],
@@ -77,6 +84,18 @@
         {
           "label": "Released, Revision, Signature",
           "description": "Release time in the laboratory time zone and revision number. A signed release also shows who approved it, the signing time and the meaning. When signing is required, unsigned values are hidden. If the signature cannot be verified, contact the laboratory."
+        },
+        {
+          "label": "Correction in progress",
+          "description": "The last released value stays visible while the laboratory works on a correction. Pending values and reasons stay private."
+        },
+        {
+          "label": "Corrected",
+          "description": "The release date tells you when the laboratory issued the correction. Revision numbers can skip entries the laboratory never released."
+        },
+        {
+          "label": "Previous release",
+          "description": "The value and revision released just before the correction. If the earlier signature is invalid or a required signature is missing, the result still shows Corrected. You cannot see the earlier value or acknowledge that correction."
         }
       ]
     }

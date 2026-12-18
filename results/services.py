@@ -33,7 +33,7 @@ from studies.models import ResultFormat, StudyMember, Visit
 from studies.permissions import lock_study, staff_studies
 from studies.validators import DECIMAL, validate_export_text
 
-from . import csv_entry, ranges, signatures
+from . import correction_notices, csv_entry, ranges, signatures
 from .models import (
     MAX_QUALITATIVE,
     Decision,
@@ -605,6 +605,8 @@ def review_result(
             obj=result,
             after=after,
         )
+        if decision == Decision.RELEASE:
+            correction_notices.record(request, result)
 
     return review
 

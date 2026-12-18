@@ -1,13 +1,20 @@
 {
   "title": "Détails du résultat",
   "purpose": "Vérifiez une analyse et les détails de sa libération.",
-  "summary": "Consultez le résultat du participant pour cette visite. Vous devez être destinataire de l’étude dans ce centre.",
+  "summary": "En tant que destinataire désigné pour ce centre de l’étude, vous pouvez lire le résultat libéré de cette visite et confirmer la lecture de chaque correction.",
   "tasks": [
     {
       "title": "Vérifier une libération",
       "steps": [
         "Vérifiez le participant, l’étude et le centre avant de lire la [[Valeur]].",
         "Vérifiez l’heure sous [[Libéré]] et comparez le numéro de révision à vos dossiers."
+      ]
+    },
+    {
+      "title": "Vérifier un résultat corrigé",
+      "steps": [
+        "Comparez les deux valeurs libérées et vérifiez les numéros de révision.",
+        "Sélectionnez [[Marquer comme vu]] pour la révision vérifiée. Pour une correction antérieure, utilisez le bouton de la ligne correspondante."
       ]
     },
     {
@@ -18,15 +25,17 @@
     }
   ],
   "good_to_know": [
-    "Seule la dernière révision libérée apparaît. Une saisie en attente, bloquée ou renvoyée ne révèle aucune nouvelle valeur.",
+    "Si vous voyez [[Correction en cours]], la valeur affichée reste la dernière que le laboratoire a libérée.",
     "[[Aucun résultat communiqué]] signifie que le laboratoire a clos la demande sans résultat. Le motif reste confidentiel.",
-    "Si un résultat disparaît, demandez au laboratoire de vérifier vos droits et si l’étude partage toujours cette analyse."
+    "Si un résultat disparaît, demandez au laboratoire de vérifier vos droits et si l’étude partage toujours cette analyse.",
+    "Chaque destinataire confirme séparément. Votre confirmation retire cette révision de votre liste et de la liste de suivi du laboratoire pour votre compte."
   ],
   "sections": [
     {
       "title": "Lire un résultat",
       "paragraphs": [
-        "Vous devez avoir accès au centre et être destinataire pour ce centre et cette étude. L’organisme, le centre et son rattachement à l’étude doivent être actifs. Seules les analyses partagées apparaissent. Les analyses protégées restent masquées. Le laboratoire enregistre les accès."
+        "Vous devez avoir accès au centre et être destinataire pour ce centre et cette étude. L’organisme, le centre et son rattachement à l’étude doivent être actifs. Seules les analyses partagées apparaissent. Les analyses protégées restent masquées. Le laboratoire enregistre les accès.",
+        "Ouvrir le résultat laisse la correction dans votre liste. Vous pouvez confirmer uniquement si l’étude est ouverte, si vous avez toujours accès au résultat et si les deux libérations respectent les exigences de signature. Si la révision n’est plus disponible, rouvrez le résultat ou contactez le laboratoire."
       ],
       "items": [
         {
@@ -52,6 +61,26 @@
         {
           "label": "Résultats",
           "description": "Retour à la liste avec les filtres du lien du résultat."
+        },
+        {
+          "label": "Correction en cours",
+          "description": "Le laboratoire prépare une correction. La dernière valeur libérée reste visible jusqu’à la libération de la suivante. Le portail masque les valeurs en attente et les motifs."
+        },
+        {
+          "label": "Corrigé",
+          "description": "La date de libération indique quand le laboratoire a publié la correction. La numérotation peut sauter des révisions que le laboratoire n’a pas libérées."
+        },
+        {
+          "label": "Libération précédente",
+          "description": "Valeur et révision de la libération précédente. Si la signature précédente est invalide ou si une signature obligatoire manque, la correction reste signalée. Vous ne pouvez alors ni voir la valeur précédente ni confirmer la correction."
+        },
+        {
+          "label": "Corrections antérieures à consulter",
+          "description": "Chaque ligne indique une correction antérieure en attente de confirmation, avec sa révision, son heure de libération, sa valeur corrigée et la valeur et la révision remplacées. Utilisez l’action de la ligne pour cette révision. L’action principale ne concerne que la dernière libération."
+        },
+        {
+          "label": "Marquer comme vu",
+          "description": "À chaque confirmation, le laboratoire conserve votre compte, la date, l’heure et la révision exacte. Cette action est irréversible. Elle confirme uniquement que vous avez vu la correction. L’évaluation de l’investigateur reste distincte."
         }
       ]
     }
