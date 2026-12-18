@@ -217,7 +217,7 @@ selected value with its original precision and any agreed range fields.
    and active study site link are also required. If either lapses and is restored, a
    still-current recipient decision applies again.
 4. In the demo, sign in as `demo_client` and open **Results**. Filter by participant,
-   visit or release date. For `A-002`, open the baseline `MX1` result. Revision 2
+   visit or release date. For `A-001`, open the follow-up `MX1` result. Revision 2
    reports the selected observation, `4.16 AU`. Follow the visit link to see the
    result alongside the containers. The list, visit and result openings record access.
 

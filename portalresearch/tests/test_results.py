@@ -202,7 +202,7 @@ def test_site_scope_is_rechecked_before_opening_any_result(client, recipient, lo
     team = recipient
     release_result(team.numeric, team.analyst, team.reviewer)
     if loss == "grant":
-        team.grant.ends_at = timezone.now() - timedelta(seconds=1)
+        team.grant.ends_at = timezone.now() - timedelta(days=1)
         team.grant.save()
     else:
         team.study.study_sites.update(is_active=False)

@@ -200,7 +200,7 @@ def test_scope_stale_settings_expiry_and_permanent_decisions(closeout_team, staf
         user=t.portal,
         actor=t.manager,
         reason="Expired",
-        ends_at=timezone.now() - timedelta(seconds=1),
+        ends_at=timezone.now() - timedelta(days=1),
         granted=True,
         revision=2,
     )
