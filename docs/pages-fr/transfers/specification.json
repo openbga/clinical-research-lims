@@ -16,6 +16,7 @@
       "title": "Réviser une spécification",
       "steps": [
         "Partez de la spécification enregistrée. Vérifiez les nouvelles analyses et colonnes avant de modifier les autres en-têtes.",
+        "Sous [[En-têtes facultatifs de l’intervalle]], indiquez un en-tête pour chaque colonne de l’intervalle demandée par le promoteur. Effacez un en-tête pour omettre la colonne.",
         "Expliquez la modification dans [[Motif de cette version]] puis sélectionnez [[Enregistrer la spécification]].",
         "Vérifiez le prochain aperçu sur la page de l’étude. Les fichiers précédents conservent leur spécification d’origine."
       ]
@@ -48,7 +49,7 @@
     {
       "title": "En-têtes des colonnes CSV",
       "paragraphs": [
-        "Chaque champ requiert un en-tête. Commencez par une lettre de l’alphabet anglais et utilisez au maximum 40 lettres de cet alphabet, chiffres ou tirets bas. Les en-têtes doivent être uniques, quelle que soit leur casse. Le CSV en UTF-8 sépare les valeurs par des virgules et les place entre guillemets dans l’ordre affiché.",
+        "Chaque champ de cette section requiert un en-tête. Commencez par une lettre de l’alphabet anglais et utilisez au maximum 40 lettres de cet alphabet, chiffres ou tirets bas. Les en-têtes doivent être uniques, quelle que soit leur casse. Le CSV en UTF-8 sépare les valeurs par des virgules et les place entre guillemets dans l’ordre affiché.",
         "Les mesures numériques, les observations qualitatives en texte et les codes de résultat du laboratoire utilisent les mêmes colonnes. Les spécifications existantes conservent leurs en-têtes. Importez les identifiants et les résultats comme texte pour conserver les espaces ainsi que les zéros initiaux et finaux.",
         "Une demande close sans résultat ne produit aucune ligne de transfert. Convenez avec le promoteur de la gestion des codes-barres répétés, des références aux libérations antérieures pour les corrections et du signalement séparé des résultats absents."
       ],
@@ -128,6 +129,27 @@
         {
           "label": "Révision précédente du résultat",
           "description": "Révision du résultat dans le fichier précédent. Le champ reste vide lors de la première livraison."
+        }
+      ]
+    },
+    {
+      "title": "En-têtes facultatifs de l’intervalle",
+      "paragraphs": [
+        "Le CSV ajoute à la fin chaque colonne nommée ici. Respectez les mêmes règles que pour les autres en-têtes. Laissez un en-tête vide pour omettre la colonne. Les transferts antérieurs conservent leurs colonnes.",
+        "Les limites et l’indicateur proviennent de la révision libérée, même après correction de l’intervalle. Les trois champs restent vides pour les résultats qualitatifs et codés."
+      ],
+      "items": [
+        {
+          "label": "Limite inférieure de l’intervalle",
+          "description": "Limite inférieure dans l’unité d’origine, avec les zéros finaux. Le champ reste vide si aucune limite inférieure n’a été enregistrée."
+        },
+        {
+          "label": "Limite supérieure de l’intervalle",
+          "description": "Limite supérieure dans l’unité d’origine, avec les zéros finaux. Le champ reste vide si aucune limite supérieure n’a été enregistrée."
+        },
+        {
+          "label": "Indicateur de l’intervalle",
+          "description": "Pour les résultats numériques, low signifie sous la limite inférieure, high au-dessus de la limite supérieure et within dans l’intervalle, limites incluses. Le code none indique qu’aucun intervalle n’a été enregistré."
         }
       ]
     },

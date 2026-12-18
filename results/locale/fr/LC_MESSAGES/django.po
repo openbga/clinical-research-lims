@@ -237,8 +237,8 @@ msgid "Choose a quality control disposition."
 msgstr "Choisissez une conclusion pour le contrôle qualité."
 
 #: services.py:139
-msgid "An amendment must change the value, precision or QC disposition."
-msgstr "Une modification doit changer la valeur, la précision ou la conclusion du contrôle qualité."
+msgid "An amendment must change the value, precision, reference range or QC disposition."
+msgstr "Une modification doit changer la valeur, la précision, l’intervalle de référence ou la conclusion du contrôle qualité."
 
 #: services.py:187
 #, python-format
@@ -1012,3 +1012,48 @@ msgstr "La demande a été close sans résultat."
 #: results/views.py:294
 msgid "Request reopened."
 msgstr "La demande a été rouverte."
+
+#: models.py
+msgctxt "reference range"
+msgid "Low"
+msgstr "Bas"
+
+#: models.py
+msgctxt "reference range"
+msgid "High"
+msgstr "Élevé"
+
+#: models.py
+msgctxt "reference range"
+msgid "Within range"
+msgstr "Dans l’intervalle"
+
+#: models.py
+msgctxt "reference range"
+msgid "No range"
+msgstr "Sans intervalle"
+
+#: ranges.py templates/results/action.html templates/results/_range_date.html templates/results/worklist.html
+msgid "Reference range"
+msgstr "Intervalle de référence"
+
+#: ranges.py templates/results/action.html templates/results/_range_date.html templates/results/worklist.html
+msgid "Recorded range"
+msgstr "Intervalle enregistré"
+
+#: ranges.py templates/results/action.html templates/results/_range_date.html templates/results/worklist.html
+msgid "Review corrected range"
+msgstr "Vérifier l’intervalle corrigé"
+
+#: ranges.py templates/results/action.html templates/results/_range_date.html templates/results/worklist.html
+msgid "Collection date"
+msgstr "Date de prélèvement"
+
+#: ranges.py templates/results/action.html templates/results/_range_date.html templates/results/worklist.html
+msgid "Receipt date used because collection time is unknown"
+msgstr "Date de réception utilisée car l’heure du prélèvement est inconnue"
+
+#: ranges.py templates/results/action.html templates/results/_range_date.html templates/results/worklist.html
+#, python-format
+msgid "%(limits)s %(unit)s (version %(version)s)"
+msgstr "%(limits)s %(unit)s (version %(version)s)"

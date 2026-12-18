@@ -1,0 +1,69 @@
+{
+  "id": "studies-ranges",
+  "routes": [
+    "study-ranges"
+  ],
+  "title": "Reference ranges",
+  "purpose": "Set and review limits for published numeric tests.",
+  "summary": "Check which limits apply to a test on a given collection date. Add a version for a new date or correct an earlier entry.",
+  "tasks": [
+    {
+      "title": "Set limits",
+      "steps": [
+        "Find the code and unit under [[Published numeric tests]].",
+        "Select [[Record range]] and enter the date, limits, source and reason."
+      ]
+    },
+    {
+      "title": "Fix an entry",
+      "steps": [
+        "Check the test, unit, version and start date in [[Version history]].",
+        "Select [[Correct range]] on that version. Check the replacement and explain the correction."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The latest applicable start date takes precedence. If collection time is unknown, the receipt date applies.",
+    "A correction keeps the original version and all submitted results unchanged.",
+    "A locked study allows review only."
+  ],
+  "sections": [
+    {
+      "title": "Tests and versions",
+      "items": [
+        {
+          "label": "Published numeric tests",
+          "description": "One row per exact code and unit, including earlier protocols, sorted by code then unit. If empty, publish a numeric test first."
+        },
+        {
+          "label": "Record range",
+          "description": "Start a new version on a distinct date. The first range starts at version 1 for this code and unit. Without applicable limits, a new numeric result shows No range."
+        },
+        {
+          "label": "Version history",
+          "description": "Each entry shows the test, unit, version, effective date, limits, source, author, recording time, reason and any replacement. A dash means no limit on that side. Both panels show ten entries per page. The newest change ends the first history page."
+        },
+        {
+          "label": "Correct range",
+          "description": "Replace an entry that has not already been replaced. A change of indicator flags the affected release in Results for staff who can see its value."
+        },
+        {
+          "label": "Access",
+          "description": "Assigned study managers and supervisors, and administrators, can review ranges. They can record or correct ranges only while the study is open."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/ranges.py",
+    "studies/urls.py",
+    "studies/locking.py",
+    "studies/tests/test_ranges.py",
+    "studies/views.py",
+    "studies/templates/studies/ranges.html",
+    "studies/templates/studies/_range_action.html",
+    "results/ranges.py"
+  ]
+}

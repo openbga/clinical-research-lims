@@ -16,6 +16,7 @@
       "title": "Revisar una especificación",
       "steps": [
         "Parta de la especificación guardada. Compruebe las pruebas y las columnas nuevas antes de cambiar otros encabezados.",
+        "En [[Encabezados opcionales del intervalo]], escriba un encabezado por cada columna del intervalo que necesite el patrocinador. Borre un encabezado para omitir la columna.",
         "Explique el cambio en [[Motivo de esta versión]] y seleccione [[Guardar especificación]].",
         "Compruebe la siguiente vista previa en la página del estudio. Las transferencias existentes conservan su formato original."
       ]
@@ -48,7 +49,7 @@
     {
       "title": "Encabezados de las columnas del CSV",
       "paragraphs": [
-        "Cada campo requiere un encabezado. Empiece por una letra del alfabeto inglés y use hasta 40 letras de ese alfabeto, dígitos o guiones bajos. Los encabezados deben ser únicos aunque difieran en mayúsculas o minúsculas. El CSV en UTF-8 separa los campos con comas y pone los valores entre comillas en el orden indicado.",
+        "Cada campo de esta sección requiere un encabezado. Empiece por una letra del alfabeto inglés y use hasta 40 letras de ese alfabeto, dígitos o guiones bajos. Los encabezados deben ser únicos aunque difieran en mayúsculas o minúsculas. El CSV en UTF-8 separa los campos con comas y pone los valores entre comillas en el orden indicado.",
         "Las mediciones numéricas, las observaciones cualitativas en texto y los códigos de resultados de laboratorio usan las mismas columnas. Las especificaciones existentes conservan sus encabezados. Importe los identificadores y resultados como texto para conservar los espacios y los ceros iniciales y finales.",
         "Una solicitud cerrada sin resultado no genera una fila de transferencia. Acuerde con el patrocinador cómo tratar los códigos de barras repetidos, las referencias a liberaciones anteriores para las correcciones y la notificación por separado de resultados ausentes."
       ],
@@ -128,6 +129,27 @@
         {
           "label": "Revisión anterior del resultado",
           "description": "La revisión que figura en el archivo anterior. Queda vacío en la primera entrega."
+        }
+      ]
+    },
+    {
+      "title": "Encabezados opcionales del intervalo",
+      "paragraphs": [
+        "El CSV añade cada columna que nombre aquí. Siga las mismas reglas que para los demás encabezados. Deje el encabezado en blanco para omitir la columna. Las transferencias anteriores conservan sus columnas.",
+        "Los límites y el indicador corresponden a la revisión liberada, incluso después de corregir el intervalo. Los tres campos quedan en blanco para los resultados cualitativos y codificados."
+      ],
+      "items": [
+        {
+          "label": "Límite inferior del intervalo",
+          "description": "Límite inferior en la unidad original, con los ceros finales. Queda en blanco si no se registró un límite inferior."
+        },
+        {
+          "label": "Límite superior del intervalo",
+          "description": "Límite superior en la unidad original, con los ceros finales. Queda en blanco si no se registró un límite superior."
+        },
+        {
+          "label": "Indicador del intervalo",
+          "description": "En los resultados numéricos, low significa por debajo del límite inferior, high por encima del superior y within dentro del intervalo, incluidos los límites. El código none indica que no se registró un intervalo."
         }
       ]
     },

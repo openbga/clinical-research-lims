@@ -58,6 +58,9 @@ STAFF_NAV = (
         (
             "study-detail",
             "study-closeout",
+            "study-ranges",
+            "study-range-record",
+            "study-range-correct",
             "study-masking",
             "study-masking-protect",
             "study-masking-grant",

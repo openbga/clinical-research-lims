@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if study.locked %}{% status label=_("Locked") tone="hold" %}{% else %}{% status label=_("Open") tone="info" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ study.code }}</li>
+{% endpage_meta %}{% endblock %}
+{% block content %}
+{% if study.locked %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "You can review the ranges. Recording or correcting a range requires an open study." %}{% endnotice %}
+{% endif %}
+{% record_layout %}
+  {% fill lead %}
+  {% panel title=_("Published numeric tests") heading_id="tests-heading" focus_heading=True count=tests.paginator.count table=True %}
+    {% list_results items=tests paginate=False empty_title=_("No published numeric tests") empty_body=_("Publish a protocol with a numeric test before recording a range.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="tests-heading">
+        <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Unit" %}</th>{% if not study.locked %}<th scope="col">{% translate "Action" %}</th>{% endif %}</tr></thead>
+        <tbody>{% for item in tests %}
+          <tr>
+            <th scope="row" class="vr-wrap vr-break-anywhere">{{ item.test_code }}</th>
+            <td class="vr-wrap vr-break-anywhere">{{ item.unit }}</td>
+            {% if not study.locked %}<td><a class="btn btn-sm btn-outline-secondary" href="{% url 'study-range-record' study.pk item.requirement_id %}">{% translate "Record range" %}<span class="visually-hidden"> {{ item.test_code }} {{ item.unit }}</span></a></td>{% endif %}
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+      {% pagination page_obj=tests noun=_("tests") page_parameter="tests" fragment="tests-heading" fixed_size=True %}
+    {% endlist_results %}
+    {% fill footer %}{% translate "The collection date determines which limits apply. If collection time is unknown, the receipt date applies. A correction keeps earlier results unchanged." %}{% endfill %}
+  {% endpanel %}
+  {% endfill %}
+  {% history_panel events=history title=_("Version history") heading_id="history-heading" focus_heading=True class="vr-break-anywhere" count=history.paginator.count empty_title=_("No ranges recorded") %}
+    {% for item in history reversed %}
+      {% capture as title %}{{ item.test_code }} · {{ item.unit }} · {% blocktranslate with version=item.version %}Version {{ version }}{% endblocktranslate %} · {% translate "Effective from" %} {{ item.effective_on|date:"Y-m-d" }}{% endcapture %}
+      {% capture as limits %}{% translate "Lower limit" %} {{ item.lower_text|default:"—" }} · {% translate "Upper limit" %} {{ item.upper_text|default:"—" }} · {{ item.get_source_display }}{% endcapture %}
+      {% history_item title=title at=item.recorded_at actor=item.actor by=_("Recorded by") reason=item.reason detail=limits extra="studies/_range_action.html" %}
+    {% endfor %}
+    {% fill footer %}{% if history %}{% pagination page_obj=history noun=_("versions") page_parameter="history" fragment="history-heading" fixed_size=True %}{% endif %}{% endfill %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=study.code %}{% endblock %}

@@ -10,7 +10,7 @@ from core.forms import GroupedForm, SearchFilter, StyledForm
 from studies.models import validate_code
 
 from .acknowledgements import EDC_HEADER, MAX_BYTES, MAX_ROWS
-from .layout import DEFAULT_HEADERS, FIELDS, validate_header
+from .layout import DEFAULT_HEADERS, FIELDS, OPTIONAL_FIELDS, REQUIRED_FIELDS, validate_header
 from .models import State
 
 PRIVATE = _("Use a reference code only. Leave out names and participant details.")
@@ -62,7 +62,8 @@ class SpecificationForm(GroupedForm, StyledForm, forms.Form):
             self.fields[name] = forms.CharField(
                 label=FIELDS[key],
                 max_length=40,
-                initial=headers[key],
+                initial=headers.get(key, ""),
+                required=key in REQUIRED_FIELDS,
                 validators=[validate_header],
                 widget=forms.TextInput(attrs={"class": "form-control"}),
             )
@@ -70,14 +71,22 @@ class SpecificationForm(GroupedForm, StyledForm, forms.Form):
             (_("Sponsor test codes"), [(name, "col-md-6") for name in self.codes.values()]),
             (
                 _("CSV column headings"),
-                [(name, "col-md-4") for name in self.fields_by_key.values()],
+                [(self.fields_by_key[key], "col-md-4") for key in REQUIRED_FIELDS],
+            ),
+            (
+                _("Optional range headings"),
+                [(self.fields_by_key[key], "col-md-4") for key in OPTIONAL_FIELDS],
             ),
             (_("Version history"), [("reason", "col-12")]),
         )
 
     def values(self):
         return {
-            "headers": {key: self.cleaned_data[name] for key, name in self.fields_by_key.items()},
+            "headers": {
+                key: self.cleaned_data[name]
+                for key, name in self.fields_by_key.items()
+                if self.cleaned_data[name]
+            },
             "test_codes": {code: self.cleaned_data[name] for code, name in self.codes.items()},
             "expected_version": self.cleaned_data["expected_version"],
             "reason": self.cleaned_data["reason"],

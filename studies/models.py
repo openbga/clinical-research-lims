@@ -16,7 +16,7 @@ from django.db.models import F, Q
 from django.db.models.functions import Upper
 from django.utils.translation import gettext_lazy as _
 
-from .validators import validate_export_text
+from .validators import MAX_DECIMALS, MAX_DIGITS, validate_export_text
 
 validate_code = RegexValidator(
     r"\A[^\W_][\w./-]*\Z",
@@ -435,3 +435,65 @@ class Visit(models.Model):
     def requirements(self):
         """One row per expected container. The plan itself lists every test."""
         return self.plan.requirements.filter(container__isnull=True)
+
+
+class RangeSource(models.TextChoices):
+    LABORATORY = "laboratory", _("Laboratory")
+    SPONSOR = "sponsor", _("Sponsor")
+
+
+class ReferenceRange(models.Model):
+    """A dated decision for one published test and unit. Replacements preserve the original."""
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="reference_ranges")
+    test_code = models.CharField(max_length=40)
+    unit = models.CharField(max_length=30)
+    version = models.PositiveIntegerField()
+    replaces = models.OneToOneField(
+        "self", related_name="replacement", on_delete=models.PROTECT, null=True, blank=True
+    )
+    effective_on = models.DateField()
+    lower = models.DecimalField(
+        max_digits=MAX_DIGITS, decimal_places=MAX_DECIMALS, null=True, blank=True
+    )
+    upper = models.DecimalField(
+        max_digits=MAX_DIGITS, decimal_places=MAX_DECIMALS, null=True, blank=True
+    )
+    lower_places = models.PositiveSmallIntegerField(default=0)
+    upper_places = models.PositiveSmallIntegerField(default=0)
+    source = models.CharField(max_length=10, choices=RangeSource)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(
+                fields=("study", "test_code", "unit", "version"), name="study_range_version"
+            ),
+            models.CheckConstraint(
+                condition=(Q(lower__isnull=False) | Q(upper__isnull=False))
+                & Q(
+                    lower__lte=F("upper"),
+                    lower_places__lte=MAX_DECIMALS,
+                    upper_places__lte=MAX_DECIMALS,
+                ),
+                name="study_range_limits",
+            ),
+            models.CheckConstraint(
+                condition=Q(version__gt=0, source__in=RangeSource.values)
+                & ~Q(reason="")
+                & ~Q(unit="")
+                & ~Q(test_code=""),
+                name="study_range_evidence",
+            ),
+        ]
+
+    @property
+    def lower_text(self):
+        return "" if self.lower is None else f"{self.lower:.{self.lower_places}f}"
+
+    @property
+    def upper_text(self):
+        return "" if self.upper is None else f"{self.upper:.{self.upper_places}f}"

@@ -20,7 +20,7 @@ from core import access
 from core.concurrency import one_reading, reading_account
 from core.models import AccessKind
 
-from . import forms, protocols, scheduling, services
+from . import forms, protocols, ranges, scheduling, services
 from .locked_forms import locked_form
 from .locking import StudyLocked, is_locked
 from .models import Participant, Protocol, Requirement, StudyMember, StudySite, Visit, VisitPlan
@@ -448,4 +448,56 @@ def visit_status(request, studies, data, pk):
         editing_study=visit.participant.study_id,
         note=f"{label} ({visit.scheduled_on}). {note}",
         destructive=scheduled,
+    )
+
+
+@staff_form(MANAGERS)
+def range_action(request, studies, data, pk, target):
+    study = get_object_or_404(studies, pk=pk)
+    back = reverse("study-ranges", args=[study.pk])
+    initial = {}
+    if request.resolver_match.url_name == "study-range-correct":
+        item = get_object_or_404(study.reference_ranges, pk=target)
+        if data is None and hasattr(item, "replacement"):
+            raise Http404
+        replaces_id = item.pk
+        title = _("Correct range")
+        initial.update(
+            lower=item.lower_text,
+            upper=item.upper_text,
+            source=item.source,
+            effective_on=item.effective_on,
+        )
+        note = _("Replaces version %(version)s. Submitted results keep their original limits.") % {
+            "version": item.version
+        }
+    else:
+        item = get_object_or_404(ranges.published_numeric(study.pk), pk=target)
+        replaces_id = None
+        title = _("Record range")
+        note = _("Enter one or both limits. Submitted results keep their original limits.")
+    initial["expected_version"] = ranges.latest_version(study.pk, item.test_code, item.unit)
+    form = forms.RangeForm(data, initial=initial, unit=item.unit)
+
+    def save(values):
+        ranges.record_range(
+            actor=request.user,
+            study_id=study.pk,
+            test_code=item.test_code,
+            unit=item.unit,
+            replaces_id=replaces_id,
+            **values,
+        )
+        return back
+
+    access.note(request, AccessKind.RECORD, target=study)
+    return _show(
+        request,
+        form,
+        title,
+        save,
+        cancel_url=back,
+        record=_("Reference ranges"),
+        editing_study=study.pk,
+        note=f"{study.code} · {item.test_code} · {item.unit}. {note}",
     )

@@ -20,6 +20,7 @@
       "title": "Revise a layout",
       "steps": [
         "Start with the saved mapping. Check new tests and any new columns before changing other headings.",
+        "Under [[Optional range headings]], enter a heading for each range column the sponsor needs. Clear a heading to omit that column.",
         "Explain the change in [[Reason for this version]] and choose [[Save specification]].",
         "Check the next preview on the study page. Existing transfer files keep their original layout."
       ]
@@ -52,7 +53,7 @@
     {
       "title": "CSV column headings",
       "paragraphs": [
-        "Every field needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown.",
+        "Each field in this section needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown.",
         "Numeric measurements, qualitative text observations and laboratory result codes use the same columns. Existing specifications keep their saved headings. Import identifiers and results as text without trimming spaces or dropping leading or trailing zeros.",
         "A request closed without a result produces no transfer row. Agree with the sponsor how to handle repeated barcodes, prior release references for corrections and separate reporting of missing results."
       ],
@@ -136,6 +137,27 @@
       ]
     },
     {
+      "title": "Optional range headings",
+      "paragraphs": [
+        "The CSV appends each column you name here. Use the same heading rules as above. Leave a heading blank to omit that column. Earlier transfers keep their original columns.",
+        "Limits and indicators come from the released revision, even after a range correction. All three fields are blank for qualitative and coded results."
+      ],
+      "items": [
+        {
+          "label": "Range lower limit",
+          "description": "Lower limit in the original unit, including trailing zeros. Blank if no lower limit was recorded."
+        },
+        {
+          "label": "Range upper limit",
+          "description": "Upper limit in the original unit, including trailing zeros. Blank if no upper limit was recorded."
+        },
+        {
+          "label": "Range indicator",
+          "description": "For numeric results, low means below the lower limit, high means above the upper limit and within includes the limits. The code none means no range was recorded."
+        }
+      ]
+    },
+    {
       "title": "Version history and actions",
       "items": [
         {
@@ -178,6 +200,8 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "studies/masking.py",
-    "transfers/tests/test_request_deliveries.py"
+    "transfers/tests/test_request_deliveries.py",
+    "results/models.py",
+    "transfers/tests/test_reference_ranges.py"
   ]
 }

@@ -6,6 +6,9 @@ urlpatterns = [
     path("", views.study_list, name="study-list"),
     path("new/", actions.study_create, name="study-create"),
     path("<int:pk>/", views.study_detail, name="study-detail"),
+    path("<int:pk>/ranges/", views.reference_ranges, name="study-ranges"),
+    path("<int:pk>/ranges/record/<int:target>/", actions.range_action, name="study-range-record"),
+    path("<int:pk>/ranges/correct/<int:target>/", actions.range_action, name="study-range-correct"),
     path("<int:pk>/closeout/", closeout_views.study_closeout, name="study-closeout"),
     path("<int:pk>/masking/", masking_views.overview, name="study-masking"),
     path(

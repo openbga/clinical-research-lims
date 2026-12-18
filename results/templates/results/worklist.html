@@ -27,7 +27,11 @@
               <a class="vr-row-link vr-break-anywhere" href="{% url 'result-request-detail' row.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ specimen.barcode }}{% if row.grouped %} · {{ row.requirement.test_code }}{% endif %}</a>
               {% if row.is_masked %}{% status label=_("Masked") tone="info" plain=True %}{% endif %}
             </th>
-            <td>{% with state=row.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</td>
+            <td class="text-wrap">
+              {% with state=row.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}
+              {% if row.indicator %}<div class="small">{{ row.indicator|range_label }}</div>{% endif %}
+              {% if row.range_review %}{% status label=_("Review corrected range") tone="warning" plain=True %}{% endif %}
+            </td>
             <td class="vr-id">{{ specimen.visit.participant.study.code }}</td>
             <td class="text-wrap vr-break-anywhere"><span>{{ row.requirement.test_code }} · {{ row.requirement.get_result_format_display }}<br><span class="vr-muted small">{{ specimen.specimen_type }}</span></span></td>
             <td><time datetime="{{ specimen.received_at|date:'c' }}">{{ specimen.received_at|date:"Y-m-d H:i T" }}</time></td>

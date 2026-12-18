@@ -5,7 +5,6 @@ gap before the first revision, including decisions to close and reopen a request
 """
 
 import json
-import re
 from collections import Counter
 from decimal import Decimal
 from uuid import uuid4
@@ -27,16 +26,14 @@ from core.audit import record_event
 from core.concurrency import is_reading_account, one_reading
 from specimens.models import Specimen
 from specimens.selectors import eligible_specimens
-from studies.locking import require_open
+from studies.locking import LOCKED, StudyLocked, require_open, with_lock_state
 from studies.masking import masking_state, require_result_access
 from studies.models import ResultFormat, StudyMember, Visit
 from studies.permissions import lock_study, staff_studies
-from studies.validators import validate_export_text
+from studies.validators import DECIMAL, validate_export_text
 
-from . import csv_entry
+from . import csv_entry, ranges
 from .models import (
-    MAX_DECIMALS,
-    MAX_DIGITS,
     MAX_QUALITATIVE,
     Decision,
     Disposition,
@@ -50,9 +47,6 @@ from .models import (
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
 from .selectors import State, result_worklist, with_request_masking, with_result_state
 
-# Restrict the syntax before conversion. No floating point or exponent expansion and no
-# silent rounding by the database. The recorded number of places survives a database read.
-DECIMAL = re.compile(rf"-?[0-9]{{1,{MAX_DIGITS - MAX_DECIMALS}}}(?:\.[0-9]{{1,{MAX_DECIMALS}}})?")
 STALE = gettext_lazy("This result changed. Open the test request again and check its status.")
 
 
@@ -161,6 +155,9 @@ def _proof(actor, request, study_id, intent, latest, sequence):
         sequence,
         masking_state(actor, study_id),
     ]
+    if intent == "entry":
+        day, version = request.entry_range
+        payload.extend([str(day), version.pk if version else None])
     return salted_hmac("results.request", json.dumps(payload), algorithm="sha256").hexdigest()
 
 
@@ -179,6 +176,8 @@ def confirmation_token(*, actor, request_id, intent):
     study_id = request.specimen.visit.participant.study_id
     require_open(study_id)
     latest = _latest(actor, request, study_id, intent)
+    if intent == "entry":
+        request.entry_range = ranges.for_entry(request, study_id)
     return _proof(actor, request, study_id, intent, latest, request.disposition_sequence)
 
 
@@ -215,7 +214,7 @@ def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_se
         raise ValidationError(_("This specimen is no longer available for testing."))
     request = (
         TestRequest.objects.filter(pk=request_id, specimen__in=specimens)
-        .select_related("specimen", "requirement")
+        .select_related("specimen__visit__shipment", "requirement")
         .select_for_update(of=("self",))
         .first()
     )
@@ -231,6 +230,8 @@ def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_se
         or expected_sequence != sequence
     ):
         raise ValidationError(STALE, code="stale")
+    if intent == "entry":
+        request.entry_range = ranges.for_entry(request, study_id)
     if token is not None and (
         not isinstance(token, str)
         or not constant_time_compare(
@@ -266,8 +267,18 @@ def _observation(request, value, qc, reason, previous=None):
         **_value(requirement, value),
         reason=_reason(reason, required=previous is not None or qc == Quality.HOLD),
     )
-    if previous and previous.released_at and (result.value, qc) == (previous.value, previous.qc):
-        raise ValidationError(_("An amendment must change the value, precision or QC disposition."))
+    if result.number is not None:
+        result.range_on, result.reference_range = request.entry_range
+        result.range_indicator = ranges.compare(result.number, result.reference_range)
+    if (
+        previous
+        and previous.released_at
+        and (result.value, qc, result.reference_range_id)
+        == (previous.value, previous.qc, previous.reference_range_id)
+    ):
+        raise ValidationError(
+            _("An amendment must change the value, precision, reference range or QC disposition.")
+        )
     return result
 
 
@@ -328,7 +339,7 @@ def _entry_requests(actor, study_id, rows, lock):
         requests = TestRequest.objects.filter(pk__in=_locked_ids(requests))
     return (
         with_result_state(with_request_masking(actor, requests))
-        .select_related("specimen", "requirement")
+        .select_related("specimen__visit__shipment", "requirement")
         .annotate(
             eligible=Exists(eligible_specimens().filter(pk=OuterRef("specimen_id"))),
             **_confirmation_scope(actor, study_id, "entry"),
@@ -358,6 +369,7 @@ def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
         [target.protection_id, target.grant_id] != state for target in expected
     ):
         raise ValidationError(_("Result masking changed. Check the file and preview again."))
+    versions = ranges.index_ranges(study_id, (r for r in candidates if not r.is_masked))
     entries, targets, errors = [], [], []
     seen = set()
     for line, row in enumerate(rows, 2):
@@ -394,6 +406,7 @@ def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
             )
         else:
             try:
+                request.entry_range = ranges.applicable(request, versions)
                 observation = _observation(request, row.value, row.qc, row.reason)
             except ValidationError as exc:
                 errors.append(
@@ -423,6 +436,8 @@ def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
                         request.role_ids,
                         request.member_revision,
                         request.deactivation_id,
+                        observation.reference_range_id,
+                        observation.range_on.isoformat() if observation.range_on else "",
                     )
                 )
         seen.add(pair)
@@ -445,9 +460,11 @@ def _normalized_rows(rows, entries):
 def preview_import(*, actor, study_id, content, as_results=False):
     """Return six-column rows, or the unsaved observations for a format-aware preview."""
     require_role(actor, *ENTRY_ROLES)
-    if not staff_studies(actor).filter(pk=study_id).exists():
+    study = with_lock_state(staff_studies(actor)).filter(pk=study_id).first()
+    if study is None:
         raise PermissionDenied
-    require_open(study_id)
+    if study.locked:
+        raise StudyLocked(LOCKED)
     rows = csv_entry.read_rows(content)
     entries, targets = _first_entries(actor, study_id, rows)
     rows = _normalized_rows(rows, entries)

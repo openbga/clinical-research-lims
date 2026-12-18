@@ -1,0 +1,53 @@
+{
+  "title": "Intervalos de referencia",
+  "purpose": "Defina y revise límites para pruebas numéricas publicadas.",
+  "summary": "Compruebe qué límites corresponden a una prueba según la fecha de recogida. Añada una versión para otra fecha o corrija un registro anterior.",
+  "tasks": [
+    {
+      "title": "Definir límites",
+      "steps": [
+        "Busque el código y la unidad en [[Pruebas numéricas publicadas]].",
+        "Seleccione [[Registrar intervalo]] e indique la fecha, los límites, el origen y el motivo."
+      ]
+    },
+    {
+      "title": "Corregir un registro",
+      "steps": [
+        "Compruebe la prueba, la unidad, la versión y la fecha de inicio en [[Historial de versiones]].",
+        "Seleccione [[Corregir intervalo]] en esa versión. Compruebe los datos nuevos y explique la corrección."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Prevalece la fecha de inicio aplicable más reciente. Si se desconoce la hora de recogida, se usa la fecha de recepción.",
+    "Al corregir se conservan la versión original y todos los resultados enviados.",
+    "Un estudio bloqueado solo permite consultas."
+  ],
+  "sections": [
+    {
+      "title": "Pruebas y versiones",
+      "items": [
+        {
+          "label": "Pruebas numéricas publicadas",
+          "description": "Una fila por código y unidad exactos, incluidos los protocolos anteriores, por código y unidad. Si no hay filas, publique primero una prueba numérica."
+        },
+        {
+          "label": "Registrar intervalo",
+          "description": "Inicia una versión en otra fecha. La primera versión de este código y unidad es la 1. Sin límites aplicables, el nuevo resultado numérico se registra sin intervalo."
+        },
+        {
+          "label": "Historial de versiones",
+          "description": "Cada registro muestra prueba, unidad, versión, fecha de inicio, límites, origen, autor, hora de registro, motivo y posibles sustituciones. Un guion indica que falta ese límite. Ambos paneles muestran diez entradas por página. El cambio más reciente cierra la primera página del historial."
+        },
+        {
+          "label": "Corregir intervalo",
+          "description": "Sustituya un registro que aún no se haya sustituido. Si cambia el indicador, en Resultados se señala el resultado liberado al personal con acceso al valor."
+        },
+        {
+          "label": "Acceso",
+          "description": "Los gestores y supervisores asignados al estudio y los administradores pueden consultar los intervalos. Solo pueden registrarlos o corregirlos si el estudio está abierto."
+        }
+      ]
+    }
+  ]
+}

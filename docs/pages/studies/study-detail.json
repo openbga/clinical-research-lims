@@ -69,6 +69,10 @@
           "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace. When the study has protected tests, this link also requires an effective named grant for the study."
         },
         {
+          "label": "Reference ranges",
+          "description": "Set and review limits for published numeric tests. Assigned study managers and supervisors, and administrators, can review ranges. They can record or correct ranges only while the study is open."
+        },
+        {
           "label": "Study closeout",
           "description": "Assigned study managers and laboratory supervisors can review outstanding work, record a lock and read the decision history. An assigned supervisor can reopen a locked study for an approved correction. Administrators can do both."
         },
@@ -181,6 +185,7 @@
     "studies/templates/studies/schedule.html",
     "studies/actions.py",
     "e2e/test_studies_journey.py",
-    "studies/tests/test_protocol_grouping_views.py"
+    "studies/tests/test_protocol_grouping_views.py",
+    "studies/ranges.py"
   ]
 }

@@ -12,6 +12,8 @@ from django.db.models.functions import Coalesce
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy, pgettext_lazy
 
+from .layout import OPTIONAL_FIELDS
+
 
 class Specification(models.Model):
     study = models.ForeignKey("studies.Study", on_delete=models.PROTECT)
@@ -109,6 +111,10 @@ class TransferRow(models.Model):
     def delivery_label(self):
         change = self.cells.get("change", "")
         return DELIVERY_LABELS.get(change, change.title())
+
+    @property
+    def has_range_columns(self):
+        return not self.cells.keys().isdisjoint(OPTIONAL_FIELDS)
 
 
 DELIVERY_LABELS = {

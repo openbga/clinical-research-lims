@@ -24,7 +24,7 @@ from studies.locked_forms import locked_form
 from studies.locking import StudyLocked, is_locked
 from studies.permissions import staff_studies
 
-from . import csv_entry
+from . import csv_entry, ranges
 from .forms import (
     ConfirmImportForm,
     DispositionForm,
@@ -72,7 +72,7 @@ def result_list(request):
     can_enter = bool(effective_roles(actor).intersection(ENTRY_ROLES))
     return list_response(
         request,
-        queryset=_requests(actor),
+        queryset=ranges.with_indicators(_requests(actor)),
         columns=COLUMNS,
         default_sort="received",
         form_class=partial(WorklistFilter, studies=staff_studies(actor)),
@@ -94,7 +94,10 @@ def _record(request, pk, *, legacy, intent=None):
     actor = reading_account(request)
     lookup = {"specimen_id": pk, "grouped": False} if legacy else {"pk": pk}
     row = get_object_or_404(
-        _requests(actor).select_related("specimen__visit__plan__protocol"), **lookup
+        _requests(actor).select_related(
+            "specimen__visit__plan__protocol", "specimen__visit__shipment"
+        ),
+        **lookup,
     )
     specimen = row.specimen
     context = {
@@ -119,7 +122,9 @@ def _record(request, pk, *, legacy, intent=None):
     if intent and not (can_enter if intent == "entry" else can_review):
         raise PermissionDenied
     revisions = list(
-        row.results().select_related("entered_by", "review__reviewer").order_by("revision")
+        row.results()
+        .select_related("entered_by", "review__reviewer", "reference_range")
+        .order_by("revision")
     )
     is_entrant = any(r.entered_by_id == actor.pk for r in revisions)
     if intent and intent != "entry" and is_entrant:
@@ -247,6 +252,10 @@ def _show_action(request, context, form, intent, *, locked=False, stale=False):
             },
         )
     access.note(request, AccessKind.RECORD, target=latest or context["target"])
+    if intent == "entry":
+        row = context["test_request"]
+        day, version = ranges.for_entry(row, row.specimen.visit.participant.study_id)
+        context.update(range_on=day, version=version, limits=ranges.limits(version))
     if intent == "review" and context["prior_release"]:
         access.note(request, AccessKind.RECORD, target=context["prior_release"])
     if intent == Disposition.REOPEN:

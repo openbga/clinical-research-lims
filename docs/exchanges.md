@@ -116,6 +116,13 @@ Closure without a result stays in the laboratory's request history. It produces 
 observation or sponsor row. Agree with the sponsor on repeated barcodes, use of the
 prior release references for replacements, and a separate way to report absence.
 
+A new specification can add any of three optional columns by giving each a heading.
+Lower and upper limits use the released revision’s original decimal precision and unit.
+An absent limit is empty. The indicator is `low`, `within` (limits included), `high`
+or `none` for a numeric result without a recorded range, including earlier revisions.
+All three cells are empty for qualitative and coded results. A later range correction
+leaves released rows and previously prepared files unchanged.
+
 ## EDC1 package and reply
 
 Assigned data managers and laboratory supervisors can prepare batches in their open studies.

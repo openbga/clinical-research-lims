@@ -19,7 +19,7 @@ from studies.models import validate_code
 from studies.validators import validate_export_text
 
 # Machine name, operator label. The order is part of the saved specification.
-FIELDS = {
+REQUIRED_FIELDS = {
     "study": gettext_lazy("Study code"),
     "protocol": gettext_lazy("Protocol version"),
     "site": gettext_lazy("Site code"),
@@ -40,7 +40,13 @@ FIELDS = {
     "prior_release": gettext_lazy("Previous release ID"),
     "prior_revision": gettext_lazy("Previous result revision"),
 }
-DEFAULT_HEADERS = {key: key.upper() for key in FIELDS}
+OPTIONAL_FIELDS = {
+    "range_lower": gettext_lazy("Range lower limit"),
+    "range_upper": gettext_lazy("Range upper limit"),
+    "range_indicator": gettext_lazy("Range indicator"),
+}
+FIELDS = REQUIRED_FIELDS | OPTIONAL_FIELDS
+DEFAULT_HEADERS = {key: key.upper() for key in REQUIRED_FIELDS}
 EDC_PROFILE = "EDC1"
 EDC_MAX_BYTES = 1024 * 1024
 validate_header = RegexValidator(
@@ -49,8 +55,13 @@ validate_header = RegexValidator(
 )
 
 
+def column_keys(headers):
+    """Keep the original layout unless the sponsor opts into extra columns."""
+    return [*REQUIRED_FIELDS, *(key for key in OPTIONAL_FIELDS if key in headers)]
+
+
 def validate_mapping(headers, test_codes, *, required_codes):
-    if set(headers) != FIELDS.keys():
+    if set(headers) != set(column_keys(headers)):
         raise ValidationError(_("Enter a column heading for each field."))
     if set(test_codes) != set(required_codes):
         raise ValidationError(_("The published tests changed. Reload and check the test codes."))
@@ -72,8 +83,10 @@ def validate_mapping(headers, test_codes, *, required_codes):
 
 def _validate_cell(key, value, ordinal):
     # Avoid silently rewriting sponsor data. Check normalization and leading
-    # whitespace too. Only a signed decimal in the numeric field may start with '-'.
-    if key == "result" and re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", value):
+    # whitespace too. Only a signed decimal in a numeric field may start with '-'.
+    if key in ("result", "range_lower", "range_upper") and re.fullmatch(
+        r"-?[0-9]+(?:\.[0-9]+)?", value
+    ):
         return
     try:
         validate_export_text(value)

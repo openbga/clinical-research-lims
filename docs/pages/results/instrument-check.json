@@ -40,6 +40,14 @@
   ],
   "sections": [
     {
+      "title": "Reference range",
+      "paragraphs": [
+        "Numeric results use the limits for the study, test and unit on the collection date. If collection time is unknown, the receipt date is shown and used instead.",
+        "Low means below the lower limit and High means above the upper limit. Within range includes the limits. No range means no limits applied. This comparison does not determine quality or clinical significance.",
+        "Check the indicator beside each numeric value. If the applicable version changes before confirmation, preview the file again."
+      ]
+    },
+    {
       "title": "File requirements",
       "paragraphs": [
         "Upload one UTF-8 .csv file of up to 128 KiB and 1 to 100 data lines. The header has exactly eleven columns in the template order. Use commas and double quotes, with doubled quotes inside quoted fields. Each record occupies one physical line. Blank lines and null characters are refused. A UTF-8 byte order mark at the start is optional.",
@@ -113,7 +121,7 @@
       ]
     }
   ],
-  "sources": [
+  "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html",
     "results/urls.py",
     "results/instrument_views.py",
     "results/instruments.py",

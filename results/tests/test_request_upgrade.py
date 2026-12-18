@@ -1,17 +1,20 @@
 """Exercise the actual deployment boundaries against PostgreSQL historical models."""
 
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from hashlib import sha256
+from queue import Queue
+from time import monotonic, sleep
 from types import SimpleNamespace
 
 import pytest
-from django.db import DatabaseError, connection, transaction
+from django.db import DatabaseError, connection, connections, transaction
 from django.db.migrations.executor import MigrationExecutor
 from django.utils import timezone
 
 from results.models import RequestDisposition, Result
 from results.models import TestRequest as Request
-from results.tests.factories import make_grouped_visit
+from results.tests.factories import make_grouped_visit, release_result
 from specimens.tests.factories import make_specimen
 
 LEGACY = [("studies", "0007_result_masking"), ("results", "0004_instrument_receipts")]
@@ -207,6 +210,10 @@ def test_old_writers_backfill_singleton_reversal_and_reapplication(restore_schem
     old_entry(old, old_line(old, "SWITCHED"))
     assert_pairs(old.apps)
     assert requests.get(specimen_id=incoming.pk).pk == early.pk
+    # Exercise an old writer during the additive range upgrade too.
+    migrate(("results", "0008_result_range"))
+    overlap = old_entry(old, old_line(old, "RANGES"))
+    assert Result.objects.get(pk=overlap.pk).range_on is None
     assert Result.objects.get(pk=original.pk).value == "0.012300"
     assert Result.objects.get(test_code="MX2").value == "007"
 
@@ -278,12 +285,48 @@ def test_reverse_stops_before_changing_guards_or_history(restore_schema, team, u
     assert_constraint(paired=True)
     assert list(Request.objects.order_by("pk").values()) == requests
     assert list(RequestDisposition.objects.values()) == decisions
-    values = dict(specimen=line, entered_by=team.analyst, qc="pass", revision=1)
+    # The failed reverse stops at 0007, after later columns have been removed.
+    historical = migrate(SWITCHED).get_model("results.Result")
+    values = dict(specimen_id=line.pk, entered_by_id=team.analyst.pk, qc="pass", revision=1)
     numeric = dict(test_code="MX1", unit="AU", number=1, decimal_places=0)
     if used == "group":
-        Result.objects.create(**values, **numeric)
-        Result.objects.create(**values, test_code="MX2", code="007")
+        historical.objects.create(**values, **numeric)
+        historical.objects.create(**values, test_code="MX2", code="007")
         assert line.results.count() == 2
     else:
         with pytest.raises(DatabaseError, match="Reopen"):
-            Result.objects.create(**values, **numeric)
+            historical.objects.create(**values, **numeric)
+
+
+@pytest.mark.django_db(transaction=True)
+def test_range_snapshot_blocks_reverse(restore_schema, team):
+    started = Queue()
+
+    def reverse():
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SET lock_timeout = '15s'")
+                cursor.execute("SELECT pg_backend_pid()")
+                started.put(cursor.fetchone()[0])
+            migrate(SWITCHED)
+        finally:
+            connections.close_all()
+
+    # The first snapshot is still uncommitted as the reverse migration starts.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with transaction.atomic(), connection.cursor() as cursor:
+            result = release_result(team.specimen, team.analyst, team.reviewer)
+            rollback = pool.submit(reverse)
+            pid = started.get(timeout=10)
+            deadline = monotonic() + 10
+            while monotonic() < deadline:
+                cursor.execute("SELECT pg_backend_pid() = ANY(pg_blocking_pids(%s))", [pid])
+                if cursor.fetchone()[0]:
+                    break
+                sleep(0.01)
+            else:
+                pytest.fail("The reverse migration did not wait for the first result")
+        with pytest.raises(DatabaseError, match="recorded result ranges"):
+            rollback.result(timeout=15)
+    result.refresh_from_db()
+    assert result.range_indicator == "none" and result.range_on

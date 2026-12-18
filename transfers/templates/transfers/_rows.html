@@ -9,6 +9,7 @@
         <th scope="col">{% translate "Visit / time point" %}</th>
         <th scope="col">{% translate "Collected at (UTC)" %}</th>
         <th scope="col">{% translate "Test / result" %}</th>
+        {% if rows.0.has_range_columns %}<th scope="col">{% translate "Reference range" %}</th>{% endif %}
         <th scope="col">{% translate "Release / revision" %}</th>
         <th scope="col">{% translate "Delivery" %}</th>
       </tr></thead>
@@ -23,6 +24,18 @@
         <td>{{ row.cells.visit }}{% if row.cells.timepoint %}<br>{{ row.cells.timepoint }}{% endif %}</td>
         <td>{% if row.cells.collected_at %}<time datetime="{{ row.cells.collected_at }}">{{ row.cells.collected_at|slice:":10" }}<br>{{ row.cells.collected_at|slice:"11:" }}</time>{% else %}—{% endif %}</td>
         <td><span>{{ row.cells.test }}<br><span class="vr-verbatim">{{ row.cells.result }}{% if row.cells.unit %} {{ row.cells.unit }}{% endif %}</span></span></td>
+        {% if row.has_range_columns %}
+          <td><span class="text-break">
+            {% if row.cells.range_lower and row.cells.range_upper %}
+              {{ row.cells.range_lower }} – {{ row.cells.range_upper }}
+            {% elif row.cells.range_lower %}
+              {% blocktranslate with value=row.cells.range_lower %}Lower limit {{ value }}{% endblocktranslate %}
+            {% elif row.cells.range_upper %}
+              {% blocktranslate with value=row.cells.range_upper %}Upper limit {{ value }}{% endblocktranslate %}
+            {% elif not row.cells.range_indicator %}—{% endif %}
+            {% if row.cells.range_indicator %}<span class="d-block">{{ row.cells.range_indicator }}</span>{% endif %}
+          </span></td>
+        {% endif %}
         <td>{{ row.cells.release }} / {{ row.cells.revision }}<br><span class="vr-muted small">{% blocktranslate with protocol=row.cells.protocol %}Protocol {{ protocol }}{% endblocktranslate %}</span>{% if row.release_changed %}<br>{% status label=_("Release changed") tone="warning" plain=True %}{% endif %}</td>
         <td>{{ row.delivery_label }}{% if row.previous_id %}<br><a href="{% url 'transfer-detail' row.previous.transfer_id %}#transfer-row-{{ row.previous_id }}">{{ row.cells.prior_batch }}<span class="visually-hidden"> · {{ row.previous.cells.specimen }} · {{ row.previous.cells.test }}</span></a><br><span class="vr-muted small">{% blocktranslate with release=row.cells.prior_release revision=row.previous.cells.revision %}Release {{ release }} / {{ revision }}{% endblocktranslate %}</span>{% endif %}</td>
       </tr>

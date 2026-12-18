@@ -1,0 +1,53 @@
+{
+  "title": "Intervalles de référence",
+  "purpose": "Définissez et vérifiez les limites des analyses numériques publiées.",
+  "summary": "Vérifiez les limites applicables à une analyse à une date de prélèvement donnée. Ajoutez une version pour une nouvelle date ou corrigez une saisie antérieure.",
+  "tasks": [
+    {
+      "title": "Définir les limites",
+      "steps": [
+        "Repérez le code et l’unité sous [[Analyses numériques publiées]].",
+        "Sélectionnez [[Enregistrer l’intervalle]] et indiquez la date, les limites, la source et le motif."
+      ]
+    },
+    {
+      "title": "Rectifier une saisie",
+      "steps": [
+        "Vérifiez l’analyse, l’unité, la version et la date de début dans [[Historique des versions]].",
+        "Sélectionnez [[Corriger l’intervalle]] sur cette version. Vérifiez les nouvelles données et expliquez la correction."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La dernière date de début applicable prévaut. Si l’heure du prélèvement est inconnue, la date de réception s’applique.",
+    "Une correction laisse la version initiale et tous les résultats soumis inchangés.",
+    "Une étude verrouillée permet uniquement la consultation."
+  ],
+  "sections": [
+    {
+      "title": "Analyses et versions",
+      "items": [
+        {
+          "label": "Analyses numériques publiées",
+          "description": "Une ligne par code et unité exacts, anciens protocoles compris, triée par code puis par unité. Si la liste est vide, publiez d’abord une analyse numérique."
+        },
+        {
+          "label": "Enregistrer l’intervalle",
+          "description": "Commence une version à une date distincte. La numérotation commence à 1 pour chaque code et unité. Sans limites applicables, un nouveau résultat numérique est enregistré sans intervalle."
+        },
+        {
+          "label": "Historique des versions",
+          "description": "Chaque entrée indique l’analyse, l’unité, la version, la date de début, les limites, la source, l’auteur, l’heure de saisie, le motif et les remplacements éventuels. Un tiret signale une limite absente. Chaque section affiche dix entrées par page. La dernière modification termine la première page de l’historique."
+        },
+        {
+          "label": "Corriger l’intervalle",
+          "description": "Remplacez une entrée qui n’a pas déjà été remplacée. En cas de changement d’indicateur, le personnel autorisé à voir la valeur voit un signalement dans Résultats pour le résultat libéré."
+        },
+        {
+          "label": "Accès",
+          "description": "Les responsables et superviseurs affectés à l’étude et les administrateurs peuvent consulter les intervalles. Ils peuvent les enregistrer ou les corriger uniquement si l’étude est ouverte."
+        }
+      ]
+    }
+  ]
+}

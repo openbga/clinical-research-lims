@@ -15,6 +15,8 @@ EVENT_LABELS = {
     "study.site_added": _("Study site added"),
     "study.site_restored": _("Study site restored"),
     "study.site_suspended": _("Study site suspended"),
+    "study.range_recorded": _("Reference range recorded"),
+    "study.range_corrected": _("Reference range corrected"),
     "study.locked": _("Study locked"),
     "study.reopened": _("Study reopened"),
     "study.test_protected": _("Test protected"),

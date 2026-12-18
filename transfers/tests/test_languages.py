@@ -12,7 +12,7 @@ from specimens import services as receiving
 from specimens.tests.factories import arrival, manifest
 from studies.tests.closeout_helpers import lock, sheet
 from studies.tests.factories import make_visit
-from transfers.layout import DEFAULT_HEADERS, csv_bytes
+from transfers.layout import DEFAULT_HEADERS, OPTIONAL_FIELDS, csv_bytes
 from transfers.models import Acknowledgement, Specification, State, Transfer
 from transfers.selectors import preview
 from transfers.services import prepare, record_step
@@ -118,7 +118,9 @@ def test_localized_forms_and_locked_archive_keep_values_and_scope(language):
     assert title in mapping.content.decode() and code_label in mapping.content.decode()
     form = mapping.context["form"]
     data = {field.name: field.value() for field in form}
-    assert {source: data[name] for source, name in form.fields_by_key.items()} == DEFAULT_HEADERS
+    assert {source: data[name] for source, name in form.fields_by_key.items()} == (
+        DEFAULT_HEADERS | dict.fromkeys(OPTIONAL_FIELDS, "")
+    )
     data[form.codes["MX1"]] = "EX-A1"
     data[form.fields_by_key["result"]] = "ORIGINAL_VALUE"
     data["reason"] = "EX-LAYOUT"

@@ -1,0 +1,4 @@
+{% load i18n %}
+<div class="vr-muted small">
+  {% if specimen.visit.shipment.collected_at %}{% translate "Collection date" %}{% else %}{% translate "Receipt date used because collection time is unknown" %}{% endif %} · {{ day|date:"Y-m-d" }}
+</div>

@@ -4,8 +4,9 @@ from collections import Counter
 from functools import partial, wraps
 
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Case, Count, Exists, F, OuterRef, Q, Subquery, Value, When
+from django.db.models import Case, Count, Exists, F, Min, OuterRef, Q, Subquery, Value, When
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -24,6 +25,7 @@ from .locking import is_locked, with_lock_state
 from .masking import can_manage_masking
 from .models import Participant, Protocol, ResultFormat, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
+from .ranges import published_numeric
 from .scheduling import has_specimen_activity, remaining_plans
 from .selectors import can_view_transfers, visit_queue, visits_to_reconcile
 
@@ -415,4 +417,30 @@ def visit_detail(request, studies, pk):
         and not has_specimen_activity(visit),
         list_url=reverse("visit-list", query=return_list_params(request, VisitFilter)),
         history=_audit_rows(visit),
+    )
+
+
+@study_read
+def reference_ranges(request, studies, pk):
+    require_role(request.user, *MANAGERS)
+    study = get_object_or_404(studies, pk=pk)
+    # A code may recur across visits or protocol versions with a different unit.
+    tests = (
+        published_numeric(study.pk)
+        .values("test_code", "unit")
+        .annotate(requirement_id=Min("pk"))
+        .order_by("test_code", "unit")
+    )
+    history = study.reference_ranges.select_related("actor", "replaces", "replacement").order_by(
+        "-pk"
+    )
+    access.note(request, AccessKind.HISTORY, target=study)
+    return _read_record(
+        request,
+        "ranges",
+        study,
+        page_title=_("Reference ranges"),
+        study=study,
+        tests=Paginator(tests, 10).get_page(request.GET.get("tests")),
+        history=Paginator(history, 10).get_page(request.GET.get("history")),
     )
