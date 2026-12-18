@@ -64,6 +64,14 @@ def test_repeat_suspends_release_and_freezes_selected_value_and_limits(team, cli
     assert result_worklist(team.reviewer).get().result_state == "repeat"
     sheet = checklist(actor=team.supervisor, study_id=team.study.pk)
     assert not sheet.ready and sheet.counts["repeat"] == 1 and sheet.released == 0
+    client.force_login(team.supervisor)
+    dashboard = client.get(reverse("dashboard"))
+    queue = next(q for q in dashboard.context["queues"] if q["label"] == "Awaiting repeat")
+    assert queue["count"] == 1
+    assert list(client.get(queue["url"]).context["page_obj"]) == [target]
+    closeout = client.get(reverse("study-closeout", args=[team.study.pk]))
+    check = next(c for c in closeout.context["checks"] if c.title == "Awaiting repeat")
+    assert check.count == 1 and list(client.get(check.url).context["page_obj"]) == [target]
     with pytest.raises(ValidationError):
         record_step(**scope, transfer_id=old.pk, action="sent", reference="EX-10")
     record_step(**scope, transfer_id=old.pk, action="void", reason="Repeat requested")

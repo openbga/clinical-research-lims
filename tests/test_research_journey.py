@@ -308,4 +308,4 @@ def test_supervisor_dashboard_bounded_in_a_real_page_read(
     client.get("/")
     with django_assert_max_num_queries(25):
         response = client.get("/")
-    assert response.status_code == 200 and len(response.context["queues"]) == 14
+    assert response.status_code == 200 and len(response.context["queues"]) == 15

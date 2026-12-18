@@ -254,11 +254,11 @@ def test_transfer_queues_count_each_visible_study_once(
             assert list(client.get(path).context["page_obj"]) == studies
 
     sign_in(limited)
-    check([], 14)
+    check([], 15)
     add_member(actor=t.approver, study_id=t.study.pk, user_id=limited.pk)
-    check([], 14)
+    check([], 15)
     policy("grant", user=limited)
-    check([t.study], 14)
+    check([t.study], 15)
     sign_in(t.manager)
     check([t.study], 6)
     policy("revoke")
