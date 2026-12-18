@@ -557,3 +557,52 @@ def test_correction_queues_batch_each_page(client, recipient, django_assert_max_
         assert len(page) == 10 and page.paginator.count == 11
         last = client.get(url, {"corrections": 2}).context["corrections"]
         assert len(last) == 1 and last[0].release_id not in {r.release_id for r in page}
+
+
+def test_signature_drift_does_not_move_corrections_between_pages(
+    client, recipient, monkeypatch, settings
+):
+    from results import signatures
+
+    team = recipient
+    settings.PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+    release_signing.save_rule(
+        actor=worker("admin"), enabled=True, expected_revision=0, reason="Require signatures"
+    )
+    password = token_urlsafe(20)
+    team.reviewer.set_password(password)
+    team.reviewer.save()
+    for revision in range(1, 15):
+        submit_result(
+            actor=team.analyst,
+            request_id=team.numeric.pk,
+            value=str(revision),
+            qc="pass",
+            expected_revision=revision - 1,
+            reason="Rechecked",
+        )
+        review_result(
+            actor=team.reviewer,
+            request_id=team.numeric.pk,
+            decision="release",
+            expected_revision=revision,
+            confirm_password=password,
+        )
+    matches = signatures.matches
+    monkeypatch.setattr(
+        signatures,
+        "matches",
+        lambda row, review, signature: (
+            review.result.revision != 10 and matches(row, review, signature)
+        ),
+    )
+    for user, url in (
+        (team.account, reverse("portal:home")),
+        (team.supervisor, reverse("study-site-results", args=[team.study.pk])),
+    ):
+        client.force_login(user)
+        pages = [client.get(url, {"corrections": n}).context["corrections"] for n in (1, 2)]
+        assert [page.paginator.count for page in pages] == [11, 11]
+        assert [row.release_revision for page in pages for row in page] == [
+            n for n in range(14, 1, -1) if n not in (11, 10)
+        ]

@@ -4,6 +4,8 @@ The portal, the visit and the staff visibility line use the same selection. A cl
 request has no value. Never fall back to an older release if a signature is missing.
 """
 
+from itertools import batched
+
 from django.core.paginator import Paginator
 from django.db.models import Exists, F, OuterRef, Q, Subquery, Value
 from django.views.decorators.debug import sensitive_variables
@@ -226,18 +228,20 @@ def reviewable(rows):
 
 
 def correction_page(rows, number):
-    """Verify a page in bulk. Repair pagination if stored signature facts have drifted."""
-    page = Paginator(rows, 10).get_page(number)
-    verified = reviewable(page)
-    if len(verified) != len(page):
-        # Exceptional recovery path. Check in bounded batches and keep only IDs for
-        # the recount. The same release can have many outstanding recipients.
-        invalid = set()
-        for start in range(0, page.paginator.count, 100):
-            batch = list(rows[start : start + 100])
-            valid = {row.release_id for row in reviewable(batch)}
-            invalid.update(row.release_id for row in batch if row.release_id not in valid)
-        page = Paginator(rows.exclude(release_id__in=invalid), 10).get_page(number)
-        verified = reviewable(page)
-    page.object_list = verified
-    return page
+    """Only metadata reaches the queues. Check signed rows before counting or paging.
+
+    A signature mismatch on any page must not shift a later correction onto two
+    different pages. Missing mandatory signatures are already excluded in SQL.
+    """
+    signed = SignOff.objects.filter(
+        Q(record_id=OuterRef("release_id"))
+        | Q(record_id=OuterRef("previous_id"))
+        | Q(record_id=OuterRef("current_id")),
+        record_type=Result._meta.label_lower,
+    )
+    candidates = rows.filter(Exists(signed)).iterator(chunk_size=100)
+    invalid = set()
+    for batch in batched(candidates, 100, strict=False):
+        valid = {row.release_id for row in reviewable(batch)}
+        invalid.update(row.release_id for row in batch if row.release_id not in valid)
+    return Paginator(rows.exclude(release_id__in=invalid), 10).get_page(number)
