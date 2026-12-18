@@ -77,7 +77,7 @@ is live there within minutes. That is set on the Render services; `render.yaml` 
 The [roadmap](docs/roadmap.md) separates released features from future work. Keep setup in
 `studies`, custody and exceptions in `specimens`, independent decisions in `results` and
 sponsor deliveries in `transfers`. Site staff reach the same services through `portalresearch`.
-No collection kit inventory, assembly or distribution in this release.
+Collection kits were brought into scope on 2026-12-18 and are not built. Build them only as the roadmap's kit items describe.
 
 | Need | Where |
 | --- | --- |
