@@ -1,7 +1,16 @@
 """Compare specimen history across a backup and restore."""
 
 from core.management.inventory import HistoryInventoryCommand
-from specimens.models import Arrival, CustodyEvent, Discrepancy, Shipment, Specimen
+from specimens.models import (
+    Arrival,
+    CustodyEvent,
+    Discrepancy,
+    Shipment,
+    Specimen,
+    StorageBox,
+    StoragePlacement,
+    StorageUnit,
+)
 
 
 class Command(HistoryInventoryCommand):
@@ -13,4 +22,7 @@ class Command(HistoryInventoryCommand):
         "arrivals": Arrival,
         "custody_events": CustodyEvent,
         "discrepancies": Discrepancy,
+        "storage_units": StorageUnit,
+        "storage_boxes": StorageBox,
+        "storage_placements": StoragePlacement,
     }

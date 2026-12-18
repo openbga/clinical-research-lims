@@ -1,0 +1,56 @@
+{
+  "title": "Boxplätze",
+  "purpose": "Prüfen Sie den aktuellen Inhalt einer Box.",
+  "summary": "Finden Sie über Zeile und Spalte einen Behälter oder einen leeren Platz. Öffnen Sie einen sichtbaren Barcode für den Aufbewahrungsverlauf.",
+  "tasks": [
+    {
+      "title": "Einen Platz prüfen",
+      "steps": [
+        "Prüfen Sie Einheiten- und Boxcode über dem Raster.",
+        "Folgen Sie der Zeile bis zur passenden Spalte. Scrollen Sie auf schmalen Bildschirmen seitwärts."
+      ]
+    },
+    {
+      "title": "Einen Behälter nachverfolgen",
+      "steps": [
+        "Wählen Sie den Barcode.",
+        "Prüfen Sie bei der Probe den Abschnitt [[Aufbewahrung]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Belegung ist auch sichtbar, wenn Sie den Barcode nicht sehen dürfen.",
+    "Beim Öffnen des Rasters werden keine leeren Plätze reserviert.",
+    "Erfassen Sie Ein- und Umlagerungen im Probendatensatz."
+  ],
+  "sections": [
+    {
+      "title": "Raster lesen",
+      "items": [
+        {
+          "label": "Zeile und Spalte",
+          "description": "Zeilen verlaufen nach unten und Spalten nach rechts, jeweils ab 1. Der Kopf nennt Einheitenname, Lagerbedingung, Maße, Status und Belegung für alle Studien."
+        },
+        {
+          "label": "Belegt",
+          "description": "Ein Behälter aus einer nicht zugänglichen Studie belegt diesen Platz. Bei Studienzugriff öffnet der Barcode die Probe."
+        },
+        {
+          "label": "Frei",
+          "description": "Hier ist kein Behälter erfasst. Nur aktive Boxen erlauben Einlagerungen. Belegt jemand den Platz zuerst, aktualisieren Sie das Raster."
+        },
+        {
+          "label": "Box stilllegen",
+          "description": "Nur für Laboraufsicht und Administration bei aktiver leerer Box sichtbar. Bestätigen Sie mit Grund, um sie endgültig stillzulegen."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal.",
+        "Der Zugriff auf das Raster wird protokolliert. Lagerung führt zu den Einheiten zurück."
+      ]
+    }
+  ]
+}

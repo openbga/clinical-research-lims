@@ -29,6 +29,14 @@
       ]
     },
     {
+      "title": "Move a retained container",
+      "steps": [
+        "In [[Specimen record]], check the barcode and [[Last recorded location]].",
+        "Choose [[Store or move]] to record the destination or [[Take out for analysis]] to free the position.",
+        "Under [[Custody]], open [[Storage]] for the box grid or [[Study inventory]] for the stored containers."
+      ]
+    },
+    {
       "title": "Open a test request",
       "steps": [
         "For a container with one test, select [[Laboratory result]].",
@@ -77,7 +85,15 @@
         },
         {
           "label": "Record custody transfer",
-          "description": "Add a movement for an accepted or held item, including a timing hold, or for an aliquot."
+          "description": "Add a movement for an accepted or held item, including a timing hold, or for an aliquot. Use the separate storage actions for a stored container."
+        },
+        {
+          "label": "Store or move",
+          "description": "Place an accepted container or aliquot in a unit or a free box position, move it or return it. Explain any difference from the required condition. An aliquot follows the parent’s requirement."
+        },
+        {
+          "label": "Take out for analysis",
+          "description": "Only for a stored container. Record its new location and remove it from the inventory. The earlier placement remains in Custody."
         },
         {
           "label": "Record aliquot",
@@ -117,7 +133,8 @@
     {
       "title": "Custody and History",
       "paragraphs": [
-        "Custody lists movements in event order with event time, location, recorder and recording time. History shows who made each change and when, including status changes and the assigned owner of each question. A movement or saved declaration cannot be overwritten."
+        "Custody lists movements in event order with event time, location, recorder and recording time. History shows who made each change and when, including status changes and the assigned owner of each question. A movement or saved declaration cannot be overwritten.",
+        "A storage entry shows the unit condition and any recorded reason. Storage opens the unit list and box grids. Study inventory lists this study’s stored containers and offers a CSV download."
       ]
     },
     {
@@ -125,7 +142,7 @@
       "paragraphs": [
         "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
         "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies.",
-        "When Study locked appears you can still review custody, queries and their history. Changes to receipt, custody, aliquots and discrepancies are unavailable."
+        "During a study lock you can still read the record and record storage movements. Other custody transfers and changes to receipt, aliquots and discrepancies require an open study."
       ]
     },
     {
@@ -178,6 +195,9 @@
     "specimens/templatetags/specimen_ui.py",
     "specimens/tests/test_grouped_containers.py",
     "results/permissions.py",
-    "specimens/tests/test_arrivals.py"
+    "specimens/tests/test_arrivals.py",
+    "specimens/storage.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage.py"
   ]
 }

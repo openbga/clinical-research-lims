@@ -25,6 +25,14 @@
       ]
     },
     {
+      "title": "Déplacer un contenant en stock",
+      "steps": [
+        "Dans [[Fiche de l’échantillon]], vérifiez le code-barres et le [[Dernier emplacement enregistré]].",
+        "Choisissez [[Stocker ou déplacer]] pour indiquer la destination ou [[Sortir pour analyse]] pour libérer la place.",
+        "Dans [[Garde]], ouvrez [[Stockage]] pour consulter la grille de la boîte ou [[Inventaire de l’étude]] pour voir les contenants en stock."
+      ]
+    },
+    {
       "title": "Ouvrir une demande d’analyse",
       "steps": [
         "Pour un contenant avec une seule analyse, sélectionnez [[Résultat de laboratoire]].",
@@ -73,7 +81,15 @@
         },
         {
           "label": "Enregistrer un transfert de garde",
-          "description": "Ajoute un mouvement pour un contenant accepté, pour un contenant bloqué, y compris à cause du moment du prélèvement, ou pour une aliquote."
+          "description": "Ajoute un mouvement pour un contenant accepté, pour un contenant bloqué, y compris à cause du moment du prélèvement, ou pour une aliquote. Pour un contenant en stock, utilisez les actions de stockage."
+        },
+        {
+          "label": "Stocker ou déplacer",
+          "description": "Placez un contenant accepté ou une aliquote dans une unité ou une case libre d’une boîte, déplacez-le ou remettez-le en stock. Justifiez tout écart avec la condition requise. L’aliquote reprend celle du parent."
+        },
+        {
+          "label": "Sortir pour analyse",
+          "description": "Pour les contenants en stock uniquement. Enregistrez le nouvel emplacement pour retirer le contenant de l’inventaire. Le placement précédent reste visible dans Garde."
         },
         {
           "label": "Enregistrer une aliquote",
@@ -113,7 +129,8 @@
     {
       "title": "Garde et Historique",
       "paragraphs": [
-        "Garde présente les mouvements dans l’ordre des événements, avec l’heure du mouvement, l’emplacement, le compte qui l’a consigné et l’heure d’enregistrement. Historique indique qui a effectué chaque modification et quand, y compris les changements de statut et l’attribution des demandes. Les mouvements et déclarations déjà enregistrés ne peuvent plus être modifiés."
+        "Garde présente les mouvements dans l’ordre des événements, avec l’heure du mouvement, l’emplacement, le compte qui l’a consigné et l’heure d’enregistrement. Historique indique qui a effectué chaque modification et quand, y compris les changements de statut et l’attribution des demandes. Les mouvements et déclarations déjà enregistrés ne peuvent plus être modifiés.",
+        "Une entrée de stockage indique la condition de l’unité et le motif éventuel. Stockage ouvre la liste des unités et les grilles des boîtes. Inventaire de l’étude présente les contenants en stock de cette étude et permet de télécharger un CSV."
       ]
     },
     {
@@ -121,7 +138,7 @@
       "paragraphs": [
         "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail.",
         "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études.",
-        "Lorsque l’indication Étude verrouillée apparaît, vous pouvez toujours consulter la garde, les demandes et leur historique. Les modifications de réception, de garde, d’aliquotes et d’écarts sont bloquées."
+        "Lorsque l’étude est verrouillée, vous pouvez consulter la fiche et consigner les mouvements de stockage. Les autres transferts de garde et les modifications de réception, d’aliquotes et d’écarts exigent une étude ouverte."
       ]
     },
     {

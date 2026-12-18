@@ -13,6 +13,8 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy, gettext_noop, pgettext, pgettext_lazy
 
+from studies.models import Requirement, validate_code
+
 # Keep automatically generated record text in its original form. Only translate it for display.
 DISPATCH_LOCATION = gettext_noop("In transit")
 NO_BARCODE_FINDING = gettext_noop("The dispatch listed no barcode for this item.")
@@ -186,6 +188,14 @@ class Specimen(models.Model):
         if hasattr(self, "current_arrivals"):
             return next(iter(self.current_arrivals), None)
         return self.arrivals.first()
+
+    @property
+    def can_store(self):
+        return self.status in (self.Status.ACCEPTED, self.Status.ALIQUOT)
+
+    @property
+    def storage_requirement(self):
+        return self.parent.requirement if self.parent_id else self.requirement
 
     @property
     def can_move(self):
@@ -383,12 +393,90 @@ QUESTIONS = {
 }
 
 
+class StorageUnit(models.Model):
+    code = models.CharField(max_length=32, validators=[validate_code])
+    name = models.CharField(max_length=80)
+    condition = models.CharField(max_length=12, choices=Requirement.StorageCondition)
+    retired = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ("code",)
+        constraints = [
+            models.UniqueConstraint(Upper("code"), name="storage_unit_code"),
+            models.CheckConstraint(
+                condition=Q(condition__in=Requirement.StorageCondition.values),
+                name="storage_unit_condition",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.code} · {self.name} · {self.get_condition_display()}"
+
+
+class StorageBox(models.Model):
+    unit = models.ForeignKey(StorageUnit, on_delete=models.PROTECT, related_name="boxes")
+    code = models.CharField(max_length=32, validators=[validate_code])
+    rows = models.PositiveSmallIntegerField()
+    columns = models.PositiveSmallIntegerField()
+    retired = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ("code",)
+        constraints = [
+            models.UniqueConstraint("unit", Upper("code"), name="storage_box_code"),
+            models.CheckConstraint(
+                condition=Q(rows__range=(1, 100), columns__range=(1, 100)),
+                name="storage_box_dimensions",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.unit.code} · {self.code} ({self.rows} × {self.columns})"
+
+
+class StoragePlacement(models.Model):
+    """Current occupancy only. The custody events retain every previous position."""
+
+    specimen = models.OneToOneField(Specimen, on_delete=models.PROTECT, related_name="placement")
+    unit = models.ForeignKey(StorageUnit, on_delete=models.PROTECT, related_name="placements")
+    box = models.ForeignKey(
+        StorageBox, on_delete=models.PROTECT, related_name="placements", null=True
+    )
+    row = models.PositiveSmallIntegerField(null=True)
+    column = models.PositiveSmallIntegerField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=("box", "row", "column"), name="storage_position"),
+            models.CheckConstraint(
+                condition=Q(box__isnull=True, row__isnull=True, column__isnull=True)
+                | Q(
+                    box__isnull=False,
+                    row__isnull=False,
+                    column__isnull=False,
+                    row__gte=1,
+                    column__gte=1,
+                ),
+                name="storage_coordinates",
+            ),
+        ]
+
+    @property
+    def location(self):
+        if self.box_id:
+            return f"{self.unit.code} · {self.box.code} · {self.row},{self.column}"
+        return self.unit.code
+
+
 class CustodyEvent(models.Model):
     """Append-only movements with the event time and the time it was recorded."""
 
     class Kind(models.TextChoices):
         DISPATCH = "dispatch", gettext_lazy("Dispatch")
         RECEIPT = "receipt", gettext_lazy("Receipt")
+        STORE = "store", gettext_lazy("Placed in storage")
+        MOVE = "move", gettext_lazy("Moved in storage")
+        TAKE_OUT = "take_out", gettext_lazy("Taken out for analysis")
         TRANSFER = "transfer", gettext_lazy("Custody transfer")
         ALIQUOT = "aliquot", gettext_lazy("Aliquot recorded")
 
@@ -396,6 +484,11 @@ class CustodyEvent(models.Model):
     kind = models.CharField(max_length=12, choices=Kind)
     occurred_at = models.DateTimeField()
     location = models.CharField(max_length=120)
+    unit = models.ForeignKey(StorageUnit, on_delete=models.PROTECT, null=True, blank=True)
+    box = models.ForeignKey(StorageBox, on_delete=models.PROTECT, null=True, blank=True)
+    row = models.PositiveSmallIntegerField(null=True, blank=True)
+    column = models.PositiveSmallIntegerField(null=True, blank=True)
+    storage_reason = models.CharField(max_length=500, blank=True, db_default="")
     recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     recorded_at = models.DateTimeField(auto_now_add=True)
 

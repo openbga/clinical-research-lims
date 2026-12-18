@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'storage-list' as list_url %}
+  {% breadcrumbs section=_("Storage") section_url=list_url current=page_title %}
+{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li>{% if box.retired or box.unit.retired %}{% status label=_("Retired") %}{% else %}{% status label=_("Active") tone="success" %}{% endif %}</li>
+    <li class="vr-break-anywhere">{{ box.unit.name }}</li>
+    <li>{{ box.unit.get_condition_display }}</li>
+    <li>{{ box.rows }} × {{ box.columns }}</li>
+    <li>{% translate "Occupied" %} {{ occupied }}</li>
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if can_manage and not box.retired and not box.unit.retired and not occupied %}
+    <a class="btn btn-outline-danger" href="{% url 'storage-box-retire' box.pk %}">{% translate "Retire box" %}</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% panel title=_("Box positions") heading_id="positions" table=True %}
+    <div class="vr-table-wrap" tabindex="0" role="region" aria-labelledby="positions">
+      <table class="table vr-table vr-table-scroll" aria-labelledby="positions">
+        <thead><tr>
+          <th scope="col">{% translate "Row" %}</th>
+          {% for column in columns %}<th scope="col" class="vr-nowrap">{% translate "Column" %} {{ column }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>
+        {% for row in rows %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            {% for item in row %}
+              <td>
+                {% if item %}<a href="{% url 'specimen-detail' item.pk %}">{{ item.barcode }}</a>
+                {% elif item is None %}{% translate "Occupied" %}
+                {% else %}<span class="vr-muted">{% translate "Empty" context "storage position" %}</span>{% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endpanel %}
+{% endblock %}

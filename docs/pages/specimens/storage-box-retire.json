@@ -1,0 +1,69 @@
+{
+  "id": "specimens-storage-box-retire",
+  "routes": [
+    "storage-box-retire"
+  ],
+  "title": "Retire box",
+  "purpose": "Close an empty box to new placements.",
+  "summary": "Supervisors and administrators can retire an empty box. The unit and its other boxes stay available.",
+  "tasks": [
+    {
+      "title": "Confirm the box",
+      "steps": [
+        "Check both codes above the form. The unit comes first.",
+        "Enter the [[Reason]].",
+        "Select [[Retire box]]."
+      ]
+    },
+    {
+      "title": "Leave without retiring",
+      "steps": [
+        "Select [[Cancel]] if you need to verify occupancy."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Retirement is permanent. Earlier custody entries are preserved.",
+    "If a container arrives before you save, retirement stops. Check occupancy again.",
+    "A retired code stays reserved."
+  ],
+  "sections": [
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain the retirement for the change history. Leave out participant and specimen details."
+        },
+        {
+          "label": "Retire box",
+          "description": "Requires an active box with every position empty, across all studies. The retired grid stays visible, but new placements are blocked. Other boxes are unchanged."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Only laboratory supervisors and administrators can make this change. Choose Cancel to leave without saving. If a record changes, check Storage before trying again.",
+        "Retirement is permanent. Earlier custody entries are preserved.",
+        "A retired code stays reserved."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/selectors.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/storage.py",
+    "specimens/storage_urls.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage_pages.py",
+    "specimens/storage_forms.py",
+    "specimens/templates/specimens/storage_form.html",
+    "templates/includes/form_page.html",
+    "studies/forms.py"
+  ]
+}

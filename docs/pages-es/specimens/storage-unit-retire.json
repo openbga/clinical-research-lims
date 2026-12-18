@@ -1,0 +1,49 @@
+{
+  "title": "Retirar unidad",
+  "purpose": "Cierre una unidad vacía y sus cajas para impedir nuevos depósitos.",
+  "summary": "Los supervisores y administradores pueden retirar una unidad vacía. Se retiran también todas sus cajas activas.",
+  "tasks": [
+    {
+      "title": "Confirmar la unidad",
+      "steps": [
+        "Compruebe el código y el nombre de la unidad sobre el formulario.",
+        "Introduzca el [[Motivo]].",
+        "Seleccione [[Retirar unidad]]."
+      ]
+    },
+    {
+      "title": "Salir sin retirar",
+      "steps": [
+        "Seleccione [[Cancelar]] si necesita verificar la ocupación."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La retirada es permanente. Los movimientos de custodia anteriores se conservan.",
+    "Si se coloca un recipiente antes de guardar, la retirada se detiene. Vuelva a comprobar la ocupación.",
+    "Para seguir usando la unidad, retire solo la caja correspondiente desde su cuadrícula."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique la retirada para el historial. Omita datos de los participantes y de las muestras."
+        },
+        {
+          "label": "Retirar unidad",
+          "description": "Requiere una unidad activa sin recipientes, incluidas sus cajas. Confirma la retirada de la unidad y todas sus cajas. Siguen en la lista, pero no admiten recipientes ni cajas nuevas. Si se añadió una caja desde que abrió el formulario, revise la unidad y vuelva a abrir el formulario antes de confirmar."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Solo los supervisores del laboratorio y los administradores pueden realizar este cambio. Seleccione Cancelar para salir sin guardar. Si cambia un registro, compruebe Almacenamiento antes de volver a intentarlo.",
+        "La retirada es permanente. Los movimientos de custodia anteriores se conservan.",
+        "Un código retirado sigue reservado."
+      ]
+    }
+  ]
+}

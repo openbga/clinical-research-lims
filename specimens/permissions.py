@@ -5,6 +5,7 @@ from studies.permissions import READERS
 
 RECEIVE_ROLES = ("supervisor", "client_services")
 READ_ROLES = READERS
+STORAGE_MANAGERS = ("supervisor",)
 
 
 def can_receive(user):

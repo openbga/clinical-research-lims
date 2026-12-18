@@ -1,0 +1,98 @@
+{
+  "id": "specimens-storage-list",
+  "routes": [
+    "storage-list"
+  ],
+  "title": "Storage",
+  "purpose": "Check storage occupancy and open a study inventory.",
+  "summary": "Find the boxes in each storage unit and check how many containers they hold. Open a study inventory to locate its retained specimens.",
+  "tasks": [
+    {
+      "title": "Check a box",
+      "steps": [
+        "Find the unit by code and name.",
+        "Select a box code to see its positions."
+      ]
+    },
+    {
+      "title": "Find stored specimens",
+      "steps": [
+        "Under [[Study inventories]], choose the study code.",
+        "Search for the barcode in the inventory."
+      ]
+    },
+    {
+      "title": "Set up a storage unit",
+      "steps": [
+        "As a supervisor or administrator, select [[New storage unit]].",
+        "After saving, select [[Add box]] if you need numbered positions."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Unit and box counts include every study in the laboratory.",
+    "You can see whether a position is occupied even when you cannot see its barcode.",
+    "A container can be stored directly in a unit, so its total can exceed the sum of its box counts."
+  ],
+  "sections": [
+    {
+      "title": "Units and boxes",
+      "items": [
+        {
+          "label": "Storage unit",
+          "description": "The heading gives the code, name and assigned condition. Active units and boxes appear before retired ones, in code order. Retired locations stay visible for reference."
+        },
+        {
+          "label": "Occupied",
+          "description": "The unit total counts containers in all its boxes and those placed directly in the unit. The box total counts occupied positions only."
+        },
+        {
+          "label": "Box",
+          "description": "Select its code for the grid. Status shows whether it can accept placements. Rows and Columns give the dimensions. A unit without boxes still accepts direct placements if active."
+        },
+        {
+          "label": "Study inventories",
+          "description": "The count and codes cover studies you can read. Select a code to see the current inventory or download its CSV. Without study access there are no links."
+        }
+      ]
+    },
+    {
+      "title": "Setup",
+      "items": [
+        {
+          "label": "New storage unit",
+          "description": "Register a unit, including the first one when the list is empty."
+        },
+        {
+          "label": "Add box",
+          "description": "Add a grid to an active unit. To retire an empty box, open its grid."
+        },
+        {
+          "label": "Retire unit",
+          "description": "Available only for an empty active unit. Confirm with a reason to retire the unit and its boxes permanently."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Only laboratory supervisors and administrators can add or retire units and boxes.",
+        "Unit and box counts include every study in the laboratory.",
+        "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/selectors.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/storage.py",
+    "specimens/storage_urls.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage_pages.py",
+    "specimens/templates/specimens/storage_list.html"
+  ]
+}

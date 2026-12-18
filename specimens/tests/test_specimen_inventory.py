@@ -90,6 +90,9 @@ def test_restore_with_identical_counts_and_ids(source, group):
         "arrivals": 2,
         "custody_events": 5,
         "discrepancies": 1,
+        "storage_units": 0,
+        "storage_boxes": 0,
+        "storage_placements": 0,
     }
     assert after.keys() == counts.keys()
     for key, count in counts.items():

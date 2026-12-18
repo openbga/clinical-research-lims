@@ -89,7 +89,7 @@
         },
         {
           "label": "Research",
-          "description": "Staff with a study assignment can see its studies, visits and specimen records, including discrepancies. Billing has no study workspace. Administrators have access to all studies."
+          "description": "Staff with a study assignment can see its studies, visits and specimen records, including discrepancies. Billing has no study workspace. Administrators have access to all studies. Storage shows unit and box occupancy to research staff even without an assignment. Barcodes and inventories require study access."
         },
         {
           "label": "Studies and Visits",
@@ -170,6 +170,8 @@
     "core/language.py",
     "config/settings.py",
     "accounts/enrolment.py",
-    "accounts/compromised.py"
+    "accounts/compromised.py",
+    "specimens/storage_views.py",
+    "specimens/permissions.py"
   ]
 }

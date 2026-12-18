@@ -1,0 +1,68 @@
+{
+  "id": "specimens-storage-box-create",
+  "routes": [
+    "storage-box-create"
+  ],
+  "title": "Add box",
+  "purpose": "Define numbered positions in a storage unit.",
+  "summary": "Supervisors and administrators can add a box to the unit shown. Match the grid to the physical box.",
+  "tasks": [
+    {
+      "title": "Create a grid",
+      "steps": [
+        "Check the unit code and enter the [[Box code]].",
+        "Enter the counts under [[Rows]] and [[Columns]], then select [[Add box]]."
+      ]
+    },
+    {
+      "title": "Check the new box",
+      "steps": [
+        "In [[Storage]], select the new box code.",
+        "Check that the last row and column match the label on the box."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A retired code stays reserved.",
+    "Numbering starts at 1 in both directions.",
+    "A box uses the storage condition of its unit."
+  ],
+  "sections": [
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Box code",
+          "description": "Unique within this unit. Another unit can use the same box code. Keep study and personal details out of the code."
+        },
+        {
+          "label": "Rows and Columns",
+          "description": "Enter a whole number from 1 to 100 for each dimension. Each row and column pair holds one container."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Use up to 32 characters. Start with a letter or digit. You can also use periods, hyphens, slashes and underscores. Capitalization alone does not distinguish codes.",
+        "Only laboratory supervisors and administrators can make this change. Choose Cancel to leave without saving. If a record changes, check Storage before trying again.",
+        "Check the unit code and name above the form. Saving adds an empty box to that unit. A retired unit cannot take new boxes."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/selectors.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/storage.py",
+    "specimens/storage_urls.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage_pages.py",
+    "specimens/storage_forms.py",
+    "specimens/templates/specimens/storage_form.html",
+    "templates/includes/form_page.html"
+  ]
+}

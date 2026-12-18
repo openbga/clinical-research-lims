@@ -1,0 +1,49 @@
+{
+  "title": "Ajouter une boîte",
+  "purpose": "Définissez des places numérotées dans une unité de stockage.",
+  "summary": "Les responsables de la supervision et les administrateurs peuvent ajouter une boîte à l’unité affichée. Reproduisez la grille de la boîte physique.",
+  "tasks": [
+    {
+      "title": "Créer une grille",
+      "steps": [
+        "Vérifiez le code de l’unité et saisissez le [[Code de la boîte]].",
+        "Indiquez le nombre de [[Lignes]] et de [[Colonnes]], puis sélectionnez [[Ajouter une boîte]]."
+      ]
+    },
+    {
+      "title": "Vérifier la nouvelle boîte",
+      "steps": [
+        "Dans [[Stockage]], sélectionnez le code de la nouvelle boîte.",
+        "Vérifiez que la dernière ligne et la dernière colonne correspondent à l’étiquette de la boîte."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un code retiré reste réservé.",
+    "La numérotation commence à 1 dans les deux sens.",
+    "Une boîte reprend la condition de stockage de son unité."
+  ],
+  "sections": [
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Code de la boîte",
+          "description": "Unique dans cette unité. Une autre unité peut utiliser le même code. Omettez les données personnelles et d’étude."
+        },
+        {
+          "label": "Lignes et Colonnes",
+          "description": "Saisissez un entier de 1 à 100 pour chaque dimension. Chaque intersection d’une ligne et d’une colonne accueille un seul contenant."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Utilisez jusqu’à 32 caractères en commençant par une lettre ou un chiffre. Points, traits d’union, barres obliques et traits de soulignement sont aussi admis. La casse ne distingue pas les codes.",
+        "Seuls les responsables de la supervision du laboratoire et les administrateurs peuvent effectuer cette modification. Annuler permet de quitter sans enregistrer. Si une fiche a changé, vérifiez Stockage avant de réessayer.",
+        "Vérifiez le code et le nom de l’unité au-dessus du formulaire. L’enregistrement ajoute une boîte vide. Une unité retirée ne peut plus recevoir de nouvelles boîtes."
+      ]
+    }
+  ]
+}

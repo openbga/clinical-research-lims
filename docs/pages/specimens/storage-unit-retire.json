@@ -1,0 +1,69 @@
+{
+  "id": "specimens-storage-unit-retire",
+  "routes": [
+    "storage-unit-retire"
+  ],
+  "title": "Retire unit",
+  "purpose": "Close an empty unit and its boxes to new placements.",
+  "summary": "Supervisors and administrators can retire an empty unit. This also retires every active box in it.",
+  "tasks": [
+    {
+      "title": "Confirm the unit",
+      "steps": [
+        "Check the unit code and name above the form.",
+        "Enter the [[Reason]].",
+        "Select [[Retire unit]]."
+      ]
+    },
+    {
+      "title": "Leave without retiring",
+      "steps": [
+        "Select [[Cancel]] if you need to verify occupancy."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Retirement is permanent. Earlier custody entries are preserved.",
+    "If a container arrives before you save, retirement stops. Check occupancy again.",
+    "To keep the unit in use, retire only the relevant box from its grid."
+  ],
+  "sections": [
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain the retirement for the change history. Leave out participant and specimen details."
+        },
+        {
+          "label": "Retire unit",
+          "description": "Requires an active unit with no containers, including in boxes. Confirms retirement of the unit and all its boxes. They stay listed but cannot receive containers or new boxes. If a box was added after you opened the form, review the unit and reopen the form before confirming."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Only laboratory supervisors and administrators can make this change. Choose Cancel to leave without saving. If a record changes, check Storage before trying again.",
+        "Retirement is permanent. Earlier custody entries are preserved.",
+        "A retired code stays reserved."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/selectors.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/storage.py",
+    "specimens/storage_urls.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage_pages.py",
+    "specimens/storage_forms.py",
+    "specimens/templates/specimens/storage_form.html",
+    "templates/includes/form_page.html",
+    "studies/forms.py"
+  ]
+}

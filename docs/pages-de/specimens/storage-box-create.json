@@ -1,0 +1,49 @@
+{
+  "title": "Box hinzufügen",
+  "purpose": "Legen Sie nummerierte Plätze in einer Lagereinheit an.",
+  "summary": "Laboraufsicht und Administration können der angezeigten Einheit eine Box hinzufügen. Passen Sie das Raster an die tatsächliche Box an.",
+  "tasks": [
+    {
+      "title": "Ein Raster anlegen",
+      "steps": [
+        "Prüfen Sie den Einheitscode und geben Sie den [[Boxcode]] ein.",
+        "Geben Sie unter [[Zeilen]] und [[Spalten]] die jeweilige Anzahl ein und wählen Sie [[Box hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Die neue Box prüfen",
+      "steps": [
+        "Wählen Sie unter [[Lagerung]] den neuen Boxcode.",
+        "Vergleichen Sie die letzte Zeile und Spalte mit der Boxbeschriftung."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Auch nach der Stilllegung bleibt der Code reserviert.",
+    "Die Nummerierung beginnt in beiden Richtungen bei 1.",
+    "Für die Box gilt die Lagerbedingung der Einheit."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtfelder",
+      "items": [
+        {
+          "label": "Boxcode",
+          "description": "Innerhalb der Einheit eindeutig. Eine andere Einheit darf denselben Boxcode nutzen. Lassen Sie Studien- und Personendaten weg."
+        },
+        {
+          "label": "Zeilen und Spalten",
+          "description": "Geben Sie für jede Richtung eine ganze Zahl von 1 bis 100 ein. Jede Kombination aus Zeile und Spalte bietet Platz für einen Behälter."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Bis zu 32 Zeichen, beginnend mit einem Buchstaben oder einer Ziffer. Punkt, Bindestrich, Schrägstrich und Unterstrich sind ebenfalls erlaubt. Groß- und Kleinschreibung werden nicht unterschieden.",
+        "Nur Laboraufsicht und Administration dürfen diese Änderung vornehmen. Mit Abbrechen verlassen Sie die Seite ohne Speichern. Prüfen Sie bei zwischenzeitlichen Änderungen zunächst die Angaben unter Lagerung.",
+        "Prüfen Sie Code und Namen der Einheit über dem Formular. Speichern fügt eine leere Box hinzu. Stillgelegte Einheiten nehmen keine neuen Boxen auf."
+      ]
+    }
+  ]
+}

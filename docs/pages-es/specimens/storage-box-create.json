@@ -1,0 +1,49 @@
+{
+  "title": "Añadir caja",
+  "purpose": "Defina posiciones numeradas en una unidad de almacenamiento.",
+  "summary": "Los supervisores y administradores pueden añadir una caja a la unidad indicada. Ajuste la cuadrícula a la caja física.",
+  "tasks": [
+    {
+      "title": "Crear una cuadrícula",
+      "steps": [
+        "Compruebe el código de unidad e introduzca el [[Código de caja]].",
+        "Introduzca las cantidades en [[Filas]] y [[Columnas]] y seleccione [[Añadir caja]]."
+      ]
+    },
+    {
+      "title": "Comprobar la nueva caja",
+      "steps": [
+        "En [[Almacenamiento]], seleccione el nuevo código de caja.",
+        "Compruebe que la última fila y columna coinciden con la etiqueta de la caja."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un código retirado sigue reservado.",
+    "La numeración empieza en 1 en ambas direcciones.",
+    "La caja usa la condición de almacenamiento de su unidad."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Código de caja",
+          "description": "Único en esta unidad. Otra unidad puede usar el mismo código. Omita datos personales y del estudio."
+        },
+        {
+          "label": "Filas y Columnas",
+          "description": "Indique un entero de 1 a 100 en cada dimensión. Cada cruce de fila y columna admite un recipiente."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Use hasta 32 caracteres, empezando por una letra o cifra. También se admiten puntos, guiones, barras y guiones bajos. No se distingue entre mayúsculas y minúsculas.",
+        "Solo los supervisores del laboratorio y los administradores pueden realizar este cambio. Seleccione Cancelar para salir sin guardar. Si cambia un registro, compruebe Almacenamiento antes de volver a intentarlo.",
+        "Compruebe el código y el nombre de la unidad sobre el formulario. Al guardar se añade una caja vacía. Una unidad retirada no admite cajas nuevas."
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@
     {% if specimen.arrival %}
       <a class="btn btn-outline-secondary" href="{% url 'specimen-correct-arrival' specimen.pk %}">{% translate "Correct arrival condition" %}</a>
     {% endif %}
-    {% if specimen.can_move %}
+    {% if specimen.can_move and not specimen.placement %}
       <a class="btn btn-outline-secondary" href="{% url 'specimen-custody' specimen.pk %}">{% translate "Record custody transfer" %}</a>
     {% endif %}
     {% if specimen.status == "declared" %}
@@ -32,7 +32,9 @@
   {% endif %}
 {% endblock %}
 {% block content %}
-  {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
+  {% if locked and can_store %}
+    {% notice tone="hold" label=_("Study locked") %}{% translate "You can still record storage movements. Other study records are read-only." %}{% endnotice %}
+  {% elif locked %}{% include "studies/_locked.html" only %}{% endif %}
   {% if open_issues %}
     {% for issue in open_issues %}
       {% notice tone="warning" label=issue.get_kind_display %}<span class="vr-break-anywhere">{{ issue.display_finding }}</span> <a href="#issue-{{ issue.pk }}">{% translate "Review discrepancy" %}</a>{% endnotice %}
@@ -47,6 +49,12 @@
   {% record_layout %}
     {% fill lead %}
       {% panel title=_("Specimen record") heading_id="specimen-record" %}
+        {% fill actions %}
+          {% if can_store %}
+            {% if specimen.placement %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'specimen-take-out' specimen.pk %}">{% translate "Take out for analysis" %}</a>{% endif %}
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'specimen-store' specimen.pk %}">{% translate "Store or move" %}</a>
+          {% endif %}
+        {% endfill %}
         <dl class="vr-facts">
           {% fact label=_("Barcode") value=specimen.barcode empty=_("Not declared") %}
           {% if result_requests|length > 1 %}
@@ -60,8 +68,8 @@
           {% else %}
             {% fact label=_("Tests") value=specimen.requirement|container_codes empty=_("No scheduled test") %}
           {% endif %}
-          {% if specimen.requirement_id %}
-            {% fact label=_("Required condition") value=specimen.requirement.get_storage_condition_display empty=_("Not specified") %}
+          {% if specimen.storage_requirement %}
+            {% fact label=_("Required condition") value=specimen.storage_requirement.get_storage_condition_display empty=_("Not specified") %}
           {% endif %}
           {% if specimen.received_at and not specimen.parent_id %}
             {% with entry=specimen.arrival %}
@@ -120,6 +128,10 @@
       {% endpanel %}
     {% endif %}
     {% panel title=_("Custody") heading_id="custody" count=movements|length table=True class="mb-3" %}
+      {% fill actions %}
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'storage-list' %}">{% translate "Storage" %}</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'storage-inventory' visit.participant.study_id %}">{% translate "Study inventory" %}</a>
+      {% endfill %}
       {% list_results items=movements empty_title=_("No movements recorded") empty_body=_("An omitted requirement has no dispatch or receipt.") %}
         <div class="vr-table-wrap"><table class="table vr-table">
           <thead><tr><th scope="col">{% translate "Movement" %}</th><th scope="col">{% translate "Event time" %}</th><th scope="col">{% translate "Location" %}</th><th scope="col">{% translate "Recorded by" context "specimen custody recorder" %}</th><th scope="col">{% translate "Recorded at" %}</th></tr></thead>
@@ -128,7 +140,7 @@
             <tr>
               <th scope="row">{{ movement.get_kind_display }}</th>
               <td><time datetime="{{ movement.occurred_at|date:'c' }}">{{ movement.occurred_at|date:"Y-m-d H:i T" }}</time></td>
-              <td>{{ movement.display_location }}</td>
+              <td class="vr-wrap vr-break-anywhere">{{ movement.display_location }}{% if movement.unit_id %}<br>{{ movement.unit.get_condition_display }}{% endif %}{% if movement.storage_reason %}<br>{% translate "Reason" %} · {{ movement.storage_reason }}{% endif %}</td>
               <td>{{ movement.recorded_by.get_full_name|default:movement.recorded_by.username }}</td>
               <td><time datetime="{{ movement.recorded_at|date:'c' }}">{{ movement.recorded_at|date:"Y-m-d H:i T" }}</time></td>
             </tr>

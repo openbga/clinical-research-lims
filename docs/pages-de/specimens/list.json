@@ -7,7 +7,7 @@
       "title": "Einen Behälter finden",
       "steps": [
         "Geben Sie unter [[Suchen]] den Barcode, die Versandmanifest-Referenz oder den Studiencode ganz oder teilweise ein.",
-        "Wählen Sie [[Anwenden]] und öffnen Sie den Barcode."
+        "Wählen Sie [[Anwenden]] und prüfen Sie [[Zuletzt erfasster Standort]]. Öffnen Sie den Barcode für den Verlauf."
       ]
     },
     {
@@ -50,6 +50,10 @@
         {
           "label": "Eingang oder Erstellung",
           "description": "Zeitpunkt des Laboreingangs eines Primärbehälters oder eines zusätzlichen Behälters oder der erfasste Erstellungszeitpunkt eines Aliquots. Ein leerer Wert bedeutet, dass kein Eingang erfasst ist."
+        },
+        {
+          "label": "Zuletzt erfasster Standort",
+          "description": "Letzter Standort im Aufbewahrungsverlauf. Unterwegs bedeutet Versand ohne erfassten Eingang. Ein Strich bedeutet keine Bewegung. Bei Lagerung sehen Sie den Einheitscode und ggf. Boxcode, Zeile und Spalte. Der Barcode öffnet frühere Bewegungen."
         }
       ]
     },

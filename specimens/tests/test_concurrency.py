@@ -82,3 +82,34 @@ def test_late_arrival_cannot_close_a_missing_question_with_an_unseen_reply(
     else:
         assert specimen.status == Specimen.Status.MISSING
         assert issue.answered_by == site_user and not issue.resolved_at
+
+
+def test_studies_competing_for_one_position(receiver, visit):
+    from django.utils import timezone
+
+    from specimens import storage
+    from specimens.models import StorageBox, StoragePlacement, StorageUnit
+
+    from .factories import make_specimen
+
+    unit = StorageUnit.objects.create(code="U", name="North", condition="ambient")
+    box = StorageBox.objects.create(unit=unit, code="B", rows=1, columns=1)
+    first = make_specimen(visit)
+    second = make_specimen(make_visit(receiver, code="SECOND"))
+
+    def place(specimen):
+        storage.store(
+            actor=receiver,
+            specimen_id=specimen.pk,
+            expected_revision=1,
+            occurred_at=timezone.now(),
+            unit_id=unit.pk,
+            box_id=box.pk,
+            row=1,
+            column=1,
+        )
+
+    outcomes = _race(lambda: place(first), lambda: place(second))
+    assert outcomes.count("") == 1 and "occupied" in "".join(outcomes)
+    assert StoragePlacement.objects.get().specimen == CustodyEvent.objects.get().specimen
+    assert sorted(Specimen.objects.values_list("revision", flat=True)) == [1, 2]

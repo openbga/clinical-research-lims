@@ -20,6 +20,9 @@ STAFF = [
     "/studies/visits/",
     "/specimens/",
     "/specimens/discrepancies/",
+    "/specimens/storage/",
+    "/specimens/storage/new/",
+    "/specimens/storage/boxes/{box}/",
     "/results/",
     "/results/import/",
     "/results/instruments/",
@@ -102,6 +105,9 @@ def check(page: Page, where: str, problems: list):
 @pytest.mark.parametrize("phone", PHONES, ids=lambda size: f"{size['width']}px")
 def test_frame_pages_fit_a_phone_with_44px_targets(page: Page, demo: Lab, phone):
     from clients.models import Client
+    from specimens.models import StorageBox
+
+    box = StorageBox.objects.get(code="BOX-2").pk
 
     organization = Client.objects.get(account_number="EXDERM").pk
     page.set_viewport_size(phone)
@@ -112,7 +118,7 @@ def test_frame_pages_fit_a_phone_with_44px_targets(page: Page, demo: Lab, phone)
 
     sign_in(page, "demo_admin", demo.password)
     for url in STAFF:
-        page.goto(url.format(organization=organization))
+        page.goto(url.format(organization=organization, box=box))
         check(page, url, problems)
 
     # Surfaces that open over a page: the navigation drawer, page help and a form dialog.
@@ -150,6 +156,7 @@ LISTS = [
     "/studies/visits/",
     "/specimens/",
     "/specimens/discrepancies/",
+    "/specimens/storage/studies/{study}/",
     "/results/",
     "/results/instruments/",
     "/transfers/",
@@ -215,7 +222,11 @@ def test_list_rows_come_first_behind_one_filter_and_sort_button(page: Page, demo
     page.set_viewport_size(phone)
     signed_in = None
     problems = []
-    for url in LISTS:
+    from studies.models import Study
+
+    study = Study.objects.get(code="AURORA-01")
+    for path in LISTS:
+        url = path.format(study=study.pk)
         account = "demo_admin"
         if account != signed_in:
             page.context.clear_cookies()

@@ -161,6 +161,28 @@ register(
 )
 
 
+def _storage_units(request):
+    from accounts.roles import require_role
+    from specimens.permissions import RECEIVE_ROLES
+
+    require_role(request.user, *RECEIVE_ROLES)
+    return model("specimens.StorageUnit").objects.filter(retired=False)
+
+
+def _storage_boxes(request):
+    return (
+        model("specimens.StorageBox")
+        .objects.select_related("unit")
+        .filter(retired=False, unit__in=_storage_units(request))
+    )
+
+
+register(Lookup("storage-units", _storage_units, ("code", "name"), ("code", "pk")))
+register(
+    Lookup("storage-boxes", _storage_boxes, ("unit__code", "code"), ("unit__code", "code", "pk"))
+)
+
+
 def search(queryset, fields, text):
     for term in text.split():
         queryset = queryset.filter(reduce(or_, (Q(**{f"{f}__icontains": term}) for f in fields)))

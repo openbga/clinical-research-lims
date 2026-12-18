@@ -1,0 +1,74 @@
+{
+  "id": "specimens-storage-box",
+  "routes": [
+    "storage-box"
+  ],
+  "title": "Box positions",
+  "purpose": "Check the current contents of one box.",
+  "summary": "Match a row and column to a container or find an empty position. Open a visible barcode to review custody.",
+  "tasks": [
+    {
+      "title": "Check a position",
+      "steps": [
+        "Check the unit and box codes above the grid.",
+        "Find the row and follow it across to the column. Scroll sideways on a narrow screen."
+      ]
+    },
+    {
+      "title": "Trace a container",
+      "steps": [
+        "Select its barcode.",
+        "On the specimen, review [[Custody]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can see whether a position is occupied even when you cannot see its barcode.",
+    "An empty position is not reserved when you open the grid.",
+    "Record placements and moves from the specimen record."
+  ],
+  "sections": [
+    {
+      "title": "Reading the grid",
+      "items": [
+        {
+          "label": "Row and Column",
+          "description": "Rows run down and columns across, both from 1. The heading shows unit name, assigned condition, dimensions, status and occupied count for all studies."
+        },
+        {
+          "label": "Occupied",
+          "description": "A container from a study outside your access occupies this position. Otherwise a barcode links to the specimen."
+        },
+        {
+          "label": "Empty",
+          "description": "No container is recorded here. Only active boxes can take placements. If someone fills the position first, refresh the grid."
+        },
+        {
+          "label": "Retire box",
+          "description": "Shown for supervisors and administrators only when the box is active and empty. Confirm with a reason to retire it permanently."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
+        "Opening the grid records access. Use Storage to return to the units."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/selectors.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/storage.py",
+    "specimens/storage_urls.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage_pages.py",
+    "specimens/templates/specimens/storage_box.html",
+    "specimens/templates/specimens/detail.html"
+  ]
+}

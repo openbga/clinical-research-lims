@@ -1,0 +1,49 @@
+{
+  "title": "Retirar caja",
+  "purpose": "Cierre una caja vacía para impedir nuevos depósitos.",
+  "summary": "Los supervisores y administradores pueden retirar una caja vacía. La unidad y sus demás cajas siguen disponibles.",
+  "tasks": [
+    {
+      "title": "Confirmar la caja",
+      "steps": [
+        "Compruebe ambos códigos sobre el formulario. El de la unidad aparece primero.",
+        "Introduzca el [[Motivo]].",
+        "Seleccione [[Retirar caja]]."
+      ]
+    },
+    {
+      "title": "Salir sin retirar",
+      "steps": [
+        "Seleccione [[Cancelar]] si necesita verificar la ocupación."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La retirada es permanente. Los movimientos de custodia anteriores se conservan.",
+    "Si se coloca un recipiente antes de guardar, la retirada se detiene. Vuelva a comprobar la ocupación.",
+    "Un código retirado sigue reservado."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique la retirada para el historial. Omita datos de los participantes y de las muestras."
+        },
+        {
+          "label": "Retirar caja",
+          "description": "La caja debe estar activa y sin recipientes de ningún estudio. La cuadrícula sigue visible, pero no admite más depósitos. Las demás cajas no cambian."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Solo los supervisores del laboratorio y los administradores pueden realizar este cambio. Seleccione Cancelar para salir sin guardar. Si cambia un registro, compruebe Almacenamiento antes de volver a intentarlo.",
+        "La retirada es permanente. Los movimientos de custodia anteriores se conservan.",
+        "Un código retirado sigue reservado."
+      ]
+    }
+  ]
+}

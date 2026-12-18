@@ -1,0 +1,53 @@
+{
+  "title": "Neue Lagereinheit",
+  "purpose": "Erfassen Sie eine Lagereinheit für das Labor.",
+  "summary": "Laboraufsicht und Administration können eine Einheit anlegen und ihre Lagerbedingung festlegen. Fügen Sie bei nummerierten Plätzen anschließend Boxen hinzu.",
+  "tasks": [
+    {
+      "title": "Eine Einheit erfassen",
+      "steps": [
+        "Geben Sie unter [[Einheitscode]] einen eindeutigen Code und unter [[Name]] eine gut erkennbare Bezeichnung ein.",
+        "Wählen Sie die [[Lagerbedingung]] und dann [[Neue Lagereinheit]]."
+      ]
+    },
+    {
+      "title": "Nummerierte Plätze einrichten",
+      "steps": [
+        "Suchen Sie die gespeicherte Einheit unter [[Lagerung]].",
+        "Wählen Sie [[Box hinzufügen]], um ein Raster festzulegen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Verwenden Sie für gemeinsame Codes und Namen keine Studien- oder Personendaten.",
+    "Auch nach der Stilllegung bleibt der Code reserviert.",
+    "Die Lagerbedingung gilt für alle Boxen der Einheit."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtfelder",
+      "items": [
+        {
+          "label": "Einheitscode",
+          "description": "Laborweit eindeutiger Code. Er kennzeichnet die Einheit im Aufbewahrungsverlauf und im Bestand."
+        },
+        {
+          "label": "Name",
+          "description": "Bis zu 80 Zeichen. Wählen Sie einen in der Liste gut erkennbaren Namen."
+        },
+        {
+          "label": "Lagerbedingung",
+          "description": "Wählen Sie Raumtemperatur, Gekühlt, Gefroren oder Tiefgefroren. Eine Abweichung von der Protokollvorgabe erfordert beim Einlagern eine Begründung. Die Einstellung misst keine Temperatur."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Bis zu 32 Zeichen, beginnend mit einem Buchstaben oder einer Ziffer. Punkt, Bindestrich, Schrägstrich und Unterstrich sind ebenfalls erlaubt. Groß- und Kleinschreibung werden nicht unterschieden.",
+        "Nur Laboraufsicht und Administration dürfen diese Änderung vornehmen. Mit Abbrechen verlassen Sie die Seite ohne Speichern. Prüfen Sie bei zwischenzeitlichen Änderungen zunächst die Angaben unter Lagerung.",
+        "Nach dem Speichern ist die Einheit für alle Studien verfügbar. Behälter können direkt in der Einheit oder in einer später hinzugefügten Box liegen."
+      ]
+    }
+  ]
+}

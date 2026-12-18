@@ -26,7 +26,7 @@
   {% endnotice %}
 {% endif %}
 {% if sheet.locked %}
-  {% notice tone="hold" label=_("Study locked") %}{% translate "Staff and site records are read-only. Authorized users can still read records and download archives. Managers can suspend study access." %}{% endnotice %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "Staff and site records are read-only. Authorized users can still read records and download archives. Managers can suspend study access." %} {% translate "Receiving staff can still record storage movements." %}{% endnotice %}
 {% elif not sheet.ready %}
   {% notice tone="warning" label=_("Before locking") blocking=True %}{% translate "Resolve every outstanding check. Follow a link to review work or contact the team named in the checklist." %}{% endnotice %}
 {% endif %}

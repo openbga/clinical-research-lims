@@ -1,0 +1,53 @@
+{
+  "title": "Nueva unidad de almacenamiento",
+  "purpose": "Registre una unidad de almacenamiento para el laboratorio.",
+  "summary": "Los supervisores y administradores pueden añadir una unidad y definir su condición de almacenamiento. Añada cajas después si la unidad tiene posiciones numeradas.",
+  "tasks": [
+    {
+      "title": "Registrar una unidad",
+      "steps": [
+        "Introduzca un [[Código de unidad]] único y un [[Nombre]] reconocible.",
+        "Elija la [[Condición de almacenamiento]] y seleccione [[Nueva unidad de almacenamiento]]."
+      ]
+    },
+    {
+      "title": "Configurar posiciones numeradas",
+      "steps": [
+        "Busque la unidad guardada en [[Almacenamiento]].",
+        "Seleccione [[Añadir caja]] para definir una cuadrícula."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "No incluya datos personales ni del estudio en los códigos y nombres compartidos.",
+    "Un código retirado sigue reservado.",
+    "La condición de la unidad se aplica a todas sus cajas."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Código de unidad",
+          "description": "Código único en todo el laboratorio. Identifica la unidad en los registros de custodia e inventario."
+        },
+        {
+          "label": "Nombre",
+          "description": "Hasta 80 caracteres. Elija un nombre reconocible en la lista de unidades."
+        },
+        {
+          "label": "Condición de almacenamiento",
+          "description": "Elija Temperatura ambiente, Refrigerado, Congelado o Ultracongelado. Si difiere de la condición del protocolo, debe justificar la colocación del recipiente. El ajuste no mide la temperatura."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Use hasta 32 caracteres, empezando por una letra o cifra. También se admiten puntos, guiones, barras y guiones bajos. No se distingue entre mayúsculas y minúsculas.",
+        "Solo los supervisores del laboratorio y los administradores pueden realizar este cambio. Seleccione Cancelar para salir sin guardar. Si cambia un registro, compruebe Almacenamiento antes de volver a intentarlo.",
+        "Al guardar, la unidad queda disponible para todos los estudios. Puede colocar recipientes directamente en ella o en una caja que añada después."
+      ]
+    }
+  ]
+}

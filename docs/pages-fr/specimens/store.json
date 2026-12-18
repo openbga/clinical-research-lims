@@ -1,0 +1,68 @@
+{
+  "title": "Stocker ou déplacer",
+  "purpose": "Placez, déplacez ou remettez en stock un contenant accepté ou une aliquote.",
+  "summary": "Choisissez l’unité de stockage de ce code-barres. Si vous utilisez une boîte, indiquez aussi la case exacte.",
+  "tasks": [
+    {
+      "title": "Enregistrer un emplacement",
+      "steps": [
+        "Vérifiez le code-barres et l’[[Heure du transfert]].",
+        "Choisissez l’[[Unité de stockage]]. En cas d’écart avec la [[Condition requise]], indiquez un [[Motif]].",
+        "Pour une [[Boîte]], indiquez [[Ligne]] et [[Colonne]]. Sinon, laissez ces trois champs vides.",
+        "Sélectionnez [[Stocker ou déplacer]]."
+      ]
+    },
+    {
+      "title": "Vérifier un déplacement",
+      "steps": [
+        "Revenez à l’échantillon et vérifiez le [[Dernier emplacement enregistré]].",
+        "Comparez le nouvel emplacement avec l’entrée précédente sous [[Garde]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une aliquote reprend la condition requise du parent mais se déplace séparément.",
+    "Une case de boîte accueille un seul contenant, toutes études confondues.",
+    "Vous pouvez enregistrer un mouvement de stockage après la clôture de l’étude."
+  ],
+  "sections": [
+    {
+      "title": "Destination et heure",
+      "items": [
+        {
+          "label": "Heure du transfert",
+          "description": "Saisissez l’heure locale du laboratoire. L’heure actuelle est proposée par défaut. L’heure saisie doit être égale ou postérieure à celle du dernier événement du contenant, sans dépasser le moment présent. Dans une boîte, l’heure doit aussi être égale ou postérieure au départ du contenant précédent de cette case, même si elle est vide à présent."
+        },
+        {
+          "label": "Unité de stockage",
+          "description": "Obligatoire. Recherchez les unités actives par code ou nom et vérifiez la condition. Si nécessaire, demandez à un responsable de la supervision d’ajouter une unité."
+        },
+        {
+          "label": "Boîte",
+          "description": "Facultative. Recherchez les boîtes actives par code d’unité ou de boîte. Vérifiez que la boîte appartient à l’unité choisie. Les deux menus présentent les résultats par code, 20 à la fois."
+        },
+        {
+          "label": "Ligne et Colonne",
+          "description": "Obligatoires avec une boîte, vides sinon. Saisissez des entiers de 1 aux dimensions de la boîte. Si un autre contenant occupe la case, repérez une case libre dans la grille."
+        },
+        {
+          "label": "Motif",
+          "description": "500 caractères maximum. Obligatoire si la condition de l’unité diffère du protocole. Facultatif en cas de concordance ou si un ancien protocole ne précise aucune condition. Le motif reste dans l’historique de garde."
+        }
+      ]
+    },
+    {
+      "title": "Stocker ou déplacer",
+      "paragraphs": [
+        "Seuls les contenants acceptés et les aliquotes sont admis. La condition provient du protocole de la visite, via le parent pour une aliquote. Si un emplacement est affiché, choisissez-en un autre. L’enregistrement libère l’ancienne place, actualise l’inventaire et ajoute une entrée de garde."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "Les mouvements de stockage restent possibles quand l’étude est verrouillée."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block page_meta %}{% page_meta %}<li class="vr-break-anywhere">{{ study.code }}</li>{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-primary" href="{% url 'storage-download' study.pk %}" download>{% icon name="download" %}{% translate "Download full CSV" %}</a>
+{% endblock %}
+{% block content %}
+  {% panel title=_("Study inventory") heading_id="inventory" hidden_title=True table=True %}
+    {% grid_toolbar label=_("Filter inventory") grid="specimens.inventory" %}
+    {% list_results items=page_obj noun=_("specimens") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No specimens in storage") %}
+      <div class="vr-table-wrap">
+        <table class="table table-hover vr-table" data-vr-grid="specimens.inventory" data-vr-grid-version="1" aria-labelledby="inventory">
+          <thead><tr>
+            {% sort_header label=_("Barcode") asc="barcode" desc="-barcode" col="barcode" locked=True %}
+            {% sort_header label=_("Unit") asc="unit" desc="-unit" col="unit" %}
+            {% sort_header label=_("Box") asc="box" desc="-box" col="box" %}
+            {% sort_header label=_("Row") asc="row" desc="-row" col="row" %}
+            {% sort_header label=_("Column") asc="column" desc="-column" col="column" %}
+            {% sort_header label=_("Storage condition") asc="condition" desc="-condition" col="condition" %}
+          </tr></thead>
+          <tbody>
+          {% for item in page_obj %}
+            <tr>
+              <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' item.specimen_id %}">{{ item.specimen.barcode }}</a></th>
+              <td class="vr-break-anywhere">{{ item.unit.code }}</td>
+              <td class="vr-break-anywhere">{% if item.box_id %}<a href="{% url 'storage-box' item.box_id %}">{{ item.box.code }}</a>{% else %}—{% endif %}</td>
+              <td>{{ item.row|default:"—" }}</td><td>{{ item.column|default:"—" }}</td>
+              <td>{{ item.unit.get_condition_display }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endlist_results %}
+  {% endpanel %}
+{% endblock %}

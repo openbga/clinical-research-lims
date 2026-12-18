@@ -25,6 +25,14 @@
       ]
     },
     {
+      "title": "Mover un recipiente almacenado",
+      "steps": [
+        "En [[Registro de la muestra]], compruebe el código de barras y la [[Última ubicación registrada]].",
+        "Elija [[Almacenar o mover]] para indicar el destino o [[Retirar para análisis]] para liberar la posición.",
+        "En [[Custodia]], abra [[Almacenamiento]] para consultar la cuadrícula de la caja o [[Inventario del estudio]] para ver los recipientes almacenados."
+      ]
+    },
+    {
       "title": "Abra una solicitud de prueba",
       "steps": [
         "Si el recipiente tiene una sola prueba, seleccione [[Resultado de laboratorio]].",
@@ -73,7 +81,15 @@
         },
         {
           "label": "Registrar traslado de custodia",
-          "description": "Añada un movimiento para un recipiente aceptado o retenido, incluso si la retención es por el momento de la toma, o para una alícuota."
+          "description": "Añada un movimiento para un recipiente aceptado o retenido, incluso si la retención es por el momento de la toma, o para una alícuota. Use las acciones de almacenamiento para los recipientes almacenados."
+        },
+        {
+          "label": "Almacenar o mover",
+          "description": "Coloque un recipiente aceptado o una alícuota en una unidad o posición libre de una caja, trasládelo o devuélvalo. Justifique las diferencias con la condición requerida. La alícuota hereda el requisito de la muestra de origen."
+        },
+        {
+          "label": "Retirar para análisis",
+          "description": "Solo para recipientes almacenados. Registre la nueva ubicación para sacar el recipiente del inventario. La ubicación anterior se conserva en Custodia."
         },
         {
           "label": "Registrar alícuota",
@@ -113,7 +129,8 @@
     {
       "title": "Custodia e Historial",
       "paragraphs": [
-        "Custodia enumera los movimientos en orden de los eventos, con la hora del evento, la ubicación, quién registró el movimiento y la hora de registro. Historial muestra quién hizo cada cambio y cuándo, incluidos los cambios de estado y las asignaciones de cada consulta. Los movimientos y las declaraciones guardadas no se pueden sobrescribir."
+        "Custodia enumera los movimientos en orden de los eventos, con la hora del evento, la ubicación, quién registró el movimiento y la hora de registro. Historial muestra quién hizo cada cambio y cuándo, incluidos los cambios de estado y las asignaciones de cada consulta. Los movimientos y las declaraciones guardadas no se pueden sobrescribir.",
+        "Las entradas de almacenamiento muestran la condición de la unidad y el motivo, si consta. Almacenamiento abre la lista de unidades y las cuadrículas de cajas. Inventario del estudio muestra los recipientes almacenados del estudio y permite descargar un CSV."
       ]
     },
     {
@@ -121,7 +138,7 @@
       "paragraphs": [
         "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal.",
         "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios.",
-        "Cuando aparece Estudio bloqueado, puede consultar la custodia, las consultas y su historial. El bloqueo impide realizar cambios en la recepción, la custodia, las alícuotas y las discrepancias."
+        "Con el estudio bloqueado puede consultar el registro y registrar movimientos de almacenamiento. Los demás traslados de custodia y los cambios de recepción, alícuotas y discrepancias requieren un estudio abierto."
       ]
     },
     {

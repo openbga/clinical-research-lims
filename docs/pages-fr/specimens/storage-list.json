@@ -1,0 +1,81 @@
+{
+  "title": "Stockage",
+  "purpose": "Consultez l’occupation des unités et ouvrez l’inventaire d’une étude.",
+  "summary": "Repérez les boîtes de chaque unité et le nombre de contenants qu’elles renferment. Ouvrez l’inventaire d’une étude pour localiser ses échantillons en stock.",
+  "tasks": [
+    {
+      "title": "Examiner une boîte",
+      "steps": [
+        "Repérez l’unité à partir de son code et de son nom.",
+        "Sélectionnez le code d’une boîte pour voir ses cases."
+      ]
+    },
+    {
+      "title": "Localiser les échantillons en stock",
+      "steps": [
+        "Sous [[Inventaires des études]], choisissez le code de l’étude.",
+        "Recherchez le code-barres dans l’inventaire."
+      ]
+    },
+    {
+      "title": "Créer une unité de stockage",
+      "steps": [
+        "Avec le rôle de supervision ou d’administration, sélectionnez [[Nouvelle unité de stockage]].",
+        "Après enregistrement, sélectionnez [[Ajouter une boîte]] pour créer des places numérotées si nécessaire."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les totaux des unités et des boîtes englobent toutes les études du laboratoire.",
+    "Vous pouvez voir si une case est occupée même si vous ne pouvez pas voir son code-barres.",
+    "Des contenants peuvent se trouver directement dans l’unité. Son total peut donc dépasser la somme des boîtes."
+  ],
+  "sections": [
+    {
+      "title": "Unités et boîtes",
+      "items": [
+        {
+          "label": "Unité de stockage",
+          "description": "L’en-tête indique le code, le nom et la condition attribuée. Les unités et boîtes actives précèdent celles retirées, par ordre de code. Les emplacements retirés restent visibles."
+        },
+        {
+          "label": "Occupé",
+          "description": "Le total de l’unité comprend les contenants dans toutes ses boîtes et ceux placés directement dans l’unité. Chaque boîte indique le nombre de cases occupées."
+        },
+        {
+          "label": "Boîte",
+          "description": "Son code ouvre la grille. Le statut indique si des placements sont possibles. Les lignes et colonnes précisent les dimensions. Une unité active sans boîte accepte les placements directs."
+        },
+        {
+          "label": "Inventaires des études",
+          "description": "Le nombre et les codes concernent les études accessibles. Sélectionnez un code pour consulter l’inventaire actuel ou télécharger son CSV. Sans accès à une étude, aucun lien ne s’affiche."
+        }
+      ]
+    },
+    {
+      "title": "Configuration",
+      "items": [
+        {
+          "label": "Nouvelle unité de stockage",
+          "description": "Enregistrez une unité, y compris la première si la liste est vide."
+        },
+        {
+          "label": "Ajouter une boîte",
+          "description": "Ajoutez une grille à une unité active. Pour retirer une boîte vide, ouvrez sa grille."
+        },
+        {
+          "label": "Retirer l’unité",
+          "description": "Disponible pour une unité active vide uniquement. Confirmez avec un motif pour retirer définitivement l’unité et ses boîtes."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Seuls les responsables de la supervision du laboratoire et les administrateurs peuvent ajouter ou retirer des unités et des boîtes.",
+        "Les totaux des unités et des boîtes englobent toutes les études du laboratoire.",
+        "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail."
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@
       "title": "Find a container",
       "steps": [
         "Enter all or part of its barcode, manifest reference or study code in [[Search]].",
-        "Select [[Apply]], then open its barcode."
+        "Select [[Apply]] and check [[Last recorded location]]. Open the barcode to see its history."
       ]
     },
     {
@@ -54,6 +54,10 @@
         {
           "label": "Received or created",
           "description": "The laboratory receipt time for a primary or extra container, or the recorded time for an aliquot. An empty value means no receipt is on file."
+        },
+        {
+          "label": "Last recorded location",
+          "description": "The latest custody location. In transit means dispatch with no recorded receipt. A dash means no movement. Storage locations show the unit code, then any box code, row and column. Open the barcode for earlier movements."
         }
       ]
     },
@@ -114,6 +118,8 @@
     "core/lists.py",
     "templates/includes/grid_toolbar.html",
     "specimens/templatetags/specimen_ui.py",
-    "specimens/tests/test_grouped_containers.py"
+    "specimens/tests/test_grouped_containers.py",
+    "specimens/storage.py",
+    "specimens/tests/test_storage.py"
   ]
 }
