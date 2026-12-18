@@ -66,7 +66,11 @@ Python 3.14 through uv, Django 5.2 and PostgreSQL 17. Export `DEBUG=true` and a 
    results for unchanged inputs. Never dispatch full suites for routine changes.
 
 Reserve `main` for releases from `develop`. Follow the
-[release checks](CONTRIBUTING.md#github-checks) for the candidate.
+[release checks](CONTRIBUTING.md#github-checks) for the candidate. The project's public
+demonstration follows `develop` on both Render services, deployed automatically once the
+commit's GitHub checks pass (the secret scan), so a merge into `develop` is live there within
+minutes. That is set on the Render services; `render.yaml` and `render.demo.yaml` stay on
+`main` for laboratories. Keep both services on the same branch and trigger.
 
 ## Extending the product
 
