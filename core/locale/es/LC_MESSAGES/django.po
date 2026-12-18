@@ -3172,3 +3172,245 @@ msgstr ""
 "Ejecute tools/submission_evaluation.py con Python 3.14 e indique un directorio de salida nuevo. "
 "Añada --export para generar el archivo JSON de ejemplo si se superan todas las comprobaciones. "
 "El comando solo lee los ejemplos incluidos."
+
+#: changelog.d/2026-12-15-release-branch.md
+msgctxt "release note"
+msgid "Use the release branch for installations"
+msgstr "Usar la rama de versiones publicadas para las instalaciones"
+
+#: changelog.d/2026-12-15-release-branch.md
+msgctxt "release note"
+msgid "New clones open on the development branch. Use main for released versions."
+msgstr ""
+"Al clonar el repositorio se abre la rama de desarrollo. Use main para las versiones "
+"publicadas."
+
+#: changelog.d/2026-12-15-release-branch.md
+msgctxt "release note"
+msgid ""
+"The Docker trial instructions and both deployment templates select main explicitly.\n"
+"If your installer clones the repository without specifying a branch, add --branch main."
+msgstr ""
+"Las instrucciones para probar Docker y las dos plantillas de despliegue seleccionan main "
+"de forma explícita.\n"
+"Si el instalador clona el repositorio sin especificar la rama, añada --branch main."
+
+#: changelog.d/2026-12-16-restore-trigger-check.md
+msgctxt "release note"
+msgid "Compare database triggers after a restore"
+msgstr "Comparar los disparadores de la base de datos tras una restauración"
+
+#: changelog.d/2026-12-16-restore-trigger-check.md
+msgctxt "release note"
+msgid ""
+"Operators can check whether a restored database preserves the triggers that protect study "
+"and account history."
+msgstr ""
+"Los operadores pueden comprobar si la base de datos restaurada conserva los disparadores "
+"que protegen el historial de los estudios y las cuentas."
+
+#: changelog.d/2026-12-16-restore-trigger-check.md
+msgctxt "release note"
+msgid ""
+"Save the output of `python manage.py trigger_inventory` before backup. On the isolated "
+"restore, run `python manage.py trigger_inventory --check FILE` with that inventory."
+msgstr ""
+"Guarde la salida de `python manage.py trigger_inventory` antes de hacer la copia de "
+"seguridad. En la base de datos restaurada y aislada, ejecute `python manage.py "
+"trigger_inventory --check FILE` con ese inventario."
+
+#: changelog.d/2026-12-16-study-planned-visits.md
+msgctxt "release note"
+msgid "Review planned visits on the study page"
+msgstr "Consultar las visitas previstas en la página del estudio"
+
+#: changelog.d/2026-12-16-study-planned-visits.md
+msgctxt "release note"
+msgid ""
+"Choose a study, expand visits to compare requirements and jump to the first incomplete "
+"visit in a draft."
+msgstr ""
+"Elija un estudio, despliegue las visitas para comparar los requisitos y vaya a la primera "
+"visita incompleta del borrador."
+
+#: changelog.d/2026-12-17-file-inventory.md
+msgctxt "release note"
+msgid "Check restored attachments and laboratory logos"
+msgstr ""
+"Comprobar los archivos adjuntos y los logotipos del laboratorio tras la restauración"
+
+#: changelog.d/2026-12-17-file-inventory.md
+msgctxt "release note"
+msgid ""
+"Database operators can compare restored files with the originals, including withdrawn "
+"attachments and earlier logos."
+msgstr ""
+"Los operadores de la base de datos pueden comparar los archivos restaurados con los "
+"originales, incluidos los adjuntos retirados y los logotipos anteriores."
+
+#: changelog.d/2026-12-17-file-inventory.md
+msgctxt "release note"
+msgid ""
+"Suspend writes while saving the output of `python manage.py file_inventory` and taking the"
+" backup. On the isolated restore, run `python manage.py file_inventory --check FILE` with "
+"that inventory."
+msgstr ""
+"Suspenda las operaciones de escritura mientras guarda la salida de `python manage.py "
+"file_inventory` y hace la copia de seguridad. En la base de datos restaurada y aislada, "
+"ejecute `python manage.py file_inventory --check FILE` con ese inventario."
+
+#: changelog.d/2026-12-17-result-inventory.md
+msgctxt "release note"
+msgid "Check result history after a restore"
+msgstr "Comprobar el historial de resultados tras una restauración"
+
+#: changelog.d/2026-12-17-result-inventory.md
+msgctxt "release note"
+msgid ""
+"Database operators can detect changed values, recorded precision and review decisions even"
+" when record counts match."
+msgstr ""
+"Los operadores de la base de datos pueden detectar cambios en los valores, la precisión "
+"registrada y las decisiones de revisión aunque coincida el número de registros."
+
+#: changelog.d/2026-12-17-result-inventory.md
+msgctxt "release note"
+msgid ""
+"Before backup, run `python manage.py result_inventory > source-results.json` while writes "
+"are suspended. On the isolated restore, run `python manage.py result_inventory --check "
+"source-results.json`. Protect the inventory with the backup."
+msgstr ""
+"Antes de hacer la copia de seguridad, ejecute `python manage.py result_inventory > "
+"source-results.json` con las operaciones de escritura suspendidas. En la base de datos "
+"restaurada y aislada, ejecute `python manage.py result_inventory --check "
+"source-results.json`. Proteja el inventario junto con la copia de seguridad."
+
+#: changelog.d/2026-12-17-specimen-inventory.md
+msgctxt "release note"
+msgid "Check specimen history after a restore"
+msgstr "Comprobar el historial de muestras tras una restauración"
+
+#: changelog.d/2026-12-17-specimen-inventory.md
+msgctxt "release note"
+msgid ""
+"Database operators can detect changes to manifests, aliquot links, custody events and "
+"discrepancies even when record counts match."
+msgstr ""
+"Los operadores de la base de datos pueden detectar cambios en los manifiestos, los "
+"vínculos de las alícuotas, los eventos de custodia y las discrepancias aunque coincida el "
+"número de registros."
+
+#: changelog.d/2026-12-17-specimen-inventory.md
+msgctxt "release note"
+msgid ""
+"Before backup, run `python manage.py specimen_inventory > source-specimens.json` while "
+"writes are suspended. On the isolated restore, run `python manage.py specimen_inventory "
+"--check source-specimens.json`. Protect the inventory with the backup."
+msgstr ""
+"Antes de hacer la copia de seguridad, ejecute `python manage.py specimen_inventory > "
+"source-specimens.json` con las operaciones de escritura suspendidas. En la base de datos "
+"restaurada y aislada, ejecute `python manage.py specimen_inventory --check "
+"source-specimens.json`. Proteja el inventario junto con la copia de seguridad."
+
+#: changelog.d/2026-12-17-transfer-events.md
+msgctxt "release note"
+msgid "Check sponsor transfer history after a restore"
+msgstr "Comprobar el historial de transferencias al patrocinador tras una restauración"
+
+#: changelog.d/2026-12-17-transfer-events.md
+msgctxt "release note"
+msgid ""
+"Database operators can compare recorded handoffs, voids and sponsor replies with the "
+"source database after a restore."
+msgstr ""
+"Tras una restauración, los operadores pueden comparar las entregas, las anulaciones y las "
+"respuestas del patrocinador registradas con las de la base de datos de origen."
+
+#: changelog.d/2026-12-17-transfer-events.md
+msgctxt "release note"
+msgid ""
+"Use `python manage.py transfer_inventory --include-events` before backup and `python "
+"manage.py transfer_inventory --include-events --check FILE` on the isolated restore. Omit "
+"`--include-events` for existing inventories that cover only files."
+msgstr ""
+"Ejecute `python manage.py transfer_inventory --include-events` antes de hacer la copia de "
+"seguridad y `python manage.py transfer_inventory --include-events --check FILE` en la base"
+" de datos restaurada y aislada. Omita `--include-events` si el inventario existente solo "
+"incluye archivos."
+
+#: changelog.d/2026-12-17-transfer-inventory.md
+msgctxt "release note"
+msgid "Check frozen sponsor files after a restore"
+msgstr "Comprobar los archivos congelados para el patrocinador tras una restauración"
+
+#: changelog.d/2026-12-17-transfer-inventory.md
+msgctxt "release note"
+msgid ""
+"Database operators can verify that every frozen sponsor CSV matches the file in the source"
+" database."
+msgstr ""
+"Los operadores pueden verificar que cada archivo CSV congelado para el patrocinador "
+"coincida con el de la base de datos de origen."
+
+#: changelog.d/2026-12-17-transfer-inventory.md
+msgctxt "release note"
+msgid ""
+"Suspend writes while saving the output of `python manage.py transfer_inventory` and taking"
+" the backup. On the isolated restore, run `python manage.py transfer_inventory --check "
+"FILE` with that inventory."
+msgstr ""
+"Suspenda las operaciones de escritura mientras guarda la salida de `python manage.py "
+"transfer_inventory` y hace la copia de seguridad. En la base de datos restaurada y "
+"aislada, ejecute `python manage.py transfer_inventory --check FILE` con ese inventario."
+
+#: changelog.d/2026-12-17-transfer-row-links.md
+msgctxt "release note"
+msgid "Check sponsor row links after a restore"
+msgstr ""
+"Comprobar los vínculos de las filas del CSV del patrocinador tras una restauración"
+
+#: changelog.d/2026-12-17-transfer-row-links.md
+msgctxt "release note"
+msgid ""
+"Database operators can detect changed links to results and earlier deliveries even when "
+"the sponsor CSV stays identical."
+msgstr ""
+"Los operadores de la base de datos pueden detectar cambios en los vínculos a los "
+"resultados y a las entregas anteriores aunque el CSV del patrocinador siga siendo "
+"idéntico."
+
+#: changelog.d/2026-12-17-transfer-row-links.md
+msgctxt "release note"
+msgid ""
+"Add `--include-row-links` to `python manage.py transfer_inventory` before backup and again"
+" with `--check FILE` on the isolated restore. Omit this option when checking older "
+"inventories."
+msgstr ""
+"Añada `--include-row-links` a `python manage.py transfer_inventory` antes de hacer la "
+"copia de seguridad y de nuevo al ejecutar el comando con `--check FILE` en la base de "
+"datos restaurada y aislada. Omita esta opción al comprobar inventarios anteriores."
+
+#: changelog.d/2026-12-17-transfer-specifications.md
+msgctxt "release note"
+msgid "Check sponsor specifications after a restore"
+msgstr "Comprobar las especificaciones del patrocinador tras una restauración"
+
+#: changelog.d/2026-12-17-transfer-specifications.md
+msgctxt "release note"
+msgid ""
+"Database operators can detect changes to sponsor mappings and transfer preparation records"
+" even when the CSV files match."
+msgstr ""
+"Los operadores de la base de datos pueden detectar cambios en las correspondencias del "
+"patrocinador y en los registros de preparación de transferencias aunque coincidan los "
+"archivos CSV."
+
+#: changelog.d/2026-12-17-transfer-specifications.md
+msgctxt "release note"
+msgid ""
+"Add `--include-specifications` to `python manage.py transfer_inventory` before backup and "
+"again with `--check FILE` on the isolated restore. Omit this option for older inventories."
+msgstr ""
+"Añada `--include-specifications` a `python manage.py transfer_inventory` antes de hacer la"
+" copia de seguridad y de nuevo al ejecutar el comando con `--check FILE` en la base de "
+"datos restaurada y aislada. Omita esta opción al comprobar inventarios anteriores."

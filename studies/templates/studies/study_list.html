@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load ui i18n %}
 {% block page_actions %}
+  {% include "studies/study_picker.html" with picker=picker only %}
   {% if can_manage %}<a class="btn btn-primary" href="{% url 'study-create' %}">{% icon name="plus-lg" %}{% translate "New study" %}</a>{% endif %}
 {% endblock %}
 {% block content %}
@@ -19,11 +20,11 @@
       {% chosen_query_string as list_query %}<tbody>
       {% for study in page_obj %}
         <tr>
-          <th scope="row"><a class="vr-row-link" href="{% url 'study-detail' study.pk %}{% if list_query %}?list={{ list_query|urlencode:'' }}{% endif %}">{{ study.code }}</a></th>
-          <td>{{ study.current|default:_("Unpublished") }}</td>
+          <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'study-detail' study.pk %}{% if list_query %}?list={{ list_query|urlencode:'' }}{% endif %}">{{ study.code }}</a></th>
+          <td class="vr-break-anywhere">{{ study.current|default:_("Unpublished") }}</td>
           <td>{% if study.locked %}{% status label=_("Locked") tone="hold" plain=True %}{% elif study.draft %}{% status label=_("Draft") tone="progress" plain=True %}{% else %}{% translate "None" context "study without a draft" %}{% endif %}</td>
-          <td>{{ study.title }}</td>
-          <td>{{ study.sponsor }}</td>
+          <td class="vr-break-anywhere">{{ study.title }}</td>
+          <td class="vr-break-anywhere">{{ study.sponsor }}</td>
         </tr>
       {% endfor %}
       </tbody>

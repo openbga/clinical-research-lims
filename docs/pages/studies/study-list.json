@@ -8,10 +8,18 @@
   "summary": "Each row shows the protocol version used for new registrations. An open draft may be the first schedule or an amendment in progress.",
   "tasks": [
     {
-      "title": "Find a study",
+      "title": "Go straight to a study",
+      "steps": [
+        "Open [[Choose a study]] and type part of a study code, title or sponsor.",
+        "Choose the matching code and title, then select [[Go to study]].",
+        "Under [[Planned visits]], select a visit to see its expected containers."
+      ]
+    },
+    {
+      "title": "Compare studies",
       "steps": [
         "Enter a study code, title or sponsor in [[Search]] and select [[Apply]].",
-        "Select the study code to open its versions, team and sites."
+        "Select a study code to open its schedule, versions, team and sites."
       ]
     },
     {
@@ -25,7 +33,7 @@
       "title": "Set up a study",
       "steps": [
         "If available, select [[New study]] and enter the sponsor’s details.",
-        "After saving, open the first draft to plan the visits."
+        "On the new study, select [[Add visit]] to begin the draft schedule."
       ]
     }
   ],
@@ -39,6 +47,10 @@
     {
       "title": "Search and results",
       "items": [
+        {
+          "label": "Go to study",
+          "description": "Choose a study by code, title or sponsor. The menu shows matching codes and titles in code order, 20 at a time. Select Go to study to open the record. The menu searches all studies you can access, regardless of list filters."
+        },
         {
           "label": "Search",
           "description": "Finds any part of the code, study title or sponsor, ignoring case. It does not search participant codes."
@@ -87,6 +99,9 @@
     "core/lists.py",
     "core/grids.py",
     "studies/tests/test_views.py",
-    "studies/locking.py"
+    "studies/locking.py",
+    "studies/lookups.py",
+    "studies/templates/studies/study_picker.html",
+    "static/js/study-navigation.js"
   ]
 }

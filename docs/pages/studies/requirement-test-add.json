@@ -67,7 +67,8 @@
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can change an open draft. Administrators can manage drafts in any open study. Published versions are read-only.",
         "Cancel, or Escape in the dialog, leaves the form without saving. After a field error, the dialog keeps your entries and focuses the first invalid control. When the draft has changed, reopen the protocol and review the current visit before trying again.",
-        "If a study lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and confirm Discard changes if asked."
+        "If a study lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and confirm Discard changes if asked.",
+        "After saving, the protocol opens at the affected visit so you can check its requirements."
       ]
     }
   ],
@@ -84,6 +85,8 @@
     "studies/templates/studies/locked_form.html",
     "studies/templates/studies/protocol_detail.html",
     "studies/tests/test_protocol_grouping_views.py",
-    "e2e/test_protocol_grouping.py"
+    "e2e/test_protocol_grouping.py",
+    "studies/views.py",
+    "studies/templates/studies/schedule.html"
   ]
 }

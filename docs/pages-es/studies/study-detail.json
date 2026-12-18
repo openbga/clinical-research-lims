@@ -1,12 +1,20 @@
 {
   "title": "Estudio",
   "purpose": "Consulte el calendario publicado del estudio, los centros de investigación y el equipo de laboratorio asignado.",
-  "summary": "Prepare el estudio para registrar participantes, consulte sus registros o compruebe qué versión estaba vigente.",
+  "summary": "Consulte las visitas planificadas y sus requisitos de muestras. El estudio muestra el calendario vigente o, antes de la primera publicación, el borrador inicial.",
   "tasks": [
+    {
+      "title": "Revisar el plan de una visita",
+      "steps": [
+        "Compruebe la versión junto a [[Visitas planificadas]].",
+        "Seleccione una visita para ver sus recipientes, pruebas y formatos de los resultados.",
+        "Use [[Expandir todo]] para comparar varias visitas."
+      ]
+    },
     {
       "title": "Preparar el estudio para registrar participantes",
       "steps": [
-        "En [[Versiones del protocolo]], abra el borrador y complete el calendario.",
+        "Seleccione [[Añadir visita]] para iniciar el calendario. Use [[Revisar borrador]] para completarlo y publicarlo.",
         "Seleccione [[Añadir centro]] y vincule el código de centro del patrocinador al centro de investigación correspondiente.",
         "Cuando haya una versión publicada y un centro activo, seleccione [[Añadir participante]]."
       ]
@@ -15,7 +23,7 @@
       "title": "Buscar un participante o una visita",
       "steps": [
         "Abra [[Participantes]] para buscar dentro de este estudio.",
-        "Abra [[Visitas del estudio]] para filtrar las visitas planificadas por fecha o estado."
+        "Abra [[Visitas del estudio]] para filtrar las visitas de los participantes por fecha o estado."
       ]
     },
     {
@@ -45,6 +53,10 @@
       "title": "Estudio y calendario",
       "items": [
         {
+          "label": "Ir al estudio",
+          "description": "Busque por código, título o patrocinador. El menú muestra los códigos y títulos en grupos de 20, ordenados por código. Seleccione Ir al estudio para abrirlo. La búsqueda incluye todos los estudios a los que tiene acceso, independientemente de los filtros de la lista."
+        },
+        {
           "label": "Estudio",
           "description": "Título del estudio, patrocinador y recuento de participantes. Participantes abre los registros de este estudio. Visitas del estudio abre la lista de visitas filtrada por este estudio."
         },
@@ -66,7 +78,7 @@
         },
         {
           "label": "Revisar borrador",
-          "description": "Aparece antes de la primera publicación. Cuando ya hay una versión vigente, seleccione la etiqueta del borrador de la enmienda para abrirlo."
+          "description": "Abre el borrador del protocolo. Durante una enmienda, use Revisar borrador junto a Visitas planificadas para ver los cambios propuestos. También puede seleccionar una versión en Versiones del protocolo."
         },
         {
           "label": "Iniciar enmienda",
@@ -75,6 +87,39 @@
         {
           "label": "Añadir participante",
           "description": "Requiere una versión publicada, un centro activo vinculado y permiso para programar visitas. El personal de recepción de muestras y atención al cliente asignado también puede registrar participantes."
+        }
+      ]
+    },
+    {
+      "title": "Calendario de visitas",
+      "items": [
+        {
+          "label": "Visitas planificadas",
+          "description": "La etiqueta de versión abre el protocolo y su historial. Cada visita muestra el día, nombre, punto temporal opcional, días de adelanto y retraso permitidos y número de recipientes previstos. Día exacto indica que ambos márgenes son cero."
+        },
+        {
+          "label": "Expandir todo y Contraer todo",
+          "description": "Si hay dos o más visitas, expándalas todas para comparar requisitos o contráigalas para revisar el calendario. También puede abrir varias visitas por separado. La primera se abre de forma predeterminada."
+        },
+        {
+          "label": "Requisitos",
+          "description": "Cada fila muestra el código de prueba, recipiente, tipo de muestra y formato del resultado. Las pruebas con el mismo código de recipiente comparten código de barras y cuentan como un solo recipiente. Falta un requisito indica una visita que impide la publicación."
+        },
+        {
+          "label": "Añadir visita y Editar visita",
+          "description": "En el primer borrador de un estudio abierto, los responsables, supervisores y administradores pueden añadir una visita o expandirla para cambiar sus fechas. Al guardar, se abre esa visita en el protocolo. Para las enmiendas, use Revisar borrador."
+        },
+        {
+          "label": "Añadir requisito",
+          "description": "Expanda una visita del borrador. Añadir requisito crea un recipiente. Seleccione un código de prueba para editarlo. Quitar visita está disponible cuando no quedan requisitos. Los cambios y las eliminaciones requieren un motivo."
+        },
+        {
+          "label": "Acciones",
+          "description": "En la primera prueba, elija Añadir prueba para compartir el recipiente. Mover prueba ofrece otros recipientes del mismo tipo en esta visita. Mueva o quite las pruebas adicionales antes de mover o quitar la primera. Cada acción requiere un motivo."
+        },
+        {
+          "label": "Historial de acceso",
+          "description": "Al abrir el estudio también se registra el acceso al protocolo que aparece en Visitas planificadas."
         }
       ]
     },

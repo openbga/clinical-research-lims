@@ -4,10 +4,18 @@
   "summary": "Jede Zeile zeigt die Protokollversion für neue Registrierungen. Ein offener Entwurf kann der erste Visitenplan oder eine laufende Protokolländerung sein.",
   "tasks": [
     {
-      "title": "Eine Studie finden",
+      "title": "Eine Studie direkt öffnen",
+      "steps": [
+        "Öffnen Sie [[Studie auswählen]] und geben Sie einen Teil des Codes, Titels oder Sponsornamens ein.",
+        "Wählen Sie den passenden Code und Titel und dann [[Zur Studie]].",
+        "Wählen Sie unter [[Geplante Visiten]] eine Visite, um die erwarteten Behälter zu sehen."
+      ]
+    },
+    {
+      "title": "Studien vergleichen",
       "steps": [
         "Geben Sie unter [[Suchen]] einen Studiencode, Titel oder Sponsor ein und wählen Sie [[Anwenden]].",
-        "Wählen Sie den Studiencode, um Versionen, Team und Prüfzentren zu sehen."
+        "Wählen Sie den Studiencode, um Visitenplan, Versionen, Team und Prüfzentren zu sehen."
       ]
     },
     {
@@ -21,7 +29,7 @@
       "title": "Eine Studie einrichten",
       "steps": [
         "Wählen Sie, falls verfügbar, [[Neue Studie]] und geben Sie die Angaben des Sponsors ein.",
-        "Öffnen Sie nach dem Speichern den ersten Entwurf, um die Visiten zu planen."
+        "Wählen Sie in der neuen Studie [[Visite hinzufügen]], um den Entwurf des Visitenplans zu beginnen."
       ]
     }
   ],
@@ -35,6 +43,10 @@
     {
       "title": "Suche und Ergebnisse",
       "items": [
+        {
+          "label": "Zur Studie",
+          "description": "Suchen Sie nach Code, Titel oder Sponsor. Das Menü zeigt die passenden Codes und Titel nach Code sortiert in Gruppen von 20 an. Wählen Sie Zur Studie, um den Eintrag zu öffnen. Unabhängig von den Listenfiltern durchsucht das Menü alle Studien, auf die Sie Zugriff haben."
+        },
         {
           "label": "Suchen",
           "description": "Findet auch Teile des Studiencodes, Titels oder Sponsorennamens und ignoriert Groß- und Kleinschreibung. Teilnehmendencodes sind von der Suche ausgenommen."

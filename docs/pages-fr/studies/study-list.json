@@ -4,10 +4,18 @@
   "summary": "Chaque ligne indique la version du protocole utilisée pour les nouvelles inscriptions. Un brouillon en cours peut correspondre au premier calendrier ou à un amendement.",
   "tasks": [
     {
-      "title": "Rechercher une étude",
+      "title": "Accéder directement à une étude",
+      "steps": [
+        "Ouvrez [[Choisir une étude]] et saisissez une partie du code, du titre ou du nom du promoteur.",
+        "Choisissez le code et le titre correspondants, puis sélectionnez [[Accéder à l’étude]].",
+        "Sous [[Visites prévues]], sélectionnez une visite pour consulter les contenants attendus."
+      ]
+    },
+    {
+      "title": "Comparer les études",
       "steps": [
         "Dans [[Rechercher]], saisissez un code d’étude, un titre ou un promoteur, puis sélectionnez [[Appliquer]].",
-        "Sélectionnez le code de l’étude pour consulter ses versions, son équipe et ses centres."
+        "Sélectionnez le code de l’étude pour consulter son calendrier, ses versions, son équipe et ses centres."
       ]
     },
     {
@@ -21,7 +29,7 @@
       "title": "Configurer une étude",
       "steps": [
         "Si l’action est disponible, sélectionnez [[Nouvelle étude]] et saisissez les informations du promoteur.",
-        "Après l’enregistrement, ouvrez le premier brouillon pour établir le calendrier des visites."
+        "Dans la nouvelle étude, sélectionnez [[Ajouter une visite]] pour préparer le brouillon du calendrier."
       ]
     }
   ],
@@ -35,6 +43,10 @@
     {
       "title": "Recherche et résultats",
       "items": [
+        {
+          "label": "Accéder à l’étude",
+          "description": "Recherchez une étude par code, titre ou promoteur. Le menu présente les codes et les titres par groupes de 20, dans l’ordre des codes. Sélectionnez Accéder à l’étude pour l’ouvrir. La recherche porte sur toutes les études accessibles, quels que soient les filtres de la liste."
+        },
         {
           "label": "Rechercher",
           "description": "Recherche une partie du code, du titre de l’étude ou du nom du promoteur, indépendamment de la casse. Les codes des participants sont exclus de la recherche."

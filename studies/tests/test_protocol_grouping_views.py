@@ -107,7 +107,7 @@ def test_add_validation_inherited_type_and_older_edits_never_move_a_test(grouped
     old, plan = grouped
     first = plan.requirements.get(test_code="MX1")
     other = plan.requirements.get(test_code="MX4")
-    back = url("protocol-detail", plan.protocol)
+    back = reverse("protocol-detail", args=[plan.protocol_id], query={"plan": plan.pk})
     add = url("requirement-test-add", first)
     form = client.get(add).context["form"]
     assert form["specimen_type"].field.disabled and form["specimen_type"].value() == "Matrix A"

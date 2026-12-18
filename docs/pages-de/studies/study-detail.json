@@ -1,12 +1,20 @@
 {
   "title": "Studie",
   "purpose": "Prüfen Sie den veröffentlichten Visitenplan, die Prüfzentren und das zugewiesene Laborteam.",
-  "summary": "Bereiten Sie die Registrierung vor, rufen Sie Teilnehmende auf oder prüfen Sie, welche Protokollversion zu einem bestimmten Zeitpunkt galt.",
+  "summary": "Prüfen Sie die geplanten Visiten und ihre Probenanforderungen. Die Studie zeigt den aktuellen Visitenplan oder vor der ersten Veröffentlichung den ersten Entwurf.",
   "tasks": [
+    {
+      "title": "Einen Visitenplan prüfen",
+      "steps": [
+        "Prüfen Sie die Version neben [[Geplante Visiten]].",
+        "Wählen Sie eine Visite, um Behälter, Tests und Ergebnisformate zu sehen.",
+        "Vergleichen Sie mehrere Visiten mit [[Alle ausklappen]]."
+      ]
+    },
     {
       "title": "Eine Studie für die Registrierung vorbereiten",
       "steps": [
-        "Öffnen Sie unter [[Protokollversionen]] den Entwurf und vervollständigen Sie den Visitenplan.",
+        "Wählen Sie [[Visite hinzufügen]], um einen Plan zu beginnen. Über [[Entwurf prüfen]] können Sie ihn vervollständigen und veröffentlichen.",
         "Wählen Sie [[Prüfzentrum hinzufügen]] und ordnen Sie den Zentrumscode des Sponsors dem richtigen Prüfzentrum zu.",
         "Sobald eine Version veröffentlicht und ein Prüfzentrum aktiv ist, wählen Sie [[Teilnehmende Person hinzufügen]]."
       ]
@@ -15,7 +23,7 @@
       "title": "Teilnehmende oder Visiten finden",
       "steps": [
         "Öffnen Sie [[Teilnehmende]], um innerhalb dieser Studie zu suchen.",
-        "Öffnen Sie [[Studienvisiten]], um geplante Visiten nach Datum oder Status zu filtern."
+        "Öffnen Sie [[Studienvisiten]], um die Visiten der Teilnehmenden nach Datum oder Status zu filtern."
       ]
     },
     {
@@ -45,6 +53,10 @@
       "title": "Studie und Visitenplan",
       "items": [
         {
+          "label": "Zur Studie",
+          "description": "Suchen Sie nach Code, Titel oder Sponsor. Das Menü zeigt die passenden Codes und Titel nach Code sortiert in Gruppen von 20 an. Wählen Sie Zur Studie, um den Eintrag zu öffnen. Unabhängig von den Listenfiltern durchsucht das Menü alle Studien, auf die Sie Zugriff haben."
+        },
+        {
           "label": "Studie",
           "description": "Studientitel, Sponsor und Zahl der Teilnehmenden. Teilnehmende öffnet die Registrierungen dieser Studie. Studienvisiten öffnet die Visitenliste mit dieser Studie als Filter."
         },
@@ -66,7 +78,7 @@
         },
         {
           "label": "Entwurf prüfen",
-          "description": "Erscheint vor der ersten Veröffentlichung. Gibt es bereits eine aktuelle Version, wählen Sie die Bezeichnung des Änderungsentwurfs, um ihn zu öffnen."
+          "description": "Öffnet den Protokollentwurf. Mit Entwurf prüfen neben Geplante Visiten sehen Sie die vorgeschlagenen Änderungen. Sie können auch unter Protokollversionen eine Version wählen."
         },
         {
           "label": "Protokolländerung beginnen",
@@ -75,6 +87,39 @@
         {
           "label": "Teilnehmende Person hinzufügen",
           "description": "Erfordert eine veröffentlichte Version, ein aktives verknüpftes Prüfzentrum und Planungsrechte. Zugewiesenes Personal für Probenannahme und Kundenbetreuung darf ebenfalls Teilnehmende registrieren."
+        }
+      ]
+    },
+    {
+      "title": "Visitenplan",
+      "items": [
+        {
+          "label": "Geplante Visiten",
+          "description": "Die Versionsbezeichnung öffnet das Protokoll mit Verlauf. Jede Visite zeigt Tag, Name, optionalen Zeitpunkt, zulässige Tage vor und nach dem Zieltermin und Anzahl erwarteter Behälter. Exakter Tag bedeutet, dass beide Zeitspannen null sind."
+        },
+        {
+          "label": "Alle ausklappen und Alle einklappen",
+          "description": "Ab zwei Visiten können Sie alle ausklappen, um die Anforderungen zu vergleichen, oder alle einklappen, um den Plan zu überblicken. Sie können auch mehrere Visiten einzeln öffnen. Die erste ist standardmäßig geöffnet."
+        },
+        {
+          "label": "Probenanforderungen",
+          "description": "Jede Zeile zeigt Testcode, Behälter, Probenart und Ergebnisformat. Tests mit demselben Behältercode teilen sich einen Barcode und zählen als ein Behälter. Anforderung fehlt kennzeichnet eine Visite, die die Veröffentlichung verhindert."
+        },
+        {
+          "label": "Visite hinzufügen und Visite bearbeiten",
+          "description": "Im ersten Entwurf einer offenen Studie können Studienleitung, Laboraufsicht und Administration eine Visite hinzufügen oder ausklappen und den Zeitpunkt ändern. Nach dem Speichern öffnet sich die Visite im Protokoll. Für Änderungen am veröffentlichten Plan wählen Sie Entwurf prüfen."
+        },
+        {
+          "label": "Probenanforderung hinzufügen",
+          "description": "Klappen Sie eine Visite im Entwurf aus. Probenanforderung hinzufügen legt einen Behälter an. Wählen Sie einen Testcode zum Bearbeiten. Visite entfernen ist nur bei leeren Visiten verfügbar. Änderungen und Entfernungen erfordern einen Grund."
+        },
+        {
+          "label": "Aktionen",
+          "description": "Mit Test hinzufügen beim ersten Test nutzen Sie denselben Behälter für mehrere Tests. Test verschieben bietet andere Behälter derselben Art in dieser Visite an. Verschieben oder entfernen Sie zusätzliche Tests vor dem ersten. Jede Aktion erfordert einen Grund."
+        },
+        {
+          "label": "Zugriffsverlauf",
+          "description": "Beim Öffnen der Studie wird auch der Zugriff auf das unter Geplante Visiten angezeigte Protokoll erfasst."
         }
       ]
     },

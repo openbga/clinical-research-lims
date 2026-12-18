@@ -5,12 +5,20 @@
   ],
   "title": "Study",
   "purpose": "Review the study’s published schedule, investigator sites and assigned laboratory team.",
-  "summary": "Use this page to prepare a study for registration, open its participants or trace which version was in force.",
+  "summary": "Review planned visits and their specimen requirements. The study shows the current schedule or, before the first publication, the initial draft.",
   "tasks": [
+    {
+      "title": "Check a visit plan",
+      "steps": [
+        "Check the version beside [[Planned visits]].",
+        "Select a visit to see its containers, tests and result formats.",
+        "Use [[Expand all]] to compare several visits."
+      ]
+    },
     {
       "title": "Prepare a study for registration",
       "steps": [
-        "Under [[Protocol versions]], open the draft and complete its schedule.",
+        "Select [[Add visit]] to start a schedule. Use [[Review draft]] to finish and publish it.",
         "Select [[Add site]] and link the sponsor’s site code to the correct investigator site.",
         "Once a version is published and a site is active, select [[Add participant]]."
       ]
@@ -19,7 +27,7 @@
       "title": "Find a participant or visit",
       "steps": [
         "Open [[Participants]] to search within this study.",
-        "Open [[Study visits]] to filter its planned visits by date or status."
+        "Open [[Study visits]] to filter participant visits by date or status."
       ]
     },
     {
@@ -49,6 +57,10 @@
       "title": "Study and schedule",
       "items": [
         {
+          "label": "Go to study",
+          "description": "Choose a study by code, title or sponsor. The menu shows matching codes and titles in code order, 20 at a time. Select Go to study to open the record. The menu searches all studies you can access, regardless of list filters."
+        },
+        {
           "label": "Study",
           "description": "The study title, sponsor and participant count. Participants opens registrations for this study. Study visits opens the visits queue with the study selected."
         },
@@ -70,7 +82,7 @@
         },
         {
           "label": "Review draft",
-          "description": "Appears before the first publication. When a version is current, open a draft amendment by selecting its label."
+          "description": "Opens the draft protocol. During an amendment, use Review draft beside Planned visits to see the proposed changes. You can also select a version under Protocol versions."
         },
         {
           "label": "Start amendment",
@@ -79,6 +91,39 @@
         {
           "label": "Add participant",
           "description": "Requires a published version, an active linked site and scheduling access. Assigned client services staff can also register participants."
+        }
+      ]
+    },
+    {
+      "title": "Visit schedule",
+      "items": [
+        {
+          "label": "Planned visits",
+          "description": "The version label opens the protocol and its history. Each visit shows the day, name, optional time point, days allowed early and late, and expected container count. Exact day means both allowances are zero."
+        },
+        {
+          "label": "Expand all and Collapse all",
+          "description": "For two or more visits, expand every visit to compare requirements or collapse them to scan the schedule. You can open several visits individually. The first visit opens by default."
+        },
+        {
+          "label": "Requirements",
+          "description": "Each row shows a test code, container, specimen type and result format. Tests with the same container code share a barcode and count as one container. Needs requirement marks a visit that prevents publication."
+        },
+        {
+          "label": "Add visit and Edit visit",
+          "description": "In the first draft of an open study, managers, supervisors and administrators can add a visit or expand one to change its timing. Saving takes you to that visit on the protocol page. Use Review draft to work on an amendment."
+        },
+        {
+          "label": "Add requirement",
+          "description": "Expand a draft visit. Add requirement starts a new container. Select a test code to edit it. Remove visit is available once the visit has no requirements. Edits and removals require a reason."
+        },
+        {
+          "label": "Actions",
+          "description": "On the first test, choose Add test to share its container. Move test offers other containers of the same type in this visit. Move or remove additional tests before moving or removing the first. Each action requires a reason."
+        },
+        {
+          "label": "Access history",
+          "description": "Opening the study also records access to the protocol shown under Planned visits."
         }
       ]
     },
@@ -128,6 +173,14 @@
     "studies/closeout_views.py",
     "studies/closeout.py",
     "studies/masking.py",
-    "studies/selectors.py"
+    "studies/selectors.py",
+    "studies/forms.py",
+    "studies/lookups.py",
+    "studies/templates/studies/study_picker.html",
+    "static/js/study-navigation.js",
+    "studies/templates/studies/schedule.html",
+    "studies/actions.py",
+    "e2e/test_studies_journey.py",
+    "studies/tests/test_protocol_grouping_views.py"
   ]
 }

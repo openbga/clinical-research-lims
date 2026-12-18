@@ -52,7 +52,8 @@
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
         "Cancel closes the form without saving. Correct highlighted fields before trying again.",
         "A study lock prevents removing a requirement from the draft.",
-        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
+        "After saving, the protocol opens at the affected visit so you can check its requirements."
       ]
     }
   ],
@@ -68,6 +69,8 @@
     "studies/locking.py",
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
-    "studies/tests/test_protocol_grouping_views.py"
+    "studies/tests/test_protocol_grouping_views.py",
+    "studies/views.py",
+    "studies/templates/studies/schedule.html"
   ]
 }

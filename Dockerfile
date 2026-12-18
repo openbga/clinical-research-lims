@@ -1,5 +1,5 @@
-FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
-FROM python:3.14.10-slim-bookworm
+FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
+FROM python:3.14.11-slim-bookworm
 # Include Debian updates published after the base image was built.
 # Docker caches this step: build with --pull --no-cache to fetch updates published since.
 RUN apt-get update \

@@ -192,3 +192,136 @@ def test_only_export_roles_see_study_transfer_link(manager, staff, client):
     assert url("transfer-study", study) not in client.get(page).content.decode()
     client.force_login(data_manager)
     assert url("transfer-study", study) in client.get(page).content.decode()
+
+
+def test_study_picker_limits_search_and_selection_to_current_assignments(
+    study, manager, staff, site, client
+):
+    from accounts.models import User
+    from studies.services import add_member, change_member
+
+    lookup = reverse("lookup", args=["study-picker"])
+    picker = url("study-list")
+    reader = staff("reader", "analyst")
+    add_member(actor=manager, study_id=study.pk, user_id=reader.pk)
+    other = make_visit(manager, code="OTHER-202").participant.study
+    client.force_login(reader)
+    result = client.get(lookup, {"q": "synthetic sponsor"}).json()
+    assert result["results"] == [{"value": str(study.pk), "text": f"{study.code} · {study.title}"}]
+    assert client.get(lookup, {"q": other.code}).json()["results"] == []
+    assert client.get(picker, {"open_study": study.pk}).url == url("study-detail", study)
+    for value in (other.pk, "malformed", "9" * 100):
+        assert client.get(picker, {"open_study": value}).status_code == 404
+
+    change_member(
+        actor=manager,
+        study_id=study.pk,
+        user_id=reader.pk,
+        expected_revision=1,
+        reason="Assignment ended",
+    )
+    assert client.get(lookup).json()["results"] == []
+    assert client.get(picker, {"open_study": study.pk}).status_code == 404
+    assert client.get(url("study-detail", study)).status_code == 404
+    assert not AccessRecord.objects.filter(account=reader, object_type="studies.protocol").exists()
+
+    portal = User.objects.create_user("portal", "site@example.invalid", client=site.client)
+    for user in (portal, staff("billing", "billing")):
+        client.force_login(user)
+        assert client.get(lookup).status_code == 403
+        assert client.get(picker, {"open_study": study.pk}).status_code == 403
+
+
+def test_study_picker_pages_and_orders_search_results_for_admin(staff, client):
+    client.force_login(staff("admin", "admin"))
+    Study.objects.bulk_create(
+        Study(code=f"DEMO-{n:02}", title="Schedule", sponsor="Example") for n in reversed(range(21))
+    )
+    lookup = reverse("lookup", args=["study-picker"])
+    first = client.get(lookup, {"q": "demo"}).json()
+    second = client.get(lookup, {"q": "demo", "page": 2}).json()
+    assert len(first["results"]) == 20 and first["more"]
+    assert not second["more"]
+    assert second["results"][0]["text"] == "DEMO-20 · Schedule"
+
+
+def test_study_schedule_uses_current_until_publication_and_records_only_the_read_version(
+    manager, staff, client
+):
+    from studies.protocols import amend_protocol
+
+    reader = staff("reader", "analyst")
+    visit = make_visit(manager, reader)
+    study, current = visit.participant.study, visit.plan.protocol
+    draft = amend_protocol(
+        actor=manager, study_id=study.pk, source_id=current.pk, label="2", reason="Amend visit"
+    )
+    extra = draft.plans.create(name="Follow-up", day=7, early_days=1, late_days=2)
+    client.force_login(manager)
+    result = client.get(url("study-detail", study), {"plan": extra.pk})
+    assert result.context["plans"] == [visit.plan]
+    assert result.context["selected"] is None
+    page = result.content.decode()
+    assert "MX1" in page and "Matrix B" in page and "Follow-up" not in page
+    assert url("protocol-detail", draft) in page and url("plan-edit", visit.plan) not in page
+    assert url("requirement-add", visit.plan) not in page
+    assert set(
+        AccessRecord.objects.filter(account=manager).values_list("object_type", "object_id")
+    ) == {("studies.study", str(study.pk)), ("studies.protocol", str(current.pk))}
+
+    client.force_login(reader)
+    result = client.get(url("protocol-detail", draft), {"plan": extra.pk})
+    assert result.context["missing"] == [extra]
+    assert result.context["selected"] == extra
+    page = result.content.decode()
+    assert "Follow-up" in page and "1d early / 2d late" in page
+    assert url("plan-edit", extra) not in page and url("requirement-add", extra) not in page
+    assert client.get(url("plan-edit", extra)).status_code == 403
+
+
+def test_draft_schedule_loads_all_requirements_in_one_query(study, manager, client):
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    draft = study.protocols.get()
+    client.force_login(manager)
+    assert b"No planned visits" in client.get(url("study-detail", study)).content
+    for day in reversed(range(1, 32)):
+        plan = draft.plans.create(day=day, name=f"Visit {day}")
+        plan.requirements.create(test_code=f"TEST-{day}", specimen_type="Matrix", unit="AU")
+    for path in (url("study-detail", study), url("protocol-detail", draft)):
+        with CaptureQueriesContext(connection) as captured:
+            response = client.get(path)
+        assert [p.day for p in response.context["plans"]] == list(range(1, 32))
+        assert response.context["ready"] and response.context["can_edit"]
+        assert b"TEST-31" in response.content
+        assert sum('FROM "studies_requirement"' in q["sql"] for q in captured) == 1
+
+
+def test_study_schedule_groups_tests_after_a_move_and_hides_locked_draft_controls(
+    study, manager, client
+):
+    from studies.tests.closeout_helpers import lock
+
+    draft = study.protocols.get()
+    plan = draft.plans.create(name="Baseline", day=1)
+    first, second = [
+        plan.requirements.create(test_code=code, specimen_type="Matrix A", unit="AU")
+        for code in ("MX1", "MX2")
+    ]
+    # A moved test can have a lower primary key than its container.
+    first.container = second
+    first.save(update_fields=["container"])
+    client.force_login(manager)
+    path = url("study-detail", study)
+    edit = url("requirement-edit", first)
+    page = client.get(path)
+    assert page.context["plans"][0].containers == [second]
+    assert page.context["plans"][0].containers[0].tests == [second, first]
+    assert "1 expected container" in page.content.decode()
+    assert edit in page.content.decode()
+    lock(manager, study)
+    locked = client.get(path).content.decode()
+    assert "Study locked" in locked and "MX1" in locked and "MX2" in locked
+    assert edit not in locked and url("requirement-test-add", second) not in locked
+    assert url("plan-add", draft) not in locked and url("plan-edit", plan) not in locked

@@ -257,7 +257,7 @@ def test_protocol_menu_and_dialogs_keep_the_exact_local_codes(client, language):
     coded.refresh_from_db()
     assert coded.container_id == first.pk
 
-    _saved(client, move, path, {**data, "reason": "Synthetic move"})
+    _saved(client, move, f"{path}?plan={plan.pk}", {**data, "reason": "Synthetic move"})
     coded.refresh_from_db()
     assert coded.container_id is None and coded.allowed_codes == ["007", "A-2"]
 

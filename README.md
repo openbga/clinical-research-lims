@@ -66,7 +66,7 @@ With Docker Compose installed, run these commands in Bash or Zsh. The applicatio
 PostgreSQL listen on your machine's loopback interface. This configuration is for evaluation.
 
 ```sh
-git clone https://github.com/openbga/clinical-research-lims.git
+git clone --branch main https://github.com/openbga/clinical-research-lims.git
 cd clinical-research-lims
 docker compose --profile app up --build --wait
 # Type a password of at least 15 characters, not a common or predictable one, and press Enter.
@@ -98,7 +98,7 @@ Stop the trial with `docker compose --profile app down`. Its database stays in a
 ## Local development
 
 Install Python 3.14, uv and PostgreSQL 17, or run PostgreSQL with the included Compose file.
-From a clone of the repository:
+For development, work from the `develop` branch of your clone:
 
 ```sh
 uv sync --frozen

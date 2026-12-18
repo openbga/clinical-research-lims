@@ -4,10 +4,18 @@
   "summary": "Cada fila muestra la versión del protocolo que se usa para los nuevos registros. Un borrador abierto puede corresponder al primer calendario o a una enmienda en curso.",
   "tasks": [
     {
-      "title": "Buscar un estudio",
+      "title": "Ir directamente a un estudio",
+      "steps": [
+        "Abra [[Seleccione un estudio]] y escriba parte del código, del título o del nombre del patrocinador.",
+        "Elija el código y el título correspondientes y seleccione [[Ir al estudio]].",
+        "En [[Visitas planificadas]], seleccione una visita para ver los recipientes previstos."
+      ]
+    },
+    {
+      "title": "Comparar estudios",
       "steps": [
         "Introduzca un código de estudio, un título o un patrocinador en [[Buscar]] y seleccione [[Aplicar]].",
-        "Seleccione el código del estudio para consultar sus versiones, equipo y centros."
+        "Seleccione el código del estudio para consultar su calendario, versiones, equipo y centros."
       ]
     },
     {
@@ -21,7 +29,7 @@
       "title": "Configurar un estudio",
       "steps": [
         "Si está disponible, seleccione [[Nuevo estudio]] e introduzca los datos del patrocinador.",
-        "Después de guardar, abra el primer borrador para planificar las visitas."
+        "En el nuevo estudio, seleccione [[Añadir visita]] para iniciar el borrador del calendario."
       ]
     }
   ],
@@ -35,6 +43,10 @@
     {
       "title": "Búsqueda y resultados",
       "items": [
+        {
+          "label": "Ir al estudio",
+          "description": "Busque por código, título o patrocinador. El menú muestra los códigos y títulos en grupos de 20, ordenados por código. Seleccione Ir al estudio para abrirlo. La búsqueda incluye todos los estudios a los que tiene acceso, independientemente de los filtros de la lista."
+        },
         {
           "label": "Buscar",
           "description": "Encuentra coincidencias parciales en el código, el título del estudio o el patrocinador, sin distinguir mayúsculas y minúsculas. Excluye los códigos de participante."

@@ -7,15 +7,22 @@
       "title": "Compléter un brouillon",
       "steps": [
         "Sélectionnez [[Ajouter une visite]], puis renseignez le jour d’étude et la période prévue.",
-        "Pour chaque contenant attendu, sélectionnez [[Ajouter une exigence]] dans la visite correspondante.",
+        "Dépliez chaque visite et sélectionnez [[Ajouter une exigence]] pour chaque contenant attendu.",
         "Ouvrez [[Actions]] sur la première analyse et sélectionnez [[Ajouter une analyse]] pour chaque analyse supplémentaire sur ce contenant.",
         "Vérifiez chaque [[Format du résultat]], unité ou liste de codes autorisés avant de sélectionner [[Publier le protocole]]."
       ]
     },
     {
+      "title": "Repérer les visites incomplètes",
+      "steps": [
+        "Suivez le lien dans [[Calendrier incomplet]] pour accéder à la première visite sans exigence.",
+        "Pour plusieurs visites, utilisez [[Tout déplier]] pour comparer les contenants et les analyses attendus."
+      ]
+    },
+    {
       "title": "Corriger le brouillon",
       "steps": [
-        "Sélectionnez [[Modifier la visite]] pour modifier un nom, un point temporel ou une période prévue.",
+        "Dépliez la visite, puis sélectionnez [[Modifier la visite]] pour changer son nom, son point temporel ou sa période.",
         "Ouvrez le code d’analyse pour le modifier. Sous [[Actions]], choisissez [[Déplacer l’analyse]] ou [[Retirer]].",
         "Pour retirer une visite entière, retirez d’abord ses exigences.",
         "Pour corriger le libellé du promoteur avant la publication, sélectionnez [[Modifier la version]]."
@@ -41,16 +48,28 @@
       "title": "Lecture du calendrier",
       "items": [
         {
+          "label": "Accéder à l’étude",
+          "description": "Recherchez une étude par code, titre ou promoteur. Le menu présente les codes et les titres par groupes de 20, dans l’ordre des codes. Sélectionnez Accéder à l’étude pour l’ouvrir. La recherche porte sur toutes les études accessibles, quels que soient les filtres de la liste."
+        },
+        {
           "label": "Protocole",
           "description": "Vérifiez l’étude, le promoteur et le libellé de la version. Pour une version publiée, la page indique la personne à l’origine de la publication, ainsi que la date et l’heure. Pour un brouillon, elle indique sa révision."
         },
         {
           "label": "Visites prévues",
-          "description": "Les visites sont classées par jour d’étude. Chaque en-tête indique la visite et le point temporel, s’il y en a un. Les jours d’avance et de retard définissent la période autour de la date cible."
+          "description": "Les visites sont classées par jour d’étude. Leur nom et leur point temporel éventuel les identifient. Les jours d’avance et de retard étendent la période autour de la date prévue. Jour exact signifie que les deux marges sont nulles."
+        },
+        {
+          "label": "Tout déplier et Tout replier",
+          "description": "À partir de deux visites, dépliez-les toutes pour comparer les exigences ou repliez-les pour parcourir le calendrier. Vous pouvez aussi ouvrir plusieurs visites séparément. La première s’ouvre par défaut."
+        },
+        {
+          "label": "Calendrier incomplet",
+          "description": "Un calendrier vide nécessite une visite. Sinon, l’avis indique le nombre de visites sans exigence et propose un lien vers la première. La mention Exigence manquante reste visible quand la visite est repliée."
         },
         {
           "label": "Code d’analyse, Contenant et Type d’échantillon",
-          "description": "Chaque ligne correspond à une analyse. Contenant affiche le code de la première analyse sur toutes les lignes qui partagent ce contenant. Le pied du tableau compte chaque contenant physique une fois. Aucune exigence indique qu’aucun contenant n’est attendu."
+          "description": "Chaque ligne correspond à une analyse. Contenant affiche le code de la première analyse sur toutes les lignes qui partagent ce contenant. L’en-tête de la visite compte chaque contenant une seule fois. Aucune exigence indique qu’aucun contenant n’est attendu."
         },
         {
           "label": "Format du résultat",
@@ -67,7 +86,7 @@
       "items": [
         {
           "label": "Brouillon",
-          "description": "Ajouter une exigence crée un contenant distinct même si un autre utilise le même type d’échantillon. Sélectionnez le code pour modifier l’analyse. Seule une visite vide peut être supprimée. La publication exige au moins une visite et un contenant attendu par visite."
+          "description": "Ajouter une exigence crée un contenant distinct même si un autre utilise le même type d’échantillon. Sélectionnez le code pour modifier l’analyse. Seule une visite vide peut être supprimée. La publication exige au moins une visite et un contenant attendu par visite. Après l’enregistrement, le protocole s’ouvre sur la visite concernée pour vous permettre de vérifier ses exigences."
         },
         {
           "label": "En vigueur",

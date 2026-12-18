@@ -155,5 +155,7 @@ def test_coded_form_keeps_input_and_handles_crlf(draft, client):
     assert form["allowed_codes"].value() == posted["allowed_codes"]
     posted.update(unit="", allowed_codes="007\r\nA-2\r\n010\r\n")
     response = client.post(url, posted)
-    assert response.url == reverse("protocol-detail", args=[plan.protocol_id])
+    assert response.url == reverse(
+        "protocol-detail", args=[plan.protocol_id], query={"plan": plan.pk}
+    )
     assert plan.requirements.get().allowed_codes == ["007", "A-2", "010"]

@@ -7,7 +7,7 @@ Report security concerns privately via the [security policy](SECURITY.md).
 ## Before you start
 
 Check the [scope](docs/product.md), [architecture](docs/architecture.md) and [roadmap](docs/roadmap.md).
-Branch from `main` and open the pull request against `main`. Discuss a change to the data model
+Branch from `develop` and open the pull request against `develop`. Discuss a change to the data model
 or a new dependency with maintainers.
 
 ## Making a change
@@ -88,8 +88,9 @@ extraction. Rebuild them with `uv run python tools/catalogs.py core` and check t
 
 ## Verify your change
 
-Follow [Local development](README.md#local-development). With `DEBUG=true` and the local
-`DATABASE_URL` exported, run:
+For workflow-only changes, run `actionlint` and the affected workflow tests locally.
+For application changes, follow [Local development](README.md#local-development).
+With `DEBUG=true` and your local `DATABASE_URL` exported, select the relevant checks below.
 
 ```sh
 uv run ruff check .
@@ -98,8 +99,13 @@ uv run python manage.py check
 uv run python manage.py makemigrations --check --dry-run
 uv run python manage.py changelog --check
 uv run python manage.py collectstatic --noinput
-uv run pytest
+uv run pytest tests/test_dockerignore.py  # Example for a Docker context change.
 ```
+
+Run the affected tests and browser journeys locally. Include a regression test for each
+behaviour change. Broaden coverage for shared contracts, permissions and migrations.
+Record the tested commit, commands and results on the PR. Use `uv run pytest` when a
+change needs the complete application suite.
 
 PostgreSQL must allow the configured user to create a separate test database. To run concurrent
 test sessions, set `TEST_DATABASE_NAME` to a unique disposable database name beginning with
@@ -118,7 +124,19 @@ uv run --group e2e python manage.py collectstatic --noinput
 uv run --group e2e pytest -c e2e/pytest.ini e2e
 ```
 
+When iterating, replace the final `e2e` argument with the affected journey files.
 On Linux, add `--with-deps` to the browser installation command.
+
+### GitHub checks
+
+On `develop`, GitHub runs security checks only. Review the diff, local results and
+[security checks](SECURITY.md#what-is-checked) for the current revision before merging.
+
+Open a release PR from `develop` to `main`. Once the PR is ready, GitHub checks the
+merge result, including the PostgreSQL suite, browser journeys and a container smoke
+test. Confirm `full-result` succeeded for the current candidate before release. If a
+separate release check is needed, run [the workflow](.github/workflows/checks.yml)
+manually and enter the full reviewed commit SHA. It fails if the ref has moved.
 
 ### Packaging and publication
 
@@ -128,8 +146,6 @@ and downloaded bytes of a prepared transfer.
 
 Use `python3 tools/website/build.py` to build the presentation site locally. The Pages
 workflow publishes only changes to the site, its assets, the roadmap or the workflow itself.
-Run the single **Release checks** workflow manually on an integrated candidate. It covers
-Django, PostgreSQL and the site build. Browser journeys and container checks run locally.
 
 ## Pull requests
 

@@ -11,15 +11,22 @@
       "title": "Complete a draft",
       "steps": [
         "Select [[Add visit]] and enter the study day and allowed window.",
-        "On the visit, select [[Add requirement]] once per expected container.",
+        "Expand each visit and select [[Add requirement]] once per expected container.",
         "Open [[Actions]] on the first test and select [[Add test]] for each additional test on that container.",
         "Review each [[Result format]], unit or list of allowed codes before selecting [[Publish protocol]]."
       ]
     },
     {
+      "title": "Find gaps in the schedule",
+      "steps": [
+        "Follow the link in [[Incomplete schedule]] to the first visit without a requirement.",
+        "For several visits, use [[Expand all]] to compare the expected containers and tests."
+      ]
+    },
+    {
       "title": "Correct the draft",
       "steps": [
-        "Select [[Edit visit]] to change a name, time point or planned window.",
+        "Expand the visit, then select [[Edit visit]] to change its name, time point or window.",
         "Open a test code to edit it. Under [[Actions]], choose [[Move test]] or [[Remove]].",
         "To remove an entire visit, remove its requirements first.",
         "To correct the sponsor’s version label before publication, select [[Edit version]]."
@@ -45,16 +52,28 @@
       "title": "Reading the schedule",
       "items": [
         {
+          "label": "Go to study",
+          "description": "Choose a study by code, title or sponsor. The menu shows matching codes and titles in code order, 20 at a time. Select Go to study to open the record. The menu searches all studies you can access, regardless of list filters."
+        },
+        {
           "label": "Protocol",
           "description": "Review the study, sponsor and version label. Published versions identify the person and time of publication. A draft shows its current revision."
         },
         {
           "label": "Planned visits",
-          "description": "Ordered by study day. Each heading identifies the visit and optional time point. The early and late allowances extend the window around the target date."
+          "description": "Visits appear in study day order. The name and optional time point identify each visit. Early and late days extend its window around the target date. Exact day means both allowances are zero."
+        },
+        {
+          "label": "Expand all and Collapse all",
+          "description": "For two or more visits, expand every visit to compare requirements or collapse them to scan the schedule. You can open several visits individually. The first visit opens by default."
+        },
+        {
+          "label": "Incomplete schedule",
+          "description": "An empty schedule needs a visit. Otherwise the notice counts visits without requirements and links to the first one. Needs requirement stays visible when a visit is collapsed."
         },
         {
           "label": "Test code, Container and Specimen type",
-          "description": "Each row is one test. Container shows the first test’s code on every row that shares it. The footer counts each physical container once. No requirements means the visit has no expected containers."
+          "description": "Each row is one test. Container shows the first test’s code on every row that shares it. The visit heading counts each physical container once. No requirements means the visit has no expected containers."
         },
         {
           "label": "Result format",
@@ -71,7 +90,7 @@
       "items": [
         {
           "label": "Draft",
-          "description": "Add requirement starts a separate container even when the specimen type matches an existing one. Select a test code to edit the test. Remove visit requires an empty visit. Publication requires at least one visit and one expected container per visit."
+          "description": "Add requirement starts a separate container even when the specimen type matches an existing one. Select a test code to edit the test. Remove visit requires an empty visit. Publication requires at least one visit and one expected container per visit. After saving, the protocol opens at the affected visit so you can check its requirements."
         },
         {
           "label": "Current",
@@ -127,6 +146,12 @@
     "studies/templatetags/study_history.py",
     "studies/tests/test_protocol_grouping_views.py",
     "e2e/test_protocol_grouping.py",
-    "templates/includes/more_actions.html"
+    "templates/includes/more_actions.html",
+    "studies/lookups.py",
+    "studies/templates/studies/study_picker.html",
+    "static/js/study-navigation.js",
+    "studies/tests/test_views.py",
+    "studies/templates/studies/schedule.html",
+    "e2e/test_studies_journey.py"
   ]
 }

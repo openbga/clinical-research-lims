@@ -123,9 +123,9 @@ def test_grouped_test_controls_and_the_frozen_visit(page, view):
         expect(dialog.locator(".ts-control > .item")).to_have_text(destination)
         field(dialog, "Reason").fill("Correct the schedule")
         save("Move test")
-        expect(
-            page.locator(".card-footer").filter(has_text=f"{count} expected containers")
-        ).to_be_visible()
+        expect(page.locator(".vr-schedule .vr-plan-count")).to_have_text(
+            f"{count} expected containers"
+        )
     added.refresh_from_db()
     assert added.container.test_code == "MX4"
     page.get_by_role("link", name="Publish protocol").first.press("Enter")

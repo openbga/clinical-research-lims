@@ -5,8 +5,9 @@ from functools import partial, wraps
 
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.db.models import Case, Count, Exists, F, OuterRef, Prefetch, Q, Subquery, Value, When
-from django.shortcuts import get_object_or_404, render
+from django.db.models import Case, Count, Exists, F, OuterRef, Q, Subquery, Value, When
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_safe
@@ -18,10 +19,10 @@ from core.forms import SearchFilter
 from core.lists import list_response, return_list_params
 from core.models import AccessKind, AuditEvent
 
-from .forms import StudyFilter, VisitFilter
+from .forms import StudyFilter, StudyPicker, VisitFilter
 from .locking import is_locked, with_lock_state
 from .masking import can_manage_masking
-from .models import Participant, Protocol, Requirement, ResultFormat, StudySite, Visit
+from .models import Participant, Protocol, ResultFormat, StudySite, Visit
 from .permissions import COORDINATORS, MANAGERS, READERS, staff_studies
 from .scheduling import has_specimen_activity, remaining_plans
 from .selectors import can_view_transfers, visit_queue, visits_to_reconcile
@@ -106,6 +107,12 @@ def _read_record(request, template, record, **context):
 
 @study_read
 def study_list(request, studies):
+    if request.GET.get("open_study"):
+        picker = StudyPicker(request.GET, studies=studies)
+        if not picker.is_valid():
+            raise Http404
+        return redirect("study-detail", pk=picker.cleaned_data["open_study"].pk)
+
     versions = Protocol.objects.filter(study_id=OuterRef("pk"))
     rows = studies.annotate(
         draft=Case(
@@ -134,8 +141,36 @@ def study_list(request, studies):
         template="studies/study_list.html",
         title=_("Studies"),
         placeholder=_("Study code, title or sponsor"),
-        extra={"can_manage": has_role(request.user, *MANAGERS)},
+        extra={
+            "can_manage": has_role(request.user, *MANAGERS),
+            "picker": StudyPicker(studies=studies),
+        },
     )
+
+
+def _schedule(request, protocol):
+    """Read one authorized version, including the requirements under each visit."""
+    plans = list(protocol.plans.prefetch_related("requirements")) if protocol else []
+    for plan in plans:
+        # Group the prefetched rows per visit. A test can move to a later container.
+        items = plan.requirements.all()
+        containers = {item.pk: item for item in items if item.container_id is None}
+        plan.containers = list(containers.values())
+        by_type = Counter(first.specimen_type for first in plan.containers)
+        for first in plan.containers:
+            first.tests = [first]
+            first.can_join = by_type[first.specimen_type] > 1
+        for item in items:
+            if item.container_id is not None:
+                containers[item.container_id].tests.append(item)
+    missing = [plan for plan in plans if not plan.containers]
+    selected = next((p for p in plans if str(p.pk) == request.GET.get("plan")), None)
+    return {
+        "plans": plans,
+        "missing": missing,
+        "ready": bool(plans) and not missing,
+        "selected": selected,
+    }
 
 
 @study_read
@@ -144,6 +179,12 @@ def study_detail(request, studies, pk):
     versions = list(study.protocols.select_related("published_by"))
     current = next((v for v in versions if v.published_at is not None), None)
     draft = next((v for v in versions if v.published_at is None), None)
+    # Keep the schedule used for registration visible during an amendment.
+    schedule = current or draft
+    can_manage = has_role(request.user, *MANAGERS)
+    can_edit = can_manage and not study.locked
+    if schedule:
+        access.note(request, AccessKind.RECORD, target=schedule)
     sites = list(study.study_sites.select_related("site__client"))
     team = list(study.members.select_related("user").order_by("-is_active", "user__username"))
     active = any(s.is_active and s.site.is_active and s.site.client.is_active for s in sites)
@@ -152,10 +193,14 @@ def study_detail(request, studies, pk):
         "study_detail",
         study,
         study=study,
+        picker=StudyPicker(studies=studies),
+        schedule=schedule,
+        **_schedule(request, schedule),
         page_title=study.code,
         list_url=reverse("study-list", query=return_list_params(request, StudyFilter)),
-        can_manage=has_role(request.user, *MANAGERS),
-        can_edit=not study.locked and has_role(request.user, *MANAGERS),
+        can_manage=can_manage,
+        can_edit=can_edit,
+        can_edit_schedule=can_edit and draft is not None and current is None,
         can_schedule=not study.locked and has_role(request.user, *COORDINATORS),
         can_transfer=can_view_transfers(request.user, study.pk),
         can_mask=can_manage_masking(request.user, study.pk),
@@ -170,6 +215,7 @@ def study_detail(request, studies, pk):
         history=_audit_rows(study, sites, team),
         toc=[
             ("study-heading", _("Study")),
+            ("schedule-heading", _("Planned visits")),
             ("versions-heading", _("Protocol versions")),
             ("sites-heading", _("Investigator sites")),
             ("team-heading", _("Study team")),
@@ -183,26 +229,9 @@ def protocol_detail(request, studies, pk):
     protocol = get_object_or_404(
         Protocol.objects.select_related("study", "published_by"), study__in=studies, pk=pk
     )
-    first_tests = Requirement.objects.filter(container__isnull=True).prefetch_related(
-        "additional_tests"
-    )
-    plans = list(
-        protocol.plans.prefetch_related(
-            Prefetch("requirements", queryset=first_tests, to_attr="containers")
-        )
-    )
-    for plan in plans:
-        plan.heading_id = f"plan-{plan.pk}-heading"
-        by_type = Counter(first.specimen_type for first in plan.containers)
-        for first in plan.containers:
-            first.tests = [first, *first.additional_tests.all()]
-            first.can_join = by_type[first.specimen_type] > 1
     draft = protocol.published_at is None
     locked = is_locked(protocol.study_id)
     can_manage = not locked and has_role(request.user, *MANAGERS)
-    toc = [("protocol-heading", _("Protocol"))]
-    toc.extend((p.heading_id, str(p)) for p in plans)
-    toc.append(("history-heading", _("History")))
     return _read_record(
         request,
         "protocol_detail",
@@ -211,7 +240,8 @@ def protocol_detail(request, studies, pk):
         study=protocol.study,
         protocol=protocol,
         draft=draft,
-        plans=plans,
+        picker=StudyPicker(studies=studies),
+        **_schedule(request, protocol),
         locked=locked,
         can_edit=draft and can_manage,
         can_mask=can_manage_masking(request.user, protocol.study_id),
@@ -220,9 +250,7 @@ def protocol_detail(request, studies, pk):
         if draft
         else protocol.study.protocols.filter(published_at=None).first(),
         can_manage=can_manage,
-        ready=bool(plans) and all(p.containers for p in plans),
         history=_audit_rows(protocol),
-        toc=toc if len(toc) >= 4 else [],
     )
 
 

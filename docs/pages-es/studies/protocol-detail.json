@@ -7,15 +7,22 @@
       "title": "Completar un borrador",
       "steps": [
         "Seleccione [[Añadir visita]] e introduzca el día del estudio y el intervalo permitido.",
-        "En la visita, seleccione [[Añadir requisito]] por cada recipiente previsto.",
+        "Expanda cada visita y seleccione [[Añadir requisito]] por cada recipiente previsto.",
         "Abra [[Acciones]] en la primera prueba y seleccione [[Añadir prueba]] por cada prueba adicional del recipiente.",
         "Revise cada [[Formato del resultado]], unidad o lista de códigos permitidos antes de seleccionar [[Publicar protocolo]]."
       ]
     },
     {
+      "title": "Detectar omisiones en el calendario",
+      "steps": [
+        "Siga el enlace en [[Calendario incompleto]] para ir a la primera visita sin requisitos.",
+        "Si hay varias visitas, use [[Expandir todo]] para comparar los recipientes y las pruebas previstos."
+      ]
+    },
+    {
       "title": "Corregir el borrador",
       "steps": [
-        "Seleccione [[Editar visita]] para cambiar el nombre, el punto temporal o el intervalo planificado.",
+        "Expanda la visita y seleccione [[Editar visita]] para cambiar el nombre, el punto temporal o el intervalo.",
         "Abra el código de una prueba para editarla. En [[Acciones]], elija [[Mover prueba]] o [[Quitar]].",
         "Para quitar una visita completa, quite primero sus requisitos.",
         "Para corregir la etiqueta de versión del patrocinador antes de publicar, seleccione [[Editar versión]]."
@@ -41,16 +48,28 @@
       "title": "Consultar el calendario",
       "items": [
         {
+          "label": "Ir al estudio",
+          "description": "Busque por código, título o patrocinador. El menú muestra los códigos y títulos en grupos de 20, ordenados por código. Seleccione Ir al estudio para abrirlo. La búsqueda incluye todos los estudios a los que tiene acceso, independientemente de los filtros de la lista."
+        },
+        {
           "label": "Protocolo",
           "description": "Revise el estudio, el patrocinador y la etiqueta de versión. Las versiones publicadas indican quién las publicó y cuándo. Los borradores muestran su revisión actual."
         },
         {
           "label": "Visitas planificadas",
-          "description": "Se ordenan por día del estudio. Cada encabezado identifica la visita y, si corresponde, su punto temporal. Los días de adelanto y de retraso amplían el intervalo en torno a la fecha prevista."
+          "description": "Las visitas se ordenan por día del estudio. Cada visita se identifica por el nombre y un punto temporal opcional. Los días de adelanto y retraso amplían el intervalo en torno a la fecha prevista. Día exacto indica que ambos márgenes son cero."
+        },
+        {
+          "label": "Expandir todo y Contraer todo",
+          "description": "Si hay dos o más visitas, expándalas todas para comparar requisitos o contráigalas para revisar el calendario. También puede abrir varias visitas por separado. La primera se abre de forma predeterminada."
+        },
+        {
+          "label": "Calendario incompleto",
+          "description": "Un calendario vacío necesita una visita. En los demás casos, el aviso cuenta las visitas sin requisitos y enlaza con la primera. Falta un requisito sigue visible al contraer la visita."
         },
         {
           "label": "Código de prueba, Recipiente y Tipo de muestra",
-          "description": "Cada fila corresponde a una prueba. Recipiente muestra el código de la primera prueba en todas las filas que comparten ese recipiente. El pie cuenta cada recipiente físico una vez. No hay requisitos indica que no hay recipientes previstos."
+          "description": "Cada fila corresponde a una prueba. Recipiente muestra el código de la primera prueba en todas las filas que comparten ese recipiente. El encabezado de la visita cuenta cada recipiente físico una vez. No hay requisitos indica que no hay recipientes previstos."
         },
         {
           "label": "Formato del resultado",
@@ -67,7 +86,7 @@
       "items": [
         {
           "label": "Borrador",
-          "description": "Añadir requisito crea un recipiente separado aunque ya exista otro del mismo tipo de muestra. Seleccione el código para editar la prueba. Solo se puede quitar una visita vacía. Para publicar, hace falta al menos una visita y un recipiente previsto por visita."
+          "description": "Añadir requisito crea un recipiente separado aunque ya exista otro del mismo tipo de muestra. Seleccione el código para editar la prueba. Solo se puede quitar una visita vacía. Para publicar, hace falta al menos una visita y un recipiente previsto por visita. Al guardar, se abre el protocolo en la visita correspondiente para que pueda revisar sus requisitos."
         },
         {
           "label": "Vigente",

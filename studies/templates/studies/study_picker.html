@@ -1,0 +1,10 @@
+{% load static i18n %}
+{# form: filter #}
+<form method="get" class="vr-study-picker" action="{% url 'study-list' %}" autocomplete="off" novalidate>
+  <div class="vr-field">
+    <label class="visually-hidden" for="{{ picker.open_study.id_for_label }}">{% translate "Study" %}</label>
+    {{ picker.open_study }}
+  </div>
+  <button type="submit" class="btn btn-outline-secondary" disabled>{% translate "Go to study" %}</button>
+</form>
+<script src="{% static 'js/study-navigation.js' %}" defer></script>

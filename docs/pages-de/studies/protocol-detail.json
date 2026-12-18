@@ -7,15 +7,22 @@
       "title": "Einen Entwurf vervollständigen",
       "steps": [
         "Wählen Sie [[Visite hinzufügen]] und geben Sie den Studientag und das Zeitfenster an.",
-        "Wählen Sie an der Visite für jeden erwarteten Behälter einmal [[Probenanforderung hinzufügen]].",
+        "Klappen Sie jede Visite aus und wählen Sie für jeden erwarteten Behälter einmal [[Probenanforderung hinzufügen]].",
         "Öffnen Sie [[Aktionen]] beim ersten Test und wählen Sie für jeden weiteren Test auf diesem Behälter [[Test hinzufügen]].",
         "Prüfen Sie jedes [[Ergebnisformat]], jede Einheit und jede Liste zulässiger Codes, bevor Sie [[Protokoll veröffentlichen]] wählen."
       ]
     },
     {
+      "title": "Lücken im Visitenplan finden",
+      "steps": [
+        "Folgen Sie dem Link unter [[Unvollständiger Besuchsplan]] zur ersten Visite ohne Probenanforderung.",
+        "Bei mehreren Visiten vergleichen Sie die erwarteten Behälter und Tests mit [[Alle ausklappen]]."
+      ]
+    },
+    {
       "title": "Einen Entwurf korrigieren",
       "steps": [
-        "Wählen Sie [[Visite bearbeiten]], um Name, Zeitpunkt oder Zeitfenster zu ändern.",
+        "Klappen Sie die Visite aus und wählen Sie [[Visite bearbeiten]], um Name, Zeitpunkt oder Zeitfenster zu ändern.",
         "Öffnen Sie den Testcode zum Bearbeiten. Wählen Sie unter [[Aktionen]] die Option [[Test verschieben]] oder [[Entfernen]].",
         "Entfernen Sie zuerst die Probenanforderungen, wenn Sie die ganze Visite entfernen möchten.",
         "Wählen Sie [[Version bearbeiten]], um die Versionsbezeichnung des Sponsors vor der Veröffentlichung zu korrigieren."
@@ -41,16 +48,28 @@
       "title": "Visitenplan lesen",
       "items": [
         {
+          "label": "Zur Studie",
+          "description": "Suchen Sie nach Code, Titel oder Sponsor. Das Menü zeigt die passenden Codes und Titel nach Code sortiert in Gruppen von 20 an. Wählen Sie Zur Studie, um den Eintrag zu öffnen. Unabhängig von den Listenfiltern durchsucht das Menü alle Studien, auf die Sie Zugriff haben."
+        },
+        {
           "label": "Protokoll",
           "description": "Prüfen Sie Studie, Sponsor und Versionsbezeichnung. Veröffentlichte Versionen zeigen, wer sie wann veröffentlicht hat. Beim Entwurf steht die aktuelle Revision."
         },
         {
           "label": "Geplante Visiten",
-          "description": "Nach Studientag sortiert. Jede Überschrift zeigt die Visite und gegebenenfalls den Zeitpunkt. Die Tage im Voraus und danach erweitern das Zeitfenster um das Zieldatum."
+          "description": "Die Visiten sind nach Studientag sortiert. Name und optionaler Zeitpunkt kennzeichnen jede Visite. Tage davor und danach erweitern das Zeitfenster um den Zieltermin. Exakter Tag bedeutet, dass beide Zeitspannen null sind."
+        },
+        {
+          "label": "Alle ausklappen und Alle einklappen",
+          "description": "Ab zwei Visiten können Sie alle ausklappen, um die Anforderungen zu vergleichen, oder alle einklappen, um den Plan zu überblicken. Sie können auch mehrere Visiten einzeln öffnen. Die erste ist standardmäßig geöffnet."
+        },
+        {
+          "label": "Unvollständiger Besuchsplan",
+          "description": "Fügen Sie einem leeren Plan eine Visite hinzu. Andernfalls nennt der Hinweis die Anzahl der Visiten ohne Probenanforderung und verlinkt die erste. Anforderung fehlt bleibt beim Einklappen der Visite sichtbar."
         },
         {
           "label": "Testcode, Behälter und Probenart",
-          "description": "Jede Zeile steht für einen Test. Unter Behälter steht in jeder Zeile mit demselben Behälter der Code des ersten Tests. Die Fußzeile zählt jeden Behälter einmal. Keine Probenanforderungen bedeutet, dass keine Behälter erwartet werden."
+          "description": "Jede Zeile steht für einen Test. Unter Behälter steht in jeder Zeile mit demselben Behälter der Code des ersten Tests. Die Visitenüberschrift zählt jeden Behälter einmal. Keine Probenanforderungen bedeutet, dass keine Behälter erwartet werden."
         },
         {
           "label": "Ergebnisformat",
@@ -67,7 +86,7 @@
       "items": [
         {
           "label": "Entwurf",
-          "description": "Probenanforderung hinzufügen legt auch bei gleicher Probenart einen separaten Behälter an. Wählen Sie den Testcode zum Bearbeiten. Nur leere Visiten lassen sich entfernen. Für die Veröffentlichung sind mindestens eine Visite und ein erwarteter Behälter je Visite erforderlich."
+          "description": "Probenanforderung hinzufügen legt auch bei gleicher Probenart einen separaten Behälter an. Wählen Sie den Testcode zum Bearbeiten. Nur leere Visiten lassen sich entfernen. Für die Veröffentlichung sind mindestens eine Visite und ein erwarteter Behälter je Visite erforderlich. Nach dem Speichern öffnet sich das Protokoll bei der betreffenden Visite, damit Sie die Probenanforderungen prüfen können."
         },
         {
           "label": "Aktuell",

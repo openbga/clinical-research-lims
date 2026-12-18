@@ -80,7 +80,8 @@
         "Cancel closes the form without saving. Correct highlighted fields and try again. After an error in the dialog, focus returns to the first invalid field when one is identified.",
         "Each scheduled visit keeps its own published format and code list. The sponsor file retains the local result code. Agree on any conversion to descriptive terms separately from the sponsor’s test code mapping.",
         "The study must still be open when you save a requirement.",
-        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
+        "After saving, the protocol opens at the affected visit so you can check its requirements."
       ]
     }
   ],
@@ -102,6 +103,8 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "studies/tests/test_protocol_grouping_views.py",
-    "e2e/test_protocol_grouping.py"
+    "e2e/test_protocol_grouping.py",
+    "studies/views.py",
+    "studies/templates/studies/schedule.html"
   ]
 }

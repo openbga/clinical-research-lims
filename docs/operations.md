@@ -36,14 +36,50 @@ definitions and a protected password file. The examples use service names `resea
 and `research_lims_restore`. Give the second service its own empty database on an isolated
 instance. Confirm the database and host before running a restore.
 
+Before the dump, point the application at the source database. Suspend writes and
+schema changes while recording the [source counts](#verify-the-restore), saving the
+inventories and taking the dump so they all describe the same records. Save each
+inventory in a new file with the protected backup records.
+
+```sh
+python manage.py file_inventory > source-files.json
+python manage.py trigger_inventory > source-triggers.jsonl
+python manage.py specimen_inventory > source-specimens.json
+python manage.py result_inventory > source-results.json
+python manage.py transfer_inventory --include-events --include-row-links --include-specifications > source-transfers.json
+```
+
+Run these commands only as an authorized database operator. Check that each command
+succeeded before taking the dump. Allow time to read every stored file.
+
+- `file_inventory` checks all attachments and laboratory logos, including withdrawn
+  files and earlier logos. PostgreSQL checks the byte count and SHA-256 checksum of
+  each file. The command writes a count and a combined SHA-256 digest of record IDs
+  and file checksums for each group. It omits file names and contents.
+- `trigger_inventory` records the database triggers described below.
+- `specimen_inventory` reads all manifests, specimens, custody events and
+  discrepancies across all studies. It writes only a count and a combined
+  SHA-256 digest for each table. Barcodes, locations and query text stay
+  out of the output.
+- `result_inventory` reads every result revision and review decision across all
+  studies, including results that never went to a sponsor. It writes only a
+  count and a combined SHA-256 digest for each of the two tables.
+- `transfer_inventory` checks frozen sponsor files across all studies, including
+  voided transfers. It writes the file count and a SHA-256 digest covering each
+  transfer ID and file checksum. With `--include-events`, it also writes a count
+  and a separate digest for all handoffs, voids and sponsor replies. With
+  `--include-row-links`, it adds a row count and a digest of the links between
+  transfer rows, results and earlier deliveries. With `--include-specifications`,
+  it counts all specification versions and produces separate digests for the
+  specifications and the preparation records. The inventory omits individual
+  IDs, mappings, CSV contents, references and reasons.
+
 ```sh
 pg_dump --dbname=service=research_lims_source --format=directory --jobs=4 --no-owner --file=clinical-research-lims.dump
 ```
 
 Encrypt and copy the backup to its destination. Record the time, application revision and
-database version. To compare source and restored counts, suspend writes while taking the
-dump and recording the source counts. Queries issued separately from the dump can otherwise
-see a different snapshot.
+database version.
 
 ## Restore into an isolated database
 
@@ -86,23 +122,98 @@ supply an isolated restored database.
    union all select 'access records', count(*) from core_accessrecord
    union all select 'sign-in history', count(*) from accounts_signinevent;
    ```
-3. Check stored files and logos. Both queries should return zero.
+3. Compare attachments and laboratory logos with the inventory from the same backup.
 
-   ```sql
-   select count(*) from attachments_attachment a
-   left join attachments_attachmentblob b on b.attachment_id = a.id
-   where b.data is null or octet_length(b.data) <> a.size
-      or encode(sha256(b.data), 'hex') <> a.sha256;
-   select count(*) from core_lablogo where encode(sha256(image), 'hex') <> sha256;
+   ```sh
+   python manage.py file_inventory --check source-files.json
    ```
-4. Compare non-internal triggers against the original database and verify the restore
-   serves `/ready/`. Sign in and open a known study. Check the visit's original version
-   and the custody events on a specimen. If the source contains grouped tests, check
-   their separate result and request decision histories. Compare a saved sponsor file's
-   SHA-256 with its pre-backup digest. If the source includes a locked study, confirm that
-   the restored copy shows the lock and its decision history. If a restored study protects
-   results, verify its decision history and test protected result and file access with
-   separate accounts with and without a current grant. Record the result of the drill.
+
+   The command repeats the size and checksum checks. Comparison with the source
+   also detects missing or extra files and replacements with updated checksums.
+   Investigate any nonzero exit status before using the restore. A match covers
+   file contents and record IDs only. Check ownership and withdrawal history separately.
+4. With the application still pointed at the isolated restore, compare its triggers
+   with the inventory from the same backup.
+
+   ```sh
+   python manage.py trigger_inventory --check source-triggers.jsonl
+   ```
+
+   A difference or an unreadable inventory gives a nonzero exit status. To locate
+   differences, run `python manage.py trigger_inventory > restored-triggers.jsonl`
+   and `diff -u source-triggers.jsonl restored-triggers.jsonl`. Investigate each
+   difference before using the restore.
+
+   Each line identifies one non-internal trigger by schema, table and name. It gives
+   the PostgreSQL firing mode (`O` for normal, `D` for disabled, `R` for replica only,
+   `A` for always) and SHA-256 hashes of the trigger and its function definition.
+   Temporary tables are excluded. Use matching PostgreSQL versions because PostgreSQL
+   renders the definitions. A match only establishes agreement with the source.
+   Check the source configuration and test the restored application separately.
+5. Compare the sponsor transfer inventory with the source.
+
+   ```sh
+   python manage.py transfer_inventory --include-events --include-row-links --include-specifications --check source-transfers.json
+   ```
+
+   On both databases the command uses the original headings and rows to reproduce
+   each CSV in memory and check its saved checksum. The comparison also catches
+   missing or extra transfers and files that changed along with their checksums.
+   The event digest covers each event ID, transfer ID, actor ID, action, recording
+   time, prior delivery time, reference and reason.
+
+   The row digest covers each row ID, transfer ID, position in the file, result ID
+   and previous row ID, if any. A correction can lose its link to an earlier
+   delivery while the frozen CSV stays identical. The row comparison detects that
+   change. It does not verify the contents of the linked result or establish
+   whether the sponsor received the file.
+
+   A sponsor test code can change in a restored specification without changing
+   the cells already saved in a file. The specification digest covers every version,
+   even those with no files. It includes the specification and study IDs, version
+   number, ordered columns, test code mapping, reason, creator ID and creation time.
+   The preparation digest ties each transfer ID to its specification ID, preparer
+   ID and preparation time. A match shows agreement with the source. Confirm the
+   mapping with the sponsor separately.
+
+   Use the same options on both databases. For an older inventory, omit any option
+   you did not use before backup. Without options, only the files are checked.
+   Investigate any nonzero exit status before using the restore.
+6. Compare the result history with the inventory from the same backup.
+
+   ```sh
+   python manage.py result_inventory --check source-results.json
+   ```
+
+   A result recorded as 3.40 could appear as 3.4 after a change to its recorded
+   precision. The result count and a frozen sponsor file could still match.
+   This comparison checks both the stored number and its precision, along with
+   the specimen link, revision, test, unit, QC status, reasons, decisions,
+   record IDs, author and reviewer IDs and timestamps. It includes earlier
+   revisions, returns, holds and results awaiting review. A match establishes
+   agreement with the source. Check the linked specimens and accounts separately.
+   Investigate any nonzero exit status before using the restore.
+7. Compare specimen history with the inventory from the same backup.
+
+   ```sh
+   python manage.py specimen_inventory --check source-specimens.json
+   ```
+
+   An aliquot could point to a different parent after a restore even when
+   every table has the expected row count. This comparison covers all stored
+   fields in the four tables, including parent and visit IDs, dispatch and
+   receipt details, custody locations and times, site replies and resolutions.
+   A match shows agreement with the source. Check linked visits, protocol
+   requirements and accounts separately. Investigate any nonzero exit status
+   before using the restore.
+8. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
+   visit's original version and the custody events on a specimen. If the source
+   contains grouped tests, check their separate result and request decision histories.
+   Compare a saved sponsor file's SHA-256 with its pre-backup digest. If the source
+   includes a locked study, confirm that the restored copy shows the lock and its
+   decision history. If a restored study protects results, verify its decision history
+   and test protected result and file access with separate accounts with and without
+   a current grant. Record the result of the drill.
 
 ## Recover production
 
@@ -367,8 +478,9 @@ sign-in log hold no path, query string, body or form value.
 
 Validate the image that will actually run, including its dependencies and configuration.
 An image built later from the same Dockerfile can include newer operating-system packages.
-The [release check](../.github/workflows/checks.yml) runs manually. Follow the
-[contributor guide](../CONTRIBUTING.md) for browser and local container checks.
+Verify a successful `full-result` for the current [release candidate](../.github/workflows/checks.yml)
+on the PR into `main` before publishing. Follow the
+[contributor guide](../CONTRIBUTING.md#packaging-and-publication) for the local trial.
 
 ## Public demonstration
 

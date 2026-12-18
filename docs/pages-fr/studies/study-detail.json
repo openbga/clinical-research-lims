@@ -1,12 +1,20 @@
 {
   "title": "Étude",
   "purpose": "Consultez le calendrier publié de l’étude, les centres investigateurs et l’équipe de laboratoire affectée à l’étude.",
-  "summary": "Utilisez cette page pour préparer les inscriptions à l’étude, consulter ses participants ou retrouver la version du protocole en vigueur à un moment donné.",
+  "summary": "Consultez les visites prévues et les exigences relatives aux échantillons. L’étude affiche le calendrier en vigueur ou, avant la première publication, le brouillon initial.",
   "tasks": [
+    {
+      "title": "Vérifier le calendrier des visites",
+      "steps": [
+        "Vérifiez la version à côté de [[Visites prévues]].",
+        "Sélectionnez une visite pour consulter les contenants, les analyses et les formats des résultats.",
+        "Utilisez [[Tout déplier]] pour comparer plusieurs visites."
+      ]
+    },
     {
       "title": "Préparer l’étude pour les inscriptions",
       "steps": [
-        "Dans [[Versions du protocole]], ouvrez le brouillon et complétez son calendrier.",
+        "Sélectionnez [[Ajouter une visite]] pour commencer le calendrier. Utilisez [[Vérifier le brouillon]] pour le compléter et le publier.",
         "Sélectionnez [[Ajouter un centre]] et rattachez le code du centre fourni par le promoteur au centre investigateur correspondant.",
         "Une fois la version publiée et le centre actif, sélectionnez [[Ajouter un participant]]."
       ]
@@ -15,7 +23,7 @@
       "title": "Rechercher un participant ou une visite",
       "steps": [
         "Ouvrez [[Participants]] pour lancer une recherche dans cette étude.",
-        "Ouvrez [[Visites d’étude]] pour filtrer les visites planifiées par date ou par statut."
+        "Ouvrez [[Visites d’étude]] pour filtrer les visites des participants par date ou par statut."
       ]
     },
     {
@@ -45,6 +53,10 @@
       "title": "Étude et calendrier",
       "items": [
         {
+          "label": "Accéder à l’étude",
+          "description": "Recherchez une étude par code, titre ou promoteur. Le menu présente les codes et les titres par groupes de 20, dans l’ordre des codes. Sélectionnez Accéder à l’étude pour l’ouvrir. La recherche porte sur toutes les études accessibles, quels que soient les filtres de la liste."
+        },
+        {
           "label": "Étude",
           "description": "Indique le titre de l’étude, le promoteur et le nombre de participants. Participants ouvre la liste des inscriptions. Visites d’étude ouvre la file des visites avec cette étude déjà sélectionnée."
         },
@@ -66,7 +78,7 @@
         },
         {
           "label": "Vérifier le brouillon",
-          "description": "S’affiche avant la première publication. Une fois une version en vigueur, sélectionnez le libellé de l’amendement pour ouvrir son brouillon."
+          "description": "Ouvre le brouillon du protocole. Lors d’un amendement, utilisez Vérifier le brouillon à côté de Visites prévues pour consulter les changements proposés. Vous pouvez aussi sélectionner une version sous Versions du protocole."
         },
         {
           "label": "Commencer un amendement",
@@ -75,6 +87,39 @@
         {
           "label": "Ajouter un participant",
           "description": "Nécessite une version publiée, un centre actif rattaché à l’étude et le droit de planifier des visites. Les membres du personnel ayant le rôle Réception des échantillons et service aux clients peuvent aussi inscrire des participants s’ils sont affectés à l’étude."
+        }
+      ]
+    },
+    {
+      "title": "Calendrier des visites",
+      "items": [
+        {
+          "label": "Visites prévues",
+          "description": "Le libellé de version ouvre le protocole et son historique. Chaque visite indique le jour, le nom, le point temporel éventuel, les jours d’avance et de retard autorisés et le nombre de contenants attendus. Jour exact signifie que les deux marges sont nulles."
+        },
+        {
+          "label": "Tout déplier et Tout replier",
+          "description": "À partir de deux visites, dépliez-les toutes pour comparer les exigences ou repliez-les pour parcourir le calendrier. Vous pouvez aussi ouvrir plusieurs visites séparément. La première s’ouvre par défaut."
+        },
+        {
+          "label": "Exigences",
+          "description": "Chaque ligne indique le code d’analyse, le contenant, le type d’échantillon et le format du résultat. Les analyses qui ont le même code de contenant partagent un code-barres et comptent pour un seul contenant. Exigence manquante signale une visite qui empêche la publication."
+        },
+        {
+          "label": "Ajouter une visite et Modifier la visite",
+          "description": "Dans le premier brouillon d’une étude ouverte, les responsables, superviseurs et administrateurs peuvent ajouter une visite ou la déplier pour modifier sa période. L’enregistrement ouvre cette visite dans le protocole. Utilisez Vérifier le brouillon pour modifier un amendement."
+        },
+        {
+          "label": "Ajouter une exigence",
+          "description": "Dépliez une visite du brouillon. Ajouter une exigence crée un contenant. Sélectionnez un code d’analyse pour le modifier. Retirer la visite est disponible quand la visite ne comporte plus d’exigences. Toute modification ou suppression nécessite un motif."
+        },
+        {
+          "label": "Actions",
+          "description": "Sur la première analyse, sélectionnez Ajouter une analyse pour partager le contenant. Déplacer l’analyse propose d’autres contenants du même type pour cette visite. Déplacez ou retirez les analyses supplémentaires avant la première. Chaque action nécessite un motif."
+        },
+        {
+          "label": "Historique des accès",
+          "description": "L’ouverture de l’étude enregistre aussi l’accès au protocole affiché sous Visites prévues."
         }
       ]
     },

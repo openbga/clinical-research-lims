@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-15)
+## December 2026 (2026-12-14 to 2026-12-17)
 
 ### High impact
 
@@ -109,6 +109,90 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Medium impact
 
+- **Added:** Check frozen sponsor files after a restore (2026-12-17)
+
+  Database operators can verify that every frozen sponsor CSV matches the file in the source database.
+
+  <details><summary>Technical notes</summary>
+
+  Suspend writes while saving the output of `python manage.py transfer_inventory` and taking the backup. On the isolated restore, run `python manage.py transfer_inventory --check FILE` with that inventory.
+
+  </details>
+
+- **Added:** Check restored attachments and laboratory logos (2026-12-17)
+
+  Database operators can compare restored files with the originals, including withdrawn attachments and earlier logos.
+
+  <details><summary>Technical notes</summary>
+
+  Suspend writes while saving the output of `python manage.py file_inventory` and taking the backup. On the isolated restore, run `python manage.py file_inventory --check FILE` with that inventory.
+
+  </details>
+
+- **Added:** Check result history after a restore (2026-12-17)
+
+  Database operators can detect changed values, recorded precision and review decisions even when record counts match.
+
+  <details><summary>Technical notes</summary>
+
+  Before backup, run `python manage.py result_inventory > source-results.json` while writes are suspended. On the isolated restore, run `python manage.py result_inventory --check source-results.json`. Protect the inventory with the backup.
+
+  </details>
+
+- **Added:** Check specimen history after a restore (2026-12-17)
+
+  Database operators can detect changes to manifests, aliquot links, custody events and discrepancies even when record counts match.
+
+  <details><summary>Technical notes</summary>
+
+  Before backup, run `python manage.py specimen_inventory > source-specimens.json` while writes are suspended. On the isolated restore, run `python manage.py specimen_inventory --check source-specimens.json`. Protect the inventory with the backup.
+
+  </details>
+
+- **Added:** Check sponsor row links after a restore (2026-12-17)
+
+  Database operators can detect changed links to results and earlier deliveries even when the sponsor CSV stays identical.
+
+  <details><summary>Technical notes</summary>
+
+  Add `--include-row-links` to `python manage.py transfer_inventory` before backup and again with `--check FILE` on the isolated restore. Omit this option when checking older inventories.
+
+  </details>
+
+- **Added:** Check sponsor specifications after a restore (2026-12-17)
+
+  Database operators can detect changes to sponsor mappings and transfer preparation records even when the CSV files match.
+
+  <details><summary>Technical notes</summary>
+
+  Add `--include-specifications` to `python manage.py transfer_inventory` before backup and again with `--check FILE` on the isolated restore. Omit this option for older inventories.
+
+  </details>
+
+- **Added:** Check sponsor transfer history after a restore (2026-12-17)
+
+  Database operators can compare recorded handoffs, voids and sponsor replies with the source database after a restore.
+
+  <details><summary>Technical notes</summary>
+
+  Use `python manage.py transfer_inventory --include-events` before backup and `python manage.py transfer_inventory --include-events --check FILE` on the isolated restore. Omit `--include-events` for existing inventories that cover only files.
+
+  </details>
+
+- **Added:** Compare database triggers after a restore (2026-12-16)
+
+  Operators can check whether a restored database preserves the triggers that protect study and account history.
+
+  <details><summary>Technical notes</summary>
+
+  Save the output of `python manage.py trigger_inventory` before backup. On the isolated restore, run `python manage.py trigger_inventory --check FILE` with that inventory.
+
+  </details>
+
+- **Changed:** Review planned visits on the study page (2026-12-16, Studies)
+
+  Choose a study, expand visits to compare requirements and jump to the first incomplete visit in a draft.
+
 - **Added:** Choose the interface language (2026-12-15)
 
   Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site portal. Your browser remembers the choice for a year. Study codes, sponsor headings, date entry, decimal notation and the laboratory time zone stay the same.
@@ -116,6 +200,17 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   <details><summary>Technical notes</summary>
 
   Translations ship with the application. English is the fallback. Contributors need GNU gettext to rebuild changed catalogs.
+
+  </details>
+
+- **Changed:** Use the release branch for installations (2026-12-15)
+
+  New clones open on the development branch. Use main for released versions.
+
+  <details><summary>Technical notes</summary>
+
+  The Docker trial instructions and both deployment templates select main explicitly.
+  If your installer clones the repository without specifying a branch, add --branch main.
 
   </details>
 
