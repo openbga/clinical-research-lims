@@ -14,6 +14,7 @@ from results import services, signatures
 from results.models import ResultReview
 from results.tests.factories import worker
 from results.tests.test_masking import masking_decisions
+from results.tests.test_ranges import main
 from results.tests.test_repeats import ask, enter
 from results.tests.test_request_views import proof, url
 from results.tests.test_services import review, submit
@@ -111,10 +112,10 @@ def test_correction_needs_its_own_signature_and_preserves_history(team, signing,
     )
     client.force_login(team.analyst)
     detail = reverse("result-detail", args=[team.specimen.pk])
-    page = client.get(detail).content
+    page = main(client.get(detail))
     assert page.count(b"Signed facts match") == 3 and b"Demo Reader" in page
     masking_decisions(team)()
-    page = client.get(detail).content
+    page = main(client.get(detail))
     assert b"Masked" in page and b"Approved" not in page and b"Demo Reader" not in page
 
 
@@ -133,10 +134,10 @@ def test_repeat_signs_the_selected_value_and_detects_drift(team, signing, client
     assert (facts["value"], facts["reported_id"], facts["revision"]) == ("2.040", first.pk, 2)
     client.force_login(team.reviewer)
     detail = url(team.specimen.test_requests.get())
-    assert client.get(detail).content.count(b"Signed facts match") == 2
+    assert main(client.get(detail)).count(b"Signed facts match") == 2
     original = signatures._facts
     monkeypatch.setattr(signatures, "_facts", lambda *args: original(*args) | {"value": "2.10"})
-    assert client.get(detail).content.count(b"Signature mismatch") == 2
+    assert main(client.get(detail)).count(b"Signature mismatch") == 2
 
 
 def test_return_is_unsigned_and_rule_changes_invalidate_pending_reviews(team, signing, client):
@@ -206,11 +207,12 @@ def test_signed_legacy_route_requires_current_form_and_localizes_history(
     }
     for language, (label, approved, _) in labels.items():
         client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
-        form = client.get(path).content.decode()
+        form = main(client.get(path)).decode()
         assert label in form and approved in form
     saved = client.post(path, data | proof(client, row, "review", legacy=True))
     assert saved.status_code == 302
     for language, (_, approved, matches) in labels.items():
         client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
-        page = client.get(saved.url).content.decode()
-        assert page.count(approved) == 2 and page.count(matches) == 2
+        page = main(client.get(saved.url)).decode()
+        assert page.count(f"{approved}</strong> · Demo Reader") == 2
+        assert page.count(matches) == 2

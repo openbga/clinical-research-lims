@@ -4,6 +4,7 @@ import json
 from decimal import Decimal
 from hashlib import sha256
 from io import StringIO
+from secrets import token_urlsafe
 from unittest.mock import patch
 
 import pytest
@@ -11,6 +12,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db import transaction
 
+from core import release_signing
 from results.models import Decision, Quality
 from results.services import request_repeat, review_result, submit_result
 from results.tests.factories import release_result, worker
@@ -46,12 +48,52 @@ def test_counts_released_returned_and_held_revisions_without_printing_records(te
     source = tmp_path / "source.json"
     source.write_text(inventory(), encoding="utf-8")
     data = json.loads(source.read_text(encoding="utf-8"))
-    assert set(data) == {"results", "reviews", "repeats"}
-    for key, count in (("results", 3), ("reviews", 2), ("repeats", 1)):
+    assert set(data) == {"results", "reviews", "repeats", "signatures"}
+    for key, count in (("results", 3), ("reviews", 2), ("repeats", 1), ("signatures", 0)):
         digest = data[key]["sha256"]
         assert data[key] == {"count": count, "sha256": bytes.fromhex(digest).hex()}
         assert len(digest) == 64
     assert inventory("--check", str(source)) == "Result inventories match.\n"
+
+
+def test_restore_check_detects_a_missing_signature_without_printing_signed_facts(team, tmp_path):
+    password = token_urlsafe(20)
+    team.reviewer.set_password(password)
+    team.reviewer.save()
+    release_signing.save_rule(
+        actor=worker("admin"), enabled=True, expected_revision=0, reason="Require signing"
+    )
+    entry = submit_result(
+        actor=team.analyst,
+        specimen_id=team.specimen.pk,
+        expected_revision=0,
+        value="1.0200",
+        qc="pass",
+    )
+    source = tmp_path / "signed.json"
+    with transaction.atomic():
+        review = review_result(
+            actor=team.reviewer,
+            specimen_id=team.specimen.pk,
+            expected_revision=1,
+            decision="release",
+            confirm_password=password,
+        )
+        source.write_text(inventory(), encoding="utf-8")
+        transaction.set_rollback(True)
+
+    # Simulate a restore of the exact release without its signature.
+    with patch("django.utils.timezone.now", return_value=review.reviewed_at):
+        review.result = entry
+        review.save(force_insert=True)
+    saved = source.read_text(encoding="utf-8")
+    assert "1.0200" not in saved and team.reviewer.username not in saved
+    before, after = json.loads(saved), json.loads(inventory())
+    assert before.pop("signatures")["count"] == 1
+    assert after.pop("signatures")["count"] == 0
+    assert before == after
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory("--check", str(source))
 
 
 @pytest.mark.parametrize(
@@ -99,4 +141,9 @@ def test_empty_history_still_requires_a_matching_source(tmp_path):
     with pytest.raises(CommandError, match="inventories differ"):
         inventory("--check", str(source))
     empty = {"count": 0, "sha256": sha256(b"").hexdigest()}
-    assert json.loads(inventory()) == {"results": empty, "reviews": empty, "repeats": empty}
+    assert json.loads(inventory()) == {
+        "results": empty,
+        "reviews": empty,
+        "repeats": empty,
+        "signatures": empty,
+    }
