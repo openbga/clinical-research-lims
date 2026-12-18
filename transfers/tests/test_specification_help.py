@@ -51,17 +51,19 @@ def test_specification_help_matches_fields_and_delivery_lineage(language):
 
     with override(language):
         form = SpecificationForm(None, current=None, codes=["MX1"])
-        (test_codes, _), (headings, header_fields), _ = form.groups
-        help_section = next(
-            section for section in guide["sections"] if section["title"] == headings
-        )
-        items = help_section["items"]
-        assert [item["label"] for item in items] == [
-            str(form[name].label) for name, _ in header_fields
-        ]
+        (test_codes, _), required, optional, _ = form.groups
+        items = []
+        for title, fields in (required, optional):
+            section = next(section for section in guide["sections"] if section["title"] == title)
+            assert [item["label"] for item in section["items"]] == [
+                str(form[name].label) for name, _ in fields
+            ]
+            items.extend(section["items"])
+        assert all(form.fields[name].required for name, _ in required[1])
+        assert all(not form.fields[name].required for name, _ in optional[1])
         labels = [
             str(test_codes),
-            str(headings),
+            str(required[0]),
             str(form["reason"].label),
             gettext("Save specification"),
         ]
@@ -72,6 +74,7 @@ def test_specification_help_matches_fields_and_delivery_lineage(language):
             for chip in LABEL.findall(step)
         ] == [
             *labels,
+            str(optional[0]),
             *labels[-2:],
         ]
 
