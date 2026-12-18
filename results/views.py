@@ -16,7 +16,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from accounts.roles import effective_roles, require_role
 from attachments.downloads import file_response
-from core import access
+from core import access, release_signing
 from core.concurrency import one_reading, reading_account
 from core.lists import list_response, return_list_params
 from core.models import AccessKind
@@ -24,7 +24,7 @@ from studies.locked_forms import locked_form
 from studies.locking import StudyLocked, is_locked
 from studies.permissions import staff_studies
 
-from . import csv_entry, ranges
+from . import csv_entry, ranges, signatures
 from .forms import (
     ConfirmImportForm,
     DispositionForm,
@@ -220,6 +220,7 @@ def result_detail(request, pk, *, legacy=False):
                 else:
                     secondary = action == "close" and "entry" in context["actions"]
                     context["secondary" if secondary else "primary"] = {"url": url, "label": label}
+        signatures.attach_signatures(row, context["revisions"])
         context["history"] = _history(row, context["revisions"])
         if row.result_state == State.CLOSED:
             context["closure"] = context["history"][-1]
@@ -263,7 +264,15 @@ def _action_form(request, context, intent):
         observations = (
             reportable_observations(context["revisions"]) if context["repeat_count"] else ()
         )
-        return ReviewForm(data, initial=initial, legacy_post=legacy_post, observations=observations)
+        signing = release_signing.rule().enabled
+        return ReviewForm(
+            data,
+            initial=initial,
+            # Signed releases always require the form bound to this revision and rule.
+            legacy_post=legacy_post and not signing,
+            observations=observations,
+            signing=signing,
+        )
     return DispositionForm(data, initial=initial)
 
 

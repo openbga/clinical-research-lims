@@ -25,6 +25,7 @@
       {% fact label=_("Status") %}{% with state=test_request.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}{% endfact %}
       {% fact label=_("Study") value=specimen.visit.participant.study.code %}
       {% fact label=_("Protocol version") value=specimen.visit.plan.protocol.label %}
+      {% if form.confirm_password %}{% fact label=_("Participant code") value=specimen.visit.participant.code %}{% endif %}
       {% fact label=_("Visit") value=specimen.visit.label %}
       {% fact label=_("Specimen type") value=specimen.specimen_type %}
       {% fact label=_("Result format") value=test_request.requirement.get_result_format_display %}

@@ -67,12 +67,30 @@ or reject it before the laboratory can close the question.
 | Site coordinator | Open the follow-up in Study visits. Enter an invented dispatch reference and a new barcode for each expected line. Check the collection time if entered. | The manifest lists what the site declared. Dates use the laboratory time zone. |
 | Accessioning and client services | Find the shipment in Specimens by its reference. Record receipt of the expected containers. Enter a location, select **Temperature on arrival** and choose **Accept**. | Receipt is distinct from dispatch. Check Discrepancies if an accepted container is absent from the results worklist. |
 | Analyst | Find one eligible barcode in Results. Enter a synthetic numeric value, such as `6.250`, and choose **Passed**. | The protocol supplies the unit. A passed entry awaits another person. A hold requires a reason. |
-| Reviewer | Open the submitted revision. Check its visit and value. Select **Release** to include the example in the sponsor file. | A return stays out of sponsor files. Revisions preserve the original precision. |
+| Reviewer | Open the submitted revision. Check its visit and value. Select **Release** and enter your password again to sign the example for transfer. | A return stays out of sponsor files. Revisions preserve the original precision. |
 | Data manager | In Sponsor transfers, open ORBIT-02. Review the mapping, prepare the next file and inspect the download. | The released example appears once. The container without a released result is absent. |
 
 For this exercise keep the file local. Use synthetic references to simulate handoff
 and a sponsor response. In an operational deployment the parties agree the delivery
 channel separately. Preparing or downloading the CSV sends nothing.
+
+## Sign a result release
+
+An administrator can turn on **Result signatures** in **Security settings** for all studies.
+Give a reason for each change. A new installation starts with signing off. The demo starts
+with signing on.
+
+As the demo reviewer, open **Results** and choose `AUR-004-A`. In **Review result**, check
+the participant code, visit, test, revision and reported value. For a repeat, check which
+observation you selected. Choose **Release**, enter your password again and select
+**Record decision**. A wrong password records a failed attempt and leaves the result
+awaiting review. A return for correction needs a reason and no signature.
+
+Check **Signature** on the result and the two approvals in **History**. Each signature
+identifies the signer and time, with the time zone. **Approved** applies to the reported
+value of that revision. **Signature mismatch** means the stored signature or its facts
+could not be verified against the record. Earlier signatures remain visible if an
+administrator turns signing off. Releases made while signing is off stay unsigned.
 
 ## A correction after release
 

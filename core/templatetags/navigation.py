@@ -212,7 +212,12 @@ STAFF_NAV = (
         gettext_lazy("Security settings"),
         "security-settings",
         "shield-lock",
-        ("session-limits-edit", "second-factor-edit", "reveal-confirmation-edit"),
+        (
+            "session-limits-edit",
+            "second-factor-edit",
+            "reveal-confirmation-edit",
+            "release-signing-edit",
+        ),
     ),
     NavItem("record-retention", gettext_lazy("Record retention"), "record-retention", "archive"),
     NavItem(

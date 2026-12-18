@@ -22,6 +22,7 @@ from django.views.decorators.debug import sensitive_variables
 from accounts.acting import hold_actor
 from accounts.models import Deactivation, User
 from accounts.roles import require_role
+from core import release_signing
 from core.audit import record_event
 from core.concurrency import is_reading_account, one_reading
 from specimens.models import Specimen
@@ -32,7 +33,7 @@ from studies.models import ResultFormat, StudyMember, Visit
 from studies.permissions import lock_study, staff_studies
 from studies.validators import DECIMAL, validate_export_text
 
-from . import csv_entry, ranges
+from . import csv_entry, ranges, signatures
 from .models import (
     MAX_QUALITATIVE,
     Decision,
@@ -167,6 +168,8 @@ def _proof(actor, request, study_id, intent, latest, sequence):
     if intent == "entry":
         day, version = request.entry_range
         payload.extend([str(day), version.pk if version else None])
+    if intent == "review":
+        payload.append(request.signing_rule.revision)
     return salted_hmac("results.request", json.dumps(payload), algorithm="sha256").hexdigest()
 
 
@@ -187,6 +190,8 @@ def confirmation_token(*, actor, request_id, intent):
     latest = _latest(actor, request, study_id, intent)
     if intent == "entry":
         request.entry_range = ranges.for_entry(request, study_id)
+    if intent == "review":
+        request.signing_rule = release_signing.rule()
     return _proof(actor, request, study_id, intent, latest, request.disposition_sequence)
 
 
@@ -241,6 +246,8 @@ def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_se
         raise ValidationError(STALE, code="stale")
     if intent == "entry":
         request.entry_range = ranges.for_entry(request, study_id)
+    if intent == "review":
+        request.signing_rule = release_signing.locked_rule()
     if token is not None and (
         not isinstance(token, str)
         or not constant_time_compare(
@@ -543,7 +550,6 @@ def confirm_import(*, actor, token):
 
 
 @sensitive_variables()
-@transaction.atomic
 def review_result(
     *,
     actor,
@@ -555,34 +561,51 @@ def review_result(
     reported_id=None,
     reason="",
     token=None,
+    confirm_password=None,
 ):
     """Decide only on the current QC-passed observation. A return never overwrites the entry."""
-    actor, request, result = _lock(
-        actor, request_id, specimen_id, "review", expected_revision, expected_sequence, token
-    )
-    if result is None or result.qc != Quality.PASS or hasattr(result, "review"):
-        raise ValidationError(_("This test request has no result awaiting review."))
-    if decision not in Decision.values:
-        raise ValidationError({"decision": _("Choose a review decision.")})
-    choose = decision == Decision.RELEASE and result.repeat_count > 0
-    if choose:
-        eligible = reportable_observations(
-            request.results().select_related("review").order_by("revision")
+    checked = None
+    if decision == Decision.RELEASE and confirm_password:
+        checked = signatures.verify_password(actor, confirm_password)
+    with transaction.atomic():
+        actor, request, result = _lock(
+            actor, request_id, specimen_id, "review", expected_revision, expected_sequence, token
         )
-        if type(reported_id) is not int or reported_id not in {row.pk for row in eligible}:
-            raise ValidationError({"reported_id": _("Choose a reported observation.")})
-    elif reported_id is not None:
-        raise ValidationError(_("Choose an observation only when releasing a repeat."))
-    reason = _reason(reason, required=choose or decision == Decision.RETURN)
-    review = ResultReview.objects.create(
-        result=result, reviewer=actor, decision=decision, reason=reason, reported_id=reported_id
-    )
-    record_event(
-        actor=actor,
-        action="result.released" if decision == Decision.RELEASE else "result.returned",
-        obj=result,
-        after={"revision": result.revision, "review": review.pk},
-    )
+        if result is None or result.qc != Quality.PASS or hasattr(result, "review"):
+            raise ValidationError(_("This test request has no result awaiting review."))
+        if decision not in Decision.values:
+            raise ValidationError({"decision": _("Choose a review decision.")})
+        choose = decision == Decision.RELEASE and result.repeat_count > 0
+        if choose:
+            eligible = reportable_observations(
+                request.results().select_related("review").order_by("revision")
+            )
+            if type(reported_id) is not int or reported_id not in {row.pk for row in eligible}:
+                raise ValidationError({"reported_id": _("Choose a reported observation.")})
+        elif reported_id is not None:
+            raise ValidationError(_("Choose an observation only when releasing a repeat."))
+        reason = _reason(reason, required=choose or decision == Decision.RETURN)
+        signing = decision == Decision.RELEASE and request.signing_rule.enabled
+        if signing and confirm_password is None:
+            # A pre-signing singleton form had neither a rule token nor a password field.
+            raise ValidationError(_("Reopen the review to enter your password."), code="stale")
+        if signing and (not checked or not constant_time_compare(actor.password, checked)):
+            raise ValidationError(
+                {"confirm_password": _("Enter your password again to sign this release.")}
+            )
+        review = ResultReview.objects.create(
+            result=result, reviewer=actor, decision=decision, reason=reason, reported_id=reported_id
+        )
+        after = {"revision": result.revision, "review": review.pk}
+        if signing:
+            after["signature"] = signatures.approve(request, review).pk
+        record_event(
+            actor=actor,
+            action="result.released" if decision == Decision.RELEASE else "result.returned",
+            obj=result,
+            after=after,
+        )
+
     return review
 
 

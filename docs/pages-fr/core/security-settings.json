@@ -1,6 +1,6 @@
 {
   "title": "Paramètres de sécurité",
-  "purpose": "Consultez les protections en vigueur pour la connexion, les sessions, les dossiers et les informations des patients, ainsi que l’origine de chaque paramètre. Le rôle Administration règle ici les limites de session, le second facteur de connexion, la confirmation avant l’affichage des informations des patients et les contacts de sécurité et de confidentialité.",
+  "purpose": "Le rôle Administration permet de consulter les paramètres de sécurité et de modifier les contacts, les limites de session, les règles de confirmation et les signatures des résultats.",
   "summary": "Consultez les protections de la connexion, des sessions, des dossiers et des informations des patients dans ce déploiement, et où elles se règlent. Seul le rôle Administration peut accéder à cette page et y modifier les paramètres.",
   "tasks": [
     {
@@ -40,8 +40,8 @@
   ],
   "good_to_know": [
     "Les valeurs en vigueur sont lues dans l’application à l’ouverture de la page. La page n’évalue ni le déploiement ni le respect de règles.",
-    "Vous pouvez modifier ici les limites de session, la règle du second facteur, la confirmation avant affichage et les deux contacts. Pour le reste, consultez la colonne Défini par.",
-    "Chaque changement demande un motif. Modifier une limite de session ou l’une des deux règles exige de confirmer votre identité si vous ne l’avez pas fait récemment dans ce navigateur.",
+    "Sous [[Signatures des résultats]], sélectionnez [[Modifier]] pour exiger un mot de passe à chaque libération. Ce réglage vaut pour toutes les études.",
+    "Chaque changement demande un motif. Modifier une limite de session ou une règle exige de confirmer votre identité si vous ne l’avez pas fait récemment dans ce navigateur.",
     "Une nouvelle règle de second facteur s’applique à la prochaine connexion de chaque compte. Les sessions auxquelles la règle ne s’appliquait pas à leur ouverture se poursuivent.",
     "Informations des patients décrit les contrôles des données identifiantes. L’espace de recherche utilise des codes de participants. L’accès dépend des affectations aux études et aux centres."
   ],
@@ -115,6 +115,19 @@
       ]
     },
     {
+      "title": "Signatures des résultats",
+      "items": [
+        {
+          "label": "Exiger une signature à chaque libération de résultat",
+          "description": "Lorsque les signatures sont obligatoires, les réviseurs saisissent à nouveau leur mot de passe pour libérer chaque résultat, corrections comprises. Ce réglage vaut pour toutes les études. Il est désactivé dans un nouveau laboratoire et activé dans la démonstration. Les libérations antérieures gardent leur statut initial. Désactiver les signatures préserve les signatures existantes."
+        },
+        {
+          "label": "Modifier",
+          "description": "Réservé au rôle Administration. Ouvre le formulaire de ce paramètre."
+        }
+      ]
+    },
+    {
       "title": "Paramètres en vigueur",
       "paragraphs": [
         "Les panneaux Connexion, Sessions, Dossiers et historique, Informations des patients et Connexion réseau présentent les paramètres du déploiement en cours. Chaque tableau contient les colonnes Paramètre, En vigueur, Défini par et Détails. La colonne Défini par peut indiquer Cette version, Configuration de l’application, Paramètre du déploiement (avec le nom du paramètre), Chaque personne, Comptes et rôles ou Pas encore disponible. Elle peut aussi désigner l’un des panneaux modifiables sur cette page (Limites de session, ci-dessus, Second facteur de connexion, ci-dessus, Afficher les informations des patients, ci-dessus). Si le paramètre du déploiement diffère de la configuration de la version, la mention Modifié dans la configuration de l’application s’affiche et indique quoi vérifier."
@@ -163,7 +176,7 @@
         },
         {
           "label": "Historique",
-          "description": "Les 20 dernières modifications des contacts de sécurité et de confidentialité, des limites de session, de la règle du second facteur et de la confirmation avant l’affichage des informations des patients, de la plus récente à la plus ancienne. Chaque entrée indique ce qui a changé, la valeur précédente, la personne, la date et l’heure et le motif. Les modifications de la direction du laboratoire figurent dans le profil du laboratoire. Si l’historique est vide, le panneau affiche Aucune modification enregistrée."
+          "description": "Les 20 dernières modifications des contacts de sécurité et de confidentialité, des limites de session, de la règle du second facteur, des signatures des résultats et de la confirmation avant l’affichage des informations des patients, de la plus récente à la plus ancienne. Chaque entrée indique ce qui a changé, la valeur précédente, la personne, la date et l’heure et le motif. Les modifications de la direction du laboratoire figurent dans le profil du laboratoire. Si l’historique est vide, le panneau affiche Aucune modification enregistrée."
         }
       ]
     }

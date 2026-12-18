@@ -74,3 +74,26 @@ def test_admin_edits_a_contact_and_staff_read_it_on_the_profile(page: Page, demo
     expect(contacts.get_by_role("link", name="Security contact", exact=True)).to_have_count(0)
     expect(page.get_by_role("link", name="Security settings", exact=True)).to_have_count(0)
     assert page.goto("/lab/security/").status == 403
+
+
+@pytest.mark.confirmation
+def test_admin_changes_the_demo_signature_requirement(page: Page, demo, view):
+    sign_in(page, "demo_admin", demo.password)
+    page.goto("/lab/security/")
+    panel = page.get_by_role("region", name="Result signatures")
+    expect(panel).to_contain_text("Required")
+    panel.get_by_role("link", name="Edit result signatures").press("Enter")
+    dialog = page.get_by_role("dialog", name="Edit result signatures")
+    checkbox = dialog.get_by_label("Require a signature for each result release")
+    expect(checkbox).to_be_enabled()
+    expect(checkbox).to_be_checked()
+    checkbox.press("Space")
+    expect(checkbox).not_to_be_checked()
+    field(dialog, "Reason").fill("Demonstrate unsigned releases.")
+    field(dialog, "Your password").fill(demo.password)
+    assert page.evaluate(OVERFLOW) <= 0
+    dialog.get_by_role("button", name="Save changes", exact=True).press("Enter")
+    expect(panel).to_contain_text("Not required")
+    expect(page.get_by_role("main")).to_contain_text("Demonstrate unsigned releases.")
+    assert page.evaluate(OVERFLOW) <= 0
+    assert page.console_errors == []

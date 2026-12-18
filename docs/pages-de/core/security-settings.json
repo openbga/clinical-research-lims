@@ -1,6 +1,6 @@
 {
   "title": "Sicherheitseinstellungen",
-  "purpose": "Sehen Sie, was in dieser Installation Anmeldung, Sitzungen, Aufzeichnungen und Patienteninformationen schützt und wo die Einstellungen festgelegt werden. Die Rolle „Administration“ kann hier Sitzungsgrenzen, die Regel zum zweiten Anmeldefaktor, die Bestätigung vor der Anzeige und die Kontakte für Sicherheit und Datenschutz ändern.",
+  "purpose": "Mit der Rolle „Administration“ prüfen Sie die Sicherheitseinstellungen und ändern Kontakte, Sitzungsgrenzen, Bestätigungsregeln und Ergebnissignaturen.",
   "summary": "Sehen Sie, was hier Anmeldung, Sitzungen, Aufzeichnungen und Patienteninformationen schützt und wo die Einstellungen geändert werden. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen und Einstellungen ändern.",
   "tasks": [
     {
@@ -40,8 +40,8 @@
   ],
   "good_to_know": [
     "Beim Öffnen liest die Seite die aktuellen Werte aus der laufenden Anwendung. Die Angaben zeigen, was gilt. Sie enthalten keine Bewertung und keine Aussage zur Erfüllung von Vorgaben.",
-    "Hier ändern Sie Sitzungsgrenzen, die Regel zum zweiten Faktor, die Bestätigung vor der Anzeige und die beiden Kontakte. Bei anderen Werten nennt „Festgelegt durch“ die zuständige Stelle.",
-    "Für Sitzungsgrenzen und beide Regeln ist beim Speichern eine Identitätsbestätigung erforderlich. Eine kürzlich erfolgte Bestätigung in diesem Browser genügt. Jede Änderung braucht einen Grund.",
+    "Unter [[Ergebnissignaturen]] können Sie mit [[Bearbeiten]] für jede Freigabe ein Passwort verlangen. Dies gilt für alle Studien.",
+    "Für Sitzungsgrenzen und Regeln ist beim Speichern eine Identitätsbestätigung erforderlich. Eine kürzlich erfolgte Bestätigung in diesem Browser genügt. Jede Änderung braucht einen Grund.",
     "Eine neue Regel zum zweiten Faktor gilt für jedes Konto ab der nächsten Anmeldung. Sitzungen, die bei der Anmeldung nicht erfasst waren, laufen weiter.",
     "„Patienteninformationen“ beschreibt Schutzvorkehrungen für identifizierende Angaben. Der Forschungsbereich verwendet Teilnehmercodes. Zuordnungen zu Studien und Prüfzentren bestimmen den Zugriff."
   ],
@@ -115,6 +115,19 @@
       ]
     },
     {
+      "title": "Ergebnissignaturen",
+      "items": [
+        {
+          "label": "Für jede Ergebnisfreigabe eine Signatur verlangen",
+          "description": "Sind Signaturen erforderlich, müssen Prüfende bei jeder Ergebnisfreigabe ihr Passwort erneut eingeben, auch bei Korrekturen. Dies gilt für alle Studien. In einem neuen Labor ist die Einstellung deaktiviert, in der Demo aktiviert. Frühere Freigaben behalten ihren ursprünglichen Status. Beim Deaktivieren bleiben vorhandene Signaturen erhalten."
+        },
+        {
+          "label": "Bearbeiten",
+          "description": "Nur mit der Rolle „Administration“ verfügbar. Öffnet das Formular für diese Einstellung."
+        }
+      ]
+    },
+    {
       "title": "Aktuell geltende Einstellungen",
       "paragraphs": [
         "Die Abschnitte „Anmeldung“, „Sitzungen“, „Aufzeichnungen und Verlauf“, „Patienteninformationen“ und „Verbindung“ zeigen die Einstellungen der laufenden Installation. Jede Tabelle hat die Spalten „Einstellung“, „In Kraft“, „Festgelegt durch“ und „Details“. „Festgelegt durch“ zeigt „Diese Version“, „Anwendungskonfiguration“, „Bereitstellungseinstellung“ mit Namen der Einstellung, „Jeweilige Person“, „Konten und Rollen“, „Noch nicht verfügbar“ oder einen der oben bearbeitbaren Abschnitte („Sitzungsgrenzen, siehe oben“, „Zweiter Anmeldefaktor, siehe oben“, „Patienteninformationen anzeigen, siehe oben“). Weicht eine Einstellung von der Konfiguration dieser Version ab, erscheint „In der Anwendungskonfiguration geändert“ mit einem Hinweis, was Sie prüfen können."
@@ -163,7 +176,7 @@
         },
         {
           "label": "Verlauf",
-          "description": "Zeigt die 20 jüngsten Änderungen an Sicherheitskontakt und Datenschutzkontakt, Sitzungsgrenzen, der Regel für den zweiten Anmeldefaktor und der Bestätigung vor der Anzeige von Patienteninformationen. Die neueste Änderung steht zuerst. Jeder Eintrag nennt die Änderung samt vorherigem Wert, Person, Zeitpunkt und Grund. Änderungen an der Laborleitung stehen im Laborprofil. Ohne Einträge erscheint „Keine Änderungen erfasst“."
+          "description": "Zeigt die 20 jüngsten Änderungen an Sicherheitskontakt und Datenschutzkontakt, Sitzungsgrenzen, der Regel für den zweiten Anmeldefaktor, den Ergebnissignaturen und der Bestätigung vor der Anzeige von Patienteninformationen. Die neueste Änderung steht zuerst. Jeder Eintrag nennt die Änderung samt vorherigem Wert, Person, Zeitpunkt und Grund. Änderungen an der Laborleitung stehen im Laborprofil. Ohne Einträge erscheint „Keine Änderungen erfasst“."
         }
       ]
     }

@@ -1,0 +1,87 @@
+{
+  "title": "Modifier les signatures des résultats",
+  "purpose": "Choisissez si les réviseurs doivent signer chaque résultat qu’ils libèrent.",
+  "summary": "Le rôle Administration permet d’exiger une signature à chaque libération de résultat. Indiquez un motif à chaque modification de la règle.",
+  "tasks": [
+    {
+      "title": "Exiger les signatures",
+      "steps": [
+        "Cochez [[Exiger une signature à chaque libération de résultat]].",
+        "Expliquez la modification dans [[Motif]].",
+        "Si la section Confirmer votre identité s’affiche, renseignez [[Votre mot de passe]], [[Code de l’application d’authentification ou code de récupération]], ou les deux, selon ce qui est demandé.",
+        "Sélectionnez [[Enregistrer les modifications]]. Vous revenez à Paramètres de sécurité."
+      ]
+    },
+    {
+      "title": "Autoriser les libérations sans signature",
+      "steps": [
+        "Décochez la case, indiquez un [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Revenir sans enregistrer",
+      "steps": [
+        "Sélectionnez [[Annuler]]. Le paramètre reste tel quel."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les libérations antérieures gardent leur statut initial. Désactiver les signatures préserve les signatures existantes.",
+    "Une confirmation d’identité récente peut suffire pour enregistrer ce paramètre. La signature de chaque résultat exige une nouvelle saisie du mot de passe.",
+    "Si ce paramètre a été enregistré depuis l’ouverture du formulaire, votre modification est refusée et votre choix est conservé. Rechargez la page et comparez les valeurs.",
+    "Pour enregistrer, confirmez votre identité avec le mot de passe, un code ou les deux, selon le formulaire. Une confirmation dans ce navigateur au cours des 5 dernières minutes suffit."
+  ],
+  "sections": [
+    {
+      "title": "Accès",
+      "paragraphs": [
+        "Seul le rôle Administration peut ouvrir ce formulaire. L’accès est refusé aux autres rôles du personnel, aux comptes du portail client et aux superutilisateurs sans ce rôle. Le bouton Modifier du panneau Signatures des résultats dans Paramètres de sécurité ouvre le formulaire en boîte de dialogue ou en pleine page. Vous revenez ensuite à Paramètres de sécurité. Votre rôle en vigueur est vérifié de nouveau lors de l’enregistrement."
+      ]
+    },
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Exiger une signature à chaque libération de résultat",
+          "description": "Lorsque les signatures sont obligatoires, les réviseurs saisissent à nouveau leur mot de passe pour libérer chaque résultat, corrections comprises. Ce réglage vaut pour toutes les études. Il est désactivé dans un nouveau laboratoire et activé dans la démonstration."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 2 000 caractères au maximum. Conservé avec la modification dans l’historique de Paramètres de sécurité."
+        },
+        {
+          "label": "Votre mot de passe",
+          "description": "Si le formulaire le demande, saisissez votre mot de passe actuel. En cas de code incorrect, saisissez à nouveau votre mot de passe avec le code suivant."
+        },
+        {
+          "label": "Code de l’application d’authentification ou code de récupération",
+          "description": "Si vous disposez d’une application d’authentification, saisissez un code de l’application ou un code de récupération inutilisé. Un mot de passe incorrect laisse le code de récupération utilisable."
+        },
+        {
+          "label": "Enregistrer les modifications",
+          "description": "Enregistre l’ancien et le nouveau réglage, votre nom et le motif dans l’historique des paramètres de sécurité. Un réglage inchangé ne crée aucune entrée."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à Paramètres de sécurité sans enregistrer."
+        }
+      ]
+    },
+    {
+      "title": "Confirmer votre identité",
+      "paragraphs": [
+        "Confirmez votre identité avant d’enregistrer, sauf si vous l’avez déjà fait dans ce navigateur au cours des cinq dernières minutes. Toute nouvelle connexion efface la confirmation précédente. Une confirmation récente ne remplace jamais la signature d’un résultat.",
+        "Si la confirmation échoue, le formulaire conserve votre choix et le motif. Votre historique des connexions affiche les tentatives infructueuses. L’historique des modifications ne contient jamais votre mot de passe ni votre code.",
+        "Un compte sans mot de passe ni application d’authentification doit définir un mot de passe avant de pouvoir confirmer son identité et enregistrer le paramètre."
+      ]
+    },
+    {
+      "title": "Règles et états",
+      "paragraphs": [
+        "Les libérations antérieures gardent leur statut initial. Désactiver les signatures préserve les signatures existantes.",
+        "Si quelqu’un a modifié le réglage, le formulaire conserve votre choix et le motif. Rechargez la page et comparez le nouveau réglage avant de réessayer.",
+        "La règle s’applique uniquement aux nouvelles libérations. Le renvoi d’un résultat pour correction ne demande aucune signature. Un réviseur sans mot de passe ne peut pas signer de résultat."
+      ]
+    }
+  ]
+}

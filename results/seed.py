@@ -4,6 +4,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from accounts.models import User
+from core import release_signing
 from studies.ranges import record_range
 
 from .models import Decision, Quality
@@ -20,6 +21,12 @@ def seed_records(ctx):
     analyst = User.objects.get(username="demo_analyst")
     reviewer = User.objects.get(username="demo_reviewer")
     samples = ctx.created["specimens"]
+    release_signing.save_rule(
+        actor=User.objects.get(username="demo_admin"),
+        enabled=True,
+        expected_revision=0,
+        reason="Demonstrate signed result releases.",
+    )
 
     setup = dict(
         actor=User.objects.get(username="demo_study_manager"),
@@ -53,6 +60,7 @@ def seed_records(ctx):
             specimen_id=entry.specimen_id,
             expected_revision=entry.revision,
             decision=Decision.RELEASE,
+            confirm_password=ctx.password,
             **choice,
         ).result
 

@@ -451,8 +451,9 @@ typing, only one copy comes back.
 ## Review records
 
 Independent decisions in the result workflow use `results.ResultReview`, one per revision.
-The underlying platform's general `core.models.SignOff` record is separate. The application
-does not present a result review as a signed clinical report.
+When signing is required, the release, its audit event and the revision’s approval in
+`core.models.SignOff` commit together. A repeat signs the selected observation against
+the reviewed revision. The signature covers the release, not a clinical report.
 
 ## Scheduled jobs and the outbox
 

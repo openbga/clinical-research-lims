@@ -11,7 +11,7 @@ from helpers import field, grid_search, pick, sign_out
 from playwright.sync_api import Page, expect
 
 
-def test_site_to_sponsor_delivery(page: Page, sign_in_as, view: View):
+def test_site_to_sponsor_delivery(page: Page, sign_in_as, view: View, demo):
     barcode = "ORB-DELIVERY-A"
     dialog = page.locator("#vr-form-dialog")
 
@@ -69,6 +69,7 @@ def test_site_to_sponsor_delivery(page: Page, sign_in_as, view: View):
     page.get_by_role("link", name="Review result", exact=True).first.click()
     expect(dialog.get_by_text("6.250 AU", exact=True)).to_be_visible()
     pick(field(dialog, "Decision"), "release")
+    field(dialog, "Your password").fill(demo.password)
     dialog.get_by_role("button", name="Record decision").click()
     expect(page.get_by_text("Result released.")).to_be_visible()
 

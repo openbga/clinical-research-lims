@@ -81,6 +81,7 @@ FORM_SURFACES = {
     "session-limits-edit": "lg",
     "second-factor-edit": "lg",
     "reveal-confirmation-edit": "lg",
+    "release-signing-edit": "lg",
 }
 
 
