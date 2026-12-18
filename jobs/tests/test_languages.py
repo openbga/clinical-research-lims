@@ -11,6 +11,7 @@ from django.utils.translation import override
 from core.page_docs import CONTENT_ROOT, LABEL, read_translation
 from jobs.models import JobState, NoticeStatus
 from jobs.registry import JOBS
+from results.correction_notices import EVENT
 
 from .test_pages import OVERVIEW, main, notice, page_text, state
 
@@ -108,7 +109,21 @@ def test_overview_translates_each_state(
         attempts=2,
         last_error="SMTPRecipientsRefused",
     )
+    correction = notice(
+        clinic,
+        clinic_portal,
+        topic="results.correction",
+        status=NoticeStatus.FAILED,
+        events=[EVENT],
+    )
     response = client.get(url)
+    assert {
+        "en": "Result corrected",
+        "es": "Resultado corregido",
+        "de": "Ergebnis korrigiert",
+        "fr": "Résultat corrigé",
+    }[language] in main(response)
+    assert correction.reference not in main(response)
     assert f'aria-label="{attention}"' in main(response)
     assert f"<code>{COMMAND}</code>" in main(response)
     assert all(label in page_text(response) for label in (stale, counts, failures, event, retry))

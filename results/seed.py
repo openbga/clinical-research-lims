@@ -84,6 +84,10 @@ def seed_records(ctx):
 
     released = []
     for i, value in enumerate(("1.40", "3.72", "4.16", "7.50", "2.36", "6.19")):
+        if i == 4:
+            release(enter(i, "2.63"))
+            released.append(release(enter(i, value, previous=1, reason="Correct a transposition.")))
+            continue
         entry = enter(i, value)
         if i != 2:
             released.append(release(entry))

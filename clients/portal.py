@@ -9,12 +9,15 @@ from functools import wraps
 
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import render
 from django.utils.translation import gettext as _
 
+from core import access
+from core.concurrency import one_reading, reading_account
 from core.lab_profile import logo_facts
-from core.models import Lab
+from core.models import AccessKind, Lab
 
 from .models import ClientContact, ClientSite, PortalAccess
 
@@ -88,15 +91,28 @@ def portal_contacts(user):
     return contacts.filter(serves).distinct()
 
 
+@transaction.non_atomic_requests
 @client_required
+@one_reading()
 def home(request):
-    client = request.user.client
+    from results.site_results import correction_page, has_site_results, unseen_corrections
+
+    user = reading_account(request)
+    if user.client_id is None or not user.is_active:
+        raise PermissionDenied
+    client = user.client
+    corrections = None
+    if has_site_results(user):
+        corrections = correction_page(unseen_corrections(user), request.GET.get("corrections"))
+        if corrections:
+            access.note(request, AccessKind.RECORD, target=user.portal_access)
     return render(
         request,
         "clients/portal/home.html",
         {
             "page_title": client.name,
             "client": client,
+            "corrections": corrections,
             "sites": portal_sites(request.user).order_by("name", "pk"),
             "access": current_access(request.user),
             "contacts": portal_contacts(request.user).order_by("name", "pk"),

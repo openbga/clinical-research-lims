@@ -23,6 +23,7 @@ EVENT_LABELS = {
     "authenticator_removed": gettext_lazy("Authenticator removed"),
     "authenticator_added": gettext_lazy("Authenticator added"),
     "recovery_codes_replaced": gettext_lazy("New recovery codes"),
+    "result_corrected": gettext_lazy("Result corrected"),
 }
 
 # A job's last-run counts in words. Keys not listed are left out.

@@ -454,11 +454,20 @@ Store credentials in the host's secret settings. Set `PUBLIC_URL` to the externa
 so sign-in links reach the correct deployment. "Email me a sign-in code" and password reset by
 email are offered only once a real `EMAIL_BACKEND` is set.
 
-The LIMS sends no study data by email. Account security notices cover changes to sign-in factors (an authenticator added
+The LIMS sends no study data by email. To email named site recipients when the laboratory
+releases a correction, set `SITE_CORRECTION_EMAILS=true` on the web service and the scheduled
+jobs. The default is off. The message says only that there are corrected results to review and
+links to sign-in. Each attempt checks that the account can still see the correction and has
+yet to mark it as seen. Turning this setting off stops pending reminders at their next attempt.
+Recipients can review corrections in the portal with or without email.
+
+Account security notices cover changes to sign-in factors (an authenticator added
 or removed, new recovery codes, a password marked as compromised). Each names the laboratory, the
-username, what changed and when, never a code or secret. Each is recorded with the change and sent
-after the change commits. An SMTP failure leaves the change in place: the notice waits and the
-scheduled jobs retry it. The `research_lims.notifications` logger records each failed attempt
+username, what changed and when, never a code or secret.
+
+The outbox records both kinds of notice with the change and sends them after it commits.
+An SMTP failure leaves the change in place. The scheduled jobs retry the notice.
+The `research_lims.notifications` logger records each failed attempt
 with the notice id, the recipient's account id and the error's class, never an address or the
 server's message. Administrators see failed notices and those waiting to be retried on the
 Scheduled jobs page. With `EMAIL_BACKEND` set to the dummy backend, notices are recorded as not

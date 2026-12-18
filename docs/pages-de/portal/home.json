@@ -1,13 +1,21 @@
 {
   "title": "Startseite des Kundenportals",
   "purpose": "Prüfen Sie, welche Angaben das Labor zu Ihrer Organisation hinterlegt hat, welche Prüfzentren und Kontakte Ihr Konto sehen darf und wie Sie das Labor erreichen.",
-  "summary": "Prüfen Sie die Angaben zu Ihrer Organisation oder öffnen Sie Studienvisiten Ihrer Prüfzentren. Wenden Sie sich an das Labor, wenn eine Angabe falsch ist oder ein Prüfzentrum fehlt.",
+  "summary": "Prüfen Sie die Angaben zu Ihrer Organisation und öffnen Sie Studienvisiten Ihrer Prüfzentren. Wenn Sie Ergebnisse erhalten, finden Sie hier auch Ihre offenen Korrekturen.",
   "tasks": [
     {
       "title": "Visiten und Sendungen prüfen",
       "steps": [
         "Wählen Sie [[Studienvisiten öffnen]] für Ihre Prüfzentren. Suchen Sie nach Visiten, für die eine Versandliste oder Antwort aussteht.",
         "Fehlt eine Visite, prüfen Sie [[Prüfzentren]]. Bitten Sie das Labor, Ihren Zugriff und die Studienzuordnung des Prüfzentrums zu bestätigen."
+      ]
+    },
+    {
+      "title": "Ein korrigiertes Ergebnis prüfen",
+      "steps": [
+        "Öffnen Sie unter [[Offene Korrekturen]] den Test für die gewünschte Person und Visite.",
+        "Vergleichen Sie die beiden freigegebenen Werte und prüfen Sie die Revisionsnummern.",
+        "Wählen Sie auf der Ergebnisseite für die geprüfte Revision [[Als gesehen markieren]]."
       ]
     },
     {
@@ -25,13 +33,8 @@
     {
       "title": "Labor kontaktieren",
       "steps": [
-        "Im Bereich [[Ihr Labor]] finden Sie Telefonnummer, E-Mail-Adresse und Anschrift."
-      ]
-    },
-    {
-      "title": "Eine Angabe oder einen Kontakt korrigieren",
-      "steps": [
-        "Wenden Sie sich über die Angaben im Bereich [[Ihr Labor]] an das Labor. Das Labor nimmt die Änderung vor."
+        "Im Bereich [[Ihr Labor]] finden Sie Telefonnummer, E-Mail-Adresse und Anschrift.",
+        "Bitten Sie das Labor, falsche Angaben oder Kontakte zu korrigieren."
       ]
     }
   ],
@@ -69,6 +72,14 @@
           "label": "Mitteilungen",
           "description": "Aktuelle Mitteilungen des Labors für Kundenportalkonten, neueste zuerst. Wenn keine Mitteilungen vorliegen, ist der Abschnitt ausgeblendet."
         }
+      ]
+    },
+    {
+      "title": "Offene Korrekturen",
+      "paragraphs": [
+        "Nur benannte Empfänger sehen Korrekturen zu geteilten Tests an Prüfzentren, auf die sie weiterhin Zugriff haben. Jede Zeile steht für eine freigegebene Korrektur, deren Bestätigung durch Sie noch aussteht. Je Seite sehen Sie zehn Einträge, die neuesten zuerst. Sind keine mehr offen, entfällt die Liste.",
+        "Prüfen Sie Studie, Prüfzentrum, Teilnehmendencode, Visite, Revision und Korrekturzeitpunkt in der Zeitzone des Labors. Wählen Sie den Testcode, um das Ergebnis zu öffnen. Das Labor protokolliert den Zugriff. Wenn keine Korrekturen verfügbar sind, wechseln Sie die Seite.",
+        "E-Mail-Benachrichtigungen sind standardmäßig ausgeschaltet. Wenn das Labor sie einschaltet, enthalten sie einen Anmeldelink und keine Studiendaten. Prüfen Sie das Portal auch ohne E-Mail."
       ]
     },
     {

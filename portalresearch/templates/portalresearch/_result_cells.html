@@ -1,10 +1,15 @@
-{% load i18n result_ui %}
+{% load i18n result_ui ui %}
 {% if row.release %}
   {% with value=row.release.reported %}
-    <td class="vr-wrap"><span class="vr-verbatim vr-break-anywhere">{{ value.display_value }}</span></td>
+    <td class="vr-wrap"><div>
+      <span class="vr-verbatim vr-break-anywhere">{{ value.display_value }}</span>
+      {% if row.previous %}<div class="small vr-break-anywhere">{% translate "Previous release" %} · {% translate "Revision" %} {{ row.previous.revision }} · <span class="vr-verbatim">{{ row.previous.reported.display_value }}</span></div>{% endif %}
+      {% if row.correction_pending %}{% status label=_("Correction in progress") tone="warning" plain=True %}{% endif %}
+    </div></td>
     <td class="vr-wrap">{% if value.range_indicator %}{{ value|range_summary }}{% else %}—{% endif %}</td>
     <td class="vr-wrap">
       <div>
+        {% if row.previous_id %}{% status label=_("Corrected") tone="info" plain=True %}{% endif %}
         <time datetime="{{ row.released_at|date:'c' }}">{{ row.released_at|date:"Y-m-d H:i T" }}</time> · {% translate "Revision" %} {{ row.release.revision }}
         {% if row.signature %}<div class="small vr-break-anywhere">{% include "portalresearch/_signature.html" with signature=row.signature only %}</div>{% endif %}
       </div>

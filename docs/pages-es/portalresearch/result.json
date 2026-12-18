@@ -1,13 +1,20 @@
 {
   "title": "Detalles del resultado",
   "purpose": "Consulte una prueba y los datos de su liberación.",
-  "summary": "Consulte el resultado del participante para esta visita. Debe ser destinatario del estudio en este centro.",
+  "summary": "Como destinatario designado para este centro del estudio, puede leer el resultado liberado de esta visita y confirmar que ha visto cada corrección.",
   "tasks": [
     {
       "title": "Comprobar una liberación",
       "steps": [
         "Compruebe el participante, el estudio y el centro antes de leer el [[Valor]].",
         "Consulte la hora en [[Liberado]] y coteje el número de revisión con sus registros."
+      ]
+    },
+    {
+      "title": "Comprobar un resultado corregido",
+      "steps": [
+        "Compare los dos valores liberados y compruebe los números de revisión.",
+        "Seleccione [[Marcar como visto]] para la revisión que ha comprobado. Si es una corrección anterior, utilice el botón de esa fila."
       ]
     },
     {
@@ -18,15 +25,17 @@
     }
   ],
   "good_to_know": [
-    "Solo aparece la última revisión liberada. Una entrada pendiente, retenida o devuelta nunca muestra un valor nuevo.",
+    "Si ve [[Corrección en curso]], el valor que se muestra sigue siendo el último que liberó el laboratorio.",
     "[[Sin resultado comunicado]] indica que el laboratorio cerró la solicitud sin resultado. El motivo es privado.",
-    "Si un resultado desaparece, pida al laboratorio que compruebe su acceso y si el estudio aún comparte la prueba."
+    "Si un resultado desaparece, pida al laboratorio que compruebe su acceso y si el estudio aún comparte la prueba.",
+    "Cada destinatario confirma por separado. Cuando confirma la lectura, la revisión desaparece de su lista y de la lista de seguimiento del laboratorio para su cuenta."
   ],
   "sections": [
     {
       "title": "Consultar un resultado",
       "paragraphs": [
-        "Necesita acceso vigente al centro y una designación como destinatario para ese centro y estudio. La organización, el centro y su vínculo con el estudio deben estar activos. Solo se muestran pruebas compartidas, nunca las protegidas. El laboratorio registra el acceso."
+        "Necesita acceso vigente al centro y una designación como destinatario para ese centro y estudio. La organización, el centro y su vínculo con el estudio deben estar activos. Solo se muestran pruebas compartidas, nunca las protegidas. El laboratorio registra el acceso.",
+        "Abrir el resultado no elimina la corrección de su lista. Solo puede confirmar si el estudio está abierto, conserva el acceso y ambas liberaciones cumplen los requisitos de firma. Si la revisión ya no está disponible, vuelva a abrir el resultado o consulte al laboratorio."
       ],
       "items": [
         {
@@ -52,6 +61,26 @@
         {
           "label": "Resultados",
           "description": "Vuelve a la lista con los filtros del enlace al resultado."
+        },
+        {
+          "label": "Corrección en curso",
+          "description": "El laboratorio está preparando una corrección. El último valor liberado sigue visible hasta que el laboratorio libere otro. El portal oculta los valores pendientes y los motivos."
+        },
+        {
+          "label": "Corregido",
+          "description": "La fecha de liberación indica cuándo emitió el laboratorio la corrección. Puede haber saltos en la numeración si el laboratorio no liberó alguna revisión."
+        },
+        {
+          "label": "Liberación anterior",
+          "description": "El valor y la revisión de la liberación anterior. Si la firma anterior no es válida o falta una firma obligatoria, el resultado sigue marcado como corregido, pero no puede ver el valor anterior ni confirmar la corrección."
+        },
+        {
+          "label": "Correcciones anteriores pendientes",
+          "description": "Cada fila muestra una corrección anterior pendiente de confirmación, con su revisión, hora de liberación, valor corregido y el valor y la revisión que sustituyó. Utilice la acción de esa fila para la revisión anterior. La acción principal solo se aplica a la última liberación."
+        },
+        {
+          "label": "Marcar como visto",
+          "description": "Cada vez que confirma, el laboratorio conserva el identificador de su cuenta, el momento de la confirmación y la revisión exacta. No puede deshacer esta acción. Solo confirma que ha visto la corrección. La evaluación del investigador es independiente."
         }
       ]
     }

@@ -18,6 +18,13 @@
         "Consultez [[Contenants]] pour vérifier les derniers statuts de réception et les éventuelles arrivées imprévues.",
         "Sous [[Demandes du laboratoire]], sélectionnez [[Répondre à la demande]] à côté de la question à laquelle vous pouvez répondre."
       ]
+    },
+    {
+      "title": "Vérifier un résultat corrigé",
+      "steps": [
+        "Sélectionnez le code d’analyse d’un résultat marqué [[Corrigé]].",
+        "Comparez les deux valeurs libérées et vérifiez les numéros de révision."
+      ]
     }
   ],
   "good_to_know": [
@@ -166,6 +173,18 @@
         {
           "label": "Libéré, Révision, Signature",
           "description": "Heure de libération dans le fuseau du laboratoire et numéro de révision. Pour un résultat signé, le nom de la personne ayant approuvé, la date et la signification de la signature apparaissent. Si la signature est obligatoire, les valeurs non signées restent masquées. Si la vérification échoue, contactez le laboratoire."
+        },
+        {
+          "label": "Correction en cours",
+          "description": "Le laboratoire prépare une correction. La dernière valeur libérée reste visible jusqu’à la libération de la suivante. Le portail masque les valeurs en attente et les motifs."
+        },
+        {
+          "label": "Corrigé",
+          "description": "La date de libération indique quand le laboratoire a publié la correction. La numérotation peut sauter des révisions que le laboratoire n’a pas libérées."
+        },
+        {
+          "label": "Libération précédente",
+          "description": "Valeur et révision de la libération précédente. Si la signature précédente est invalide ou si une signature obligatoire manque, la correction reste signalée. Vous ne pouvez alors ni voir la valeur précédente ni confirmer la correction."
         }
       ]
     }

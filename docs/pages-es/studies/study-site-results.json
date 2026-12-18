@@ -1,7 +1,7 @@
 {
   "title": "Resultados para centros",
   "purpose": "Elija las pruebas y las cuentas que pueden compartir resultados liberados en el portal de este estudio.",
-  "summary": "Elija las pruebas visibles para los centros y las cuentas del portal que pueden ver los resultados en cada centro. Revise decisiones anteriores.",
+  "summary": "Elija las pruebas que comparte con los centros y quién puede ver los resultados en cada centro. Revise las decisiones anteriores y compruebe quién tiene correcciones pendientes de confirmar.",
   "tasks": [
     {
       "title": "Compartir una prueba",
@@ -23,12 +23,20 @@
         "Para una cuenta de un centro, seleccione [[Quitar destinatario]].",
         "Para una prueba en todos los centros, seleccione [[Ocultar a los centros]]."
       ]
+    },
+    {
+      "title": "Hacer seguimiento de las correcciones",
+      "steps": [
+        "Consulte [[Correcciones pendientes]] para ver qué destinatarios aún no han confirmado que han visto cada corrección.",
+        "Si necesita hacer un seguimiento por teléfono, compruebe el centro y la cuenta para saber a quién llamar."
+      ]
     }
   ],
   "good_to_know": [
     "Todas las pruebas comienzan ocultas. Proteger una prueba la oculta de inmediato e impide volver a mostrarla.",
     "Cada destinatario ve solo resultados liberados en el centro elegido, incluidas visitas anteriores. Las solicitudes cerradas no muestran valores ni motivos.",
-    "Con el estudio bloqueado aún puede ocultar pruebas o quitar destinatarios. Para mostrar pruebas o añadir destinatarios, el estudio debe estar abierto."
+    "Con el estudio bloqueado aún puede ocultar pruebas o quitar destinatarios. Para mostrar pruebas o añadir destinatarios, el estudio debe estar abierto.",
+    "Los destinatarios solo confirman que han visto la corrección. No pueden registrar aquí una evaluación del investigador ni confirmar correcciones con el estudio bloqueado."
   ],
   "sections": [
     {
@@ -58,6 +66,13 @@
           "label": "Historial de decisiones",
           "description": "Se conservan el código o la cuenta y el centro, el último día si se indicó, el motivo, el autor y la hora. Prueba protegida explica una retirada automática del portal. El motivo del enmascaramiento permanece en Enmascaramiento de resultados."
         }
+      ]
+    },
+    {
+      "title": "Correcciones pendientes",
+      "paragraphs": [
+        "Cada fila muestra una corrección y un destinatario activo que aún no ha confirmado su lectura. Aparecen primero las correcciones más recientes. La fila desaparece cuando esa cuenta confirma la revisión o pierde el acceso. La sección desaparece cuando no quedan correcciones pendientes.",
+        "Antes de llamar al centro, compruebe el código de prueba, la cuenta, los códigos de centro y de participante, la visita, la hora de liberación y la revisión. La lista omite los valores. Si no hay correcciones disponibles en una página, consulte otra."
       ]
     },
     {

@@ -21,6 +21,7 @@ from accounts.roles import require_role
 from core import access
 from core.concurrency import one_reading, reading_account
 from core.models import AccessKind
+from results.site_results import correction_page, outstanding_corrections
 
 from . import site_results
 from .forms import AddRecipientForm, SiteResultForm
@@ -62,14 +63,22 @@ def overview(request, studies, pk):
     study = get_object_or_404(studies, pk=pk)
     visibility = site_results.visibility_history(actor, pk)
     recipients = site_results.recipient_history(actor, pk)
-    visible = visibility.filter(effective=True).order_by("test_code")
+    visible = _page(request, visibility.filter(effective=True).order_by("test_code"), "visible")
     named = recipients.filter(current=True, granted=True).order_by(
         "study_site__code", "user__username"
     )
+    recipients_page = _page(request, named, "recipients")
+    corrections = None
+    if visible and recipients_page:
+        corrections = correction_page(
+            outstanding_corrections(actor, pk), request.GET.get("corrections")
+        )
     toc = [
         ("visible-heading", _("Visible tests")),
         ("recipients-heading", _("Result recipients")),
     ]
+    if corrections:
+        toc.append(("corrections-heading", _("Corrections to review")))
     published = eligible = None
     if not study.locked:
         published = _page(request, site_results.test_choices(actor, pk), "published")
@@ -87,8 +96,9 @@ def overview(request, studies, pk):
         {
             "page_title": _("Site results"),
             "study": study,
-            "visible": _page(request, visible, "visible"),
-            "recipients": _page(request, named, "recipients"),
+            "visible": visible,
+            "recipients": recipients_page,
+            "corrections": corrections,
             "published": published,
             "eligible": eligible,
             "history": _history(request, visibility, recipients),

@@ -60,7 +60,7 @@ Use HTTPS. Downloaded files, screenshots and files saved by a user remain outsid
 cache policy.
 
 Changes and their associated audit events are committed together. Access records cover
-sensitive detail pages and downloads that call the access recorder. Opening the portal results list records access against the portal grant. Individual list rows and search terms are not recorded. History protection through PostgreSQL restricts ordinary
+sensitive detail pages and downloads that call the access recorder. Opening the portal results list or seeing corrections on the portal home page records access against the portal grant. Individual list rows and search terms are not recorded. History protection through PostgreSQL restricts ordinary
 updates and deletes. A database owner with power over the schema can change those protections.
 Independent review records a decision on a revision. When the laboratory requires
 [signatures](workflows.md#sign-a-result-release), each release also records the approval

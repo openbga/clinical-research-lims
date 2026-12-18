@@ -1,7 +1,7 @@
 {
   "title": "Ergebnisse für Prüfzentren",
   "purpose": "Legen Sie fest, welche Tests und Konten an der Freigabe von Ergebnissen im Portal dieser Studie teilnehmen.",
-  "summary": "Legen Sie die sichtbaren Tests und die berechtigten Portalkonten je Prüfzentrum fest. Prüfen Sie frühere Entscheidungen.",
+  "summary": "Legen Sie die sichtbaren Tests und die berechtigten Konten je Prüfzentrum fest. Prüfen Sie frühere Entscheidungen und sehen Sie, wer Korrekturen noch bestätigen muss.",
   "tasks": [
     {
       "title": "Einen Test freigeben",
@@ -23,12 +23,20 @@
         "Wählen Sie für ein Konto an einem Prüfzentrum [[Empfänger entfernen]].",
         "Wählen Sie für einen Test an allen Prüfzentren [[Vor Prüfzentren verbergen]]."
       ]
+    },
+    {
+      "title": "Offene Bestätigungen nachverfolgen",
+      "steps": [
+        "Prüfen Sie unter [[Offene Korrekturen]], welche Empfänger noch nicht bestätigt haben, dass sie die jeweilige Korrektur gesehen haben.",
+        "Anhand von Prüfzentrum und Konto können Sie bei Bedarf telefonisch nachfragen."
+      ]
     }
   ],
   "good_to_know": [
     "Alle Tests sind anfangs verborgen. Der Schutz verbirgt einen Test sofort und verhindert das erneute Anzeigen.",
     "Ein Empfänger sieht nur freigegebene Ergebnisse des gewählten Prüfzentrums, auch für frühere Visiten. Geschlossene Aufträge zeigen weder Wert noch Grund.",
-    "Bei gesperrter Studie können Sie Tests verbergen oder Empfänger entfernen. Tests anzuzeigen oder Empfänger hinzuzufügen erfordert eine offene Studie."
+    "Bei gesperrter Studie können Sie Tests verbergen oder Empfänger entfernen. Tests anzuzeigen oder Empfänger hinzuzufügen erfordert eine offene Studie.",
+    "Empfänger bestätigen nur, dass sie die Korrektur gesehen haben. Die Bewertung durch die Prüfperson erfolgt separat. Bei gesperrter Studie sind keine Bestätigungen möglich."
   ],
   "sections": [
     {
@@ -58,6 +66,13 @@
           "label": "Entscheidungsverlauf",
           "description": "Jede Entscheidung hält Code oder Konto und Prüfzentrum, ggf. letzten Tag, Grund, Person und Zeitpunkt fest. Test geschützt erklärt das automatische Verbergen im Portal. Der Schutzgrund bleibt in der Ergebnismaskierung."
         }
+      ]
+    },
+    {
+      "title": "Offene Korrekturen",
+      "paragraphs": [
+        "Jede Zeile zeigt eine Korrektur und einen aktiven Empfänger, dessen Bestätigung noch aussteht. Die neuesten Korrekturen stehen oben. Sobald das Konto die Revision bestätigt oder den Zugriff verliert, entfällt die Zeile. Sind keine Korrekturen mehr offen, entfällt der Abschnitt.",
+        "Prüfen Sie vor einem Anruf Testcode, Konto, Zentrumscode, Teilnehmendencode, Visite, Freigabezeitpunkt und Revision. Die Liste enthält keine Ergebniswerte. Wenn keine Korrekturen verfügbar sind, wechseln Sie die Seite."
       ]
     },
     {

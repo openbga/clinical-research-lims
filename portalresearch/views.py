@@ -7,21 +7,28 @@ manifest. The specimen services recheck the actor, grant, assignment and state o
 from functools import partial
 
 from django.contrib import messages
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from clients.portal import client_required
 from core import access
 from core.concurrency import one_reading, reading_account
 from core.lists import list_response, return_list_params
 from core.models import AccessKind
-from results.site_results import has_site_results, hydrate_results, site_results
+from results.acknowledgements import mark_seen
+from results.site_results import (
+    has_site_results,
+    hydrate_results,
+    reviewable,
+    site_results,
+    unseen_corrections,
+)
 from specimens.forms import AnswerForm, DispatchForm
 from specimens.selectors import current_arrival, portal_discrepancies, portal_specimens
 from specimens.services import answer_query, dispatch
@@ -297,12 +304,24 @@ def result_detail(request, pk):
         access.note(request, AccessKind.RECORD, target=row)
         if row.release:
             access.note(request, AccessKind.RECORD, target=row.release)
+        unseen = []
+        if row.previous_id:
+            unseen = reviewable(unseen_corrections(user).filter(pk=pk))
+            if row.previous:
+                access.note(request, AccessKind.RECORD, target=row.previous)
+            for correction in unseen:
+                access.note(request, AccessKind.RECORD, target=correction.release)
+                access.note(request, AccessKind.RECORD, target=correction.previous)
         return render(
             request,
             "portalresearch/result.html",
             {
                 "page_title": row.requirement.test_code,
                 "row": row,
+                "release_anchor": f"correction-{row.release_id}" if row.release else "result",
+                "needs_review": any(item.release_id == row.release_id for item in unseen),
+                "earlier": [item for item in unseen if item.release_id != row.release_id],
+                "locked": bool(unseen) and is_locked(row.specimen.visit.participant.study_id),
                 "visit": row.specimen.visit,
                 "participant": row.specimen.visit.participant,
                 "list_url": reverse(
@@ -310,3 +329,18 @@ def result_detail(request, pk):
                 ),
             },
         )
+
+
+@transaction.non_atomic_requests
+@client_required
+@require_POST
+def acknowledge(request, pk, release_id):
+    try:
+        mark_seen(actor=request.user, request_id=pk, release_id=release_id)
+    except PermissionDenied:
+        raise Http404 from None
+    except StudyLocked as error:
+        messages.error(request, error.messages[0])
+    else:
+        messages.success(request, _("Correction marked as seen."))
+    return redirect("portal-result", pk=pk)

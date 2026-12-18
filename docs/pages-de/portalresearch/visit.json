@@ -18,6 +18,13 @@
         "Prüfen Sie unter [[Behälter]] den aktuellen Eingangsstatus und etwaige unerwartete Eingänge.",
         "Wählen Sie unter [[Rückfragen des Labors]] neben der betreffenden Frage [[Rückfrage beantworten]]."
       ]
+    },
+    {
+      "title": "Ein korrigiertes Ergebnis prüfen",
+      "steps": [
+        "Wählen Sie bei einem Ergebnis mit dem Hinweis [[Korrigiert]] den Testcode.",
+        "Vergleichen Sie die beiden freigegebenen Werte und prüfen Sie die Revisionsnummern."
+      ]
     }
   ],
   "good_to_know": [
@@ -166,6 +173,18 @@
         {
           "label": "Freigegeben, Revision, Signatur",
           "description": "Freigabezeit in der Zeitzone des Labors und Revisionsnummer. Bei signierten Freigaben sehen Sie zusätzlich Name, Zeitpunkt und Bedeutung der Signatur. Bei Signaturpflicht bleiben unsignierte Werte verborgen. Kann die Signatur nicht geprüft werden, wenden Sie sich an das Labor."
+        },
+        {
+          "label": "Korrektur läuft",
+          "description": "Das Labor arbeitet an einer Korrektur. Bis zur nächsten Freigabe bleibt der zuletzt freigegebene Wert sichtbar. Das Portal zeigt weder ausstehende Werte noch Begründungen."
+        },
+        {
+          "label": "Korrigiert",
+          "description": "Das Freigabedatum zeigt, wann das Labor die Korrektur freigegeben hat. Bei nicht freigegebenen Einträgen kann die Nummerierung Lücken aufweisen."
+        },
+        {
+          "label": "Vorherige Freigabe",
+          "description": "Wert und Revision der vorherigen Freigabe. Ist die frühere Signatur ungültig oder fehlt eine erforderliche Signatur, bleibt die Korrektur gekennzeichnet. Sie können dann weder den vorherigen Wert sehen noch die Korrektur bestätigen."
         }
       ]
     }

@@ -16,6 +16,7 @@ the account's current site grant and an active study assignment.
 {% translate "Not recorded" context "client details" as not_recorded %}
 {% translate "Address" context "postal address" as address_label %}
 {% announcements %}
+{% include "portalresearch/_corrections.html" with corrections=corrections request=request staff=False only %}
 {% if not access %}
   {% notice tone="info" label=_("Site access required") %}{% translate "You can still see your organization and contacts who serve it as a whole. Ask the laboratory for access to study visits, including manifests you recorded." %}{% endnotice %}
 {% endif %}

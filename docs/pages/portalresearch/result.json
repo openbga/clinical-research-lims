@@ -5,13 +5,20 @@
   ],
   "title": "Result details",
   "purpose": "Check one test and its release details.",
-  "summary": "Read the result for this participant and visit. You must be a named recipient for the study at this site.",
+  "summary": "As a named recipient for this study site, you can read the released result for this visit and confirm you have seen each correction.",
   "tasks": [
     {
       "title": "Check a release",
       "steps": [
         "Check the participant, study and site before reading the [[Value]].",
         "Check [[Released]] for the release time and compare the revision number with your records."
+      ]
+    },
+    {
+      "title": "Check a corrected result",
+      "steps": [
+        "Compare the two released values and check the revision numbers.",
+        "Select [[Mark as seen]] for the revision you checked. For an earlier correction, use the button in its row."
       ]
     },
     {
@@ -22,15 +29,17 @@
     }
   ],
   "good_to_know": [
-    "Only the latest released revision appears. A pending entry, hold or return never reveals a new value.",
+    "When you see [[Correction in progress]], the result still shows the last value the laboratory released.",
     "[[No result reported]] means the laboratory closed the request without a result. The reason stays private.",
-    "If a result disappears, ask the laboratory to check your access and whether the study still shares the test."
+    "If a result disappears, ask the laboratory to check your access and whether the study still shares the test.",
+    "Each recipient confirms separately. When you mark a correction as seen, that revision leaves your list and the laboratory’s follow-up list for your account."
   ],
   "sections": [
     {
       "title": "Read a result",
       "paragraphs": [
-        "You need a current site grant and a named recipient assignment for that site and study. The organization, site and study link must be active. Only tests the study shares with sites appear. Protected tests are excluded. The laboratory records access."
+        "You need a current site grant and a named recipient assignment for that site and study. The organization, site and study link must be active. Only tests the study shares with sites appear. Protected tests are excluded. The laboratory records access.",
+        "Opening a result leaves the correction on your list. To confirm, you need an open study and current access. Both releases must meet the signature requirements. If the revision is no longer available, reopen the result or contact the laboratory."
       ],
       "items": [
         {
@@ -56,6 +65,26 @@
         {
           "label": "Results",
           "description": "Return to the list with any filters from the result link."
+        },
+        {
+          "label": "Correction in progress",
+          "description": "The last released value stays visible while the laboratory works on a correction. Pending values and reasons stay private."
+        },
+        {
+          "label": "Corrected",
+          "description": "The release date tells you when the laboratory issued the correction. Revision numbers can skip entries the laboratory never released."
+        },
+        {
+          "label": "Previous release",
+          "description": "The value and revision released just before the correction. If the earlier signature is invalid or a required signature is missing, the result still shows Corrected. You cannot see the earlier value or acknowledge that correction."
+        },
+        {
+          "label": "Earlier corrections to review",
+          "description": "Each row shows an earlier correction you have yet to acknowledge, with its revision, release time, corrected value and the value and revision it replaced. Use the action in that row for the earlier revision. The main action applies to the latest release only."
+        },
+        {
+          "label": "Mark as seen",
+          "description": "The laboratory records your account, the time and the exact revision. You cannot undo this action. It confirms only that you saw the correction. Investigator assessment is separate."
         }
       ]
     }
@@ -70,6 +99,8 @@
     "portalresearch/templates/portalresearch/_signature.html",
     "portalresearch/tests/test_results.py",
     "core/access.py",
-    "portalresearch/templates/portalresearch/result.html"
+    "portalresearch/templates/portalresearch/result.html",
+    "studies/locking.py",
+    "results/acknowledgements.py"
   ]
 }

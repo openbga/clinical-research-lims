@@ -1,13 +1,21 @@
 {
   "title": "Inicio del portal de clientes",
   "purpose": "Consulte los datos que el laboratorio tiene registrados de su organización, los centros y contactos a los que su cuenta tiene acceso y cómo ponerse en contacto con el laboratorio.",
-  "summary": "Revise los datos que el laboratorio tiene de su organización o abra las visitas del estudio de sus centros. Póngase en contacto con el laboratorio para corregir un dato o consultar por un centro que no aparece.",
+  "summary": "Revise los datos de su organización y abra las visitas del estudio de sus centros. Si recibe resultados, también puede consultar las correcciones que tiene pendientes.",
   "tasks": [
     {
       "title": "Consultar visitas y envíos",
       "steps": [
         "Seleccione [[Abrir visitas del estudio]] para consultar las de sus centros. Busque visitas pendientes de manifiesto o de respuesta.",
         "Si falta una visita, compruebe [[Centros]] y pida al laboratorio que confirme su acceso al centro y la asignación al estudio."
+      ]
+    },
+    {
+      "title": "Comprobar un resultado corregido",
+      "steps": [
+        "En [[Correcciones pendientes]], abra la prueba del participante y la visita que desea comprobar.",
+        "Compare los dos valores liberados y compruebe los números de revisión.",
+        "En la página del resultado, seleccione [[Marcar como visto]] para la revisión que ha comprobado."
       ]
     },
     {
@@ -25,13 +33,8 @@
     {
       "title": "Ponerse en contacto con el laboratorio",
       "steps": [
-        "Abra el panel [[Su laboratorio]] y utilice el teléfono, el correo electrónico o la dirección."
-      ]
-    },
-    {
-      "title": "Corregir un dato o un contacto",
-      "steps": [
-        "Póngase en contacto con el laboratorio mediante los datos en [[Su laboratorio]]. El laboratorio realizará el cambio."
+        "Abra el panel [[Su laboratorio]] y utilice el teléfono, el correo electrónico o la dirección.",
+        "Si algún dato o contacto es incorrecto, pida al laboratorio que lo actualice."
       ]
     }
   ],
@@ -69,6 +72,14 @@
           "label": "Anuncios",
           "description": "Anuncios del laboratorio que se muestran en este momento a los usuarios del portal de clientes, del más reciente al más antiguo. Si no hay anuncios, no se muestra esta sección."
         }
+      ]
+    },
+    {
+      "title": "Correcciones pendientes",
+      "paragraphs": [
+        "Solo los destinatarios designados ven correcciones de pruebas compartidas de centros a los que aún tienen acceso. Cada fila identifica una corrección liberada que le queda por confirmar. Aparecen primero las más recientes, diez por página. Cuando no queda ninguna, la lista desaparece.",
+        "Compruebe el estudio, el centro, el código del participante, la visita, la revisión y la hora de corrección en la zona horaria del laboratorio. Seleccione el código de prueba para abrir el resultado. El laboratorio registra el acceso. Si no hay correcciones disponibles en una página, consulte otra.",
+        "Los avisos por correo electrónico están desactivados de forma predeterminada. Si el laboratorio los activa, incluyen un enlace de acceso sin datos del estudio. Consulte el portal aunque no reciba ningún correo."
       ]
     },
     {

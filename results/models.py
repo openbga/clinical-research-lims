@@ -375,3 +375,15 @@ class InstrumentLine(models.Model):
                 name="instrument_line_disposition",
             ),
         ]
+
+
+class CorrectionAcknowledgement(models.Model):
+    """The release the recipient saw, even when it reports an earlier observation."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    release = models.ForeignKey(Result, on_delete=models.PROTECT)
+    seen_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [models.UniqueConstraint(fields=("user", "release"), name="result_seen_once")]
