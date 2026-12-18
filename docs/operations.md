@@ -43,11 +43,12 @@ inventory in a new file with the protected backup records.
 ```sh
 python manage.py file_inventory > source-files.json
 python manage.py trigger_inventory > source-triggers.jsonl
+python manage.py specimen_inventory > source-specimens.json
 python manage.py result_inventory > source-results.json
 python manage.py transfer_inventory --include-events --include-row-links --include-specifications > source-transfers.json
 ```
 
-Run these commands only as an authorized database operator. Check that all four
+Run these commands only as an authorized database operator. Check that each command
 succeeded before taking the dump. Allow time to read every stored file.
 
 - `file_inventory` checks all attachments and laboratory logos, including withdrawn
@@ -55,6 +56,10 @@ succeeded before taking the dump. Allow time to read every stored file.
   each file. The command writes a count and a combined SHA-256 digest of record IDs
   and file checksums for each group. It omits file names and contents.
 - `trigger_inventory` records the database triggers described below.
+- `specimen_inventory` reads all manifests, specimens, custody events and
+  discrepancies across all studies. It writes only a count and a combined
+  SHA-256 digest for each table. Barcodes, locations and query text stay
+  out of the output.
 - `result_inventory` reads every result revision and review decision across all
   studies, including results that never went to a sponsor. It writes only a
   count and a combined SHA-256 digest for each of the two tables.
@@ -184,7 +189,20 @@ supply an isolated restored database.
    revisions, returns, holds and results awaiting review. A match establishes
    agreement with the source. Check the linked specimens and accounts separately.
    Investigate any nonzero exit status before using the restore.
-7. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
+7. Compare specimen history with the inventory from the same backup.
+
+   ```sh
+   python manage.py specimen_inventory --check source-specimens.json
+   ```
+
+   An aliquot could point to a different parent after a restore even when
+   every table has the expected row count. This comparison covers all stored
+   fields in the four tables, including parent and visit IDs, dispatch and
+   receipt details, custody locations and times, site replies and resolutions.
+   A match shows agreement with the source. Check linked visits, protocol
+   requirements and accounts separately. Investigate any nonzero exit status
+   before using the restore.
+8. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
    visit's original version and the custody events on a specimen. Compare a saved
    sponsor file's SHA-256 with its pre-backup digest. Record the result of the drill.
 
