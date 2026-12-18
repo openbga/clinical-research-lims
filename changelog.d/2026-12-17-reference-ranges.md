@@ -10,4 +10,4 @@ Check numeric results against study limits, review releases affected by correcti
 
 ## Technical notes
 
-Run migrations before starting the new application. Earlier revisions keep their original values without a range. Reopen pending entry forms and preview imports again.
+Run migrations and stop all old workers before recording ranges or adding sponsor columns. Use a range-aware version for recovery. Earlier results keep their values without a range. Reopen pending entry forms and preview imports again.

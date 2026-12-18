@@ -78,6 +78,9 @@ def with_indicators(requests):
     applicable_versions = (
         current_ranges(OuterRef("specimen__visit__participant__study_id"))
         .filter(
+            # Replay the schedule known at submission, including corrections.
+            # A subsequently entered ordinary start date cannot cause a warning.
+            Q(recorded_at__lte=OuterRef("entered_at")) | Q(replaces__isnull=False),
             test_code=OuterRef("test_code"),
             unit=OuterRef("unit"),
             effective_on__lte=OuterRef("range_on"),

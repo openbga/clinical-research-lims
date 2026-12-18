@@ -1,17 +1,20 @@
 """Exercise the actual deployment boundaries against PostgreSQL historical models."""
 
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from hashlib import sha256
+from queue import Queue
+from time import monotonic, sleep
 from types import SimpleNamespace
 
 import pytest
-from django.db import DatabaseError, connection, transaction
+from django.db import DatabaseError, connection, connections, transaction
 from django.db.migrations.executor import MigrationExecutor
 from django.utils import timezone
 
 from results.models import RequestDisposition, Result
 from results.models import TestRequest as Request
-from results.tests.factories import make_grouped_visit
+from results.tests.factories import make_grouped_visit, release_result
 from specimens.tests.factories import make_specimen
 
 LEGACY = [("studies", "0007_result_masking"), ("results", "0004_instrument_receipts")]
@@ -297,10 +300,33 @@ def test_reverse_stops_before_changing_guards_or_history(restore_schema, team, u
 
 @pytest.mark.django_db(transaction=True)
 def test_range_snapshot_blocks_reverse(restore_schema, team):
-    from results.tests.factories import release_result
+    started = Queue()
 
-    result = release_result(team.specimen, team.analyst, team.reviewer)
-    with pytest.raises(DatabaseError, match="recorded result ranges"):
-        migrate(SWITCHED)
+    def reverse():
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SET lock_timeout = '15s'")
+                cursor.execute("SELECT pg_backend_pid()")
+                started.put(cursor.fetchone()[0])
+            migrate(SWITCHED)
+        finally:
+            connections.close_all()
+
+    # The first snapshot is still uncommitted as the reverse migration starts.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with transaction.atomic(), connection.cursor() as cursor:
+            result = release_result(team.specimen, team.analyst, team.reviewer)
+            rollback = pool.submit(reverse)
+            pid = started.get(timeout=10)
+            deadline = monotonic() + 10
+            while monotonic() < deadline:
+                cursor.execute("SELECT pg_backend_pid() = ANY(pg_blocking_pids(%s))", [pid])
+                if cursor.fetchone()[0]:
+                    break
+                sleep(0.01)
+            else:
+                pytest.fail("The reverse migration did not wait for the first result")
+        with pytest.raises(DatabaseError, match="recorded result ranges"):
+            rollback.result(timeout=15)
     result.refresh_from_db()
     assert result.range_indicator == "none" and result.range_on

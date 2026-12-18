@@ -76,6 +76,7 @@ class Migration(migrations.Migration):
         migrations.RunSQL(
             migrations.RunSQL.noop,
             """
+            LOCK TABLE results_result IN SHARE ROW EXCLUSIVE MODE;
             DO $$
             BEGIN
                 IF EXISTS (SELECT FROM results_result WHERE range_on IS NOT NULL) THEN

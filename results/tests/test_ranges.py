@@ -50,10 +50,8 @@ def test_exact_limits_and_receipt_fallback(team, client, lower, upper, value, ex
     assert result.range_on == timezone.localdate(team.specimen.received_at)
     client.force_login(team.analyst)
     page = client.get(reverse("result-detail", args=[team.specimen.pk]))
-    assert (
-        b"Receipt date used" in page.content
-        and result.get_range_indicator_display().encode() in page.content
-    )
+    assert b"Receipt date used" in main(page)
+    assert result.get_range_indicator_display().encode() in main(page)
 
 
 def test_collection_date_wins_over_receipt_and_later_start(team):
@@ -75,13 +73,18 @@ def test_collection_date_wins_over_receipt_and_later_start(team):
     assert result.reference_range == original and result.range_indicator == "within"
 
 
+def main(page):
+    # Help also lists the possible indicators, independently of the current record.
+    return page.content.split(b"<main", 1)[1].split(b"</main>", 1)[0]
+
+
 def test_correction_flags_only_changed_releases_and_preserves_history(team, client):
     original = limits(team)
     released = release_result(team.specimen, team.analyst, team.reviewer)
     client.force_login(team.reviewer)
 
     def flagged():
-        return b"Review corrected range" in client.get(reverse("result-list")).content
+        return b"Review corrected range" in main(client.get(reverse("result-list")))
 
     assert not flagged()
     same = limits(team, upper="4", replaces=original, version=1)
@@ -97,18 +100,33 @@ def test_correction_flags_only_changed_releases_and_preserves_history(team, clie
     assert not flagged()
 
 
+def test_later_schedule_cannot_trigger_a_correction_warning(team, client):
+    day = timezone.localdate(team.specimen.received_at)
+    original = limits(team, day=day - timedelta(days=10), upper="10")
+    release_result(team.specimen, team.analyst, team.reviewer, value="8")
+    limits(team, day=original.effective_on, upper="11", replaces=original, version=1)
+    limits(team, day=day, upper="7", version=2)
+    client.force_login(team.reviewer)
+    [row] = client.get(reverse("result-list")).context["page_obj"]
+    assert row.indicator == "within" and not row.range_review
+
+
 def test_date_correction_and_masking(team, client):
     original = limits(team)
     result = release_result(team.specimen, team.analyst, team.reviewer)
     limits(team, day=result.range_on + timedelta(days=1), version=1, replaces=original)
     client.force_login(team.analyst)
     page = client.get(reverse("result-list"))
-    assert b"Within range" in page.content and b"Review corrected range" in page.content
+    assert b"Within range" in main(page) and b"Review corrected range" in main(page)
     masking_decisions(team)()
     for url in (reverse("result-list"), reverse("result-detail", args=[team.specimen.pk])):
         page = client.get(url)
-        assert b"Masked" in page.content and b"Within range" not in page.content
-        assert b"Review corrected range" not in page.content
+        assert b"Masked" in main(page) and b"Within range" not in main(page)
+        assert b"Review corrected range" not in main(page)
+        assert b"1.00" not in main(page) and b"3.40" not in main(page)
+        if "page_obj" in page.context:
+            [row] = page.context["page_obj"]
+            assert row.indicator is None and row.range_review is None
 
 
 def test_manual_form_rejects_concurrent_range_change(team):
