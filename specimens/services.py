@@ -12,16 +12,23 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import F
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from accounts.acting import hold_actor, hold_actors
 from accounts.roles import has_role
 from clients.models import Client, ClientSite
 from core.audit import record_event
+from studies.locking import begin_change
 from studies.models import Study, Visit
 from studies.permissions import lock_study, portal_visits
 
 from .models import (
     ASSIGNMENT_REASONS,
+    DISPATCH_LOCATION,
+    NO_BARCODE_FINDING,
+    QUESTIONS,
+    WINDOW_FINDING,
     CustodyEvent,
     Discrepancy,
     Shipment,
@@ -34,25 +41,17 @@ Status = Specimen.Status
 Kind = Discrepancy.Kind
 Movement = CustodyEvent.Kind
 
-QUESTIONS = {
-    Kind.NOT_SENT: "Why was this expected container omitted from the dispatch?",
-    Kind.MISSING: "This declared container did not arrive. Can you confirm what was sent?",
-    Kind.UNEXPECTED: "This container was absent from the manifest. Can you explain its arrival?",
-    Kind.UNSUITABLE: "The laboratory placed this container on hold. Can you clarify its history?",
-    Kind.WINDOW: (
-        "Collection was outside the visit window. Can you confirm the collection time and "
-        "explain the timing?"
-    ),
-}
-STALE = "This record changed. Reload it and review the latest information before saving."
-DUPLICATE = "Use another barcode. This one is unavailable."
+STALE = gettext_lazy(
+    "This record changed. Reload it and review the latest information before saving."
+)
+DUPLICATE = gettext_lazy("Use another barcode. This one is unavailable.")
 _UNSET = object()
 
 
 def _text(value, field, limit=500):
     value = (value or "").strip()
     if not value or len(value) > limit or "\x00" in value:
-        raise ValidationError({field: f"Enter 1 to {limit} characters."})
+        raise ValidationError({field: _("Enter 1 to %(limit)s characters.") % {"limit": limit}})
     return value
 
 
@@ -64,11 +63,11 @@ def _barcode(value):
 
 def _check_time(instant, field, earliest=None):
     if not isinstance(instant, datetime) or timezone.is_naive(instant):
-        raise ValidationError({field: "Enter the date and time."})
+        raise ValidationError({field: _("Enter the date and time.")})
     if instant > timezone.now():
-        raise ValidationError({field: "The event cannot be in the future."})
+        raise ValidationError({field: _("The event cannot be in the future.")})
     if earliest and instant < earliest:
-        raise ValidationError({field: "The event cannot precede the last recorded movement."})
+        raise ValidationError({field: _("The event cannot precede the last recorded movement.")})
 
 
 def _visit(actor, visit_id, *roles, allow_portal=False):
@@ -99,8 +98,9 @@ def _visit(actor, visit_id, *roles, allow_portal=False):
         ClientSite.objects.select_for_update().get(pk=site.pk)
         if not portal_visits(actor).filter(pk=visit_id).exists():
             raise PermissionDenied
+        begin_change(study_id)
     if visit.status != Visit.Status.SCHEDULED:
-        raise ValidationError("This visit is no longer scheduled. Reload the visit.")
+        raise ValidationError(_("This visit is no longer scheduled. Reload the visit."))
     return visit
 
 
@@ -212,26 +212,26 @@ def dispatch(
     confirm_omissions=False,
     collected_at=None,
 ):
-    """Declare each requirement exactly once. Blank means the site explicitly sent nothing."""
+    """Declare each expected container once. A blank barcode records an explicit omission."""
     actor = hold_actor(actor)
     visit = _visit(actor, visit_id, *RECEIVE_ROLES, allow_portal=True)
     if Shipment.objects.filter(visit=visit).exists():
-        raise ValidationError("This visit already has a manifest. Reload the visit.")
+        raise ValidationError(_("This visit already has a manifest. Reload the visit."))
     requirements = list(visit.requirements())
     if (
         not visit.plan.protocol.published_at
         or not requirements
         or set(barcodes) != {requirement.pk for requirement in requirements}
     ):
-        raise ValidationError("Review the specimen requirements for this visit.")
+        raise ValidationError(_("Review the specimen requirements for this visit."))
     _check_time(dispatched_at, "dispatched_at")
     if collected_at is not None:
         _check_time(collected_at, "collected_at")
         if collected_at > dispatched_at:
-            raise ValidationError({"collected_at": "Collection cannot be later than dispatch."})
+            raise ValidationError({"collected_at": _("Collection cannot be later than dispatch.")})
     codes = {pk: _barcode(value) if value else None for pk, value in barcodes.items()}
     if None in codes.values() and confirm_omissions is not True:
-        raise ValidationError({"confirm_omissions": "Confirm each omission before recording."})
+        raise ValidationError({"confirm_omissions": _("Confirm each omission before recording.")})
     shipment = Shipment.objects.create(
         visit=visit,
         reference=_text(reference, "reference", 80),
@@ -253,17 +253,22 @@ def dispatch(
             status=Status.DECLARED if code else Status.NOT_SENT,
         )
         if code:
-            _movement(actor, specimen, Movement.DISPATCH, dispatched_at, "In transit")
+            _movement(actor, specimen, Movement.DISPATCH, dispatched_at, DISPATCH_LOCATION)
             if shipment.outside_window:
                 _open(
                     actor,
                     specimen,
                     Kind.WINDOW,
-                    f"Collection on {shipment.collection_date} ({shipment.collection_timezone}) "
-                    f"falls outside {visit.window_from} through {visit.window_to}.",
+                    WINDOW_FINDING
+                    % {
+                        "date": shipment.collection_date,
+                        "zone": shipment.collection_timezone,
+                        "start": visit.window_from,
+                        "end": visit.window_to,
+                    },
                 )
         else:
-            _open(actor, specimen, Kind.NOT_SENT, "The dispatch listed no barcode for this item.")
+            _open(actor, specimen, Kind.NOT_SENT, NO_BARCODE_FINDING)
     return shipment
 
 
@@ -272,7 +277,9 @@ def mark_missing(*, actor, specimen_id, expected_revision, reason):
     actor = hold_actor(actor)
     specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
     if specimen.status != Status.DECLARED:
-        raise ValidationError("Only a declared container awaiting receipt can be marked missing.")
+        raise ValidationError(
+            _("Only a declared container awaiting receipt can be marked missing.")
+        )
     _transition(actor, specimen, Status.MISSING, action="specimen.missing")
     return _open(actor, specimen, Kind.MISSING, reason)
 
@@ -285,12 +292,12 @@ def receive(
     actor = hold_actor(actor)
     specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
     if not specimen.can_receive:
-        raise ValidationError("Only a declared or missing container can be received.")
+        raise ValidationError(_("Only a declared or missing container can be received."))
     if _barcode(barcode) != specimen.barcode:
-        raise ValidationError({"barcode": "This barcode does not match the declared container."})
+        raise ValidationError({"barcode": _("This barcode does not match the declared container.")})
     _check_time(received_at, "received_at", specimen.visit.shipment.dispatched_at)
     if decision not in (Status.ACCEPTED, Status.HELD):
-        raise ValidationError({"decision": "Choose whether to accept or hold the container."})
+        raise ValidationError({"decision": _("Choose whether to accept or hold the container.")})
     if specimen.status == Status.MISSING:
         issue = (
             specimen.discrepancies.select_for_update()
@@ -298,10 +305,10 @@ def receive(
             .first()
         )
         if not issue:
-            raise ValidationError("This missing container has already been reconciled.")
+            raise ValidationError(_("This missing container has already been reconciled."))
         _resolve(actor, issue, reason)
     elif decision == Status.ACCEPTED and reason.strip():
-        raise ValidationError({"reason": "Use a reason only for a hold or late receipt."})
+        raise ValidationError({"reason": _("Use a reason only for a hold or late receipt.")})
     if (
         decision == Status.ACCEPTED
         and specimen.discrepancies.filter(kind=Kind.WINDOW, resolved_at__isnull=True).exists()
@@ -321,7 +328,7 @@ def record_unexpected(*, actor, visit_id, barcode, specimen_type, received_at, l
     actor = hold_actor(actor)
     visit = _visit(actor, visit_id, *RECEIVE_ROLES)
     if not hasattr(visit, "shipment"):
-        raise ValidationError("Record the visit manifest before reconciling additional items.")
+        raise ValidationError(_("Record the visit manifest before reconciling additional items."))
     _check_time(received_at, "received_at", visit.shipment.dispatched_at)
     specimen = _create_specimen(
         actor,
@@ -358,7 +365,7 @@ def answer_query(*, actor, discrepancy_id, answer):
     if specimen.parent_id or not issue.question:
         raise PermissionDenied
     if issue.answered_at:
-        raise ValidationError("A site reply has already been recorded.")
+        raise ValidationError(_("A site reply has already been recorded."))
     issue.answer = _text(answer, "answer")
     issue.answered_at = timezone.now()
     issue.answered_by = actor
@@ -381,11 +388,11 @@ def assign_query(*, actor, discrepancy_id, expected_revision, assignee, reason):
             user=assignee, is_active=True
         ).exists()
     ):
-        raise ValidationError({"assignee": "Choose an active member of this study's team."})
+        raise ValidationError({"assignee": _("Choose an active member of this study's team.")})
     if issue.assigned_to_id == assignee.pk:
-        raise ValidationError({"assignee": "This person is already assigned."})
+        raise ValidationError({"assignee": _("This person is already assigned.")})
     if reason not in ASSIGNMENT_REASONS:
-        raise ValidationError({"reason": "Choose an assignment reason."})
+        raise ValidationError({"reason": _("Choose an assignment reason.")})
     previous = issue.assigned_to_id
     issue.assigned_to = assignee
     issue.revision += 1
@@ -413,9 +420,11 @@ def resolve_query(*, actor, discrepancy_id, expected_revision, reason, decision=
     timing = needs_timing_decision(issue, specimen)
     if timing:
         if decision not in (Status.ACCEPTED, Status.REJECTED):
-            raise ValidationError({"decision": "Choose whether to accept or reject this specimen."})
+            raise ValidationError(
+                {"decision": _("Choose whether to accept or reject this specimen.")}
+            )
     elif decision is not None:
-        raise ValidationError("Only a received specimen on timing hold needs a timing decision.")
+        raise ValidationError(_("Only a received specimen on timing hold needs a timing decision."))
     _resolve(actor, issue, reason, decision=decision)
     if timing:
         _transition(actor, specimen, decision, action="specimen.timing_reviewed")
@@ -431,12 +440,12 @@ def record_custody(*, actor, specimen_id, expected_revision, occurred_at, locati
     actor = hold_actor(actor)
     specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
     if not specimen.can_move:
-        raise ValidationError("Only a container held by the laboratory can be transferred.")
+        raise ValidationError(_("Only a container held by the laboratory can be transferred."))
     latest = specimen.custody_events.last()
     _check_time(occurred_at, "occurred_at", latest.occurred_at if latest else specimen.received_at)
     location = _text(location, "location", 120)
     if latest and latest.location == location:
-        raise ValidationError({"location": "Enter a different location."})
+        raise ValidationError({"location": _("Enter a different location.")})
     _touch(specimen)
     return _movement(actor, specimen, Movement.TRANSFER, occurred_at, location)
 
@@ -446,7 +455,7 @@ def record_aliquot(*, actor, specimen_id, expected_revision, barcode, occurred_a
     actor = hold_actor(actor)
     specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
     if specimen.status != Status.ACCEPTED:
-        raise ValidationError("Only an accepted primary container can have an aliquot.")
+        raise ValidationError(_("Only an accepted primary container can have an aliquot."))
     _check_time(occurred_at, "occurred_at", specimen.received_at)
     child = _create_specimen(
         actor,

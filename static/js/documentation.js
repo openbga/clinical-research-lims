@@ -45,7 +45,7 @@
       separator.setAttribute("aria-valuemin", String(limits.min));
       separator.setAttribute("aria-valuemax", String(limits.max));
       separator.setAttribute("aria-valuenow", String(actual));
-      separator.setAttribute("aria-valuetext", actual + " pixels");
+      separator.setAttribute("aria-valuetext", actual + " " + separator.dataset.vrUnit);
       if (persist) { width = actual; save(); }
     }
 

@@ -10,7 +10,7 @@
     {
       "title": "Record a matching arrival",
       "steps": [
-        "Use [[Scan or enter barcode]] and check the exact printed code.",
+        "Check the listed test codes and use [[Scan or enter barcode]] to match the exact printed code.",
         "Check [[Receipt time]] and enter [[Receipt location]].",
         "Choose [[Accept]] in [[Suitability decision]] and select [[Record receipt]]."
       ]
@@ -67,13 +67,15 @@
     {
       "title": "When receipt is available",
       "paragraphs": [
-        "The original manifest and dispatch stay unchanged. Only a declared container awaiting receipt or one with an open missing question can be received. Each receipt records the event time, the time entered and the account responsible. Use the specimen record to review any outstanding question."
+        "The original manifest stays unchanged. The heading shows all tests on the planned container. Record one receipt and suitability decision for the whole container. Only a declared item awaiting receipt or one with an open missing question can be received. The receipt records the event time, recording time and account."
       ]
     },
     {
       "title": "Access and changes",
       "paragraphs": [
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Choose Cancel and, if asked, Discard changes to leave without saving. If another change takes precedence, reopen the record and review it before trying again.",
+        "The study must still be open when you record receipt.",
+        "If a lock stops your save and you still have access, Submitted text shows any nonblank values the form can display. If there are none, you return to the record. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -91,6 +93,10 @@
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
     "specimens/templates/specimens/action.html",
-    "templates/includes/form_page.html"
+    "templates/includes/form_page.html",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

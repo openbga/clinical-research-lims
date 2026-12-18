@@ -14,11 +14,25 @@ nothing inside it.
 from django import template
 from django.db import IntegrityError
 from django.urls import reverse
+from django.utils.translation import pgettext
 
 from core import changelog, preferences
 from core.concurrency import after_reading
 
 register = template.Library()
+
+
+@register.filter
+def release_note_label(value):
+    # The labels are translated only for the web view, so the repository changelog stays English.
+    return pgettext("release note label", value)
+
+
+@register.filter
+def release_note_text(value):
+    # Authored in changelog.d/. Translators enter the source text verbatim in the catalog.
+    # Recently added or revised entries fall back to their English source until translated.
+    return pgettext("release note", value)
 
 
 @register.inclusion_tag("includes/whats_new_button.html", takes_context=True)

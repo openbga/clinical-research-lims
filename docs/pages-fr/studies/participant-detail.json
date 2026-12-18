@@ -1,0 +1,60 @@
+{
+  "title": "Participant",
+  "purpose": "Consultez une inscription codée et les visites planifiées dans les différentes versions du protocole.",
+  "summary": "La date de référence et le centre investigateur sont propres à cette inscription. Chaque visite renvoie à la version qui définit ses contenants attendus.",
+  "tasks": [
+    {
+      "title": "Consulter une visite",
+      "steps": [
+        "Repérez la visite dans [[Visites]], puis vérifiez son statut et la date prévue.",
+        "Sélectionnez son nom pour consulter la période prévue et les contenants attendus."
+      ]
+    },
+    {
+      "title": "Vérifier une modification du protocole",
+      "steps": [
+        "Sélectionnez la version indiquée à côté d’une visite pour consulter son calendrier d’origine.",
+        "Si [[Nouveaux points temporels]] s’affiche, consultez le calendrier en vigueur avant de sélectionner [[Planifier une visite]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les visites antérieures du participant restent rattachées à leur version d’origine après un amendement.",
+    "Si le centre devient inactif, le laboratoire conserve l’accès aux dossiers antérieurs. La planification de nouvelles visites et l’accès du centre au portail sont alors suspendus.",
+    "Les nombres attendus comptent les contenants physiques du plan de chaque visite. Un contenant peut correspondre à plusieurs analyses."
+  ],
+  "sections": [
+    {
+      "title": "Inscription et visites",
+      "items": [
+        {
+          "label": "Inscription",
+          "description": "Vérifiez le titre de l’étude, le jour 1, le centre dans l’annuaire et l’organisme. L’en-tête affiche le code du participant et le code attribué au centre par le promoteur."
+        },
+        {
+          "label": "Visites",
+          "description": "Les visites sont classées par date prévue. Les statuts Planifiée, Manquée et Annulée s’appliquent à la visite, indépendamment du traitement des échantillons. Le libellé de la version ouvre le calendrier utilisé."
+        },
+        {
+          "label": "Planifier une visite",
+          "description": "Le personnel affecté à l’étude et autorisé à planifier, ainsi que les administrateurs, peuvent utiliser cette action si le centre est actif et que la version publiée en vigueur prévoit une nouvelle visite ou un nouveau point temporel."
+        },
+        {
+          "label": "Historique",
+          "description": "L’historique présente jusqu’à 20 événements récents dans l’ordre chronologique. Chaque entrée indique l’action, la personne qui l’a effectuée, la date et l’heure ainsi que le motif, le cas échéant."
+        },
+        {
+          "label": "Contenants attendus",
+          "description": "Compte chaque contenant physique du plan publié d’origine une fois, même si plusieurs analyses le partagent. Ouvrez la visite pour voir les contenants et analyses prévus ou suivre la réception."
+        }
+      ]
+    },
+    {
+      "title": "Qui peut ouvrir cette page",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire, le personnel chargé de la réception des échantillons et du service aux clients, les analystes, les responsables de la vérification et les responsables des données voient les études auxquelles ils sont affectés. Les administrateurs voient toutes les études. Les comptes de facturation et du portail n’ont pas accès à cette page.",
+        "Lorsque la mention Étude verrouillée s’affiche, vous pouvez consulter l’inscription et les visites antérieures. La planification est suspendue."
+      ]
+    }
+  ]
+}

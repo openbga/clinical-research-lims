@@ -1,0 +1,66 @@
+{
+  "title": "Teilnehmende Person hinzufügen",
+  "purpose": "Registrieren Sie eine teilnehmende Person per Code an einem Prüfzentrum und legen Sie ihre Visiten nach dem aktuellen Protokoll an.",
+  "summary": "Prüfen Sie Studie, Version, Teilnehmendencode und Tag 1 vor dem Speichern. Aus diesen Angaben erstellt die Anwendung den vollständigen Visitenplan.",
+  "tasks": [
+    {
+      "title": "Die Registrierungsdaten prüfen",
+      "steps": [
+        "Wählen Sie das richtige [[Studienzentrum]].",
+        "Geben Sie den [[Teilnehmendencode]] des Prüfzentrums und das Bezugsdatum im Feld [[Tag 1]] ein."
+      ]
+    },
+    {
+      "title": "Visiten anlegen und prüfen",
+      "steps": [
+        "Wählen Sie [[Teilnehmende Person hinzufügen]], sobald die Angaben mit den Studienunterlagen übereinstimmen.",
+        "Prüfen Sie die geplanten Termine und die Version auf der Seite der teilnehmenden Person."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Geben Sie niemals Namen, Patientenaktennummern oder den Schlüssel zur Identität der teilnehmenden Person ein.",
+    "Der Code muss innerhalb der Studie eindeutig sein, auch über mehrere Prüfzentren hinweg.",
+    "Alle Visiten werden gemeinsam mit der Registrierung angelegt. Liegt ein Datum außerhalb des zulässigen Bereichs, wird die Registrierung nicht gespeichert."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtangaben",
+      "items": [
+        {
+          "label": "Studienzentrum",
+          "description": "Wählen Sie ein verknüpftes Prüfzentrum. Die Verknüpfung mit der Studie, der Verzeichniseintrag und die Organisation müssen aktiv sein. Portalkonten mit gültigem Zugang zu diesem Prüfzentrum können dessen Visiten sehen."
+        },
+        {
+          "label": "Teilnehmendencode",
+          "description": "Der zugewiesene Code der teilnehmenden Person. Code, Prüfzentrum und Bezugsdatum bleiben unverändert."
+        },
+        {
+          "label": "Codeformat",
+          "description": "Beginnen Sie mit einem Buchstaben oder einer Ziffer. Erlaubt sind bis zu 40 Zeichen aus Buchstaben, Ziffern, Punkten, Bindestrichen, Schrägstrichen und Unterstrichen. Groß- und Kleinschreibung allein macht den Code nicht eindeutig."
+        },
+        {
+          "label": "Tag 1",
+          "description": "Bezugsdatum für diese teilnehmende Person. Tag −1 fällt auf den Kalendertag vor Tag 1, Tag 2 auf den Kalendertag danach. Geplante Termine können vor oder nach dem Bezugsdatum liegen."
+        },
+        {
+          "label": "Teilnehmende Person hinzufügen",
+          "description": "Plant alle Visiten und Zeitpunkte aus der aktuell veröffentlichten Version. Jede Visite behält diese Version und die zugehörigen erwarteten Behälter."
+        },
+        {
+          "label": "Bei einer neuen Veröffentlichung",
+          "description": "Laden Sie die Seite neu und prüfen Sie den neuen Visitenplan vor der Registrierung. Ein Formular aus einer früheren Version kann keine Registrierung anlegen."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung, Laboraufsicht und Personal für Probenannahme und Kundenbetreuung können die Registrierung vornehmen. Die Administration kann studienübergreifend arbeiten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Sie können Teilnehmende nur bei offener Studie registrieren.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

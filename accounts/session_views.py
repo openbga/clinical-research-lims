@@ -25,6 +25,8 @@ from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.debug import sensitive_post_parameters
@@ -98,10 +100,6 @@ def _current_id(request):
     return state.id if state is not None else None
 
 
-def _count(number, singular, plural=None):
-    return f"{number} {singular if number == 1 else plural or singular + 's'}"
-
-
 @login_required
 @require_GET
 def sessions_page(request):
@@ -113,7 +111,7 @@ def sessions_page(request):
         request,
         "accounts/sessions.html",
         {
-            "page_title": "Where you are signed in",
+            "page_title": _("Where you are signed in"),
             "this_session": this,
             # A shared demonstration account's other sessions are other visitors': only counted.
             "other_sessions": [] if locked else others,
@@ -136,15 +134,19 @@ def sign_in_history_page(request):
         request,
         "accounts/sign_in_history.html",
         {
-            "page_title": "Sign-in history",
+            "page_title": _("Sign-in history"),
             "entries": entries,
             "attention_count": sum(1 for entry in entries if entry.attention),
             # As the account stood when its entries were read (signin_history.recent).
             "locked": reading.locked,
             "recent_days": signin_history.RECENT_DAYS,
             "recent_limit": signin_history.RECENT_LIMIT,
-            "empty_body": f"Nothing was recorded for your account in the last "
-            f"{signin_history.RECENT_DAYS} days.",
+            "empty_body": ngettext(
+                "Nothing was recorded for your account in the last %(days)s day.",
+                "Nothing was recorded for your account in the last %(days)s days.",
+                signin_history.RECENT_DAYS,
+            )
+            % {"days": signin_history.RECENT_DAYS},
         },
     )
 
@@ -169,8 +171,10 @@ def sign_out_session(request, session_id):
     if ended:
         messages.success(
             request,
-            "That session was signed out. Its browser goes to the sign-in page at its next "
-            "request.",
+            _(
+                "That session was signed out. Its browser goes to the sign-in page at its next "
+                "request."
+            ),
         )
     else:
         messages.info(request, session_list.NOT_OPEN)
@@ -193,13 +197,21 @@ def sign_out_other_sessions(request):
     except PermissionDenied as error:
         return _refused(request, error)
     if not ended.ids:
-        messages.info(request, "No other session was open, so none was signed out.")
+        messages.info(request, _("No other session was open, so none was signed out."))
         return redirect(PAGE)
     newer = ended.later or 0
-    text = f"Signed out of {_count(len(ended.ids), 'other session')}."
+    count = len(ended.ids)
+    text = ngettext(
+        "Signed out of %(count)s other session.",
+        "Signed out of %(count)s other sessions.",
+        count,
+    ) % {"count": count}
     if newer:
-        text += (
-            f" {_count(newer, 'of them was', 'of them were')} signed in after you opened this page."
-        )
+        later = ngettext(
+            "%(count)s of them was signed in after you opened this page.",
+            "%(count)s of them were signed in after you opened this page.",
+            newer,
+        ) % {"count": newer}
+        text = f"{text} {later}"
     messages.success(request, text)
     return redirect(PAGE)

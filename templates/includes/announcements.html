@@ -6,8 +6,8 @@ the message as plain text with its line breaks kept and its **bold** words in bo
 announcement_text filter). Nothing renders when there are none. placement="aside" (sign-in page)
 makes the section a keyboard-focusable box that may scroll inside.
 {% endcomment %}
-{% load announcements ui %}{% if announcements %}
-<section class="vr-announcements{% if placement == "aside" %} vr-announcements-aside{% endif %}" aria-label="Announcements"{% if placement == "aside" %} tabindex="0"{% endif %}>
+{% load i18n announcements ui %}{% if announcements %}
+<section class="vr-announcements{% if placement == "aside" %} vr-announcements-aside{% endif %}" aria-label="{% translate "Announcements" %}"{% if placement == "aside" %} tabindex="0"{% endif %}>
   {% for item in announcements %}
   {% notice tone=item.tone label=item.get_tone_display heading=item.title %}{{ item.body|announcement_text }}{% endnotice %}
   {% endfor %}

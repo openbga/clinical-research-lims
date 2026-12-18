@@ -1,0 +1,171 @@
+{
+  "title": "Configuración de seguridad",
+  "purpose": "Consulte cómo se protegen el inicio de sesión, las sesiones, los registros y la información de pacientes en este despliegue y quién configura cada protección. El rol Administrador establece aquí los límites de sesión, la regla del segundo factor de inicio de sesión, la confirmación antes de mostrar información de pacientes y los contactos de seguridad y privacidad.",
+  "summary": "Consulte cómo se protegen el inicio de sesión, las sesiones, los registros y la información de pacientes, y dónde se cambia cada ajuste. Solo el rol Administrador puede abrir esta página y modificar sus ajustes.",
+  "tasks": [
+    {
+      "title": "Cambiar la duración de las sesiones",
+      "steps": [
+        "En el panel [[Límites de sesión]], seleccione [[Personal]] o [[Portal de clientes]].",
+        "Indique los minutos de inactividad y la duración máxima de la sesión en horas, escriba el motivo y guarde."
+      ]
+    },
+    {
+      "title": "Exigir un segundo factor de inicio de sesión",
+      "steps": [
+        "En el panel [[Segundo factor de inicio de sesión]], seleccione [[Editar]].",
+        "Marque las cuentas que deben tener un segundo factor, indique el motivo y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Pedir confirmación antes de mostrar información de pacientes",
+      "steps": [
+        "En el panel [[Mostrar información de pacientes]], seleccione [[Editar]].",
+        "Marque [[Confirmar la identidad antes de mostrar información por primera vez en una sesión]], escriba el motivo y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Designar a los contactos de seguridad o privacidad",
+      "steps": [
+        "En el panel de contactos, seleccione [[Contacto de seguridad]] o [[Contacto de privacidad]], introduzca los datos y el motivo, y guarde."
+      ]
+    },
+    {
+      "title": "Consultar dónde se cambia un ajuste",
+      "steps": [
+        "Busque el ajuste en los paneles Inicio de sesión, Sesiones, Registros e historial o Conexión.",
+        "Consulte la columna [[Se define en]]. Indica la página, la configuración o el ajuste del despliegue que determina su valor."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Al abrir la página, se leen los valores de la aplicación en ejecución. Aquí se muestra lo que está en vigor. La página no evalúa el despliegue ni indica si cumple alguna regla.",
+    "Aquí se cambian los límites de sesión, la regla del segundo factor, la confirmación antes de mostrar información y los dos contactos. Para los demás valores, consulte Se define en.",
+    "Al guardar un límite o una regla, confirme su identidad si no lo ha hecho recientemente en este navegador. Todos los cambios requieren un motivo.",
+    "La nueva regla del segundo factor se aplica en el siguiente inicio de sesión de cada cuenta. Las sesiones a las que no se aplicaba la regla pueden continuar.",
+    "Información de pacientes explica los controles para datos identificativos. En investigación se usan códigos de participante. El acceso depende de las asignaciones de estudio y centro."
+  ],
+  "sections": [
+    {
+      "title": "Contactos de seguridad y privacidad",
+      "paragraphs": [
+        "Las personas u oficinas que el laboratorio designa como contactos de seguridad y privacidad. La aplicación no usa estos datos para verificar nada ni conceder permisos a ninguna cuenta. Al guardar un contacto abierto desde esta página, se vuelve aquí."
+      ],
+      "items": [
+        {
+          "label": "Contacto, Nombre u oficina, Cargo o función, Correo electrónico, Teléfono",
+          "description": "Se muestran tal como se registraron. Si nunca se indicó un contacto, aparece Sin registrar. Si el laboratorio está configurado, el nombre del contacto abre su formulario para el rol Administrador."
+        }
+      ]
+    },
+    {
+      "title": "Límites de sesión",
+      "items": [
+        {
+          "label": "Cuentas",
+          "description": "Personal o Portal de clientes. El nombre abre el formulario de límites para el rol Administrador."
+        },
+        {
+          "label": "Cerrar sesión tras un periodo de inactividad de",
+          "description": "Entre 5 y 60 minutos. Hasta que se guarden los límites, el valor inicial es de 30 minutos."
+        },
+        {
+          "label": "Duración máxima de la sesión",
+          "description": "Entre 1 y 24 horas desde el inicio de sesión, independientemente de la actividad. Hasta que se guarden los límites, el valor inicial es de 12 horas."
+        },
+        {
+          "label": "Nota al pie",
+          "description": "Las páginas avisan 2 minutos antes del cierre por inactividad y ofrecen Mantener la sesión abierta, y avisan 5 minutos antes de que se alcance la duración máxima de la sesión. La consola de administración carece de estos avisos."
+        }
+      ]
+    },
+    {
+      "title": "Segundo factor de inicio de sesión",
+      "items": [
+        {
+          "label": "Cuentas / Segundo factor",
+          "description": "Una fila para cada parte de la regla. Todas las cuentas del personal, Personal con estos roles (se indican los roles elegidos), Personal que puede ver información de pacientes, Cuentas con acceso a la consola de administración y Cuentas del portal de clientes. Cada fila muestra si el segundo factor es Obligatorio o No obligatorio. Es opcional para todas las cuentas hasta que se guarda una regla."
+        },
+        {
+          "label": "Editar",
+          "description": "Solo para el rol Administrador. Abre el formulario de la regla del segundo factor de inicio de sesión."
+        },
+        {
+          "label": "Nota al pie",
+          "description": "Si la regla se aplica a cuentas activas, indica cuántas deben tener un segundo factor y cuántas de ellas aún carecen de uno. Una cuenta que debe tenerlo y aún carece de él lo configura al iniciar sesión de nuevo, antes de poder acceder a cualquier otro apartado."
+        }
+      ]
+    },
+    {
+      "title": "Mostrar información de pacientes",
+      "paragraphs": [
+        "El ajuste indica si el personal debe confirmar su identidad antes de mostrar información de pacientes por primera vez en cada sesión, tal como está configurado al abrir la página. No se pide la confirmación hasta guardar el ajuste por primera vez. Editar abre el formulario. Después de guardar o cancelar, volverá a esta página. Para guardar debe confirmar su identidad, igual que con los límites de sesión.",
+        "Cuando se exige la confirmación, la primera solicitud de mostrar datos de un paciente tras iniciar sesión abre Confirme su identidad antes de mostrar datos. Se pide la contraseña y, si la cuenta tiene una aplicación de autenticación, un código de esa aplicación o de recuperación. Si la cuenta carece de contraseña, basta con el código. Las consultas posteriores de ese inicio de sesión no requieren confirmación. Un nuevo inicio de sesión vuelve a pedirla. Una confirmación para otro cambio en la misma sesión en los últimos 5 minutos cuenta. El inicio de sesión por sí solo no cuenta. Esta confirmación nunca se pide a las cuentas del portal de clientes. Cada consulta se registra con o sin confirmación.",
+        "El espacio de investigación usa códigos de participante. El ajuste para mostrar información de pacientes no concede acceso a los estudios."
+      ],
+      "items": [
+        {
+          "label": "Confirmar la identidad antes de mostrar información por primera vez en una sesión",
+          "description": "Se pide una vez por sesión o No se pide. Mientras no se guarde el ajuste por primera vez, aparece No se pide."
+        },
+        {
+          "label": "Editar",
+          "description": "Solo para el rol Administrador. Abre el formulario del ajuste."
+        }
+      ]
+    },
+    {
+      "title": "Configuración en vigor",
+      "paragraphs": [
+        "Cinco paneles muestran los ajustes que se leen del despliegue en ejecución. Inicio de sesión, Sesiones, Registros e historial, Información de pacientes y Conexión. Cada uno tiene una tabla con las columnas Configuración, En vigor, Se define en y Detalles. Se define en indica dónde se cambia el valor. Los valores posibles son Esta versión, Configuración de la aplicación, Configuración del despliegue (con el nombre del ajuste), Cada persona, Cuentas y roles, Aún no disponible o uno de los paneles de esta página, indicados como «Límites de sesión, arriba», «Segundo factor de inicio de sesión, arriba» o «Mostrar información de pacientes, arriba». Si un despliegue cambió un ajuste respecto de la configuración de esta versión, aparece Modificado en la configuración de la aplicación y se indica qué comprobar."
+      ],
+      "items": [
+        {
+          "label": "Inicio de sesión",
+          "description": "Cuentas nuevas, Contraseñas, Segundo factor de inicio de sesión, Cambiar el segundo factor, Cambiar el acceso y la configuración de seguridad, Intentos fallidos de inicio de sesión, Inicio de sesión con un código por correo, Registro de conexiones e Historial de inicios de sesión."
+        },
+        {
+          "label": "Sesiones",
+          "description": "Cierre de sesión por inactividad, Duración máxima de la sesión, Cerrar el navegador, Desactivar una cuenta, Contraseña nueva, Sesiones abiertas, Terminar las sesiones de una persona, Contraseña marcada como comprometida, Páginas guardadas por el navegador, Texto introducido al cerrar sesión y Cookie de sesión."
+        },
+        {
+          "label": "Registros e historial",
+          "description": "Historial de cambios, Registros de acceso y Se excluye de."
+        },
+        {
+          "label": "Información de pacientes",
+          "description": "Puede ver información de pacientes (cuántas cuentas activas del personal con un rol tienen ese permiso), Campos con información de pacientes (Ninguno en esta versión), Confirmación antes de mostrar información (Se pide una vez por sesión o No se pide), Se excluye de (Correo electrónico, registros, detalles de auditoría y texto conservado) y Copias del navegador (No se guardan)."
+        },
+        {
+          "label": "Conexión",
+          "description": "HTTPS y Política de seguridad de contenido."
+        },
+        {
+          "label": "Acerca de esta página",
+          "description": "Indica que cada valor se lee de la aplicación en ejecución al abrir la página, explica Se define en e indica que la página no evalúa el despliegue ni determina si cumple alguna regla o norma."
+        }
+      ]
+    },
+    {
+      "title": "Datos sobre la información de pacientes",
+      "paragraphs": [
+        "Puede ver información de pacientes es un permiso explícito que se concede aparte de cualquier rol, incluido el de Administrador. Un superusuario lo concede a una persona o a un grupo de rol en la consola de administración. Para una concesión directa, puede indicar el último día de vigencia. Se cuentan las cuentas activas del personal con un rol que tienen ese permiso en ese momento. La regla del segundo factor puede exigirlo a todas las cuentas que tengan el permiso.",
+        "Registros de acceso indica que cada consulta de datos sensibles genera un registro con la cuenta, la hora y el identificador de la solicitud, sin incluir lo que se mostró. Si el registro no puede escribirse, la página no se envía. Se excluye de indica que los avisos solo incluyen el número del registro. Los registros de solicitudes y de inicios de sesión excluyen los valores de formularios y el contenido de los registros. El historial indica que se cambió un campo de paciente sin guardar su valor. El texto conservado al cerrar sesión nunca incluye esos campos. Copias del navegador indica que todas las respuestas de una sesión iniciada se marcan para que no se almacenen, de forma que el navegador no conserve una copia tras cerrar sesión.",
+        "La referencia de salvaguardas del repositorio describe los límites y las responsabilidades operativas. El laboratorio que despliega la aplicación evalúa su propio uso."
+      ]
+    },
+    {
+      "title": "Historial y navegación",
+      "items": [
+        {
+          "label": "En esta página",
+          "description": "Enlaces que llevan a cada panel."
+        },
+        {
+          "label": "Historial",
+          "description": "Los 20 cambios más recientes de los contactos de seguridad y privacidad, los límites de sesión, la regla del segundo factor y la confirmación antes de mostrar información de pacientes, del más reciente al más antiguo. Cada entrada indica qué cambió, el valor anterior, la persona, la hora y el motivo. Los cambios de la dirección del laboratorio se consultan en el perfil del laboratorio. Si el historial está vacío, aparece No hay cambios registrados."
+        }
+      ]
+    }
+  ]
+}

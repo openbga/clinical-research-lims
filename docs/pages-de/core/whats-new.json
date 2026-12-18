@@ -1,0 +1,82 @@
+{
+  "title": "Neuigkeiten",
+  "purpose": "Sehen Sie, was sich in OpenBGA Clinical Research LIMS geändert hat.",
+  "summary": "Lesen Sie bis zu drei wichtige Änderungen pro Monat. In der vollständigen Liste finden Sie weitere Änderungen, Links und technische Hinweise.",
+  "tasks": [
+    {
+      "title": "Aktuelle Änderungen lesen",
+      "steps": [
+        "Öffnen Sie [[Neuigkeiten]] in der oberen Leiste des Arbeitsbereichs. Unter [[Wichtigste Änderungen]] erkennen Sie ungelesene Einträge am Hinweis [[Neu]].",
+        "Wählen Sie unter den wichtigsten Änderungen die Anzahl der Änderungen, um die vollständige Monatsliste zu öffnen. Bei nur einem Eintrag wählen Sie [[Details der Änderung]]."
+      ]
+    },
+    {
+      "title": "Details zu einer Änderung nachlesen",
+      "steps": [
+        "Suchen Sie den Eintrag in der vollständigen Liste. Folgen Sie bei Bedarf dem Link „Zu …“, um die betroffene Seite zu öffnen.",
+        "Klappen Sie [[Technische Hinweise]] auf, wenn Sie Angaben zur Installation oder Aktualisierung benötigen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Wenn Sie [[Neuigkeiten]] öffnen, verschwindet der Zähler beim nächsten Seitenaufruf in allen Tabs und an allen Arbeitsplätzen. Das gilt auch für eingeklappte Einträge, bis zu 400 Änderungen.",
+    "Frühere Monate klappen automatisch auf, wenn sie ungelesene Einträge enthalten. Wählen Sie eine Monatsüberschrift, um den Monat zu öffnen.",
+    "Ein Link „Zu …“ erscheint nur, wenn die Zielseite in Ihrem Mitarbeitendenmenü verfügbar ist."
+  ],
+  "sections": [
+    {
+      "title": "Änderungen nach Monat",
+      "items": [
+        {
+          "label": "Monat",
+          "description": "Der jüngste Monat ist aufgeklappt. Frühere Monate bleiben eingeklappt, solange sie keine ungelesenen Änderungen enthalten."
+        },
+        {
+          "label": "Wichtigste Änderungen",
+          "description": "Bis zu drei Überschriften mit kurzen Zusammenfassungen. Ungelesene Änderungen haben Vorrang, danach folgen ausgewählte wichtige Änderungen. Innerhalb jeder Gruppe haben größere Auswirkungen und neuere Einträge Vorrang."
+        },
+        {
+          "label": "Alle Änderungen / Details der Änderung",
+          "description": "Klappt die vollständige Monatsliste einschließlich der wichtigsten Änderungen auf. Bei mehreren Einträgen steht die Gesamtzahl der Änderungen in der Beschriftung. Wenn weitere ungelesene Einträge über die wichtigsten Änderungen hinaus vorhanden sind, erscheint auch die Zahl der ungelesenen Einträge."
+        },
+        {
+          "label": "Hohe Auswirkungen / Mittlere Auswirkungen / Geringe Auswirkungen",
+          "description": "Die vollständige Liste gruppiert die Änderungen nach Auswirkungen. Innerhalb jeder Gruppe steht die neueste zuerst. Hohe Auswirkungen umfassen grundlegende Arbeitsabläufe, erforderliche Maßnahmen, entfernte Funktionen und Sicherheitskorrekturen. Mittlere Auswirkungen umfassen spürbare Verbesserungen, geringe Auswirkungen kleinere Korrekturen und Feinschliff."
+        },
+        {
+          "label": "Änderungsart, Datum und Bereich",
+          "description": "Jeder Eintrag zeigt Datum und Art der Änderung („Hinzugefügt“, „Geändert“, „Korrigiert“, „Entfernt“, „Veraltet“ oder „Sicherheit“). Der Bereich nennt den betroffenen Teil der Anwendung. Eine Änderungsnummer verweist auf den zugehörigen Pull Request, wenn er erfasst ist."
+        },
+        {
+          "label": "Zu „…“",
+          "description": "Öffnet die betroffene Seite, falls der Eintrag auf ein Ziel in Ihrem Menü verweist."
+        },
+        {
+          "label": "Technische Hinweise",
+          "description": "Klappt Einstellungen, Befehle oder Schritte zur Aktualisierung auf, wenn der Eintrag solche Angaben enthält."
+        },
+        {
+          "label": "Noch keine Änderungen erfasst",
+          "description": "Erscheint, wenn diese Version keine Einträge enthält."
+        }
+      ]
+    },
+    {
+      "title": "Ungelesene Änderungen und Zugriff",
+      "items": [
+        {
+          "label": "Neuigkeiten",
+          "description": "Für jedes angemeldete Mitarbeitendenkonto verfügbar, auch ohne Laborrolle. Die obere Leiste zählt die ungelesenen Änderungen für Ihr Konto. Bei einem neuen Konto gelten alle vorhandenen Einträge als gelesen. Die Anwendung merkt sich bis zu 400 gelesene Änderungen aus den letzten 60 Tagen. Beim Aktualisieren können auch Einträge anderer Anwendungsversionen Plätze belegen. Wenn Sie versionsübergreifend mehr als 400 Änderungen gesehen haben, kann eine Änderung nach dem Seitenbesuch als ungelesen angezeigt bleiben."
+        },
+        {
+          "label": "Neu",
+          "description": "Kennzeichnet Änderungen, die beim Öffnen der Seite ungelesen waren. Die Zahl oberhalb der Monate umfasst alle ungelesenen Einträge. Ein nachträglich hinzugefügter Eintrag mit einem Datum innerhalb der letzten 60 Tage kann ebenfalls als neu zählen."
+        },
+        {
+          "label": "Versionsverlauf",
+          "description": "Jede Änderung steht in einer eigenen Datei im Verzeichnis changelog.d. Aus denselben Einträgen erstellt der Befehl changelog die Datei CHANGELOG.md neu."
+        }
+      ]
+    }
+  ]
+}

@@ -71,8 +71,8 @@ html[data-theme="dark"] {
 }
 
 /* Field errors keep admin's error list styling (root form templates add vr-field-errors). */
-.errorlist.vr-field-errors li::before {
-  content: none;
+.errorlist.vr-field-errors .vr-error-label {
+  display: none;
 }
 
 /* Application footer with the AGPL-3.0 section 13 source link (templates/includes/source_footer.html). */

@@ -1,0 +1,97 @@
+{
+  "title": "Iniciar sesión",
+  "purpose": "Inicie sesión con la cuenta que le proporcionó su laboratorio.",
+  "summary": "Inicie sesión con la cuenta que le proporcionó su laboratorio. El personal y los clientes usan la misma página.",
+  "tasks": [
+    {
+      "title": "Iniciar sesión con su contraseña",
+      "steps": [
+        "Escriba su usuario o correo electrónico en el campo [[Iniciar sesión]] y su [[Contraseña]].",
+        "Marque [[Recordarme]] para mantener la sesión abierta al cerrar el navegador.",
+        "Seleccione [[Iniciar sesión]]. Se le pedirá un código si tiene una aplicación de autenticación. Si el laboratorio la exige y aún no la ha configurado, podrá hacerlo a continuación."
+      ]
+    },
+    {
+      "title": "Iniciar sesión con un código enviado por correo electrónico",
+      "steps": [
+        "Seleccione [[Recibir un código por correo electrónico]] e introduzca el correo asociado a su cuenta.",
+        "Introduzca el código recibido por correo en el mismo navegador antes de que pasen cinco minutos."
+      ]
+    },
+    {
+      "title": "Recuperar una contraseña olvidada",
+      "steps": [
+        "Seleccione [[¿Ha olvidado su contraseña?]] y siga las instrucciones de recuperación."
+      ]
+    },
+    {
+      "title": "Explorar la demostración pública",
+      "steps": [
+        "Elija una cuenta en [[Cuenta de demostración]] para rellenar el formulario o use los datos de acceso del aviso. Para obtener una visión general, empiece por la opción Supervisor del laboratorio.",
+        "Seleccione [[Iniciar sesión]]. Cualquiera puede consultar estos registros. Use solo datos sintéticos."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El laboratorio proporciona las cuentas. El registro público está cerrado.",
+    "Los avisos junto al formulario proceden del laboratorio y son los mismos para cualquiera que abra esta página.",
+    "Hay un límite de intentos fallidos. Iniciar sesión no añade roles ni da acceso a registros de otra organización cliente.",
+    "La consola de administración usa esta misma página de inicio de sesión y el mismo segundo factor.",
+    "Si su sesión se cierra automáticamente, la página indica el motivo. Al volver a iniciar sesión, regresa a la página en la que estaba."
+  ],
+  "sections": [
+    {
+      "title": "Anuncios",
+      "paragraphs": [
+        "Los avisos del laboratorio pueden aparecer junto al formulario de inicio de sesión en pantallas anchas o debajo en pantallas más estrechas. Aparecen del más reciente al más antiguo. Cada aviso lleva la etiqueta Aviso o Importante, un título y un mensaje de texto sin formato. Cualquier persona que abra esta página los ve antes de iniciar sesión, con independencia de su cuenta. Los administradores del laboratorio los publican y retiran. Si no hay avisos vigentes, el recuadro no aparece. El personal y los clientes pueden ver más anuncios al iniciar sesión, en el panel de control o en el inicio del portal de clientes.",
+        "Cuando el recuadro está junto al formulario, ambos tienen la misma altura. Para leer avisos largos, desplácese dentro del recuadro con el ratón o el panel táctil. Con el teclado, pulse Tab después del botón Iniciar sesión para llegar al recuadro y use las teclas de flecha. Cuando el recuadro aparece debajo del formulario, muestra todo el texto.",
+        "La demostración pública puede publicar en un anuncio la lista de cuentas compartidas y su contraseña. Una vez iniciada la sesión, esas cuentas no pueden cambiar su contraseña, direcciones de correo electrónico ni ajustes de autenticación de doble factor."
+      ]
+    },
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Cuenta de demostración",
+          "description": "Solo aparece en la demostración pública si hay un anuncio de cuentas compartidas. Elija un rol para rellenar el nombre de usuario y la contraseña públicos y seleccione Iniciar sesión. La demostración no envía correo electrónico. Use solo datos sintéticos."
+        },
+        {
+          "label": "Iniciar sesión",
+          "description": "Campo obligatorio que admite su nombre de usuario o dirección de correo electrónico, como indica el texto Usuario o correo electrónico. Si se rechaza el inicio de sesión, el campo conserva lo escrito para que pueda corregirlo. No introduzca una contraseña aquí. El personal y los clientes usan esta misma página. La asignación de su cuenta determina la página de destino y los registros a los que puede acceder."
+        },
+        {
+          "label": "Contraseña",
+          "description": "Contraseña obligatoria de la cuenta. Para abrir el formulario de recuperación por correo, seleccione ¿Ha olvidado su contraseña?, debajo de este campo, junto a Recordarme. Si el envío de correo está desactivado, las instrucciones le indican que se ponga en contacto con el administrador del laboratorio."
+        },
+        {
+          "label": "Recordarme",
+          "description": "Opcional y desmarcada al principio. Al marcarla, la cookie de sesión se conserva al cerrar el navegador hasta 24 horas desde la última vez que se guardó la sesión. Si queda desmarcada, la cookie vence al terminar la sesión del navegador. En ambos casos, el laboratorio cierra su sesión tras un periodo de inactividad o al alcanzar la duración máxima desde que inició sesión."
+        },
+        {
+          "label": "Iniciar sesión",
+          "description": "Comprueba los datos de acceso y que la cuenta esté activa. Luego pide el segundo factor si ya está configurado. Si solicitó una página de destino válida, se abre esa página. De lo contrario, va al panel de control, que dirige a los clientes a su portal."
+        },
+        {
+          "label": "Recibir un código por correo electrónico",
+          "description": "Abre la página de solicitud de código como alternativa a la contraseña. Introduzca el correo asociado a su cuenta del laboratorio y escriba el código recibido en el navegador que lo solicitó antes de que pasen cinco minutos. La opción se muestra si el envío de correo está configurado y no usa el servicio simulado que descarta mensajes. Que aparezca no garantiza la entrega. Si configuró un segundo factor, también se le pedirá."
+        }
+      ]
+    },
+    {
+      "title": "Opciones y reglas de inicio de sesión",
+      "paragraphs": [
+        "El registro público está cerrado. El laboratorio proporciona las cuentas desde la consola de administración. Puede iniciar sesión con su nombre de usuario o correo electrónico y su contraseña sin un código enviado por correo. No se ofrecen llaves de acceso. Puede iniciar sesión con contraseña aunque su correo no esté verificado. Esto no demuestra que la dirección le pertenezca ni cumple los requisitos para configurar la autenticación de doble factor. Iniciar sesión correctamente con un código enviado por correo verifica el correo de la cuenta. Hay un límite de intentos fallidos. Un inicio de sesión correcto no añade roles en el laboratorio ni concede acceso a registros de otra organización cliente. Esta pantalla no envía invitaciones.",
+        "La consola de administración usa la misma página de inicio de sesión. Si abre la consola con la sesión cerrada, llega aquí, con el mismo límite de intentos fallidos y el mismo segundo factor configurado. Después vuelve a la página de administración solicitada. Si ya inició sesión con una cuenta sin el estado de personal, se deniega el acceso a la consola.",
+        "Un administrador puede exigir un segundo factor de inicio de sesión a determinadas cuentas desde los ajustes de seguridad. Si su cuenta debe tenerlo y aún no cuenta con una aplicación de autenticación, al iniciar sesión con contraseña o código de correo se abre Configurar un segundo factor de inicio de sesión. Hasta que añada la aplicación, solo tendrá acceso a las páginas de configuración. Después, Continuar abre la página a la que se dirigía al iniciar sesión.",
+        "Un superusuario puede marcar la contraseña de una cuenta como comprometida en la consola de administración. Si intenta iniciar sesión solo con esa contraseña, la sesión se cierra de inmediato y esta página indica qué hacer. Si introduce además un código de la aplicación de autenticación, o inicia sesión con un código enviado por correo, solo puede abrir Elegir una nueva contraseña hasta que guarde una nueva. Si el laboratorio exige un segundo factor y aún no tiene ninguno, primero se abre Configurar un segundo factor de inicio de sesión. Establecer otra contraseña con ¿Ha olvidado su contraseña? también quita la marca."
+      ]
+    },
+    {
+      "title": "Actividad de inicio de sesión",
+      "paragraphs": [
+        "Los registros de la aplicación incluyen los inicios de sesión completados, las contraseñas rechazadas (incluidos los intentos bloqueados por el límite), los códigos rechazados y los cierres de sesión explícitos. Un inicio solo se registra como completado una vez aceptado el segundo factor configurado, si lo hay. Cuando el laboratorio exige un segundo factor y la cuenta aún no tiene ninguno, se registra el inicio de sesión con contraseña o código. La sesión solo puede abrir las páginas de configuración hasta que se añada una aplicación de autenticación, y ese paso no se registra aquí. Si se introduce únicamente una contraseña marcada como comprometida, se registra el cierre de sesión por ese motivo, sin un inicio de sesión completado. Si se puede identificar una cuenta, el registro incluye su nombre de usuario guardado. Si el texto introducido es desconocido o ambiguo, se registra como desconocido. Nunca se incluyen contraseñas ni códigos. Los registros operativos siguen la política de conservación del laboratorio y se conservan incluso al reiniciar la base de datos. Son independientes del historial de auditoría de registros del laboratorio.",
+        "Los inicios y cierres de sesión de cada cuenta y los intentos fallidos o rechazados también se guardan en la base de datos. Cada persona puede consultar su propio Historial de inicios de sesión en el menú de la cuenta. Si introduce la contraseña correcta de una cuenta desactivada, se registra Inicio de sesión rechazado para esa cuenta, con independencia de las demás coincidencias del campo Iniciar sesión. También se registra si solo introduce una contraseña marcada como comprometida. Una contraseña incorrecta o un intento bloqueado por el límite antes de comprobarla solo figuran en el historial si el nombre de usuario o la dirección introducidos identifican exactamente una cuenta, sin distinguir mayúsculas y minúsculas. Si no coincide ninguna cuenta o coinciden varias, el intento queda únicamente en los registros de la aplicación. Los intentos bloqueados por el límite añaden como máximo una entrada por minuto para la misma dirección. Un inicio de sesión completado indica el método verificado, por ejemplo Contraseña y aplicación de autenticación. El historial no guarda la contraseña ni lo que se escribió en el campo Iniciar sesión. Si el límite de solicitudes por dirección detuvo el intento antes de leer el formulario, no figura en el historial."
+      ]
+    }
+  ]
+}

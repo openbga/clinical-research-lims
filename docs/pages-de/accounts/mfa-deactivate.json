@@ -1,0 +1,44 @@
+{
+  "title": "Authenticator-App deaktivieren",
+  "purpose": "Entfernen Sie den appbasierten zweiten Faktor aus Ihrem Konto.",
+  "summary": "Entfernen Sie die Authenticator-App aus Ihrem Konto, damit ihr Code bei der Anmeldung nicht mehr abgefragt wird.",
+  "tasks": [
+    {
+      "title": "Authenticator-App entfernen",
+      "steps": [
+        "Wählen Sie [[Deaktivieren]]. Sie kehren zu „Zwei-Faktor-Authentifizierung“ zurück."
+      ]
+    },
+    {
+      "title": "App behalten",
+      "steps": [
+        "Verlassen Sie die Seite über die Kontonavigation, ohne „Deaktivieren“ zu wählen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ist kein weiterer Authentifizierungsfaktor eingerichtet, werden auch Ihre Wiederherstellungscodes gelöscht.",
+    "Ihr Passwort und Ihre Laborrollen bleiben beim Entfernen der App erhalten.",
+    "Gegebenenfalls müssen Sie zuerst Ihr Passwort oder einen Code bestätigen.",
+    "Verlangt Ihr Labor einen zweiten Faktor für Ihr Konto, richten Sie vor dem Weiterarbeiten eine neue App ein.",
+    "Wenn Ihr Labor E-Mails versendet, erhalten Sie bei dieser Änderung eine Nachricht. So würden Sie bemerken, wenn jemand anderes sie vornimmt."
+  ],
+  "sections": [
+    {
+      "title": "Aktion und Wirkung",
+      "items": [
+        {
+          "label": "Deaktivieren",
+          "description": "Entfernt nach erneuter Identitätsbestätigung die Authenticator-App (TOTP) aus dem angemeldeten Konto. Bleibt neben den Wiederherstellungscodes kein anderer Authentifizierungsfaktor eingerichtet, werden auch die Codes gelöscht. Die Seite kehrt zur Zwei-Faktor-Übersicht zurück. Die Änderung wird mit Kennungen, Art und Zeitpunkten als Audit-Ereignis erfasst. Bei aktivem E-Mail-Versand erhält das Konto eine Nachricht über die Entfernung der App und gegebenenfalls der Codes. Schlägt das Entfernen fehl, bleiben App und Codes erhalten. Es gibt weder ein Audit-Ereignis noch eine Nachricht oder die Meldung „Authenticator-App deaktiviert.“"
+        }
+      ]
+    },
+    {
+      "title": "Voraussetzungen und Navigation",
+      "paragraphs": [
+        "Erfordert eine eingerichtete Authenticator-App (TOTP), die Anmeldung und eine erneute Bestätigung, in der Regel innerhalb der letzten fünf Minuten. Das Formular hat weder bearbeitbare Felder noch eine Schaltfläche zum Zurückgehen oder Abbrechen. Wenn Sie die App behalten möchten, verlassen Sie die Seite über die normale Kontonavigation, ohne das Formular abzusenden. Laborrollen und Passwort bleiben beim Entfernen erhalten. Beim normalen Entfernen werden gegebenenfalls auch die Wiederherstellungscodes gelöscht. Die direkte Löschung bei Wartungsarbeiten verhält sich anders.",
+        "Die App lässt sich jederzeit entfernen. Jede bei der Anmeldung von der Zwei-Faktor-Vorgabe erfasste Sitzung wechselt bei ihrer nächsten Anfrage zu „Zweiten Anmeldefaktor einrichten“, solange die Vorgabe für das Konto gilt. Das gilt für die aktuelle Sitzung und weitere Sitzungen. Bis eine neue App aktiv ist, bleibt der sonstige Zugriff gesperrt. Für Sitzungen, die bei ihrer Anmeldung noch nicht von der Vorgabe erfasst wurden, gilt diese erst ab der nächsten Anmeldung."
+      ]
+    }
+  ]
+}

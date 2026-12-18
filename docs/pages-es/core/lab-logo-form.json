@@ -1,0 +1,50 @@
+{
+  "title": "Logotipo del laboratorio",
+  "purpose": "Suba o reemplace el logotipo que aparece en el perfil del laboratorio y en el inicio del portal de clientes.",
+  "summary": "Suba un logotipo PNG o JPEG, o reemplace el actual. Solo el rol Administrador puede abrir esta página.",
+  "tasks": [
+    {
+      "title": "Subir un logotipo",
+      "steps": [
+        "Elija el archivo en [[Imagen del logotipo]].",
+        "Seleccione [[Subir logotipo]]."
+      ]
+    },
+    {
+      "title": "Reemplazar el logotipo",
+      "steps": [
+        "Elija el archivo nuevo en [[Imagen del logotipo]].",
+        "Seleccione [[Reemplazar logotipo]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El logotipo se muestra en el perfil del laboratorio y en el inicio del portal de clientes.",
+    "Se conservan los logotipos anteriores para mostrarlos en el historial del perfil. Si sube una imagen que ya se utilizó, se reutiliza la copia guardada.",
+    "Tras comprobar el archivo, se guarda tal como se subió. Se rechazan los archivos dañados, demasiado grandes o de formato incompatible y se indica el motivo.",
+    "Para dejar de mostrar un logotipo, seleccione Quitar en el perfil del laboratorio."
+  ],
+  "sections": [
+    {
+      "title": "Campos y reglas",
+      "items": [
+        {
+          "label": "Imagen del logotipo",
+          "description": "Obligatoria. Archivo PNG o JPEG de hasta 512 KiB, con cada lado de entre 32 y 2000 píxeles, en RGB o en escala de grises. El tipo de archivo se determina a partir de la propia imagen. Si el archivo no se puede leer como PNG o JPEG, se rechaza y aparece Suba una imagen PNG o JPEG. No se pudo leer este archivo. Si las dimensiones quedan fuera de los límites, se indican las dimensiones en píxeles y el intervalo permitido. También se rechazan los archivos vacíos o que superen el tamaño máximo."
+        },
+        {
+          "label": "Subir logotipo / Reemplazar logotipo",
+          "description": "Si falta el logotipo, Subir logotipo aparece en el botón y en el título de página. Si ya hay uno, aparece Reemplazar logotipo. Al guardar, se vuelve al perfil del laboratorio con el mensaje Se guardó el logotipo. Si elige la imagen que ya se usa, aparece No hay cambios que guardar."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve al perfil del laboratorio sin guardar."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Si el registro del laboratorio cambió desde que abrió el formulario, se rechaza el guardado y se vuelve a mostrar el formulario."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Zwei-Faktor-Authentifizierung",
+  "purpose": "Verwalten Sie die Authenticator-App und die Wiederherstellungscodes für Ihr Konto.",
+  "summary": "Schützen Sie Ihr Konto mit einer Authenticator-App und Wiederherstellungscodes. Ihr Labor kann einen zweiten Faktor verlangen. Ihre Rollen bleiben davon unberührt.",
+  "tasks": [
+    {
+      "title": "Zwei-Faktor-Authentifizierung einschalten",
+      "steps": [
+        "Wählen Sie unter [[Authenticator-App]] die Aktion [[Aktivieren]] und folgen Sie der Einrichtung."
+      ]
+    },
+    {
+      "title": "Wiederherstellungscodes ansehen oder sichern",
+      "steps": [
+        "Wählen Sie unter [[Wiederherstellungs-Codes]] entweder [[Ansehen]] oder [[Herunterladen]]."
+      ]
+    },
+    {
+      "title": "Wiederherstellungscodes ersetzen",
+      "steps": [
+        "Wählen Sie unter [[Wiederherstellungs-Codes]] die Aktion [[Generieren]] und bestätigen Sie. Die bisherigen Codes werden ungültig."
+      ]
+    },
+    {
+      "title": "Authenticator-App ausschalten",
+      "steps": [
+        "Wählen Sie unter [[Authenticator-App]] die Aktion [[Deaktivieren]] und bestätigen Sie."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ihr Labor kann für Ihr Konto einen zweiten Faktor verlangen. Wenn Sie sich ohne diesen Faktor anmelden, müssen Sie ihn vor dem Weiterarbeiten einrichten.",
+    "Um Codes anzusehen oder andere Aktionen auszuführen, müssen Sie eventuell zuerst Ihr Passwort oder einen Code bestätigen.",
+    "Jeder Wiederherstellungscode kann einmal anstelle eines App-Codes verwendet werden.",
+    "Sicherheitsschlüssel und Passkeys stehen nicht zur Verfügung.",
+    "Wenn Ihr Labor E-Mails versendet, erhalten Sie beim Hinzufügen oder Entfernen der App und beim Erzeugen neuer Wiederherstellungscodes eine Nachricht."
+  ],
+  "sections": [
+    {
+      "title": "Verfügbare Faktoren und Kontogrenze",
+      "paragraphs": [
+        "Die Seite setzt die Anmeldung voraus und zeigt ausschließlich Ihre eigenen Anmeldefaktoren. Diese Installation stellt „Authenticator-App“ und „Wiederherstellungs-Codes“ bereit. Die Einrichtung ist freiwillig, sofern die Laborvorgabe zum zweiten Anmeldefaktor in den Sicherheitseinstellungen Ihr Konto nicht erfasst. Sicherheitsschlüssel, Passkeys und die Möglichkeit, die Prüfung in vertrauenswürdigen Browsern zu überspringen, sind deaktiviert. Laborrollen werden unabhängig davon vergeben."
+      ]
+    },
+    {
+      "title": "Abschnitte und Aktionen",
+      "items": [
+        {
+          "label": "Authenticator-App",
+          "description": "Zeigt, ob eine App aktiv ist. „Aktivieren“ öffnet die Einrichtung mit QR-Code und Einrichtungsgeheimnis. „Deaktivieren“ öffnet die Bestätigung zum Entfernen."
+        },
+        {
+          "label": "Wiederherstellungs-Codes",
+          "description": "Zeigt bei vorhandenem Satz die Anzahl der unbenutzten Codes von insgesamt zehn. Andernfalls weist die Seite darauf hin, dass keine eingerichtet sind. Jeder achtstellige Code lässt sich einmal anstelle eines App-Codes verwenden."
+        },
+        {
+          "label": "Ansehen und Herunterladen",
+          "description": "Erscheint bei aktiver Zwei-Faktor-Authentifizierung und vorhandenen unbenutzten Codes. „Ansehen“ öffnet die aktuelle Liste unbenutzter Codes. „Herunterladen“ lädt recovery-codes.txt als reine Textdatei herunter. Die Codes können in dieser Installation mehrfach angesehen werden."
+        },
+        {
+          "label": "Generieren",
+          "description": "Erscheint, wenn ein Authentifizierungsfaktor aktiv ist. Öffnet die Bestätigung zum Ersetzen aller Wiederherstellungscodes, auch der unbenutzten. Ohne aktivierten Faktor erscheint die Aktion nicht."
+        }
+      ]
+    },
+    {
+      "title": "Einrichtung und sensible Aktionen",
+      "paragraphs": [
+        "Nach der ersten erfolgreichen Aktivierung einer App werden automatisch Wiederherstellungscodes erzeugt und angezeigt, sofern keine vorhanden sind. Sensible Zwei-Faktor-Aktionen und das Anzeigen oder Herunterladen der Codes setzen eine erneute Bestätigung voraus, in der Regel innerhalb der letzten fünf Minuten. Die Übersicht selbst braucht keine erneute Bestätigung. Eine unbestätigte E-Mail-Adresse verhindert die Aktivierung nicht. Alle Konten stammen vom Labor, da die öffentliche Registrierung geschlossen ist.",
+        "Verlangt das Labor einen zweiten Faktor für Ihr Konto und wurde diese Sitzung zur Einrichtung umgeleitet, steht diese Seite zur Verfügung, während der übrige Zugriff gesperrt bleibt. Sobald die App aktiv ist, öffnet „Fortfahren“ die beim Anmelden aufgerufene Seite. Die Deaktivierung der App führt in einer solchen Sitzung zurück zu „Zweiten Anmeldefaktor einrichten“.",
+        "Das Aktivieren oder Deaktivieren einer Authenticator-App und das Erzeugen neuer Wiederherstellungscodes werden jeweils als Audit-Ereignis für Ihr Konto erfasst, mit Kennungen, Art und Zeitpunkten. Geheimnisse und Codes werden dabei nie erfasst. Bei aktiviertem E-Mail-Versand erhalten Sie außerdem eine Nachricht über die Änderung. Diese Benachrichtigung lässt sich nicht separat ausschalten. Das Ansehen oder Herunterladen von Codes löst keine E-Mail aus."
+      ]
+    }
+  ]
+}

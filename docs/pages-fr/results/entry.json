@@ -1,0 +1,81 @@
+{
+  "title": "Saisir un résultat",
+  "purpose": "Saisissez une observation ou révisez un résultat bloqué, renvoyé ou libéré.",
+  "summary": "Saisissez un nombre ou une courte observation, ou choisissez un code, puis renseignez le contrôle qualité. Une nouvelle saisie ajoute une révision et conserve toutes les valeurs précédentes.",
+  "tasks": [
+    {
+      "title": "Saisir un résultat pour vérification",
+      "steps": [
+        "Vérifiez le code-barres, l’étude, la visite et le code d’analyse.",
+        "Vérifiez le [[Format du résultat]], puis saisissez ou choisissez la [[Valeur du résultat]] indiquée dans votre source.",
+        "Choisissez [[Conforme]] sous [[Contrôle qualité]] et sélectionnez [[Enregistrer le résultat]]."
+      ]
+    },
+    {
+      "title": "Bloquer un résultat",
+      "steps": [
+        "Saisissez la [[Valeur du résultat]] et choisissez [[En attente]] sous [[Contrôle qualité]].",
+        "Expliquez le blocage dans [[Motif]].",
+        "Sélectionnez [[Enregistrer le résultat]] pour une première saisie ou [[Enregistrer la révision]] pour une saisie ultérieure."
+      ]
+    },
+    {
+      "title": "Réviser une valeur précédente",
+      "steps": [
+        "Vérifiez la [[Valeur saisie]] et le motif du renvoi s’il y en a un.",
+        "Saisissez la [[Valeur du résultat]] et renseignez à nouveau le [[Contrôle qualité]].",
+        "Expliquez la modification dans [[Motif]] et sélectionnez [[Enregistrer la révision]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un blocage par le contrôle qualité empêche la vérification et les nouveaux transferts jusqu’à ce qu’une nouvelle révision soit conforme au contrôle qualité, puis vérifiée.",
+    "Une nouvelle révision suspend les transferts pour cette analyse jusqu’à sa libération par une autre personne. Une préparation non envoyée contenant la libération précédente est bloquée.",
+    "Le protocole de la visite fixe l’analyse, le format et l’unité ou la liste de codes éventuelle. En cas d’erreur apparente, annulez et vérifiez l’échantillon.",
+    "Si votre accès à une analyse protégée prend fin pendant la saisie, l’enregistrement est bloqué. Demandez au responsable de l’étude de vérifier votre accès.",
+    "Si quelqu’un clôt la demande pendant la saisie, [[Modifications non enregistrées]] s’affiche. Sélectionnez [[Ouvrir la demande d’analyse]] et vérifiez son statut."
+  ],
+  "sections": [
+    {
+      "title": "Saisie et révision",
+      "paragraphs": [
+        "Si un verrouillage empêche l’enregistrement et que vous avez encore accès, Texte soumis affiche votre saisie. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer.",
+        "Le verrouillage d’une étude empêche les saisies et les modifications. Contactez la personne responsable de la supervision du laboratoire si une correction est nécessaire.",
+        "Les analystes et les responsables de la supervision du laboratoire affectés à l’étude peuvent saisir des résultats. Les administrateurs peuvent le faire dans toutes les études. Saisir un résultat lance la première observation. Actualiser le résultat bloqué, Corriger le résultat et Modifier le résultat ajoutent une révision après un blocage, un renvoi ou une libération, respectivement. La saisie est indisponible tant qu’une révision attend une vérification. Les analyses protégées exigent aussi une autorisation nominative en cours de validité, y compris pour mettre à jour un résultat bloqué, corriger un résultat renvoyé ou modifier un résultat que vous aviez saisi.",
+        "Le code-barres et le code d’analyse identifient l’observation. Vérifiez l’étude, la version du protocole, la visite, le type d’échantillon et le format du résultat. Une révision indique le dernier numéro de révision, la valeur saisie, l’unité éventuelle, la conclusion du contrôle qualité, la personne qui a saisi le résultat et tout motif de saisie ou de décision.",
+        "Vérifiez le code d’analyse et le code-barres. Un contenant peut regrouper plusieurs demandes de formats et de statuts différents. Une personne autorisée doit rouvrir une demande close avant la reprise de la saisie.",
+        "Si la demande change pendant la saisie, Modifications non enregistrées peut afficher le Texte soumis à titre de référence. Sélectionnez Ouvrir la demande d’analyse et vérifiez son statut avant de reprendre."
+      ],
+      "items": [
+        {
+          "label": "Valeur du résultat",
+          "description": "Obligatoire pour tous les formats. Saisissez une observation réelle. Distinguez le travail non réalisé des décisions de contrôle qualité. Omettez les données identifiantes et les affectations de traitement."
+        },
+        {
+          "label": "Numérique",
+          "description": "Saisissez jusqu’à 12 chiffres avant et 12 chiffres après le point décimal. Placez un signe moins devant les valeurs négatives et un zéro devant les fractions inférieures à un. Les zéros décimaux finaux sont conservés. Les lettres, virgules et exposants sont refusés. L’unité est fixe."
+        },
+        {
+          "label": "Qualitatif",
+          "description": "Utilisez une seule ligne de 1 à 100 caractères. Ne commencez pas par =, +, - ou @. Les caractères de contrôle et les observations vides sont refusés. Les espaces en début et en fin sont retirés. Les espaces internes et la casse sont conservés."
+        },
+        {
+          "label": "Codé",
+          "description": "Choisissez un code dans la liste publiée pour la visite. Le laboratoire transmet le code exact au promoteur, avec la casse et les zéros initiaux. Seuls les résultats numériques ont une unité."
+        },
+        {
+          "label": "Contrôle qualité",
+          "description": "Obligatoire pour chaque révision. Conforme envoie le résultat en vérification indépendante. En attente enregistre la valeur et bloque la vérification jusqu’à ce qu’une révision ultérieure soit conforme. Le laboratoire prend cette décision."
+        },
+        {
+          "label": "Motif",
+          "description": "Jusqu’à 500 caractères. Obligatoire pour chaque blocage et chaque révision après la première. Facultatif pour une première saisie conforme. Omettez les identifiants personnels. Le motif reste visible dans l’historique."
+        },
+        {
+          "label": "Enregistrer le résultat ou Enregistrer la révision",
+          "description": "Enregistre la saisie avec votre compte, la date et l’heure. Une modification doit changer la valeur, la précision numérique ou la conclusion du contrôle qualité. Si une autre saisie a été enregistrée avant la vôtre, rouvrez la fiche et comparez la dernière révision avant de saisir la vôtre. Annuler laisse la fiche inchangée."
+        }
+      ]
+    }
+  ]
+}

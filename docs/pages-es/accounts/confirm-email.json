@@ -1,0 +1,55 @@
+{
+  "title": "Confirmar dirección de correo electrónico",
+  "purpose": "Confirme la dirección de correo electrónico indicada en un enlace de verificación.",
+  "summary": "Use el enlace del correo de verificación para confirmar que una dirección de correo electrónico pertenece a su cuenta.",
+  "tasks": [
+    {
+      "title": "Confirmar la dirección",
+      "steps": [
+        "Compruebe la dirección y la cuenta que aparecen.",
+        "Seleccione [[Confirmar]]. Abrir el enlace por sí solo no verifica la dirección."
+      ]
+    },
+    {
+      "title": "Obtener otro enlace si el anterior caducó",
+      "steps": [
+        "Seleccione [[emita una nueva solicitud de confirmación por correo electrónico]] para abrir Direcciones de correo electrónico.",
+        "Solicite otro enlace en esa página y úselo en un plazo de tres días."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si abre un enlace de otra cuenta, se cierra la sesión de la cuenta que estaba usando.",
+    "Si otra cuenta ya verificó esa dirección, aparece un aviso de que no se puede confirmar y no se registra nada.",
+    "Confirmar una dirección no crea una cuenta ni amplía su acceso al laboratorio."
+  ],
+  "sections": [
+    {
+      "title": "Dirección, cuenta y acción",
+      "items": [
+        {
+          "label": "Dirección de correo electrónico y usuario",
+          "description": "Muestra la dirección y el nombre visible de la cuenta que figuran en el enlace firmado. Ambos son de solo lectura. Si selecciona la dirección, se abre su aplicación de correo."
+        },
+        {
+          "label": "Confirmar",
+          "description": "Solo aparece si el enlace es válido y se puede verificar la dirección. Envía la confirmación. Abrir el enlace no verifica la dirección. Si se confirma correctamente, vuelve a la aplicación o a la página de inicio de sesión, según corresponda."
+        },
+        {
+          "label": "emita una nueva solicitud de confirmación por correo electrónico",
+          "description": "Aparece si el enlace no es válido o ha caducado. Abre Direcciones de correo electrónico y pide iniciar sesión si hace falta. Por lo general, el enlace caduca a los tres días."
+        },
+        {
+          "label": "No se puede confirmar",
+          "description": "Aparece cuando la dirección ya está verificada en otra cuenta. El botón Confirmar no aparece y no se registra ninguna verificación."
+        }
+      ]
+    },
+    {
+      "title": "Límites de la cuenta",
+      "paragraphs": [
+        "Si abre un enlace de confirmación válido de otra cuenta, se cierra la sesión actual. Verificar una dirección no crea una cuenta, no asigna roles en el laboratorio ni da acceso a los registros de otra organización cliente. El registro público sigue cerrado."
+      ]
+    }
+  ]
+}

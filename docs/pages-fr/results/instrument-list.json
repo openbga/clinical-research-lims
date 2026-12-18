@@ -1,0 +1,84 @@
+{
+  "title": "Fichiers d’instrument",
+  "purpose": "Retrouvez les reçus d’instrument et commencez la vérification d’un fichier.",
+  "summary": "Retrouvez les tentatives enregistrées, téléchargez leurs reçus ou vérifiez un fichier INS1. Cette liste est accessible aux analystes et responsables de la supervision du laboratoire affectés, ainsi qu’aux administrateurs.",
+  "tasks": [
+    {
+      "title": "Rechercher un reçu",
+      "steps": [
+        "Saisissez un code d’étude, une source ou une série de résultats dans [[Rechercher]], puis sélectionnez [[Appliquer]].",
+        "Ouvrez la série de la tentative recherchée. Sélectionnez [[Télécharger le reçu]] pour en conserver une copie."
+      ]
+    },
+    {
+      "title": "Rechercher les tentatives rejetées",
+      "steps": [
+        "Choisissez [[Rejeté]] dans [[Statut]], puis sélectionnez [[Appliquer]].",
+        "Ouvrez la série et consultez les motifs des lignes rejetées."
+      ]
+    },
+    {
+      "title": "Commencer la vérification d’un fichier",
+      "steps": [
+        "Sélectionnez [[Vérifier le fichier d’instrument]] et choisissez une étude ouverte sur la page suivante."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un aperçu valide apparaît ici après confirmation. Une ligne de résultat en échec crée immédiatement un reçu de rejet.",
+    "Les reçus sont conservés après le verrouillage de l’étude. Si elle comporte des analyses protégées, une autorisation nominative en cours de validité est requise, même pour les tentatives rejetées.",
+    "Une série peut avoir plusieurs reçus. Vérifiez l’étude, la source et le numéro de tentative avant d’en choisir un.",
+    "Ouvrez un reçu accepté pour retrouver le lien de chaque analyse enregistrée, y compris les analyses qui partagent un code-barres."
+  ],
+  "sections": [
+    {
+      "title": "Périmètre et recherche",
+      "paragraphs": [
+        "Les analystes et les responsables de la supervision du laboratoire peuvent lire les reçus dans les études qui leur sont attribuées. Les administrateurs peuvent les lire dans toutes les études. Une autorisation nominative en cours de validité est requise pour tous si l’étude comporte des analyses protégées. Cela vaut aussi pour les tentatives rejetées, les reçus anciens et les études verrouillées.",
+        "La recherche porte sur toute partie du code d’étude, de la source ou du numéro de série. Étude limite la liste à une étude. Statut filtre selon l’issue de la tentative entière. Appliquer combine les critères. Retirez un filtre à l’aide de sa pastille ou sélectionnez Tout effacer.",
+        "Si la liste filtrée est vide, effacez les filtres. Si aucune étude ne donne accès aux fichiers d’instrument, demandez au responsable de l’étude de vérifier votre affectation et votre accès aux résultats protégés. Avec l’accès aux fichiers, vous voyez ici les fichiers rejetés et les importations confirmées. Les filtres non valides ne donnent aucun résultat. Sur un téléphone, utilisez Filtrer et trier."
+      ]
+    },
+    {
+      "title": "Colonnes et commandes",
+      "items": [
+        {
+          "label": "Vérifier le fichier d’instrument",
+          "description": "Ouvre le formulaire de dépôt. L’action est désactivée si aucune étude ouverte n’est accessible."
+        },
+        {
+          "label": "Série",
+          "description": "Numéro de la série de résultats. Sélectionnez-le pour ouvrir le reçu de cette ligne. Cette colonne reste visible."
+        },
+        {
+          "label": "Statut",
+          "description": "Accepté indique que tous les premiers résultats ont été enregistrés, y compris les résultats bloqués. Rejeté indique qu’au moins une ligne a échoué et que la tentative n’a enregistré aucun résultat."
+        },
+        {
+          "label": "Tentative",
+          "description": "Numéro d’ordre pour l’étude, la source et la série. Chaque tentative enregistrée a son propre reçu."
+        },
+        {
+          "label": "Étude",
+          "description": "Code de l’étude sélectionnée."
+        },
+        {
+          "label": "Source",
+          "description": "Code source indiqué dans le fichier. INS1 utilise SIM01."
+        },
+        {
+          "label": "Date d’enregistrement",
+          "description": "Heure d’enregistrement du reçu dans le fuseau affiché. Par défaut, le reçu le plus récent apparaît en premier."
+        },
+        {
+          "label": "Consigné par",
+          "description": "Compte ayant vérifié un fichier rejeté ou confirmé un fichier accepté."
+        },
+        {
+          "label": "Commandes du tableau",
+          "description": "Sélectionnez un en-tête pour trier la liste filtrée, puis une seconde fois pour inverser l’ordre. Colonnes règle l’affichage et l’ordre des colonnes. Choisissez 25, 50 ou 100 lignes par page et naviguez avec Page précédente ou Page suivante."
+        }
+      ]
+    }
+  ]
+}

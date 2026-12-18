@@ -1,0 +1,1053 @@
+# OpenBGA Clinical Research LIMS — Transfers — Deutsch
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Deutsch\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Save the CSV as UTF-8 and try again."
+msgstr "Speichern Sie die CSV-Datei im Format UTF-8 und versuchen Sie es erneut."
+
+#. Translators: Keep the CSV header transfer,release,status literal.
+msgid "Use the header transfer,release,status in that order."
+msgstr "Verwenden Sie die Kopfzeile transfer,release,status in dieser Reihenfolge."
+
+#, python-format
+msgid "Include at most %(max_rows)s rows after the header."
+msgstr "Geben Sie nach der Kopfzeile höchstens %(max_rows)s Zeilen an."
+
+#, python-format
+msgid "Line %(line)s needs three fields on a single line."
+msgstr "Zeile %(line)s muss drei Felder ohne Zeilenumbruch enthalten."
+
+#, python-format
+msgid "Line %(line)s must name the selected transfer %(batch)s."
+msgstr "In Zeile %(line)s muss der ausgewählte Transfer %(batch)s stehen."
+
+#, python-format
+msgid "Check the release ID on line %(line)s."
+msgstr "Prüfen Sie die Freigabe-ID in Zeile %(line)s."
+
+#, python-format
+msgid "Use accepted or rejected on line %(line)s."
+msgstr "Verwenden Sie in Zeile %(line)s accepted oder rejected."
+
+#, python-format
+msgid "Check the CSV formatting near line %(line)s."
+msgstr "Prüfen Sie das CSV-Format im Bereich von Zeile %(line)s."
+
+msgid "Add at least one row after the header."
+msgstr "Fügen Sie nach der Kopfzeile mindestens eine Zeile hinzu."
+
+msgid "Use a reference code only. Leave out names and participant details."
+msgstr "Geben Sie nur einen Referenzcode an. Lassen Sie Namen und Angaben zu Teilnehmenden weg."
+
+msgid "Keep names, participant codes and test results out of this explanation."
+msgstr "Lassen Sie Namen, Teilnehmendencodes und Testergebnisse in dieser Begründung weg."
+
+msgid "Queue"
+msgstr "Arbeitsliste"
+
+msgid "All studies"
+msgstr "Alle Studien"
+
+msgid "Results to prepare"
+msgstr "Vorzubereitende Ergebnisse"
+
+msgid "Awaiting handoff"
+msgstr "Übergabe ausstehend"
+
+msgid "Awaiting response"
+msgstr "Antwort ausstehend"
+
+msgid "No specification"
+msgstr "Ohne Spezifikation"
+
+msgid "Affected deliveries"
+msgstr "Betroffene Lieferungen"
+
+msgid "Acknowledgements to review"
+msgstr "Zu prüfende Empfangsbestätigungen"
+
+msgid "Reason for this version"
+msgstr "Grund für diese Version"
+
+#, python-format
+msgid "Sponsor code for %(code)s"
+msgstr "Sponsorcode für %(code)s"
+
+msgid "Sponsor test codes"
+msgstr "Testcodes des Sponsors"
+
+msgid "CSV column headings"
+msgstr "CSV-Spaltenüberschriften"
+
+msgid "Version history"
+msgstr "Versionsverlauf"
+
+msgid "Delivery reference"
+msgstr "Lieferreferenz"
+
+msgid "Confirm this file was delivered through the agreed channel."
+msgstr "Bestätigen Sie, dass die Datei über den vereinbarten Kanal übermittelt wurde."
+
+msgid "Record an external delivery"
+msgstr "Externe Lieferung dokumentieren"
+
+msgid "Delivery time"
+msgstr "Lieferzeitpunkt"
+
+msgid "Enter the actual date and time from the external delivery record."
+msgstr "Geben Sie das tatsächliche Datum und die Uhrzeit aus dem externen Liefernachweis ein."
+
+msgid "Reason"
+msgstr "Grund"
+
+msgid "Explain why this delivery is being recorded late."
+msgstr "Geben Sie an, warum Sie die Lieferung nachträglich dokumentieren."
+
+msgid "I confirm this exact file was already delivered to the sponsor"
+msgstr "Ich bestätige, dass genau diese Datei bereits an den Sponsor übermittelt wurde"
+
+msgid "Confirm that this exact file was already delivered."
+msgstr "Bestätigen Sie, dass genau diese Datei bereits übermittelt wurde."
+
+msgid "Evidence of prior delivery"
+msgstr "Nachweis der früheren Lieferung"
+
+msgid "Sponsor decision"
+msgstr "Entscheidung des Sponsors"
+
+msgid "Choose a decision"
+msgstr "Entscheidung auswählen"
+
+msgid ""
+"Applies to the whole file. Resolve mixed responses with the sponsor first."
+msgstr "Die Entscheidung gilt für die gesamte Datei. Klären Sie unterschiedliche Antworten zuerst mit dem Sponsor."
+
+msgid "Response reference"
+msgstr "Antwortreferenz"
+
+msgid "Required for a rejection."
+msgstr "Bei einer Ablehnung erforderlich."
+
+msgid "Record the sponsor’s response"
+msgstr "Antwort des Sponsors dokumentieren"
+
+msgid "Void an unsent preparation"
+msgstr "Noch nicht gesendete Vorbereitung annullieren"
+
+msgid "Acknowledgement CSV"
+msgstr "CSV-Datei der Empfangsbestätigung"
+
+msgid "Choose a file with the .csv extension."
+msgstr "Wählen Sie eine Datei mit der Erweiterung .csv."
+
+#, python-brace-format
+msgid ""
+"Use UTF-8 and the header transfer,release,status. Include 1 to {max_rows} "
+"data rows in up to 128 KiB. Use one line per frozen release ID and the "
+"status accepted or rejected. Leave out participant details and result values."
+msgstr "Verwenden Sie UTF-8 und die Kopfzeile transfer,release,status. Die Datei darf 1 bis {max_rows} Datenzeilen und höchstens 128 KiB umfassen. Geben Sie je Freigabe-ID aus der festgeschriebenen Datei eine Zeile mit dem Status accepted oder rejected an. Lassen Sie Angaben zu Teilnehmenden und Ergebniswerte weg."
+
+msgid "Compare against the delivered file"
+msgstr "Mit der gelieferten Datei vergleichen"
+
+msgid "Choose one CSV file at a time."
+msgstr "Wählen Sie jeweils nur eine CSV-Datei aus."
+
+msgid "Review reason"
+msgstr "Begründung der Prüfung"
+
+msgid ""
+"Explain how you resolved these findings. Leave out names, file names, "
+"release IDs, participant details and results."
+msgstr "Erläutern Sie, wie Sie diese Auffälligkeiten geklärt haben. Lassen Sie Namen, Dateinamen, Freigabe-IDs, Angaben zu Teilnehmenden und Ergebnisse weg."
+
+msgid "Review this comparison"
+msgstr "Diesen Vergleich prüfen"
+
+msgid "Study code"
+msgstr "Studiencode"
+
+msgid "Protocol version"
+msgstr "Protokollversion"
+
+msgid "Site code"
+msgstr "Prüfzentrumscode"
+
+msgid "Participant code"
+msgstr "Teilnehmendencode"
+
+msgid "Visit"
+msgstr "Visite"
+
+msgid "Time point"
+msgstr "Zeitpunkt"
+
+msgid "Collected at (UTC)"
+msgstr "Entnahmezeit (UTC)"
+
+msgid "Specimen barcode"
+msgstr "Probencode (Barcode)"
+
+msgid "Specimen type"
+msgstr "Probenart"
+
+msgid "Sponsor test code"
+msgstr "Testcode des Sponsors"
+
+msgid "Original result"
+msgstr "Ursprüngliches Ergebnis"
+
+msgid "Original unit"
+msgstr "Ursprüngliche Einheit"
+
+msgid "Release ID"
+msgstr "Freigabe-ID"
+
+msgid "Result revision"
+msgstr "Ergebnisrevision"
+
+msgid "Released at (UTC)"
+msgstr "Freigabezeit (UTC)"
+
+msgid "Delivery type"
+msgstr "Lieferart"
+
+msgid "Previous transfer"
+msgstr "Vorheriger Transfer"
+
+msgid "Previous release ID"
+msgstr "Vorherige Freigabe-ID"
+
+msgid "Previous result revision"
+msgstr "Vorherige Ergebnisrevision"
+
+msgid ""
+"Start with a letter. Use up to 40 English letters, digits or underscores."
+msgstr "Beginnen Sie mit einem Buchstaben. Verwenden Sie bis zu 40 englische Buchstaben, Ziffern oder Unterstriche."
+
+msgid "Enter a column heading for each field."
+msgstr "Geben Sie für jedes Feld eine Spaltenüberschrift an."
+
+msgid "The published tests changed. Reload and check the test codes."
+msgstr "Die veröffentlichten Tests wurden geändert. Laden Sie die Seite neu und prüfen Sie die Testcodes."
+
+msgid "Publish a protocol with tests first."
+msgstr "Veröffentlichen Sie zuerst ein Protokoll mit Tests."
+
+msgid "Use up to 40 characters per sponsor test code."
+msgstr "Verwenden Sie höchstens 40 Zeichen je Testcode des Sponsors."
+
+msgid "Use a different heading for each field or test."
+msgstr "Verwenden Sie für jedes Feld oder jeden Test eine eigene Überschrift."
+
+msgid "Use a different sponsor test code for each field or test."
+msgstr "Verwenden Sie für jedes Feld oder jeden Test einen eigenen Testcode des Sponsors."
+
+#, python-format
+msgid ""
+"Row %(ordinal)s: %(field)s cannot be exported safely as CSV. Check the "
+"source for control characters or a leading formula sign."
+msgstr "Zeile %(ordinal)s: Das Feld „%(field)s“ lässt sich nicht sicher als CSV exportieren. Prüfen Sie den Quellwert auf Steuerzeichen oder ein führendes Formelzeichen."
+
+msgid "Prepared"
+msgstr "Vorbereitet"
+
+msgid "Accepted"
+msgstr "Akzeptiert"
+
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+msgid "Voided"
+msgstr "Annulliert"
+
+msgctxt "sponsor delivery type"
+msgid "New"
+msgstr "Neu"
+
+msgid "Reissue"
+msgstr "Erneute Übermittlung"
+
+msgid "Correction"
+msgstr "Korrektur"
+
+msgid "Prior delivery recorded"
+msgstr "Frühere Lieferung dokumentiert"
+
+msgid "Handoff recorded"
+msgstr "Übergabe dokumentiert"
+
+msgid "Needs review"
+msgstr "Prüfung erforderlich"
+
+msgid "Reviewed"
+msgstr "Geprüft"
+
+msgid "No findings"
+msgstr "Keine Auffälligkeiten"
+
+msgid "Missing"
+msgstr "Fehlende Antwort"
+
+msgid "Unknown release"
+msgstr "Unbekannte Freigabe"
+
+msgid "Duplicate"
+msgstr "Doppelte Antwort"
+
+msgid "Conflicting duplicate"
+msgstr "Widersprüchliche Antworten"
+
+#, python-format
+msgid "Unknown release · %(label)s"
+msgstr "Unbekannte Freigabe · %(label)s"
+
+#, python-format
+msgid "Row %(ordinal)s: Check its study and site assignment."
+msgstr "Zeile %(ordinal)s: Prüfen Sie die Zuordnung zur Studie und zum Prüfzentrum."
+
+msgid "A released test has no sponsor code. Revise the specification."
+msgstr "Für ein freigegebenes Testergebnis fehlt der Sponsorcode. Überarbeiten Sie die Spezifikation."
+
+msgid "Revise the specification to confirm the updated file columns."
+msgstr "Überarbeiten Sie die Spezifikation, um die aktualisierten Dateispalten zu bestätigen."
+
+msgid "The transfer changed. Check the latest rows before preparing a file."
+msgstr "Der Transfer hat sich geändert. Prüfen Sie die aktuellen Zeilen, bevor Sie eine Datei vorbereiten."
+
+msgid ""
+"A release has changed. Void this preparation only if it is still unsent. If "
+"delivery already took place, a supervisor can record it with the delivery "
+"reference."
+msgstr "Eine Freigabe hat sich geändert. Annullieren Sie die Vorbereitung nur, wenn die Datei noch nicht gesendet wurde. Ist sie bereits zugestellt, kann die Laboraufsicht die Lieferung mit der Lieferreferenz dokumentieren."
+
+msgid ""
+"Record the handoff or void the prepared transfer before revising the "
+"specification."
+msgstr "Dokumentieren Sie die Übergabe oder annullieren Sie den vorbereiteten Transfer, bevor Sie die Spezifikation überarbeiten."
+
+#, python-format
+msgid "Use up to %(limit)s characters."
+msgstr "Verwenden Sie höchstens %(limit)s Zeichen."
+
+msgid "This field is required."
+msgstr "Dieses Feld ist zwingend erforderlich."
+
+msgid "The specification changed. Reload and compare the current version."
+msgstr "Die Spezifikation hat sich geändert. Laden Sie die Seite neu und vergleichen Sie die aktuelle Version."
+
+msgid "Change a column heading or a test code to save a new version."
+msgstr "Ändern Sie eine Spaltenüberschrift oder einen Testcode, um eine neue Version zu speichern."
+
+msgid "Choose a handoff, response or void."
+msgstr "Wählen Sie Übergabe, Antwort oder Annullierung."
+
+msgid "The transfer is no longer at this step. Check its history."
+msgstr "Der Transfer befindet sich nicht mehr in diesem Schritt. Prüfen Sie den Verlauf."
+
+msgid "Only a blocked preparation can have a prior delivery recorded."
+msgstr "Eine frühere Lieferung kann nur für eine gesperrte Vorbereitung dokumentiert werden."
+
+msgid "Enter the date and time of the delivery."
+msgstr "Geben Sie Datum und Uhrzeit der Lieferung ein."
+
+msgid "Delivery must be after the file was prepared."
+msgstr "Der Lieferzeitpunkt muss nach der Vorbereitung der Datei liegen."
+
+msgid "Delivery cannot be in the future."
+msgstr "Der Lieferzeitpunkt darf nicht in der Zukunft liegen."
+
+msgid "Only a delivered transfer can have an acknowledgement."
+msgstr "Eine Empfangsbestätigung ist nur für einen zugestellten Transfer möglich."
+
+msgid "Choose a CSV file no larger than 128 KiB."
+msgstr "Wählen Sie eine CSV-Datei mit höchstens 128 KiB aus."
+
+msgid "This acknowledgement has no outstanding findings. Check its history."
+msgstr "Zu dieser Empfangsbestätigung sind keine Auffälligkeiten offen. Prüfen Sie den Verlauf."
+
+#, python-format
+msgid "Delivered at <time datetime=\"%(iso_date)s\">%(date)s</time>"
+msgstr "Geliefert am <time datetime=\"%(iso_date)s\">%(date)s</time>"
+
+msgid "Specimen"
+msgstr "Probe"
+
+msgid "Site / participant"
+msgstr "Prüfzentrum / teilnehmende Person"
+
+msgid "Visit / time point"
+msgstr "Visite / Zeitpunkt"
+
+msgid "Test / result"
+msgstr "Test / Ergebnis"
+
+msgid "Release / revision"
+msgstr "Freigabe / Revision"
+
+msgid "Delivery"
+msgstr "Lieferung"
+
+#, python-format
+msgid "Protocol %(protocol)s"
+msgstr "Protokoll %(protocol)s"
+
+msgid "Release changed"
+msgstr "Freigabe geändert"
+
+#, python-format
+msgid "Release %(release)s / %(revision)s"
+msgstr "Freigabe %(release)s / %(revision)s"
+
+msgid "File specification"
+msgstr "Dateispezifikation"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Saved by"
+msgstr "Gespeichert von"
+
+msgid "Saved at"
+msgstr "Gespeichert am"
+
+msgid ""
+"UTF-8, comma separated. Import identifiers and original results as text to "
+"preserve leading and trailing zeros."
+msgstr "UTF-8 mit Kommas als Trennzeichen. Importieren Sie Kennungen und ursprüngliche Ergebnisse als Text, damit führende und nachgestellte Nullen erhalten bleiben."
+
+msgid "Sponsor transfers"
+msgstr "Sponsortransfers"
+
+msgid "Review acknowledgement"
+msgstr "Empfangsbestätigung prüfen"
+
+msgid "Follow up with the sponsor"
+msgstr "Mit dem Sponsor klären"
+
+msgid ""
+"Match the checksum to your original acknowledgement. Check all findings "
+"before recording a review. A new comparison keeps this one open."
+msgstr "Gleichen Sie die Prüfsumme mit der ursprünglichen Empfangsbestätigung ab. Klären Sie alle Auffälligkeiten, bevor Sie die Prüfung dokumentieren. Auch bei einem neuen Vergleich bleibt dieser offen."
+
+msgid "Acknowledgement comparison"
+msgstr "Vergleich der Empfangsbestätigung"
+
+msgid "Transfer"
+msgstr "Transfer"
+
+msgid "Data lines"
+msgstr "Datenzeilen"
+
+msgid "Coverage"
+msgstr "Abdeckung"
+
+msgid "One per release"
+msgstr "Eine Antwort je Freigabe"
+
+msgid "Check rows"
+msgstr "Zeilen kontrollieren"
+
+msgid "SHA-256 checksum"
+msgstr "SHA-256-Prüfsumme"
+
+msgctxt "release count"
+msgid "Accepted"
+msgstr "Akzeptiert"
+
+msgctxt "release count"
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+msgctxt "release count"
+msgid "Missing"
+msgstr "Fehlende Antworten"
+
+msgctxt "release count"
+msgid "Duplicate"
+msgstr "Doppelte Antworten"
+
+msgctxt "release count"
+msgid "Unknown"
+msgstr "Unbekannte Freigaben"
+
+msgid ""
+"Each release counts once. Only single replies to frozen releases count as "
+"accepted or rejected. The final response for the whole transfer is recorded "
+"separately."
+msgstr "Jede Freigabe zählt einmal. Nur wenn genau eine Antwort zu einer festgeschriebenen Freigabe vorliegt, zählt sie als angenommen oder abgelehnt. Die abschließende Antwort für den gesamten Transfer wird separat dokumentiert."
+
+msgid "Findings"
+msgstr "Auffälligkeiten"
+
+msgid "Every frozen release has one accepted reply."
+msgstr "Jede festgeschriebene Freigabe hat genau eine bestätigende Antwort."
+
+msgid "Frozen release"
+msgstr "Festgeschriebene Freigabe"
+
+msgid "Finding"
+msgstr "Auffälligkeit"
+
+msgid "Accepted lines"
+msgstr "Zeilen mit Annahme"
+
+msgid "Rejected lines"
+msgstr "Zeilen mit Ablehnung"
+
+msgctxt "acknowledgement findings"
+msgid "Follow-up"
+msgstr "Klärung"
+
+#, python-format
+msgid "Release %(release)s"
+msgstr "Freigabe %(release)s"
+
+msgctxt "frozen release"
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "Ask for the missing reply."
+msgstr "Bitten Sie um die fehlende Antwort."
+
+msgid "Check the original lines and confirm the transfer."
+msgstr "Prüfen Sie die ursprünglichen Zeilen und bestätigen Sie den zugehörigen Transfer."
+
+msgid "Confirm a single decision for this release."
+msgstr "Bestätigen Sie eine eindeutige Entscheidung für diese Freigabe."
+
+msgid "Clarify the rejection and any correction needed."
+msgstr "Klären Sie die Ablehnung und eventuell erforderliche Korrekturen."
+
+msgid "findings"
+msgstr "Auffälligkeiten"
+
+msgid "Acknowledgement compared"
+msgstr "Empfangsbestätigung verglichen"
+
+msgid "Acknowledgement reviewed"
+msgstr "Empfangsbestätigung geprüft"
+
+#, python-format
+msgid "%(count)s row"
+msgid_plural "%(count)s rows"
+msgstr[0] "%(count)s Zeile"
+msgstr[1] "%(count)s Zeilen"
+
+msgid "Void transfer"
+msgstr "Transfer annullieren"
+
+msgid "Record prior delivery"
+msgstr "Frühere Lieferung dokumentieren"
+
+msgid "Record handoff"
+msgstr "Übergabe dokumentieren"
+
+msgid "Download CSV"
+msgstr "CSV herunterladen"
+
+msgid "Download archive CSV"
+msgstr "Archiv-CSV herunterladen"
+
+msgid "Compare acknowledgement"
+msgstr "Empfangsbestätigung vergleichen"
+
+msgid "Record response"
+msgstr "Antwort dokumentieren"
+
+msgid "Do not send"
+msgstr "Nicht senden"
+
+msgid ""
+"Resolve each file’s findings with the sponsor. Recording the final response "
+"leaves these reviews open."
+msgstr "Klären Sie die Auffälligkeiten jeder Datei mit dem Sponsor. Auch nach dem Erfassen der abschließenden Antwort bleiben diese Prüfungen offen."
+
+msgid "Show comparisons to review"
+msgstr "Zu prüfende Vergleiche anzeigen"
+
+msgid "Historical results"
+msgstr "Historische Ergebnisse"
+
+msgid ""
+"One or more rows in this archive differ from the current release or have no "
+"eligible release."
+msgstr "Mindestens eine Zeile in diesem Archiv weicht von der aktuellen Freigabe ab oder hat keine übermittlungsfähige Freigabe."
+
+#, python-format
+msgid ""
+"Review the <a href=\"%(study_url)s\">transfer archive</a> for later "
+"deliveries."
+msgstr "Prüfen Sie im <a href=\"%(study_url)s\">Transferarchiv</a>, ob spätere Lieferungen vorliegen."
+
+#, python-format
+msgid ""
+"Check <a href=\"%(study_url)s\">%(code)s</a> for current releases before "
+"preparing another file."
+msgstr "Prüfen Sie die aktuellen Freigaben in <a href=\"%(study_url)s\">%(code)s</a>, bevor Sie eine weitere Datei vorbereiten."
+
+msgid "Transfer file"
+msgstr "Transferdatei"
+
+msgid "File name"
+msgstr "Dateiname"
+
+msgid "Specification"
+msgstr "Spezifikation"
+
+#, python-format
+msgid "Version %(version)s"
+msgstr "Version %(version)s"
+
+msgid "Prepared by"
+msgstr "Vorbereitet von"
+
+msgid "This file’s original status and history stay on record."
+msgstr "Der ursprüngliche Status und der Verlauf dieser Datei bleiben erhalten."
+
+#, python-format
+msgid ""
+"Deliver this file to %(sponsor)s through your agreed channel. Record the "
+"handoff here immediately after delivery. Downloading does not send it."
+msgstr "Übermitteln Sie die Datei über den vereinbarten Kanal an %(sponsor)s. Dokumentieren Sie die Übergabe direkt nach der Lieferung hier. Beim Herunterladen wird die Datei nicht gesendet."
+
+msgid ""
+"Record the sponsor’s response for the whole file. The archive copy contains "
+"exactly the rows prepared at the time."
+msgstr "Dokumentieren Sie die Antwort des Sponsors für die gesamte Datei. Die Archivkopie enthält exakt die ursprünglich vorbereiteten Zeilen."
+
+#, python-format
+msgid ""
+"Check the reason in History. Review any changes on <a "
+"href=\"%(study_url)s\">%(code)s</a> before preparing a replacement."
+msgstr "Prüfen Sie den Grund im Verlauf. Prüfen Sie Änderungen in <a href=\"%(study_url)s\">%(code)s</a>, bevor Sie eine Ersatzdatei vorbereiten."
+
+#, python-format
+msgid ""
+"This preparation cannot be downloaded or handed off. Discard any copies and "
+"return to <a href=\"%(study_url)s\">%(code)s</a>."
+msgstr "Diese Vorbereitung kann weder heruntergeladen noch übergeben werden. Verwerfen Sie vorhandene Kopien und kehren Sie zu <a href=\"%(study_url)s\">%(code)s</a> zurück."
+
+msgid ""
+"This file is the accepted archive. Later corrections appear in separate "
+"transfers."
+msgstr "Diese Datei ist die akzeptierte Archivkopie. Spätere Korrekturen erscheinen in eigenen Transfers."
+
+msgid "Later transfers"
+msgstr "Spätere Transfers"
+
+msgid "Acknowledgements"
+msgstr "Empfangsbestätigungen"
+
+msgid "Show all comparisons"
+msgstr "Alle Vergleiche anzeigen"
+
+msgid "No matching comparisons"
+msgstr "Keine passenden Vergleiche"
+
+msgid "The sponsor’s final batch response is recorded in History."
+msgstr "Die abschließende Antwort des Sponsors für den gesamten Transfer wird im Verlauf dokumentiert."
+
+msgid "No acknowledgements to review"
+msgstr "Keine Empfangsbestätigungen zu prüfen"
+
+msgid "Show all comparisons to check the history."
+msgstr "Zeigen Sie alle Vergleiche an, um den Verlauf zu prüfen."
+
+msgid "No acknowledgements compared"
+msgstr "Keine Empfangsbestätigungen verglichen"
+
+msgid ""
+"Compare a sponsor CSV to check each release. Record the final response "
+"separately."
+msgstr "Vergleichen Sie eine CSV-Datei des Sponsors, um jede Freigabe zu prüfen. Dokumentieren Sie die abschließende Antwort separat."
+
+msgid "Comparison"
+msgstr "Vergleich"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Compared by"
+msgstr "Verglichen von"
+
+msgid "Compared at"
+msgstr "Verglichen am"
+
+msgid "comparisons"
+msgstr "Vergleiche"
+
+msgid "Frozen results"
+msgstr "Fixierte Ergebnisse"
+
+msgid "File prepared"
+msgstr "Datei vorbereitet"
+
+msgid "Recorded by"
+msgstr "Dokumentiert von"
+
+#, python-format
+msgid ""
+"Use this form only to record a delivery that already happened. The file was "
+"prepared at <time datetime=\"%(iso_date)s\">%(date)s</time>. Check the file "
+"name and sponsor against the delivery record."
+msgstr "Verwenden Sie dieses Formular nur, um eine bereits erfolgte Lieferung zu dokumentieren. Die Datei wurde am <time datetime=\"%(iso_date)s\">%(date)s</time> vorbereitet. Gleichen Sie Dateinamen und Sponsor mit dem Liefernachweis ab."
+
+msgid ""
+"Each local test code has one sponsor code across all protocol versions. Use "
+"a different local code in an amendment when the sponsor needs a distinct "
+"code."
+msgstr "Jedem lokalen Testcode ist über alle Protokollversionen hinweg ein Sponsorcode zugeordnet. Benötigt der Sponsor einen eigenen Code, verwenden Sie in der Protokolländerung einen anderen lokalen Code."
+
+msgid "Void only an unsent file. Discard any downloaded copies."
+msgstr "Annullieren Sie nur eine noch nicht gesendete Datei. Verwerfen Sie alle heruntergeladenen Kopien."
+
+#. Translators: The CSV column name transfer is literal.
+#, python-format
+msgid ""
+"Enter <strong>%(batch)s</strong> in the transfer column on every line. Keep "
+"the original CSV under your transfer agreement. Only the checksum and "
+"comparison details are saved here."
+msgstr "Tragen Sie <strong>%(batch)s</strong> in jeder Zeile in die Spalte transfer ein. Bewahren Sie die ursprüngliche CSV-Datei gemäß der Transfervereinbarung auf. Hier werden nur die Prüfsumme und die Vergleichsdaten gespeichert."
+
+#, python-format
+msgid ""
+"Review <strong>%(comparison)s</strong> only after resolving all its findings "
+"with the sponsor. The decision for the whole transfer stays separate."
+msgstr "Prüfen Sie <strong>%(comparison)s</strong> erst, nachdem Sie alle Auffälligkeiten mit dem Sponsor geklärt haben. Die Entscheidung für den gesamten Transfer wird separat dokumentiert."
+
+#, python-format
+msgid ""
+"Open a study to prepare a file or record a response, or go to <a "
+"href=\"%(list_url)s?queue=acknowledgements\">Acknowledgements to review</a>."
+msgstr "Öffnen Sie eine Studie, um eine Datei vorzubereiten oder eine Antwort zu dokumentieren, oder rufen Sie <a href=\"%(list_url)s?queue=acknowledgements\">Zu prüfende Empfangsbestätigungen</a> auf."
+
+msgid "Filter studies"
+msgstr "Studien filtern"
+
+msgid "studies"
+msgstr "Studien"
+
+msgid "No studies match these filters"
+msgstr "Keine Studien entsprechen diesen Filtern"
+
+msgid "No studies assigned"
+msgstr "Keine Studien zugewiesen"
+
+msgid "Ask a study manager to assign you to a study."
+msgstr "Bitten Sie die Studienleitung, Sie einer Studie zuzuweisen."
+
+msgid "Study"
+msgstr "Studie"
+
+msgid "Sponsor"
+msgstr "Sponsor"
+
+msgid "Handoff"
+msgstr "Übergabe"
+
+msgid "Response"
+msgstr "Antwort"
+
+msgid "Row review"
+msgstr "Zeilenprüfung"
+
+msgctxt "file specification"
+msgid "None"
+msgstr "Keine"
+
+msgctxt "results to prepare"
+msgid "None"
+msgstr "Keine"
+
+msgid "Set up"
+msgstr "Einrichten"
+
+msgid "Locked"
+msgstr "Gesperrt"
+
+msgid "Needs specification"
+msgstr "Spezifikation erforderlich"
+
+msgid "On hold"
+msgstr "Zurückgestellt"
+
+msgid "Review rows"
+msgstr "Zeilen prüfen"
+
+msgid "Check releases"
+msgstr "Freigaben kontrollieren"
+
+msgid "Review findings"
+msgstr "Auffälligkeiten prüfen"
+
+msgid "Setup needed"
+msgstr "Einrichtung erforderlich"
+
+msgid "No new results"
+msgstr "Keine neuen Ergebnisse"
+
+#, python-format
+msgid "Specification %(version)s"
+msgstr "Spezifikation %(version)s"
+
+msgid "Revise specification"
+msgstr "Spezifikation überarbeiten"
+
+msgid "Prepare transfer"
+msgstr "Transfer vorbereiten"
+
+msgid "New specification"
+msgstr "Neue Spezifikation"
+
+msgid "Check the next file"
+msgstr "Nächste Datei prüfen"
+
+msgid "Check row findings with the sponsor separately from the final response."
+msgstr "Klären Sie Auffälligkeiten in den Zeilen unabhängig von der abschließenden Antwort mit dem Sponsor."
+
+msgid "Show transfers to review"
+msgstr "Zu prüfende Transfers anzeigen"
+
+#, python-format
+msgid ""
+"For at least one specimen, the last delivered revision differs from the "
+"current release or no release is eligible. Check <a "
+"href=\"%(changed_url)s\">%(transfer)s</a> and follow up with the sponsor. A "
+"correction appears in the preview only after release."
+msgstr "Bei mindestens einer Probe weicht die zuletzt gelieferte Revision von der aktuellen Freigabe ab oder es gibt keine übermittlungsfähige Freigabe. Prüfen Sie <a href=\"%(changed_url)s\">%(transfer)s</a> und klären Sie den Fall mit dem Sponsor. Korrekturen erscheinen erst nach der Freigabe in der Vorschau."
+
+msgid "Show affected transfers"
+msgstr "Betroffene Transfers anzeigen"
+
+msgid "Transfer archive"
+msgstr "Transferarchiv"
+
+msgid "Next transfer"
+msgstr "Nächster Transfer"
+
+msgid "Rows in preview"
+msgstr "Zeilen in der Vorschau"
+
+msgid ""
+"Delivered files remain available for download from their transfer records."
+msgstr "Gelieferte Dateien bleiben in den jeweiligen Transferdatensätzen zum Herunterladen verfügbar."
+
+#, python-format
+msgid ""
+"Do not send <a href=\"%(prepared_url)s\">%(prepared)s</a>. A release has "
+"changed. Void an unsent file or ask a supervisor to record a prior delivery."
+msgstr "Senden Sie <a href=\"%(prepared_url)s\">%(prepared)s</a> nicht. Eine Freigabe hat sich geändert. Annullieren Sie die ungesendete Datei oder bitten Sie die Laboraufsicht, eine frühere Lieferung zu dokumentieren."
+
+#, python-format
+msgid ""
+"Record the handoff for <a href=\"%(prepared_url)s\">%(prepared)s</a> or void "
+"it before preparing another file or changing the specification."
+msgstr "Dokumentieren Sie die Übergabe von <a href=\"%(prepared_url)s\">%(prepared)s</a> oder annullieren Sie den Transfer, bevor Sie eine andere Datei vorbereiten oder die Spezifikation ändern."
+
+msgid ""
+"A study manager needs to publish a protocol with tests before you can create "
+"a specification."
+msgstr "Die Studienleitung muss ein Protokoll mit Tests veröffentlichen, bevor Sie eine Spezifikation erstellen können."
+
+msgid ""
+"Set the sponsor’s test codes and column headings before preparing the first "
+"transfer."
+msgstr "Legen Sie die Testcodes des Sponsors und die Spaltenüberschriften fest, bevor Sie den ersten Transfer vorbereiten."
+
+msgid ""
+"Check these rows against the sponsor’s instructions. Preparing a transfer "
+"freezes the file for manual delivery."
+msgstr "Gleichen Sie diese Zeilen mit den Vorgaben des Sponsors ab. Beim Vorbereiten des Transfers wird die Datei für die manuelle Lieferung festgeschrieben."
+
+#, python-format
+msgid ""
+"This preview contains the first result. More will be available after handoff."
+msgid_plural ""
+"This preview contains the first %(count)s results. More will be available "
+"after handoff."
+msgstr[0] "Die Vorschau zeigt das erste Ergebnis. Weitere Ergebnisse stehen nach der Übergabe bereit."
+msgstr[1] "Die Vorschau zeigt die ersten %(count)s Ergebnisse. Weitere Ergebnisse stehen nach der Übergabe bereit."
+
+msgid ""
+"No released results are waiting for delivery. A newly approved correction or "
+"rejected file can add rows here."
+msgstr "Es stehen keine freigegebenen Ergebnisse zur Lieferung aus. Nach der Freigabe einer Korrektur oder der Ablehnung einer Datei können hier weitere Zeilen erscheinen."
+
+msgid "Released results"
+msgstr "Freigegebene Ergebnisse"
+
+msgid "Transfers"
+msgstr "Transfers"
+
+msgid "Show all transfers"
+msgstr "Alle Transfers anzeigen"
+
+msgid "No transfers at this step"
+msgstr "Keine Transfers in diesem Schritt"
+
+msgid "Show all transfers to check the history."
+msgstr "Zeigen Sie alle Transfers an, um den Verlauf zu prüfen."
+
+msgid "No deliveries are still affected."
+msgstr "Es gibt keine betroffenen Lieferungen mehr."
+
+msgid "Show all transfers to check earlier comparisons."
+msgstr "Zeigen Sie alle Transfers an, um frühere Vergleiche zu prüfen."
+
+msgid "No files were prepared for this study."
+msgstr "Für diese Studie wurden keine Dateien vorbereitet."
+
+msgid "Prepared files and sponsor responses will appear here."
+msgstr "Hier erscheinen vorbereitete Dateien und Antworten des Sponsors."
+
+msgid "No transfers yet"
+msgstr "Noch keine Transfers"
+
+msgid "Prepared at"
+msgstr "Vorbereitet am"
+
+msgid "Rows"
+msgstr "Zeilen"
+
+msgid "transfers"
+msgstr "Transfers"
+
+msgid "Study code, title or sponsor"
+msgstr "Studiencode, Titel oder Sponsor"
+
+msgid "Specification saved. Check the next file before preparing it."
+msgstr "Die Spezifikation wurde gespeichert. Prüfen Sie die nächste Datei, bevor Sie sie vorbereiten."
+
+msgid "Save specification"
+msgstr "Spezifikation speichern"
+
+msgid "File prepared. Download and deliver it through your agreed channel."
+msgstr "Die Datei wurde vorbereitet. Laden Sie sie herunter und übermitteln Sie sie über den vereinbarten Kanal."
+
+msgid "History"
+msgstr "Verlauf"
+
+msgid "The file checksum does not match the frozen transfer."
+msgstr "Die Prüfsumme der Datei stimmt nicht mit dem festgeschriebenen Transfer überein."
+
+msgid "Check the latest transfer state before continuing."
+msgstr "Prüfen Sie den aktuellen Transferstatus, bevor Sie fortfahren."
+
+msgid "Acknowledgement compared. The transfer is unchanged."
+msgstr "Die Empfangsbestätigung wurde verglichen. Der Transfer ist unverändert."
+
+msgid "This file was already compared. Showing the original comparison."
+msgstr "Diese Datei wurde bereits verglichen. Der ursprüngliche Vergleich wird angezeigt."
+
+msgid "This acknowledgement has no outstanding findings."
+msgstr "Zu dieser Empfangsbestätigung sind keine Auffälligkeiten offen."
+
+msgid "Review recorded. The transfer is unchanged."
+msgstr "Die Prüfung wurde dokumentiert. Der Transfer ist unverändert."
+
+msgid "EDC receipt CSV"
+msgstr "CSV-Datei der EDC-Empfangsbestätigung"
+
+#. Keep the profile EDC1 and the CSV values accepted and rejected literal.
+#, python-brace-format
+msgid "Use UTF-8 and 1 to {max_rows} data rows in up to 128 KiB. Repeat EDC1, the transfer ID, the receipt number and the full package SHA-256 on each line. Use one line per frozen release ID with accepted or rejected. Leave out participant details and results."
+msgstr "Verwenden Sie UTF-8 und 1 bis {max_rows} Datenzeilen bei höchstens 128 KiB. Geben Sie in jeder Zeile EDC1, die Transfer-ID, die Bestätigungsnummer und die SHA-256-Prüfsumme des gesamten Pakets an. Verwenden Sie pro festgeschriebener Freigabe-ID eine Zeile mit accepted oder rejected. Lassen Sie Angaben zu teilnehmenden Personen und Ergebnisse weg."
+
+msgid "An EDC package needs 1 to 100 frozen rows."
+msgstr "Ein EDC-Paket benötigt 1 bis 100 festgeschriebene Zeilen."
+
+msgid "The EDC package exceeds 1 MiB."
+msgstr "Das EDC-Paket ist größer als 1 MiB."
+
+msgid "Use the EDC receipt header shown on the form."
+msgstr "Verwenden Sie die im Formular angezeigte Kopfzeile der EDC-Empfangsbestätigung."
+
+#, python-format
+msgid "Line %(line)s needs six fields on a single line."
+msgstr "Zeile %(line)s muss sechs Felder in einer einzigen Zeile enthalten."
+
+#. Keep the profile EDC1 literal.
+#, python-format
+msgid "Use EDC1 on line %(line)s."
+msgstr "Verwenden Sie in Zeile %(line)s EDC1."
+
+#, python-format
+msgid "Check the receipt number on line %(line)s. Use the same 1 to 9 digits on every line, without a leading zero."
+msgstr "Prüfen Sie die Bestätigungsnummer in Zeile %(line)s. Verwenden Sie in jeder Zeile dieselbe 1- bis 9-stellige Nummer ohne führende Null."
+
+#, python-format
+msgid "The checksum on line %(line)s must match the full EDC package."
+msgstr "Die Prüfsumme in Zeile %(line)s muss mit der des gesamten EDC-Pakets übereinstimmen."
+
+msgid "This receipt number already identifies a different file. Ask the sponsor for a new number for a corrected receipt."
+msgstr "Diese Bestätigungsnummer gehört bereits zu einer anderen Datei. Bitten Sie den Sponsor um eine neue Nummer für die korrigierte Empfangsbestätigung."
+
+msgid "EDC receipt number"
+msgstr "EDC-Bestätigungsnummer"
+
+msgid "Compare EDC receipt"
+msgstr "EDC-Empfangsbestätigung vergleichen"
+
+msgid "File unavailable"
+msgstr "Datei nicht verfügbar"
+
+msgid "Download archived EDC package"
+msgstr "Archiviertes EDC-Paket herunterladen"
+
+msgid "Download EDC package"
+msgstr "EDC-Paket herunterladen"
+
+msgid "EDC package"
+msgstr "EDC-Paket"
+
+msgid "CSV SHA-256"
+msgstr "SHA-256-Prüfsumme der CSV-Datei"
+
+msgid "EDC package SHA-256"
+msgstr "SHA-256-Prüfsumme des EDC-Pakets"
+
+msgid "The EDC1 package adds a header to the same CSV. Use the format agreed with the sponsor."
+msgstr "Das EDC1-Paket ergänzt dieselbe CSV-Datei um eine Kopfzeile. Verwenden Sie das mit dem Sponsor vereinbarte Format."
+
+#, python-format
+msgid "EDC receipt %(receipt)s"
+msgstr "EDC-Empfangsbestätigung %(receipt)s"
+
+#, python-format
+msgid "<strong>%(batch)s.csv</strong> or <strong>%(batch)s.edc</strong>"
+msgstr "<strong>%(batch)s.csv</strong> oder <strong>%(batch)s.edc</strong>"
+
+#, python-format
+msgid "Use the header <strong class=\"text-break\">%(header)s</strong>. Keep the original receipt under your transfer agreement. A corrected receipt needs a new number."
+msgstr "Verwenden Sie die Kopfzeile <strong class=\"text-break\">%(header)s</strong>. Bewahren Sie die ursprüngliche Empfangsbestätigung gemäß Ihrer Transfervereinbarung auf. Eine korrigierte Empfangsbestätigung braucht eine neue Nummer."
+
+#: transfers/templates/transfers/list.html:8
+msgid "No studies available for transfer"
+msgstr "Keine Studien für den Transfer verfügbar"
+
+#: transfers/templates/transfers/list.html:9
+msgid "Ask a study manager to check your access to protected results."
+msgstr "Bitten Sie die Studienleitung, Ihren Zugriff auf die geschützten Ergebnisse zu prüfen."
+
+#: transfers/templates/transfers/study.html:35
+#, python-format
+msgid ""
+"For at least one requested test, the last delivered revision differs from the current "
+"release or no release is eligible. Check <a href=\"%(changed_url)s\">%(transfer)s</a> and "
+"follow up with the sponsor. A correction appears in the preview only after release."
+msgstr ""
+"Bei mindestens einem angeforderten Test weicht die zuletzt zugestellte Revision von der "
+"aktuellen Freigabe ab oder es gibt keine geeignete Freigabe. Prüfen Sie <a "
+"href=\"%(changed_url)s\">%(transfer)s</a> und klären Sie den Vorgang mit dem Sponsor. Eine "
+"Korrektur erscheint erst nach der Freigabe in der Vorschau."

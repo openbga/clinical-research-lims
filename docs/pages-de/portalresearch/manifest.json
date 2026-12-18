@@ -1,0 +1,95 @@
+{
+  "title": "Versandmanifest",
+  "purpose": "Sehen Sie die ursprüngliche Versandmeldung zu einer Studienvisite ein.",
+  "summary": "Prüfen Sie, was das Prüfzentrum für diese Visite gemeldet hat. Die ursprünglichen Barcodes und bestätigten Auslassungen bleiben im Versandmanifest erhalten, während das Labor Eingänge erfasst und Rückfragen bearbeitet.",
+  "tasks": [
+    {
+      "title": "Die ursprüngliche Versandmeldung prüfen",
+      "steps": [
+        "Gleichen Sie Studien- und Teilnahmecode mit [[Prüfzentrum]] und [[Geplant]] ab.",
+        "Prüfen Sie [[Versandmanifest-Referenz]] und [[Versandzeit]].",
+        "Prüfen Sie die [[Testcodes]] jeder Zeile zusammen mit [[Gemeldeter Barcode]] oder dem Status [[Nicht versandt]]."
+      ]
+    },
+    {
+      "title": "Den Stand nach dem Versand prüfen",
+      "steps": [
+        "Folgen Sie oben auf der Seite dem Link [[Visite]].",
+        "Prüfen Sie unter [[Behälter]] die Eingänge und unter [[Rückfragen des Labors]] etwaige Rückfragen zum Versand."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Versandmanifest erfasst]] bedeutet, dass die Versandmeldung gespeichert ist. Ob ein Behälter eingegangen ist, sehen Sie bei der Visite.",
+    "[[Erfasst]] zeigt, wann die Versandmeldung gespeichert wurde. Dieser Zeitpunkt kann nach der [[Versandzeit]] liegen.",
+    "Die ursprüngliche Versandmeldung ist schreibgeschützt. Wenden Sie sich bei einem Fehler mit Studiencode und [[Versandmanifest-Referenz]] an das Labor.",
+    "[[Außerhalb des Zeitfensters]] bezieht sich auf das Entnahmedatum. Den aktuellen Stand der Rückfragen sehen Sie bei der [[Visite]]."
+  ],
+  "sections": [
+    {
+      "title": "Versanddetails",
+      "paragraphs": [
+        "Pro Visite gibt es höchstens ein ursprüngliches Versandmanifest. Sie benötigen bei jedem Aufruf eine gültige Portalberechtigung sowie eine aktive Organisation, ein aktives Prüfzentrum und dessen aktive Studienzuordnung. Ist der Zugriff abgelaufen oder wurde er entzogen, können Sie auch selbst erfasste Versandmanifeste nicht mehr einsehen. Bitten Sie das Labor, Ihre Berechtigung zu prüfen, falls ein Link nicht mehr funktioniert."
+      ],
+      "items": [
+        {
+          "label": "Versandmanifest erfasst",
+          "description": "Für Studiencode, Teilnahmecode und Visite im Seitenkopf liegt eine Versandmeldung vor, auch wenn das Prüfzentrum nichts versandt hat. Bei „Studie gesperrt“ bleibt das Versandmanifest mit gültiger Portalberechtigung einsehbar. Wenden Sie sich bei Korrekturen an das Labor."
+        },
+        {
+          "label": "Versandmanifest-Referenz",
+          "description": "Die bei der Versandmeldung angegebene Versandreferenz oder Referenz des Prüfzentrums. Eine Referenz kann für mehrere Visiten gelten."
+        },
+        {
+          "label": "Prüfzentrum",
+          "description": "Name des Prüfzentrums der teilnehmenden Person und sein Code für die Studie."
+        },
+        {
+          "label": "Protokollversion",
+          "description": "Die Version des veröffentlichten Zeitplans, aus dem die Anforderungen dieser Visite stammen."
+        },
+        {
+          "label": "Geplant",
+          "description": "Das geplante Datum der Visite."
+        },
+        {
+          "label": "Geplantes Zeitfenster",
+          "description": "Erstes und letztes nach dem Protokoll der Visite zulässiges Datum. Beide Grenztage zählen dazu. Ist nur ein Datum angegeben, gilt das Zeitfenster nur für diesen Tag. Unter den Datumsangaben steht die Zeitzone des Labors."
+        },
+        {
+          "label": "Entnahmezeit",
+          "description": "Die für die Visite angegebene tatsächliche Entnahmezeit. „Unbekannt“ bedeutet, dass keine Zeit angegeben wurde und daher kein Datumsabgleich möglich war. Eine erfasste Zeit erscheint in der Zeitzone des Labors, die für die Versandmeldung verwendet wurde."
+        },
+        {
+          "label": "Außerhalb des Zeitfensters",
+          "description": "Das Entnahmedatum lag in der erfassten Zeitzone vor oder nach dem geplanten Zeitfenster. Jeder gemeldete Barcode eröffnet eine eigene Rückfrage zum Entnahmezeitpunkt. Die ursprünglichen Zeitangaben bleiben nach der Prüfung sichtbar."
+        },
+        {
+          "label": "Versandzeit",
+          "description": "Der Zeitpunkt, zu dem das Prüfzentrum die gemeldeten Behälter versandt hat. Wurde nichts versandt, steht hier der Zeitpunkt, an dem das Prüfzentrum dies erfasst hat."
+        },
+        {
+          "label": "Erfasst",
+          "description": "Der Zeitpunkt, zu dem das System das Versandmanifest gespeichert hat. Er wird getrennt von der angegebenen Versandzeit angezeigt."
+        }
+      ]
+    },
+    {
+      "title": "Gemeldete Behälter",
+      "items": [
+        {
+          "label": "Testcodes und Probenart",
+          "description": "Eine Zeile je erwartetem Behälter. Testcodes listet alle dafür geplanten Tests, den Code des ersten Tests zuerst. Wenden Sie sich an das Labor, wenn keine Zeilen vorhanden sind. Der Gesamtwert schließt ausgelassene Behälter ein."
+        },
+        {
+          "label": "Gemeldeter Barcode",
+          "description": "Der ursprüngliche Barcode dieser Zeile. „Nicht versandt“ bedeutet, dass das Prüfzentrum in der Versandmeldung bestätigt hat, dass es den Behälter nicht versandt hat."
+        },
+        {
+          "label": "Visite",
+          "description": "Über den Link „Visite“ oder den Namen der Visite oberhalb der Überschrift sehen Sie aktuelle Eingangsentscheidungen, unerwartete Eingänge und Rückfragen an das Prüfzentrum. „Studienvisiten“ führt zurück zur Liste."
+        }
+      ]
+    }
+  ]
+}

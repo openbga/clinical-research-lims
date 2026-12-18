@@ -1,0 +1,58 @@
+{
+  "title": "Registrar traslado de custodia",
+  "purpose": "Registre el cambio de ubicación de un recipiente recibido o una alícuota.",
+  "summary": "Introduzca la hora real del traslado y la nueva ubicación para añadir el movimiento al historial de custodia. Este registro es independiente de la recepción y de la decisión sobre las pruebas.",
+  "tasks": [
+    {
+      "title": "Registrar un movimiento",
+      "steps": [
+        "Compruebe que el código de barras corresponde al recipiente trasladado.",
+        "Compruebe la [[Hora del traslado]] e introduzca la [[Nueva ubicación]].",
+        "Seleccione [[Registrar traslado de custodia]]."
+      ]
+    },
+    {
+      "title": "Verificar el traslado",
+      "steps": [
+        "Vuelva a la muestra y compruebe la [[Última ubicación registrada]].",
+        "Busque la nueva fila en [[Custodia]] y compare la hora del evento con la hora de registro."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La nueva ubicación debe ser distinta de la última registrada.",
+    "La hora del traslado debe coincidir con la del último movimiento del recipiente o ser posterior.",
+    "El traslado no levanta una retención por el momento de la toma ni por falta de idoneidad.",
+    "Cada alícuota tiene su propio historial de custodia. Si traslada la muestra de origen, registre por separado cualquier traslado de la alícuota.",
+    "Un traslado se aplica al recipiente físico, incluso cuando varias pruebas comparten su código de barras."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Hora del traslado",
+          "description": "Introduzca la hora local del laboratorio. El valor inicial es la hora actual. Debe coincidir con la del último evento del recipiente o ser posterior, sin estar en el futuro."
+        },
+        {
+          "label": "Nueva ubicación",
+          "description": "Introduzca un código de ubicación distinto, de hasta 120 caracteres. Se convierte en la última ubicación registrada."
+        }
+      ]
+    },
+    {
+      "title": "Registros admitidos e historial",
+      "paragraphs": [
+        "Puede trasladar una muestra primaria aceptada, un recipiente retenido por el momento de la toma o en la recepción, o una alícuota. Los recipientes en tránsito, omitidos, faltantes o rechazados quedan excluidos. Al guardar, se añade un evento con la cuenta y la hora de registro. Los movimientos anteriores no se pueden editar."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "Puede consultar los registros de custodia anteriores durante el bloqueo del estudio. Para registrar otro traslado, el estudio debe estar abierto.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra los valores no vacíos que el formulario puede mostrar. Si no hay ninguno, vuelve al registro. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

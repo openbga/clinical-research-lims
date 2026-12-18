@@ -16,6 +16,7 @@ identical. KNOWN_LEAKS stays empty: a component that starts reading a page varia
 import re
 
 import pytest
+from django.core.paginator import Paginator
 from django.template import Context, Template
 
 DECOY_NAMES = [
@@ -29,7 +30,7 @@ DECOY_NAMES = [
     "action_url", "action_label", "noun", "filtered", "post_name", "paginate", "actor", "at",
     "by", "reason", "changes", "detail", "rule", "table", "flush", "collapsible", "body_class",
     "events", "newest_first", "empty_title", "empty_body", "placeholder", "search_id", "prefix",
-    "suffix", "ready_label", "identifier", "portal", "hook", "slots",
+    "suffix", "ready_label", "identifier", "portal", "hook", "slots", "fragment", "focus_heading",
 ]  # fmt: skip
 
 
@@ -99,6 +100,7 @@ CASES = {
     "source_footer": "{% load ui %}{% source_footer %}",
     "status": '{% load ui %}{% status label="Received" tone="success" %}',
     "panel": '{% load ui %}{% panel title="Organizations" %}Body{% endpanel %}',
+    "pagination": "{% load ui %}{% pagination page_obj=page fixed_size=True %}",
     "notice": '{% load ui %}{% notice tone="warning" %}Check this.{% endnotice %}',
     "sheet": '{% load ui %}{% sheet id="assign-sheet" title="Assign" below="sm" %}Body'
     "{% fill footer %}<button>Assign</button>{% endfill %}{% endsheet %}",
@@ -146,6 +148,7 @@ def test_include_ignores_page_variables_it_was_not_given(case, rf, django_user_m
         "real_form": RealForm(),
         "no_chips": [],
         "no_events": [],
+        "page": Paginator(range(4), 2).page(1),
         "toc": [("orgs", "Organizations")],
         "when": datetime(2026, 11, 9, 14, 5, tzinfo=UTC),
     }
@@ -157,3 +160,24 @@ def test_include_ignores_page_variables_it_was_not_given(case, rf, django_user_m
 
 def test_decoy_names_are_unique():
     assert len(DECOY_NAMES) == len(set(DECOY_NAMES))
+
+
+def test_panel_focus_and_pager_fragments_are_opt_in(rf):
+    request = rf.get("/studies/", {"other": "2"})
+    context = page_context(request, {"request": request, "page": Paginator(range(12), 2).page(3)})
+    ordinary = Template(
+        '{% load ui %}{% panel title="Work" %}{% pagination page_obj=page fixed_size=True %}'
+        "{% endpanel %}{% history_panel events=None %}{% endhistory_panel %}"
+    ).render(context)
+    assert "tabindex=" not in ordinary and not re.search(r'<a [^>]*href="[^"]*#', ordinary)
+    assert 'href="?other=2&amp;page=4"' in ordinary and "card-footer" not in ordinary
+    anchored = Template(
+        '{% load ui %}{% history_panel events=page heading_id="work-heading" focus_heading=True %}'
+        '{% fill footer %}{% pagination page_obj=page fixed_size=True page_parameter="work" '
+        'fragment="work-heading" %}{% endfill %}{% endhistory_panel %}'
+    ).render(context)
+    assert 'id="work-heading" tabindex="-1"' in anchored
+    assert anchored.count("vr-pagination") == anchored.count("card-footer") == 1
+    assert re.findall(r'<a [^>]*href="([^"]+)"', anchored) == [
+        f"?other=2&amp;work={number}#work-heading" for number in (1, 2, 4, 6)
+    ]

@@ -1,0 +1,72 @@
+{
+  "title": "Vérifier l’authentification à deux facteurs",
+  "purpose": "Confirmez une connexion ou une action sensible sur le compte avec un facteur déjà configuré.",
+  "summary": "Saisissez un code de votre application d’authentification ou un code de récupération pour terminer la connexion ou confirmer une action sensible sur le compte.",
+  "tasks": [
+    {
+      "title": "Terminer la connexion",
+      "steps": [
+        "Dans [[Code de l’application d’authentification ou code de récupération]], saisissez les six chiffres affichés par l’application ou un code de récupération à huit chiffres encore inutilisé.",
+        "Sélectionnez [[Connexion]]. Pour interrompre la tentative, sélectionnez [[Annuler]] et revenez à la page de connexion."
+      ]
+    },
+    {
+      "title": "Confirmer une action sensible",
+      "steps": [
+        "Saisissez le code dans [[Code de l’application d’authentification ou code de récupération]], puis sélectionnez [[Confirmer]]. L’action commencée reprend."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Chaque code de récupération est à usage unique.",
+    "Un code de l’application ne peut servir qu’une fois. Si le code vient d’être accepté, attendez le suivant.",
+    "Le nombre de tentatives avec un code incorrect est limité.",
+    "La confirmation d’un code est considérée comme récente pendant cinq minutes."
+  ],
+  "sections": [
+    {
+      "title": "Variantes de la page",
+      "paragraphs": [
+        "La variante de connexion exige une étape d’authentification à deux facteurs en cours pour un compte dont le facteur principal est activé. À défaut, la page renvoie vers la connexion. La variante de réauthentification exige un compte connecté et une méthode d’authentification par code déjà configurée et disponible. Elle peut s’ouvrir sans opération en attente. Ces pages vérifient les facteurs existants sans les configurer ni les réinitialiser."
+      ]
+    },
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Code de l’application d’authentification ou code de récupération",
+          "description": "Code actuel à six chiffres de l’application ou code de récupération inutilisé à huit chiffres, obligatoire. Un code de récupération est consommé dès qu’il est accepté. Le code temporaire (TOTP) utilise l’intervalle de 30 secondes par défaut. Un code déjà accepté ne peut pas être réutilisé même si l’intervalle est encore en cours. Le nombre de tentatives infructueuses est limité."
+        },
+        {
+          "label": "Connexion",
+          "description": "Dans la variante de connexion, valide le facteur, enregistre son utilisation et termine l’étape en cours."
+        },
+        {
+          "label": "Annuler",
+          "description": "Dans la variante de connexion uniquement, met fin à la tentative et revient à la page de connexion. Ce bouton est absent du formulaire de réauthentification."
+        },
+        {
+          "label": "Confirmer",
+          "description": "Dans la variante de réauthentification, enregistre une vérification récente du facteur, puis reprend l’action protégée ou ouvre la destination prévue dans l’application."
+        },
+        {
+          "label": "Options alternatives",
+          "description": "Dans la variante de réauthentification, Utilisez votre mot de passe s’affiche lorsqu’un mot de passe utilisable est disponible. La configuration livrée ne propose pas de clé de sécurité."
+        }
+      ]
+    },
+    {
+      "title": "Limites",
+      "paragraphs": [
+        "Un code accepté confirme le facteur configuré sur ce compte. Il n’atteste d’aucune qualification ni d’aucun rôle au laboratoire. La configuration livrée ne permet pas d’ignorer cette étape sur un navigateur de confiance. La réauthentification est considérée comme récente pendant cinq minutes. La connexion ordinaire et les actions sensibles suivent des règles distinctes."
+      ]
+    },
+    {
+      "title": "Activité de connexion",
+      "paragraphs": [
+        "Dans la variante de connexion, un code refusé donne lieu à un échec de connexion dans les journaux de l’application. La validation de toutes les étapes requises donne lieu à une seule connexion réussie. Les journaux mentionnent le nom d’utilisateur enregistré et ne contiennent jamais le code. L’annulation d’une tentative avant la connexion ne produit pas d’événement de déconnexion d’une session authentifiée. Les journaux suivent la politique de conservation de l’installation et sont conservés lors des réinitialisations de la base. La variante de réauthentification ne crée aucun événement de connexion ou de déconnexion.",
+        "Dans les deux variantes, un code refusé figure dans l’historique du compte sous « Échec de la connexion » ou « Échec de la réauthentification », avec le détail « Code de l’application d’authentification ou code de récupération refusé ». Si la limite d’échecs bloque le code avant de le vérifier, l’entrée indique « Trop de tentatives infructueuses » et « Tentative refusée avant la vérification du code », au plus une fois par minute pour une même adresse. Le code lui-même n’est jamais conservé. Une connexion réussie indique les facteurs validés, par exemple « Mot de passe et code de récupération »."
+      ]
+    }
+  ]
+}

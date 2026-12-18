@@ -1,0 +1,68 @@
+{
+  "title": "Protéger l’analyse",
+  "purpose": "Enregistrez la protection permanente d’un code d’analyse local publié.",
+  "summary": "Protégez le code local sélectionné dans cette étude. Tous ses résultats, antérieurs et futurs, nécessiteront une autorisation nominative.",
+  "tasks": [
+    {
+      "title": "Confirmer une protection permanente",
+      "steps": [
+        "Vérifiez l’étude et le code d’analyse local.",
+        "Indiquez dans [[Motif]] pourquoi vous protégez définitivement cette analyse.",
+        "Confirmez votre identité si demandé.",
+        "Sélectionnez [[Protéger l’analyse]]."
+      ]
+    },
+    {
+      "title": "Quitter sans enregistrer",
+      "steps": [
+        "Sélectionnez [[Annuler]].",
+        "Si demandé, sélectionnez [[Ignorer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le même code est protégé dans toutes les versions du protocole, même si la casse change.",
+    "La première protection restreint l’accès à tous les fichiers d’instrument et du promoteur de l’étude. Vérifiez que les bonnes personnes ont une autorisation.",
+    "La protection est irréversible. Les fichiers déjà téléchargés échappent au contrôle de l’application."
+  ],
+  "sections": [
+    {
+      "title": "Masquage des résultats",
+      "items": [
+        {
+          "label": "Protection permanente",
+          "description": "Le code d’étude et le code d’analyse publié sont fixes dans le formulaire. Le code peut provenir de toute version publiée et doit être dépourvu de protection. Toutes ses révisions antérieures et futures sont protégées, même si la casse change. Un code différent demande sa propre protection."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. Indiquez le motif de la décision. Il reste dans Historique des décisions avec votre compte et l’heure. Écartez les données d’identification, les résultats et les affectations de traitement."
+        },
+        {
+          "label": "Protéger l’analyse",
+          "description": "Enregistre la protection permanente dans une étude ouverte. La même autorisation s’applique à ce code et aux autres codes protégés de l’étude. L’autorisation et le rôle habituel sont nécessaires pour tous les fichiers d’instrument et du promoteur, archives et fichiers sans ce code compris. Les noms des analyses et le statut restent visibles selon les permissions habituelles."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Vous devez avoir un compte personnel actif du laboratoire et la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et de la supervision du laboratoire doivent aussi être affectés à l’étude. Les administrateurs accèdent à l’étude par leur rôle. Si demandé, confirmez votre identité avec le mot de passe, le code d’authentification ou le code de récupération demandé.",
+        "Le verrouillage empêche l’enregistrement. Après la réouverture, vérifiez les protections et les autorisations en cours avant de reprendre la décision."
+      ],
+      "items": [
+        {
+          "label": "Décision non enregistrée",
+          "description": "Une modification de la sélection, de l’accès ou de l’état de l’étude peut invalider la décision. En cas de refus, sélectionnez Vérifier les paramètres actuels et ouvrez de nouveau l’action. Le motif sans enregistrement peut rester visible. Corrigez les erreurs de champ si le formulaire reste disponible."
+        },
+        {
+          "label": "Annuler",
+          "description": "Annuler revient à Masquage des résultats sans enregistrer. Confirmez avec Ignorer les modifications si demandé."
+        },
+        {
+          "label": "Les modifications ont été enregistrées.",
+          "description": "Après enregistrement, la décision est consignée et la page Masquage des résultats s’ouvre. Les décisions antérieures restent dans l’historique."
+        }
+      ]
+    }
+  ]
+}

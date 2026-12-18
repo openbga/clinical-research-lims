@@ -1,0 +1,64 @@
+{
+  "title": "Codes de récupération",
+  "purpose": "Consultez les codes de secours inutilisés de votre authentification à deux facteurs.",
+  "summary": "Consultez les codes de récupération encore disponibles. Chacun permet de vous connecter une fois si vous perdez l’accès à votre application d’authentification.",
+  "tasks": [
+    {
+      "title": "Conserver vos codes de récupération",
+      "steps": [
+        "Copiez les codes inutilisés ou sélectionnez [[Télécharger les codes]] pour les enregistrer dans un fichier texte.",
+        "Gardez-les en lieu sûr, hors des dossiers du laboratoire."
+      ]
+    },
+    {
+      "title": "Remplacer les codes",
+      "steps": [
+        "Sélectionnez [[Générer de nouveaux codes]] et confirmez. Les anciens codes cessent de fonctionner."
+      ]
+    },
+    {
+      "title": "Poursuivre après la configuration d’un facteur obligatoire",
+      "steps": [
+        "Sélectionnez [[Continuer]] après avoir conservé vos codes. La page que vous vouliez ouvrir à la connexion s’affiche."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Chaque code de récupération fonctionne une seule fois. Le compteur indique combien des dix codes sont encore disponibles.",
+    "Vous pouvez revenir consulter les codes. Ouvrir cette page ne consomme aucun code.",
+    "Si vous perdez l’accès à l’application et aux codes, aucune récupération automatique du compte n’est prévue."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Nombre de codes disponibles",
+          "description": "Nombre de codes inutilisés sur le total prévu de dix. Une authentification réussie par code de récupération consomme le code utilisé."
+        },
+        {
+          "label": "Codes inutilisés",
+          "description": "Zone de texte en lecture seule qui contient uniquement les codes à huit chiffres inutilisés. Cette installation permet de les consulter plusieurs fois. La case J’ai enregistré mes codes de récupération est absente, car l’affichage unique est désactivé."
+        },
+        {
+          "label": "Télécharger les codes",
+          "description": "S’affiche s’il reste des codes inutilisés. Télécharge le fichier texte recovery-codes.txt qui les contient. Ce téléchargement n’a pas de page d’aide propre."
+        },
+        {
+          "label": "Générer de nouveaux codes",
+          "description": "Ouvre la confirmation de remplacement, disponible avec la règle par défaut qui autorise plusieurs consultations. La génération exige qu’un autre moyen d’authentification que les codes de récupération soit configuré."
+        },
+        {
+          "label": "Continuer",
+          "description": "S’affiche lorsque la session a été dirigée vers la configuration d’un second facteur exigé par le laboratoire. Ouvre une fois la page prévue lors de la connexion, ou la page de démarrage."
+        }
+      ]
+    },
+    {
+      "title": "Accès et état",
+      "paragraphs": [
+        "Vous devez être connecté, disposer d’un jeu de codes de récupération et avoir confirmé votre identité récemment, normalement dans les cinq dernières minutes. Si aucun jeu n’existe, la page est introuvable. Si tous les codes ont été utilisés, le compteur et la liste vide s’affichent et la génération est proposée, sans téléchargement. L’ouverture de cette page enregistre la consultation sans consommer de code. Conservez vos codes en lieu sûr, hors des dossiers du laboratoire. La page ne propose aucune récupération automatique du compte si vous perdez tous vos facteurs."
+      ]
+    }
+  ]
+}

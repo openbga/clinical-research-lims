@@ -1,0 +1,58 @@
+{
+  "title": "Authenticator-App aktivieren",
+  "purpose": "Richten Sie eine Authenticator-App mit zeitbasierten Codes für spätere Anmeldungen ein.",
+  "summary": "Richten Sie eine Authenticator-App als zweiten Schritt bei der Anmeldung mit Ihrem Konto ein.",
+  "tasks": [
+    {
+      "title": "Authenticator-App einrichten",
+      "steps": [
+        "Scannen Sie den QR-Code mit Ihrer Authenticator-App oder geben Sie das [[Authentifizierungsgeheimnis]] von Hand ein.",
+        "Geben Sie den aktuellen sechsstelligen App-Code in [[Authentifizierungscode]] ein.",
+        "Wählen Sie [[Aktivieren]]. Bei der ersten Einrichtung werden zehn Wiederherstellungscodes erzeugt und anschließend angezeigt."
+      ]
+    },
+    {
+      "title": "Einrichtung abbrechen",
+      "steps": [
+        "Verlassen Sie die Seite über die normale Kontonavigation. Erst „Aktivieren“ schließt die Einrichtung ab."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Beim Neuladen entstehen neue Einrichtungsdaten. Verwenden Sie den gerade angezeigten QR-Code.",
+    "Das Passwort wird erneut abgefragt, sofern Sie es nicht in den letzten fünf Minuten bestätigt haben. Das gilt auch unmittelbar nach der Anmeldung.",
+    "Bewahren Sie die Wiederherstellungscodes sicher auf. Damit können Sie sich anmelden, wenn Sie die App verlieren.",
+    "Die Authenticator-App ändert Ihre Laborrollen nicht.",
+    "Wenn Ihr Labor E-Mails versendet, erhalten Sie bei dieser Änderung eine Nachricht. So würden Sie bemerken, wenn jemand anderes sie vornimmt."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "QR-Code",
+          "description": "Scannen Sie den Code mit Ihrer Authenticator-App. Die Einrichtungsdaten gehören ausschließlich zum angemeldeten Konto."
+        },
+        {
+          "label": "Authentifizierungsgeheimnis",
+          "description": "Gesperrtes, schreibgeschütztes Einrichtungsgeheimnis unter dem QR-Code. Verwenden Sie es zur manuellen Einrichtung der App oder zur privaten Wiederherstellung ihrer Konfiguration."
+        },
+        {
+          "label": "Authentifizierungscode",
+          "description": "Geben Sie den aktuellen sechsstelligen Code aus der neu eingerichteten App ein. Das Feld ist erforderlich. Das Zeitintervall beträgt standardmäßig 30 Sekunden. Codes aus angrenzenden Intervallen werden abgelehnt. Bei einem falschen Code oder zu vielen Versuchen bleibt die Aktivierung unvollständig."
+        },
+        {
+          "label": "Aktivieren",
+          "description": "Prüft den Code und richtet die Authenticator-App (TOTP) ein. Sind noch keine Wiederherstellungscodes vorhanden, werden zehn achtstellige Codes erzeugt und auf der nächsten Seite angezeigt. Andernfalls kehren Sie zur Übersicht der Zwei-Faktor-Authentifizierung zurück. Bei aktivem E-Mail-Versand erhält die Konto-E-Mail-Adresse eine Nachricht zur Änderung. Die Änderung wird mit Kennungen, Art und Zeitpunkten als Audit-Ereignis erfasst. Das Hinzufügen einer App erzeugt eine einzige Nachricht. Sie erwähnt neue Codes nur, wenn diese zusammen mit der App erzeugt wurden. Bestehende Codes bleiben gültig."
+        }
+      ]
+    },
+    {
+      "title": "Voraussetzungen und Änderungen bei der Einrichtung",
+      "paragraphs": [
+        "Erfordert die Anmeldung und eine erneute Bestätigung per Passwort oder Code in den letzten fünf Minuten. Die Anmeldung allein zählt dafür nicht. Hat das Konto weder ein Passwort noch einen Code zur Bestätigung, wird nicht danach gefragt. Eine unbestätigte E-Mail-Adresse verhindert die Aktivierung in dieser Installation nicht. Ist bereits eine App aktiv, öffnet die Seite stattdessen die Deaktivierung. Das Neuladen eines noch nicht abgeschickten Formulars erzeugt neue Einrichtungsdaten. Verwenden Sie den aktuell angezeigten QR-Code oder das zugehörige Einrichtungsgeheimnis. Zum Abbrechen verlassen Sie die Seite über die normale Kontonavigation. Das Formular hat keine Schaltfläche zum Zurückgehen oder Abbrechen.",
+        "Verlangt das Labor einen zweiten Faktor für Ihr Konto, führt eine Anmeldung ohne diesen Faktor über „Zweiten Anmeldefaktor einrichten“ hierher. Bis zur erfolgreichen Aktivierung bleibt der übrige Zugriff gesperrt. Die Seite mit den Wiederherstellungscodes bietet dann „Fortfahren“ an."
+      ]
+    }
+  ]
+}

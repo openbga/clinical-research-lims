@@ -1,0 +1,129 @@
+{
+  "title": "Protokoll",
+  "purpose": "Prüfen Sie geplante Visiten, Zeitpunkte und erwartete Behälter für eine Protokollversion.",
+  "summary": "Solange die Studie offen ist, können Sie den Entwurf bis zur Veröffentlichung bearbeiten. Aktuelle und frühere Versionen zeigen den verbindlichen Plan der jeweils zugehörigen Visiten.",
+  "tasks": [
+    {
+      "title": "Einen Entwurf vervollständigen",
+      "steps": [
+        "Wählen Sie [[Visite hinzufügen]] und geben Sie den Studientag und das Zeitfenster an.",
+        "Klappen Sie jede Visite aus und wählen Sie für jeden erwarteten Behälter einmal [[Probenanforderung hinzufügen]].",
+        "Öffnen Sie [[Aktionen]] beim ersten Test und wählen Sie für jeden weiteren Test auf diesem Behälter [[Test hinzufügen]].",
+        "Prüfen Sie jedes [[Ergebnisformat]], jede Einheit und jede Liste zulässiger Codes, bevor Sie [[Protokoll veröffentlichen]] wählen."
+      ]
+    },
+    {
+      "title": "Lücken im Visitenplan finden",
+      "steps": [
+        "Folgen Sie dem Link unter [[Unvollständiger Besuchsplan]] zur ersten Visite ohne Probenanforderung.",
+        "Bei mehreren Visiten vergleichen Sie die erwarteten Behälter und Tests mit [[Alle ausklappen]]."
+      ]
+    },
+    {
+      "title": "Einen Entwurf korrigieren",
+      "steps": [
+        "Klappen Sie die Visite aus und wählen Sie [[Visite bearbeiten]], um Name, Zeitpunkt oder Zeitfenster zu ändern.",
+        "Öffnen Sie den Testcode zum Bearbeiten. Wählen Sie unter [[Aktionen]] die Option [[Test verschieben]] oder [[Entfernen]].",
+        "Entfernen Sie zuerst die Probenanforderungen, wenn Sie die ganze Visite entfernen möchten.",
+        "Wählen Sie [[Version bearbeiten]], um die Versionsbezeichnung des Sponsors vor der Veröffentlichung zu korrigieren."
+      ]
+    },
+    {
+      "title": "Eine Protokolländerung planen",
+      "steps": [
+        "Öffnen Sie die aktuelle Version und wählen Sie [[Protokolländerung beginnen]].",
+        "Gibt es bereits einen Entwurf, öffnen Sie ihn auf der Studienseite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die zugewiesene Studienleitung und Laboraufsicht dürfen einen offenen Entwurf bearbeiten. Administratoren dürfen Entwürfe jeder offenen Studie bearbeiten.",
+    "Der Hinweis [[Unvollständiger Besuchsplan]] bleibt, bis es mindestens eine Visite gibt und jede Visite mindestens eine Probenanforderung hat.",
+    "Bereits geplante Visiten behalten die veröffentlichte Zuordnung der Tests zu den Behältern und ihre Ergebnisformate.",
+    "Der Schutz folgt dem lokalen Testcode, auch bei geänderter Groß- oder Kleinschreibung. Prüfen Sie nach der Veröffentlichung, welche neuen Codes gesonderten Schutz brauchen.",
+    "Der erste Test kennzeichnet den Behälter. Tests auf demselben Behälter teilen sich einen Barcode."
+  ],
+  "sections": [
+    {
+      "title": "Visitenplan lesen",
+      "items": [
+        {
+          "label": "Zur Studie",
+          "description": "Suchen Sie nach Code, Titel oder Sponsor. Das Menü zeigt die passenden Codes und Titel nach Code sortiert in Gruppen von 20 an. Wählen Sie Zur Studie, um den Eintrag zu öffnen. Unabhängig von den Listenfiltern durchsucht das Menü alle Studien, auf die Sie Zugriff haben."
+        },
+        {
+          "label": "Protokoll",
+          "description": "Prüfen Sie Studie, Sponsor und Versionsbezeichnung. Veröffentlichte Versionen zeigen, wer sie wann veröffentlicht hat. Beim Entwurf steht die aktuelle Revision."
+        },
+        {
+          "label": "Geplante Visiten",
+          "description": "Die Visiten sind nach Studientag sortiert. Name und optionaler Zeitpunkt kennzeichnen jede Visite. Tage davor und danach erweitern das Zeitfenster um den Zieltermin. Exakter Tag bedeutet, dass beide Zeitspannen null sind."
+        },
+        {
+          "label": "Alle ausklappen und Alle einklappen",
+          "description": "Ab zwei Visiten können Sie alle ausklappen, um die Anforderungen zu vergleichen, oder alle einklappen, um den Plan zu überblicken. Sie können auch mehrere Visiten einzeln öffnen. Die erste ist standardmäßig geöffnet."
+        },
+        {
+          "label": "Unvollständiger Besuchsplan",
+          "description": "Fügen Sie einem leeren Plan eine Visite hinzu. Andernfalls nennt der Hinweis die Anzahl der Visiten ohne Probenanforderung und verlinkt die erste. Anforderung fehlt bleibt beim Einklappen der Visite sichtbar."
+        },
+        {
+          "label": "Testcode, Behälter und Probenart",
+          "description": "Jede Zeile steht für einen Test. Unter Behälter steht in jeder Zeile mit demselben Behälter der Code des ersten Tests. Die Visitenüberschrift zählt jeden Behälter einmal. Keine Probenanforderungen bedeutet, dass keine Behälter erwartet werden."
+        },
+        {
+          "label": "Ergebnisformat",
+          "description": "Numerisch zeigt die Berichtseinheit. Qualitativ steht für eine kurze Beobachtung. Kodiert zeigt die zulässigen Ergebniscodes in der Reihenfolge der Auswahl. Die Veröffentlichung legt Format, Einheit und Codeliste für Visiten dieser Version fest."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Bis zu 20 aktuelle Ereignisse zeigen Aktion, Konto, Zeitpunkt und gegebenenfalls den Grund. Neue Teständerungen zeigen auch nach einer Umbenennung den ursprünglichen Namen und Zeitpunkt der Visite sowie Testcode und Formatdetails. Eine Verschiebung zeigt beide Behältercodes. Ältere Einträge behalten ihre ursprünglichen Angaben."
+        }
+      ]
+    },
+    {
+      "title": "Aktionen je Version",
+      "items": [
+        {
+          "label": "Entwurf",
+          "description": "Probenanforderung hinzufügen legt auch bei gleicher Probenart einen separaten Behälter an. Wählen Sie den Testcode zum Bearbeiten. Nur leere Visiten lassen sich entfernen. Für die Veröffentlichung sind mindestens eine Visite und ein erwarteter Behälter je Visite erforderlich. Nach dem Speichern öffnet sich das Protokoll bei der betreffenden Visite, damit Sie die Probenanforderungen prüfen können."
+        },
+        {
+          "label": "Aktuell",
+          "description": "Die zuletzt veröffentlichte Version gilt für neue Registrierungen. Berechtigte Personen können eine Protokolländerung beginnen, wenn kein Entwurf offen ist."
+        },
+        {
+          "label": "Früher",
+          "description": "Der Plan bleibt für bereits zugehörige Visiten einsehbar. Beginnen Sie Änderungen von der aktuellen Version aus."
+        },
+        {
+          "label": "Gleichzeitige Änderungen",
+          "description": "Jede Änderung erhöht die Revision des gesamten Entwurfs. Wurde der Entwurf bearbeitet oder veröffentlicht, laden Sie das Protokoll neu und prüfen Sie den aktuellen Stand vor einem erneuten Versuch."
+        },
+        {
+          "label": "Version bearbeiten",
+          "description": "Berechtigte Personen können die Bezeichnung des Entwurfs korrigieren und müssen dafür einen Grund angeben. Die Visiten im Entwurf bleiben erhalten."
+        },
+        {
+          "label": "Ergebnismaskierung",
+          "description": "Der Änderungsentwurf weist die Studienverantwortlichen darauf hin, dass der Schutz demselben lokalen Code über Versionen hinweg folgt. Ein anderer Code muss nach Veröffentlichung gesondert geschützt werden. Alle Personen, die diese Einstellungen nutzen, brauchen die Berechtigung Darf die Ergebnismaskierung einer Studie verwalten. Studienleitung und Laboraufsicht brauchen eine aktive Zuweisung. Die Administration hat den Studienzugriff über ihre Rolle."
+        },
+        {
+          "label": "Aktionen",
+          "description": "Das Zeilenmenü ist nach Test und geplanter Visite benannt. Drücken Sie die Tabulatortaste, um es zu erreichen, die Eingabetaste zum Öffnen, die Pfeiltasten zur Auswahl und Esc zum Schließen. Bei deaktivierten Optionen steht der Grund im Menü."
+        },
+        {
+          "label": "Test hinzufügen, Test verschieben und Entfernen",
+          "description": "Test hinzufügen steht im Menü des ersten Tests und übernimmt dessen Probenart. Ein Test kann nur in einen anderen Behälter derselben Art in dieser geplanten Visite oder, wenn er gruppiert ist, in einen eigenen Behälter verschoben werden. Verschieben oder entfernen Sie zuerst die zusätzlichen Tests. Ein Test im eigenen Behälter braucht ein anderes zulässiges Ziel."
+        }
+      ]
+    },
+    {
+      "title": "Wer diese Seite öffnen kann",
+      "paragraphs": [
+        "Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement sehen die ihnen zugewiesenen Studien. Die Administration sieht alle Studien. Abrechnung und Portalkonten haben hier keinen Zugriff.",
+        "Bei der Meldung Studie gesperrt bleiben alle Versionen einsehbar. Das Bearbeiten oder Veröffentlichen eines Entwurfs und der Beginn einer Protokolländerung sind gesperrt."
+      ]
+    }
+  ]
+}

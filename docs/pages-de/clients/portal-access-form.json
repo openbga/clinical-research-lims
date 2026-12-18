@@ -1,0 +1,101 @@
+{
+  "title": "Portalzugriff",
+  "purpose": "Verknüpfen Sie ein Kundenportalkonto mit einem Kontakt, bestimmen Sie, was das Konto in seiner Organisation sehen darf, und legen Sie den letzten Zugriffstag fest.",
+  "summary": "Legen Sie fest, welche Prüfzentren das Konto sehen darf und wann der Zugriff endet. Die Auswahl bestimmt den Zugriff auf Studienvisiten, einschließlich der vom Konto erfassten Versandlisten.",
+  "tasks": [
+    {
+      "title": "Zugriff für ein neues Portalkonto einrichten",
+      "steps": [
+        "Wählen Sie den [[Verknüpfter Kontakt]], sofern das Konto einer Kontaktperson der Organisation gehört.",
+        "Wählen Sie unter [[Sichtbare Informationen für dieses Konto]] [[Gesamte Organisation]] oder [[Nur ausgewählte Prüfzentren]]. Markieren Sie die Zentren unter [[Ausgewählte Prüfzentren]].",
+        "Wählen Sie [[Zugriff speichern]]."
+      ]
+    },
+    {
+      "title": "Zugriff eines Kontos ändern",
+      "steps": [
+        "Ändern Sie den Kontakt oder den Zugriffsumfang, geben Sie den [[Änderungsgrund]] ein und wählen Sie [[Zugriff speichern]]."
+      ]
+    },
+    {
+      "title": "Zugriff bis zu einem bestimmten Tag gewähren",
+      "steps": [
+        "Wählen Sie bei [[Letzter Zugriffstag (optional)]] heute oder einen späteren Tag. Lassen Sie das Feld für unbefristeten Zugriff leer.",
+        "Wurde der Zugriff schon gespeichert, geben Sie den [[Änderungsgrund]] ein. Wählen Sie dann [[Zugriff speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bei [[Zugriff nicht festgelegt]] zeigt die Startseite die Daten der Organisation und ihre aktiven organisationsweiten Kontakte. Studienvisiten sind nicht verfügbar.",
+    "Nur die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration können das Formular öffnen. Ein Konto ist nur unter seiner eigenen Organisation zu finden.",
+    "Änderungen eines bestehenden Zugriffs erfordern einen Grund. Wurde der Zugriff seit dem Öffnen geändert, wird das Speichern abgelehnt. Ihre Eingaben bleiben erhalten.",
+    "Der Zugriff auf Prüfzentren endet nach dem letzten Tag in der Zeitzone des Labors. Danach kann das Konto auch frühere Versandlisten und Antworten nicht mehr einsehen.",
+    "Mit dem Formular bestimmen Sie, was ein Konto sehen darf. Die Anlage, Deaktivierung und Bearbeitung des Kontos selbst erfolgen separat."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Im Seitentitel steht der Name des Portalkontos der Organisation. Konten des Laborpersonals haben keinen Portalzugriff. Der Zugriff wird einmal je Portalkonto eingerichtet und danach bei Bedarf geändert."
+      ],
+      "items": [
+        {
+          "label": "Verknüpfter Kontakt",
+          "description": "Optional. Wählen Sie den Kontakt der Organisation, dem das Konto gehört, oder Kein verknüpfter Kontakt. Angeboten werden aktive Kontakte und der bereits verknüpfte Kontakt, auch wenn dieser inzwischen inaktiv ist. Die Verknüpfung gewährt keinen Zugriff auf Prüfzentren."
+        },
+        {
+          "label": "Sichtbare Informationen für dieses Konto",
+          "description": "Pflichtfeld. Gesamte Organisation umfasst alle aktiven Prüfzentren und Kontakte der Organisation. Nur ausgewählte Prüfzentren umfasst die gewählten Prüfzentren und die zugehörigen Kontakte sowie die Kontakte der gesamten Organisation."
+        },
+        {
+          "label": "Ausgewählte Prüfzentren",
+          "description": "Wählen Sie bei Nur ausgewählte Prüfzentren mindestens ein Prüfzentrum aus. Sie können aktive Prüfzentren dieser Organisation hinzufügen und bereits ausgewählte inaktive Prüfzentren behalten. Für inaktive Prüfzentren sind keine Studienvisiten verfügbar. Gesamte Organisation leert die Liste."
+        },
+        {
+          "label": "Letzter Zugriffstag (optional)",
+          "description": "Der Zugriff gilt bis zum Ende dieses Tags und endet zu Beginn des Folgetags in der Zeitzone des Labors beim Speichern. Eine spätere Änderung der Zeitzone verschiebt das gespeicherte Ende nicht. Eine neu gewählte Frist muss heute oder später enden und innerhalb der nächsten 100 Jahre liegen. Lassen Sie einen angezeigten Tag unverändert, bleibt das gespeicherte Ende auch bei einem bereits verstrichenen Tag erhalten. Ein leeres Feld bedeutet unbefristeten Zugriff. Wenn Sie nur das Enddatum eines bestehenden Zugriffs ändern, müssen Sie den Grund angeben."
+        },
+        {
+          "label": "Änderungsgrund",
+          "description": "Sichtbar und verpflichtend, sobald der Zugriff schon einmal gespeichert wurde. Der Grund wird mit der Änderung im Zugriffsverlauf gespeichert. Beim erstmaligen Speichern wird kein Grund abgefragt."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff auf Studiendaten",
+      "paragraphs": [
+        "Eine Visite setzt aktuellen Zugriff auf ihr Prüfzentrum voraus. Die Organisation, das Prüfzentrum und dessen Studienzuordnung müssen aktiv sein. Das wird beim Öffnen einer Visite oder Versandliste, beim Erfassen eines Versands und beim Beantworten einer Rückfrage geprüft.",
+        "Wird der Zugriff auf ein Prüfzentrum entzogen, sind seine früheren Visiten, Versandlisten und Antworten für dieses Konto nicht mehr verfügbar. Ihr Verlauf bleibt im Labor erhalten. Das Portal zeigt keine Laborergebnisse oder internen Notizen."
+      ]
+    },
+    {
+      "title": "Hinweise und Speichern",
+      "items": [
+        {
+          "label": "Zugriff nicht festgelegt",
+          "description": "Für diese Organisation wurde kein Zugriff gespeichert, das Konto wurde zu ihr verschoben oder der aktuelle Zugriff umfasst keine Prüfzentren. Die Startseite zeigt weiterhin die Organisation und ihre organisationsweiten Kontakte. Speichern Sie ausgewählte Prüfzentren oder die gesamte Organisation, um berechtigte Studienvisiten zugänglich zu machen."
+        },
+        {
+          "label": "Zugriff abgelaufen",
+          "description": "Der letzte Zugriffstag ist verstrichen. Frühere Visiten, Versandlisten und Rückfragen sind auch dann nicht mehr verfügbar, wenn das Konto sie erfasst hat. Wählen Sie heute oder einen späteren Tag oder entfernen Sie das Datum. Speichern Sie mit einer Begründung, um den Zugriff wiederherzustellen."
+        },
+        {
+          "label": "Zugriff speichern",
+          "description": "Speichert und kehrt mit «Der Portalzugriff wurde gespeichert.» zur Organisationsseite zurück. Das Protokoll enthält Konto, Kontakt, Zugriffsumfang, Prüfzentren, Ablauf und Grund. Ohne Änderung erscheint «Ändern Sie vor dem Speichern mindestens eine Angabe.»"
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zur Organisationsseite zurück."
+        },
+        {
+          "label": "Zwischenzeitliche Änderung",
+          "description": "Hat sich der Zugriff seit dem Öffnen des Formulars geändert, wird das Speichern abgelehnt und «Der Portalzugriff dieses Kontos wurde geändert. Laden Sie die Seite neu und prüfen Sie den aktuellen Zugriff.» angezeigt. Wurde das Konto inzwischen einer anderen Organisation zugeordnet, bittet die Meldung darum, das Konto neu zu laden und dort den Zugriff festzulegen."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Sobald Zugriff eingerichtet ist, stehen die protokollierten Änderungen mit Person, Uhrzeit und Grund in zeitlich aufsteigender Reihenfolge im Verlauf unter dem Formular."
+        }
+      ]
+    }
+  ]
+}

@@ -5,16 +5,14 @@
 // by content. Loaded by the widget itself; safe to load more than once.
 (function () {
   "use strict";
+
+  var uiText = window.vrUi.text;
   if (window.vrFiles) {
     window.vrFiles.scan(document);
     return;
   }
 
-  function size(bytes) {
-    if (bytes < 1024) return bytes + " bytes";
-    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
-    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-  }
+  var size = window.vrUi.fileSize;
 
   function extension(name) {
     var dot = name.lastIndexOf(".");
@@ -53,16 +51,16 @@
         var ext = extension(file.name);
         var image = /^image\//.test(file.type);
         if (allowed.indexOf(ext) < 0 && !(image && ["jpg", "jpeg", "png", "gif", "webp", "tif", "tiff"].indexOf(ext) >= 0)) {
-          found.push(file.name + ": this type of file is not accepted.");
+          found.push(uiText("fileRefused", { name: file.name }));
         }
-        if (file.size === 0) found.push(file.name + ": the file is empty.");
-        if (file.size > maxFile) found.push(file.name + ": larger than " + size(maxFile) + ".");
+        if (file.size === 0) found.push(uiText("fileEmpty", { name: file.name }));
+        if (file.size > maxFile) found.push(uiText("fileLarge", { name: file.name, limit: size(maxFile) }));
       });
-      if (chosen.length > maxFiles) found.push("Attach at most " + maxFiles + " files at a time.");
-      if (total > maxTotal) found.push("The files add up to " + size(total) + "; the limit is " + size(maxTotal) + ".");
+      if (chosen.length > maxFiles) found.push(field.dataset.vrFilesLimit);
+      if (total > maxTotal) found.push(uiText("filesLarge", { total: size(total), limit: size(maxTotal) }));
       if (submitting && retry && !retry.querySelector("input[type=checkbox]").checked &&
           chosen.length < retry.querySelectorAll("input[type=hidden]").length) {
-        found.push("Choose the listed files again or confirm you want to leave some out.");
+        found.push(uiText("fileRetry"));
       }
       return found;
     }
@@ -80,8 +78,8 @@
         meta.textContent = size(file.size);
         item.append(label, meta);
         if (canEdit) {
-          var remove = window.vrUi.button("Remove", "quiet", true);
-          remove.setAttribute("aria-label", "Remove " + file.name);
+          var remove = window.vrUi.button(uiText("remove"), "quiet", true);
+          remove.setAttribute("aria-label", uiText("removeFile", { name: file.name }));
           remove.addEventListener("click", function () {
             chosen.splice(index, 1);
             sync();

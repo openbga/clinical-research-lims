@@ -1,0 +1,88 @@
+{
+  "title": "Confirme su identidad",
+  "purpose": "Confirme su identidad antes de la primera consulta de información de pacientes de la sesión si su laboratorio lo exige.",
+  "summary": "El laboratorio le pide que confirme su identidad antes de mostrarle información de pacientes por primera vez en esta sesión. Una vez confirmada, puede consultarla hasta que termine la sesión.",
+  "tasks": [
+    {
+      "title": "Confirmar su identidad y volver",
+      "steps": [
+        "Según lo que se le pida, introduzca [[Su contraseña]], un [[Código de la aplicación de autenticación o de recuperación]] o ambos.",
+        "Seleccione [[Confirmar]]. Volverá a la página anterior con un aviso de que puede consultar información de pacientes hasta que termine la sesión.",
+        "Vuelva a seleccionar la opción para mostrar la información. Antes de confirmar no se mostró ningún dato."
+      ]
+    },
+    {
+      "title": "Volver sin confirmar",
+      "steps": [
+        "Seleccione [[Cancelar]]. Volverá a la página anterior sin mostrar ninguna información de pacientes."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo se le pide una confirmación por inicio de sesión. Puede volver a consultar la información hasta que cierre sesión, vuelva a iniciar sesión o la sesión termine.",
+    "Cada consulta queda registrada con su nombre y la hora, aunque no se le haya pedido confirmación.",
+    "Si confirmó su identidad para otro cambio hace menos de 5 minutos, no se le vuelve a pedir. El inicio de sesión por sí solo no cuenta.",
+    "Si se rechaza la contraseña o el código, se registra Error al volver a autenticar en el historial y el intento cuenta para el límite de inicios de sesión fallidos.",
+    "Si su cuenta carece de contraseña y de aplicación de autenticación, no podrá confirmar su identidad ni consultar esa información mientras el laboratorio exija la confirmación."
+  ],
+  "sections": [
+    {
+      "title": "Cuándo aparece esta página",
+      "paragraphs": [
+        "El laboratorio puede pedir al personal que confirme su identidad antes de mostrar información de pacientes por primera vez en cada sesión del navegador. La regla está en el panel «Mostrar información de pacientes» de «Configuración de seguridad». Al solicitar esos datos por primera vez, se abre esta página. Esa primera solicitud no lee, muestra ni registra información.",
+        "Ninguna página de estudio muestra la identidad de los participantes. Mantenga fuera de la aplicación la clave que vincula el código de cada participante con su identidad.",
+        "Las páginas del portal y de los estudios no muestran datos identificativos. Mantenga la clave de identificación de los participantes fuera de la aplicación.",
+        "Si el laboratorio no exige confirmación o ya confirmó su identidad en este inicio de sesión, se le devuelve directamente a la página anterior o, si se desconoce, al panel de control. Si ya confirmó su identidad para otro cambio en los últimos 5 minutos, vuelve sin ver el formulario y la confirmación se aplica a las consultas de información de pacientes durante el resto de este inicio de sesión."
+      ]
+    },
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Su contraseña",
+          "description": "Aparece si su cuenta tiene contraseña. Introduzca su contraseña actual. La ayuda indica lo que se le pide y que no tendrá que volver a confirmar antes de consultar información de pacientes hasta que cierre sesión o esta termine. Si deja el campo vacío, se le pedirá la contraseña. Si se rechaza, se indica que es incorrecta. Si se acepta la contraseña pero se rechaza el código, vuelva a introducir ambos. La página no conserva la contraseña."
+        },
+        {
+          "label": "Código de la aplicación de autenticación o de recuperación",
+          "description": "Aparece si su cuenta tiene una aplicación de autenticación. Introduzca un código de la aplicación o un código de recuperación sin usar, que quedará consumido. Si deja el campo vacío, se le pedirá un código de uno de estos dos tipos. Si se rechaza, se indica que es incorrecto. La contraseña se comprueba primero. Si se rechaza, no se comprueba el código y aún puede usarlo."
+        },
+        {
+          "label": "Confirmar",
+          "description": "Comprueba los datos introducidos. Si se aceptan, este inicio de sesión queda confirmado para las consultas de información de pacientes. Vuelve a la página anterior con un mensaje que confirma que puede consultar esos datos hasta que termine la sesión. Para ver un dato, vuelva a solicitarlo. No se muestra automáticamente."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la página anterior sin confirmar su identidad ni mostrar información de pacientes."
+        }
+      ]
+    },
+    {
+      "title": "Duración de la confirmación",
+      "paragraphs": [
+        "La confirmación dura hasta que seleccione Cerrar sesión, vuelva a iniciar sesión (aunque use la misma cuenta y navegador), se alcance un límite de sesión, se establezca una nueva contraseña para su cuenta o su cuenta se desactive. La confirmación corresponde a su cuenta y a este inicio de sesión. Si se inicia sesión con otra cuenta en el mismo navegador, se le pide su propia confirmación.",
+        "También cuenta una confirmación en los últimos 5 minutos de este inicio de sesión para otro cambio que la requiera. Puede ser en los ajustes de seguridad, en la administración de cuentas, al confirmar su contraseña o al introducir un código para cambiar sus propios ajustes de autenticación de doble factor. Debe abarcar todos los factores de su cuenta. El inicio de sesión por sí solo no cuenta, ni tampoco las confirmaciones de sesiones anteriores.",
+        "Vuelve a la página desde la que solicitó ver los datos si pertenece a este sitio. En los demás casos vuelve al panel de control."
+      ]
+    },
+    {
+      "title": "Intentos rechazados",
+      "paragraphs": [
+        "Si se rechaza la contraseña o el código, se registra Error al volver a autenticar en su Historial de inicios de sesión y el intento cuenta para el límite de intentos fallidos. Si el límite impide un intento, se registra Demasiados intentos fallidos. Lo que usted introduce nunca se guarda, se escribe en los registros de la aplicación ni se incluye en auditoría."
+      ],
+      "items": [
+        {
+          "label": "Su cuenta no tiene contraseña para confirmar su identidad, por lo que no puede consultar información de pacientes mientras el laboratorio exija esta confirmación. Establezca primero una contraseña en Cambiar contraseña.",
+          "description": "Su cuenta carece de contraseña y de aplicación de autenticación. No aparecen campos ni el botón Confirmar. Establezca una contraseña desde Cambiar contraseña, en el menú de la cuenta, y vuelva a solicitar la información de pacientes."
+        },
+        {
+          "label": "Demasiados intentos fallidos. Inténtelo más tarde.",
+          "description": "Se alcanzó el límite de inicios de sesión fallidos. Se rechazó el intento antes de comprobar la contraseña o el código. Espere unos minutos y vuelva a intentarlo."
+        },
+        {
+          "label": "Hubo demasiados intentos de confirmar su identidad. Espere un minuto y vuelva a intentarlo.",
+          "description": "Aparece tras 10 intentos en un minuto con su cuenta. También cuentan los intentos en las páginas que le piden confirmar su contraseña. No se comprueba ningún dato y el rechazo no figura en el Historial de inicios de sesión."
+        }
+      ]
+    }
+  ]
+}

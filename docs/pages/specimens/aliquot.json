@@ -26,7 +26,8 @@
   "good_to_know": [
     "Only an accepted primary container is eligible.",
     "The child has its own barcode and custody history.",
-    "An aliquot does not count as another receipt or receive an independent scheduled test."
+    "An aliquot does not count as another receipt or receive an independent scheduled test.",
+    "All scheduled tests stay on the accepted primary container when you record an aliquot."
   ],
   "sections": [
     {
@@ -55,7 +56,9 @@
     {
       "title": "Access and changes",
       "paragraphs": [
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Choose Cancel and, if asked, Discard changes to leave without saving. If another change takes precedence, reopen the record and review it before trying again.",
+        "A study lock prevents recording new aliquots.",
+        "If a lock stops your save and you still have access, Submitted text shows any nonblank values the form can display. If there are none, you return to the record. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -73,6 +76,10 @@
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
     "specimens/templates/specimens/action.html",
-    "templates/includes/form_page.html"
+    "templates/includes/form_page.html",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

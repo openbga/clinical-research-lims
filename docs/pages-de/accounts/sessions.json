@@ -1,0 +1,95 @@
+{
+  "title": "Aktive Sitzungen",
+  "purpose": "Sehen Sie, in welchen Browsern Ihr Konto gerade angemeldet ist. Beenden Sie unbekannte oder nicht mehr benötigte Sitzungen.",
+  "summary": "Hier sehen Sie, in welchen Browsern Ihr Konto gerade angemeldet ist und wann die Sitzungen begonnen haben und zuletzt aktiv waren. Beenden Sie unbekannte oder nicht mehr benötigte Sitzungen.",
+  "tasks": [
+    {
+      "title": "Sitzung in einem nicht mehr genutzten Browser beenden",
+      "steps": [
+        "Suchen Sie die Zeile anhand von Browser, Adresse und Uhrzeiten.",
+        "Wählen Sie in dieser Zeile [[Abmelden]] und bestätigen Sie. Der betroffene Browser zeigt bei seiner nächsten Anfrage die Anmeldeseite an."
+      ]
+    },
+    {
+      "title": "Alle anderen Sitzungen beenden",
+      "steps": [
+        "Wählen Sie [[Alle anderen Sitzungen beenden]] und bestätigen Sie.",
+        "Die Meldung nennt die Zahl der beendeten Sitzungen, einschließlich derer, die nach dem Öffnen der Seite begonnen haben."
+      ]
+    },
+    {
+      "title": "Prüfen, ob jemand anderes Ihr Konto benutzt",
+      "steps": [
+        "Achten Sie auf unbekannte Browser, Adressen oder Anmeldezeiten. Beenden Sie eine solche Sitzung und ändern Sie danach Ihr Passwort im Kontomenü."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nach dem Beenden ist eine erneute Anmeldung möglich. Wenn jemand Ihr Passwort kennen könnte, ändern Sie es. Dadurch werden auch Ihre übrigen Sitzungen beendet.",
+    "Nicht gespeicherte Eingaben gehen in einem abgemeldeten Browser verloren.",
+    "Browsername und Adresse beruhen auf den Angaben von Browser und Netzwerk bei der Anmeldung und können fehlerhaft sein.",
+    "Eine Sitzung verschwindet auch bei Erreichen eines Labor-Sitzungslimits oder nach einer Abmeldung in ihrem Browser. Der [[Anmeldeverlauf]] zeigt Zeitpunkt und Grund.",
+    "Bei einem gemeinsam genutzten Demokonto sehen Sie nur Ihre eigene Sitzung. Die anderen gehören anderen Besuchern."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff auf diese Seite",
+      "paragraphs": [
+        "Alle angemeldeten Konten im Laborbereich und Kundenportal können die Seite über „Aktive Sitzungen“ im Kontomenü öffnen. Sie zeigt nur Sitzungen des eigenen Kontos. Selbst ein Superuser sieht in der Administrationskonsole nur, wie viele Ihrer Sitzungen offen sind. Uhrzeiten, Browser und Adressen sind dort ausgeblendet.",
+        "Bei einem gemeinsam genutzten Demokonto, dessen Passwort die Installation auf der Anmeldeseite veröffentlicht, sehen Sie nur die derzeit verwendete Sitzung und einen Hinweis zur Anzahl weiterer offener Sitzungen. Die Schaltflächen zum Abmelden fehlen. Die anderen Sitzungen gehören anderen Besuchern und können weder gelistet noch hier beendet werden."
+      ]
+    },
+    {
+      "title": "Spalten",
+      "items": [
+        {
+          "label": "Browser",
+          "description": "Browser und Betriebssystem gemäß den bei der Anmeldung gemeldeten Angaben, etwa „Firefox unter Windows“. Wenn kein Browser erkannt wurde, erscheint „Unbekannter Browser“. „Dieser Browser“ kennzeichnet die von Ihnen gerade verwendete Sitzung. Sie steht immer zuerst."
+        },
+        {
+          "label": "Adresse bei der Anmeldung",
+          "description": "Netzwerkadresse, von der die Sitzung laut Installation gestartet wurde. Bei Verwendung eines Proxys muss in den Sicherheitseinstellungen hinterlegt sein, welchem Proxy die Installation vertraut. Andernfalls steht in jeder Zeile die Proxyadresse. Es steht keine Adresse zur Verfügung, wenn die Anmeldung vor Einführung der Erfassung erfolgte oder keine Adresse verfügbar war."
+        },
+        {
+          "label": "Angemeldet",
+          "description": "Zeitpunkt der Anmeldung in der Zeitzone des Labors."
+        },
+        {
+          "label": "Letzte Aktivität",
+          "description": "Zeitpunkt, zu dem die Sitzung zuletzt eine Seite geöffnet, gespeichert, gesucht oder „Angemeldet bleiben“ gewählt hat. Lesen, Tippen und die automatischen Prüfungen der verbleibenden Zeit zählen nicht mit."
+        },
+        {
+          "label": "Offene Sitzungen",
+          "description": "Die Zahl neben der Überschrift gibt die Anzahl der angezeigten Zeilen an."
+        },
+        {
+          "label": "Anmeldeverlauf",
+          "description": "Der Link unter der Liste zeigt die Anmeldungen Ihres Kontos der letzten 90 Tage, beendete Sitzungen mit dem jeweiligen Grund sowie fehlgeschlagene und verweigerte Anmeldeversuche."
+        }
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "items": [
+        {
+          "label": "Abmelden",
+          "description": "Erscheint in der Zeile jeder anderen Sitzung. Nach der Bestätigung endet diese Sitzung. Ihr Browser zeigt bei der nächsten Anfrage die Anmeldeseite mit dem Hinweis an, dass er von einer anderen Sitzung Ihres Kontos aus abgemeldet wurde. War die Sitzung schon durch Abmeldung oder ein Limit beendet, wird sie nicht noch einmal abgemeldet. Die Meldung weist darauf hin. Bei Überschreiten eines Limits wird dieses als Grund für das Sitzungsende erfasst. Ihre aktuelle Sitzung hat keine solche Schaltfläche. Verwenden Sie dafür „Abmelden“ im Kontomenü."
+        },
+        {
+          "label": "Alle anderen Sitzungen beenden",
+          "description": "Steht im Seitenkopf, wenn eine weitere Sitzung aufgelistet ist. Nach der Bestätigung enden alle zu diesem Zeitpunkt geöffneten anderen Sitzungen Ihres Kontos, auch wenn sie erst nach dem Öffnen der Seite begonnen haben. Die Meldung nennt die Anzahl insgesamt und die Anzahl der später begonnenen Sitzungen. In diesem Browser bleiben Sie angemeldet."
+        }
+      ]
+    },
+    {
+      "title": "Regeln und Protokollierung",
+      "paragraphs": [
+        "Eine Sitzung erscheint in der Liste, solange sie offen ist und nach der Serverzeit beide Sitzungsgrenzen einhält. Wird ein Browser ohne Abmeldung geschlossen, bleibt seine Sitzung bis zum Erreichen einer Grenze sichtbar. Beendete Sitzungen verschwinden aus der Liste. Ihre Anmeldung und Abmeldung samt Grund bleiben im Anmeldeverlauf erhalten.",
+        "Abmeldungen auf dieser Seite werden als Audit-Ereignis mit den beendeten Sitzungen ohne Browser- oder Adressangaben, im Anmeldeprotokoll und im Anmeldeverlauf als „Von einer anderen Sitzung aus abgemeldet“ erfasst. Eine gerade gespeicherte Änderung in der betroffenen Sitzung wird zuerst abgeschlossen. Versucht die Sitzung danach, eine Änderung zu beginnen, wird sie verweigert und der Browser abgemeldet.",
+        "Endet Ihre eigene Sitzung, während diese Seite geöffnet ist, etwa durch Abmeldung von einem anderen Browser aus oder durch ein Sitzungslimit, wird eine von ihr abgeschickte Abmeldung verweigert. Sie gelangen zur Anmeldeseite.",
+        "Erreicht eine Sitzung während der Abmeldung ein Sitzungslimit, wird dieses Limit als Grund für das Ende erfasst.",
+        "Die Abmeldung beendet lediglich die Sitzungen. Ihr Passwort, Ihr zweiter Faktor und Ihre Zugriffsrechte bleiben erhalten."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Transfer annullieren",
+  "purpose": "Schließen Sie eine vorbereitete Datei für den Sponsor, die noch nicht übermittelt wurde.",
+  "summary": "Ziehen Sie eine noch nicht gesendete Vorbereitung zurück und begründen Sie die Annullierung. Die Datei bleibt im Verlauf sichtbar. Der Download wird gesperrt.",
+  "tasks": [
+    {
+      "title": "Noch nicht gesendete Datei zurückziehen",
+      "steps": [
+        "Prüfen Sie Dateinummer, Studie und Sponsor. Vergewissern Sie sich, dass weder die CSV-Datei noch das EDC-Paket geliefert wurde.",
+        "Geben Sie unter [[Grund]] an, warum Sie die Datei zurückziehen.",
+        "Wählen Sie [[Transfer annullieren]] und verwerfen Sie bereits heruntergeladene Kopien."
+      ]
+    },
+    {
+      "title": "Nächste Vorbereitung prüfen",
+      "steps": [
+        "Öffnen Sie die Studie aus dem annullierten Transfer.",
+        "Prüfen Sie die aktuellen Freigaben und die Spezifikation in der aktualisierten Vorschau, bevor Sie eine Ersatzdatei vorbereiten."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Annullieren Sie nur eine noch nicht gesendete Datei. Wählen Sie [[Abbrechen]], wenn unklar ist, ob die Datei bereits geliefert wurde.",
+    "Die Annullierung ist endgültig. Bereits heruntergeladene Kopien müssen Sie gesondert verwerfen.",
+    "Freigegebene Zeilen können in einer neuen Vorschau erscheinen. Ergebnisse, deren Prüfung noch aussteht, bleiben von der Datei ausgeschlossen."
+  ],
+  "sections": [
+    {
+      "title": "Wann Sie einen Transfer annullieren können",
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar. In einer Studie mit geschützten Tests benötigen Sie zum Annullieren der Datei eine gültige persönliche Zugriffsfreigabe für die Studie.",
+        "Prüfen Sie Studie, Empfänger und Dateiname. Nur ein Transfer mit dem Status „Vorbereitet“ kann annulliert werden. Ist die blockierte Datei noch nicht gesendet, annullieren Sie sie vor der nächsten Vorbereitung.",
+        "Wurde die blockierte Datei bereits geliefert, bewahren Sie die Referenz auf und bitten Sie die Laboraufsicht, die frühere Lieferung zu dokumentieren. Eine bereits gelieferte Datei darf nicht annulliert werden."
+      ]
+    },
+    {
+      "title": "Noch nicht gesendete Vorbereitung annullieren",
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld. Erläutern Sie mit bis zu 500 Zeichen, warum die Datei ungesendet bleibt. Lassen Sie Namen, Teilnehmendencodes und Ergebniswerte weg."
+        },
+        {
+          "label": "Transfer annullieren",
+          "description": "Erfasst den Grund, das Konto und den Zeitpunkt. Download und Übergabe der Datei sind danach dauerhaft gesperrt. Verlauf und fixierte Zeilen bleiben erhalten. Sie können die Spezifikation überarbeiten. Übermittlungsfähige Freigaben können in der nächsten Vorschau erscheinen. Die Studie muss offen sein."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Transfer zurück, ohne ihn zu annullieren."
+        }
+      ],
+      "paragraphs": [
+        "Wird die Studie vor dem Speichern gesperrt und haben Sie weiterhin Zugriff, sehen Sie Ihre Eingaben zur Orientierung unter „Übermittelter Text“. Wählen Sie „Abbrechen“ und bei Rückfrage „Änderungen verwerfen“, um das Formular ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

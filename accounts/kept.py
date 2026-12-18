@@ -86,6 +86,8 @@ from django.db.models.functions import Now
 from django.http.multipartparser import MultiPartParserError
 from django.utils.crypto import salted_hmac
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
 from core.ids import whole_number
 from core.lookups import RemoteSelect
@@ -228,7 +230,8 @@ def _fetched(bound):
     )
 
 
-KEPT_MESSAGE = (
+KEPT_NOTICE_TAG = "kept-draft"
+KEPT_MESSAGE = gettext_noop(
     "What you were typing is kept for 24 hours. Sign in again and open the same page to get it "
     "back."
 )
@@ -282,8 +285,12 @@ def notify(request):
         *(getattr(storage, "_loaded_messages", None) or []),  # loads what waits, uses nothing up
         *(getattr(storage, "_queued_messages", None) or []),
     ]
-    if not any(getattr(message, "message", None) == KEPT_MESSAGE for message in waiting):
-        messages.info(request, KEPT_MESSAGE, fail_silently=True)
+    notice = _(KEPT_MESSAGE)
+    if not any(
+        message.extra_tags == KEPT_NOTICE_TAG or message.message == KEPT_MESSAGE
+        for message in waiting
+    ):
+        messages.info(request, notice, extra_tags=KEPT_NOTICE_TAG, fail_silently=True)
 
 
 def _valid_browser(value):

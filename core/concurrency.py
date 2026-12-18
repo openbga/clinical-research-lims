@@ -10,6 +10,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection, transaction
 from django.utils.crypto import constant_time_compare, salted_hmac
+from django.utils.translation import gettext as _
 
 from .audit import snapshot
 
@@ -34,8 +35,10 @@ def check_original_state(instance, expected):
         instance is None or not constant_time_compare(record_token(instance), expected)
     ):
         raise ValidationError(
-            "This record changed after you opened it. Your input has been kept; "
-            "reload and compare the current values before saving again."
+            _(
+                "This record changed after you opened it. Your input has been kept; "
+                "reload and compare the current values before saving again."
+            )
         )
 
 
@@ -84,7 +87,7 @@ def reading_account(request):
     reading (the account menu, the sidebar) shows the same account."""
     account = get_user_model().objects.prefetch_related("groups").filter(pk=request.user.pk).first()
     if account is None:
-        raise PermissionDenied("Your account is no longer available.")
+        raise PermissionDenied(_("Your account is no longer available."))
     request.user = account
     if _IN_OWN_READING.get():
         _READING_ACCOUNT.set(account)

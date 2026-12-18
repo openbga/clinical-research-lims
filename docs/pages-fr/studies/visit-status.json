@@ -1,0 +1,63 @@
+{
+  "title": "Modifier ou rétablir le statut de la visite",
+  "purpose": "Signalez une visite manquée ou annulée, ou corrigez cette décision avant toute activité liée aux échantillons.",
+  "summary": "Une visite manquée ou annulée ne peut plus faire l’objet d’une expédition. Le centre voit le nouveau statut. Le laboratoire enregistre le motif, l’auteur, la date et l’heure du changement.",
+  "tasks": [
+    {
+      "title": "Fermer l’expédition",
+      "steps": [
+        "Vérifiez l’étude, le code du participant, la visite et la date cible.",
+        "Choisissez [[Manquée]] ou [[Annulée]] dans [[Statut de la visite]].",
+        "Saisissez un [[Motif]] et sélectionnez [[Modifier le statut de la visite]]."
+      ]
+    },
+    {
+      "title": "Rétablir la visite planifiée",
+      "steps": [
+        "Vérifiez que le centre d’origine est actif et qu’aucune activité liée aux échantillons n’a été enregistrée.",
+        "Saisissez un [[Motif]] pour la correction, puis sélectionnez [[Rétablir la visite]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Pour indiquer qu’une visite a été manquée, attendez le début de la période prévue.",
+    "Après l’enregistrement d’un manifeste ou d’une activité liée aux échantillons, consultez la visite dans l’espace de rapprochement.",
+    "Pour passer de Manquée à Annulée ou inversement, rétablissez d’abord la visite planifiée."
+  ],
+  "sections": [
+    {
+      "title": "Statuts et effets",
+      "items": [
+        {
+          "label": "Manquée",
+          "description": "Sélectionnez ce statut si le centre signale que la visite a été manquée. Le premier jour de la période prévue doit être atteint dans le fuseau horaire du laboratoire. La mise à jour de ce statut est manuelle."
+        },
+        {
+          "label": "Annulée",
+          "description": "Ce statut peut être sélectionné avant le début de la période prévue. Les statuts Manquée et Annulée ferment l’expédition tout en conservant la visite."
+        },
+        {
+          "label": "Rétablir la visite",
+          "description": "Conserve le calendrier et la date prévue d’origine, et rouvre l’expédition. Le rattachement à l’étude, le centre dans l’annuaire et l’organisme doivent tous être actifs."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Si le statut a changé",
+          "description": "Si le dossier a changé pendant que le formulaire était ouvert, rechargez la page et vérifiez les informations actuelles avant de soumettre de nouveau."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire ainsi que le personnel chargé de la réception des échantillons et du service aux clients peuvent effectuer cette opération s’ils sont affectés à l’étude. Les administrateurs peuvent intervenir dans toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Le verrouillage de l’étude empêche toute modification du statut, y compris le rétablissement d’une visite.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "Formulaire de certificat",
+  "purpose": "Enregistrez un certificat du laboratoire tel qu’il a été délivré, ou modifiez un certificat déjà enregistré.",
+  "summary": "Consignez un certificat ou une accréditation tels qu’ils ont été délivrés, avec l’autorité émettrice, l’identifiant et les dates. Seul le rôle Administration donne accès à ce formulaire.",
+  "tasks": [
+    {
+      "title": "Ajouter un certificat",
+      "steps": [
+        "Renseignez l’[[Autorité émettrice]] et l’[[Identifiant du certificat ou du laboratoire]].",
+        "Ajoutez le programme et les dates s’ils figurent sur le certificat, puis sélectionnez [[Ajouter un certificat]]."
+      ]
+    },
+    {
+      "title": "Corriger ou renouveler un certificat",
+      "steps": [
+        "Ouvrez-le depuis le panneau Certificats du profil du laboratoire, modifiez les données et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Définir l’ordre des certificats",
+      "steps": [
+        "Renseignez la [[Position dans la liste]]. Les certificats sont classés par ordre croissant."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le certificat s’affiche tel qu’il a été saisi. L’application ne vérifie rien à partir de ce certificat. Le fait de le répertorier n’atteste pas que le laboratoire le détient.",
+    "Le statut (Valide, Pas encore valide, Expiré) est calculé à partir des dates saisies et de la date du jour.",
+    "Pour retirer un certificat, utilisez Retirer sur le profil du laboratoire. Les données du certificat restent dans l’historique.",
+    "Un laboratoire peut répertorier jusqu’à 50 certificats."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Le formulaire comprend les sections Certificat, Validité et Ordre d’affichage. Les espaces en début et en fin de saisie sont supprimés de l’autorité, du programme et de l’identifiant avant l’enregistrement."
+      ],
+      "items": [
+        {
+          "label": "Autorité émettrice",
+          "description": "Obligatoire, 160 caractères au maximum. Organisme ayant délivré le certificat, tel qu’il y figure."
+        },
+        {
+          "label": "Programme ou périmètre",
+          "description": "Facultatif, 160 caractères au maximum. Programme ou périmètre indiqué sur le certificat."
+        },
+        {
+          "label": "Identifiant du certificat ou du laboratoire",
+          "description": "Obligatoire, 80 caractères au maximum. Numéro du certificat ou identifiant du laboratoire attribué par l’autorité."
+        },
+        {
+          "label": "Valide à partir du",
+          "description": "Date facultative. Laissez ce champ vide si le certificat ne précise aucune date de début."
+        },
+        {
+          "label": "Valide jusqu’au",
+          "description": "Date facultative. Laissez ce champ vide si le certificat ne précise aucune date de fin. Si la date est antérieure à celle de Valide à partir du, l’enregistrement est refusé avec le message « La date de fin de validité ne peut pas précéder la date de début. »."
+        },
+        {
+          "label": "Position dans la liste",
+          "description": "Nombre entier, 0 par défaut. Les certificats sont classés selon cette position, par ordre croissant. En cas d’égalité, ils sont triés par autorité émettrice."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement",
+      "items": [
+        {
+          "label": "Ajouter un certificat / Enregistrer les modifications",
+          "description": "Ajouter un certificat figure sur le formulaire de création et Enregistrer les modifications sur le formulaire de modification. Les deux ramènent au profil du laboratoire, avec le message « Le certificat a été ajouté. » ou « Le certificat a été enregistré. ». Chaque modification est auditée avec les valeurs précédentes et nouvelles. Une note sur la page vous demande de consigner le certificat tel qu’il a été délivré. Si rien n’a changé, le message « Aucune modification à enregistrer. » s’affiche."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au profil du laboratoire sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si le certificat a changé depuis l’ouverture du formulaire, un message vous en informe. L’enregistrement est refusé et votre saisie est conservée."
+        }
+      ]
+    }
+  ]
+}

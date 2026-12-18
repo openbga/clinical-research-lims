@@ -1,0 +1,78 @@
+{
+  "title": "Enregistrer la réception",
+  "purpose": "Consignez l’arrivée d’un contenant déclaré et la décision du laboratoire sur son aptitude à l’analyse.",
+  "summary": "Comparez le code-barres du contenant avec celui déclaré par le centre. Saisissez le lieu et l’heure d’arrivée, puis indiquez si le laboratoire a accepté ou bloqué le contenant.",
+  "tasks": [
+    {
+      "title": "Enregistrer l’arrivée d’un contenant déclaré",
+      "steps": [
+        "Vérifiez les codes d’analyse affichés et utilisez [[Scanner ou saisir le code-barres]] pour indiquer le code imprimé exact.",
+        "Vérifiez l’[[Heure de réception]] et saisissez le [[Lieu de réception]].",
+        "Choisissez [[Accepter]] dans [[Décision sur l’aptitude à l’analyse]], puis sélectionnez [[Enregistrer la réception]]."
+      ]
+    },
+    {
+      "title": "Enregistrer l’arrivée d’un contenant non conforme",
+      "steps": [
+        "Sélectionnez [[Bloquer pour inadéquation]].",
+        "Expliquez le constat dans [[Motif du blocage ou de la réception tardive]].",
+        "Enregistrez la réception et vérifiez le nouvel écart."
+      ]
+    },
+    {
+      "title": "Enregistrer une arrivée tardive",
+      "steps": [
+        "Ouvrez la ligne du contenant manquant tant que la demande portant sur son absence est ouverte.",
+        "Renseignez la réception et expliquez pourquoi cette demande peut être close.",
+        "Indiquez la décision sur l’aptitude à l’analyse, puis enregistrez."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La comparaison des codes-barres à la réception tient compte de la casse.",
+    "Si une demande sur le prélèvement est ouverte, [[Accepter]] consigne la réception. Pour lever ce blocage, décidez séparément d’accepter ou de rejeter l’échantillon.",
+    "Une réception tardive clôt la demande sur le contenant manquant. Si le contenant est non conforme, un nouvel écart s’ouvre également.",
+    "Pour un code-barres absent du manifeste, utilisez [[Enregistrer une arrivée imprévue]] sur la page de rapprochement de la visite."
+  ],
+  "sections": [
+    {
+      "title": "Champs de la réception",
+      "items": [
+        {
+          "label": "Scanner ou saisir le code-barres",
+          "description": "Obligatoire. Saisissez exactement le code-barres déclaré, en respectant les majuscules et les minuscules. Le code-barres enregistré ne peut pas être modifié ici."
+        },
+        {
+          "label": "Heure de réception",
+          "description": "Obligatoire. L’heure locale actuelle du laboratoire est proposée par défaut. L’heure réelle doit être comprise entre l’expédition et le moment présent."
+        },
+        {
+          "label": "Lieu de réception",
+          "description": "Obligatoire. Saisissez un code d’emplacement de 120 caractères maximum. Il devient le dernier emplacement dans l’historique de garde."
+        },
+        {
+          "label": "Décision sur l’aptitude à l’analyse",
+          "description": "Obligatoire. Accepter enregistre l’échantillon primaire comme accepté ou, si le moment du prélèvement reste à vérifier, comme bloqué pour ce motif. Pour lever ce blocage, le personnel doit accepter ou rejeter l’échantillon et indiquer un motif. Bloquer pour inadéquation exclut le contenant de l’analyse et ouvre une demande distincte."
+        },
+        {
+          "label": "Motif du blocage ou de la réception tardive",
+          "description": "Obligatoire si le contenant est bloqué ou a été signalé comme manquant. Maximum 500 caractères. Pour une arrivée tardive, le motif permet de clore la demande sur le contenant manquant. En cas de blocage, il devient le constat interne. Laissez ce champ vide pour une acceptation ordinaire."
+        }
+      ]
+    },
+    {
+      "title": "Quand la réception est possible",
+      "paragraphs": [
+        "Le manifeste d’origine est conservé. L’en-tête affiche toutes les analyses du contenant prévu. Enregistrez une réception et une décision d’aptitude pour le contenant entier. Seul un contenant déclaré en attente de réception ou avec une question ouverte pour absence peut être reçu. La réception consigne l’heure de l’événement, l’heure de saisie et le compte."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "L’étude doit être ouverte au moment d’enregistrer la réception.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

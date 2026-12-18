@@ -1,0 +1,119 @@
+{
+  "title": "Cierre del estudio",
+  "purpose": "Compruebe qué trabajo de laboratorio queda pendiente, registre el bloqueo del estudio y consulte el historial de reaperturas para correcciones.",
+  "summary": "Los responsables del estudio y supervisores del laboratorio asignados pueden revisar pendientes y bloquear el estudio. Un supervisor asignado puede reabrirlo para una corrección aprobada. Los administradores pueden hacer ambas cosas.",
+  "tasks": [
+    {
+      "title": "Buscar el trabajo pendiente",
+      "steps": [
+        "Compruebe el código y el patrocinador del estudio. Busque en [[Pendientes]] los recuentos mayores que cero.",
+        "Seleccione una comprobación con enlace para abrir las tareas de este estudio. Si no hay enlace, contacte con el equipo indicado en [[Seguimiento]].",
+        "Vuelva a [[Cierre del estudio]] cuando el equipo termine su trabajo."
+      ]
+    },
+    {
+      "title": "Bloquear los registros del laboratorio",
+      "steps": [
+        "Compruebe las liberaciones vigentes, las solicitudes cerradas sin resultado y si hay un [[Borrador sin usar]].",
+        "Cuando el estado sea [[Listo para bloquear]], busque [[Bloquear estudio]] en Decisión del laboratorio. Si solo ve el botón, selecciónelo para abrir el formulario.",
+        "Introduzca un [[Motivo]] y envíe el formulario con [[Bloquear estudio]]. Verifique la decisión registrada en [[Historial]]."
+      ]
+    },
+    {
+      "title": "Reabrir el estudio para una corrección aprobada",
+      "steps": [
+        "Si es supervisor asignado o administrador, busque [[Reabrir estudio]] en Decisión del laboratorio. Si solo ve el botón, selecciónelo para abrir el formulario.",
+        "Introduzca la [[Referencia de aprobación]] y explique la corrección en [[Motivo]].",
+        "Envíe el formulario con [[Reabrir estudio]]. Pida al equipo asignado que registre la corrección y toda revisión o transferencia de reemplazo necesaria.",
+        "Cuando termine el trabajo, revise la lista y siga de nuevo los pasos de [[Bloquear estudio]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La respuesta de un centro deja la discrepancia abierta hasta que decida el laboratorio. Una ausencia resuelta o un recipiente rechazado no requiere resultado.",
+    "Cada solicitud apta necesita la aceptación del patrocinador de su liberación vigente o un cierre independiente sin resultado. El desenlace de una prueba no resuelve las demás.",
+    "Registrar una respuesta del lote deja pendientes de revisión las incidencias abiertas de los acuses de recibo.",
+    "El borrador sin usar queda archivado. Si todas las solicitudes aptas se cierran sin resultado, no queda ninguna fila de resultados pendiente para el patrocinador.",
+    "El bloqueo abarca solo estos registros del laboratorio. El análisis del ensayo y las decisiones de aprobación se realizan fuera de esta página."
+  ],
+  "sections": [
+    {
+      "title": "Lista de comprobación de cierre",
+      "items": [
+        {
+          "label": "Estudio, liberaciones vigentes y solicitudes cerradas sin resultado",
+          "description": "Compruebe el código, título y patrocinador del estudio. Cada solicitud apta puede aportar una revisión vigente liberada de forma independiente o un cierre sin resultado. Una corrección pendiente excluye del recuento la revisión anterior. Ambos totales incluyen las pruebas protegidas sin mostrar valores ni motivos de cierre."
+        },
+        {
+          "label": "Comprobación, Pendientes y Seguimiento",
+          "description": "Cada fila cuenta los elementos indicados en este estudio. Cero indica que no hay pendientes. Un registro puede afectar a varias comprobaciones. Si su función lo permite, siga el enlace para ver las tareas correspondientes. La lista no muestra observaciones ni códigos de participante. La lista incluye el estado de los resultados enmascarados y todas las transferencias pertinentes. Los enlaces a transferencias requieren el rol habitual de exportación y, si hay pruebas protegidas, una autorización personal vigente. Una tarea pendiente bloquea el cierre aunque sus registros no estén disponibles para usted."
+        },
+        {
+          "label": "Visitas por conciliar",
+          "description": "Cuenta una vez cada visita programada que espera despacho o recepción, carece de una línea prevista del manifiesto o tiene una retención, incluso de una llegada adicional. Varias pruebas pueden compartir recipiente. Compruebe el despacho y la recepción o registre la visita como no realizada o cancelada si procede. Informe al supervisor de manifiestos incompletos o retenciones sin consulta. Las omisiones resueltas, las ausencias confirmadas y las muestras rechazadas no requieren otra recepción."
+        },
+        {
+          "label": "Discrepancias abiertas",
+          "description": "Incluye consultas con y sin respuesta, incluso sobre llegadas imprevistas. El personal de recepción de muestras o los supervisores deben registrar cada resolución."
+        },
+        {
+          "label": "Pendiente de registro, Retenido por control de calidad y Devuelto para corrección",
+          "description": "Cuenta cada solicitud de prueba apta según su estado actual. Los analistas o supervisores registran los primeros resultados y las correcciones. Toda retención o corrección requiere un motivo. Un revisor independiente autorizado puede cerrar una solicitud sin resultado antes del registro, durante una retención o tras una devolución, siempre que nunca haya habido una liberación. Un resultado que superó el control y está pendiente de revisión necesita primero una decisión."
+        },
+        {
+          "label": "Pendiente de revisión",
+          "description": "Un revisor o supervisor que nunca haya registrado una revisión para esa solicitud puede liberar o devolver el resultado. La corrección pasa por las mismas comprobaciones."
+        },
+        {
+          "label": "Archivos preparados y Archivos pendientes de respuesta",
+          "description": "Revise los archivos preparados con un responsable de datos o un supervisor. Registre una entrega verificada o anule el archivo si sigue sin enviarse. Registre la decisión final del patrocinador para cada archivo entregado, incluso después de una corrección posterior."
+        },
+        {
+          "label": "Acuses de recibo por revisar",
+          "description": "Cuenta las comparaciones con incidencias sin resolver. El enlace muestra las transferencias afectadas si tiene el rol de exportación, acceso vigente al estudio y, si hay pruebas protegidas, una autorización personal vigente. Una transferencia puede tener varias comparaciones por revisar. Los responsables de datos o supervisores hacen seguimiento de cada comparación y registran su revisión por separado de la respuesta del lote."
+        },
+        {
+          "label": "Resultados liberados sin aceptación",
+          "description": "Cuenta las liberaciones vigentes exactas sin aceptación en un lote del patrocinador, incluidas las que están en preparación o pendientes de respuesta. Compruebe la especificación, entregue o vuelva a emitir según proceda y registre la respuesta final. Una prueba del mismo recipiente o una revisión anterior tienen su propia aceptación. Una solicitud cerrada sin resultado no aporta liberación que deba aceptarse."
+        },
+        {
+          "label": "Borrador sin usar",
+          "description": "Abra el borrador enlazado para revisar el calendario sin publicar. El borrador sigue sin publicar y queda en modo de solo lectura durante el bloqueo. Puede cerrar el estudio aunque exista un borrador."
+        }
+      ]
+    },
+    {
+      "title": "Decisión del laboratorio e historial",
+      "items": [
+        {
+          "label": "Tareas pendientes y Listo para bloquear",
+          "description": "El estudio sigue abierto mientras quede alguna comprobación pendiente. Cuando todos los recuentos estén a cero, un responsable del estudio o supervisor asignado, o un administrador, puede confirmar el bloqueo. La lista de comprobación nunca bloquea un estudio automáticamente."
+        },
+        {
+          "label": "Bloquear estudio",
+          "description": "Impide cambiar la configuración del estudio, los calendarios, los envíos, la recepción, la custodia, las consultas, los resultados y las transferencias al patrocinador. Los permisos vigentes siguen rigiendo el acceso a los registros y la descarga de archivos. Los responsables pueden suspender las asignaciones y los vínculos con centros. Para añadirlos o restablecerlos, el estudio debe estar abierto. Las autorizaciones personales vigentes se mantienen durante el bloqueo. Quienes gestionan el enmascaramiento pueden seguir revocando el acceso."
+        },
+        {
+          "label": "Bloqueado y Reabrir estudio",
+          "description": "Un supervisor asignado o un administrador puede reabrir el estudio para una corrección aprobada. Los registros y decisiones anteriores se conservan. Se vuelven a aplicar los permisos habituales del equipo. Revise la lista y registre un nuevo bloqueo después de corregir los datos."
+        },
+        {
+          "label": "Enmascaramiento de resultados",
+          "description": "Consulte los códigos protegidos y las decisiones de acceso personal. Durante el bloqueo, puede revocar el acceso. Para proteger otro código o conceder acceso, el estudio debe estar abierto. Toda persona que use esta configuración necesita el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y supervisores del laboratorio necesitan una asignación activa. Los administradores acceden por su rol."
+        },
+        {
+          "label": "Motivo y Referencia de aprobación",
+          "description": "Indique un motivo de hasta 500 caracteres para cada decisión. Para reabrir el estudio, indique también una referencia de hasta 120 caracteres que identifique la aprobación de la corrección. Omita datos identificativos, resultados y asignaciones de tratamiento."
+        },
+        {
+          "label": "Decisión sin guardar",
+          "description": "El servidor vuelve a comprobar su acceso y el estado actual del estudio. Un cambio puede invalidar la confirmación aunque los recuentos sean iguales. Si conserva el acceso, consulte el texto enviado que se muestra como referencia. Seleccione «Revise la lista de comprobación actual» antes de tomar otra decisión."
+        },
+        {
+          "label": "Historial",
+          "description": "Cada decisión muestra el total de liberaciones original, la hora, la cuenta, el motivo, el borrador sin usar si existe y la referencia de aprobación al reabrir. Las decisiones nuevas también muestran cuántas solicitudes se cerraron sin resultado, incluso si son cero. Las entradas anteriores conservan sus totales de entonces. Un historial vacío indica que aún no hay decisiones."
+        }
+      ]
+    }
+  ]
+}

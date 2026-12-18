@@ -1,0 +1,77 @@
+{
+  "title": "Modifier le profil du laboratoire",
+  "purpose": "Modifiez l’adresse et les coordonnées du laboratoire telles que le personnel et les clients les voient.",
+  "summary": "Modifiez l’adresse, le téléphone, l’e-mail et le site web du laboratoire. Seul le rôle Administration donne accès à ce formulaire. Le nom du laboratoire est défini à l’installation.",
+  "tasks": [
+    {
+      "title": "Mettre à jour l’adresse",
+      "steps": [
+        "Modifiez les champs sous [[Adresse]].",
+        "Sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Mettre à jour les coordonnées du laboratoire",
+      "steps": [
+        "Modifiez le [[Téléphone]], l’[[E-mail]] ou le [[Site web]] sous Coordonnées et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le personnel voit ces données sur le profil du laboratoire. Les comptes du portail client les voient sur leur page d’accueil.",
+    "Le nom du laboratoire est défini à l’installation de l’application et ne peut pas être modifié ici.",
+    "Si vous enregistrez sans changer de valeur, le message « Aucune modification à enregistrer. » s’affiche et rien n’est consigné.",
+    "Si le profil a changé depuis l’ouverture du formulaire, l’enregistrement est refusé et votre saisie est conservée. Rechargez la page et comparez les valeurs avant de réessayer."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Tous les champs sont facultatifs. Les espaces en début et en fin de saisie sont supprimés avant l’enregistrement. Le formulaire comprend les sections Adresse et Coordonnées."
+      ],
+      "items": [
+        {
+          "label": "Adresse, Complément d’adresse, bâtiment ou boîte postale",
+          "description": "160 caractères au maximum par champ. Adresse du laboratoire telle qu’elle doit apparaître aux clients."
+        },
+        {
+          "label": "Ville, État, province ou région, Code postal, Pays",
+          "description": "80 caractères au maximum pour Ville, État, province ou région et Pays, et 20 pour Code postal. Tous ces champs sont en texte libre, sans choix dans une liste ni vérification de format."
+        },
+        {
+          "label": "Téléphone",
+          "description": "40 caractères au maximum. S’affiche tel que vous le saisissez, par exemple 555-0100."
+        },
+        {
+          "label": "E-mail",
+          "description": "Adresse à laquelle les clients peuvent écrire. L’adresse e-mail doit être valide."
+        },
+        {
+          "label": "Site web",
+          "description": "200 caractères au maximum. Saisissez l’adresse complète commençant par https:// ou http://. Les autres protocoles sont refusés."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement",
+      "items": [
+        {
+          "label": "Enregistrer les modifications",
+          "description": "Enregistre les modifications et revient au profil du laboratoire avec le message « Le profil du laboratoire a été enregistré. ». Les valeurs précédentes et nouvelles sont consignées dans l’audit, comme le précise une note sur le formulaire."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au profil du laboratoire sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si le dossier du laboratoire a changé depuis l’ouverture du formulaire, un message vous en informe. L’enregistrement est refusé et votre saisie est conservée."
+        },
+        {
+          "label": "Aucun laboratoire configuré",
+          "description": "Lorsque le laboratoire reste à configurer, la page l’indique à la place du formulaire."
+        }
+      ]
+    }
+  ]
+}

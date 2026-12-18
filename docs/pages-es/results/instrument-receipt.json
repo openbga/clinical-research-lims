@@ -1,0 +1,100 @@
+{
+  "title": "Recibo del instrumento",
+  "purpose": "Consulte el resultado de un intento de archivo de instrumento y descargue su recibo con el detalle por línea.",
+  "summary": "Consulte qué ocurrió con cada línea de un archivo INS1. Abra los primeros resultados guardados o use los códigos del motivo para corregir un intento rechazado. Descargue el recibo para su archivo.",
+  "tasks": [
+    {
+      "title": "Consultar el resultado del intento",
+      "steps": [
+        "Compruebe el estudio, el origen, la serie y el intento en la parte superior del recibo.",
+        "Si aparece [[Aceptado]], abra el enlace del código de barras de la fila. El enlace incluye el código de prueba si varias pruebas comparten el código de barras.",
+        "Si aparece [[Rechazado]], busque las líneas que fallaron en [[Líneas del recibo]] y consulte sus motivos."
+      ]
+    },
+    {
+      "title": "Corregir un archivo rechazado",
+      "steps": [
+        "Use los números de línea y los códigos del motivo para corregir el archivo original. Incluya todas las líneas retenidas.",
+        "En el último rechazo de un estudio abierto, elija [[Comprobar archivo de instrumento]]. Envíe el archivo completo con el intento siguiente. Tras el 9999, inicie una serie nueva con el intento 1."
+      ]
+    },
+    {
+      "title": "Guardar el recibo con el archivo de origen",
+      "steps": [
+        "Seleccione [[Descargar recibo]] para obtener el CSV con la suma del archivo y el estado de cada línea."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si se rechazó el archivo, no se guardó ningún resultado. Una línea retenida no falló por sí misma y debe incluirse en el archivo corregido.",
+    "La aceptación registra los primeros resultados, incluidos los retenidos. Los aprobados aún necesitan revisión independiente. El recibo se conserva si se corrige un resultado.",
+    "Si falló el intento 9999, conserve los archivos de origen y los recibos. Use un número de serie nuevo y el intento 1 para el archivo corregido.",
+    "Puede consultar y descargar este recibo tras el bloqueo del estudio mientras conserve acceso a los archivos. Si lo pierde, pida a un responsable del estudio que lo compruebe.",
+    "En recibos antiguos, [[Código de barras repetido]] podía referirse a pruebas distintas del mismo código de barras. Compruebe el archivo original y la fecha del recibo."
+  ],
+  "sections": [
+    {
+      "title": "Recibo e historial",
+      "paragraphs": [
+        "Los analistas y supervisores del laboratorio pueden abrir recibos en sus estudios asignados, y los administradores pueden abrirlos en todos los estudios. Si el estudio tiene pruebas protegidas, se requiere una autorización individual vigente para consultar el recibo, los intentos relacionados y el historial, y para descargarlo. Esto también se aplica si el intento solo incluía filas sin protección o no guardó resultados.",
+        "El encabezado identifica el resultado del intento, el código del estudio, el origen, la serie y el número de intento. Resultados vuelve a la lista de trabajo. Archivos de instrumentos vuelve a la lista de recibos y conserva los filtros si abrió el recibo desde una lista filtrada.",
+        "Conserve la carga original y los datos de origen en el archivo del laboratorio junto con el recibo. SHA-256 comprueba el contenido exacto. El recibo de rechazo no muestra ni guarda el archivo, su nombre ni los identificadores, valores o explicaciones enviados."
+      ],
+      "items": [
+        {
+          "label": "Perfil",
+          "description": "Acuerdo de archivo del intento, INS1."
+        },
+        {
+          "label": "Líneas de datos",
+          "description": "Número de líneas de datos originales, sin el encabezado."
+        },
+        {
+          "label": "SHA-256 del archivo",
+          "description": "Suma SHA-256 de los bytes exactos de entrada, incluidos los saltos de línea y la posible marca de orden de bytes. Si repite el archivo idéntico con el estudio abierto, recibe este mismo registro, incluso si ya hubo otro intento."
+        },
+        {
+          "label": "Intento anterior",
+          "description": "Abre el recibo anterior de este estudio, origen y serie si existe."
+        },
+        {
+          "label": "Intento siguiente",
+          "description": "Abre el recibo siguiente si se registró un intento posterior. Cada recibo conserva su resultado original."
+        },
+        {
+          "label": "Historial",
+          "description": "Muestra el momento del registro y la cuenta que comprobó el archivo rechazado o confirmó el archivo aceptado."
+        },
+        {
+          "label": "Comprobar archivo de instrumento",
+          "description": "Aparece en el último intento rechazado de un estudio abierto. Abre una nueva comprobación sin copiar datos del recibo. Corrija todo el archivo y use el intento siguiente, o inicie una serie nueva si se rechazó el intento 9999."
+        },
+        {
+          "label": "Descargar recibo",
+          "description": "Descarga el recibo CSV. Las columnas son source,run,attempt,sha256,line,status,reason_code. El encabezado y los valores son iguales en todos los idiomas de la interfaz."
+        }
+      ]
+    },
+    {
+      "title": "Líneas del recibo",
+      "items": [
+        {
+          "label": "Línea",
+          "description": "Número físico de línea en el archivo de origen. La primera línea de datos es la 2."
+        },
+        {
+          "label": "Estado",
+          "description": "Aceptado corresponde a accepted, un primer resultado guardado. Rechazado corresponde a rejected, una línea con error propio. Retenido corresponde a withheld, una línea sin guardar porque falló otra. Un recibo con alguna línea rechazada carece de resultados guardados."
+        },
+        {
+          "label": "Muestra, Prueba y Control de calidad",
+          "description": "Un recibo aceptado enlaza con la solicitud y muestra el código de prueba y la decisión de control de calidad originales. Si varias pruebas comparten el código de barras, el enlace incluye el código de prueba. Abra la solicitud para ver revisiones o decisiones posteriores."
+        },
+        {
+          "label": "Código del motivo y Motivo",
+          "description": "Una línea rechazada tiene un código de motivo. duplicate (Código de barras repetido) indica que se repiten el código de barras y el código de prueba en la misma combinación. Las comprobaciones antiguas podían indicarlo también para pruebas distintas de un mismo código de barras. unavailable indica que no hay una solicitud apta para el primer registro, por ejemplo porque se cerró o ya tiene un registro. protocol indica un código de prueba o una unidad incorrectos, value un valor no válido, qc una decisión distinta de pass o hold y reason una explicación ausente o no válida. Las líneas aceptadas y retenidas no tienen código de motivo."
+        }
+      ]
+    }
+  ]
+}

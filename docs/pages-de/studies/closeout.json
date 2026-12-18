@@ -1,0 +1,119 @@
+{
+  "title": "Studienabschluss",
+  "purpose": "Prüfen Sie offene Laborarbeiten, sperren Sie die Studie und sehen Sie nach, wann sie für Korrekturen wiedereröffnet wurde.",
+  "summary": "Zugewiesene Studienleitung und Laboraufsicht können offene Arbeiten prüfen und die Studie sperren. Die zugewiesene Laboraufsicht kann sie für eine genehmigte Korrektur wiedereröffnen. Die Administration kann beides.",
+  "tasks": [
+    {
+      "title": "Offene Arbeiten finden",
+      "steps": [
+        "Prüfen Sie Studiencode und Sponsor und suchen Sie unter [[Offen]] nach Werten über null.",
+        "Wählen Sie einen verlinkten Prüfpunkt, um die offenen Arbeiten der Studie aufzurufen. Fehlt der Link, wenden Sie sich an das unter [[Folgemaßnahme]] genannte Team.",
+        "Kehren Sie zu [[Studienabschluss]] zurück, wenn das Team seine Arbeit erledigt hat."
+      ]
+    },
+    {
+      "title": "Die Laborunterlagen sperren",
+      "steps": [
+        "Prüfen Sie die aktuellen Freigaben, ohne Ergebnis geschlossene Aufträge und ggf. [[Ungenutzter Entwurf]].",
+        "Wenn der Status [[Bereit zur Sperrung]] lautet, finden Sie [[Studie sperren]] unter Entscheidung des Labors. Ist nur die Schaltfläche sichtbar, öffnen Sie damit das Formular.",
+        "Geben Sie einen [[Grund]] ein und senden Sie das Formular mit [[Studie sperren]] ab. Prüfen Sie die erfasste Entscheidung im [[Verlauf]]."
+      ]
+    },
+    {
+      "title": "Für eine genehmigte Korrektur wiedereröffnen",
+      "steps": [
+        "Als zugewiesene Laboraufsicht oder Administration finden Sie [[Studie wiedereröffnen]] unter Entscheidung des Labors. Ist nur die Schaltfläche sichtbar, öffnen Sie damit das Formular.",
+        "Geben Sie die [[Genehmigungsreferenz]] an und erklären Sie die Korrektur unter [[Grund]].",
+        "Senden Sie das Formular mit [[Studie wiedereröffnen]] ab. Lassen Sie das zuständige Team die Korrektur und gegebenenfalls die Prüfung oder den Ersatztransfer erfassen.",
+        "Prüfen Sie nach Abschluss der Arbeiten die Checkliste und wiederholen Sie die Schritte für [[Studie sperren]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nach einer Antwort des Prüfzentrums bleibt die Abweichung offen, bis das Labor entschieden hat. Für geklärte fehlende oder abgelehnte Behälter ist kein Ergebnis erforderlich.",
+    "Für jeden geeigneten Testauftrag ist die Sponsorannahme der aktuellen Freigabe oder ein unabhängiger Abschluss ohne Ergebnis erforderlich. Andere Tests werden separat abgeschlossen.",
+    "Auch nach Erfassung einer Rückmeldung zur Datei müssen Sie offene Befunde aus dem Abgleich der Empfangsbestätigung prüfen.",
+    "Ein ungenutzter Entwurf bleibt gespeichert. Sind alle geeigneten Aufträge ohne Ergebnis geschlossen, stehen keine Ergebniszeilen für den Sponsor aus.",
+    "Die Sperre gilt nur für die Laborunterlagen dieser Studie. Studienauswertung und Genehmigungsentscheidungen erfolgen außerhalb dieser Seite."
+  ],
+  "sections": [
+    {
+      "title": "Checkliste zum Studienabschluss",
+      "items": [
+        {
+          "label": "Studie, aktuelle Freigaben und ohne Ergebnis geschlossene Aufträge",
+          "description": "Prüfen Sie Studiencode, Titel und Sponsor. Je geeignetem Testauftrag zählt eine aktuelle unabhängig freigegebene Revision oder ein Abschluss ohne Ergebnis. Bei einer ausstehenden Korrektur entfällt die frühere Revision aus der Freigabezahl. Beide Zahlen enthalten geschützte Tests, ohne Werte oder Abschlussgründe offenzulegen."
+        },
+        {
+          "label": "Prüfpunkt, Offen und Folgemaßnahme",
+          "description": "Jede Zeile zählt die genannten Einträge dieser Studie. Null bedeutet, dass dieser Prüfpunkt erledigt ist. Ein Datensatz kann mehrere Prüfpunkte betreffen. Wenn Ihre Rolle den Zugriff erlaubt, führt der Link zu den betroffenen Arbeiten. Die Checkliste zeigt weder Beobachtungen noch Teilnehmendencodes. Die Prüfliste enthält den Status maskierter Ergebnisse und alle relevanten Übermittlungen. Übermittlungslinks erfordern die übliche Exportrolle und bei geschützten Tests eine wirksame persönliche Zugriffsfreigabe. Offene Aufgaben verhindern die Sperre auch dann, wenn Sie die zugehörigen Datensätze nicht öffnen können."
+        },
+        {
+          "label": "Abzugleichende Visiten",
+          "description": "Zählt jede geplante Visite einmal, wenn Versand oder Eingang ausstehen, eine erwartete Manifestzeile fehlt oder ein Behälter zurückgestellt ist. Auch zusätzliche Eingänge können eine Visite betreffen. Mehrere Tests können einen Behälter teilen. Prüfen Sie Versand und Eingang oder erfassen Sie eine versäumte oder abgesagte Visite. Melden Sie unvollständige Manifeste und Sperren ohne Rückfrage der Laboraufsicht. Geklärte Auslassungen, bestätigte Fehlbestände und abgelehnte Proben erfordern keinen weiteren Eingang."
+        },
+        {
+          "label": "Offene Abweichungen",
+          "description": "Umfasst unbeantwortete und beantwortete Rückfragen, auch zu unerwarteten Eingängen. Probenannahme oder Laboraufsicht müssen die Klärung jeder Rückfrage erfassen."
+        },
+        {
+          "label": "Erfassung ausstehend, QK-Sperre und Zur Korrektur zurückgegeben",
+          "description": "Zählt jeden geeigneten Testauftrag nach seinem aktuellen Status. Laboranalysten oder die Laboraufsicht erfassen Erstergebnisse und Korrekturen. Eine Sperre oder Korrektur erfordert eine Begründung. Eine befugte unabhängige Prüfperson darf einen Auftrag vor der Erfassung, bei einer QK-Sperre oder nach Rückgabe ohne Ergebnis schließen, sofern es nie eine Freigabe gab. Ein Ergebnis mit bestandener Qualitätskontrolle und ausstehender Prüfung muss zuerst entschieden werden."
+        },
+        {
+          "label": "Prüfung ausstehend",
+          "description": "Eine Prüfperson oder die Laboraufsicht kann das Ergebnis freigeben oder zurückgeben, wenn sie für diesen Testauftrag noch nie eine Revision erfasst hat. Bei einer Korrektur gelten dieselben Prüfungen."
+        },
+        {
+          "label": "Vorbereitete Dateien und Dateien ohne Rückmeldung",
+          "description": "Prüfen Sie vorbereitete Dateien mit dem Datenmanagement oder der Laboraufsicht. Erfassen Sie eine bestätigte Übergabe oder annullieren Sie die unversandte Datei. Erfassen Sie für jede übergebene Datei die abschließende Entscheidung des Sponsors, auch nach einer späteren Korrektur."
+        },
+        {
+          "label": "Zu prüfende Empfangsbestätigungen",
+          "description": "Zählt Abgleiche mit ungeklärten Befunden. Der Link führt zu den betroffenen Transfers, wenn Sie die Exportrolle und Studienzugriff haben und bei geschützten Tests eine wirksame persönliche Zugriffsfreigabe besitzen. Zu einem Transfer kann es mehrere Abgleiche geben. Datenmanagement oder Laboraufsicht klären jeden Abgleich und erfassen dessen Prüfung getrennt von der Rückmeldung zur Datei."
+        },
+        {
+          "label": "Freigaben ohne Annahme",
+          "description": "Zählt aktuelle Freigaben, die der Sponsor noch nicht in einer Datei angenommen hat, auch bei vorbereiteten Dateien oder ausstehender Antwort. Prüfen Sie die Spezifikation, übermitteln Sie die Datei oder reichen Sie sie erneut ein und erfassen Sie die endgültige Antwort. Für andere Tests auf dem Behälter und frühere Revisionen gelten eigene Annahmen. Ein ohne Ergebnis geschlossener Auftrag hat keine anzunehmende Freigabe."
+        },
+        {
+          "label": "Ungenutzter Entwurf",
+          "description": "Öffnen Sie den verknüpften Entwurf, um den unveröffentlichten Visitenplan zu prüfen. Während der Sperre bleibt der Entwurf unveröffentlicht und schreibgeschützt. Der Studienabschluss ist trotzdem möglich."
+        }
+      ]
+    },
+    {
+      "title": "Entscheidung des Labors und Verlauf",
+      "items": [
+        {
+          "label": "Offene Aufgaben und Bereit zur Sperrung",
+          "description": "Solange ein Prüfpunkt offen ist, bleibt die Studie offen. Sobald überall null steht, kann die zugewiesene Studienleitung, die zugewiesene Laboraufsicht oder die Administration die Sperre bestätigen. Die Checkliste sperrt die Studie nie automatisch."
+        },
+        {
+          "label": "Studie sperren",
+          "description": "Blockiert Änderungen an Studieneinrichtung, Visitenplan, Versand, Probeneingang, Probenverbleib, Rückfragen, Ergebnissen und Sponsortransfers. Datensätze und Archivdownloads bleiben gemäß den bestehenden Berechtigungen zugänglich. Berechtigte Personen können Studienzuweisungen und Prüfzentrumverknüpfungen weiterhin aussetzen. Hinzufügen oder Wiederherstellen ist erst bei offener Studie möglich. Wirksame persönliche Zugriffsfreigaben bleiben bei Studiensperre bestehen. Berechtigte Personen können den Zugriff weiterhin widerrufen."
+        },
+        {
+          "label": "Gesperrt und Studie wiedereröffnen",
+          "description": "Die zugewiesene Laboraufsicht oder die Administration kann die Studie für eine genehmigte Korrektur wiedereröffnen. Frühere Datensätze und Entscheidungen bleiben erhalten. Für das Team gelten wieder die üblichen Berechtigungen. Prüfen Sie die Checkliste nach der Korrektur und erfassen Sie eine neue Sperre."
+        },
+        {
+          "label": "Ergebnismaskierung",
+          "description": "Hier prüfen Sie geschützte Codes und persönliche Zugriffsentscheidungen. Bei einer Sperre können Sie Zugriffe widerrufen. Testschutz und neue Zugriffsfreigaben erfordern eine offene Studie. Alle Personen, die diese Einstellungen nutzen, brauchen die Berechtigung Darf die Ergebnismaskierung einer Studie verwalten. Studienleitung und Laboraufsicht brauchen eine aktive Zuweisung. Die Administration hat den Studienzugriff über ihre Rolle."
+        },
+        {
+          "label": "Grund und Genehmigungsreferenz",
+          "description": "Geben Sie für jede Entscheidung einen Grund mit bis zu 500 Zeichen an. Für die Wiedereröffnung geben Sie zusätzlich eine Referenz mit bis zu 120 Zeichen ein, die auf die Genehmigung der Korrektur verweist. Lassen Sie identifizierende Angaben, Ergebnisse und Behandlungszuweisungen weg."
+        },
+        {
+          "label": "Entscheidung nicht gespeichert",
+          "description": "Der Server prüft Ihre Berechtigung und den aktuellen Studienstand erneut. Eine Änderung kann die Bestätigung ungültig machen, auch wenn die Zahlen gleich geblieben sind. Wenn Sie weiterhin Zugriff haben, sehen Sie Ihre Eingaben zum Nachlesen. Öffnen Sie vor einer neuen Entscheidung den Link „Prüfen Sie die aktuelle Checkliste“."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Jede Entscheidung zeigt die ursprüngliche Zahl der Freigaben, Zeitpunkt, Konto, Grund, einen ungenutzten Entwurf und beim Wiederöffnen die Genehmigungsreferenz. Neue Entscheidungen zeigen außerdem die Anzahl der ohne Ergebnis geschlossenen Aufträge, auch bei null. Ältere Einträge behalten die damals erfassten Zahlen. Ein leerer Verlauf zeigt, dass es noch keine Entscheidung gibt."
+        }
+      ]
+    }
+  ]
+}

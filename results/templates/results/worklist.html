@@ -1,31 +1,38 @@
 {% extends "base.html" %}
-{% load ui result_ui %}
+{% load i18n ui result_ui %}
 {% block page_actions %}
-  {% if can_enter %}<a class="btn btn-primary" href="{% url 'result-import' %}">Import results</a>{% endif %}
+  {% if can_files %}<a class="btn btn-outline-secondary" href="{% url 'instrument-list' %}">{% translate "Instrument files" %}</a>{% endif %}
+  {% if can_enter %}<a class="btn btn-primary" href="{% url 'result-import' %}">{% translate "Import results" %}</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% panel title="Results" heading_id="results-heading" hidden_title=True table=True %}
-  {% grid_toolbar label="Filter results" grid="results.worklist" %}
-  {% list_results items=page_obj noun="specimens" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No specimens ready for testing" empty_body="Accepted specimens appear here once any open discrepancies are resolved." %}
+{% panel title=_("Results") heading_id="results-heading" hidden_title=True table=True %}
+  {% grid_toolbar label=_("Filter results") grid="results.worklist" %}
+  {% list_results items=page_obj noun=_("test requests") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No test requests yet") empty_body=_("Tests on accepted specimens appear here once any open discrepancies are resolved.") %}
     {% chosen_query_string as list_query %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" data-vr-grid="results.worklist" data-vr-grid-version="1" aria-labelledby="results-heading">
         <thead><tr>
-          {% sort_header label="Specimen" asc="specimen" desc="-specimen" col="specimen" locked=True %}
-          {% sort_header label="Status" asc="state" desc="-state" col="state" %}
-          {% sort_header label="Study" asc="study" desc="-study" col="study" %}
-          {% sort_header label="Test" asc="test" desc="-test" col="test" %}
-          {% sort_header label="Received" asc="received" desc="-received" col="received" %}
+          {% sort_header label=_("Specimen") asc="specimen" desc="-specimen" col="specimen" locked=True %}
+          {% sort_header label=_("Status") asc="state" desc="-state" col="state" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Test") asc="test" desc="-test" col="test" %}
+          {% translate "Received" context "specimen receipt time" as received_label %}
+          {% sort_header label=received_label asc="received" desc="-received" col="received" %}
         </tr></thead>
         <tbody>
-        {% for specimen in page_obj %}
+        {% for row in page_obj %}
+          {% with specimen=row.specimen %}
           <tr>
-            <th scope="row"><a class="vr-row-link" href="{% url 'result-detail' specimen.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ specimen.barcode }}</a></th>
-            <td>{% with state=specimen.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</td>
+            <th scope="row" class="text-wrap vr-break-anywhere">
+              <a class="vr-row-link vr-break-anywhere" href="{% url 'result-request-detail' row.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ specimen.barcode }}{% if row.grouped %} · {{ row.requirement.test_code }}{% endif %}</a>
+              {% if row.is_masked %}{% status label=_("Masked") tone="info" plain=True %}{% endif %}
+            </th>
+            <td>{% with state=row.result_state|result_status %}{% status label=state.label tone=state.tone plain=True %}{% endwith %}</td>
             <td class="vr-id">{{ specimen.visit.participant.study.code }}</td>
-            <td>{{ specimen.requirement.test_code }}<br><span class="vr-muted small">{{ specimen.specimen_type }}</span></td>
+            <td class="text-wrap vr-break-anywhere"><span>{{ row.requirement.test_code }} · {{ row.requirement.get_result_format_display }}<br><span class="vr-muted small">{{ specimen.specimen_type }}</span></span></td>
             <td><time datetime="{{ specimen.received_at|date:'c' }}">{{ specimen.received_at|date:"Y-m-d H:i T" }}</time></td>
           </tr>
+          {% endwith %}
         {% endfor %}
         </tbody>
       </table>

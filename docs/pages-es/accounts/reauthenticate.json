@@ -1,0 +1,63 @@
+{
+  "title": "Confirmar acceso",
+  "purpose": "Vuelva a confirmar su identidad antes de una acción sensible de la cuenta.",
+  "summary": "Confirme su contraseña antes de realizar un cambio sensible en su cuenta, como modificar los ajustes de autenticación de doble factor.",
+  "tasks": [
+    {
+      "title": "Confirmar y continuar",
+      "steps": [
+        "Introduzca su [[Contraseña]] actual.",
+        "Seleccione [[Confirmar]]. Se reanuda la acción que inició."
+      ]
+    },
+    {
+      "title": "Usar la aplicación de autenticación",
+      "steps": [
+        "Seleccione [[Utiliza la aplicación o el código de autenticación]] si ya tiene configurado ese factor."
+      ]
+    },
+    {
+      "title": "Recuperar una contraseña olvidada",
+      "steps": [
+        "Seleccione [[¿Ha olvidado su contraseña?]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Introduzca su contraseña actual. Esta página solo la comprueba.",
+    "La confirmación sigue vigente durante cinco minutos.",
+    "Hay un límite de intentos con contraseñas incorrectas.",
+    "Una contraseña rechazada aquí aparece como Error al volver a autenticar en el Historial de inicios de sesión, en el menú de la cuenta."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Contraseña",
+          "description": "Introduzca la contraseña actual de la cuenta con la que inició sesión. Es obligatoria y no se sustituye desde aquí."
+        },
+        {
+          "label": "Confirmar",
+          "description": "Registra una comprobación reciente de su identidad y reanuda la operación protegida o vuelve a la página de destino de la aplicación. Si la contraseña es incorrecta, la operación sigue bloqueada. Hay un límite de intentos."
+        },
+        {
+          "label": "¿Ha olvidado su contraseña?",
+          "description": "Abre la recuperación de contraseña desde la ayuda del campo de contraseña."
+        },
+        {
+          "label": "Opciones alternativas",
+          "description": "Si ya ha configurado un factor por código, Utiliza la aplicación o el código de autenticación abre la reautenticación con ese factor y conserva el destino pendiente."
+        }
+      ]
+    },
+    {
+      "title": "Disponibilidad",
+      "paragraphs": [
+        "Debe haber iniciado sesión y tener disponible un método de autenticación con contraseña. Si la cuenta carece de una contraseña utilizable, se le dirige a otro factor disponible. Si no hay ningún método de reautenticación, la solicitud se deniega. Si hay una operación pendiente guardada, puede reanudarse después de confirmar. Puede abrir esta página aunque no haya una comprobación pendiente. Las operaciones sensibles de autenticación de doble factor requieren volver a autenticar la cuenta. La comprobación dura cinco minutos de forma predeterminada.",
+        "Confirmar su contraseña aquí también cuenta durante cinco minutos en los formularios que le piden confirmar su identidad antes de cambiar los ajustes de acceso o seguridad, como la administración de cuentas, los límites de sesión o la regla del segundo factor. Para ello, debe haber confirmado en ese plazo todos los factores de su cuenta, incluido un código si tiene una aplicación de autenticación. Si ya confirmó su identidad en esos formularios, las páginas que le llevan aquí no se lo vuelven a pedir dentro de esos cinco minutos.",
+        "Si se rechaza la contraseña, en el Historial de inicios de sesión aparece Error al volver a autenticar con el detalle Contraseña rechazada. Si se alcanza el límite antes de comprobarla, aparece Demasiados intentos fallidos con el detalle Intento rechazado antes de comprobar la contraseña, como máximo una vez por minuto para la misma dirección. Nunca se guarda la contraseña introducida."
+      ]
+    }
+  ]
+}

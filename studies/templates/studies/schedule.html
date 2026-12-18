@@ -1,50 +1,73 @@
-{% load ui %}
-{% panel title="Planned visits" heading_id="schedule-heading" count=plans|length table=True class="vr-schedule mb-3" %}
-  {% fill title %}Planned visits{% if overview and protocol %} · <a href="{% url 'protocol-detail' protocol.pk %}">{% if protocol.published_at %}Current{% else %}Draft{% endif %} {{ protocol.label }}</a>{% endif %}{% endfill %}
+{% load ui i18n %}
+{% panel title=_("Planned visits") heading_id="schedule-heading" count=plans|length table=True class="vr-schedule mb-3 overflow-visible" %}
+  {% fill title %}{% translate "Planned visits" %}{% if overview and protocol %} · <a href="{% url 'protocol-detail' protocol.pk %}">{% if protocol.published_at %}{% translate "Current" context "current protocol version" %}{% else %}{% translate "Draft" %}{% endif %} {{ protocol.label }}</a>{% endif %}{% endfill %}
   {% fill actions %}
-    {% if plans|length > 1 %}<button type="button" class="btn btn-sm btn-outline-secondary" data-schedule-toggle hidden>Expand all</button>{% endif %}
+    {% if plans|length > 1 %}<button type="button" class="btn btn-sm btn-outline-secondary" data-schedule-toggle data-expand="{% translate 'Expand all' %}" data-collapse="{% translate 'Collapse all' %}" hidden>{% translate "Expand all" %}</button>{% endif %}
     {% if can_edit and overview or can_edit and ready %}
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'plan-add' protocol.pk %}">{% icon name="plus-lg" %}Add visit</a>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'plan-add' protocol.pk %}">{% icon name="plus-lg" %}{% translate "Add visit" %}</a>
     {% elif overview and amendment %}
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-detail' amendment.pk %}">Review draft {{ amendment.label }}</a>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-detail' amendment.pk %}">{% blocktranslate with version=amendment.label %}Review draft {{ version }}{% endblocktranslate %}</a>
     {% endif %}
   {% endfill %}
-  {% list_results items=plans empty_title="No planned visits" empty_body="A study manager can add the first visit, its study day and its specimen requirements." %}
+  {% list_results items=plans empty_title=_("No planned visits") empty_body=_("A study manager can add the first visit, its study day and its specimen requirements.") %}
     {% for plan in plans %}
-      {% with items=plan.requirements.all %}
       <details class="vr-planned-visit"{% if plan == selected or not selected and forloop.first %} open{% endif %}>
         <summary id="plan-{{ plan.pk }}-heading"{% if plan == selected %} data-selected-plan{% endif %}>
-          <span class="vr-plan-day">Day {{ plan.day }}</span>
+          <span class="vr-plan-day">{% blocktranslate with day=plan.day %}Day {{ day }}{% endblocktranslate %}</span>
           <span class="vr-plan-name">{{ plan.name }}{% if plan.timepoint %} <span class="vr-muted">· {{ plan.timepoint }}</span>{% endif %}</span>
-          <span class="vr-plan-window">{% if plan.early_days or plan.late_days %}{{ plan.early_days }}d early / {{ plan.late_days }}d late{% else %}Exact day{% endif %}</span>
-          <span class="vr-plan-count">{% if items %}{{ items|length }} requirement{{ items|length|pluralize }}{% else %}{% status label="Needs requirement" tone="warning" plain=True %}{% endif %}</span>
+          <span class="vr-plan-window">{% if plan.early_days or plan.late_days %}{% blocktranslate with early=plan.early_days late=plan.late_days %}{{ early }}d early / {{ late }}d late{% endblocktranslate %}{% else %}{% translate "Exact day" %}{% endif %}</span>
+          <span class="vr-plan-count">{% if plan.containers %}{% blocktranslate count count=plan.containers|length %}{{ count }} expected container{% plural %}{{ count }} expected containers{% endblocktranslate %}{% else %}{% status label=_("Needs requirement") tone="warning" plain=True %}{% endif %}</span>
         </summary>
         <div class="vr-plan-details">
           {% if can_edit %}
             <div class="vr-plan-actions">
-              {% if not items %}<a class="btn btn-sm btn-outline-danger" href="{% url 'plan-remove' plan.pk %}">Remove visit<span class="visually-hidden"> {{ plan }}</span></a>{% endif %}
-              <a class="btn btn-sm btn-outline-secondary" href="{% url 'plan-edit' plan.pk %}">Edit visit<span class="visually-hidden"> {{ plan }}</span></a>
-              <a class="btn btn-sm btn-outline-secondary" href="{% url 'requirement-add' plan.pk %}">{% icon name="plus-lg" %}Add requirement<span class="visually-hidden"> to {{ plan }}</span></a>
+              {% if not plan.containers %}<a class="btn btn-sm btn-outline-danger" href="{% url 'plan-remove' plan.pk %}">{% translate "Remove visit" %}<span class="visually-hidden"> {{ plan }}</span></a>{% endif %}
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'plan-edit' plan.pk %}">{% translate "Edit visit" %}<span class="visually-hidden"> {{ plan }}</span></a>
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'requirement-add' plan.pk %}">{% icon name="plus-lg" %}{% translate "Add requirement" %}<span class="visually-hidden">{% blocktranslate with plan=plan %} to {{ plan }}{% endblocktranslate %}</span></a>
             </div>
           {% endif %}
-          {% list_results items=items empty_title="No requirements" empty_body="Each expected container needs a specimen type, test code and reporting unit." %}
-          <div class="vr-table-wrap">
-            <table class="table table-hover vr-table" aria-labelledby="plan-{{ plan.pk }}-heading">
-              <thead><tr><th scope="col">Test code</th><th scope="col">Specimen type</th><th scope="col">Unit</th>{% if can_edit %}<th scope="col">Action</th>{% endif %}</tr></thead>
-              <tbody>{% for item in items %}
-                <tr>
-                  <th scope="row" class="text-wrap vr-break-anywhere">{% if can_edit %}<a class="vr-row-link vr-break-anywhere" href="{% url 'requirement-edit' item.pk %}">{{ item.test_code }}<span class="visually-hidden"> in {{ plan }}</span></a>{% else %}{{ item.test_code }}{% endif %}</th>
-                  <td class="text-wrap vr-break-anywhere">{{ item.specimen_type }}</td>
-                  <td class="text-wrap vr-break-anywhere">{{ item.unit }}</td>
-                  {% if can_edit %}<td><a class="btn btn-sm btn-outline-danger" href="{% url 'requirement-remove' item.pk %}">Remove<span class="visually-hidden"> {{ item.test_code }} from {{ plan }}</span></a></td>{% endif %}
-                </tr>
-              {% endfor %}</tbody>
-            </table>
-          </div>
+          {% if can_edit %}
+            {% translate "Add a requirement for each expected container." as requirements_empty_body %}
+          {% else %}
+            {% translate "This draft has no expected containers for this visit." as requirements_empty_body %}
+          {% endif %}
+          {% list_results items=plan.containers empty_title=_("No requirements") empty_body=requirements_empty_body %}
+          <div class="vr-table-wrap overflow-visible"><table class="table table-hover vr-table" aria-labelledby="plan-{{ plan.pk }}-heading">
+            <thead><tr><th scope="col">{% translate "Test code" %}</th><th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Result format" %}</th>{% if can_edit %}<th scope="col">{% translate "Actions" %}</th>{% endif %}</tr></thead>
+            <tbody>{% for container in plan.containers %}{% for item in container.tests %}
+              <tr>
+                <th scope="row" class="text-wrap vr-break-anywhere">{% if can_edit %}<a class="vr-row-link vr-break-anywhere" href="{% url 'requirement-edit' item.pk %}">{{ item.test_code }}<span class="visually-hidden">{% blocktranslate with plan=plan %} in {{ plan }}{% endblocktranslate %}</span></a>{% else %}{{ item.test_code }}{% endif %}</th>
+                <td class="text-wrap vr-break-anywhere">{{ container.test_code }}</td>
+                <td class="text-wrap vr-break-anywhere">{{ item.specimen_type }}</td>
+                <td class="vr-wrap vr-break-anywhere"><span>{{ item.get_result_format_display }}{% if item.unit %} · {{ item.unit }}{% elif item.allowed_codes %}<br>{{ item.allowed_codes|join:", " }}{% endif %}</span></td>
+                {% if can_edit %}<td>
+                  {% capture as actions_label %}{% translate "Actions" %}<span class="visually-hidden">{% blocktranslate with code=item.test_code plan=plan %} for {{ code }} in {{ plan }}{% endblocktranslate %}</span>{% endcapture %}
+                  {% more_actions label=actions_label small=True %}
+                    {% if not item.container_id %}
+                      <li><a class="dropdown-item" href="{% url 'requirement-test-add' item.pk %}">{% translate "Add test" %}</a></li>
+                    {% endif %}
+                    {% if not item.container_id and container.tests|length > 1 %}
+                      <li><button type="button" class="dropdown-item" disabled>{% translate "Move test" %}</button></li>
+                      <li><button type="button" class="dropdown-item" disabled>{% translate "Remove" context "remove protocol requirement" %}</button></li>
+                      <li class="dropdown-item-text small text-wrap">{% translate "Move or remove the additional tests before moving or removing the first test." %}</li>
+                    {% else %}
+                      {% if item.container_id or container.can_join %}
+                        <li><a class="dropdown-item" href="{% url 'requirement-move' item.pk %}">{% translate "Move test" %}</a></li>
+                      {% else %}
+                        <li><button type="button" class="dropdown-item" disabled>{% translate "Move test" %}</button></li>
+                        <li class="dropdown-item-text small text-wrap">{% translate "There is no other container of this type in this visit." %}</li>
+                      {% endif %}
+                      <li><a class="dropdown-item" href="{% url 'requirement-remove' item.pk %}">{% translate "Remove" context "remove protocol requirement" %}<span class="visually-hidden">{% blocktranslate with code=item.test_code plan=plan %} {{ code }} from {{ plan }}{% endblocktranslate %}</span></a></li>
+                    {% endif %}
+                  {% endmore_actions %}
+                </td>{% endif %}
+              </tr>
+            {% endfor %}{% endfor %}</tbody>
+          </table></div>
           {% endlist_results %}
+          {% if plan.containers %}<p class="vr-muted small">{% translate "The first test code identifies the container. Tests on the same container share one barcode." %}</p>{% endif %}
         </div>
       </details>
-      {% endwith %}
     {% endfor %}
   {% endlist_results %}
 {% endpanel %}

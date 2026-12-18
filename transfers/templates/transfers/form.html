@@ -1,17 +1,31 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load i18n ui %}
 {% block breadcrumbs %}{% breadcrumbs crumbs=crumbs %}{% endblock %}
 {% block content %}
 {% if prior_delivery %}
-  {% notice tone="warning" label="Do not send" blocking=True %}
-    Use this form only to record a delivery that already happened. The file was prepared at <time datetime="{{ batch.prepared_at|date:'c' }}">{{ batch.prepared_at|date:"Y-m-d H:i:s T" }}</time>. Check the file name and sponsor against the delivery record.
+  {% notice tone="warning" label=_("Do not send") blocking=True %}
+    {% blocktranslate with iso_date=batch.prepared_at|date:"c" date=batch.prepared_at|date:"Y-m-d H:i:s T" %}Use this form only to record a delivery that already happened. The file was prepared at <time datetime="{{ iso_date }}">{{ date }}</time>. Check the file name and sponsor against the delivery record.{% endblocktranslate %}
   {% endnotice %}
 {% endif %}
-{% form_page form=form cancel_url=cancel_url submit_label=submit_label destructive=destructive times=prior_delivery %}
+{% form_page form=form cancel_url=cancel_url submit_label=submit_label destructive=destructive times=prior_delivery multipart=form.is_multipart %}
   {% fill note %}
-    {% if batch %}<strong>{{ batch }}.csv</strong> · {% endif %}{{ study.code }} · {{ study.sponsor }}
-    {% if not batch %}Each local test code has one sponsor code across all protocol versions. Use a different local code in an amendment when the sponsor needs a distinct code.{% endif %}
-    {% if destructive %}Void only an unsent file. Discard any downloaded copies.{% endif %}
+    <span class="d-block text-break">
+      {% if batch %}
+        {% if form.edc_header or comparison.edc_receipt %}<strong>{{ batch }}.edc</strong>
+        {% elif form.is_multipart or comparison %}<strong>{{ batch }}.csv</strong>
+        {% else %}{% blocktranslate %}<strong>{{ batch }}.csv</strong> or <strong>{{ batch }}.edc</strong>{% endblocktranslate %}{% endif %} ·
+      {% endif %}{{ study.code }} · {{ study.sponsor }}
+    </span>
+    {% if not batch %}{% translate "Each local test code has one sponsor code across all protocol versions. Use a different local code in an amendment when the sponsor needs a distinct code." %}{% endif %}
+    {% if destructive %}{% translate "Void only an unsent file. Discard any downloaded copies." %}{% endif %}
+    {% if form.edc_header %}
+      {% blocktranslate with header=form.edc_header %}Use the header <strong class="text-break">{{ header }}</strong>. Keep the original receipt under your transfer agreement. A corrected receipt needs a new number.{% endblocktranslate %}
+    {% elif form.is_multipart %}
+      {# Translators: The CSV column name transfer is literal. #}
+      {% blocktranslate %}Enter <strong>{{ batch }}</strong> in the transfer column on every line. Keep the original CSV under your transfer agreement. Only the checksum and comparison details are saved here.{% endblocktranslate %}
+    {% elif comparison %}
+      {% blocktranslate %}Review <strong>{{ comparison }}</strong> only after resolving all its findings with the sponsor. The decision for the whole transfer stays separate.{% endblocktranslate %}
+    {% endif %}
   {% endfill %}
   {% include "includes/grouped_fields.html" %}
 {% endform_page %}

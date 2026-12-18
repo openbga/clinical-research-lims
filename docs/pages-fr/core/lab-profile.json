@@ -1,0 +1,144 @@
+{
+  "title": "Profil du laboratoire",
+  "purpose": "Consultez l’adresse, les coordonnées, le logo, la direction, les contacts de sécurité et de confidentialité et les certificats du laboratoire tels que le personnel et les clients les voient. Le rôle Administration permet de modifier ces données.",
+  "summary": "Adresse, coordonnées, logo, direction, contacts de sécurité et de confidentialité et certificats du laboratoire. Tous les rôles du personnel peuvent consulter le profil. Sa modification relève du rôle Administration.",
+  "tasks": [
+    {
+      "title": "Consulter les données du laboratoire",
+      "steps": [
+        "Consultez le panneau [[Laboratoire]] pour trouver l’adresse, le téléphone, l’e-mail et le site web.",
+        "Consultez les panneaux de contacts pour trouver le contact de sécurité, le contact de confidentialité et la direction du laboratoire."
+      ]
+    },
+    {
+      "title": "Mettre à jour l’adresse ou les coordonnées",
+      "steps": [
+        "Sélectionnez [[Modifier]], modifiez les données et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Remplacer le logo",
+      "steps": [
+        "Dans le panneau [[Logo]], sélectionnez [[Remplacer le logo]] ou [[Téléverser un logo]] s’il n’y en a pas encore.",
+        "Choisissez un fichier PNG ou JPEG et sélectionnez le bouton d’enregistrement."
+      ]
+    },
+    {
+      "title": "Consigner un certificat",
+      "steps": [
+        "Dans le panneau [[Certificats]], sélectionnez [[Ajouter un certificat]].",
+        "Renseignez l’autorité émettrice et l’identifiant du certificat ou du laboratoire, puis sélectionnez [[Ajouter un certificat]]."
+      ]
+    },
+    {
+      "title": "Renseigner les contacts de sécurité, de confidentialité ou la direction",
+      "steps": [
+        "Sélectionnez l’intitulé du contact sur sa ligne, renseignez les coordonnées et le motif, puis sélectionnez [[Enregistrer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le portail client affiche l’adresse, les coordonnées et le logo sur sa page d’accueil. Les comptes du portail n’ont pas accès à cette page, aux certificats, aux contacts ni à la direction.",
+    "Le nom du laboratoire est défini à l’installation et ne peut pas être modifié ici.",
+    "L’application affiche les certificats tels que le laboratoire les a saisis. Elle n’effectue aucune vérification sur la base des certificats, des contacts ou de la direction.",
+    "Si vous retirez le logo ou un certificat, ses données restent dans l’historique au bas de la page.",
+    "Seul le rôle Administration voit les commandes de modification et peut les utiliser. Le serveur refuse les demandes des autres comptes."
+  ],
+  "sections": [
+    {
+      "title": "Laboratoire",
+      "items": [
+        {
+          "label": "Nom du laboratoire",
+          "description": "Nom défini à l’installation de l’application. Il ne peut pas être modifié sur cette page."
+        },
+        {
+          "label": "Adresse, Téléphone, E-mail, Site web",
+          "description": "Informations telles qu’elles ont été saisies. Non enregistré s’affiche pour une valeur vide. Le personnel les voit ici, et les comptes du portail client sur leur page d’accueil."
+        },
+        {
+          "label": "Modifier",
+          "description": "Réservé au rôle Administration. Ouvre le formulaire d’adresse et de coordonnées."
+        },
+        {
+          "label": "Aucun laboratoire configuré",
+          "description": "S’affiche à la place du profil si le laboratoire reste à configurer dans ce déploiement."
+        }
+      ]
+    },
+    {
+      "title": "Logo",
+      "items": [
+        {
+          "label": "Image du logo, Taille, Type",
+          "description": "Logo actuel, dimensions en pixels et type (PNG ou JPEG). En l’absence de logo, le panneau affiche Aucun logo et le portail client n’affiche que le nom du laboratoire."
+        },
+        {
+          "label": "Téléverser un logo / Remplacer le logo",
+          "description": "Réservé au rôle Administration. Ouvre le formulaire de logo."
+        },
+        {
+          "label": "Retirer",
+          "description": "Réservé au rôle Administration et affiché si un logo existe. Ouvre la confirmation Retirer le logo. Le portail client affiche ensuite le nom du laboratoire sans logo, et l’image reste conservée dans l’historique du profil."
+        }
+      ]
+    },
+    {
+      "title": "Contacts de sécurité et de confidentialité et direction du laboratoire",
+      "paragraphs": [
+        "Deux panneaux recensent les personnes ou services désignés par le laboratoire. Le premier réunit les contacts de sécurité et de confidentialité, le second présente la direction du laboratoire. Le personnel peut les consulter. Les comptes du portail client n’y ont pas accès. L’application ne fait aucune vérification à partir de ces informations et ne désigne personne."
+      ],
+      "items": [
+        {
+          "label": "Contact",
+          "description": "Intitulé du contact indiqué sur la ligne. Pour le rôle Administration, cet intitulé ouvre le formulaire du contact."
+        },
+        {
+          "label": "Nom ou service, Titre ou fonction, E-mail, Téléphone",
+          "description": "Informations telles qu’elles ont été saisies. Pour un contact jamais renseigné, la ligne affiche Non enregistré et des tirets. Le lien de l’adresse e-mail ouvre votre messagerie."
+        }
+      ]
+    },
+    {
+      "title": "Certificats",
+      "paragraphs": [
+        "Les certifications et accréditations que le laboratoire déclare détenir, dans l’ordre de la liste (position puis autorité émettrice). L’application ne vérifie rien à partir des certificats. Le laboratoire peut en répertorier jusqu’à 50."
+      ],
+      "items": [
+        {
+          "label": "Autorité émettrice, Programme ou périmètre, Identifiant du certificat ou du laboratoire",
+          "description": "Informations telles que le laboratoire les a saisies. Pour le rôle Administration, le nom de l’autorité émettrice ouvre le formulaire de certificat."
+        },
+        {
+          "label": "Valide à partir du, Valide jusqu’au",
+          "description": "Dates saisies, ou un tiret si la date n’est pas renseignée."
+        },
+        {
+          "label": "Statut",
+          "description": "Les dates saisies et la date du jour déterminent le statut. Il peut être Valide, Pas encore valide (avant Valide à partir du) ou Expiré (après Valide jusqu’au). Les deux dates sont incluses. Une date vide ne fixe aucune limite."
+        },
+        {
+          "label": "Ajouter un certificat",
+          "description": "Réservé au rôle Administration. Ouvre le formulaire de certificat. Le message Aucun certificat enregistré propose la même action."
+        },
+        {
+          "label": "Retirer",
+          "description": "Réservé au rôle Administration, sur chaque ligne. Ouvre la confirmation Retirer le certificat. Le certificat disparaît de la liste et ses données restent dans l’historique du profil."
+        }
+      ]
+    },
+    {
+      "title": "Utilisation de ces données et historique",
+      "items": [
+        {
+          "label": "Utilisation de ces données",
+          "description": "Ce panneau indique qui peut voir quelles informations. Le personnel lit le profil complet. Les comptes du portail client voient l’adresse, les coordonnées et le logo. Les contacts et les certificats sont réservés au personnel. Le statut d’un certificat est calculé à partir de ses dates. L’application ne vérifie rien à partir des certificats."
+        },
+        {
+          "label": "Historique",
+          "description": "Les 20 dernières modifications du profil, de la plus récente à la plus ancienne, avec la date, l’heure et la personne responsable. L’historique couvre l’adresse, les coordonnées, le logo, les certificats et les contacts. Les entrées de certificat indiquent l’autorité et le numéro. Les entrées de contact indiquent l’intitulé du contact, sa nouvelle valeur ou son effacement, ainsi que le motif de la modification. Si l’historique est vide, le panneau affiche Aucune modification enregistrée."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Ajouter un centre",
+  "purpose": "Rattachez un centre investigateur à une étude avec le code de centre du promoteur.",
+  "summary": "Vérifiez l’organisme et le centre. Les comptes du portail disposant d’un droit d’accès actif pour ce centre peuvent consulter ses visites d’étude.",
+  "tasks": [
+    {
+      "title": "Rechercher le bon centre",
+      "steps": [
+        "Ouvrez [[Centre investigateur]] et recherchez un code de centre, un nom de centre ou un organisme client.",
+        "Vérifiez l’organisme affiché à côté du centre avant de le sélectionner."
+      ]
+    },
+    {
+      "title": "Enregistrer le rattachement à l’étude",
+      "steps": [
+        "Saisissez le [[Code du centre dans l’étude]] permanent.",
+        "Sélectionnez [[Ajouter un centre]], puis vérifiez la ligne dans [[Centres investigateurs]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seuls les centres actifs qui relèvent d’organismes actifs sont proposés.",
+    "Chaque centre peut être rattaché une seule fois par étude. Si le rattachement existe déjà et est suspendu, rétablissez-le.",
+    "L’ajout d’un centre ne crée aucun compte client et n’affecte aucun membre du personnel du laboratoire."
+  ],
+  "sections": [
+    {
+      "title": "Informations sur le centre",
+      "items": [
+        {
+          "label": "Centre investigateur",
+          "description": "Obligatoire. Choisissez un centre dans Organismes clients. Si le centre est absent, demandez à l’équipe qui gère l’annuaire de l’ajouter ou de le réactiver."
+        },
+        {
+          "label": "Code du centre dans l’étude",
+          "description": "Code permanent attribué à ce centre par le promoteur, unique dans l’étude. Le code du centre dans l’annuaire peut être différent."
+        },
+        {
+          "label": "Format du code",
+          "description": "Commencez par une lettre ou un chiffre. Utilisez jusqu’à 40 caractères parmi les lettres, les chiffres, les points, les traits d’union, les barres obliques et les tirets bas. Les majuscules et minuscules sont traitées de la même manière."
+        },
+        {
+          "label": "Ajouter un centre",
+          "description": "Rattache le centre à l’étude. L’inscription exige également un protocole publié. Pour consulter les visites sur le portail, il faut un droit d’accès valide pour l’organisme ou pour ce centre."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Si le système vous le demande, confirmez votre identité avec votre mot de passe et le code d’authentification ou de récupération demandé. Une confirmation récente dans ce navigateur peut encore être valable.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Vous pouvez rattacher un centre uniquement tant que l’étude est ouverte.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Les mots de passe et les codes de confirmation restent masqués. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

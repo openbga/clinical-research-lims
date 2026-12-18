@@ -18,9 +18,10 @@ a code refers to and keeps that key outside the LIMS.
 
 A **study** has a sponsor, assigned staff and investigator sites. The study manager publishes
 a protocol version with visit plans. Each plan has a relative day, a time point if needed,
-a calendar window and requirements. One requirement represents one expected container with
-one laboratory test and unit. Day 1 is the participant's reference day. The preceding day
-is day −1.
+a calendar window and one or more expected containers. A container can group several
+test requirements. Each requirement specifies one test and its result format, with a unit
+for a numeric result or allowed values for a coded result. Day 1 is the participant's
+reference day. The preceding day is day −1.
 
 A **visit** ties a coded participant to a plan. It retains the original plan after an
 amendment. Assigned study managers, supervisors and accessioning staff can mark it missed
@@ -34,34 +35,68 @@ A discrepancy can have a staff owner, a site response and a documented laborator
 Unknown collection time stays unknown. A known collection outside the visit's calendar
 window requires review. The comparison uses the laboratory's configured time zone. Staff
 must explicitly accept or reject an item received on timing hold. A rejected item cannot
-enter the results worklist.
+enter the results worklist. At dispatch, each expected container has one manifest
+line. Its barcode, when supplied, and custody history are shared by all its tests.
 
-A **result** is a numeric observation for an eligible specimen. The laboratory records the
-quality decision. Another account must review a submission before release. A correction
-leaves the previous version available for traceability and pauses new exports for that
-specimen until the replacement is released.
+A **test request** is the work for one published test on an expected container. Eligible
+requests have independent entry, review and release histories. An authorized independent
+reviewer can close an eligible request without a result and reopen it later. Both
+decisions require a reason.
+See [Group tests on one container](workflows.md#group-tests-on-one-container).
+
+A **result** is an exact decimal, a short qualitative observation or one code from the
+requirement's allowed list. The format and list come from the visit's published protocol.
+All three formats use the same quality decision and independent release. A correction
+leaves the previous revision available for traceability and pauses new exports for that
+test request until the replacement is released. An instrument file can bring in first
+observations and record an attributed receipt with the attempt's line dispositions.
+
+A laboratory can opt in to **result masking** by protecting selected published local test
+codes in a study. Authorized managers grant access to named accounts for all protected tests
+in that study. Current study scope and action roles still apply. Staff who already have access
+to **Results** for the study can still see the test and its status. See the
+[result masking workflow](workflows.md#mask-selected-study-results).
 
 A **transfer** freezes the file and its mapping to the sponsor's column names and test
 codes. Mappings apply across protocol versions. If two versions require different sponsor
 codes at the same time, assign distinct local test codes in the amendment. Laboratory staff
-send the downloaded file over an agreed external channel and record the reply. The dashboard
-flags delivered results that differ from the current release. A replacement links to the earlier delivery.
+send the downloaded file through an agreed external channel. They can upload a row
+acknowledgement for comparison with the delivered releases and document follow-up on
+missing, duplicate, unknown or rejected rows. Staff record the sponsor's decision for
+the whole batch separately. The dashboard flags delivered results that differ from the
+current release. A correction or reissue links to the earlier delivery of the same
+test request. One barcode can appear on several rows with distinct mapped test codes.
+
+A **study lock** makes the laboratory study records read-only under their existing access
+rules. Closeout checks that visit and specimen work is settled, each eligible test request
+is released or closed without a result, transfers and acknowledgement reviews are complete,
+and the sponsor has accepted each current release. Decisions record who locked or
+reopened the study and why. See the [closeout workflow](workflows.md#close-a-study).
 
 ## Boundaries of this release
 
 - Use coded study data only. Do not enter participant names or identifying details in
   free text, barcodes or files. Keep treatment allocation outside the system. Access is by
-  role, study and site. Studies requiring masking by test or value need additional controls.
+  role, study and site, with named grants for protected study results. Masking protects
+  values and result explanations inside the application. Trial blinding and unblinding
+  remain the responsibility of the study team outside the application.
 - Study operations such as consent, randomization, enrollment decisions and adverse event
   reporting stay in the study's other systems. There is no collection kit inventory,
   assembly or distribution.
 - The application records laboratory decisions. It does not determine specimen suitability,
   calculate clinical interpretations, recommend treatment or issue diagnostic reports.
-- One numeric observation per requirement is supported. Use a new revision for a
-  correction. Qualitative results, multi-test panels on one container and automated
-  instrument ingestion are outside this release.
-- A sponsor CSV can be mapped to a study agreement. Direct EDC delivery, automatic
-  acknowledgement and regulatory submission datasets are outside this release.
+- A sponsor CSV can be mapped to a study agreement. Agree on the meaning of local result
+  codes, repeated barcodes and separate absence reporting with the sponsor. Closure without
+  a result is recorded in the laboratory's request history. Staff can try the
+  [INS1 instrument and EDC1 sponsor file exchanges](exchanges.md) with synthetic data and
+  the local receiver. Staff move the files and record the final batch
+  decision themselves. Direct connections and regulatory submission datasets are outside
+  this release.
+- Maintainers can run an [offline sponsor mapping example](exchanges.md#run-the-offline-sponsor-mapping-example)
+  on bundled invented records. It checks one synthetic batch against an invented guide.
+  A production submission export and sponsor intake are outside its scope.
+- Study closeout applies to the laboratory records in this application. The sponsor's trial
+  approval and final analysis stay in the study's other systems.
 - A deployment needs its own risk assessment, operating procedures, validation and
   access review. Review [safeguards](safeguards.md) before evaluating a real study.
 
@@ -75,8 +110,11 @@ The lab results domain in [CDISC SDTMIG v3.3, LB](https://www.cdisc.org/standard
 informed the participant, visit, time point and test context in each transfer row. The
 current file is a sponsor-defined CSV. No CDISC terminology or conformance claim is included.
 
-The exchange and reconciliation considerations in [ICH E6(R3), Annex 1 §4.2.5, EMA Step 5 edition](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6r3-guideline-good-clinical-practice-step-5_en.pdf#page=43)
-informed the separation of preparation, handoff and acknowledgement. This reference explains
-a design decision. The sponsor and laboratory decide what evidence and checks their study needs.
+The distinction between the test and its quantitative, textual or coded value informed
+how the published requirement governs each observation. See [HL7 FHIR R5 Observation](https://hl7.org/fhir/R5/observation.html).
+
+Traceable exchange and discrepancy follow-up informed the separation of preparation,
+handoff, acknowledgement comparison and the sponsor's final response. The sponsor and
+laboratory decide what evidence and checks their study needs. See [ICH E6(R3), Annex 1 §4.2.5, EMA Step 5 edition](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=45) and [SCDM Laboratory Data Handling, pp. 6–7](https://scdm.org/wp-content/uploads/2024/07/Laboratory-Data-Handling.pdf#page=6).
 
 [Try the workflows](workflows.md) · [Roadmap](roadmap.md)

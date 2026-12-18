@@ -1,0 +1,53 @@
+{
+  "title": "Signaler comme manquant",
+  "purpose": "Consignez l’absence à la réception d’un contenant déclaré.",
+  "summary": "Indiquez pourquoi un contenant déclaré est manquant. La demande reste ouverte en attendant une réponse du centre, une réception tardive ou une résolution documentée.",
+  "tasks": [
+    {
+      "title": "Signaler un contenant déclaré comme manquant",
+      "steps": [
+        "Vérifiez la visite, le code-barres et le type d’échantillon.",
+        "Saisissez un [[Motif]] bref, puis sélectionnez [[Signaler comme manquant]]."
+      ]
+    },
+    {
+      "title": "Faire le suivi",
+      "steps": [
+        "Sur la fiche de l’échantillon, vérifiez la nouvelle demande et sélectionnez [[Attribuer l’écart]] si nécessaire.",
+        "Si le contenant arrive, utilisez [[Enregistrer la réception]] avant la clôture de la demande portant sur son absence."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cette action est réservée aux contenants déclarés en attente de réception.",
+    "Un contenant manquant n’a pas d’heure de réception et ne peut pas figurer dans la liste de travail des résultats.",
+    "Le centre voit une demande formulée de manière standard. Votre constat interne reste au laboratoire."
+  ],
+  "sections": [
+    {
+      "title": "Motif et effet du signalement",
+      "items": [
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 500 caractères maximum. Décrivez l’écart avec des codes. Ce texte devient le constat interne de la demande sur le contenant manquant."
+        },
+        {
+          "label": "Signaler comme manquant",
+          "description": "Conserve l’expédition, marque le contenant entier comme manquant et ouvre une seule question pour le centre, même si plusieurs analyses le partagent. Tous les codes prévus figurent au-dessus du formulaire. Le compte et l’heure sont consignés. Toute question de calendrier reste distincte."
+        },
+        {
+          "label": "Action ultérieure",
+          "description": "Utilisez Enregistrer la réception en indiquant un motif si le contenant correspondant arrive. Résoudre l’écart clôt la demande sans réception et rend ensuite la réception de cette ligne impossible."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "Le verrouillage de l’étude empêche de signaler un contenant comme manquant.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Conceder acceso",
+  "purpose": "Autorice a una cuenta personal a usar los resultados protegidos de este estudio.",
+  "summary": "Conceda a una cuenta de personal apta acceso a todos los resultados protegidos del estudio. Los roles vigentes de la cuenta delimitan las acciones disponibles.",
+  "tasks": [
+    {
+      "title": "Autorizar una cuenta personal",
+      "steps": [
+        "Compruebe el código del estudio, el usuario, el nombre y los roles que aparecen.",
+        "Explique en [[Motivo]] por qué concede acceso a esta cuenta.",
+        "Confirme su identidad si se le solicita.",
+        "Seleccione [[Conceder acceso]]."
+      ]
+    },
+    {
+      "title": "Salir sin guardar",
+      "steps": [
+        "Seleccione [[Cancelar]].",
+        "Si se le solicita, seleccione [[Descartar cambios]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Otro responsable autorizado debe aprobar su propio acceso.",
+    "La autorización incluye resultados anteriores y pruebas que se protejan después. La persona sigue necesitando el rol habitual para cada acción.",
+    "La suspensión, la desactivación o la pérdida de un rol que tenía al aprobarse ponen fin al acceso. Concédalo de nuevo cuando la cuenta reúna los requisitos."
+  ],
+  "sections": [
+    {
+      "title": "Enmascaramiento de resultados",
+      "items": [
+        {
+          "label": "Acceso a nivel de estudio",
+          "description": "El formulario muestra el código del estudio, el usuario y, si está disponible, el nombre de la persona destinataria y sus roles habilitantes. Debe ser otra cuenta personal activa con una asignación activa o el rol de Administrador, y un rol habilitante para resultados o exportación."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique el motivo de la decisión. Queda en Historial de decisiones con su cuenta y la hora. Omita datos identificativos, resultados y asignaciones de tratamiento."
+        },
+        {
+          "label": "Conceder acceso",
+          "description": "Guarda una autorización personal en un estudio abierto. Se rechaza una autorización duplicada mientras haya una vigente. Cada destinatario necesita el rol habitual para registrar resultados, realizar la revisión independiente o acceder a archivos de instrumentos o del patrocinador, incluidos los archivados."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Necesita una cuenta personal activa de laboratorio y el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y los supervisores del laboratorio necesitan también una asignación activa. Los administradores tienen acceso al estudio por su rol. Si se le solicita, confirme su identidad con la contraseña o el código de autenticación o recuperación que se le pida.",
+        "Puede conceder acceso antes de proteger el primer código. El bloqueo conserva una autorización válida e impide otras nuevas. Toda autorización revocada o que haya dejado de estar vigente queda en el historial."
+      ],
+      "items": [
+        {
+          "label": "Decisión sin guardar",
+          "description": "Un cambio en la selección, el acceso o el estado del estudio puede invalidar la decisión. Si se rechaza, seleccione Revisar la configuración actual y vuelva a abrir la acción. El motivo sin guardar puede aparecer como referencia. Corrija los errores de los campos si el formulario sigue disponible."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Cancelar vuelve a Enmascaramiento de resultados sin guardar. Confirme con Descartar cambios si se le solicita."
+        },
+        {
+          "label": "Se guardaron los cambios.",
+          "description": "Al guardar se registra la decisión y se vuelve a Enmascaramiento de resultados. Las decisiones anteriores se conservan."
+        }
+      ]
+    }
+  ]
+}

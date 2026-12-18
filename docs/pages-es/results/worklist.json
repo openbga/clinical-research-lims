@@ -1,0 +1,98 @@
+{
+  "title": "Resultados",
+  "purpose": "Busque solicitudes de prueba de muestras aceptadas y abra el resultado de cada solicitud.",
+  "summary": "Busque solicitudes de prueba y consulte su estado. Las pruebas de un mismo recipiente comparten código de barras. Seleccione la fila de la prueba que quiera abrir.",
+  "tasks": [
+    {
+      "title": "Buscar una solicitud de prueba",
+      "steps": [
+        "Introduzca un código de barras, de estudio o de prueba en [[Buscar]] y seleccione [[Aplicar]].",
+        "Seleccione el enlace del código de barras de la prueba que corresponda. Si el recipiente es compartido, el enlace incluye el código de prueba."
+      ]
+    },
+    {
+      "title": "Registrar los primeros resultados de un archivo CSV",
+      "steps": [
+        "Seleccione [[Importar resultados]] y elija un estudio.",
+        "Use [[Descargar plantilla CSV]] para preparar el archivo y seleccione [[Vista previa de resultados]].",
+        "Compruebe todas las filas antes de seleccionar [[Confirmar importación]]."
+      ]
+    },
+    {
+      "title": "Buscar o comprobar un archivo de instrumento",
+      "steps": [
+        "Seleccione [[Archivos de instrumentos]] para buscar un recibo INS1.",
+        "Para comprobar un archivo INS1 de un estudio abierto, seleccione [[Comprobar archivo de instrumento]] en esa página."
+      ]
+    },
+    {
+      "title": "Localizar los resultados pendientes de revisión",
+      "steps": [
+        "Elija [[Pendiente de revisión]] en [[Estado]] y seleccione [[Aplicar]].",
+        "Abra la fila de una prueba a la que tenga acceso y consulte su resultado e historial."
+      ]
+    },
+    {
+      "title": "Buscar resultados retenidos o devueltos",
+      "steps": [
+        "Elija [[Retenido por control de calidad]] o [[Devuelto]] en [[Estado]].",
+        "Seleccione [[Aplicar]] y abra la fila de una prueba a la que tenga acceso para leer el motivo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Puede ver los resultados de sus estudios asignados. Los administradores pueden ver todos los estudios. Los usuarios del portal no tienen acceso a esta lista.",
+    "¿Falta una muestra prevista? Compruebe la recepción y las discrepancias pendientes en la ficha de la muestra.",
+    "Un resultado marcado como [[Liberado]] puede incluirse en una transferencia. Consulte la entrega y la aceptación en la ficha de la transferencia.",
+    "Con [[Enmascarado]] puede seguir el estado del resultado. Pida a un responsable del estudio acceso a los valores y al historial protegidos. Las demás pruebas siguen disponibles.",
+    "Una solicitud [[Cerrada sin resultado]] sigue en la lista. Un revisor independiente puede reabrirla en un estudio abierto con un motivo y autorización nominativa vigente para pruebas protegidas."
+  ],
+  "sections": [
+    {
+      "title": "Alcance y búsqueda",
+      "paragraphs": [
+        "Use Estudio para limitar la lista a un estudio a su alcance. Combínelo con Estado para dar seguimiento a un control de cierre. Los filtros de estado incluyen los resultados enmascarados. El bloqueo del estudio conserva su acceso de lectura vigente.",
+        "Los analistas, los revisores y los supervisores del laboratorio ven los resultados de los estudios asignados. Los administradores pueden consultar todos los estudios. Las demás funciones por sí solas no conceden acceso. Solo los revisores y supervisores del laboratorio asignados o los administradores pueden cerrar o reabrir una solicitud. Queda excluida toda persona que haya registrado alguna revisión de la solicitud.",
+        "Cada fila corresponde a una solicitud de prueba publicada para un recipiente recibido y aceptado sin discrepancias abiertas. Se excluyen las alícuotas y las llegadas imprevistas. Aún no hay solicitudes de prueba indica que ninguna solicitud de su ámbito reúne esas condiciones. El recuento y la paginación se basan en las solicitudes.",
+        "Buscar encuentra coincidencias en cualquier parte del código de barras, de estudio o de prueba, sin distinguir mayúsculas y minúsculas. Estado limita la búsqueda al último estado. Aplicar combina todas las condiciones seleccionadas. Quite un filtro con su etiqueta o seleccione Borrar todo. Los filtros no válidos no muestran filas. En el teléfono, abra Filtrar y ordenar para acceder a los controles."
+      ]
+    },
+    {
+      "title": "Columnas y controles",
+      "items": [
+        {
+          "label": "Importar resultados",
+          "description": "Los analistas y supervisores del laboratorio pueden importar hasta 100 registros iniciales en un estudio abierto que tengan asignado. Los administradores pueden hacerlo en cualquier estudio abierto. Cada fila debe corresponder a una solicitud publicada, accesible y pendiente de registro. La liberación requiere una revisión independiente. La acción aparece si puede registrar resultados en algún estudio abierto."
+        },
+        {
+          "label": "Archivos de instrumentos",
+          "description": "Abre la lista de recibos INS1 para analistas, supervisores del laboratorio y administradores con acceso a los archivos de al menos un estudio. En un estudio con pruebas protegidas, todos sus archivos y recibos de instrumentos requieren una autorización individual vigente, incluso si está bloqueado. Las nuevas comprobaciones requieren un estudio abierto."
+        },
+        {
+          "label": "Muestra",
+          "description": "Abre la solicitud de esa prueba. El enlace incluye el código de prueba si varias solicitudes comparten el código de barras. Esta columna siempre está visible. Enmascarado indica que necesita una autorización nominativa vigente para ver valores, motivos e historial."
+        },
+        {
+          "label": "Estado",
+          "description": "Pendiente de registro indica que aún no hay una observación. Retenido por control de calidad requiere una nueva revisión del analista antes de la revisión independiente. Pendiente de revisión requiere una decisión independiente. Devuelto permite registrar una corrección como nueva revisión. Si nunca se ha liberado un resultado de la solicitud, un revisor independiente también puede cerrarla sin resultado. Liberado indica que la revisión actual superó la revisión independiente. Cerrada sin resultado suspende el registro hasta que se reabra la solicitud desde su ficha. El estado corresponde solo a esta prueba."
+        },
+        {
+          "label": "Estudio",
+          "description": "El código del estudio al que pertenece la visita."
+        },
+        {
+          "label": "Prueba",
+          "description": "El código de prueba y el formato del resultado aparecen encima del tipo de muestra. La lista se ordena por el código al seleccionar esta columna."
+        },
+        {
+          "label": "Recibido",
+          "description": "Fecha y hora de recepción en el laboratorio, en la zona horaria indicada. Por defecto se muestra primero la recepción más antigua."
+        },
+        {
+          "label": "Controles de la tabla",
+          "description": "Seleccione un encabezado de columna para ordenar toda la lista filtrada y vuelva a seleccionarlo para invertir el orden. Columnas cambia las columnas visibles y su orden. Elija 25, 50 o 100 filas por página. La aplicación guarda la disposición, el tamaño de página y el orden para su cuenta."
+        }
+      ]
+    }
+  ]
+}

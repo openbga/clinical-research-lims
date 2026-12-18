@@ -1769,9 +1769,9 @@ html:hover::-webkit-scrollbar-thumb,
   border-radius: var(--vr-radius-lg);
 }
 
-/* Phones: the bar keeps its controls whole, so it shows the mark alone rather than a cut-off name.
+/* When navigation moves to the drawer, leave space for the lookup and language controls.
    The name stays in the link for assistive technology and the navigation drawer shows it in full. */
-@media (max-width: 575.98px) {
+@media (max-width: 991.98px) {
   .vr-topbar .vr-wordmark {
     position: absolute;
     width: 1px;
@@ -2942,6 +2942,7 @@ a.vr-navlink[aria-current="page"]:hover {
    Columns) and a "Sort by" section open in a bottom sheet (Sheets). From 576px the sheet is plain
    inline content: the toolbar is as before and the button, summary and sort section are not shown. */
 .vr-filter-bar,
+.vr-sort-fallback,
 .vr-sort-section {
   display: none;
 }
@@ -3294,10 +3295,6 @@ fieldset.vr-field > legend {
   color: var(--bs-form-invalid-color);
   font-weight: var(--vr-font-weight-semibold);
   font-size: var(--vr-font-size-3);
-}
-
-.vr-field-errors li::before {
-  content: "Error: ";
 }
 
 .vr-choices .form-check {
@@ -5068,18 +5065,6 @@ details.card:not([open]) > summary.card-header {
   .vr-page-header-row:has(.vr-study-picker) > :first-child {
     flex-basis: 25%;
   }
-
-  .vr-page-actions:has(.vr-study-picker) {
-    flex-wrap: nowrap;
-  }
-
-  .vr-study-picker {
-    min-width: 0;
-  }
-
-  .vr-page-actions:has(.vr-study-picker) .btn {
-    white-space: nowrap;
-  }
 }
 
 .vr-study-picker .ts-control .item {
@@ -5574,14 +5559,10 @@ details.card:not([open]) > summary.card-header {
     gap: var(--vr-space-2);
   }
 
-  table.vr-table:not(.vr-table-scroll) > thead:has(.vr-sort) > tr::before {
-    content: "Sort by";
-    flex: 1 0 100%;
-    color: var(--vr-text-muted);
-    font-size: var(--vr-font-size-1);
-    font-weight: var(--vr-font-weight-bold);
-    letter-spacing: var(--vr-tracking-label);
-    text-transform: uppercase;
+  /* Only the fallback chips need a heading outside the filter sheet. */
+  .vr-table-card:not([data-vr-sort-sheet]):has(table.vr-table:not(.vr-table-scroll) > thead .vr-sort) .vr-sort-fallback {
+    display: block;
+    margin-inline: var(--vr-space-3);
   }
 
   table.vr-table:not(.vr-table-scroll) > thead:has(.vr-sort) > tr > th:not(:has(.vr-sort)) {

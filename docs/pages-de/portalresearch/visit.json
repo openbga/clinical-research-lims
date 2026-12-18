@@ -1,0 +1,142 @@
+{
+  "title": "Studienvisite",
+  "purpose": "Prüfen Sie die Anforderungen einer geplanten Visite und verfolgen Sie den Versand des Prüfzentrums.",
+  "summary": "Prüfen Sie vor dem Versand die erwarteten Behälter für diese Visite. Sobald ein Versandmanifest erfasst ist, sehen Sie den Status der einzelnen Behälter und können Rückfragen des Labors an Ihr Prüfzentrum beantworten.",
+  "tasks": [
+    {
+      "title": "Die Versandmeldung vorbereiten",
+      "steps": [
+        "Gleichen Sie Teilnahmecode, geplantes Datum und [[Prüfzentrum]] mit Ihren Unterlagen ab.",
+        "Prüfen Sie die [[Protokollversion]] und gleichen Sie die [[Testcodes]] unter [[Erwartete Behälter]] mit den Behältern ab, die Sie versenden wollen.",
+        "Wählen Sie [[Versand erfassen]], um die Versandmeldung des Prüfzentrums einzugeben."
+      ]
+    },
+    {
+      "title": "Den Stand nach dem Versand prüfen",
+      "steps": [
+        "Öffnen Sie das [[Versandmanifest]], um die ursprüngliche Versandmeldung einzusehen. Kehren Sie danach zur Visite zurück.",
+        "Prüfen Sie unter [[Behälter]] den aktuellen Eingangsstatus und etwaige unerwartete Eingänge.",
+        "Wählen Sie unter [[Rückfragen des Labors]] neben der betreffenden Frage [[Rückfrage beantworten]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bei [[Antwort erforderlich]] wartet mindestens eine Rückfrage auf das Prüfzentrum. Wählen Sie [[Offene Rückfragen prüfen]], um die vollständige Liste zu öffnen.",
+    "[[Versandmanifest erfasst]] bestätigt die Versandmeldung. Die tatsächliche Eingangszeit eines Behälters sehen Sie unter [[Eingegangen]].",
+    "[[Außerhalb des Zeitfensters]] bezieht sich auf das Entnahmedatum. Ein späterer Versand allein löst keine Rückfrage zum Entnahmezeitpunkt aus.",
+    "Nach der Antwort des Prüfzentrums prüft das Labor die Rückfrage. Nur das Labor kann sie lösen.",
+    "Das Portal zeigt geplante Testcodes und Behälterstatus. Ergebnisse, Entscheidungen zu Testaufträgen und interne Notizen bleiben beim Labor."
+  ],
+  "sections": [
+    {
+      "title": "Visitendetails",
+      "paragraphs": [
+        "Sie benötigen aktuellen Portalzugriff auf das aktive Prüfzentrum und dessen Organisation. Das Prüfzentrum muss weiterhin zur Studie gehören. Funktioniert ein gespeicherter Link nicht mehr, suchen Sie unter „Studienvisiten“ oder wenden Sie sich an das Labor."
+      ],
+      "items": [
+        {
+          "label": "Studienvisiten",
+          "description": "Führt zurück zur Liste und übernimmt die Filter, sofern diese im Link zur Visite enthalten waren."
+        },
+        {
+          "label": "Überschrift der Visite",
+          "description": "Name und gegebenenfalls Zeitpunkt der Visite, Studiencode, Teilnahmecode und geplantes Datum. Prüfen Sie alle Angaben, bevor Sie einen Versand melden oder eine Rückfrage beantworten."
+        },
+        {
+          "label": "Status der Visite",
+          "description": "„Versand ausstehend“ bedeutet, dass noch keine Versandmeldung vorliegt. „Versandmanifest erfasst“ bedeutet, dass eine vorliegt. „Antwort erforderlich“ hat Vorrang, wenn eine Rückfrage auf das Prüfzentrum wartet. „Offene Rückfragen prüfen“ führt zu „Rückfragen des Labors“. Bei „Versäumt“ oder „Abgesagt“ sehen Sie den Zeitplan ohne Versandaktionen oder erwartete Behälter. Wenden Sie sich für eine Statuskorrektur an das Labor. Bei „Studie gesperrt“ bleiben Visite, Versandmanifest und Antworten mit gültiger Portalberechtigung einsehbar. Wenden Sie sich bei Korrekturen an das Labor."
+        },
+        {
+          "label": "Prüfzentrum",
+          "description": "Der Name des Prüfzentrums und sein Code für diese Studie."
+        },
+        {
+          "label": "Protokollversion",
+          "description": "Der veröffentlichte Zeitplan, der für diese Visite gilt. Spätere Versionen ändern die Anforderungen dieser Visite nicht."
+        },
+        {
+          "label": "Versandmanifest-Referenz",
+          "description": "Die Referenz, die das Prüfzentrum oder Labor bei der Versandmeldung eingegeben hat. „Versandzeit“ gibt den gemeldeten Zeitpunkt an. Wurde nichts versandt, ist es der Zeitpunkt, zu dem dies erfasst wurde."
+        },
+        {
+          "label": "Geplantes Zeitfenster",
+          "description": "Erstes und letztes nach dem Protokoll der Visite zulässiges Datum. Beide Grenztage zählen dazu. Ist nur ein Datum angegeben, gilt das Zeitfenster nur für diesen Tag. Unter den Datumsangaben steht die Zeitzone des Labors."
+        },
+        {
+          "label": "Entnahmezeit",
+          "description": "Die für die Visite angegebene tatsächliche Entnahmezeit. „Unbekannt“ bedeutet, dass keine Zeit angegeben wurde und daher kein Datumsabgleich möglich war. Eine erfasste Zeit erscheint in der Zeitzone des Labors, die für die Versandmeldung verwendet wurde."
+        },
+        {
+          "label": "Außerhalb des Zeitfensters",
+          "description": "Das Entnahmedatum lag in der erfassten Zeitzone vor oder nach dem geplanten Zeitfenster. Jeder gemeldete Barcode eröffnet eine eigene Rückfrage zum Entnahmezeitpunkt. Die ursprünglichen Zeitangaben bleiben nach der Prüfung sichtbar."
+        }
+      ]
+    },
+    {
+      "title": "Vor und nach dem Versand",
+      "items": [
+        {
+          "label": "Erwartete Behälter",
+          "description": "Eine Zeile je erwartetem Behälter. Testcodes listet alle dafür geplanten Tests, den Code des ersten Tests zuerst. Wenden Sie sich an das Labor, wenn keine Zeilen vorhanden sind."
+        },
+        {
+          "label": "Versand erfassen",
+          "description": "Öffnet die Versandmeldung, wenn die Studie nicht gesperrt ist, die Visite geplant ist und noch kein Manifest vorliegt. Bei einer versäumten oder abgesagten Visite muss das Labor den Planungsstatus wiederherstellen, bevor die Aktion erneut verfügbar ist."
+        },
+        {
+          "label": "Versandmanifest",
+          "description": "Öffnet die ursprüngliche Versandmeldung im Lesemodus, sobald sie erfasst ist. Wenden Sie sich bei einem Fehler an das Labor."
+        },
+        {
+          "label": "Behälter",
+          "description": "Nach der Versandmeldung zählen die gemeldeten Zeilen der Visite und unerwartete Eingänge mit. Gibt es keine Zeilen, bitten Sie das Labor, das Versandmanifest zu prüfen."
+        },
+        {
+          "label": "Barcode oder Zeile",
+          "description": "Kennung des Behälters. Für einen als nicht versandt gemeldeten Behälter steht hier die Zeilennummer. Gleichen Sie die Angabe mit etwaigen Rückfragen weiter unten ab."
+        },
+        {
+          "label": "Sperre wegen Entnahmezeitpunkt",
+          "description": "Das Labor hat den Behälter erhalten und muss den Entnahmezeitpunkt prüfen. Eine Antwort des Prüfzentrums hebt die Sperre nicht auf. Zu demselben Behälter kann noch eine weitere Rückfrage offen sein."
+        },
+        {
+          "label": "Status",
+          "description": "Der Status gilt für den gesamten Behälter. Eingang ausstehend bedeutet, dass ein Barcode deklariert wurde. Nicht versandt bezeichnet eine bestätigte Auslassung. Fehlend bedeutet, dass das Labor einen deklarierten Behälter nicht finden konnte. Ein eingegangener Behälter kann den Status Angenommen, Gesperrt oder Abgelehnt haben."
+        },
+        {
+          "label": "Probenart und Testcodes",
+          "description": "Erfasste Probenart und geplante Testcodes für diese Zeile. Unerwartet kennzeichnet einen zusätzlichen Eingang ohne passende Anforderung. Die Liste zeigt den Status des physischen Behälters, auch wenn mehrere Tests darauf entfallen."
+        },
+        {
+          "label": "Eingegangen",
+          "description": "Die vom Labor erfasste Eingangszeit. Ein Strich bedeutet, dass für diese Zeile kein Eingang erfasst wurde."
+        }
+      ]
+    },
+    {
+      "title": "Rückfragen des Labors",
+      "items": [
+        {
+          "label": "Behälter",
+          "description": "Barcode oder Zeilennummer und Art der Abweichung. Die Anzahl schließt gelöste Rückfragen ein. Ist der Abschnitt leer, wurden für diese Visite keine Rückfragen gestellt."
+        },
+        {
+          "label": "Frage",
+          "description": "Die Rückfrage des Labors an das Prüfzentrum und der Zeitpunkt der Eröffnung."
+        },
+        {
+          "label": "Status",
+          "description": "„Antwort erforderlich“ kennzeichnet eine offene Rückfrage ohne Antwort des Prüfzentrums. Bei „Prüfzentrum hat geantwortet“ steht die Prüfung durch das Labor aus. „Gelöst“ zeigt, wann das Labor die Rückfrage mit oder ohne Antwort geschlossen hat."
+        },
+        {
+          "label": "Antwort des Prüfzentrums",
+          "description": "Die erfasste Antwort mit Zeitpunkt. „Keine Antwort“ erscheint, wenn noch keine Antwort vorliegt und die Rückfrage geschlossen oder die Studie gesperrt ist."
+        },
+        {
+          "label": "Rückfrage beantworten",
+          "description": "Senden Sie im Namen des Prüfzentrums eine Antwort zu dieser Rückfrage. Weitere Rückfragen zum selben Behälter können eigene Antworten erfordern. Die Aktion steht für offene, unbeantwortete Rückfragen zur Verfügung, solange die Studie nicht gesperrt ist. Laden Sie die Visite neu, falls jemand bereits geantwortet oder das Labor die Rückfrage geschlossen hat."
+        }
+      ]
+    }
+  ]
+}

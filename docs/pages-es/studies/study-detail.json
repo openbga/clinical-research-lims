@@ -1,0 +1,158 @@
+{
+  "title": "Estudio",
+  "purpose": "Consulte el calendario publicado del estudio, los centros de investigación y el equipo de laboratorio asignado.",
+  "summary": "Consulte las visitas planificadas y sus requisitos de muestras. El estudio muestra el calendario vigente o, antes de la primera publicación, el borrador inicial.",
+  "tasks": [
+    {
+      "title": "Revisar el plan de una visita",
+      "steps": [
+        "Compruebe la versión junto a [[Visitas planificadas]].",
+        "Seleccione una visita para ver sus recipientes, pruebas y formatos de los resultados.",
+        "Use [[Expandir todo]] para comparar varias visitas."
+      ]
+    },
+    {
+      "title": "Preparar el estudio para registrar participantes",
+      "steps": [
+        "Seleccione [[Añadir visita]] para iniciar el calendario. Use [[Revisar borrador]] para completarlo y publicarlo.",
+        "Seleccione [[Añadir centro]] y vincule el código de centro del patrocinador al centro de investigación correspondiente.",
+        "Cuando haya una versión publicada y un centro activo, seleccione [[Añadir participante]]."
+      ]
+    },
+    {
+      "title": "Buscar un participante o una visita",
+      "steps": [
+        "Abra [[Participantes]] para buscar dentro de este estudio.",
+        "Abra [[Visitas del estudio]] para filtrar las visitas de los participantes por fecha o estado."
+      ]
+    },
+    {
+      "title": "Revisar el acceso",
+      "steps": [
+        "Revise en [[Centros de investigación]] si hay centros suspendidos o inactivos.",
+        "Revise el [[Equipo del estudio]] antes de seleccionar [[Añadir miembro al equipo]] o cambiar una asignación.",
+        "Si gestiona el enmascaramiento, abra [[Enmascaramiento de resultados]] para revisar los códigos protegidos y las autorizaciones personales."
+      ]
+    },
+    {
+      "title": "Comprobar si puede bloquearse el estudio",
+      "steps": [
+        "Seleccione [[Cierre del estudio]] y compruebe los recuentos de tareas pendientes.",
+        "Siga el enlace de la comprobación o contacte con el equipo indicado."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La versión publicada sigue disponible mientras se prepara un nuevo borrador.",
+    "Las asignaciones del personal y el acceso de los centros se gestionan por separado. Al vincular un centro, las cuentas existentes del portal pueden obtener acceso a sus visitas.",
+    "Solo los responsables del estudio, los supervisores del laboratorio y los administradores ven las acciones de configuración.",
+    "El bloqueo del estudio mantiene disponibles los registros existentes. Puede seguir suspendiendo asignaciones del equipo o vínculos con centros."
+  ],
+  "sections": [
+    {
+      "title": "Estudio y calendario",
+      "items": [
+        {
+          "label": "Ir al estudio",
+          "description": "Busque por código, título o patrocinador. El menú muestra los códigos y títulos en grupos de 20, ordenados por código. Seleccione Ir al estudio para abrirlo. La búsqueda incluye todos los estudios a los que tiene acceso, independientemente de los filtros de la lista."
+        },
+        {
+          "label": "Estudio",
+          "description": "Título del estudio, patrocinador y recuento de participantes. Participantes abre los registros de este estudio. Visitas del estudio abre la lista de visitas filtrada por este estudio."
+        },
+        {
+          "label": "Transferencias del estudio",
+          "description": "Disponible para responsables de datos y supervisores asignados, así como para administradores. Abre el área de transferencias al patrocinador de este estudio. Si el estudio tiene pruebas protegidas, el enlace también requiere una autorización personal vigente para el estudio."
+        },
+        {
+          "label": "Cierre del estudio",
+          "description": "Los responsables del estudio y supervisores del laboratorio asignados pueden revisar tareas pendientes, registrar un bloqueo y consultar el historial de decisiones. Un supervisor asignado puede reabrir un estudio bloqueado para una corrección aprobada. Los administradores pueden hacer ambas cosas."
+        },
+        {
+          "label": "Enmascaramiento de resultados",
+          "description": "Abra las protecciones y decisiones de acceso del estudio. Toda persona que use esta configuración necesita el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y supervisores del laboratorio necesitan una asignación activa. Los administradores acceden por su rol."
+        },
+        {
+          "label": "Versiones del protocolo",
+          "description": "La más reciente aparece primero. Vigente identifica la última versión publicada. Las versiones anteriores siguen vinculadas a sus visitas originales. Solo puede editar los borradores mientras el estudio esté abierto."
+        },
+        {
+          "label": "Revisar borrador",
+          "description": "Abre el borrador del protocolo. Durante una enmienda, use Revisar borrador junto a Visitas planificadas para ver los cambios propuestos. También puede seleccionar una versión en Versiones del protocolo."
+        },
+        {
+          "label": "Iniciar enmienda",
+          "description": "Copia el último calendario publicado en una nueva versión. Solo puede haber un borrador abierto a la vez."
+        },
+        {
+          "label": "Añadir participante",
+          "description": "Requiere una versión publicada, un centro activo vinculado y permiso para programar visitas. El personal de recepción de muestras y atención al cliente asignado también puede registrar participantes."
+        }
+      ]
+    },
+    {
+      "title": "Calendario de visitas",
+      "items": [
+        {
+          "label": "Visitas planificadas",
+          "description": "La etiqueta de versión abre el protocolo y su historial. Cada visita muestra el día, nombre, punto temporal opcional, días de adelanto y retraso permitidos y número de recipientes previstos. Día exacto indica que ambos márgenes son cero."
+        },
+        {
+          "label": "Expandir todo y Contraer todo",
+          "description": "Si hay dos o más visitas, expándalas todas para comparar requisitos o contráigalas para revisar el calendario. También puede abrir varias visitas por separado. La primera se abre de forma predeterminada."
+        },
+        {
+          "label": "Requisitos",
+          "description": "Cada fila muestra el código de prueba, recipiente, tipo de muestra y formato del resultado. Las pruebas con el mismo código de recipiente comparten código de barras y cuentan como un solo recipiente. Falta un requisito indica una visita que impide la publicación."
+        },
+        {
+          "label": "Añadir visita y Editar visita",
+          "description": "En el primer borrador de un estudio abierto, los responsables, supervisores y administradores pueden añadir una visita o expandirla para cambiar sus fechas. Al guardar, se abre esa visita en el protocolo. Para las enmiendas, use Revisar borrador."
+        },
+        {
+          "label": "Añadir requisito",
+          "description": "Expanda una visita del borrador. Añadir requisito crea un recipiente. Seleccione un código de prueba para editarlo. Quitar visita está disponible cuando no quedan requisitos. Los cambios y las eliminaciones requieren un motivo."
+        },
+        {
+          "label": "Acciones",
+          "description": "En la primera prueba, elija Añadir prueba para compartir el recipiente. Mover prueba ofrece otros recipientes del mismo tipo en esta visita. Mueva o quite las pruebas adicionales antes de mover o quitar la primera. Cada acción requiere un motivo."
+        },
+        {
+          "label": "Historial de acceso",
+          "description": "Al abrir el estudio también se registra el acceso al protocolo que aparece en Visitas planificadas."
+        }
+      ]
+    },
+    {
+      "title": "Acceso e historial",
+      "items": [
+        {
+          "label": "Centros de investigación",
+          "description": "Muestra el código de centro del patrocinador, el centro del directorio, la organización cliente y el estado del vínculo. Un centro suspendido o inactivo queda excluido de los nuevos registros y sus visitas dejan de estar disponibles en el portal."
+        },
+        {
+          "label": "Equipo del estudio",
+          "description": "Además de una función de laboratorio, hace falta una asignación activa. Los administradores tienen acceso por su función. Para cambiar su asignación, pida a otro responsable que lo haga. Una asignación al equipo da acceso al estudio. Los resultados protegidos siguen requiriendo una autorización personal y el rol habitual de resultados o exportación."
+        },
+        {
+          "label": "Suspender y Restablecer",
+          "description": "Afectan solo al vínculo con el centro o a la asignación seleccionada. La entrada del directorio debe estar activa para restablecer un centro suspendido. Puede suspender el acceso durante el bloqueo. Para añadir o restablecer accesos, el estudio debe estar abierto."
+        },
+        {
+          "label": "Historial",
+          "description": "Muestra hasta 20 eventos recientes en orden cronológico. Cada entrada identifica la acción, la persona que la hizo, la fecha y hora y el motivo si se registró."
+        },
+        {
+          "label": "Estudio bloqueado",
+          "description": "Los registros del estudio y de los centros son de solo lectura. Con sus permisos habituales, puede seguir consultando el calendario publicado, el borrador, los participantes y las visitas."
+        }
+      ]
+    },
+    {
+      "title": "Quién puede abrir esta página",
+      "paragraphs": [
+        "Los responsables del estudio, supervisores del laboratorio, personal de recepción de muestras y atención al cliente, analistas, revisores y responsables de datos ven los estudios que tienen asignados. Los administradores ven todos los estudios. Las cuentas de facturación y las del portal carecen de acceso a esta página."
+      ]
+    }
+  ]
+}

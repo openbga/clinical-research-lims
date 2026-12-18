@@ -40,7 +40,8 @@
   "good_to_know": [
     "If you see [[No studies assigned]], ask a study manager to check your assignment.",
     "A draft cannot be used to schedule visits. The last published version stays current during an amendment.",
-    "Studies with no active sites remain visible to assigned laboratory staff."
+    "Studies with no active sites remain visible to assigned laboratory staff.",
+    "Choose [[Locked]] under [[Study status]] to find read-only studies."
   ],
   "sections": [
     {
@@ -56,7 +57,11 @@
         },
         {
           "label": "Open draft",
-          "description": "All studies, With a draft or Without a draft. This filter combines with the search."
+          "description": "All studies, With a draft or Without a draft. This filter combines with the search. With a draft counts only editable drafts. Without a draft includes locked studies, even if an unused draft remains."
+        },
+        {
+          "label": "Study status",
+          "description": "Choose Open or Locked, or leave All statuses selected. A locked study shows Locked in the Open draft column. Select its code to review the records."
         },
         {
           "label": "Study",
@@ -94,6 +99,7 @@
     "core/lists.py",
     "core/grids.py",
     "studies/tests/test_views.py",
+    "studies/locking.py",
     "studies/lookups.py",
     "studies/templates/studies/study_picker.html",
     "static/js/study-navigation.js"

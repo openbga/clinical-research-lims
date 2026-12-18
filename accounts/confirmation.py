@@ -81,18 +81,20 @@ from allauth.account import app_settings as account_settings
 from allauth.core import context
 from django import forms
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, gettext_noop, ngettext
 
 PASSWORD_FIELD = "confirm_password"
 CODE_FIELD = "confirm_code"
 # The field allauth's re-authentication page posts the password in (accounts.forms.
 # PasswordReauthenticateForm): its view names no sensitive fields of its own.
 REAUTHENTICATION_FIELD = "password"
-LEGEND = "Confirm it is you"
-AGAIN = (
+LEGEND = gettext_lazy("Confirm it is you")
+AGAIN = gettext_noop(
     "Your sign-in factors changed, or your confirmation ran out, while this page was open. Confirm "
     "it is you again."
 )
-NO_METHOD = (
+NO_METHOD = gettext_lazy(
     "Your account has no password to confirm it is you, so this change cannot be saved. Set a "
     "password on Change password first."
 )
@@ -106,8 +108,9 @@ def window():
 def window_label():
     minutes, seconds = divmod(window(), 60)
     if seconds:
-        return f"{window()} seconds"
-    return f"{minutes} minute{'s' if minutes != 1 else ''}"
+        count = window()
+        return ngettext("%(count)s second", "%(count)s seconds", count) % {"count": count}
+    return ngettext("%(count)s minute", "%(count)s minutes", minutes) % {"count": minutes}
 
 
 @dataclass(frozen=True)
@@ -329,22 +332,23 @@ class CodeInput(Unrequired, forms.TextInput):
 
 def password_field():
     return ConfirmationField(
-        label="Your password",
+        label=_("Your password"),
         strip=False,
         widget=PasswordInput(attrs={"autocomplete": "current-password", "class": "form-control"}),
-        error_messages={"required": "Enter your password to save this change."},
+        error_messages={"required": _("Enter your password to save this change.")},
     )
 
 
 def code_field():
     return ConfirmationField(
-        label="Authenticator or recovery code",
+        label=_("Authenticator or recovery code"),
         widget=CodeInput(
             attrs={"autocomplete": "one-time-code", "spellcheck": "false", "class": "form-control"}
         ),
         error_messages={
-            "required": "Enter a code from your authenticator app, or a recovery code, to save "
-            "this change."
+            "required": _(
+                "Enter a code from your authenticator app, or a recovery code, to save this change."
+            )
         },
     )
 
@@ -405,17 +409,22 @@ class ConfirmIdentity:
 
     def confirmation_help(self):
         password, code = self.confirm_with or (False, False)
-        asked = (
-            "your password and a code from your authenticator app (or a recovery code)"
-            if password and code
-            else "a code from your authenticator app (or a recovery code)"
-            if code
-            else "your password"
-        )
-        return (
-            f"Saving this change asks for {asked} again. Once you have confirmed, you are not "
-            f"asked again in this browser for {window_label()}."
-        )
+        if password and code:
+            prompt = _(
+                "Saving this change asks for your password and a code from your authenticator "
+                "app (or a recovery code) again."
+            )
+        elif code:
+            prompt = _(
+                "Saving this change asks for a code from your authenticator app "
+                "(or a recovery code) again."
+            )
+        else:
+            prompt = _("Saving this change asks for your password again.")
+        duration = _(
+            "Once you have confirmed, you are not asked again in this browser for %(duration)s."
+        ) % {"duration": window_label()}
+        return f"{prompt} {duration}"
 
     def clean(self):
         if not self.confirming:
@@ -424,7 +433,7 @@ class ConfirmIdentity:
             ok, state = check(self.confirm_request)
             if not ok:
                 self._ask(state)
-                self.add_error(None, self.confirm_refused or AGAIN)
+                self.add_error(None, self.confirm_refused or _(AGAIN))
                 self._focus_confirmation()
                 return self.cleaned_data
         elif not self._confirm():
@@ -472,7 +481,7 @@ class ConfirmIdentity:
         if not ratelimit.consume(request, action="reauthenticate", user=user):
             self.add_error(
                 None,
-                "Too many attempts to confirm it is you. Wait a minute, then try again.",
+                _("Too many attempts to confirm it is you. Wait a minute, then try again."),
             )
             return False
         password_ok = PASSWORD_FIELD not in self.fields
@@ -485,7 +494,7 @@ class ConfirmIdentity:
                 self.add_error(PASSWORD_FIELD, error)
                 return False
             if not password_ok:
-                self.add_error(PASSWORD_FIELD, "Incorrect password.")
+                self.add_error(PASSWORD_FIELD, _("Incorrect password."))
                 return False
         code_form = None
         if CODE_FIELD in self.fields:
@@ -497,8 +506,8 @@ class ConfirmIdentity:
             if not code_form.is_valid():
                 if PASSWORD_FIELD in self.fields:
                     # Not kept by the page: it is asked for again with the next code.
-                    self.add_error(PASSWORD_FIELD, "Enter your password again with the code.")
-                for message in code_form.errors.get("code", ["Incorrect code."]):
+                    self.add_error(PASSWORD_FIELD, _("Enter your password again with the code."))
+                for message in code_form.errors.get("code", [_("Incorrect code.")]):
                     self.add_error(CODE_FIELD, message)
                 return False
         state = read(user)
@@ -519,7 +528,7 @@ class ConfirmIdentity:
                 self.fields.pop(name, None)
                 self._bound_fields_cache.pop(name, None)
             self._ask(state)
-            self.add_error(None, self.confirm_refused or AGAIN)
+            self.add_error(None, self.confirm_refused or _(AGAIN))
             return False
         if PASSWORD_FIELD in self.fields:
             reauthenticate_by_password(request)

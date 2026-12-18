@@ -29,6 +29,8 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection, transaction
+from django.utils.translation import get_language, gettext_lazy
+from django.utils.translation import gettext as _
 
 from accounts.acting import hold_actor
 from accounts.roles import (
@@ -38,6 +40,7 @@ from accounts.roles import (
     ROLES,
     expand_roles,
     has_role,
+    role_label,
 )
 
 from .audit import record_event
@@ -52,11 +55,11 @@ FIELDS = ("staff", "roles", "patient_information", "admin_console", "portal")
 RULE_LOCK = (19559, 0)
 # How the rule's parts are named on the pages, in this order.
 PART_LABELS = {
-    "staff": "Every staff account",
-    "roles": "Staff with these roles",
-    "patient_information": "Staff who can view patient information",
-    "admin_console": "Accounts that can open the admin console",
-    "portal": "Client portal accounts",
+    "staff": gettext_lazy("Every staff account"),
+    "roles": gettext_lazy("Staff with these roles"),
+    "patient_information": gettext_lazy("Staff who can view patient information"),
+    "admin_console": gettext_lazy("Accounts that can open the admin console"),
+    "portal": gettext_lazy("Client portal accounts"),
 }
 
 
@@ -248,23 +251,27 @@ def reasons(user, current=None):
         if not covers.get(name):
             continue
         if name == "roles":
-            labels = [ROLE_LABELS[role] for role in ROLES if role in chosen and role in held]
-            found.append(f"the {_either(labels)} role" if labels else "staff with chosen roles")
+            labels = [role_label(role) for role in ROLES if role in chosen and role in held]
+            found.append(
+                _("the %(roles)s role") % {"roles": _either(labels)}
+                if labels
+                else _("staff with chosen roles")
+            )
         else:
-            found.append(REASON_LABELS[name])
+            found.append(str(REASON_LABELS[name]))
     return found
 
 
 REASON_LABELS = {
-    "staff": "every staff account",
-    "patient_information": "staff who can view patient information",
-    "admin_console": "accounts that can open the admin console",
-    "portal": "client portal accounts",
+    "staff": gettext_lazy("every staff account"),
+    "patient_information": gettext_lazy("staff who can view patient information"),
+    "admin_console": gettext_lazy("accounts that can open the admin console"),
+    "portal": gettext_lazy("client portal accounts"),
 }
 
 
 def _either(names):
-    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + _(" or ") + names[-1]
 
 
 def second_factor_types():
@@ -305,19 +312,21 @@ def _clean(new):
     cleaned = {}
     unknown_parts = sorted(set(new) - set(FIELDS))
     if unknown_parts:
-        errors["__all__"] = "Unknown parts of the rule: " + ", ".join(unknown_parts) + "."
+        errors["__all__"] = _("Unknown parts of the rule: %(parts)s.") % {
+            "parts": ", ".join(unknown_parts)
+        }
     for name in FLAGS:
         value = new.get(name, False)
         if not isinstance(value, bool):
-            errors[name] = "Choose yes or no."
+            errors[name] = _("Choose yes or no.")
         cleaned[name] = value
     roles = new.get("roles", [])
     if not isinstance(roles, list | tuple | set) or not all(isinstance(r, str) for r in roles):
-        errors["roles"] = "Choose from the listed roles."
+        errors["roles"] = _("Choose from the listed roles.")
         roles = []
     unknown = sorted(set(roles) - set(ROLES))
     if unknown:
-        errors["roles"] = "Choose from the listed roles."
+        errors["roles"] = _("Choose from the listed roles.")
     if errors:
         raise ValidationError(errors)
     cleaned["roles"] = [role for role in ROLES if role in set(roles)]
@@ -334,10 +343,10 @@ def save_rule(*, actor, new, expected_revision, reason):
     """
     current = hold_actor(actor)  # before any other lock (accounts.acting)
     if current is None or not can_manage(current):
-        raise PermissionDenied("Your role does not permit this action.")
+        raise PermissionDenied(_("Your role does not permit this action."))
     reason = (reason or "").strip()
     if not reason:
-        raise ValidationError({"reason": "A reason is required."})
+        raise ValidationError({"reason": _("A reason is required.")})
     with connection.cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", list(RULE_LOCK))
     stored = SecondFactorRule.objects.select_for_update().filter(pk=1).first()
@@ -345,8 +354,10 @@ def save_rule(*, actor, new, expected_revision, reason):
         stored = SecondFactorRule(pk=1)
     if expected_revision is None or stored.revision != expected_revision:
         raise ValidationError(
-            "The second sign-in factor rule was changed after you opened this form. Your input "
-            "has been kept; reload and compare the current rule before saving again."
+            _(
+                "The second sign-in factor rule was changed after you opened this form. Your input "
+                "has been kept; reload and compare the current rule before saving again."
+            )
         )
     after = _clean(new)
     # The row as stored (its role names as they are, for the audit event): a stored name outside
@@ -373,13 +384,15 @@ def summary(chosen):
         value = chosen.get(name)
         if name == "roles":
             if value:
-                labels = [ROLE_LABELS.get(role, role) for role in value]
-                parts.append("Staff with the " + _either(labels) + " role")
+                labels = [role_label(role) if role in ROLE_LABELS else role for role in value]
+                parts.append(_("Staff with the %(roles)s role") % {"roles": _either(labels)})
         elif value is True:
-            parts.append(PART_LABELS[name])
+            parts.append(str(PART_LABELS[name]))
     if not parts:
-        return "Nobody"
-    return "; ".join([parts[0], *[part[0].lower() + part[1:] for part in parts[1:]]])
+        return _("Nobody")
+    if get_language() == "en":
+        parts[1:] = [part[0].lower() + part[1:] for part in parts[1:]]
+    return "; ".join(parts)
 
 
 def history(limit=20):

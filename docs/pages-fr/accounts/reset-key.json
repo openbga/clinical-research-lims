@@ -1,0 +1,60 @@
+{
+  "title": "Choisir un nouveau mot de passe",
+  "purpose": "Utilisez le lien de récupération pour remplacer le mot de passe du compte.",
+  "summary": "Choisissez un nouveau mot de passe à partir de votre lien de récupération.",
+  "tasks": [
+    {
+      "title": "Définir le nouveau mot de passe",
+      "steps": [
+        "Saisissez-le dans [[Nouveau mot de passe]], puis répétez-le dans [[Nouveau mot de passe (confirmation)]].",
+        "Sélectionnez [[Modifier le mot de passe]]. Connectez-vous ensuite avec le nouveau mot de passe."
+      ]
+    },
+    {
+      "title": "Obtenir un autre lien si celui-ci ne fonctionne plus",
+      "steps": [
+        "Si la page indique que le lien est invalide, sélectionnez [[demande de réinitialisation de mot de passe]] pour en demander un autre."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Continuez dans le navigateur qui a ouvert le lien.",
+    "Un lien déjà utilisé, invalide ou expiré ne permet pas de changer le mot de passe.",
+    "La réinitialisation du mot de passe conserve vos autorisations au laboratoire et vos facteurs d’authentification configurés.",
+    "Si vous ouvrez le lien d’un autre compte alors que vous êtes connecté, votre session en cours prend fin.",
+    "Le minimum est de 15 caractères, ou 8 si le laboratoire exige un second facteur de connexion pour le compte. Le formulaire indique la règle applicable."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Nouveau mot de passe",
+          "description": "Nouveau mot de passe obligatoire. L’aide sous le champ indique la règle pour ce compte, que l’application vérifie de nouveau à l’enregistrement. Le minimum est de 15 caractères, ou 8 si le laboratoire exige un second facteur de connexion pour ce compte. Sont refusés les mots de passe courants, ainsi que leurs variantes s’ils contiennent au moins quatre lettres et que seuls les chiffres, symboles, espaces ou la casse changent. Cette règle s’applique aussi au nom du laboratoire, de l’application ou du compte. Sont également refusés la répétition d’un caractère ou d’un texte de moins de 15 caractères, les suites comme 123456789 ou qwertyuiop et les mots de passe trop proches de l’identifiant, des noms ou de l’adresse e-mail. La comparaison porte sur le mot de passe entier, de sorte qu’une phrase de passe peut contenir un mot courant. Les lettres de toutes les langues, les chiffres, les symboles et les espaces comptent. Le caractère nul est refusé. Il n’y a ni longueur maximale ni type de caractère obligatoire. La confirmation doit être identique. En cas d’erreur, le formulaire reste ouvert et il peut être nécessaire de ressaisir le mot de passe."
+        },
+        {
+          "label": "Nouveau mot de passe (confirmation)",
+          "description": "Saisissez de nouveau le même mot de passe. Ce champ est obligatoire."
+        },
+        {
+          "label": "Modifier le mot de passe",
+          "description": "Enregistre le mot de passe uniquement avec un lien de récupération valide et non expiré. En cas de réussite, la page confirme la modification du mot de passe. Vous devez ensuite vous reconnecter."
+        },
+        {
+          "label": "Annuler",
+          "description": "Sur un formulaire de réinitialisation valide, annule l’étape en cours, met fin à la session et revient à la connexion."
+        },
+        {
+          "label": "demande de réinitialisation de mot de passe",
+          "description": "La page Mauvais jeton d'identification propose ce lien pour demander une nouvelle réinitialisation et n’affiche aucun formulaire de mot de passe. Un lien déjà utilisé, invalide ou expiré ne permet pas de modifier le compte."
+        }
+      ]
+    },
+    {
+      "title": "Règles du lien et de la session",
+      "paragraphs": [
+        "La clé du lien reçu par e-mail est transférée dans la session de ce navigateur avant l’affichage du formulaire. Poursuivez dans la même session. Ouvrir le lien de réinitialisation d’un autre compte met fin à votre session en cours. Une demande de lien laisse vos facteurs d’authentification et vos autorisations au laboratoire intacts. Les champs de mot de passe peuvent être effacés après une erreur de validation."
+      ]
+    }
+  ]
+}

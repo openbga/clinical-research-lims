@@ -1,0 +1,98 @@
+{
+  "title": "Ergebnisse",
+  "purpose": "Finden Sie Testaufträge für angenommene Proben und öffnen Sie das jeweilige Ergebnis.",
+  "summary": "Finden Sie Testaufträge und prüfen Sie ihren Status. Tests auf demselben Behälter teilen sich einen Barcode. Wählen Sie die Zeile des gewünschten Tests.",
+  "tasks": [
+    {
+      "title": "Einen Testauftrag finden",
+      "steps": [
+        "Geben Sie einen Barcode, Studiencode oder Testcode unter [[Suchen]] ein und wählen Sie [[Anwenden]].",
+        "Wählen Sie den Barcode-Link des gewünschten Tests. Bei einem gemeinsamen Behälter enthält der Link auch den Testcode."
+      ]
+    },
+    {
+      "title": "Erste Ergebnisse aus einer CSV-Datei erfassen",
+      "steps": [
+        "Wählen Sie [[Ergebnisse importieren]] und dann eine Studie.",
+        "Verwenden Sie [[CSV-Vorlage herunterladen]], um die Datei vorzubereiten. Wählen Sie dann [[Ergebnisvorschau öffnen]].",
+        "Prüfen Sie jede Zeile, bevor Sie [[Import bestätigen]] wählen."
+      ]
+    },
+    {
+      "title": "Gerätedatei finden oder prüfen",
+      "steps": [
+        "Wählen Sie [[Gerätedateien]], um einen INS1-Beleg zu finden.",
+        "Um eine INS1-Datei für eine offene Studie zu prüfen, wählen Sie dort [[Gerätedatei prüfen]]."
+      ]
+    },
+    {
+      "title": "Ergebnisse zur Prüfung finden",
+      "steps": [
+        "Wählen Sie [[Prüfung ausstehend]] unter [[Status]] und anschließend [[Anwenden]].",
+        "Öffnen Sie die Zeile eines Tests mit Zugriff und prüfen Sie Ergebnis und Verlauf."
+      ]
+    },
+    {
+      "title": "Gesperrte oder zurückgegebene Ergebnisse finden",
+      "steps": [
+        "Wählen Sie [[QK-Sperre]] oder [[Zurückgegeben]] unter [[Status]].",
+        "Wählen Sie [[Anwenden]] und öffnen Sie die Zeile eines Tests mit Zugriff, um den Grund zu lesen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sie sehen die Ergebnisse Ihrer zugewiesenen Studien. Die Administration sieht alle Studien. Nutzer des Portals haben keinen Zugriff auf diese Liste.",
+    "Fehlt eine erwartete Probe? Prüfen Sie Eingang und offene Abweichungen im Probendatensatz.",
+    "Ein Ergebnis mit dem Status [[Freigegeben]] kommt für einen Transfer infrage. Prüfen Sie Zustellung und Annahme im Transferdatensatz.",
+    "Bei [[Maskiert]] bleibt der Ergebnisstatus sichtbar. Bitten Sie die Studienleitung um Zugriff auf geschützte Werte und deren Verlauf. Andere Tests bleiben zugänglich.",
+    "[[Ohne Ergebnis geschlossen]] bleibt gelistet. Unabhängige Prüfende dürfen den Auftrag in offenen Studien mit Grund wieder öffnen. Geschützte Tests brauchen eine gültige persönliche Zugriffsfreigabe."
+  ],
+  "sections": [
+    {
+      "title": "Geltungsbereich und Suche",
+      "paragraphs": [
+        "Grenzen Sie die Liste mit Studie auf eine zugängliche Studie ein. Kombinieren Sie den Filter mit Status, um einen Punkt des Studienabschlusses zu verfolgen. Statusfilter erfassen auch maskierte Ergebnisse. Eine Studiensperre lässt Ihren aktuellen Lesezugriff bestehen.",
+        "Analysten, prüfende Personen und die Laboraufsicht sehen Ergebnisse in den ihnen zugewiesenen Studien. Die Administration hat studienübergreifenden Zugriff. Andere Rollen allein gewähren keinen Zugriff. Nur zugewiesene Prüfende, die zugewiesene Laboraufsicht oder die Administration können einen Auftrag schließen oder wieder öffnen. Wer eine Revision des Auftrags erfasst hat, ist ausgeschlossen.",
+        "Jede Zeile steht für einen veröffentlichten Testauftrag eines eingegangenen, angenommenen Behälters ohne offene Abweichung. Aliquote und unerwartete Eingänge sind ausgeschlossen. Noch keine Testaufträge bedeutet, dass in Ihrem Bereich kein Auftrag diese Bedingungen erfüllt. Anzahl und Seiteneinteilung beziehen sich auf Aufträge.",
+        "Suchen findet beliebige Teile des Barcodes, Studiencodes oder Testcodes ohne Beachtung der Groß- und Kleinschreibung. Status beschränkt die Suche auf den neuesten Status. Anwenden kombiniert alle ausgewählten Bedingungen. Entfernen Sie einzelne Filter über deren Markierung oder wählen Sie Alle zurücksetzen. Ungültige Filter zeigen keine Zeilen. Auf dem Telefon finden Sie die Steuerelemente unter Filtern und sortieren."
+      ]
+    },
+    {
+      "title": "Spalten und Bedienelemente",
+      "items": [
+        {
+          "label": "Ergebnisse importieren",
+          "description": "Laboranalysten und Laboraufsicht können bis zu 100 Ersterfassungen für eine zugewiesene offene Studie importieren. Die Administration kann dies für alle offenen Studien tun. Jede Zeile muss einen zugänglichen veröffentlichten Auftrag mit ausstehender Erfassung bezeichnen. Für die Freigabe ist eine unabhängige Prüfung erforderlich. Die Aktion erscheint, wenn Sie in einer offenen Studie Ergebnisse erfassen können."
+        },
+        {
+          "label": "Gerätedateien",
+          "description": "Öffnet die Liste der INS1-Belege für Analysten, Laboraufsicht und Administratoren mit Dateizugriff in mindestens einer Studie. In einer Studie mit geschützten Tests erfordern alle Gerätedateien und Belege eine gültige persönliche Zugriffsfreigabe, auch bei gesperrten Studien. Neue Prüfungen setzen eine offene Studie voraus."
+        },
+        {
+          "label": "Probe",
+          "description": "Öffnet den jeweiligen Testauftrag. Wenn mehrere Aufträge einen Barcode teilen, enthält der Link auch den Testcode. Die Spalte bleibt sichtbar. Maskiert bedeutet, dass Sie eine aktuelle persönliche Zugriffsfreigabe für Werte, Gründe und Verlauf benötigen."
+        },
+        {
+          "label": "Status",
+          "description": "Erfassung ausstehend bedeutet, dass noch keine Beobachtung vorliegt. Bei QK-Sperre muss vor der Prüfung eine neue Revision erfasst werden. Prüfung ausstehend erfordert eine unabhängige Entscheidung. Bei Zurückgegeben kann eine Korrektur als neue Revision erfasst werden. Wurde für den Auftrag bisher kein Ergebnis freigegeben, können unabhängige Prüfende ihn auch ohne Ergebnis schließen. Freigegeben bedeutet, dass die aktuelle Revision die Prüfung bestanden hat. Ohne Ergebnis geschlossen setzt die Erfassung aus, bis der Auftrag in der Detailansicht wieder geöffnet wird. Der Status gilt nur für diesen Test."
+        },
+        {
+          "label": "Studie",
+          "description": "Der Code der Studie, zu der die Visite gehört."
+        },
+        {
+          "label": "Test",
+          "description": "Testcode und Ergebnisformat stehen über der Probenart. Die Sortierung folgt dem Testcode."
+        },
+        {
+          "label": "Eingegangen",
+          "description": "Eingangszeitpunkt im Labor in der angezeigten Zeitzone. Standardmäßig steht der älteste Eingang zuerst."
+        },
+        {
+          "label": "Tabellensteuerung",
+          "description": "Wählen Sie einen Spaltentitel aus, um die gefilterte Liste zu sortieren. Wählen Sie ihn erneut, um die Reihenfolge umzukehren. Unter Spalten ändern Sie die sichtbaren Spalten und ihre Reihenfolge. Wählen Sie 25, 50 oder 100 Zeilen pro Seite. Die Anwendung speichert Layout, Seitengröße und Sortierung für Ihr Konto."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Identität bestätigen",
+  "purpose": "Bestätigen Sie Ihre Identität vor dem ersten Anzeigen von Patienteninformationen in einer Sitzung, wenn Ihr Labor das verlangt.",
+  "summary": "Ihr Labor verlangt eine Identitätsbestätigung, bevor Sie in dieser Sitzung erstmals Patienteninformationen anzeigen. Die Bestätigung gilt bis zum Ende der Sitzung.",
+  "tasks": [
+    {
+      "title": "Bestätigen und zurückkehren",
+      "steps": [
+        "Geben Sie je nach Aufforderung [[Ihr Passwort]], einen [[Code aus der Authenticator-App oder Wiederherstellungscode]] oder beides ein.",
+        "Wählen Sie [[Bestätigen]]. Sie kehren zur vorherigen Seite zurück. Eine Meldung bestätigt, dass Sie bis zum Sitzungsende Patienteninformationen anzeigen können.",
+        "Wählen Sie die Aktion zum Anzeigen erneut. Vor der Bestätigung wurden keine Patienteninformationen angezeigt."
+      ]
+    },
+    {
+      "title": "Ohne Bestätigung zurückkehren",
+      "steps": [
+        "Wählen Sie [[Abbrechen]]. Sie kehren zur vorherigen Seite zurück, ohne Patienteninformationen anzuzeigen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine Bestätigung gilt pro Anmeldung. Nach der Abmeldung, bei erneuter Anmeldung oder wenn die Sitzung endet, ist wieder eine Bestätigung nötig.",
+    "Jede Anzeige wird mit Ihrem Namen und dem Zeitpunkt erfasst, auch wenn die Seite keine Bestätigung verlangt.",
+    "Haben Sie Ihre Identität in den letzten fünf Minuten für eine andere Änderung bestätigt, entfällt die Abfrage. Die Anmeldung allein zählt dafür nicht.",
+    "Ein abgelehntes Passwort oder ein abgelehnter Code erscheint im Anmeldeverlauf als „Erneute Authentifizierung fehlgeschlagen“ und zählt für die Grenze fehlgeschlagener Versuche.",
+    "Haben Sie weder ein Passwort noch eine Authenticator-App, können Sie Ihre Identität nicht bestätigen und bei aktiver Laborvorgabe keine Patienteninformationen anzeigen."
+  ],
+  "sections": [
+    {
+      "title": "Wann diese Seite erscheint",
+      "paragraphs": [
+        "Das Labor kann von Mitarbeitenden eine Identitätsbestätigung verlangen, bevor sie in einer Browsersitzung erstmals Patienteninformationen anzeigen. Die Vorgabe steht in den Sicherheitseinstellungen unter „Patienteninformationen anzeigen“. Beim ersten Versuch gelangen Sie hierher. Dabei werden die Informationen weder gelesen noch angezeigt und es wird keine Anzeige protokolliert.",
+        "Studienseiten zeigen keine Identität von Teilnehmenden an. Bewahren Sie den Schlüssel zur Zuordnung eines Teilnehmercodes zu einer Person außerhalb der Anwendung auf.",
+        "Auf Portal- und Studienseiten werden keine identifizierenden Angaben angezeigt. Bewahren Sie den Schlüssel zur Zuordnung der Teilnehmercodes außerhalb der Anwendung auf.",
+        "Fordert das Labor keine Bestätigung oder wurde sie in dieser Sitzung schon erbracht, kehren Sie direkt zur vorherigen Seite zurück. Ist diese unbekannt, öffnet sich die Übersicht. Auch wenn Sie Ihre Identität in den letzten fünf Minuten für eine andere Änderung bestätigt haben, erscheint kein Formular. Diese Bestätigung gilt dann für das Anzeigen von Patienteninformationen bis zum Ende der Sitzung."
+      ]
+    },
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Ihr Passwort",
+          "description": "Erscheint, wenn das Konto ein Passwort hat. Geben Sie Ihr aktuelles Passwort ein. Der Hinweis unter dem Feld nennt die benötigten Angaben und erklärt, dass bis zur Abmeldung oder bis zum Sitzungsende keine weitere Bestätigung vor dem Anzeigen nötig ist. Bei leerem Feld fordert die Seite Ihr Passwort zur Identitätsbestätigung an. Falls es abgelehnt wird, meldet die Seite „Falsches Passwort“. Wird das Passwort angenommen, aber der Code abgelehnt, geben Sie beides erneut ein. Die Seite behält das Passwort nicht im Formular."
+        },
+        {
+          "label": "Code aus der Authenticator-App oder Wiederherstellungscode",
+          "description": "Erscheint bei eingerichteter Authenticator-App. Geben Sie einen Code aus der App oder einen unbenutzten Wiederherstellungscode ein. Ein akzeptierter Wiederherstellungscode ist damit verbraucht. Bei leerem Feld fordert die Seite einen Code zur Identitätsbestätigung an. Wird ein Code abgelehnt, meldet die Seite „Falscher Code“. Das Passwort wird zuerst geprüft. Wird es abgelehnt, bleibt der Code ungeprüft und kann weiter verwendet werden."
+        },
+        {
+          "label": "Bestätigen",
+          "description": "Prüft Ihre Eingaben. Bei Erfolg gilt Ihre Identität für das Anzeigen in dieser Sitzung als bestätigt und Sie kehren zur vorherigen Seite zurück. Es erscheint die Meldung „Bestätigt. Sie können bis zum Ende dieser Sitzung Patienteninformationen anzeigen.“ Wählen Sie die Aktion zum Anzeigen erneut, um den Wert zu sehen."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Bestätigung zur vorherigen Seite zurück. Es werden keine Patienteninformationen angezeigt."
+        }
+      ]
+    },
+    {
+      "title": "Gültigkeitsdauer",
+      "paragraphs": [
+        "Die Bestätigung gilt für diese Anmeldung, bis Sie „Abmelden“ wählen, sich erneut anmelden, eine Sitzungsgrenze erreicht wird, ein neues Passwort für Ihr Konto festgelegt oder Ihr Konto deaktiviert wird. Auch eine erneute Anmeldung mit demselben Konto im selben Browser beendet ihre Gültigkeit. Eine Bestätigung gilt nur für dieses Konto und diese Anmeldung. Ein anderes Konto im selben Browser muss seine Identität selbst bestätigen.",
+        "Eine Bestätigung innerhalb der letzten fünf Minuten für eine andere geschützte Änderung zählt ebenfalls, sofern sie alle für Ihr Konto eingerichteten Faktoren abdeckt und in dieser Sitzung erfolgt ist. Dazu gehören Bestätigungen in den Sicherheitseinstellungen, in der Kontoverwaltung, auf „Passwort bestätigen“ sowie die Codebestätigung vor einer Änderung der eigenen Zwei-Faktor-Einstellungen. Die Anmeldung allein und Bestätigungen aus früheren Sitzungen zählen nicht.",
+        "Sie kehren zur Seite zurück, von der Sie die Anzeige angefordert haben, sofern sie zu dieser Anwendung gehört. Andernfalls öffnet sich die Übersicht."
+      ]
+    },
+    {
+      "title": "Ablehnungen",
+      "paragraphs": [
+        "Ein abgelehntes Passwort oder ein abgelehnter Code erscheint in Ihrem Anmeldeverlauf als „Erneute Authentifizierung fehlgeschlagen“ und zählt für die Grenze fehlgeschlagener Anmeldeversuche. Verweigert diese Grenze die Prüfung, erscheint „Zu viele fehlgeschlagene Versuche“. Eingaben werden weder gespeichert noch protokolliert und erscheinen in keinem Audit-Eintrag."
+      ],
+      "items": [
+        {
+          "label": "Für Ihr Konto ist kein Passwort zur Bestätigung Ihrer Identität eingerichtet. Solange Ihr Labor diese Bestätigung verlangt, können Sie keine Patienteninformationen anzeigen. Legen Sie zunächst unter „Passwort ändern“ ein Passwort fest.",
+          "description": "Das Konto verfügt weder über ein Passwort noch über eine Authenticator-App und kann seine Identität daher nicht bestätigen. Es erscheinen keine Eingabefelder und keine Schaltfläche „Bestätigen“. Legen Sie über „Passwort ändern“ im Kontomenü ein Passwort fest und wählen Sie dann die Aktion zum Anzeigen erneut."
+        },
+        {
+          "label": "Zu viele gescheiterte Anmeldeversuche. Bitte versuche es später erneut.",
+          "description": "Nach zu vielen fehlgeschlagenen Versuchen wurde das Passwort oder der Code bereits vor der Prüfung abgelehnt. Warten Sie einige Minuten und versuchen Sie es dann erneut."
+        },
+        {
+          "label": "Zu viele Versuche, Ihre Identität zu bestätigen. Warten Sie eine Minute und versuchen Sie es erneut.",
+          "description": "Erscheint nach 10 Versuchen innerhalb einer Minute für Ihr Konto. Versuche auf den Seiten zur Passwortbestätigung zählen mit. Dabei wurde keine Eingabe geprüft. Die Ablehnung erscheint nicht im Anmeldeverlauf."
+        }
+      ]
+    }
+  ]
+}

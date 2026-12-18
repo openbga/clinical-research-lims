@@ -17,16 +17,33 @@ a sponsor file?
 
 | Task | What the application records |
 | --- | --- |
-| Set up a study | Staff assignments and site codes, published protocol versions, visit windows and one test per expected container. An amendment leaves scheduled visits linked to their original version. |
+| Set up a study | Staff assignments and site codes, published protocol versions, visit windows and one or more requested tests per expected container. An amendment leaves scheduled visits linked to their original version. |
 | Coordinate with investigator sites | Coded participant visits, dispatch manifests with optional collection time, missing items and site replies to queries. Site users see only the sites their grant covers. |
 | Reconcile receipt | Expected, declared and received containers side by side, barcode history, holds, discrepancy owners, custody and child aliquots. |
-| Review results | Exact numeric entries or a previewed CSV of up to 100 first results per file for one study. A QC hold prevents release. A different account reviews each revision. |
-| Deliver to a sponsor | Versioned CSV headings and test codes, frozen batches, a file checksum, handoff reference and sponsor response. A queue flags delivered results that need review. Reissues link to the previous file. |
+| Review results | Exact decimals, short qualitative observations and codes from the published protocol. Preview a CSV of up to 100 first results for one study. QC holds prevent release. An independent account reviews each release. Eligible requests can be closed with a reason. |
+| Mask selected results | An authorized manager chooses local test codes for a study and grants access to named staff. Staff who already have access to **Results** for the study can still see test status. See [Result masking](docs/workflows.md#mask-selected-study-results). |
+| Deliver to a sponsor | Versioned CSV headings and test codes, frozen batches, file checksums and handoff references. Compare an incoming acknowledgement with the delivered rows and follow up on findings. Record the batch response separately. Reissues link to the previous file. |
+| Try a file exchange | Import first observations with an instrument receipt, download a frozen EDC package and compare the reply. Try both [synthetic file agreements](docs/exchanges.md) locally. |
+| Close a study | Outstanding work across visits, discrepancies, results and sponsor transfers. Attributed decisions preserve the reason for locking and the approval reference for reopening. |
 
 Use participant codes only. Keep names, re-identification keys and treatment allocations outside
 this system. The [scope](docs/product.md) explains the limits, including kit management and
 direct electronic data capture (EDC) connections. Evaluate the
 [safeguards](docs/safeguards.md) and validate the intended use before relying on it for a study.
+
+## Interface languages
+
+Use the language menu at sign-in or in the top bar of the staff workspace or site portal.
+Choose **English**, **Español**, **Deutsch** or **Français**. A cookie remembers your choice
+in that browser for up to a year, including across sign-ins. With no saved choice, the
+application uses a supported language from the browser's preferences or defaults to English.
+Any message or page guide without a translation appears in English. If you have unsaved
+entries, the form stays open and the next page uses the new language.
+
+Use `YYYY-MM-DD` for dates and a decimal point for values such as `6.250` in every language.
+Times use the laboratory's time zone. Study codes, barcodes and other stored values keep
+their original text. Sponsor CSV headings and codes follow the study's mapping, and a
+prepared file downloads with identical bytes in every language.
 
 ## Hosted demo
 
@@ -70,9 +87,9 @@ you provide a separate `DEMO_ADMIN_PASSWORD`. Public announcements require disti
 | `demo_client` | Visits and dispatch at Example Dermatology Associates |
 | `demo_client_site` | Portal access limited to one site of Example Community Hospital |
 | `demo_client_services` | Receipt, discrepancies, custody and site contacts |
-| `demo_analyst` | Numeric result entry, CSV import and returned results |
+| `demo_analyst` | Result entry, CSV import and returned results |
 | `demo_reviewer` | Review a result or an amendment entered by another account |
-| `demo_data_manager` | Sponsor CSV layouts, handoffs and responses |
+| `demo_data_manager` | Sponsor CSV layouts, handoffs, acknowledgement comparisons and batch responses |
 | `demo_billing` | Read the directory and laboratory profile |
 | `demo_admin` | Laboratory setup and security settings. Excluded from the public account list. |
 
@@ -145,12 +162,17 @@ email. To retry notices and remove kept typing on time, run
 ([Scheduled jobs](docs/operations.md#scheduled-jobs)). The process and database health endpoints
 are `/health/` and `/ready/`. Back up PostgreSQL and test a restore before storing study records. For the separate, destructive demo reset job, see [Public demonstration](docs/operations.md#public-demonstration).
 
+Before using these features, follow the upgrade and recovery procedures for
+[result masking](docs/operations.md#deploying-result-masking) and
+[multi-test containers](docs/operations.md#deploying-multi-test-containers).
+
 ## Documentation
 
 | Guide | Contents |
 | --- | --- |
 | [Product scope](docs/product.md) | Intended users, supported records, design sources and limits |
 | [Workflows](docs/workflows.md) | Demo exercises for study, laboratory and site staff |
+| [File exchanges](docs/exchanges.md) | Synthetic instrument and EDC exercises and an offline sponsor mapping example for maintainers |
 | [Roadmap](docs/roadmap.md) | Available features and proposed work |
 | [Operations](docs/operations.md) | Hosting, backup, restore, mail and the daily demo reset |
 | [Safeguards](docs/safeguards.md) | Record access, accountability, deployment responsibilities and limitations |

@@ -54,7 +54,9 @@
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
         "If asked, confirm your identity with your password and any requested authenticator or recovery code. A recent confirmation in this browser may still be valid.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "You can suspend a site link even while the study is locked. Restoring it requires an open study.",
+        "If a lock stops your save and you still have access, Submitted text shows your entries for reference. Passwords and confirmation codes stay hidden. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -69,6 +71,9 @@
     "studies/services.py",
     "studies/scheduling.py",
     "clients/portal.py",
-    "studies/tests/test_permissions.py"
+    "studies/tests/test_permissions.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html"
   ]
 }

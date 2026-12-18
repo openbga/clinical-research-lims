@@ -7,6 +7,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from accounts.grant_ends import has_ended, last_day_of
 from accounts.models import User
@@ -54,7 +56,9 @@ CLIENT_COLUMNS = {
         "is_active",
     )
 }
-INACTIVE_NOTICE = "This organization is inactive. Its records and history stay readable."
+INACTIVE_NOTICE = gettext_lazy(
+    "This organization is inactive. Its records and history stay readable."
+)
 RECENT = 8
 
 
@@ -93,8 +97,8 @@ def client_list(request):
         search_fields=("name", "account_number", "specialty", "email", "phone", "city", "region"),
         filter_fields={"region": "region__iexact", "organization_type": "organization_type"},
         template="clients/client_list.html",
-        title="Client organizations",
-        placeholder="Organization, account code, specialty, email, phone or place",
+        title=_("Client organizations"),
+        placeholder=_("Organization, account code, specialty, email, phone or place"),
         inline=("active",),
         more=("organization_type", "region", "contacts"),
         refine=_refine,
@@ -113,18 +117,18 @@ def client_create(request):
         except ValidationError as exc:
             _errors(form, exc)
         else:
-            messages.success(request, f"{client.name} added.")
+            messages.success(request, _("%(name)s added.") % {"name": client.name})
             return redirect("clients:client-detail", pk=client.pk)
     return render(
         request,
         "core/record_form.html",
         {
-            "page_title": "New client organization",
-            "submit_label": "Create organization",
+            "page_title": _("New client organization"),
+            "submit_label": _("Create organization"),
             "form": form,
             # What was typed is kept when a session limit signs the person out (accounts.kept).
             "keep": "client-new",
-            "crumbs": [("Client organizations", list_url), ("New organization", None)],
+            "crumbs": [(_("Client organizations"), list_url), (_("New organization"), None)],
             "cancel_url": list_url,
         },
     )
@@ -147,7 +151,7 @@ def client_edit(request, pk):
         except ValidationError as exc:
             _errors(form, exc)
         else:
-            messages.success(request, "Changes recorded with their reason.")
+            messages.success(request, _("Changes recorded with their reason."))
             return redirect(record_url)
     elif form.is_bound and _posted_revision(form) not in (
         None,
@@ -161,15 +165,15 @@ def client_edit(request, pk):
         request,
         "core/record_form.html",
         {
-            "page_title": f"Edit {name}",
-            "submit_label": "Save changes",
+            "page_title": _("Edit %(name)s") % {"name": name},
+            "submit_label": _("Save changes"),
             "form": form,
             "object": client,
             "inactive_notice": INACTIVE_NOTICE,
             "crumbs": [
-                ("Client organizations", reverse("clients:client-list")),
+                (_("Client organizations"), reverse("clients:client-list")),
                 (name, record_url),
-                ("Edit", None),
+                (_("Edit"), None),
             ],
             "cancel_url": record_url,
         },
@@ -211,14 +215,14 @@ def _portal_accounts(client):
 
 def _toc(**counts):
     """On-this-page anchors of the organization page, in page order, with counts."""
-    items = [("organization-heading", "Organization")]
+    items = [("organization-heading", _("Organization"))]
     for anchor, label, count in (
-        ("sites-heading", "Sites", counts["sites"]),
-        ("contacts-heading", "Contacts", counts["contacts"]),
-        ("portal-heading", "Portal accounts", counts["portal"]),
+        ("sites-heading", _("Sites"), counts["sites"]),
+        ("contacts-heading", _("Contacts"), counts["contacts"]),
+        ("portal-heading", _("Portal accounts"), counts["portal"]),
     ):
-        items.append((anchor, f"{label} ({count})"))
-    items.append(("history-heading", "History"))
+        items.append((anchor, _("%(label)s (%(count)s)") % {"label": label, "count": count}))
+    items.append(("history-heading", _("History")))
     return items
 
 
@@ -308,14 +312,14 @@ def portal_access_edit(request, pk, user_pk):
         except ValidationError as exc:
             _errors(form, exc)
         else:
-            messages.success(request, "Portal access saved.")
+            messages.success(request, _("Portal access saved."))
             return redirect(record_url)
     name = account.get_full_name() or account.get_username()
     return render(
         request,
         "clients/portal_access_form.html",
         {
-            "page_title": f"Portal access of {name}",
+            "page_title": _("Portal access of %(name)s") % {"name": name},
             "client": client,
             "account": account,
             "access": access,
@@ -350,13 +354,15 @@ def contact_edit(request, pk, contact_pk=None):
         except ValidationError as exc:
             _errors(form, exc)
         else:
-            messages.success(request, "Contact saved.")
+            messages.success(request, _("Contact saved."))
             return redirect("clients:client-detail", pk=client.pk)
     return render(
         request,
         "clients/contact_form.html",
         {
-            "page_title": f"Edit {contact.name}" if contact else "Add contact",
+            "page_title": _("Edit %(name)s") % {"name": contact.name}
+            if contact
+            else _("Add contact"),
             "client": client,
             "form": form,
             "contact": contact,
@@ -387,21 +393,21 @@ def site_edit(request, pk, site_pk=None):
         except ValidationError as exc:
             _errors(form, exc)
         else:
-            messages.success(request, "Site saved.")
+            messages.success(request, _("Site saved."))
             return redirect(record_url)
     return render(
         request,
         "clients/site_form.html",
         {
-            "page_title": f"Edit {name}" if site else "Add site",
-            "submit_label": "Save changes" if site else "Add site",
+            "page_title": _("Edit %(name)s") % {"name": name} if site else _("Add site"),
+            "submit_label": _("Save changes") if site else _("Add site"),
             "form": form,
             "object": site,
-            "inactive_notice": "This site is inactive. Its records and history are kept.",
+            "inactive_notice": _("This site is inactive. Its records and history are kept."),
             "crumbs": [
-                ("Client organizations", reverse("clients:client-list")),
+                (_("Client organizations"), reverse("clients:client-list")),
                 (client.name, record_url),
-                (f"Edit {name}" if site else "Add site", None),
+                (_("Edit %(name)s") % {"name": name} if site else _("Add site"), None),
             ],
             "cancel_url": record_url,
             "history": _history("clients.clientsite", site.pk) if site else [],
@@ -432,7 +438,7 @@ def client_timeline(request, pk):
         request,
         "clients/client_timeline.html",
         {
-            "page_title": f"Timeline of {client.name}",
+            "page_title": _("Timeline of %(name)s") % {"name": client.name},
             "client": client,
             "filter_form": form,
             "active_filters": chips,

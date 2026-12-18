@@ -1,0 +1,84 @@
+{
+  "title": "Gerätedateien",
+  "purpose": "Finden Sie Gerätebelege und starten Sie eine Dateiprüfung.",
+  "summary": "Finden Sie gespeicherte Versuche, laden Sie Belege herunter oder prüfen Sie eine INS1-Datei. Die Liste ist für zugewiesene Analysten, die Laboraufsicht und die Administration verfügbar.",
+  "tasks": [
+    {
+      "title": "Beleg finden",
+      "steps": [
+        "Geben Sie einen Studiencode, eine Quelle oder einen Lauf unter [[Suchen]] ein und wählen Sie [[Anwenden]].",
+        "Öffnen Sie den Lauf des gesuchten Versuchs. Wählen Sie [[Beleg herunterladen]], um den Beleg zu sichern."
+      ]
+    },
+    {
+      "title": "Abgelehnte Versuche finden",
+      "steps": [
+        "Wählen Sie unter [[Status]] den Eintrag [[Abgelehnt]] und dann [[Anwenden]].",
+        "Öffnen Sie den Lauf und lesen Sie die Gründe der abgelehnten Zeilen."
+      ]
+    },
+    {
+      "title": "Dateiprüfung starten",
+      "steps": [
+        "Wählen Sie [[Gerätedatei prüfen]] und auf der nächsten Seite eine offene Studie."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine gültige Vorschau erscheint erst nach der Bestätigung in der Liste. Eine fehlerhafte Ergebniszeile erzeugt sofort einen Ablehnungsbeleg.",
+    "Belege bleiben bei einer Studiensperre erhalten. In Studien mit geschützten Tests brauchen Sie zum Lesen eine gültige persönliche Zugriffsfreigabe. Das gilt auch für abgelehnte Versuche.",
+    "Ein Lauf kann mehrere Belege haben. Achten Sie bei der Auswahl auf Studie, Quelle und Versuchsnummer.",
+    "Öffnen Sie einen angenommenen Beleg, um die Links zu den erfassten Tests zu finden, auch wenn diese einen Barcode teilen."
+  ],
+  "sections": [
+    {
+      "title": "Geltungsbereich und Suche",
+      "paragraphs": [
+        "Analyse und Laboraufsicht können Belege in zugewiesenen Studien lesen. Administratoren können dies studienübergreifend. Bei Studien mit geschützten Tests benötigen alle eine gültige persönliche Zugriffsfreigabe. Das gilt auch für abgelehnte Versuche, ältere Belege und gesperrte Studien.",
+        "Die Suche findet beliebige Teile des Studiencodes, der Quelle oder der Laufnummer. Studie grenzt die Liste auf eine Studie ein. Status filtert nach dem Ausgang des gesamten Versuchs. Anwenden kombiniert die Bedingungen. Entfernen Sie einzelne Filter über die Markierung oder wählen Sie Alle zurücksetzen.",
+        "Setzen Sie bei einer leeren gefilterten Liste die Filter zurück. Ist keine Studie für Gerätedateien verfügbar, bitten Sie die Studienleitung, Ihre Zuweisung und Ihren Zugriff auf geschützte Ergebnisse zu prüfen. Bei Dateizugriff erscheinen hier abgelehnte Dateien und bestätigte Importe. Ungültige Filter zeigen keine Treffer. Verwenden Sie auf einem Telefon Filtern und sortieren."
+      ]
+    },
+    {
+      "title": "Spalten und Bedienelemente",
+      "items": [
+        {
+          "label": "Gerätedatei prüfen",
+          "description": "Öffnet das Uploadformular. Wenn Sie auf keine offene Studie zugreifen können, ist die Aktion deaktiviert."
+        },
+        {
+          "label": "Lauf",
+          "description": "Laufnummer des Geräts. Wählen Sie die Nummer, um den Beleg dieser Zeile zu öffnen. Die Spalte bleibt sichtbar."
+        },
+        {
+          "label": "Status",
+          "description": "Angenommen bedeutet, dass alle Ersterfassungen einschließlich gesperrter Ergebnisse gespeichert wurden. Abgelehnt bedeutet, dass mindestens eine Zeile fehlerhaft war und keine Ergebnisse gespeichert wurden."
+        },
+        {
+          "label": "Versuch",
+          "description": "Fortlaufende Nummer innerhalb von Studie, Quelle und Lauf. Jeder Versuch mit gespeichertem Ausgang hat einen eigenen Beleg."
+        },
+        {
+          "label": "Studie",
+          "description": "Code der ausgewählten Studie."
+        },
+        {
+          "label": "Quelle",
+          "description": "Quellcode aus der Datei. INS1 verwendet SIM01."
+        },
+        {
+          "label": "Erfasst am",
+          "description": "Zeitpunkt der Belegerfassung in der angezeigten Zeitzone. Standardmäßig steht der neueste Beleg zuerst."
+        },
+        {
+          "label": "Dokumentiert von",
+          "description": "Konto, über das eine abgelehnte Datei geprüft oder eine angenommene Datei bestätigt wurde."
+        },
+        {
+          "label": "Tabellensteuerung",
+          "description": "Wählen Sie einen Spaltenkopf, um die gefilterte Liste zu sortieren, und erneut für die Gegenrichtung. Spalten ändert Sichtbarkeit und Reihenfolge. Wählen Sie 25, 50 oder 100 Zeilen pro Seite und blättern Sie mit Vorherige Seite oder Nächste Seite."
+        }
+      ]
+    }
+  ]
+}

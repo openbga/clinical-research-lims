@@ -1,0 +1,111 @@
+{
+  "title": "Formular für ein Prüfzentrum",
+  "purpose": "Fügen Sie einer Kundenorganisation ein Prüfzentrum hinzu, etwa eine Klinik, Krankenhausabteilung, ein Operationszentrum oder eine Probenentnahmestelle. Sie können auch Angaben, interne Anweisungen und den Aktivstatus ändern.",
+  "summary": "Fügen Sie ein Prüfzentrum hinzu oder bearbeiten Sie es. Prüfzentren bestimmen, welche Standorte ein Portalkonto sehen darf und welche Kontakte sie betreuen.",
+  "tasks": [
+    {
+      "title": "Prüfzentrum hinzufügen",
+      "steps": [
+        "Geben Sie den [[Name des Prüfzentrums]] ein und wählen Sie die [[Art]].",
+        "Ergänzen Sie Anschrift und Telefonnummer, sofern bekannt, und wählen Sie [[Prüfzentrum hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Prüfzentrum ändern",
+      "steps": [
+        "Öffnen Sie die Organisation und wählen Sie im Bereich [[Prüfzentren]] den Namen des Prüfzentrums aus.",
+        "Ändern Sie die Angaben, geben Sie den [[Änderungsgrund]] ein und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Anweisungen für das Personal hinterlegen",
+      "steps": [
+        "Erfassen Sie unter [[Interne Anweisungen]] zum Beispiel Öffnungszeiten oder Abgabestellen für Probenbehälter. Speichern Sie den Eintrag."
+      ]
+    },
+    {
+      "title": "Nutzung eines Prüfzentrums beenden",
+      "steps": [
+        "Deaktivieren Sie [[Aktiv]], geben Sie den Grund ein und wählen Sie [[Änderungen speichern]]. Prüfzentrum und Verlauf bleiben erhalten."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nur die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration dürfen dieses Formular öffnen.",
+    "Interne Anweisungen richten sich an das Laborpersonal. Kunden sehen sie nicht.",
+    "Ein inaktives Prüfzentrum kann beim Einrichten des Portalzugriffs oder der betreuten Prüfzentren eines Kontakts nicht neu ausgewählt werden. Vorhandene Zuordnungen bleiben erhalten.",
+    "Ein angegebener Prüfzentrumscode muss innerhalb der Organisation eindeutig sein. Groß- und Kleinschreibung spielen dabei keine Rolle.",
+    "Hat jemand das Prüfzentrum seit dem Öffnen geändert, wird das Speichern abgelehnt. Laden Sie die Seite neu und prüfen Sie den Datensatz."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Das Formular ist in Prüfzentrum, Anschrift und Telefon sowie Anweisungen gegliedert. Beim Bearbeiten kommen Status und Änderungsvermerk hinzu. Leerzeichen am Anfang und Ende von Code, Name, Telefonnummer, Ort und Postleitzahl werden vor dem Speichern entfernt."
+      ],
+      "items": [
+        {
+          "label": "Name des Prüfzentrums",
+          "description": "Pflichtfeld mit bis zu 160 Zeichen."
+        },
+        {
+          "label": "Prüfzentrumscode",
+          "description": "Optional, bis zu 40 Zeichen. Kurzcode des Labors für das Prüfzentrum. Zwei Prüfzentren einer Organisation dürfen unabhängig von der Groß- und Kleinschreibung nicht denselben Code haben. Bei einem Duplikat erscheint «Ein anderes Prüfzentrum dieser Organisation verwendet diesen Code bereits.» Verschiedene Organisationen dürfen denselben Code verwenden."
+        },
+        {
+          "label": "Art",
+          "description": "Arztpraxis oder Klinik, Krankenhaus oder Krankenhausabteilung, Operationszentrum, Labor, Probenentnahmestelle, Verwaltungs- oder Abrechnungsstelle oder Sonstige. Voreingestellt ist Arztpraxis oder Klinik."
+        },
+        {
+          "label": "Straße und Hausnummer sowie Adresszusatz, Gebäude oder Postfach",
+          "description": "Optional, jeweils bis zu 160 Zeichen."
+        },
+        {
+          "label": "Ort, Bundesland, Provinz oder Region, Postleitzahl und Land",
+          "description": "Optional. Die internationalen Adressfelder nehmen Freitext an. Ort, Bundesland, Provinz oder Region und Land fassen je bis zu 80 Zeichen, die Postleitzahl bis zu 20 Zeichen. Die Felder verwenden keine Auswahlliste."
+        },
+        {
+          "label": "Telefon",
+          "description": "Optional, bis zu 40 Zeichen. Die Nummer wird wie eingegeben angezeigt. Auf einem Telefon startet der Link auf der Organisationsseite einen Anruf."
+        },
+        {
+          "label": "Interne Anweisungen",
+          "description": "Optional. Für das Laborpersonal, etwa Zugang, Öffnungszeiten und Abgabestellen für Probenbehälter. Kunden sehen diese Angaben nicht."
+        },
+        {
+          "label": "Aktiv",
+          "description": "Nur beim Bearbeiten. Bei Deaktivierung bleiben Akten und Verlauf des Prüfzentrums erhalten. Das Portal blendet das Prüfzentrum und seine Studienvisiten aus. Bestehende Zuordnungen bleiben erhalten. Das inaktive Prüfzentrum kann keinem neuen Zugriff hinzugefügt werden."
+        },
+        {
+          "label": "Änderungsgrund",
+          "description": "Pflichtfeld beim Bearbeiten. Der Grund wird mit der Änderung im Verlauf des Prüfzentrums gespeichert."
+        }
+      ]
+    },
+    {
+      "title": "Speichern und Verlauf",
+      "items": [
+        {
+          "label": "Prüfzentrum hinzufügen / Änderungen speichern",
+          "description": "Zum Anlegen gibt es Prüfzentrum hinzufügen, zum Bearbeiten Änderungen speichern. Beide führen mit «Das Prüfzentrum wurde gespeichert.» zur Organisationsseite zurück. Das Anlegen wird protokolliert. Bei Änderungen enthält das Protokoll alte und neue Werte sowie den Grund. Ohne Änderung erscheint «Ändern Sie vor dem Speichern mindestens eine Angabe.»"
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zur Organisationsseite zurück."
+        },
+        {
+          "label": "Hinweis bei Inaktivität",
+          "description": "Solange das Prüfzentrum als inaktiv gespeichert ist, weist das Bearbeitungsformular darauf hin, dass Datensätze und Verlauf erhalten bleiben."
+        },
+        {
+          "label": "Änderung durch eine andere Person",
+          "description": "Wurde das Prüfzentrum seit dem Öffnen des Formulars geändert, wird das Speichern abgelehnt und «Dieses Prüfzentrum wurde geändert. Laden Sie die Seite neu und prüfen Sie den aktuellen Datensatz.» angezeigt."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Beim Bearbeiten stehen die protokollierten Änderungen mit Person, Uhrzeit und Grund in zeitlich aufsteigender Reihenfolge im Verlauf unter dem Formular. Bei einem neuen Prüfzentrum gibt es keinen Verlauf."
+        }
+      ]
+    }
+  ]
+}

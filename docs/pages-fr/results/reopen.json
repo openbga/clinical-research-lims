@@ -1,0 +1,64 @@
+{
+  "title": "Rouvrir la demande",
+  "purpose": "Consignez le motif de reprise du travail sur une demande d’analyse close.",
+  "summary": "Reprenez le travail sur une demande d’analyse close. Le statut précédent est rétabli, et les deux décisions restent dans l’historique.",
+  "tasks": [
+    {
+      "title": "Reprendre le travail sur la demande",
+      "steps": [
+        "Vérifiez le code-barres, le code d’analyse et le statut sur le formulaire. Lisez le [[Motif de clôture]].",
+        "Expliquez votre décision dans [[Motif]].",
+        "Sélectionnez [[Rouvrir la demande]]."
+      ]
+    },
+    {
+      "title": "Revenir à la demande",
+      "steps": [
+        "Sélectionnez [[Annuler]] pour quitter le formulaire sans enregistrer de décision."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un blocage ou un retour antérieur reste applicable après la réouverture. La première saisie est possible si la demande ne contenait aucune observation.",
+    "Si vous avez saisi une révision de cette demande d’analyse, une autre personne autorisée doit enregistrer la décision.",
+    "Si la demande change pendant la saisie, rouvrez sa page et vérifiez son statut avant de prendre une nouvelle décision."
+  ],
+  "sections": [
+    {
+      "title": "Demande et accès",
+      "paragraphs": [
+        "Le formulaire indique le code-barres, l’analyse, le statut actuel, l’étude, la version du protocole, la visite, le type d’échantillon et le format du résultat. Si une saisie existe, vérifiez sa révision, la valeur enregistrée, la décision de contrôle qualité, l’auteur et les éventuels motifs de saisie ou de vérification.",
+        "Vérifiez ensemble le code d’analyse et le code-barres. La décision concerne uniquement la demande sélectionnée sur ce contenant.",
+        "Les vérificateurs et les responsables de la supervision du laboratoire peuvent prendre cette décision dans une étude ouverte qui leur est attribuée. L’administration peut intervenir dans toutes les études ouvertes. Une analyse protégée exige une autorisation nominative en cours de validité. Toute personne ayant saisi une révision de cette demande est exclue, y compris au sein de l’administration.",
+        "La réouverture rétablit le statut qui précédait la clôture, y compris tout blocage ou retour. L’historique conserve les deux décisions, leurs motifs et toutes les révisions et vérifications antérieures."
+      ],
+      "items": [
+        {
+          "label": "Motif de clôture",
+          "description": "Motif enregistré lors de la clôture en cours. Lisez-le avant de décider de reprendre le travail."
+        }
+      ]
+    },
+    {
+      "title": "Décision et historique",
+      "paragraphs": [
+        "Si la demande change pendant la saisie, Modifications non enregistrées peut afficher le Texte soumis à titre de référence. Sélectionnez Ouvrir la demande d’analyse et vérifiez son statut avant de reprendre.",
+        "Si le motif manque ou est invalide, suivez le message du champ et renvoyez le formulaire. Le texte déjà saisi est conservé tant que l’action reste disponible. À l’ouverture de la boîte de dialogue, le champ Motif reçoit le focus. Appuyez sur Échap pour fermer la boîte de dialogue. Si une confirmation s’affiche, indiquez si vous souhaitez abandonner la saisie."
+      ],
+      "items": [
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. Expliquez votre décision. Omettez les données identifiantes et les affectations de traitement. Le personnel autorisé peut le consulter dans l’historique."
+        },
+        {
+          "label": "Rouvrir la demande",
+          "description": "Enregistre la réouverture, le motif, votre compte et l’heure. Le statut précédent de l’analyse est rétabli. Les personnes autorisées peuvent toujours consulter les résultats et vérifications antérieurs."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à la demande d’analyse sans enregistrer de décision."
+        }
+      ]
+    }
+  ]
+}

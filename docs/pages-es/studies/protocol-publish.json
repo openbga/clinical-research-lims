@@ -1,0 +1,63 @@
+{
+  "title": "Publicar protocolo",
+  "purpose": "Fije el borrador ya revisado como calendario vigente para los nuevos registros.",
+  "summary": "Compare el estudio, la versión y la revisión del borrador con el calendario que revisó. Al publicar se fijan todos los intervalos de visita y los recipientes previstos para esta versión.",
+  "tasks": [
+    {
+      "title": "Comprobar la versión",
+      "steps": [
+        "Compare la revisión y el número de visitas previstas. Revise las pruebas agrupadas por recipiente y sus formatos en la página del protocolo.",
+        "Use [[Cancelar]] si debe corregir alguna visita o algún requisito."
+      ]
+    },
+    {
+      "title": "Publicar el calendario",
+      "steps": [
+        "Explique el motivo de la publicación en [[Motivo]].",
+        "Seleccione [[Publicar protocolo]] y compruebe que la versión figure como Vigente en el estudio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Para publicar, debe haber al menos una visita y un recipiente previsto para cada visita.",
+    "Las visitas ya programadas conservan la asignación original de pruebas a recipientes, los formatos de resultado y los códigos permitidos.",
+    "Para revisar una versión publicada, inicie una enmienda.",
+    "La protección pasa a la nueva versión con su código de prueba local. Tras publicar, revise los códigos distintos que necesiten protección."
+  ],
+  "sections": [
+    {
+      "title": "Publicación",
+      "items": [
+        {
+          "label": "Revisión y recuento de visitas",
+          "description": "El formulario identifica el borrador actual. Cada edición, incorporación o eliminación guardada incrementa el número de revisión."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Publicar protocolo",
+          "description": "Comprueba los grupos, los tipos de muestra y el formato de resultado, la unidad o los códigos de cada prueba. Registra quién publica y cuándo y fija el calendario. El registro requiere un centro vinculado activo. La protección sigue el código local incluso si cambia el uso de mayúsculas. Revise los códigos nuevos tras publicar."
+        },
+        {
+          "label": "Participantes ya registrados",
+          "description": "Una persona autorizada puede programar expresamente visitas o puntos temporales nuevos de la versión vigente. La publicación por sí sola no crea visitas adicionales para los participantes ya registrados."
+        },
+        {
+          "label": "Si otra persona edita el borrador",
+          "description": "Cualquier cambio en este borrador incrementa su número de revisión. Si alguien lo editó o lo publicó, vuelva a cargar el protocolo y revise su estado antes de intentarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "El bloqueo del estudio conserva el borrador sin publicar e impide su publicación.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

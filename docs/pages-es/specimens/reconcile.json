@@ -1,0 +1,97 @@
+{
+  "title": "Conciliar visita",
+  "purpose": "Compare los requisitos del protocolo, la declaración del centro y la recepción del laboratorio para una visita.",
+  "summary": "Compare cada recipiente previsto con el envío y la recepción registrada. Las llegadas adicionales figuran en una lista separada de los totales previstos.",
+  "tasks": [
+    {
+      "title": "Comprobar la declaración",
+      "steps": [
+        "Compruebe el estudio, el código del participante y la visita en el encabezado.",
+        "Compare [[Previstos]] con [[Declarados]] y [[Recipientes previstos recibidos]].",
+        "Use [[Registrar envío]] solo si todavía no hay una declaración."
+      ]
+    },
+    {
+      "title": "Buscar una diferencia",
+      "steps": [
+        "Consulte [[Momento de la toma]] para ver la comprobación según la fecha local del laboratorio.",
+        "En [[Recipientes previstos]], abra el código de barras o el número de línea para revisar las consultas."
+      ]
+    },
+    {
+      "title": "Registrar un recipiente adicional",
+      "steps": [
+        "Compruebe primero todas las líneas previstas.",
+        "Si llegó un código de barras que no figura en el manifiesto, seleccione [[Registrar llegada imprevista]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cada visita tiene un solo manifiesto. Una vez guardado, no se puede editar.",
+    "Un recipiente omitido conserva su propia línea aunque llegue un recipiente adicional.",
+    "Los recipientes previstos retenidos o rechazados cuentan como recibidos. Solo la retención por la toma permite aceptar el recipiente. Resolver una llegada no apta o imprevista implica su rechazo.",
+    "Una fecha fuera del intervalo de la visita permanece visible después de que el personal termine la revisión.",
+    "Un recipiente compartido tiene un solo código de barras y un único estado de recepción para todas sus pruebas programadas."
+  ],
+  "sections": [
+    {
+      "title": "Visita y envío",
+      "items": [
+        {
+          "label": "Encabezado",
+          "description": "Los códigos del estudio y del participante identifican la visita y su fecha prevista. El enlace Visitas en la ruta de navegación abre la lista de visitas. El nombre de la visita vuelve al registro del calendario original."
+        },
+        {
+          "label": "Manifiesto de la visita",
+          "description": "El centro y la versión del protocolo identifican el plan. Previstos cuenta cada recipiente previsto una vez. Declarados cuenta los previstos con código de barras. Recipientes previstos recibidos incluye las llegadas retenidas y rechazadas. Llegadas adicionales excluye las alícuotas."
+        },
+        {
+          "label": "Referencia del manifiesto, Hora de envío, Registrado por y Registro",
+          "description": "La referencia y la hora de envío proceden de la declaración. Registrado por y Registro identifican la cuenta y la hora en que se guardó el manifiesto. El centro o el equipo de recepción pueden registrar un solo envío. Una visita no realizada o cancelada no admite envíos."
+        },
+        {
+          "label": "Estado",
+          "description": "Pendiente de envío indica que no hay declaración. Manifiesto incompleto indica que falta la línea de un recipiente previsto. Informe a un supervisor. Una llegada adicional no sustituye esa línea. Discrepancias abiertas tiene prioridad sobre Pendiente de recepción. Si un recipiente está En retención sin una consulta abierta, informe a un supervisor. Conciliada indica que se han atendido todas las líneas declaradas y se han cerrado todas las consultas. Un recipiente faltante se puede conciliar sin registrar su recepción."
+        }
+      ]
+    },
+    {
+      "title": "Comparación de fechas y horas",
+      "items": [
+        {
+          "label": "Intervalo de la visita",
+          "description": "El calendario de la visita establece la primera y la última fecha permitidas. Ambas forman parte del intervalo."
+        },
+        {
+          "label": "Hora de toma de muestra",
+          "description": "La única hora de toma registrada para esta visita, si se conoce. Desconocida indica que no se introdujo una hora. La recepción y el envío se registran por separado."
+        },
+        {
+          "label": "Zona horaria del laboratorio y Comprobación del intervalo",
+          "description": "La comparación usa la fecha local en la zona horaria registrada al declarar el envío. Una fecha fuera del intervalo abre una consulta sobre el momento de la toma por cada recipiente declarado. Si se desconoce la hora, se omite la comparación."
+        }
+      ]
+    },
+    {
+      "title": "Lectura de las filas",
+      "items": [
+        {
+          "label": "Recipientes previstos",
+          "description": "Una fila por recipiente físico previsto. Recipiente muestra el código de la primera prueba hasta que haya un código de barras o una línea de omisión. Tipo procede del plan publicado. Pruebas enumera todos los códigos programados, empezando por el primero. Declarados indica si se dio un código de barras. Recibido indica la hora de recepción. Estado se aplica a todo el recipiente. Abra el código de barras o la línea para actuar o revisar una discrepancia."
+        },
+        {
+          "label": "Llegadas adicionales",
+          "description": "Después de usar Registrar llegada imprevista, aquí aparecen su código de barras, su tipo, la hora de recepción y el estado. Las filas se conservan por separado de los recipientes previstos en el protocolo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y navegación",
+      "paragraphs": [
+        "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal.",
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios.",
+        "Cuando aparece Estudio bloqueado, puede abrir los registros existentes. El bloqueo impide registrar envíos, recepciones y llegadas adicionales."
+      ]
+    }
+  ]
+}

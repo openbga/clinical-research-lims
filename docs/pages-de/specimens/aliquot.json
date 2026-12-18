@@ -1,0 +1,61 @@
+{
+  "title": "Aliquot erfassen",
+  "purpose": "Verknüpfen Sie ein separat gekennzeichnetes Aliquot mit einer angenommenen Primärprobe.",
+  "summary": "Geben Sie den eigenen Barcode des Aliquots und seinen ersten Standort ein. Das Aliquot hat einen eigenen Aufbewahrungsverlauf und bleibt mit der Ursprungsprobe verknüpft.",
+  "tasks": [
+    {
+      "title": "Aliquot mit der Ursprungsprobe verknüpfen",
+      "steps": [
+        "Prüfen Sie Barcode, Probenart und Visite der Ursprungsprobe.",
+        "Geben Sie einen neuen [[Barcode des Aliquots]] ein und prüfen Sie den [[Zeitpunkt der Aliquotierung]].",
+        "Geben Sie den [[Standort]] ein und wählen Sie [[Aliquot erfassen]]."
+      ]
+    },
+    {
+      "title": "Herkunft prüfen",
+      "steps": [
+        "Prüfen Sie im neuen Datensatz den Eintrag [[Ursprungsprobe]].",
+        "Folgen Sie dem Link und suchen Sie den neuen Barcode unter [[Aliquote]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein Aliquot kann nur für einen angenommenen Primärbehälter erfasst werden.",
+    "Das Aliquot hat einen eigenen Barcode und Aufbewahrungsverlauf.",
+    "Das Aliquot zählt nicht als weiterer Eingang und erhält keinen eigenen geplanten Test.",
+    "Beim Erfassen eines Aliquots bleiben alle geplanten Tests beim angenommenen Primärbehälter."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtfelder",
+      "items": [
+        {
+          "label": "Barcode des Aliquots",
+          "description": "Verwenden Sie einen eindeutigen Barcode mit bis zu 80 Zeichen. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Zulässig sind A–Z, a–z, Ziffern, Punkt, Unterstrich, Doppelpunkt, Schrägstrich, Pluszeichen und Bindestrich. Groß- und Kleinschreibung allein unterscheiden Barcodes nicht."
+        },
+        {
+          "label": "Zeitpunkt der Aliquotierung",
+          "description": "Geben Sie den Erstellungszeitpunkt in der Ortszeit des Labors ein. Vorgabe ist die aktuelle Uhrzeit. Der Zeitpunkt darf weder vor dem Eingang der Ursprungsprobe noch in der Zukunft liegen."
+        },
+        {
+          "label": "Standort",
+          "description": "Geben Sie den Code des ersten Standorts des Aliquots ein, maximal 120 Zeichen. Damit beginnt der Aufbewahrungsverlauf des Aliquots."
+        }
+      ]
+    },
+    {
+      "title": "Ursprungsprobe und Aliquot",
+      "paragraphs": [
+        "Das Aliquot übernimmt Visite und Art der Primärprobe. Es kann selbst keine Ursprungsprobe sein. Beim Speichern öffnet sich der neue Datensatz. Die Ursprungsprobe bleibt verknüpft und kann mehrere Aliquote mit verschiedenen Barcodes haben. Spätere Bewegungen werden für jeden Barcode getrennt erfasst."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Bei gesperrter Studie können Sie keine neuen Aliquote erfassen.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ die nicht leeren Werte an, die das Formular anzeigen kann. Gibt es keine solchen Werte, kehren Sie zum Datensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

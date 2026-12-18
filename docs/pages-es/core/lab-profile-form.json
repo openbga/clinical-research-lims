@@ -1,0 +1,77 @@
+{
+  "title": "Editar perfil del laboratorio",
+  "purpose": "Cambie la dirección y los datos de contacto del laboratorio que ven el personal y los clientes.",
+  "summary": "Cambie la dirección, el teléfono, el correo electrónico y el sitio web del laboratorio. Solo el rol Administrador puede abrir esta página. El nombre del laboratorio se define durante la instalación.",
+  "tasks": [
+    {
+      "title": "Actualizar la dirección",
+      "steps": [
+        "Modifique los campos de [[Dirección]].",
+        "Seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Actualizar cómo se comunican los clientes con el laboratorio",
+      "steps": [
+        "Cambie el [[Teléfono]], el [[Correo electrónico]] o el [[Sitio web]] en Datos de contacto y seleccione [[Guardar cambios]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El personal ve estos datos en el perfil del laboratorio y las cuentas del portal de clientes, en la página de inicio del portal.",
+    "El nombre del laboratorio se establece al instalar la aplicación y no se puede cambiar aquí.",
+    "Si guarda sin modificar nada, aparece No hay cambios que guardar y no se registra ningún cambio.",
+    "Si el perfil cambió desde que abrió el formulario, se rechaza el guardado y se conserva lo que introdujo. Recargue y compare antes de volver a guardar."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "Todos los campos son opcionales. Se quitan los espacios al principio y al final antes de guardar. El formulario se divide en Dirección y Datos de contacto."
+      ],
+      "items": [
+        {
+          "label": "Dirección, Oficina, edificio o apartado postal",
+          "description": "Hasta 160 caracteres por campo. La dirección del laboratorio tal como deben verla los clientes."
+        },
+        {
+          "label": "Ciudad, Estado, provincia o región, Código postal, País",
+          "description": "Ciudad admite hasta 80 caracteres. Estado, provincia o región, hasta 80. Código postal, hasta 20. País, hasta 80. Todos son campos de texto libre, sin listas de opciones ni comprobaciones de formato."
+        },
+        {
+          "label": "Teléfono",
+          "description": "Hasta 40 caracteres. Se muestra tal como se introdujo, por ejemplo, 555-0100."
+        },
+        {
+          "label": "Correo electrónico",
+          "description": "Una dirección a la que puedan escribir los clientes. Debe ser una dirección de correo electrónico válida."
+        },
+        {
+          "label": "Sitio web",
+          "description": "Hasta 200 caracteres. La dirección completa debe empezar por https:// o http://. Se rechazan otros esquemas."
+        }
+      ]
+    },
+    {
+      "title": "Guardado",
+      "items": [
+        {
+          "label": "Guardar cambios",
+          "description": "Guarda y vuelve al perfil del laboratorio con el mensaje Se guardó el perfil del laboratorio. Se audita el cambio con los valores anteriores y posteriores. Una nota en el formulario lo indica."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve al perfil del laboratorio sin guardar."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Si el registro del laboratorio cambió desde que abrió el formulario, se rechaza el guardado con un mensaje que indica que el registro cambió. Se conserva lo que introdujo."
+        },
+        {
+          "label": "No hay un laboratorio configurado",
+          "description": "Si el laboratorio aún no está configurado, la página lo indica en lugar de mostrar los campos."
+        }
+      ]
+    }
+  ]
+}

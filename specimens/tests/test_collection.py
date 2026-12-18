@@ -189,7 +189,9 @@ def test_decision_after_site_reply_is_final_and_controls_result_entry(
     StudyMember.objects.create(study=visit.participant.study, user=analyst)
     args = dict(actor=analyst, specimen_id=item.pk, value="3.20", qc="pass", expected_revision=0)
     if decision == "accepted":
-        assert eligible_specimens().get() == result_worklist(analyst).get() == item
+        row = result_worklist(analyst).get()
+        assert eligible_specimens().get() == row.specimen == item
+        assert row == item.test_requests.get() and row.requirement == item.requirement
         assert submit_result(**args).specimen_id == item.pk
     else:
         assert not eligible_specimens().exists() and not result_worklist(analyst).exists()

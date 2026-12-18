@@ -1,21 +1,54 @@
-"""One protocol test per expected specimen. Entries and decisions are separate, immutable facts."""
+"""Each requested test on a specimen has its own immutable entries and decisions."""
 
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import pgettext, pgettext_lazy
+
+from studies.models import validate_code
+from studies.validators import validate_export_text
 
 MAX_DECIMALS = 12
 MAX_DIGITS = 24
+MAX_QUALITATIVE = 100
 
 
 class Quality(models.TextChoices):
-    PASS = "pass", "Passed"
-    HOLD = "hold", "On hold"
+    PASS = "pass", pgettext_lazy("result QC disposition", "Passed")
+    HOLD = "hold", pgettext_lazy("result QC disposition", "On hold")
 
 
 class Decision(models.TextChoices):
-    RELEASE = "release", "Release"
-    RETURN = "return", "Return for correction"
+    RELEASE = "release", pgettext_lazy("result review decision", "Release")
+    RETURN = "return", pgettext_lazy("result review decision", "Return for correction")
+
+
+class Disposition(models.TextChoices):
+    CLOSE = "close", pgettext_lazy("test request", "Close without result")
+    REOPEN = "reopen", pgettext_lazy("test request", "Reopen request")
+
+
+class TestRequest(models.Model):
+    """One published test on an expected specimen, including a line declared absent."""
+
+    specimen = models.ForeignKey(
+        "specimens.Specimen", on_delete=models.PROTECT, related_name="test_requests"
+    )
+    requirement = models.ForeignKey(
+        "studies.Requirement", on_delete=models.PROTECT, related_name="test_requests"
+    )
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(fields=("specimen", "requirement"), name="result_test_request")
+        ]
+
+    def results(self) -> models.QuerySet[Result]:
+        """Use after an access check. The original code is unique in this specimen's plan."""
+        return Result.objects.filter(
+            specimen_id=self.specimen_id, test_code=self.requirement.test_code
+        )
 
 
 class Result(models.Model):
@@ -26,8 +59,24 @@ class Result(models.Model):
     )
     revision = models.PositiveIntegerField()
     test_code = models.CharField(max_length=100)
-    number = models.DecimalField(max_digits=MAX_DIGITS, decimal_places=MAX_DECIMALS)
-    decimal_places = models.PositiveSmallIntegerField()
+    number = models.DecimalField(
+        max_digits=MAX_DIGITS, decimal_places=MAX_DECIMALS, null=True, blank=True
+    )
+    decimal_places = models.PositiveSmallIntegerField(null=True, blank=True)
+    qualitative = models.CharField(
+        max_length=MAX_QUALITATIVE,
+        blank=True,
+        default="",
+        db_default="",
+        validators=[validate_export_text],
+    )
+    code = models.CharField(
+        max_length=40,
+        blank=True,
+        default="",
+        db_default="",
+        validators=[validate_code, validate_export_text],
+    )
     unit = models.CharField(max_length=100, blank=True)
     qc = models.CharField(max_length=4, choices=Quality.choices)
     reason = models.CharField(max_length=500, blank=True)
@@ -37,10 +86,21 @@ class Result(models.Model):
     class Meta:
         default_permissions = ()
         constraints = [
-            models.UniqueConstraint(fields=("specimen", "revision"), name="result_revision"),
+            models.UniqueConstraint(
+                fields=("specimen", "test_code", "revision"), name="result_test_revision"
+            ),
             models.CheckConstraint(condition=Q(revision__gte=1), name="result_positive_revision"),
             models.CheckConstraint(
                 condition=Q(decimal_places__lte=MAX_DECIMALS), name="result_places_in_range"
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(number__isnull=False, decimal_places__isnull=False, qualitative="", code="")
+                    & ~Q(unit="")
+                    | Q(number__isnull=True, decimal_places__isnull=True, unit="")
+                    & (Q(code="") & ~Q(qualitative="") | Q(qualitative="") & ~Q(code=""))
+                ),
+                name="result_one_observation",
             ),
             models.CheckConstraint(condition=Q(qc__in=Quality.values), name="result_valid_quality"),
             models.CheckConstraint(
@@ -51,12 +111,21 @@ class Result(models.Model):
 
     @property
     def value(self):
+        if self.number is None:
+            return self.qualitative or self.code
         return f"{self.number:.{self.decimal_places}f}"
 
     @property
+    def display_value(self):
+        return f"{self.value} {self.unit}" if self.unit else self.value
+
+    @property
     def history_title(self):
-        qc = self.get_qc_display().lower()
-        return f"Revision {self.revision} · {self.value} {self.unit} · QC {qc}"
+        return pgettext("result history", "Revision %(revision)s · %(value)s · QC %(qc)s") % {
+            "revision": self.revision,
+            "value": self.display_value,
+            "qc": self.get_qc_display().lower(),
+        }
 
     @property
     def released_at(self):
@@ -83,4 +152,128 @@ class ResultReview(models.Model):
                 | (Q(decision=Decision.RETURN) & ~Q(reason="")),
                 name="result_review_decision",
             )
+        ]
+
+
+class RequestDisposition(models.Model):
+    """A reasoned closure or reopening, tied to the latest revision if one exists."""
+
+    request = models.ForeignKey(TestRequest, on_delete=models.PROTECT, related_name="dispositions")
+    sequence = models.PositiveBigIntegerField()
+    action = models.CharField(max_length=6, choices=Disposition.choices)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+    result = models.ForeignKey(
+        Result, null=True, blank=True, on_delete=models.PROTECT, related_name="dispositions"
+    )
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("sequence",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=("request", "sequence"), name="result_disposition_sequence"
+            ),
+            models.CheckConstraint(
+                condition=Q(sequence__gt=0, action__in=Disposition.values, reason__regex=r"\S"),
+                name="result_disposition_evidence",
+            ),
+        ]
+
+
+class InstrumentStatus(models.TextChoices):
+    ACCEPTED = "accepted", pgettext_lazy("instrument receipt", "Accepted")
+    REJECTED = "rejected", pgettext_lazy("instrument receipt", "Rejected")
+    WITHHELD = "withheld", pgettext_lazy("instrument receipt", "Withheld")
+
+    @property
+    def tone(self):
+        return {self.ACCEPTED: "success", self.REJECTED: "danger", self.WITHHELD: "neutral"}[self]
+
+
+class InstrumentReason(models.TextChoices):
+    DUPLICATE = "duplicate", pgettext_lazy("instrument receipt", "Repeated barcode")
+    UNAVAILABLE = "unavailable", pgettext_lazy("instrument receipt", "No specimen awaiting entry")
+    PROTOCOL = "protocol", pgettext_lazy("instrument receipt", "Check the test code and unit")
+    VALUE = "value", pgettext_lazy("instrument receipt", "Check the result value")
+    QC = "qc", pgettext_lazy("instrument receipt", "Use pass or hold")
+    REASON = "reason", pgettext_lazy("instrument receipt", "Check the reason for this result")
+
+
+ATTEMPT_CHOICES = [
+    (status.value, status.label)
+    for status in (InstrumentStatus.ACCEPTED, InstrumentStatus.REJECTED)
+]
+
+
+class InstrumentAttempt(models.Model):
+    """One complete, immutable receipt. The laboratory keeps the original source file."""
+
+    study = models.ForeignKey("studies.Study", on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    profile = models.CharField(max_length=16)
+    source = models.CharField(max_length=16)
+    run = models.PositiveIntegerField()
+    attempt = models.PositiveSmallIntegerField()
+    checksum = models.CharField(max_length=64)
+    status = models.CharField(max_length=8, choices=ATTEMPT_CHOICES)
+    line_count = models.PositiveSmallIntegerField()
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(
+                fields=("study", "source", "run", "attempt"), name="instrument_attempt_key"
+            ),
+            models.UniqueConstraint(
+                fields=("study", "source", "run"),
+                condition=Q(status=InstrumentStatus.ACCEPTED),
+                name="instrument_run_accepted_once",
+            ),
+            models.CheckConstraint(
+                condition=Q(
+                    profile="INS1",
+                    source="SIM01",
+                    run__range=(1, 999999999),
+                    attempt__range=(1, 9999),
+                    checksum__regex=r"^[0-9a-f]{64}$",
+                    line_count__range=(1, 100),
+                    status__in=(InstrumentStatus.ACCEPTED, InstrumentStatus.REJECTED),
+                ),
+                name="instrument_attempt_valid",
+            ),
+        ]
+
+
+class InstrumentLine(models.Model):
+    """No submitted identifiers, values or explanations survive a rejected attempt."""
+
+    attempt = models.ForeignKey(InstrumentAttempt, on_delete=models.PROTECT, related_name="lines")
+    line = models.PositiveSmallIntegerField()
+    status = models.CharField(max_length=8, choices=InstrumentStatus.choices)
+    reason_code = models.CharField(max_length=16, blank=True, choices=InstrumentReason.choices)
+    result = models.OneToOneField(
+        Result, null=True, blank=True, on_delete=models.PROTECT, related_name="instrument_line"
+    )
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("line",)
+        constraints = [
+            models.UniqueConstraint(fields=("attempt", "line"), name="instrument_attempt_line"),
+            models.CheckConstraint(
+                condition=Q(line__range=(2, 101))
+                & (
+                    Q(status=InstrumentStatus.ACCEPTED, result__isnull=False, reason_code="")
+                    | Q(status=InstrumentStatus.WITHHELD, result__isnull=True, reason_code="")
+                    | Q(
+                        status=InstrumentStatus.REJECTED,
+                        result__isnull=True,
+                        reason_code__in=InstrumentReason.values,
+                    )
+                ),
+                name="instrument_line_disposition",
+            ),
         ]

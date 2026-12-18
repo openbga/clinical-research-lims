@@ -36,7 +36,7 @@
     {
       "title": "Who can save a version",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. If the study has any protected test, viewing or saving its specification also requires a current named grant. This applies to the entire mapping.",
         "New specification creates version 1. Revise specification begins with the latest saved version. Both require a published protocol with tests and no pending handoff."
       ]
     },
@@ -45,14 +45,16 @@
       "items": [
         {
           "label": "Sponsor code for each test",
-          "description": "Enter the sponsor’s code for every test in published protocol versions, including earlier versions. The initial suggestion is the local code. Start with a letter or digit and use up to 40 letters, digits, periods, hyphens, slashes or underscores. Codes must be unique even when capitalization differs. A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment."
+          "description": "Enter the sponsor’s code for every test in published protocol versions, including earlier versions. The initial suggestion is the local code. Start with a letter or digit and use up to 40 letters, digits, periods, hyphens, slashes or underscores. Codes must be unique even when capitalization differs. A local test code has one sponsor code per study across all protocol versions. If an amendment needs a distinct sponsor code, define a different local test code in that amendment. Map each published test separately, even when several tests use the same container."
         }
       ]
     },
     {
       "title": "CSV column headings",
       "paragraphs": [
-        "Every field needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown."
+        "Every field needs a heading. Start with an English letter and use up to 40 English letters, digits or underscores. Headings must be unique even when capitalization differs. The UTF-8 CSV uses commas and quoted values in the order shown.",
+        "Numeric measurements, qualitative text observations and laboratory result codes use the same columns. Existing specifications keep their saved headings. Import identifiers and results as text without trimming spaces or dropping leading or trailing zeros.",
+        "A request closed without a result produces no transfer row. Agree with the sponsor how to handle repeated barcodes, prior release references for corrections and separate reporting of missing results."
       ],
       "items": [
         {
@@ -85,7 +87,7 @@
         },
         {
           "label": "Specimen barcode",
-          "description": "The identifier on the source specimen."
+          "description": "The identifier on the source specimen. The CSV may repeat it on rows with distinct mapped test codes. Use the study and site context in the agreed mapping and identify the delivered release by its Release ID."
         },
         {
           "label": "Specimen type",
@@ -97,11 +99,11 @@
         },
         {
           "label": "Original result",
-          "description": "The exact released value, including trailing decimal zeros."
+          "description": "The exact released value, including trailing decimal zeros in a measurement, spacing in a qualitative observation or leading zeros in a laboratory result code. The sponsor test code mapping applies only to the test."
         },
         {
           "label": "Original unit",
-          "description": "The unit recorded with the result. No conversion is applied."
+          "description": "The original unit for a numeric measurement, without conversion. This field is blank for both qualitative observations and laboratory result codes."
         },
         {
           "label": "Release ID",
@@ -109,7 +111,7 @@
         },
         {
           "label": "Result revision",
-          "description": "The revision of this specimen’s result."
+          "description": "The revision of this test request’s released result."
         },
         {
           "label": "Released at (UTC)",
@@ -117,11 +119,11 @@
         },
         {
           "label": "Delivery type",
-          "description": "NEW marks the first delivery. REISSUE repeats a rejected release. CORRECTION replaces a previously delivered release."
+          "description": "NEW marks the first handoff for this test request. REISSUE resends the same release after the sponsor’s rejection of the whole delivered file is recorded. A rejected row in an acknowledgement CSV alone is insufficient for reissue. CORRECTION sends a newer release for this request after an earlier handoff."
         },
         {
           "label": "Previous transfer",
-          "description": "The latest file sent for this specimen, blank for a first delivery."
+          "description": "The latest file with a recorded handoff for this same test request, even if the sponsor test code has changed. Blank for a first delivery."
         },
         {
           "label": "Previous release ID",
@@ -142,12 +144,15 @@
         },
         {
           "label": "Save specification",
-          "description": "Saves a new version for future files. Change a heading or test code, or confirm new fields. If another version or new tests appeared while the form was open, reload it and compare the current values."
+          "description": "Saves a new version for future files. Change a heading or test code, or confirm new fields. If another version or new tests appeared while the form was open, reload it and compare the current values. You cannot add or revise a specification while the study is locked."
         },
         {
           "label": "Cancel",
           "description": "Return to the study without saving."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -168,6 +173,11 @@
     "studies/validators.py",
     "studies/models.py",
     "specimens/models.py",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py",
+    "transfers/tests/test_request_deliveries.py"
   ]
 }

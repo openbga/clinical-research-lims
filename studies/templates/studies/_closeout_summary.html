@@ -1,0 +1,6 @@
+{% load i18n %}
+{% if event.approval_reference %}<div>{% blocktranslate with reference=event.approval_reference %}Approval reference · {{ reference }}{% endblocktranslate %}</div>{% endif %}
+<div>{% blocktranslate count count=event.checklist.released %}{{ count }} current release{% plural %}{{ count }} current releases{% endblocktranslate %}{% if event.checklist.unused_draft %} · {% translate "Unused draft" %}{% endif %}</div>
+{% if "closed" in event.checklist %}
+  <div>{% blocktranslate count count=event.checklist.closed %}{{ count }} request closed without a result{% plural %}{{ count }} requests closed without a result{% endblocktranslate %}</div>
+{% endif %}

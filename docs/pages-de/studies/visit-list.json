@@ -1,0 +1,111 @@
+{
+  "title": "Visiten",
+  "purpose": "Finden Sie geplante Visiten in Ihren zugewiesenen Studien und prüfen Sie Ausnahmen oder ausstehenden Versand.",
+  "summary": "Vergleichen Sie die eingegangenen und angenommenen Behälter mit dem Plan. Finden Sie offene Abweichungen und unvollständige Probeneingänge in Ihren zugewiesenen Studien.",
+  "tasks": [
+    {
+      "title": "Dringende Fälle finden",
+      "steps": [
+        "Wählen Sie unter [[Klärungsbedarf]] die Option [[Offene Abweichungen]] oder [[Unvollständiger Probeneingang]] und dann [[Anwenden]].",
+        "Vergleichen Sie unter [[Eingegangen]] die Zahl der eingegangenen mit den geplanten Behältern. Darunter steht, wie viele angenommen wurden.",
+        "Wählen Sie die Zahl offener Abweichungen, um direkt zum Probenabgleich zu gelangen."
+      ]
+    },
+    {
+      "title": "Visiten mit ausstehendem Versand finden",
+      "steps": [
+        "Wählen Sie unter [[Weitere Filter]] bei [[Versand]] die Option [[Versand ausstehend]] und dann [[Anwenden]].",
+        "Wählen Sie einen Visitennamen, um die Probenanforderungen zu prüfen."
+      ]
+    },
+    {
+      "title": "Ausnahmen prüfen",
+      "steps": [
+        "Wählen Sie [[Versäumt]] oder [[Abgesagt]] unter [[Status]].",
+        "Grenzen Sie unter [[Weitere Filter]] die geplanten Daten ein und wählen Sie [[Anwenden]].",
+        "Öffnen Sie die Visite und lesen Sie den Grund im Verlauf nach."
+      ]
+    },
+    {
+      "title": "Visiten einer teilnehmenden Person finden",
+      "steps": [
+        "Wählen Sie eine [[Studie]] und geben Sie den Teilnehmendencode unter [[Suchen]] ein.",
+        "Wählen Sie [[Anwenden]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Visitenstatus und Versand werden getrennt erfasst. Eine geplante Visite kann bereits eine Versandliste haben.",
+    "Versäumte und abgesagte Visiten bleiben mit der ursprünglich erwarteten Behälterzahl in der Liste.",
+    "Der Datumsfilter bezieht sich auf das geplante Zieldatum. Das tatsächliche Entnahme- oder Eingangsdatum beeinflusst ihn nicht.",
+    "Ein unerwarteter Eingang kann die Zahl offener Abweichungen erhöhen. Zusätzliche Behälter und Aliquote zählen bei den geplanten Behältern nicht mit.",
+    "Wählen Sie für den Studienabschluss unter [[Klärungsbedarf]] die Option [[Abgleich erforderlich]]. Eine geklärte Auslassung kann weiter unter [[Unvollständiger Probeneingang]] erscheinen."
+  ],
+  "sections": [
+    {
+      "title": "Filter",
+      "items": [
+        {
+          "label": "Suchen",
+          "description": "Findet auch Teile des Teilnehmendencodes, Studiencodes, Prüfzentrum- oder Visitennamens und Zeitpunkts. Groß- und Kleinschreibung wird ignoriert."
+        },
+        {
+          "label": "Studie",
+          "description": "Wählen Sie eine Ihrer zugewiesenen Studien. Suchen Sie in der Auswahl nach Code, Titel oder Sponsor. Die Administration kann jede Studie auswählen."
+        },
+        {
+          "label": "Status",
+          "description": "Alle Status, Geplant, Versäumt oder Abgesagt. Kombinieren Sie den Status mit den übrigen Filtern, um die Liste einzugrenzen."
+        },
+        {
+          "label": "Versand",
+          "description": "Unter Weitere Filter. Versand ausstehend zeigt geplante Visiten ohne Versandliste. Versand erfasst zeigt Visiten mit Versandliste. Alle Visiten umfasst auch vor dem Versand versäumte oder abgesagte Visiten."
+        },
+        {
+          "label": "Von und Bis einschließlich",
+          "description": "Unter Weitere Filter. Optionaler Zeitraum für das geplante Datum einschließlich beider Grenzen. Bis einschließlich darf nicht vor Von liegen. Ein ungültiger Filter liefert erst nach Korrektur wieder Einträge."
+        },
+        {
+          "label": "Klärungsbedarf",
+          "description": "Offene Abweichungen zeigt Visiten mit erfasstem Versand und mindestens einer ungeklärten Rückfrage, auch wenn eine Antwort noch geprüft wird. Unvollständiger Probeneingang zeigt Visiten mit erfasstem Versand, bei denen weniger geplante Behälter als erwartet eingegangen sind. Das gilt auch, wenn ein fehlender oder ausgelassener Behälter bereits erklärt wurde. Beide Filter schließen versäumte oder abgesagte Visiten sowie Visiten mit ausstehendem Versand aus. Abgleich erforderlich zeigt geplante Visiten ohne erfassten Versand, mit einer fehlenden erwarteten Zeile in der Versandliste, mit einem noch nicht eingegangenen Behälter oder mit einer Sperre, auch bei zusätzlichen Eingängen. Bestätigte Auslassungen oder fehlende Behälter zählen hier nicht mehr. Prüfen Sie offene Abweichungen separat."
+        }
+      ]
+    },
+    {
+      "title": "Spalten",
+      "items": [
+        {
+          "label": "Visite",
+          "description": "Wählen Sie Name und Zeitpunkt der Visite, um den Datensatz zu öffnen. Über Visiten in der Navigationsleiste der Seite kehren Sie mit denselben Filtern zurück."
+        },
+        {
+          "label": "Geplant am und Status",
+          "description": "Ursprüngliches Zieldatum und aktueller Visitenstatus. Standardmäßig stehen die spätesten geplanten Daten zuerst."
+        },
+        {
+          "label": "Studie und Teilnehmende Person",
+          "description": "Wählen Sie den jeweiligen Code, um den zugehörigen Datensatz zu öffnen."
+        },
+        {
+          "label": "Prüfzentrum",
+          "description": "Prüfzentrum und zugehörige Kundenorganisation."
+        },
+        {
+          "label": "Eingegangen",
+          "description": "Physisch eingegangene von erwarteten Behältern. Mehrere Tests auf einem Behälter zählen einmal. Zurückgestellte oder abgelehnte Behälter zählen als eingegangen. Die zweite Zeile zählt nur angenommene Behälter. Versäumte oder abgesagte Visiten zeigen den ursprünglichen Plan. Sortiert wird nach Anzahl der Eingänge."
+        },
+        {
+          "label": "Offene Abweichungen",
+          "description": "Ungeklärte Abweichungen zur Visite, auch Rückfragen zu unerwarteten Eingängen. Pro Behälter können mehrere Abweichungen offen sein. Wählen Sie die Anzahl, um den Probenabgleich zu öffnen. Keine bedeutet, dass alle Rückfragen geklärt sind."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Tabellensteuerung",
+      "paragraphs": [
+        "Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement sehen die ihnen zugewiesenen Studien. Die Administration sieht alle Studien. Abrechnung und Portalkonten haben hier keinen Zugriff.",
+        "Wählen Sie eine Spaltenüberschrift, um die Sortierung zu ändern. Die erste Spalte bleibt sichtbar. Die übrigen Spalten ändern Sie über die Tabellensteuerung. Pro Seite sind 25, 50 oder 100 Einträge möglich. Gespeicherte Einstellungen können die Standardwerte für Sortierung und Seitengröße ersetzen."
+      ]
+    }
+  ]
+}

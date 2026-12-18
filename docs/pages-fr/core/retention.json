@@ -1,0 +1,81 @@
+{
+  "title": "Conservation des dossiers",
+  "purpose": "Consultez la déclaration du laboratoire sur la durée de conservation des dossiers électroniques et les motifs de ses modifications.",
+  "summary": "Consultez la déclaration de votre laboratoire sur la durée de conservation des dossiers électroniques et l’historique de ses modifications. Tous les rôles du personnel peuvent la lire.",
+  "tasks": [
+    {
+      "title": "Lire la déclaration",
+      "steps": [
+        "Lisez le panneau [[Déclaration de conservation]]. Non enregistré indique qu’aucune déclaration n’a été saisie."
+      ]
+    },
+    {
+      "title": "Savoir quand et pourquoi la déclaration a changé",
+      "steps": [
+        "Consultez le panneau Historique. Chaque entrée indique qui a consigné la modification, à quel moment et pour quel motif."
+      ]
+    },
+    {
+      "title": "Modifier la déclaration",
+      "steps": [
+        "Sélectionnez [[Modifier dans l’administration]]. Seul un superutilisateur ayant le rôle Administration voit ce bouton.",
+        "Modifiez la déclaration et indiquez un motif. Celui-ci est conservé dans l’historique."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "L’application ne supprime ni ne purge automatiquement les dossiers. La déclaration ne déclenche aucune tâche planifiée.",
+    "Le laboratoire rédige sa propre politique. L’application n’en vérifie pas le contenu.",
+    "Modifier ou effacer la déclaration exige un motif. Si une autre personne a enregistré une modification entre-temps, l’application refuse votre enregistrement pour préserver la version en cours.",
+    "En l’absence du bouton Modifier dans l’administration, vous avez accès à la déclaration en lecture seule."
+  ],
+  "sections": [
+    {
+      "title": "Déclaration de conservation",
+      "items": [
+        {
+          "label": "Déclaration de conservation",
+          "description": "Texte rédigé par le laboratoire, avec les sauts de ligne d’origine. Le nom du laboratoire figure dans l’en-tête du panneau. Non enregistré indique qu’aucune déclaration n’a été saisie. Aucun laboratoire configuré indique que le laboratoire reste à configurer dans ce déploiement."
+        },
+        {
+          "label": "Modifier dans l’administration",
+          "description": "Ce bouton apparaît uniquement pour un compte superutilisateur qui a le statut de membre du personnel et détient également le rôle Administration. Il ouvre le formulaire du laboratoire dans la console d’administration, où vous pouvez modifier la déclaration."
+        },
+        {
+          "label": "Note de bas de panneau",
+          "description": "Rappelle que la déclaration est celle du laboratoire et que l’application ne supprime ni ne purge automatiquement les dossiers."
+        }
+      ]
+    },
+    {
+      "title": "Historique",
+      "items": [
+        {
+          "label": "Déclaration modifiée",
+          "description": "Une entrée par modification consignée. Elle contient le libellé Déclaration modifiée, la date et l’heure, le nom de la personne sous Consigné par, et le motif. Le panneau présente les 20 dernières modifications, de la plus ancienne à la plus récente."
+        },
+        {
+          "label": "Aucune modification enregistrée",
+          "description": "Ce message s’affiche quand la déclaration n’a jamais été modifiée."
+        }
+      ]
+    },
+    {
+      "title": "Règles de modification",
+      "items": [
+        {
+          "label": "Déclaration",
+          "description": "8 000 caractères au maximum. Les espaces en début et en fin de texte sont supprimés. Un texte vide correspond à une déclaration non renseignée. Le même texte ne peut pas être enregistré à nouveau. Le message vous invite à le modifier avant l’enregistrement."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 2 000 caractères au maximum. Il est conservé avec la modification."
+        },
+        {
+          "label": "Version en cours",
+          "description": "Si la déclaration a été modifiée depuis l’ouverture de la page, l’enregistrement est refusé et le message vous invite à recharger la page puis à relire la politique en cours."
+        }
+      ]
+    }
+  ]
+}

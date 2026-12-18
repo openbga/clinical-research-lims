@@ -1,0 +1,63 @@
+{
+  "title": "Cambiar estado o restablecer visita",
+  "purpose": "Registre una visita no realizada o cancelada, o corrija esa decisión antes de que haya actividad de muestras.",
+  "summary": "Marcar la visita como no realizada o cancelada impide el envío. El centro puede ver el estado. El laboratorio conserva el motivo y registra quién hizo el cambio y cuándo.",
+  "tasks": [
+    {
+      "title": "Detener el envío",
+      "steps": [
+        "Compruebe el estudio, el código del participante, la visita y la fecha prevista.",
+        "Seleccione [[No realizada]] o [[Cancelada]] en [[Estado de la visita]].",
+        "Introduzca un [[Motivo]] y seleccione [[Cambiar estado de la visita]]."
+      ]
+    },
+    {
+      "title": "Restablecer el calendario original",
+      "steps": [
+        "Confirme que el centro original esté activo y que no haya actividad de muestras registrada.",
+        "Introduzca un [[Motivo]] para la corrección y seleccione [[Restablecer visita]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo puede marcar una visita como no realizada cuando se abra su intervalo planificado.",
+    "Si ya hay un manifiesto o actividad de muestras, revise la visita en el área de conciliación.",
+    "Para cambiar entre No realizada y Cancelada, restablezca primero la visita programada original."
+  ],
+  "sections": [
+    {
+      "title": "Estados y sus efectos",
+      "items": [
+        {
+          "label": "No realizada",
+          "description": "Selecciónelo cuando el centro informe de que la visita no se realizó. Debe haber comenzado el primer día del intervalo planificado en la zona horaria del laboratorio. El estado se registra de forma manual."
+        },
+        {
+          "label": "Cancelada",
+          "description": "Puede seleccionarse antes de que se abra el intervalo planificado. Tanto No realizada como Cancelada cierran el envío y conservan el registro de la visita."
+        },
+        {
+          "label": "Restablecer visita",
+          "description": "Conserva el plan original y la fecha programada, y vuelve a permitir el envío. El vínculo con el centro, el centro del directorio y su organización deben estar activos."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Si cambia el estado",
+          "description": "Si el registro cambia mientras el formulario está abierto, vuelva a cargar la página y compare los datos más recientes antes de enviarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio, los supervisores del laboratorio y el personal de recepción de muestras y atención al cliente que tengan el estudio asignado. Los administradores pueden trabajar en todos los estudios.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "El bloqueo del estudio impide todos los cambios de estado, incluido el restablecimiento.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "title": "Visitas",
+  "purpose": "Busque visitas planificadas en sus estudios asignados y revise las excepciones o los envíos pendientes.",
+  "summary": "Compare los recipientes recibidos y aceptados con los previstos en cada visita. Busque discrepancias abiertas o recepciones incompletas en sus estudios asignados.",
+  "tasks": [
+    {
+      "title": "Priorizar el seguimiento",
+      "steps": [
+        "Seleccione [[Discrepancias abiertas]] o [[Recepción incompleta]] en [[Seguimiento]] y seleccione [[Aplicar]].",
+        "Compare la cifra de [[Recibidos]] con la prevista. La segunda línea muestra cuántos recipientes se aceptaron.",
+        "Seleccione el recuento de discrepancias abiertas para ir directamente a la conciliación."
+      ]
+    },
+    {
+      "title": "Buscar visitas pendientes de envío",
+      "steps": [
+        "Abra [[Más filtros]], elija [[Pendiente de envío]] en [[Envío]] y seleccione [[Aplicar]].",
+        "Seleccione el nombre de la visita para revisar sus requisitos."
+      ]
+    },
+    {
+      "title": "Revisar excepciones",
+      "steps": [
+        "Seleccione [[No realizada]] o [[Cancelada]] en [[Estado]].",
+        "Abra [[Más filtros]] para acotar las fechas programadas y seleccione [[Aplicar]].",
+        "Abra la visita para consultar el motivo en su historial."
+      ]
+    },
+    {
+      "title": "Buscar las visitas de un participante",
+      "steps": [
+        "Seleccione un [[Estudio]] e introduzca el código del participante en [[Buscar]].",
+        "Seleccione [[Aplicar]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El estado de la visita y el estado del envío se registran por separado. Una visita programada puede tener ya un manifiesto.",
+    "Las visitas no realizadas o canceladas siguen en la lista con su recuento original de recipientes previstos.",
+    "El filtro de fechas se aplica a la fecha prevista de la visita, con independencia de las fechas de recogida o recepción.",
+    "Una llegada imprevista puede aumentar el recuento de discrepancias abiertas. Los recipientes adicionales y las alícuotas nunca cuentan como recibidos respecto a lo previsto.",
+    "Para el cierre, seleccione [[Requiere conciliación]] en [[Seguimiento]]. Una omisión resuelta puede seguir apareciendo en [[Recepción incompleta]]."
+  ],
+  "sections": [
+    {
+      "title": "Filtros",
+      "items": [
+        {
+          "label": "Buscar",
+          "description": "Encuentra coincidencias parciales en los códigos del participante o del estudio, el nombre del centro o de la visita y el punto temporal, sin distinguir mayúsculas y minúsculas."
+        },
+        {
+          "label": "Estudio",
+          "description": "Elija entre los estudios asignados. Busque en el selector por código, título o patrocinador. Los administradores pueden elegir cualquier estudio."
+        },
+        {
+          "label": "Estado",
+          "description": "Todos los estados, Programada, No realizada o Cancelada. Combínelo con otros filtros para acotar la lista."
+        },
+        {
+          "label": "Envío",
+          "description": "En Más filtros. Pendiente de envío muestra visitas programadas sin manifiesto. Envío registrado muestra visitas con manifiesto. Todas las visitas incluye las canceladas o no realizadas antes del envío."
+        },
+        {
+          "label": "Desde y Hasta",
+          "description": "En Más filtros. Intervalo opcional de fechas programadas, con ambos extremos incluidos. Hasta debe ser igual o posterior a Desde. Si el filtro no es válido, no aparecen resultados hasta que lo corrija."
+        },
+        {
+          "label": "Seguimiento",
+          "description": "Discrepancias abiertas muestra las visitas con envío registrado y al menos una consulta sin resolver, incluidas las que ya tienen respuesta pendiente de revisión. Recepción incompleta muestra las visitas con envío registrado y menos recipientes previstos recibidos de los esperados, aunque se haya justificado la ausencia u omisión. Ambos filtros excluyen las visitas no realizadas, canceladas o pendientes de envío. Requiere conciliación muestra visitas programadas sin envío, con una línea prevista ausente del manifiesto, con un recipiente pendiente de recepción o con cualquier retención, incluso de una llegada adicional. Una omisión o un recipiente ausente confirmados dejan de contar. Compruebe las discrepancias abiertas por separado."
+        }
+      ]
+    },
+    {
+      "title": "Columnas",
+      "items": [
+        {
+          "label": "Visita",
+          "description": "Seleccione el nombre y el punto temporal para consultar el registro de la visita. El enlace Visitas de la ruta de navegación vuelve a la lista con los mismos filtros."
+        },
+        {
+          "label": "Fecha programada y Estado",
+          "description": "Fecha prevista original y estado actual de la visita. Por defecto se ordenan de la fecha programada más reciente a la más antigua."
+        },
+        {
+          "label": "Estudio y Participante",
+          "description": "Seleccione el código correspondiente para abrir su registro."
+        },
+        {
+          "label": "Centro",
+          "description": "Centro de investigación y su organización cliente."
+        },
+        {
+          "label": "Recibidos",
+          "description": "Recipientes físicos recibidos de los previstos. Si varias pruebas comparten un recipiente, este cuenta una vez. Los recipientes retenidos o rechazados cuentan como recibidos. La segunda línea cuenta solo los aceptados. Las visitas no realizadas o canceladas muestran el plan original. Se ordena por cantidad recibida."
+        },
+        {
+          "label": "Discrepancias abiertas",
+          "description": "Discrepancias sin resolver de la visita, incluidas las consultas sobre llegadas imprevistas. Un recipiente puede tener más de una discrepancia abierta. Seleccione el recuento para abrir la conciliación. Ninguna indica que no quedan consultas sin resolver."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y controles de la tabla",
+      "paragraphs": [
+        "Los responsables del estudio, supervisores del laboratorio, personal de recepción de muestras y atención al cliente, analistas, revisores y responsables de datos ven los estudios que tienen asignados. Los administradores ven todos los estudios. Las cuentas de facturación y las del portal carecen de acceso a esta página.",
+        "Seleccione el encabezado de una columna para cambiar el orden. La primera columna siempre está visible. Use los controles de la tabla para cambiar las demás columnas. Se muestran 25, 50 o 100 filas por página. Puede guardarse un orden o tamaño de página que sustituya al valor predeterminado."
+      ]
+    }
+  ]
+}

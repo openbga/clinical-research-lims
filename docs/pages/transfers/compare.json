@@ -1,0 +1,101 @@
+{
+  "id": "transfers-compare",
+  "routes": [
+    "transfer-compare"
+  ],
+  "title": "Compare acknowledgement",
+  "purpose": "Compare a sponsor’s CSV with one delivered transfer.",
+  "summary": "Check which frozen releases the sponsor accepted, rejected or left out. This comparison keeps the decision for the whole file separate.",
+  "tasks": [
+    {
+      "title": "Check a reply against the delivered file",
+      "steps": [
+        "Verify the study, sponsor and transfer number against the original delivery.",
+        "Choose one file in [[Acknowledgement CSV]].",
+        "Select [[Compare acknowledgement]] and check the findings."
+      ]
+    },
+    {
+      "title": "Handle a file that fails a check",
+      "steps": [
+        "Check the indicated line in the original file. Count the header as line 1.",
+        "Confirm the transfer number even if another transfer has the same releases.",
+        "Obtain a corrected file if needed, then select it again."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Keep the original reply under your transfer agreement. The uploaded file, its name and unfamiliar IDs are discarded.",
+    "A reissue can repeat the same release IDs. Every row must carry the transfer number for this delivery.",
+    "Uploading identical bytes opens the existing comparison. A changed file creates a separate comparison and leaves earlier reviews open.",
+    "A reply can cover every release and still contain rejections."
+  ],
+  "sections": [
+    {
+      "title": "File and access",
+      "items": [
+        {
+          "label": "Transfer, study and sponsor",
+          "description": "Check the delivered file name, study code and destination. This action requires a recorded handoff, including a verified prior delivery. It remains available after a final response or a later correction. Prepared and voided transfers are ineligible."
+        },
+        {
+          "label": "Acknowledgement CSV",
+          "description": "Choose exactly one .csv file of at most 128 KiB. Use UTF-8 with or without a byte order mark. Include the header transfer,release,status in that order, then 1 to 500 rows. Each line must have three fields. Leave out blank lines, spaces around values, identifying details and results."
+        }
+      ],
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. In a study with protected tests, comparing an acknowledgement requires a current named grant, including when you retry the same CSV.",
+        "Use this form for the three-column acknowledgement. For an EDC receipt, open Compare EDC receipt on the transfer."
+      ]
+    },
+    {
+      "title": "CSV columns",
+      "items": [
+        {
+          "label": "transfer",
+          "description": "Repeat the exact transfer number on every row, for example TR-000123. Omit the .csv extension. A different number on any line stops the entire comparison."
+        },
+        {
+          "label": "release",
+          "description": "Use the frozen Release ID from the delivered file. Enter 1 to 19 digits, starting with 1 to 9. The ID stays the same if your specification uses a different heading."
+        },
+        {
+          "label": "status",
+          "description": "Use accepted or rejected in lowercase. An example row is TR-000123,45,accepted. Supply one reply per release."
+        }
+      ],
+      "paragraphs": [
+        "Agree this format and the handling of discrepancies with the sponsor. The saved outbound specification applies only to the delivered CSV."
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Compare acknowledgement",
+          "description": "Check the reply against the saved rows of this delivery. A malformed file saves nothing. A valid file records the checksum, account, time, counts and findings. Missing, unknown, duplicate and rejected releases go to Acknowledgements to review. A study lock prevents further comparisons. Earlier comparisons remain available on the transfer."
+        },
+        {
+          "label": "Cancel",
+          "description": "Return to the transfer without saving a comparison."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/forms.py",
+    "transfers/permissions.py",
+    "transfers/services.py",
+    "transfers/acknowledgements.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/tests/test_acknowledgements.py",
+    "transfers/templates/transfers/form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/grouped_fields.html",
+    "studies/locking.py",
+    "studies/masking.py"
+  ]
+}

@@ -25,7 +25,8 @@
   "good_to_know": [
     "The picker excludes your own account, administrators, inactive accounts, portal users and staff without an eligible study role.",
     "An administrator already has access to every study.",
-    "If the colleague is already listed as suspended, restore the existing assignment."
+    "If the colleague is already listed as suspended, restore the existing assignment.",
+    "A team assignment gives study scope. Access to protected results still requires a named grant and the usual result or export role."
   ],
   "sections": [
     {
@@ -50,7 +51,8 @@
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
         "If asked, confirm your identity with your password and any requested authenticator or recovery code. A recent confirmation in this browser may still be valid.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "You can add a team assignment only while the study is open."
       ]
     }
   ],
@@ -64,6 +66,8 @@
     "accounts/confirmation.py",
     "studies/services.py",
     "studies/lookups.py",
-    "studies/tests/test_permissions.py"
+    "studies/tests/test_permissions.py",
+    "studies/locking.py",
+    "studies/masking.py"
   ]
 }

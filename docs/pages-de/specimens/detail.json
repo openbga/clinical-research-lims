@@ -1,0 +1,128 @@
+{
+  "title": "Probe",
+  "purpose": "Prüfen Sie einen Behälter, die zugehörige Visite sowie Abweichungen und Bewegungen.",
+  "summary": "Nutzen Sie den Barcode oder die Zeilennummer, um einen Eingang zu prüfen, eine Abweichung intern zu bearbeiten oder ein Aliquot zu seiner Ursprungsprobe zurückzuverfolgen. Die Aktionen hängen von Ihrer Rolle und vom Status ab.",
+  "tasks": [
+    {
+      "title": "Einen Eingang erfassen",
+      "steps": [
+        "Gleichen Sie den Barcode mit dem Eintrag [[Versandmanifest der Visite]] ab.",
+        "Wählen Sie bei passendem Eingang [[Eingang erfassen]] oder bei ausgebliebenem Eingang [[Als fehlend markieren]]."
+      ]
+    },
+    {
+      "title": "Eine Abweichung bearbeiten",
+      "steps": [
+        "Wählen Sie [[Abweichung prüfen]] und vergleichen Sie [[Interne Feststellung]] und [[Antwort des Prüfzentrums]].",
+        "Wählen Sie zur Übergabe [[Abweichung zuweisen]] oder zur Dokumentation des Ergebnisses [[Abweichung lösen]]."
+      ]
+    },
+    {
+      "title": "Einen Behälter nachverfolgen",
+      "steps": [
+        "Lesen Sie unter [[Aufbewahrung]] die Bewegungen in zeitlicher Reihenfolge und prüfen Sie den Eintrag [[Zuletzt erfasster Standort]].",
+        "Folgen Sie beim Aliquot dem Eintrag [[Ursprungsprobe]] oder öffnen Sie bei der Ursprungsprobe den Barcode eines Aliquots."
+      ]
+    },
+    {
+      "title": "Testauftrag öffnen",
+      "steps": [
+        "Wählen Sie bei einem Behälter mit einem Test [[Laborergebnis]].",
+        "Wählen Sie bei einem gemeinsamen Behälter unter [[Laborergebnisse]] den passenden Barcode und Test."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein fehlender Behälter kann noch als eingegangen erfasst werden, solange die entsprechende Rückfrage offen ist.",
+    "Die Prüfung des Entnahmezeitpunkts hebt keine Sperre wegen mangelnder Eignung auf.",
+    "Eine angenommene Primärprobe kann mehrere Testaufträge mit einem Barcode haben. Probenverbleib und Eingangsstatus gelten für den ganzen Behälter.",
+    "Das Prüfzentrum erhält standardisierte Rückfragen. Interne Feststellungen und Lösungen bleiben beim Laborpersonal."
+  ],
+  "sections": [
+    {
+      "title": "Probendatensatz",
+      "items": [
+        {
+          "label": "Überschrift",
+          "description": "Prüfen Sie Status, Probenart, Studie, Teilnahmecode und Visite. Für einen nicht versandten Behälter steht statt des Barcodes eine Zeilennummer. Über „Proben“ in der Navigation gelangen Sie zurück zur Arbeitsliste."
+        },
+        {
+          "label": "Barcode und Tests",
+          "description": "Barcode kennzeichnet den physischen Behälter. Tests listet alle geplanten Codes auf, den ersten Test zuerst, wenn keine Auftragslinks verfügbar sind oder es nur einen Test gibt. Zusätzliche Eingänge und Aliquote haben keine geplanten Tests."
+        },
+        {
+          "label": "Prüfzentrum und Protokollversion",
+          "description": "Das Prüfzentrum und der für diese Visite maßgebliche veröffentlichte Zeitplan. Über „Visite“ gelangen Sie zum Studienplan. „Versandmanifest der Visite“ öffnet den Abgleich erwarteter und eingegangener Behälter."
+        },
+        {
+          "label": "Zuletzt erfasster Standort",
+          "description": "Der jüngste Eintrag unter „Aufbewahrung“, nach der Versandmeldung zunächst „Unterwegs“. Die letzte Bewegung bleibt auch bei einer Ablehnung sichtbar."
+        },
+        {
+          "label": "Ursprungsprobe und Aliquote",
+          "description": "Öffnen Sie die Ursprungsprobe oder den Barcode eines Aliquots, um den jeweiligen Verlauf einzusehen. Zu jedem Aliquot steht der Erstellungszeitpunkt."
+        }
+      ]
+    },
+    {
+      "title": "Verfügbare Aktionen",
+      "items": [
+        {
+          "label": "Eingang erfassen oder Als fehlend markieren",
+          "description": "Für einen gemeldeten Behälter können Sie den Eingang erfassen oder ihn als fehlend markieren. Für einen fehlenden Behälter mit offener Rückfrage können Sie den Eingang mit einer Begründung erfassen. Für nicht versandte Behälter ist kein Eingang erfassbar."
+        },
+        {
+          "label": "Aufbewahrungstransfer erfassen",
+          "description": "Fügen Sie eine Bewegung für einen angenommenen oder gesperrten Behälter oder für ein Aliquot hinzu. Das gilt auch für Sperren wegen des Entnahmezeitpunkts."
+        },
+        {
+          "label": "Aliquot erfassen",
+          "description": "Erfassen Sie ein separat gekennzeichnetes Aliquot einer angenommenen Primärprobe. Es hat keinen eigenen geplanten Test."
+        },
+        {
+          "label": "Laborergebnis und Laborergebnisse",
+          "description": "Laboranalysten, Prüfpersonal und Laboraufsicht mit Studienzugriff sowie Administratoren können Testaufträge einer angenommenen Primärprobe ohne offene Abweichung öffnen. Bei einem Test gibt es die Schaltfläche Laborergebnis. Laborergebnisse enthält je Test im gemeinsamen Behälter einen Link mit Barcode und Testcode, auch bei maskierten oder geschlossenen Aufträgen. Ohne aktuelle persönliche Zugriffsfreigabe ist bei geschützten Aufträgen nur der Status sichtbar. Jeder Test hat einen eigenen Ergebnis- und Entscheidungsverlauf."
+        }
+      ]
+    },
+    {
+      "title": "Abweichungen",
+      "items": [
+        {
+          "label": "Status, Eröffnet und Zugewiesen an",
+          "description": "Jede Rückfrage zeigt den Status, das Konto und den Zeitpunkt der Eröffnung sowie die zugewiesene Person. „Erneute Zuweisung erforderlich“ kennzeichnet offene Rückfragen, deren zuständige Person nicht mehr zum aktiven Probenannahmeteam gehört. Wählen Sie „Abweichung zuweisen“, um die Bearbeitung zu übergeben."
+        },
+        {
+          "label": "Interne Feststellung und Rückfrage an das Prüfzentrum",
+          "description": "Die Feststellung begründet die Eröffnung der Abweichung. Im Portal erscheint separat die Standardfrage."
+        },
+        {
+          "label": "Antwort des Prüfzentrums und Lösung",
+          "description": "Für Antwort und Lösung bleiben Text, verantwortliches Konto und Zeitpunkt erhalten. Eine Antwort des Prüfzentrums lässt die Rückfrage offen. Mit „Abweichung lösen“ schließt das Labor die Rückfrage mit einer Begründung."
+        },
+        {
+          "label": "Sperre wegen Entnahmezeitpunkt",
+          "description": "Ein Datum außerhalb des Zeitfensters öffnet für jeden gesendeten Behälter eine Zeitfenster-Rückfrage. Wählen Sie beim eingegangenen Behälter mit Sperre wegen Entnahmezeitpunkt die Option Zur Ergebniserfassung annehmen oder Probe ablehnen und geben Sie einen Grund an. Die Entscheidung gilt für den ganzen Behälter und wird im Verlauf erfasst. Separate Eingangssperren bleiben bestehen."
+        },
+        {
+          "label": "Gesperrt, Abgelehnt und Ohne Eingang geklärt",
+          "description": "Beim Schließen der Rückfrage zu einem ungeeigneten oder unerwarteten Eingang wird der Behälter abgelehnt. Wird eine Rückfrage zu einem fehlenden oder nicht versandten Behälter ohne Eingang geschlossen, bleibt diese Zeile von Tests ausgeschlossen."
+        }
+      ]
+    },
+    {
+      "title": "Aufbewahrung und Verlauf",
+      "paragraphs": [
+        "Unter „Aufbewahrung“ finden Sie die Bewegungen in zeitlicher Reihenfolge mit Ereigniszeit, Standort, erfassendem Konto und Erfassungszeit. Der „Verlauf“ zeigt, welches Konto wann Änderungen vorgenommen hat, darunter Statusänderungen und Zuweisungen zu Rückfragen. Bewegungen und gespeicherte Versandmeldungen können nicht überschrieben werden."
+      ]
+    },
+    {
+      "title": "Zugriff und Navigation",
+      "paragraphs": [
+        "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal.",
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien.",
+        "Bei „Studie gesperrt“ können Sie Aufbewahrung, Rückfragen und den Verlauf weiterhin einsehen. Änderungen an Eingang, Aufbewahrung, Aliquoten und Abweichungen sind gesperrt."
+      ]
+    }
+  ]
+}

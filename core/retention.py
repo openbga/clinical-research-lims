@@ -2,6 +2,7 @@
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils.translation import gettext as _
 
 from accounts.roles import require_role
 
@@ -12,14 +13,14 @@ from .models import Lab
 def validate_retention_change(lab, *, expected_revision, statement, reason):
     if lab.record_retention_revision != expected_revision:
         raise ValidationError(
-            "The retention statement changed. Reload and review the current policy."
+            _("The retention statement changed. Reload and review the current policy.")
         )
     if not isinstance(statement, str) or len(statement) > 8000:
-        raise ValidationError("Retention statement must fit 8000 characters.")
+        raise ValidationError(_("Retention statement must fit 8000 characters."))
     if not isinstance(reason, str) or not reason.strip() or len(reason) > 2000:
-        raise ValidationError("Give a change reason of at most 2000 characters.")
+        raise ValidationError(_("Give a change reason of at most 2000 characters."))
     if statement.strip() == lab.record_retention_statement:
-        raise ValidationError("Change the statement before saving. Blank means not recorded.")
+        raise ValidationError(_("Change the statement before saving. Blank means not recorded."))
 
 
 @transaction.atomic

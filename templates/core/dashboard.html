@@ -1,51 +1,51 @@
 {% extends "base.html" %}
-{% load announcements ui %}
+{% load i18n announcements ui %}
 {% block page_dateline %}{% include "includes/dateline.html" %}{% endblock %}
-{% block page_actions %}{% if can_start_study %}<a class="btn btn-primary" href="{% url 'study-create' %}">{% icon name="plus-lg" %}New study</a>{% elif can_manage_clients %}<a class="btn btn-primary" href="{% url 'clients:client-create' %}">{% icon name="plus-lg" %}New organization</a>{% endif %}{% endblock %}
+{% block page_actions %}{% if can_start_study %}<a class="btn btn-primary" href="{% url 'study-create' %}">{% icon name="plus-lg" %}{% translate "New study" %}</a>{% elif can_manage_clients %}<a class="btn btn-primary" href="{% url 'clients:client-create' %}">{% icon name="plus-lg" %}{% translate "New organization" %}</a>{% endif %}{% endblock %}
 {% block content %}
 {% announcements %}
 <div class="vr-dashboard">
   <div class="vr-dashboard-panels">
     {% if queue_groups %}
-    {% panel title="Your work queues" heading_id="queues-heading" flush=True %}
-      {% fill title %}{% if queue_groups|length == 1 %}<span class="vr-dashboard-area" data-family="{{ queue_groups.0.family }}" aria-hidden="true">{{ queue_groups.0.name }}</span>{% endif %}Your work queues{% endfill %}
-      {% fill actions %}<button type="button" class="btn btn-link vr-btn-icon" data-bs-toggle="offcanvas" data-bs-target="#queue-definitions" aria-controls="queue-definitions" aria-expanded="false" title="Queue definitions" aria-label="Queue definitions">{% icon name="info-circle" %}</button>{% endfill %}
+    {% panel title=_("Your work queues") heading_id="queues-heading" flush=True %}
+      {% fill title %}{% if queue_groups|length == 1 %}<span class="vr-dashboard-area" data-family="{{ queue_groups.0.family }}" aria-hidden="true">{{ queue_groups.0.name }}</span>{% endif %}{% translate "Your work queues" %}{% endfill %}
+      {% fill actions %}<button type="button" class="btn btn-link vr-btn-icon" data-bs-toggle="offcanvas" data-bs-target="#queue-definitions" aria-controls="queue-definitions" aria-expanded="false" title="{% translate "Queue definitions" %}" aria-label="{% translate "Queue definitions" %}">{% icon name="info-circle" %}</button>{% endfill %}
       <div class="vr-dashboard-queues">
         {% for group in queue_groups %}
           {% if queue_groups|length > 1 %}<h3 class="vr-dashboard-area" data-family="{{ group.family }}">{{ group.name }}</h3>{% endif %}
-          <ul class="vr-queue-list" aria-label="{{ group.name }} queues">
+          <ul class="vr-queue-list" aria-label="{% blocktranslate with area=group.name %}{{ area }} queues{% endblocktranslate %}">
             {% for queue in group.queues %}
             <li>
               <a class="vr-queue-link" data-tone="{% if queue.count %}{{ queue.tone }}{% else %}neutral{% endif %}" href="{{ queue.url }}">
                 <span class="vr-queue-icon">{% icon name=queue.icon %}</span>
                 <span class="vr-queue-copy">
                   <strong>{{ queue.label }}</strong>
-                  {% if queue.oldest_at %}<small>Oldest <time datetime="{{ queue.oldest_at|date:'c' }}" title="{{ queue.oldest_at|date:'Y-m-d H:i T' }}">{{ queue.oldest_at|timesince }}</time></small>{% elif queue.count %}<small>{{ queue.status }}</small>{% endif %}
+                  {% if queue.oldest_at %}<small>{% capture as age %}<time datetime="{{ queue.oldest_at|date:'c' }}" title="{{ queue.oldest_at|date:'Y-m-d H:i T' }}">{{ queue.oldest_at|timesince }}</time>{% endcapture %}{% blocktranslate %}Oldest {{ age }}{% endblocktranslate %}</small>{% elif queue.count %}<small>{{ queue.status }}</small>{% endif %}
                 </span>
-                <span class="vr-queue-count">{{ queue.count|floatformat:"0g" }}<span class="visually-hidden"> {% if queue.unit == "study" %}stud{{ queue.count|pluralize:"y,ies" }}{% elif queue.unit == "discrepancy" %}discrepanc{{ queue.count|pluralize:"y,ies" }}{% else %}{{ queue.unit }}{{ queue.count|pluralize }}{% endif %}</span></span>
+                <span class="vr-queue-count" aria-hidden="true">{{ queue.count|floatformat:"0g" }}</span><span class="visually-hidden">{{ queue.count_label }}</span>
                 {% icon name="chevron-right" class="vr-queue-chevron" %}
               </a>
             </li>
             {% endfor %}
           </ul>
         {% endfor %}
-        {% if queues_clear %}<p class="vr-form-note" role="status">Nothing is waiting for you right now.</p>{% endif %}
+        {% if queues_clear %}<p class="vr-form-note" role="status">{% translate "Nothing is waiting for you right now." %}</p>{% endif %}
       </div>
     {% endpanel %}
     {% endif %}
 
     {% if recent_studies %}
     <div class="vr-dashboard-studies">
-    {% panel title="Your studies" heading_id="studies-heading" table=True class="vr-dashboard-recent" %}
-      {% fill actions %}<a class="btn btn-link btn-sm" href="{% url 'study-list' %}">All studies {% icon name="arrow-right" %}</a>{% endfill %}
+    {% panel title=_("Your studies") heading_id="studies-heading" table=True class="vr-dashboard-recent" %}
+      {% fill actions %}<a class="btn btn-link btn-sm" href="{% url 'study-list' %}">{% translate "All studies" %} {% icon name="arrow-right" %}</a>{% endfill %}
       <div class="vr-table-wrap">
         <table class="table table-hover vr-table vr-table-scroll vr-dashboard-directory">
-          <thead><tr><th scope="col">Study</th><th scope="col" class="text-end">Protocol</th></tr></thead>
+          <thead><tr><th scope="col">{% translate "Study" %}</th><th scope="col" class="text-end">{% translate "Protocol" %}</th></tr></thead>
           <tbody>
           {% for study in recent_studies %}
             <tr>
               <th scope="row" class="vr-wrap"><a class="vr-row-link" href="{% url 'study-detail' study.pk %}">{{ study.code }}<small>{{ study.title }}</small></a></th>
-              <td class="text-end">{% if study.has_draft %}{% status label="Draft open" tone="info" %}{% else %}{% status label="Published" tone="success" %}{% endif %}</td>
+              <td class="text-end">{% if study.locked %}{% status label=_("Locked") tone="hold" %}{% elif study.has_draft %}{% status label=_("Draft open") tone="info" %}{% else %}{% status label=_("Published") tone="success" %}{% endif %}</td>
             </tr>
           {% endfor %}
           </tbody>
@@ -53,11 +53,11 @@
       </div>
     {% endpanel %}
     {% if pending_visits %}
-    {% panel title="Visits awaiting dispatch" heading_id="pending-heading" table=True class="vr-dashboard-recent" %}
-      {% fill actions %}<a class="btn btn-link btn-sm" href="{% url 'visit-list' %}?status=scheduled&amp;dispatch=pending&amp;sort=scheduled">All pending {% icon name="arrow-right" %}</a>{% endfill %}
+    {% panel title=_("Visits awaiting dispatch") heading_id="pending-heading" table=True class="vr-dashboard-recent" %}
+      {% fill actions %}<a class="btn btn-link btn-sm" href="{% url 'visit-list' %}?status=scheduled&amp;dispatch=pending&amp;sort=scheduled">{% translate "All pending" %} {% icon name="arrow-right" %}</a>{% endfill %}
       <div class="vr-table-wrap">
         <table class="table table-hover vr-table vr-table-scroll vr-dashboard-directory">
-          <thead><tr><th scope="col">Study and visit</th><th scope="col" class="text-end">Scheduled</th></tr></thead>
+          <thead><tr><th scope="col">{% translate "Study and visit" %}</th><th scope="col" class="text-end">{% translate "Scheduled" context "dashboard visit column" %}</th></tr></thead>
           <tbody>
           {% for visit in pending_visits %}
             <tr>
@@ -73,19 +73,19 @@
     </div>
     {% else %}
     {% if can_manage_clients %}{% url 'clients:client-create' as create_url %}{% endif %}
-    {% panel title="Recently added organizations" heading_id="recent-heading" table=True class="vr-dashboard-recent" %}
-      {% fill title %}<span class="vr-dashboard-area" data-family="clients" aria-hidden="true">Clients</span>Recently added organizations{% endfill %}
-      {% fill actions %}{% if recent_clients %}<a class="btn btn-link btn-sm" href="{% url 'clients:client-list' %}" aria-label="All client organizations">All organizations {% icon name="arrow-right" %}</a>{% endif %}{% endfill %}
-      {% list_results items=recent_clients empty_title="No client organizations yet" empty_body="Organizations appear here once they are added." action_url=create_url action_label="New organization" %}
+    {% panel title=_("Recently added organizations") heading_id="recent-heading" table=True class="vr-dashboard-recent" %}
+      {% fill title %}<span class="vr-dashboard-area" data-family="clients" aria-hidden="true">{% translate "Clients" %}</span>{% translate "Recently added organizations" %}{% endfill %}
+      {% fill actions %}{% if recent_clients %}<a class="btn btn-link btn-sm" href="{% url 'clients:client-list' %}" aria-label="{% translate "All client organizations" %}">{% translate "All organizations" %} {% icon name="arrow-right" %}</a>{% endif %}{% endfill %}
+      {% list_results items=recent_clients noun=_("client organizations") empty_title=_("No client organizations yet") empty_body=_("Organizations appear here once they are added.") action_url=create_url action_label=_("New organization") %}
         <div class="vr-table-wrap">
           {# Keep native columns on phones. Location moves beside the code so the table fits its panel. #}
           <table class="table table-hover vr-table vr-table-scroll vr-dashboard-directory">
-            <thead><tr><th scope="col">Organization</th><th class="vr-directory-location" scope="col">Location</th><th class="text-end" scope="col">Status</th></tr></thead>
+            <thead><tr><th scope="col">{% translate "Organization" %}</th><th class="vr-directory-location" scope="col">{% translate "Location" %}</th><th class="text-end" scope="col">{% translate "Status" %}</th></tr></thead>
             <tbody>{% for client in recent_clients %}
               <tr>
-                <th scope="row" class="vr-wrap"><a class="vr-row-link" href="{% url 'clients:client-detail' client.pk %}" aria-labelledby="org-{{ client.pk }}" aria-describedby="org-meta-{{ client.pk }}"><span id="org-{{ client.pk }}">{{ client.name }}</span><small id="org-meta-{{ client.pk }}"><span class="visually-hidden">Account code </span>{{ client.account_number|default:"—" }}<span class="vr-directory-inline-location"> · {{ client.city }}{% if client.city and client.region %}, {% endif %}{{ client.region }}{% if not client.city and not client.region %}—{% endif %}</span></small></a></th>
+                <th scope="row" class="vr-wrap"><a class="vr-row-link" href="{% url 'clients:client-detail' client.pk %}" aria-labelledby="org-{{ client.pk }}" aria-describedby="org-meta-{{ client.pk }}"><span id="org-{{ client.pk }}">{{ client.name }}</span><small id="org-meta-{{ client.pk }}"><span class="visually-hidden">{% translate "Account code" %} </span>{{ client.account_number|default:"—" }}<span class="vr-directory-inline-location"> · {{ client.city }}{% if client.city and client.region %}, {% endif %}{{ client.region }}{% if not client.city and not client.region %}—{% endif %}</span></small></a></th>
                 <td class="vr-directory-location">{{ client.city }}{% if client.city and client.region %}, {% endif %}{{ client.region }}{% if not client.city and not client.region %}—{% endif %}</td>
-                <td class="text-end">{% if client.is_active %}{% status label="Active" tone="success" %}{% else %}{% status label="Inactive" tone="neutral" %}{% endif %}</td>
+                <td class="text-end">{% if client.is_active %}{% status label=_("Active") tone="success" %}{% else %}{% status label=_("Inactive") tone="neutral" %}{% endif %}</td>
               </tr>
             {% endfor %}</tbody>
           </table>
@@ -96,10 +96,10 @@
   </div>
 </div>
 {% if queues %}
-{% sheet id="queue-definitions" title="Queue definitions" %}
-  <p>A record can appear in more than one queue.</p>
+{% sheet id="queue-definitions" title=_("Queue definitions") %}
+  <p>{% translate "A record can appear in more than one queue." %}</p>
   <dl class="vr-dashboard-definitions">{% for group in queue_groups %}{% for queue in group.queues %}
-    {% fact label=queue.label %}{% if queue.count %}{{ queue.status }}. {% endif %}{{ queue.note }}{% if queue.oldest_at %} Oldest since <time datetime="{{ queue.oldest_at|date:'c' }}">{{ queue.oldest_at|date:"Y-m-d H:i T" }}</time>.{% endif %}{% endfact %}
+    {% fact label=queue.label %}{% if queue.count %}{{ queue.status }}. {% endif %}{{ queue.note }}{% if queue.oldest_at %} {% capture as oldest %}<time datetime="{{ queue.oldest_at|date:'c' }}">{{ queue.oldest_at|date:"Y-m-d H:i T" }}</time>{% endcapture %}{% blocktranslate %}Oldest since {{ oldest }}.{% endblocktranslate %}{% endif %}{% endfact %}
   {% endfor %}{% endfor %}</dl>
 {% endsheet %}
 {% endif %}

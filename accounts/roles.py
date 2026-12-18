@@ -11,6 +11,7 @@ grant to a person may have a last day (accounts.grant_ends), after which it give
 
 from django.core.exceptions import PermissionDenied
 from django.db.models import Exists, OuterRef
+from django.utils.translation import gettext, gettext_noop
 
 # A neutral starting set for a clinical research laboratory. Each is a Django group of this
 # name, created by `setup_lab`; renaming one is a change here, in ROLE_LABELS, and in the demo
@@ -28,14 +29,14 @@ ROLES = (
 # The admin role also does the work of these roles (it manages the laboratory's setup too).
 OPERATIONAL_ROLES = frozenset(role for role in ROLES if role != "admin")
 ROLE_LABELS = {
-    "admin": "Administrator",
-    "supervisor": "Laboratory supervisor",
-    "reviewer": "Reviewer",
-    "study_manager": "Study manager",
-    "analyst": "Analyst",
-    "data_manager": "Data manager",
-    "client_services": "Accessioning and client services",
-    "billing": "Billing",
+    "admin": gettext_noop("Administrator"),
+    "supervisor": gettext_noop("Laboratory supervisor"),
+    "reviewer": gettext_noop("Reviewer"),
+    "study_manager": gettext_noop("Study manager"),
+    "analyst": gettext_noop("Analyst"),
+    "data_manager": gettext_noop("Data manager"),
+    "client_services": gettext_noop("Accessioning and client services"),
+    "billing": gettext_noop("Billing"),
 }
 # codename: label. Each is a permission declared in accounts.User.Meta.permissions, created by a
 # migration. Feature work adds a capability where one step needs a named person rather than a
@@ -46,9 +47,16 @@ CAPABILITIES = {
     # second factor of its holders (core.second_factor) and the laboratory can ask them to
     # confirm it is them before the first reveal in a session (core.reveal_confirmation). No
     # role implies it, the admin role included: the laboratory names who holds it.
-    "view_patient_information": "Can view patient information",
+    "view_patient_information": gettext_noop("Can view patient information"),
+    "manage_result_masking": gettext_noop("Can manage study result masking"),
 }
 PATIENT_CAPABILITY = "view_patient_information"
+MASKING_CAPABILITY = "manage_result_masking"
+
+
+def role_label(name):
+    """Display a role label without changing the group name or seed data."""
+    return gettext(ROLE_LABELS[name])
 
 
 def effective_roles(user):
@@ -119,7 +127,7 @@ def has_role(user, *roles):
 
 def require_role(user, *roles):
     if not has_role(user, *roles):
-        raise PermissionDenied("Your role does not permit this action.")
+        raise PermissionDenied(gettext("Your role does not permit this action."))
 
 
 def require_staff(user):
@@ -163,4 +171,7 @@ def has_capability(user, codename):
 
 def require_capability(user, codename):
     if not has_capability(user, codename):
-        raise PermissionDenied(f"This needs an explicit permission: {CAPABILITIES[codename]}.")
+        raise PermissionDenied(
+            gettext("This needs an explicit permission: %(permission)s.")
+            % {"permission": gettext(CAPABILITIES[codename])}
+        )

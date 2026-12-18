@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+{% url 'transfer-list' as list_url %}{% url 'transfer-study' study.pk as study_url %}{% url 'transfer-detail' batch.pk as batch_url %}
+{% breadcrumbs section=_("Sponsor transfers") section_url=list_url record=study.code record_url=study_url child=batch child_url=batch_url current=page_title %}
+{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li>{% include "transfers/_acknowledgement_status.html" with comparison=comparison only %}</li>
+    <li>{{ batch }}</li><li>{{ study.code }}</li><li>{{ study.sponsor }}</li>
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if not locked and comparison.outstanding %}<a class="btn btn-primary" href="{% url 'transfer-review' batch.pk comparison.pk %}">{% translate "Review acknowledgement" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% if locked %}
+  {% include "studies/_locked.html" only %}
+{% elif comparison.outstanding %}
+  {% notice tone="warning" label=_("Follow up with the sponsor") %}
+    {% translate "Match the checksum to your original acknowledgement. Check all findings before recording a review. A new comparison keeps this one open." %}
+  {% endnotice %}
+{% endif %}
+{% record_layout %}
+  {% fill lead %}
+    {% panel title=_("Acknowledgement comparison") heading_id="acknowledgement-comparison-heading" %}
+      <dl class="vr-facts">
+        {% fact label=_("Transfer") %}<a href="{% url 'transfer-detail' batch.pk %}">{{ batch }}</a> · {{ batch.label }}{% endfact %}
+        {% if comparison.edc_receipt %}{% fact label=_("EDC receipt number") value=comparison.edc_receipt %}{% endif %}
+        {% fact label=_("Data lines") value=comparison.lines %}
+        {% fact label=_("Coverage") %}{% if comparison.complete %}{% translate "One per release" %}{% else %}{% translate "Check rows" %}{% endif %}{% endfact %}
+        {% fact label=_("SHA-256 checksum") wide=True %}<span class="text-break">{{ comparison.checksum }}</span>{% endfact %}
+      </dl>
+      <dl class="vr-facts">
+        {% translate "Accepted" context "release count" as count_label %}{% fact label=count_label value=comparison.accepted %}
+        {% translate "Rejected" context "release count" as count_label %}{% fact label=count_label value=comparison.rejected %}
+        {% translate "Missing" context "release count" as count_label %}{% fact label=count_label value=comparison.missing %}
+        {% translate "Duplicate" context "release count" as count_label %}{% fact label=count_label value=comparison.duplicates %}
+        {% translate "Unknown" context "release count" as count_label %}{% fact label=count_label value=comparison.unknown %}
+      </dl>
+      <p>{% translate "Each release counts once. Only single replies to frozen releases count as accepted or rejected. The final response for the whole transfer is recorded separately." %}</p>
+    {% endpanel %}
+  {% endfill %}
+  {% panel title=_("Findings") heading_id="findings-heading" count=findings.paginator.count table=True %}
+    {% list_results items=findings paginate=False empty_title=_("No findings") empty_body=_("Every frozen release has one accepted reply.") %}
+      <div class="vr-table-wrap">
+        <table class="table table-hover vr-table" aria-labelledby="findings-heading">
+          <thead><tr>
+            <th scope="col">{% translate "Frozen release" %}</th><th scope="col">{% translate "Finding" %}</th>
+            <th scope="col">{% translate "Accepted lines" %}</th><th scope="col">{% translate "Rejected lines" %}</th>
+            <th scope="col">{% translate "Follow-up" context "acknowledgement findings" %}</th>
+          </tr></thead>
+          <tbody>
+          {% for item in findings %}
+            <tr>
+              <th scope="row">{% if item.row_id %}<a class="vr-row-link" href="{% url 'transfer-detail' batch.pk %}#transfer-row-{{ item.row_id }}">{% blocktranslate with release=item.row.cells.release %}Release {{ release }}{% endblocktranslate %}</a>{% else %}{% translate "Unknown" context "frozen release" %}{% endif %}</th>
+              <td class="text-wrap">{{ item.label }}</td>
+              <td class="text-wrap">{{ item.accepted_lines|join:", "|default:"—" }}</td>
+              <td class="text-wrap">{{ item.rejected_lines|join:", "|default:"—" }}</td>
+              <td class="vr-wrap">
+                {% if item.kind == "missing" %}{% translate "Ask for the missing reply." %}
+                {% elif item.kind == "unknown" %}{% translate "Check the original lines and confirm the transfer." %}
+                {% elif item.kind == "duplicate" %}{% translate "Confirm a single decision for this release." %}
+                {% else %}{% translate "Clarify the rejection and any correction needed." %}{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% pagination page_obj=findings noun=_("findings") fixed_size=True %}
+    {% endlist_results %}
+  {% endpanel %}
+  {% history_panel events=comparison %}
+    {% history_item title=_("Acknowledgement compared") at=comparison.compared_at actor=comparison.actor %}
+    {% if comparison.review %}
+      {% history_item title=_("Acknowledgement reviewed") at=comparison.review.reviewed_at actor=comparison.review.actor reason=comparison.review.reason %}
+    {% endif %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}
+{% block record_foot %}{% record_foot identifier=page_title %}{% endblock %}

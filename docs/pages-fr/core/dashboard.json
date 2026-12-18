@@ -1,0 +1,190 @@
+{
+  "title": "Tableau de bord",
+  "purpose": "Retrouvez les études et les files de travail auxquelles vous avez accès.",
+  "summary": "Ouvrez une étude ou suivez une file de travail pour accéder aux dossiers qui demandent votre attention. Si aucune étude ne s’affiche pour votre compte, le tableau de bord présente les organismes ajoutés récemment.",
+  "tasks": [
+    {
+      "title": "Trouver les tâches d’une étude",
+      "steps": [
+        "Sélectionnez un code d’étude sous [[Vos études]] pour ouvrir son dossier. Pour les études plus anciennes, sélectionnez [[Toutes les études]].",
+        "Suivez un lien sous [[Vos files de travail]] pour ouvrir la liste filtrée correspondante.",
+        "Ouvrez une visite sous [[Visites en attente d’expédition]] pour vérifier ce qui est prévu avant que le centre déclare une expédition."
+      ]
+    },
+    {
+      "title": "Configurer une étude",
+      "steps": [
+        "Si vous gérez les études, sélectionnez [[Nouvelle étude]] pour commencer un brouillon."
+      ]
+    },
+    {
+      "title": "Ouvrir les organismes auxquels il manque un contact",
+      "steps": [
+        "Sous [[Vos files de travail]], sélectionnez [[Organismes actifs sans contact actif]]. La liste des organismes clients s’ouvre avec les filtres déjà appliqués."
+      ]
+    },
+    {
+      "title": "Ouvrir un organisme ajouté récemment",
+      "steps": [
+        "Sous [[Organismes ajoutés récemment]], sélectionnez le nom de l’organisme.",
+        "Sélectionnez [[Tous les organismes]] pour ouvrir la liste complète."
+      ]
+    },
+    {
+      "title": "Comprendre ce que compte une file",
+      "steps": [
+        "Sous [[Vos files de travail]], sélectionnez le bouton d’information ([[Définition des files de travail]])."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Votre rôle et votre accès aux études déterminent le contenu. L’administration peut ouvrir toutes les études du registre. Les files de transfert exigent l’accès aux fichiers.",
+    "Les files reprennent les filtres de leurs listes liées. La réception compte les contenants. Les résultats comptent chaque demande d’analyse.",
+    "Les comptes du portail client sont redirigés vers leur page d’accueil lorsqu’ils tentent d’accéder à cette page.",
+    "Les files de résultats incluent le statut des analyses masquées. Les transferts au promoteur d’études comportant des analyses protégées exigent une autorisation nominative en vigueur.",
+    "[[Accusés de réception à vérifier]] reste ouverte après la réponse finale du promoteur tant qu’une comparaison comportant des écarts reste à vérifier."
+  ],
+  "sections": [
+    {
+      "title": "En-tête de la page",
+      "items": [
+        {
+          "label": "Date",
+          "description": "Date du jour et numéro de semaine ISO, selon le fuseau horaire du laboratoire."
+        },
+        {
+          "label": "Nouvel organisme",
+          "description": "Le personnel ayant le rôle Réception des échantillons et service aux clients peut ouvrir le formulaire d’organisme ici. Les rôles Responsable de l’étude et Responsable de la supervision du laboratoire voient à la place Nouvelle étude."
+        },
+        {
+          "label": "Annonces",
+          "description": "Annonces en cours d’affichage pour votre compte, de la plus récente à la plus ancienne. Chacune comporte une mention d’importance, un titre et un message. La rubrique est absente si aucune annonce ne s’affiche. Les annonces sont rédigées sur la page Annonces."
+        },
+        {
+          "label": "Nouvelle étude",
+          "description": "Crée une étude et son premier brouillon de protocole. Disponible pour les rôles Responsable de la supervision du laboratoire, Responsable de l’étude et Administration."
+        }
+      ]
+    },
+    {
+      "title": "Vos études",
+      "items": [
+        {
+          "label": "Étude",
+          "description": "Jusqu’aux huit dernières études créées auxquelles votre compte a accès. Sélectionnez un code pour ouvrir l’étude ou Toutes les études pour ouvrir le registre. Si vous n’avez accès à aucune étude, le répertoire des organismes clients s’affiche."
+        },
+        {
+          "label": "Protocole",
+          "description": "Brouillon ouvert indique qu’une version est en préparation, y compris dans le cadre d’une modification du calendrier publié. Publié indique qu’aucun brouillon n’est ouvert. Verrouillée indique que l’étude est en lecture seule, même s’il reste un brouillon non publié."
+        }
+      ]
+    },
+    {
+      "title": "Visites en attente d’expédition",
+      "items": [
+        {
+          "label": "Étude et visite",
+          "description": "Les cinq premières visites prévues dans l’ordre du calendrier et pour lesquelles aucune expédition n’est déclarée. Sélectionnez l’étude et le code du participant pour consulter la visite. Les visites manquées ou annulées sont exclues."
+        },
+        {
+          "label": "Date prévue",
+          "description": "Date fixée dans le calendrier des visites. Toutes les visites en attente ouvre la liste complète des visites correspondant à ces filtres."
+        }
+      ]
+    },
+    {
+      "title": "Vos files de travail",
+      "paragraphs": [
+        "Le panneau s’affiche si votre rôle donne accès à au moins une file. Chaque file indique le nombre de dossiers et ouvre la liste filtrée selon les mêmes critères. Les files vides apparaissent dans une couleur neutre après les files qui contiennent des dossiers. Si toutes les files sont vides, le panneau affiche « Aucune tâche ne vous attend pour le moment. ».",
+        "Les files de résultats comptent les demandes relevant de votre rôle et de votre accès à l’étude, avec le statut de chaque analyse protégée. La liste signale les analyses qui vous sont masquées. Les détails protégés exigent une autorisation nominative en vigueur. Les files de transferts appliquent l’accès au fichier entier. Les responsables des données et de la supervision doivent être affectés à l’étude. Les administrateurs peuvent travailler sur toutes les études. En présence d’analyses protégées, les trois rôles ont besoin d’une autorisation nominative en vigueur."
+      ],
+      "items": [
+        {
+          "label": "Brouillons de protocole",
+          "description": "Études ouvertes avec une version non publiée. Vérifiez le calendrier avant de publier le protocole."
+        },
+        {
+          "label": "En attente de réception",
+          "description": "Contenants déclarés sur un manifeste et en attente de réception au laboratoire."
+        },
+        {
+          "label": "Écarts ouverts",
+          "description": "Écarts non résolus, y compris ceux auxquels le centre a répondu."
+        },
+        {
+          "label": "En attente de saisie des résultats",
+          "description": "Demandes d’analyse admissibles en attente d’un premier résultat. Un code-barres peut correspondre à plusieurs demandes. Une demande close sans résultat quitte cette file."
+        },
+        {
+          "label": "Renvoyés pour correction",
+          "description": "Demandes d’analyse dont le résultat actuel a été renvoyé pour correction."
+        },
+        {
+          "label": "Blocages qualité",
+          "description": "Demandes d’analyse dont le résultat actuel est bloqué pour contrôle qualité."
+        },
+        {
+          "label": "En attente d’une vérification indépendante",
+          "description": "Demandes d’analyse dont le résultat soumis attend une vérification indépendante. Une personne ayant saisi une révision pour cette demande ne peut pas la vérifier."
+        },
+        {
+          "label": "Livraisons concernées",
+          "description": "Études où le dernier résultat livré pour une demande diffère de sa libération actuelle, ou pour lesquelles la demande n’a pas de libération admissible. La comparaison utilise le code-barres et le code d’analyse. Vérifiez le fichier concerné et contactez le promoteur."
+        },
+        {
+          "label": "Configuration des transferts",
+          "description": "Études ouvertes pour lesquelles aucune spécification de fichier promoteur n’a été définie. Il faut un protocole publié contenant des analyses pour terminer la mise en correspondance."
+        },
+        {
+          "label": "Résultats à préparer",
+          "description": "Études disposant d’une spécification et de résultats libérés à inclure dans un nouveau fichier, y compris les résultats de fichiers rejetés. Vérifiez les codes qui n’ont pas de correspondance dans la spécification avant la préparation."
+        },
+        {
+          "label": "Fichiers préparés à vérifier",
+          "description": "Études pour lesquelles un fichier promoteur a été préparé. Vérifiez que le fichier est toujours à jour. N’envoyez jamais un fichier remplacé. Annulez un fichier devenu obsolète uniquement s’il n’a jamais quitté le laboratoire."
+        },
+        {
+          "label": "En attente de la réponse du promoteur",
+          "description": "Études pour lesquelles un fichier a été remis sans qu’une réponse ait été enregistrée pour ce fichier."
+        },
+        {
+          "label": "Accusés de réception à vérifier",
+          "description": "Compte une seule fois chaque étude dont certaines lignes présentent des écarts en attente de vérification, selon les droits d’accès aux fichiers du promoteur décrits ci-dessus. Ouvrez Vérifier les écarts pour examiner les révisions libérées manquantes, inconnues, en double ou rejetées. Chaque comparaison doit faire l’objet d’une vérification propre, indépendante de la réponse finale du promoteur."
+        },
+        {
+          "label": "Organismes actifs sans contact actif",
+          "description": "Compte les organismes clients actifs sans contact actif, y compris ceux qui n’ont aucun contact. Visible pour les rôles Responsable de la supervision du laboratoire, Réception des échantillons et service aux clients et Administration. Quand la file contient des dossiers, elle est marquée Incomplet. Elle ouvre la liste des organismes clients avec les filtres Statut sur Actif et Contacts sur Aucun contact actif. Ajoutez les interlocuteurs du laboratoire dans ces organismes."
+        },
+        {
+          "label": "Définition des files de travail",
+          "description": "Le bouton d’information dans l’en-tête du panneau ouvre un volet latéral qui définit chaque file et précise qu’un dossier peut figurer dans plusieurs files."
+        }
+      ]
+    },
+    {
+      "title": "Organismes ajoutés récemment",
+      "items": [
+        {
+          "label": "Organisme",
+          "description": "Les huit organismes clients les plus récemment créés, du plus récent au plus ancien, quel que soit leur statut. Sélectionnez un nom pour ouvrir la page de l’organisme. Le code de compte (ou un tiret) figure sous le nom, avec l’emplacement sur les écrans étroits."
+        },
+        {
+          "label": "Emplacement",
+          "description": "Ville et État, province ou région de l’adresse postale, ou un tiret. Cette valeur figure dans sa propre colonne sur les écrans plus larges."
+        },
+        {
+          "label": "Statut",
+          "description": "Actif ou Inactif."
+        },
+        {
+          "label": "Tous les organismes",
+          "description": "Ouvre la liste des organismes clients. S’affiche lorsqu’il existe au moins un organisme."
+        },
+        {
+          "label": "Aucun organisme client pour le moment",
+          "description": "Message affiché si la liste est vide. Il propose l’action Nouvel organisme aux rôles autorisés à créer un organisme."
+        }
+      ]
+    }
+  ]
+}

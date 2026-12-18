@@ -1,0 +1,59 @@
+{
+  "title": "Commencer un amendement",
+  "purpose": "Copiez le protocole publié en vigueur dans un nouveau brouillon modifiable.",
+  "summary": "Créez un amendement pour modifier les calendriers à venir. La version en vigueur continue de s’appliquer jusqu’à la publication du brouillon.",
+  "tasks": [
+    {
+      "title": "Identifier la nouvelle version",
+      "steps": [
+        "Vérifiez l’étude et la version du protocole à copier.",
+        "Saisissez le prochain libellé du promoteur dans [[Nouvelle version du protocole]]."
+      ]
+    },
+    {
+      "title": "Préparer le calendrier révisé",
+      "steps": [
+        "Indiquez la raison de l’amendement dans [[Motif]], puis sélectionnez [[Commencer un amendement]].",
+        "Vérifiez les visites copiées, les analyses de chaque contenant et leurs formats, puis modifiez le brouillon."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Il ne peut y avoir qu’un seul brouillon ouvert par étude.",
+    "Choisissez un libellé de version inédit dans l’étude. Une différence de majuscules ou de minuscules ne suffit pas.",
+    "Si la version en vigueur a changé pendant que le formulaire était ouvert, revenez à l’étude et vérifiez la nouvelle version.",
+    "La protection suit le code d’analyse local, même si la casse change. Après la publication, vérifiez quels nouveaux codes exigent une protection distincte."
+  ],
+  "sections": [
+    {
+      "title": "Nouveau brouillon",
+      "items": [
+        {
+          "label": "Nouvelle version du protocole",
+          "description": "Libellé du promoteur obligatoire, de 60 caractères au maximum et unique dans cette étude. Le laboratoire suit séparément l’ordre des versions."
+        },
+        {
+          "label": "Texte pour les transferts",
+          "description": "Saisissez le texte sur une seule ligne, sans caractères de contrôle ni signe =, +, - ou @ en début de ligne. Le laboratoire transmet ces libellés tels quels au promoteur."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Commencer un amendement",
+          "description": "Copie les visites prévues avec leurs analyses regroupées par contenant, ainsi que le format, l’unité ou la liste ordonnée de codes de chaque analyse. Les visites existantes gardent leur répartition d’origine. Publiez la nouvelle version lorsqu’elle est prête."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Le verrouillage de l’étude empêche de commencer un amendement.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

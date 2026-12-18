@@ -1,0 +1,83 @@
+{
+  "title": "Zertifikat erfassen oder bearbeiten",
+  "purpose": "Erfassen Sie ein Zertifikat des Labors wie ausgestellt oder ändern Sie einen vorhandenen Eintrag.",
+  "summary": "Erfassen Sie ein Zertifikat oder eine Akkreditierung wie ausgestellt, mit ausstellender Stelle, Kennung und Gültigkeitsdaten. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen.",
+  "tasks": [
+    {
+      "title": "Zertifikat hinzufügen",
+      "steps": [
+        "Geben Sie die [[Ausstellende Stelle]] und die [[Zertifikats- oder Labor-ID]] ein.",
+        "Ergänzen Sie Programm und Gültigkeitsdaten, sofern sie auf dem Zertifikat stehen. Wählen Sie [[Zertifikat hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Zertifikat korrigieren oder erneuern",
+      "steps": [
+        "Öffnen Sie das Zertifikat im Abschnitt „Zertifikate“ des Laborprofils, ändern Sie die Angaben und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Reihenfolge der Zertifikate festlegen",
+      "steps": [
+        "Legen Sie die [[Listenposition]] fest. Das Zertifikat mit der niedrigsten Position steht zuerst."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Das Zertifikat erscheint wie erfasst. Die Anwendung prüft die Angaben nicht und bestätigt mit dem Eintrag nicht, dass das Labor dieses Zertifikat besitzt.",
+    "Die Anwendung berechnet den Status „Gültig“, „Noch nicht gültig“ oder „Abgelaufen“ aus den erfassten Daten und dem heutigen Datum.",
+    "Um ein Zertifikat zu entfernen, wählen Sie „Entfernen“ im Laborprofil. Die Angaben bleiben im Verlauf erhalten.",
+    "Ein Labor kann höchstens 50 Zertifikate auflisten."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Das Formular gliedert sich in „Zertifikat“, „Gültigkeit“ und „Reihenfolge“. Beim Speichern werden Leerzeichen am Anfang und Ende der ausstellenden Stelle, des Programms und der Kennung entfernt."
+      ],
+      "items": [
+        {
+          "label": "Ausstellende Stelle",
+          "description": "Pflichtfeld mit höchstens 160 Zeichen. Geben Sie die Stelle an, die das Zertifikat ausgestellt hat, so wie sie darauf steht."
+        },
+        {
+          "label": "Programm oder Geltungsbereich",
+          "description": "Optional, höchstens 160 Zeichen. Geben Sie das auf dem Zertifikat genannte Programm oder den dort genannten Geltungsbereich an."
+        },
+        {
+          "label": "Zertifikats- oder Labor-ID",
+          "description": "Pflichtfeld mit höchstens 80 Zeichen. Geben Sie die Zertifikatsnummer oder die von der ausstellenden Stelle vergebene Labor-ID ein."
+        },
+        {
+          "label": "Gültig ab",
+          "description": "Optionales Datum. Lassen Sie das Feld leer, wenn das Zertifikat keinen Gültigkeitsbeginn nennt."
+        },
+        {
+          "label": "Gültig bis",
+          "description": "Optionales Datum. Lassen Sie das Feld leer, wenn das Zertifikat kein Gültigkeitsende nennt. Liegt das Datum vor „Gültig ab“, wird das Speichern abgelehnt. Es erscheint „Das Ende der Gültigkeit darf nicht vor ihrem Beginn liegen.“"
+        },
+        {
+          "label": "Listenposition",
+          "description": "Ganze Zahl, voreingestellt ist 0. Die niedrigste Zahl steht zuerst. Bei gleicher Listenposition entscheidet die ausstellende Stelle über die Reihenfolge."
+        }
+      ]
+    },
+    {
+      "title": "Speichern",
+      "items": [
+        {
+          "label": "Zertifikat hinzufügen / Änderungen speichern",
+          "description": "Bei einem neuen Zertifikat wählen Sie „Zertifikat hinzufügen“, bei der Bearbeitung „Änderungen speichern“. Sie kehren zum Laborprofil zurück und sehen je nach Aktion „Das Zertifikat wurde hinzugefügt.“ oder „Das Zertifikat wurde gespeichert.“ Die Werte vor und nach jeder Änderung werden protokolliert. Ein Hinweis erinnert Sie daran, das Zertifikat wie ausgestellt zu erfassen. Bei unveränderten Angaben erscheint „Keine Änderungen zum Speichern.“"
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zum Laborprofil zurück."
+        },
+        {
+          "label": "Zwischenzeitlich geändert",
+          "description": "Wenn das Zertifikat seit dem Öffnen des Formulars geändert wurde, lehnt die Anwendung das Speichern mit einer Meldung ab. Ihre Eingaben bleiben erhalten."
+        }
+      ]
+    }
+  ]
+}

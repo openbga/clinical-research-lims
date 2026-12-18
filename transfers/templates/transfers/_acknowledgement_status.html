@@ -1,0 +1,2 @@
+{% load ui %}
+{% if comparison.outstanding %}{% status label=comparison.label tone="warning" plain=plain %}{% elif comparison.review %}{% status label=comparison.label tone="neutral" plain=plain %}{% else %}{% status label=comparison.label tone="success" plain=plain %}{% endif %}

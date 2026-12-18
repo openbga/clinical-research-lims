@@ -1,0 +1,171 @@
+{
+  "title": "Sicherheitseinstellungen",
+  "purpose": "Sehen Sie, was in dieser Installation Anmeldung, Sitzungen, Aufzeichnungen und Patienteninformationen schützt und wo die Einstellungen festgelegt werden. Die Rolle „Administration“ kann hier Sitzungsgrenzen, die Regel zum zweiten Anmeldefaktor, die Bestätigung vor der Anzeige und die Kontakte für Sicherheit und Datenschutz ändern.",
+  "summary": "Sehen Sie, was hier Anmeldung, Sitzungen, Aufzeichnungen und Patienteninformationen schützt und wo die Einstellungen geändert werden. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen und Einstellungen ändern.",
+  "tasks": [
+    {
+      "title": "Sitzungsdauer ändern",
+      "steps": [
+        "Wählen Sie unter [[Sitzungsgrenzen]] entweder [[Mitarbeitende]] oder [[Kundenportal]].",
+        "Legen Sie die Minuten ohne Aktivität und die maximale Sitzungsdauer in Stunden fest. Geben Sie den Grund an und speichern Sie."
+      ]
+    },
+    {
+      "title": "Zweiten Anmeldefaktor verlangen",
+      "steps": [
+        "Wählen Sie unter [[Zweiter Anmeldefaktor]] die Aktion [[Bearbeiten]].",
+        "Markieren Sie die Konten, die einen zweiten Faktor benötigen, geben Sie den Grund an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Identität vor der Anzeige von Patienteninformationen bestätigen lassen",
+      "steps": [
+        "Wählen Sie unter [[Patienteninformationen anzeigen]] die Aktion [[Bearbeiten]].",
+        "Aktivieren Sie [[Identität vor der ersten Anzeige in einer Sitzung bestätigen]], geben Sie den Grund an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Sicherheitskontakt oder Datenschutzkontakt benennen",
+      "steps": [
+        "Wählen Sie im Kontaktabschnitt [[Sicherheitskontakt]] oder [[Datenschutzkontakt]], geben Sie die Angaben und einen Grund ein und speichern Sie."
+      ]
+    },
+    {
+      "title": "Nachsehen, wo eine Einstellung geändert wird",
+      "steps": [
+        "Suchen Sie die Einstellung unter „Anmeldung“, „Sitzungen“, „Aufzeichnungen und Verlauf“ oder „Verbindung“.",
+        "Lesen Sie die Spalte [[Festgelegt durch]]. Dort steht, welche Seite, Konfiguration oder Bereitstellungseinstellung den Wert festlegt."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Beim Öffnen liest die Seite die aktuellen Werte aus der laufenden Anwendung. Die Angaben zeigen, was gilt. Sie enthalten keine Bewertung und keine Aussage zur Erfüllung von Vorgaben.",
+    "Hier ändern Sie Sitzungsgrenzen, die Regel zum zweiten Faktor, die Bestätigung vor der Anzeige und die beiden Kontakte. Bei anderen Werten nennt „Festgelegt durch“ die zuständige Stelle.",
+    "Für Sitzungsgrenzen und beide Regeln ist beim Speichern eine Identitätsbestätigung erforderlich. Eine kürzlich erfolgte Bestätigung in diesem Browser genügt. Jede Änderung braucht einen Grund.",
+    "Eine neue Regel zum zweiten Faktor gilt für jedes Konto ab der nächsten Anmeldung. Sitzungen, die bei der Anmeldung nicht erfasst waren, laufen weiter.",
+    "„Patienteninformationen“ beschreibt Schutzvorkehrungen für identifizierende Angaben. Der Forschungsbereich verwendet Teilnehmercodes. Zuordnungen zu Studien und Prüfzentren bestimmen den Zugriff."
+  ],
+  "sections": [
+    {
+      "title": "Kontakte für Sicherheit und Datenschutz",
+      "paragraphs": [
+        "Zeigt die Personen oder Stellen, die das Labor als Sicherheitskontakt und Datenschutzkontakt benennt. Die Anwendung nutzt die Angaben weder für Prüfungen noch für Berechtigungen. Wenn Sie einen Kontakt von hier aus öffnen, kehren Sie nach dem Speichern auf diese Seite zurück."
+      ],
+      "items": [
+        {
+          "label": "Kontakt, Name oder Stelle, Titel oder Funktion, E-Mail, Telefon",
+          "description": "Zeigt die erfassten Angaben. „Nicht aufgezeichnet“ erscheint bei einem noch nie erfassten Kontakt. Mit der Rolle „Administration“ und bei eingerichtetem Labor öffnet die Kontaktbezeichnung das Formular."
+        }
+      ]
+    },
+    {
+      "title": "Sitzungsgrenzen",
+      "items": [
+        {
+          "label": "Konten",
+          "description": "„Mitarbeitende“ oder „Kundenportal“. Mit der Rolle „Administration“ öffnet die Bezeichnung das Formular für die jeweilige Gruppe."
+        },
+        {
+          "label": "Abmelden nach Inaktivität von",
+          "description": "5 bis 60 Minuten. Bis zum ersten Speichern gilt der Ausgangswert von 30 Minuten."
+        },
+        {
+          "label": "Maximale Sitzungsdauer",
+          "description": "1 bis 24 Stunden ab Anmeldung, unabhängig von der Aktivität. Bis zum ersten Speichern gilt der Ausgangswert von 12 Stunden."
+        },
+        {
+          "label": "Hinweis unter den Sitzungsgrenzen",
+          "description": "Die Anwendung warnt zwei Minuten vor der Abmeldung wegen Inaktivität und bietet „Angemeldet bleiben“ an. Sie warnt fünf Minuten vor Erreichen der maximalen Sitzungsdauer. Die Administrationsoberfläche zeigt diese Warnungen nicht an."
+        }
+      ]
+    },
+    {
+      "title": "Zweiter Anmeldefaktor",
+      "items": [
+        {
+          "label": "Konten / Zweiter Faktor",
+          "description": "Jeder Teil der Regel hat eine Zeile. Dazu gehören „Alle Mitarbeitendenkonten“, „Mitarbeitende mit diesen Rollen“ (mit den Namen der ausgewählten Rollen), „Mitarbeitende, die Patienteninformationen einsehen dürfen“, „Konten mit Zugriff auf die Administrationsoberfläche“ und „Konten des Kundenportals“. Jede Zeile zeigt „Erforderlich“ oder „Nicht erforderlich“. Bis zum ersten Speichern gilt keine Vorgabe."
+        },
+        {
+          "label": "Bearbeiten",
+          "description": "Nur mit der Rolle „Administration“ verfügbar. Öffnet das Formular für die Regel zum zweiten Anmeldefaktor."
+        },
+        {
+          "label": "Hinweis unter der Regel",
+          "description": "Wenn die Regel aktive Konten erfasst, sehen Sie deren Zahl und wie viele davon noch keinen zweiten Faktor eingerichtet haben. Betroffene Konten ohne zweiten Faktor müssen ihn bei der nächsten Anmeldung einrichten, bevor sie andere Seiten öffnen können."
+        }
+      ]
+    },
+    {
+      "title": "Patienteninformationen anzeigen",
+      "paragraphs": [
+        "Zeigt, ob Mitarbeitende beim ersten Anzeigen von Patienteninformationen in jeder Sitzung ihre Identität bestätigen müssen. Bis zum ersten Speichern ist keine Bestätigung erforderlich. „Bearbeiten“ öffnet das Formular. Nach dem Speichern oder Abbrechen kehren Sie auf diese Seite zurück. Wie bei den Sitzungsgrenzen müssen Sie zum Speichern Ihre Identität bestätigen.",
+        "Wenn die Einstellung aktiv ist, führt die erste Anzeige nach der Anmeldung zunächst zu „Identität bestätigen“. Bevor Angaben erscheinen, geben Sie Ihr Passwort und bei eingerichteter Authenticator-App einen App-Code oder einen Wiederherstellungscode ein. Bei einem Konto ohne Passwort genügt der Code. Weitere Anzeigen während derselben Anmeldung erfordern keine Bestätigung. Bei erneuter Anmeldung wird sie wieder verlangt. Eine für eine andere Änderung in derselben Sitzung erteilte Bestätigung der letzten fünf Minuten genügt. Die Anmeldung allein zählt dafür nicht. Kundenportalkonten erhalten diese Abfrage nie. Jede Anzeige wird unabhängig von der Einstellung protokolliert.",
+        "Der Forschungsbereich verwendet Teilnehmercodes. Die Einstellung für die Anzeige erteilt keinen Zugriff auf Studien."
+      ],
+      "items": [
+        {
+          "label": "Identität vor der ersten Anzeige in einer Sitzung bestätigen",
+          "description": "Zeigt „Einmal pro Sitzung erforderlich“ oder „Nicht erforderlich“. Bis zum ersten Speichern gilt „Nicht erforderlich“."
+        },
+        {
+          "label": "Bearbeiten",
+          "description": "Nur mit der Rolle „Administration“ verfügbar. Öffnet das Formular für diese Einstellung."
+        }
+      ]
+    },
+    {
+      "title": "Aktuell geltende Einstellungen",
+      "paragraphs": [
+        "Die Abschnitte „Anmeldung“, „Sitzungen“, „Aufzeichnungen und Verlauf“, „Patienteninformationen“ und „Verbindung“ zeigen die Einstellungen der laufenden Installation. Jede Tabelle hat die Spalten „Einstellung“, „In Kraft“, „Festgelegt durch“ und „Details“. „Festgelegt durch“ zeigt „Diese Version“, „Anwendungskonfiguration“, „Bereitstellungseinstellung“ mit Namen der Einstellung, „Jeweilige Person“, „Konten und Rollen“, „Noch nicht verfügbar“ oder einen der oben bearbeitbaren Abschnitte („Sitzungsgrenzen, siehe oben“, „Zweiter Anmeldefaktor, siehe oben“, „Patienteninformationen anzeigen, siehe oben“). Weicht eine Einstellung von der Konfiguration dieser Version ab, erscheint „In der Anwendungskonfiguration geändert“ mit einem Hinweis, was Sie prüfen können."
+      ],
+      "items": [
+        {
+          "label": "Anmeldung",
+          "description": "„Neue Konten“, „Passwörter“, „Zweiter Anmeldefaktor“, „Zweiten Anmeldefaktor ändern“, „Zugriff und Sicherheitseinstellungen ändern“, „Fehlgeschlagene Anmeldungen“, „Anmeldung mit einem Code per E-Mail“, „Anmeldeprotokoll“ und „Anmeldeverlauf“."
+        },
+        {
+          "label": "Sitzungen",
+          "description": "„Abmeldung bei Inaktivität“, „Maximale Sitzungsdauer“, „Browser schließen“, „Konto deaktivieren“, „Neues Passwort“, „Aktive Sitzungen“, „Sitzungen einer Person beenden“, „Als kompromittiert markiertes Passwort“, „Vom Browser gespeicherte Seiten“, „Eingaben bei der Abmeldung“ und „Sitzungscookie“."
+        },
+        {
+          "label": "Aufzeichnungen und Verlauf",
+          "description": "„Änderungsverlauf“, „Zugriffsprotokolle“ und „Ausgeschlossen aus“."
+        },
+        {
+          "label": "Patienteninformationen",
+          "description": "„Darf Patienteninformationen einsehen“ (Zahl der aktiven Mitarbeitendenkonten mit Rolle und dieser Berechtigung), „Felder mit Patienteninformationen“ („Keine in dieser Version“), „Bestätigung vor der Anzeige“ („Einmal pro Sitzung erforderlich“ oder „Nicht erforderlich“), „Ausgeschlossen aus“ („E-Mails, Protokollen, Auditdetails und aufbewahrten Eingaben“) und „Browserkopien“ („Nicht gespeichert“)."
+        },
+        {
+          "label": "Verbindung",
+          "description": "„HTTPS“ und „Content Security Policy“."
+        },
+        {
+          "label": "Über diese Seite",
+          "description": "Erklärt, dass die Werte beim Öffnen aus der laufenden Anwendung gelesen werden und was „Festgelegt durch“ bedeutet. Die Seite nimmt keine Bewertung vor und bescheinigt keine Einhaltung von Vorgaben oder Standards."
+        }
+      ]
+    },
+    {
+      "title": "Umgang mit Patienteninformationen",
+      "paragraphs": [
+        "„Darf Patienteninformationen einsehen“ ist eine eigene Berechtigung, die aus keiner Rolle folgt, auch nicht aus „Administration“. Ein Superuser kann sie einer Person oder einer Rollengruppe in der Administrationsoberfläche erteilen. Bei direkter Vergabe kann er ein Ablaufdatum angeben. Die Zahl erfasst aktive Mitarbeitendenkonten mit Rolle und aktuell gültiger Berechtigung. Die Regel zum zweiten Anmeldefaktor kann alle Berechtigten zu einem zweiten Faktor verpflichten.",
+        "Zugriffsprotokolle erfassen bei jedem sensiblen Lesezugriff Konto, Zeitpunkt und Anfrage-ID. Die angezeigten Inhalte werden dabei nicht erfasst. Die Anwendung sendet eine Seite nur, wenn sie den Zugriff protokollieren kann. Eine Benachrichtigung nennt nur die Nummer des Datensatzes. Anfrage- und Anmeldeprotokolle enthalten keine Formularwerte oder Datensatzinhalte. Der Änderungsverlauf hält fest, dass ein Feld mit Patienteninformationen geändert wurde, ohne den Wert zu erfassen. Bei einer Abmeldung werden keine Eingaben aus solchen Feldern aufbewahrt. Für jede Antwort in einer angemeldeten Sitzung weist die Anwendung den Browser an, keine Kopie zu speichern. Nach der Abmeldung bleibt daher keine Seitenkopie im Browser.",
+        "Die Hinweise zu Schutzvorkehrungen im Projektverzeichnis beschreiben Betriebsgrenzen und Verantwortlichkeiten. Das betreibende Labor bewertet die eigene Nutzung."
+      ]
+    },
+    {
+      "title": "Verlauf und Navigation",
+      "items": [
+        {
+          "label": "Auf dieser Seite",
+          "description": "Links zu den einzelnen Abschnitten."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Zeigt die 20 jüngsten Änderungen an Sicherheitskontakt und Datenschutzkontakt, Sitzungsgrenzen, der Regel für den zweiten Anmeldefaktor und der Bestätigung vor der Anzeige von Patienteninformationen. Die neueste Änderung steht zuerst. Jeder Eintrag nennt die Änderung samt vorherigem Wert, Person, Zeitpunkt und Grund. Änderungen an der Laborleitung stehen im Laborprofil. Ohne Einträge erscheint „Keine Änderungen erfasst“."
+        }
+      ]
+    }
+  ]
+}

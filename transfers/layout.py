@@ -9,57 +9,65 @@ import io
 import re
 from hashlib import sha256
 
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.validators import RegexValidator
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
+from django.views.decorators.debug import sensitive_variables
 
 from studies.models import validate_code
 from studies.validators import validate_export_text
 
 # Machine name, operator label. The order is part of the saved specification.
 FIELDS = {
-    "study": "Study code",
-    "protocol": "Protocol version",
-    "site": "Site code",
-    "participant": "Participant code",
-    "visit": "Visit",
-    "timepoint": "Time point",
-    "collected_at": "Collected at (UTC)",
-    "specimen": "Specimen barcode",
-    "material": "Specimen type",
-    "test": "Sponsor test code",
-    "result": "Original result",
-    "unit": "Original unit",
-    "release": "Release ID",
-    "revision": "Result revision",
-    "released_at": "Released at (UTC)",
-    "change": "Delivery type",
-    "prior_batch": "Previous transfer",
-    "prior_release": "Previous release ID",
-    "prior_revision": "Previous result revision",
+    "study": gettext_lazy("Study code"),
+    "protocol": gettext_lazy("Protocol version"),
+    "site": gettext_lazy("Site code"),
+    "participant": gettext_lazy("Participant code"),
+    "visit": gettext_lazy("Visit"),
+    "timepoint": gettext_lazy("Time point"),
+    "collected_at": gettext_lazy("Collected at (UTC)"),
+    "specimen": gettext_lazy("Specimen barcode"),
+    "material": gettext_lazy("Specimen type"),
+    "test": gettext_lazy("Sponsor test code"),
+    "result": gettext_lazy("Original result"),
+    "unit": gettext_lazy("Original unit"),
+    "release": gettext_lazy("Release ID"),
+    "revision": gettext_lazy("Result revision"),
+    "released_at": gettext_lazy("Released at (UTC)"),
+    "change": gettext_lazy("Delivery type"),
+    "prior_batch": gettext_lazy("Previous transfer"),
+    "prior_release": gettext_lazy("Previous release ID"),
+    "prior_revision": gettext_lazy("Previous result revision"),
 }
 DEFAULT_HEADERS = {key: key.upper() for key in FIELDS}
+EDC_PROFILE = "EDC1"
+EDC_MAX_BYTES = 1024 * 1024
 validate_header = RegexValidator(
     r"\A[A-Za-z][A-Za-z0-9_]{0,39}\Z",
-    "Start with a letter. Use up to 40 English letters, digits or underscores.",
+    gettext_lazy("Start with a letter. Use up to 40 English letters, digits or underscores."),
 )
 
 
 def validate_mapping(headers, test_codes, *, required_codes):
     if set(headers) != FIELDS.keys():
-        raise ValidationError("Enter a column heading for each field.")
+        raise ValidationError(_("Enter a column heading for each field."))
     if set(test_codes) != set(required_codes):
-        raise ValidationError("The published tests changed. Reload and check the test codes.")
+        raise ValidationError(_("The published tests changed. Reload and check the test codes."))
     if not test_codes:
-        raise ValidationError("Publish a protocol with tests first.")
+        raise ValidationError(_("Publish a protocol with tests first."))
     for value in headers.values():
         validate_header(value)
     for value in test_codes.values():
         if len(value) > 40:
-            raise ValidationError("Use up to 40 characters per sponsor test code.")
+            raise ValidationError(_("Use up to 40 characters per sponsor test code."))
         validate_code(value)
-    for entries, name in ((headers, "heading"), (test_codes, "sponsor test code")):
+    for entries, error in (
+        (headers, _("Use a different heading for each field or test.")),
+        (test_codes, _("Use a different sponsor test code for each field or test.")),
+    ):
         if len({value.casefold() for value in entries.values()}) != len(entries):
-            raise ValidationError(f"Use a different {name} for each field or test.")
+            raise ValidationError(error)
 
 
 def _validate_cell(key, value, ordinal):
@@ -71,8 +79,11 @@ def _validate_cell(key, value, ordinal):
         validate_export_text(value)
     except ValidationError as error:
         raise ValidationError(
-            f"Row {ordinal}: {FIELDS[key]} cannot be exported safely as CSV. "
-            "Check the source for control characters or a leading formula sign."
+            _(
+                "Row %(ordinal)s: %(field)s cannot be exported safely as CSV. "
+                "Check the source for control characters or a leading formula sign."
+            )
+            % {"ordinal": ordinal, "field": FIELDS[key]}
         ) from error
 
 
@@ -90,3 +101,33 @@ def csv_bytes(spec, rows):
 
 def checksum(content):
     return sha256(content).hexdigest()
+
+
+class FrozenFileMismatch(PermissionDenied):
+    """Refuse distribution of a file without preventing authorized history reads."""
+
+
+@sensitive_variables()
+def verified_csv(transfer, rows):
+    """Refuse to distribute or reconcile bytes different from the frozen file."""
+    try:
+        content = csv_bytes(transfer.specification, rows)
+    except ValidationError as exc:
+        raise FrozenFileMismatch(exc.messages[0]) from None
+    if checksum(content) != transfer.checksum:
+        raise FrozenFileMismatch(_("The file checksum does not match the frozen transfer."))
+    return content
+
+
+@sensitive_variables()
+def edc_bytes(transfer, rows):
+    """The EDC1 envelope and its CSV are one checksum-bound file."""
+    content = verified_csv(transfer, rows)
+    if not 1 <= len(rows) <= 100:
+        raise ValidationError(_("An EDC package needs 1 to 100 frozen rows."))
+    header = (
+        f"{EDC_PROFILE},{transfer},{transfer.specification.version},{len(rows)},{transfer.checksum}\r\n"
+    ).encode("ascii")
+    if len(header) + len(content) > EDC_MAX_BYTES:
+        raise ValidationError(_("The EDC package exceeds 1 MiB."))
+    return header + content

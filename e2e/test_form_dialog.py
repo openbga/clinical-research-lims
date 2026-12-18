@@ -295,14 +295,60 @@ def test_edit_dialog_from_the_record_page_reopens_on_error_and_saves_with_a_reas
     assert page.console_errors == []
 
 
+def test_instrument_check_opens_as_a_page_from_the_keyboard(page: Page, sign_in_as):
+    sign_in_as("analyst")
+    page.goto(reverse("instrument-list"))
+    check = page.get_by_role("link", name="Check instrument file", exact=True)
+    check.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(re.compile(re.escape(reverse("instrument-check")) + r"$"))
+    expect(page.get_by_role("heading", name="Check instrument file", level=1)).to_be_visible()
+    expect(page.locator("#vr-form-dialog")).to_be_hidden()
+    assert page.console_errors == []
+
+
+def test_edc_receipt_dialog_opens_from_transfer_and_returns_keyboard_focus(page: Page, sign_in_as):
+    from studies.models import Study
+    from transfers.models import State
+    from transfers.selectors import batches_for
+
+    orbit = Study.objects.get(code="ORBIT-02")
+    sent = batches_for(orbit).get(state=State.SENT)
+    sign_in_as("data_manager")
+    page.goto(reverse("transfer-detail", args=[sent.pk]))
+    origin = page.url
+    trigger = page.get_by_role("link", name="Compare EDC receipt", exact=True)
+    trigger.focus()
+    page.keyboard.press("Enter")
+
+    dialog = page.get_by_role("dialog", name="Compare EDC receipt")
+    expect(dialog).to_be_visible()
+    expect(page).to_have_url(origin)
+    expect(dialog.locator(".modal-dialog")).to_have_class(re.compile(r"\bmodal-lg\b"))
+    expect(field(dialog, "EDC receipt CSV")).to_be_focused()
+    page.keyboard.press("Tab")
+    assert dialog.evaluate("el => el.contains(document.activeElement)")
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    expect(page).to_have_url(origin)
+    expect(trigger).to_be_focused()
+    assert page.console_errors == []
+
+
 def _research_dialog_paths():
     """Use the real demo records at the stages where each form is available."""
+    from django.contrib.auth.models import Permission
+
     from accounts.models import User
+    from accounts.roles import MASKING_CAPABILITY
+    from results.services import decide_request
     from specimens.models import Discrepancy, Specimen
+    from studies import masking
     from studies.models import Study, Visit
+    from studies.protocols import save_requirement
     from transfers.models import State
     from transfers.selectors import batches_for, preview
-    from transfers.services import prepare
+    from transfers.services import compare_acknowledgement, prepare
 
     aurora = Study.objects.get(code="AURORA-01")
     orbit = Study.objects.get(code="ORBIT-02")
@@ -312,6 +358,8 @@ def _research_dialog_paths():
     in_transit = Specimen.objects.get(barcode="AUR-010-A")
     accepted = Specimen.objects.get(barcode="AUR-007-A")
     review = Specimen.objects.get(barcode="AUR-004-B")
+    pending_entry = accepted.test_requests.get()
+    closed = Specimen.objects.get(barcode="AUR-007-B").test_requests.get()
     question = Discrepancy.objects.get(
         specimen__barcode="AUR-006-A", answered_at__isnull=True, resolved_at__isnull=True
     )
@@ -319,13 +367,51 @@ def _research_dialog_paths():
     # so handoff and void both have a prepared transfer to act on.
     sent = batches_for(orbit).get(state=State.SENT)
     manager = User.objects.get(username="demo_data_manager")
+    supervisor = User.objects.get(username="demo_supervisor")
+    decide_request(
+        actor=supervisor,
+        request_id=closed.pk,
+        expected_revision=0,
+        expected_sequence=0,
+        action="close",
+        reason="No result available for this test",
+    )
+    first = plan.requirements.get(test_code="MX1")
+    additional = save_requirement(
+        actor=supervisor,
+        study_id=orbit.pk,
+        protocol_id=draft.pk,
+        expected_revision=draft.revision,
+        plan_id=plan.pk,
+        container_id=first.pk,
+        test_code="MX3",
+        unit="AU",
+        reason="Check the shared container",
+    )
+    supervisor.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
+    decision = dict(actor=supervisor, study_id=orbit.pk, intent="grant", user_id=manager.pk)
+    masking.decide(
+        **decision, token=masking.confirmation_token(**decision), reason="Review file access"
+    )
     prepared = prepare(actor=manager, study_id=aurora.pk, token=preview(manager, aurora).token)
+    comparison, _ = compare_acknowledgement(
+        actor=manager,
+        study_id=orbit.pk,
+        transfer_id=sent.pk,
+        content=f"transfer,release,status\n{sent},{sent.rows.first().cells['release']},rejected\n".encode(),
+    )
     staff_targets = {
         "study-create": [],
         "study-site-add": [orbit.pk],
         "study-site-change": [orbit.study_sites.get().pk],
         "study-member-add": [orbit.pk],
         "study-member-change": [orbit.members.get(user__username="demo_analyst").pk],
+        "study-masking-protect": [
+            orbit.pk,
+            orbit.current_protocol().plans.get(day=1).requirements.get(test_code="MX1").pk,
+        ],
+        "study-masking-grant": [orbit.pk, User.objects.get(username="demo_analyst").pk],
+        "study-masking-revoke": [orbit.pk, manager.pk],
         "protocol-amend": [aurora.current_protocol().pk],
         "protocol-edit": [draft.pk],
         "protocol-publish": [draft.pk],
@@ -333,7 +419,9 @@ def _research_dialog_paths():
         "plan-edit": [plan.pk],
         "plan-remove": [plan.pk],
         "requirement-add": [plan.pk],
+        "requirement-test-add": [first.pk],
         "requirement-edit": [plan.requirements.get(test_code="MX1").pk],
+        "requirement-move": [additional.pk],
         "requirement-remove": [plan.requirements.get(test_code="MX2").pk],
         "participant-create": [orbit.pk],
         "visit-create": [pending.participant_id],
@@ -348,9 +436,16 @@ def _research_dialog_paths():
         "discrepancy-resolve": [question.pk],
         "result-entry": [accepted.pk],
         "result-review": [review.pk],
+        "result-request-entry": [pending_entry.pk],
+        "result-request-review": [review.test_requests.get().pk],
+        "result-request-close": [pending_entry.pk],
+        "result-request-reopen": [closed.pk],
         "transfer-specification": [orbit.pk],
         "transfer-handoff": [prepared.pk],
         "transfer-response": [sent.pk],
+        "transfer-compare": [sent.pk],
+        "transfer-edc-compare": [sent.pk],
+        "transfer-review": [sent.pk, comparison.pk],
         "transfer-void": [prepared.pk],
         # Check normal handoff first. Prior delivery needs a superseded preparation.
         "transfer-prior-delivery": [prepared.pk],

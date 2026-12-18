@@ -1,0 +1,99 @@
+{
+  "title": "Registrar envío",
+  "purpose": "Registre la declaración original del centro para una visita programada.",
+  "summary": "Asocie cada recipiente previsto con su código de barras y confirme las omisiones. Revise los datos antes de guardar. La visita admite un solo manifiesto, que queda en modo de solo lectura.",
+  "tasks": [
+    {
+      "title": "Registrar un envío",
+      "steps": [
+        "Compruebe [[Estudio]], [[Participante]], [[Centro]] y [[Programada]] con los registros del centro.",
+        "Indique la [[Referencia del manifiesto]] y, si la conoce, la [[Hora de toma de muestra]]. Compruebe la [[Hora de envío]]. Use la zona horaria del [[Intervalo planificado]].",
+        "Introduzca un código de barras por recipiente físico. El campo muestra todos sus códigos de prueba programados.",
+        "Revise todos los datos y seleccione [[Registrar envío]]."
+      ]
+    },
+    {
+      "title": "Declarar un recipiente omitido",
+      "steps": [
+        "Deje un código de barras en blanco solo si el centro no envió ese recipiente.",
+        "Si el centro no envió nada, use la referencia del centro e indique en [[Hora de envío]] cuándo registró la omisión.",
+        "Marque la casilla debajo de los campos de código de barras y seleccione [[Registrar envío]].",
+        "En la visita, abra [[Consultas del laboratorio]] para ver la consulta de cada omisión."
+      ]
+    },
+    {
+      "title": "Corregir un problema antes de guardar",
+      "steps": [
+        "Revise los campos señalados. Corrija cualquier error de transcripción del código de barras. Si lo introdujo tal como está impreso y sigue sin estar disponible, comuníquese con el laboratorio.",
+        "Si los datos de la visita no coinciden, seleccione [[Cancelar]] y abra la visita correcta."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use solo códigos. Omita nombres y otros datos personales en todos los campos.",
+    "Deje [[Hora de toma de muestra]] en blanco si la desconoce. Una fecha fuera del [[Intervalo planificado]] abre una consulta sobre la toma por cada código introducido.",
+    "Una referencia puede abarcar varias visitas. Registre una declaración por visita. Cada código de barras debe ser único en el laboratorio.",
+    "Un código de barras en blanco abre una consulta al confirmar la omisión. Seleccione [[Cancelar]] si aún tiene que comprobar qué se envió.",
+    "Si alguien registra el manifiesto primero, vuelva a la visita y consulte [[Manifiesto de envío]]."
+  ],
+  "sections": [
+    {
+      "title": "Comprobación de la visita",
+      "paragraphs": [
+        "Necesita acceso vigente en el portal al centro y a la organización, una asignación activa del centro al estudio y una visita programada con requisitos publicados. Cada visita admite un solo manifiesto. El laboratorio debe restablecer primero las visitas no realizadas o canceladas."
+      ],
+      "items": [
+        {
+          "label": "Encabezado de la visita",
+          "description": "El nombre de la visita y, si se especificó, el punto temporal. Estudio y Participante muestran los códigos de la visita. Centro indica su nombre y el código en el estudio. Programada indica la fecha prevista. Estos datos son de solo lectura."
+        },
+        {
+          "label": "Intervalo planificado",
+          "description": "La primera y la última fecha permitidas por el protocolo de la visita, ambas incluidas. Si aparece una sola fecha, el intervalo se limita a ese día. La zona horaria que aparece debajo de las fechas es la del laboratorio."
+        },
+        {
+          "label": "Referencia del manifiesto",
+          "description": "Referencia del envío o del centro. Es obligatoria y admite hasta 80 caracteres. Puede compartir una referencia de transporte entre visitas. Si no hubo envío, use una referencia codificada del centro."
+        },
+        {
+          "label": "Hora de toma de muestra",
+          "description": "Fecha y hora opcionales para toda la visita. Deje el campo en blanco si las desconoce. Use la hora local del laboratorio, que debe coincidir con la del envío o ser anterior, sin estar en el futuro. La comprobación con el intervalo planificado usa la fecha de toma."
+        },
+        {
+          "label": "Hora de envío",
+          "description": "Fecha y hora obligatorias. El valor inicial es la hora actual del laboratorio. Introduzca la hora real de envío o, si no se envió nada, la hora en que el centro registró la omisión. No se admiten fechas y horas futuras."
+        },
+        {
+          "label": "Fuera del intervalo planificado",
+          "description": "Puede declarar una fecha real fuera del intervalo. Cada recipiente enviado tendrá una consulta sobre el momento de la toma para que el laboratorio la revise. Cada omisión confirmada tiene su propia consulta. Después de guardar, revise Consultas del laboratorio."
+        }
+      ]
+    },
+    {
+      "title": "Declaración de los recipientes previstos",
+      "items": [
+        {
+          "label": "Código de barras",
+          "description": "Cada campo corresponde a un recipiente e indica su tipo y los códigos de todas sus pruebas, con la primera al inicio. Introduzca el código tal como está impreso. Use hasta 80 caracteres y empiece con una letra o cifra. Se admiten letras A a Z y a a z, cifras, punto, guion bajo, dos puntos, barra, signo más y guion. El código debe ser único aunque cambie el uso de mayúsculas."
+        },
+        {
+          "label": "Confirmo que cada código de barras en blanco corresponde a un recipiente que el centro no envió.",
+          "description": "Si deja un código de barras vacío, confirme la omisión con la casilla debajo de los campos. Cada línea vacía confirmada abre una discrepancia sobre ese recipiente, aunque se hayan solicitado varias pruebas."
+        },
+        {
+          "label": "Registrar envío",
+          "description": "Guarda toda la declaración y vuelve a la visita. Cada código de barras empieza como Pendiente de recepción. Cada omisión confirmada figura como No enviado. El manifiesto queda en modo de solo lectura. Si necesita corregirlo, comuníquese con el laboratorio. El bloqueo del estudio impide registrar el envío en el portal."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Sale del formulario sin guardar y vuelve a la visita. En la página completa del formulario, el nombre de la visita vuelve al registro y Visitas del estudio abre la lista."
+        }
+      ],
+      "paragraphs": [
+        "Un código de barras repetido o una omisión sin confirmar impiden guardar toda la declaración. Si ya se guardó un manifiesto, ábralo desde la visita. Si la visita dejó de estar disponible, contacte con el laboratorio.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra los valores no vacíos que el formulario puede mostrar. Si no hay ninguno, vuelve al registro. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios.",
+        "Use Tab para pasar al siguiente código de barras. Si hay un error de campo en el cuadro de diálogo, se conservan los datos y el foco vuelve al primer campo no válido. Si la lista de campos está desactualizada, vuelva a cargar la visita y compruebe los requisitos antes de intentarlo de nuevo."
+      ]
+    }
+  ]
+}

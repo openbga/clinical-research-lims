@@ -1,0 +1,81 @@
+{
+  "title": "Comparer l’accusé de réception",
+  "purpose": "Comparez le CSV du promoteur à un transfert livré.",
+  "summary": "Vérifiez quelles libérations figées le promoteur a acceptées, rejetées ou laissées sans réponse. La décision pour l’ensemble du fichier est consignée séparément.",
+  "tasks": [
+    {
+      "title": "Contrôler une réponse par rapport au fichier livré",
+      "steps": [
+        "Vérifiez l’étude, le promoteur et le numéro de transfert dans le justificatif de livraison.",
+        "Sélectionnez un fichier dans [[CSV de l’accusé de réception]].",
+        "Sélectionnez [[Comparer l’accusé de réception]] et examinez les écarts."
+      ]
+    },
+    {
+      "title": "Corriger un fichier qui ne passe pas les contrôles",
+      "steps": [
+        "Vérifiez la ligne indiquée dans le fichier d’origine. L’en-tête compte comme ligne 1.",
+        "Vérifiez le numéro de transfert, même si un autre transfert contient les mêmes libérations.",
+        "Obtenez un fichier corrigé si nécessaire, puis sélectionnez-le."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Conservez la réponse d’origine selon votre accord de transfert. Le fichier importé, son nom et les identifiants de libération inconnus sont écartés.",
+    "Une réémission peut reprendre les mêmes identifiants de libération. Chaque ligne doit porter le numéro de transfert de cette livraison.",
+    "Un fichier identique octet pour octet rouvre la comparaison existante. Un fichier modifié crée une nouvelle comparaison et laisse les vérifications précédentes ouvertes.",
+    "Une réponse peut couvrir toutes les libérations et comporter des rejets."
+  ],
+  "sections": [
+    {
+      "title": "Fichier et accès",
+      "items": [
+        {
+          "label": "Transfert, étude et promoteur",
+          "description": "Vérifiez le nom du fichier livré, le code de l’étude et le destinataire. La remise doit avoir été consignée, y compris s’il s’agit d’une livraison antérieure vérifiée. La comparaison reste possible après la réponse finale ou une correction ultérieure. Les fichiers préparés sans remise ou annulés ne sont pas admissibles."
+        },
+        {
+          "label": "CSV de l’accusé de réception",
+          "description": "Sélectionnez un seul fichier .csv de 128 Kio au maximum. Utilisez UTF-8, avec ou sans marque d’ordre des octets. Saisissez l’en-tête transfer,release,status dans cet ordre, suivi de 1 à 500 lignes. Chaque ligne doit contenir trois champs. Omettez les lignes vides, les espaces autour des valeurs, les données identifiantes et les résultats."
+        }
+      ],
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts. Dans une étude comportant des analyses protégées, comparer un accusé de réception exige une autorisation nominative en cours de validité, même si vous chargez à nouveau le même CSV.",
+        "Utilisez ce formulaire pour l’accusé à trois colonnes. Pour un accusé EDC, choisissez Comparer l’accusé de réception EDC sur le transfert."
+      ]
+    },
+    {
+      "title": "Colonnes CSV",
+      "items": [
+        {
+          "label": "transfer",
+          "description": "Répétez le numéro de transfert exact sur chaque ligne, par exemple TR-000123. Omettez l’extension .csv. Un numéro différent sur une seule ligne empêche toute comparaison."
+        },
+        {
+          "label": "release",
+          "description": "Utilisez l’identifiant de libération figé du fichier livré. Saisissez de 1 à 19 chiffres, le premier étant compris entre 1 et 9. L’identifiant reste le même quel que soit l’en-tête de la colonne dans votre spécification."
+        },
+        {
+          "label": "status",
+          "description": "Utilisez accepted ou rejected en minuscules. Exemple de ligne : TR-000123,45,accepted. Prévoyez une réponse par libération."
+        }
+      ],
+      "paragraphs": [
+        "Convenez de ce format et du traitement des écarts avec le promoteur. La spécification de sortie enregistrée s’applique uniquement au CSV livré."
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Comparer l’accusé de réception",
+          "description": "Contrôle la réponse à partir des lignes enregistrées pour cette livraison. Un fichier mal formé est refusé sans enregistrement. Pour un fichier valide, la somme de contrôle, le compte, la date et l’heure, les décomptes et les écarts sont consignés. Les libérations sans réponse, les identifiants inconnus, les réponses en double et les rejets alimentent la file Accusés de réception à vérifier. Le verrouillage de l’étude empêche les nouvelles comparaisons. Les comparaisons précédentes restent accessibles depuis le transfert."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au transfert sans enregistrer la comparaison."
+        }
+      ]
+    }
+  ]
+}

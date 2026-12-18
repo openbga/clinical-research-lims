@@ -1,0 +1,58 @@
+{
+  "title": "Aufbewahrungstransfer erfassen",
+  "purpose": "Erfassen Sie einen Standortwechsel für einen eingegangenen Behälter oder ein Aliquot.",
+  "summary": "Ergänzen Sie den Aufbewahrungsverlauf um den tatsächlichen Zeitpunkt und den neuen Standort. Eingang und Eignungsentscheidung bleiben bestehen.",
+  "tasks": [
+    {
+      "title": "Eine Bewegung erfassen",
+      "steps": [
+        "Prüfen Sie, ob der Barcode zu dem Behälter oder Aliquot gehört, dessen Standort sich geändert hat.",
+        "Prüfen Sie die [[Transferzeit]] und geben Sie unter [[Neuer Standort]] den Standortcode ein.",
+        "Wählen Sie [[Aufbewahrungstransfer erfassen]]."
+      ]
+    },
+    {
+      "title": "Den Transfer prüfen",
+      "steps": [
+        "Kehren Sie zur Probe zurück und prüfen Sie den Eintrag [[Zuletzt erfasster Standort]].",
+        "Suchen Sie unter [[Aufbewahrung]] die neue Zeile und vergleichen Sie Ereigniszeit und Erfassungszeit."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Der neue Standort muss sich vom zuletzt erfassten Standort unterscheiden.",
+    "Der Transfer darf zeitlich nicht vor der letzten Bewegung dieses Behälters liegen.",
+    "Eine Sperre wegen des Entnahmezeitpunkts oder der Eignung bleibt nach einem Transfer bestehen.",
+    "Ein Aliquot hat einen eigenen Aufbewahrungsverlauf. Der Standort der Ursprungsprobe wird nicht auf das Aliquot übertragen.",
+    "Ein Standortwechsel gilt für den physischen Behälter, auch wenn mehrere Tests seinen Barcode teilen."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtfelder",
+      "items": [
+        {
+          "label": "Transferzeit",
+          "description": "Geben Sie die Ortszeit des Labors ein. Vorgabe ist die aktuelle Uhrzeit. Der Zeitpunkt muss bei oder nach dem letzten Ereignis für diesen Behälter liegen und darf nicht in der Zukunft liegen."
+        },
+        {
+          "label": "Neuer Standort",
+          "description": "Geben Sie einen anderen Standortcode mit bis zu 120 Zeichen ein. Der Eintrag wird zum zuletzt erfassten Standort."
+        }
+      ]
+    },
+    {
+      "title": "Zulässige Datensätze und Verlauf",
+      "paragraphs": [
+        "Die Aktion ist für angenommene Primärproben, wegen des Entnahmezeitpunkts oder beim Eingang gesperrte Behälter und Aliquote verfügbar. Unterwegs befindliche, nicht versandte, fehlende oder abgelehnte Behälter sind ausgeschlossen. Beim Speichern wird ein Ereignis mit dem Konto und der Erfassungszeit hinzugefügt. Frühere Bewegungen lassen sich nicht ändern."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Auch bei gesperrter Studie können Sie frühere Aufbewahrungseinträge einsehen. Ein neuer Transfer setzt eine offene Studie voraus.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ die nicht leeren Werte an, die das Formular anzeigen kann. Gibt es keine solchen Werte, kehren Sie zum Datensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "Ajouter ou modifier une exigence",
+  "purpose": "Créez un contenant attendu distinct ou modifiez une analyse dans le brouillon.",
+  "summary": "Indiquez le type d’échantillon, l’analyse et le format du résultat pour une visite et un point temporel. Chaque code d’analyse ne peut y figurer qu’une seule fois.",
+  "tasks": [
+    {
+      "title": "Ajouter un contenant attendu",
+      "steps": [
+        "Vérifiez l’étude, la version et la visite indiquées dans le formulaire.",
+        "Saisissez le [[Type d’échantillon]] et le [[Code d’analyse]], puis choisissez le [[Format du résultat]].",
+        "En Numérique, renseignez [[Unité]]. En Codé, renseignez [[Codes autorisés]] dans l’ordre, à raison d’un par ligne. En Qualitatif, laissez les deux champs vides.",
+        "Sélectionnez [[Ajouter une exigence]] et vérifiez la nouvelle ligne dans le protocole."
+      ]
+    },
+    {
+      "title": "Corriger une exigence existante",
+      "steps": [
+        "Ouvrez son code d’analyse dans le brouillon, puis modifiez les champs concernés.",
+        "Indiquez un [[Motif]] puis sélectionnez [[Enregistrer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ajouter une exigence crée un contenant distinct même si un autre est du même type. Choisissez Ajouter une analyse sur la première analyse pour partager le contenant.",
+    "Un code d’analyse peut servir à plusieurs visites. Les correspondances du promoteur valent pour toutes les versions. Utilisez des codes locaux distincts s’il exige des codes différents.",
+    "Après modification d’un brouillon, les visites déjà planifiées et les réceptions correspondantes sont conservées.",
+    "Convenez avec le promoteur de la signification des codes. Le fichier transmis reprend le code de résultat à l’identique, y compris les zéros initiaux."
+  ],
+  "sections": [
+    {
+      "title": "Contenant attendu",
+      "items": [
+        {
+          "label": "Type d’échantillon",
+          "description": "Obligatoire, 80 caractères au maximum. Une analyse supplémentaire hérite du type d’échantillon de la première et l’affiche en lecture seule. Modifier le type sur la première analyse met à jour toutes celles du contenant."
+        },
+        {
+          "label": "Code d’analyse",
+          "description": "Obligatoire et unique au sein de la visite et du point temporel prévus, quel que soit le contenant. Le code de la première analyse identifie son contenant. Pour changer de contenant, utilisez Déplacer l’analyse."
+        },
+        {
+          "label": "Format du code",
+          "description": "Commencez par une lettre ou un chiffre. Utilisez jusqu’à 40 caractères parmi les lettres, les chiffres, les points, les traits d’union, les barres obliques et les tirets bas. Pour une même visite planifiée au même moment du protocole, deux codes d’analyse doivent différer autrement que par la casse."
+        },
+        {
+          "label": "Format du résultat",
+          "description": "Obligatoire. Numérique est le format par défaut pour une mesure. Qualitatif accepte une observation courte sur une seule ligne. Codé limite le résultat à une seule valeur de la liste de cette exigence. Quel que soit le format, excluez les informations identifiantes et les affectations de traitement."
+        },
+        {
+          "label": "Unité",
+          "description": "Obligatoire uniquement pour le format Numérique, jusqu’à 30 caractères. Le laboratoire communique le résultat dans cette unité. Laissez le champ vide pour les formats Qualitatif et Codé."
+        },
+        {
+          "label": "Codes autorisés",
+          "description": "Obligatoire uniquement pour le format Codé. Saisissez de 1 à 100 codes, à raison d’un par ligne, dans l’ordre où les analystes doivent les voir. Respectez les règles de caractères du champ Code d’analyse. Les espaces, les lignes vides et les doublons sont interdits. Deux codes doivent différer autrement que par la casse. Par exemple, 007 et A-2 sont deux choix distincts. À la saisie comme à l’importation des résultats, reproduisez exactement le code autorisé, y compris la casse et les zéros initiaux. Laissez ce champ vide pour les formats Numérique et Qualitatif."
+        },
+        {
+          "label": "Texte pour les transferts",
+          "description": "Saisissez le texte sur une seule ligne, sans caractères de contrôle ni signe =, +, - ou @ en début de ligne. Le laboratoire transmet ces libellés tels quels au promoteur."
+        },
+        {
+          "label": "Motif de la modification",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Si le brouillon change",
+          "description": "Toute modification de ce brouillon incrémente sa révision. Si une personne l’a modifié ou publié, rechargez le protocole et vérifiez son nouvel état avant de réessayer."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés et réessayez. Après une erreur dans le dialogue, le focus revient au premier champ signalé comme invalide.",
+        "Chaque visite planifiée conserve le format et la liste de codes de la version publiée qui la régit. Le fichier transmis au promoteur conserve le code de résultat local. Convenez séparément de la conversion éventuelle de ces codes en libellés descriptifs et de la correspondance des codes d’analyse du promoteur.",
+        "L’étude doit encore être ouverte lorsque vous enregistrez une exigence.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications.",
+        "Après l’enregistrement, le protocole s’ouvre sur la visite concernée pour vous permettre de vérifier ses exigences."
+      ]
+    }
+  ]
+}

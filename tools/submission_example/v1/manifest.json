@@ -1,0 +1,259 @@
+{
+  "batch": "TR-000042",
+  "columns": [
+    [
+      "study",
+      "STUDY"
+    ],
+    [
+      "protocol",
+      "PROTOCOL"
+    ],
+    [
+      "site",
+      "SITE"
+    ],
+    [
+      "participant",
+      "PARTICIPANT"
+    ],
+    [
+      "visit",
+      "VISIT"
+    ],
+    [
+      "timepoint",
+      "TIMEPOINT"
+    ],
+    [
+      "collected_at",
+      "COLLECTED_AT"
+    ],
+    [
+      "specimen",
+      "SPECIMEN"
+    ],
+    [
+      "material",
+      "MATERIAL"
+    ],
+    [
+      "test",
+      "TEST"
+    ],
+    [
+      "result",
+      "RESULT"
+    ],
+    [
+      "unit",
+      "UNIT"
+    ],
+    [
+      "release",
+      "RELEASE"
+    ],
+    [
+      "revision",
+      "REVISION"
+    ],
+    [
+      "released_at",
+      "RELEASED_AT"
+    ],
+    [
+      "change",
+      "CHANGE"
+    ],
+    [
+      "prior_batch",
+      "PRIOR_BATCH"
+    ],
+    [
+      "prior_release",
+      "PRIOR_RELEASE"
+    ],
+    [
+      "prior_revision",
+      "PRIOR_REVISION"
+    ]
+  ],
+  "csv_sha256": "c09df7033fc6817fb1c723b82b8aae0f238316f1748240285c3b0501d7e33d7c",
+  "rows": [
+    {
+      "cells": {
+        "change": "REISSUE",
+        "collected_at": "",
+        "material": "Matrix A",
+        "participant": "LOCAL-08",
+        "prior_batch": "TR-000041",
+        "prior_release": "101",
+        "prior_revision": "1",
+        "protocol": "Version 1",
+        "release": "101",
+        "released_at": "2025-04-01T09:00:00Z",
+        "result": "-0.3400",
+        "revision": "1",
+        "site": "SITE-SIM-03",
+        "specimen": "SIM-BOX-8",
+        "study": "DEMO-07",
+        "test": "A1",
+        "timepoint": "",
+        "unit": "AU",
+        "visit": "Baseline"
+      },
+      "ordinal": 1,
+      "previous": {
+        "batch": "TR-000041",
+        "release": "101",
+        "revision": "1",
+        "specimen": "SIM-BOX-8",
+        "state": "rejected",
+        "test_code": "MX1",
+        "unit": "AU",
+        "value": "-0.3400"
+      },
+      "requirement": {
+        "allowed_codes": [],
+        "format": "numeric",
+        "material": "Matrix A",
+        "protocol": "Version 1",
+        "test_code": "MX1",
+        "timepoint": "",
+        "unit": "AU",
+        "visit": "Baseline"
+      },
+      "result": {
+        "code": "",
+        "decimal_places": 4,
+        "decision": "release",
+        "number": "-0.340000000000",
+        "qc": "pass",
+        "qualitative": "",
+        "release": "101",
+        "released_at": "2025-04-01T09:00:00Z",
+        "revision": "1",
+        "specimen": "SIM-BOX-8",
+        "test_code": "MX1",
+        "unit": "AU"
+      }
+    },
+    {
+      "cells": {
+        "change": "CORRECTION",
+        "collected_at": "",
+        "material": "Matrix A",
+        "participant": "LOCAL-08",
+        "prior_batch": "TR-000041",
+        "prior_release": "102",
+        "prior_revision": "1",
+        "protocol": "Version 1",
+        "release": "103",
+        "released_at": "2025-04-02T09:00:00Z",
+        "result": "007",
+        "revision": "2",
+        "site": "SITE-SIM-03",
+        "specimen": "SIM-BOX-8",
+        "study": "DEMO-07",
+        "test": "A2",
+        "timepoint": "",
+        "unit": "",
+        "visit": "Baseline"
+      },
+      "ordinal": 2,
+      "previous": {
+        "batch": "TR-000041",
+        "release": "102",
+        "revision": "1",
+        "specimen": "SIM-BOX-8",
+        "state": "rejected",
+        "test_code": "MX2",
+        "unit": "",
+        "value": "A-2"
+      },
+      "requirement": {
+        "allowed_codes": [
+          "007",
+          "A-2"
+        ],
+        "format": "coded",
+        "material": "Matrix A",
+        "protocol": "Version 1",
+        "test_code": "MX2",
+        "timepoint": "",
+        "unit": "",
+        "visit": "Baseline"
+      },
+      "result": {
+        "code": "007",
+        "decimal_places": null,
+        "decision": "release",
+        "number": null,
+        "qc": "pass",
+        "qualitative": "",
+        "release": "103",
+        "released_at": "2025-04-02T09:00:00Z",
+        "revision": "2",
+        "specimen": "SIM-BOX-8",
+        "test_code": "MX2",
+        "unit": ""
+      }
+    },
+    {
+      "cells": {
+        "change": "NEW",
+        "collected_at": "",
+        "material": "Matrix A",
+        "participant": "LOCAL-08",
+        "prior_batch": "",
+        "prior_release": "",
+        "prior_revision": "",
+        "protocol": "Version 1",
+        "release": "104",
+        "released_at": "2025-04-03T09:00:00Z",
+        "result": "Band  \"Z\", café",
+        "revision": "1",
+        "site": "SITE-SIM-03",
+        "specimen": "SIM-BOX-8",
+        "study": "DEMO-07",
+        "test": "A3",
+        "timepoint": "",
+        "unit": "",
+        "visit": "Baseline"
+      },
+      "ordinal": 3,
+      "previous": null,
+      "requirement": {
+        "allowed_codes": [],
+        "format": "qualitative",
+        "material": "Matrix A",
+        "protocol": "Version 1",
+        "test_code": "MX3",
+        "timepoint": "",
+        "unit": "",
+        "visit": "Baseline"
+      },
+      "result": {
+        "code": "",
+        "decimal_places": null,
+        "decision": "release",
+        "number": null,
+        "qc": "pass",
+        "qualitative": "Band  \"Z\", café",
+        "release": "104",
+        "released_at": "2025-04-03T09:00:00Z",
+        "revision": "1",
+        "specimen": "SIM-BOX-8",
+        "test_code": "MX3",
+        "unit": ""
+      }
+    }
+  ],
+  "specification": 2,
+  "test_codes": {
+    "MX1": "A1",
+    "MX2": "A2",
+    "MX3": "A3",
+    "MX4": "A4"
+  }
+}

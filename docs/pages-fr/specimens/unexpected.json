@@ -1,0 +1,68 @@
+{
+  "title": "Enregistrer une arrivée imprévue",
+  "purpose": "Ajoutez un contenant absent du manifeste à la visite sans modifier la déclaration.",
+  "summary": "Utilisez ce formulaire après avoir vérifié le manifeste d’origine. Un contenant imprévu est bloqué séparément et ne peut remplacer un contenant manquant ou omis.",
+  "tasks": [
+    {
+      "title": "Vérifier la visite",
+      "steps": [
+        "Comparez l’étude, le centre, le code du participant et la visite au manifeste d’origine.",
+        "Si le code-barres y figure déjà, sélectionnez [[Annuler]] et ouvrez la ligne correspondante."
+      ]
+    },
+    {
+      "title": "Enregistrer le contenant supplémentaire",
+      "steps": [
+        "Saisissez le [[Code-barres]] et le [[Type d’échantillon]].",
+        "Vérifiez l’[[Heure de réception]] et saisissez le [[Lieu de réception]].",
+        "Expliquez l’arrivée du contenant dans [[Motif du blocage]], puis sélectionnez [[Enregistrer une arrivée imprévue]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "L’expédition doit déjà être enregistrée pour pouvoir consigner une arrivée supplémentaire.",
+    "Le laboratoire consigne un blocage et ouvre une demande distincte pour le centre.",
+    "La clôture de la demande entraîne le rejet du contenant. Aucune analyse prévue ne lui est attribuée."
+  ],
+  "sections": [
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Code-barres",
+          "description": "Utilisez un code-barres unique de 80 caractères maximum. Commencez par une lettre ou un chiffre. Seuls les caractères A à Z, a à z, les chiffres, le point, le trait de soulignement, les deux-points, la barre oblique, le signe plus et le trait d’union sont autorisés. Une différence de casse ne suffit pas à rendre un code-barres unique."
+        },
+        {
+          "label": "Type d’échantillon",
+          "description": "Décrivez le contenant imprévu avec du texte codé sans données identifiantes, en 120 caractères maximum. Le type apparaît dans la visite sur le portail du centre."
+        },
+        {
+          "label": "Heure de réception",
+          "description": "Saisissez l’heure d’arrivée en heure locale du laboratoire. L’heure actuelle est proposée par défaut. Elle doit être comprise entre l’heure d’expédition pour la visite et le moment présent."
+        },
+        {
+          "label": "Lieu de réception",
+          "description": "Saisissez un code d’emplacement de 120 caractères maximum. L’enregistrement de la réception ouvre l’historique de garde."
+        },
+        {
+          "label": "Motif du blocage",
+          "description": "Expliquez en 500 caractères maximum pourquoi l’arrivée était imprévue. Le centre voit une demande formulée de manière standard. Le constat interne reste au laboratoire."
+        }
+      ]
+    },
+    {
+      "title": "Arrivées supplémentaires",
+      "paragraphs": [
+        "L’enregistrement ouvre la fiche du nouvel échantillon. Celui-ci figure sous Arrivées supplémentaires dans la visite. Les totaux des contenants attendus, déclarés et reçus pour les lignes prévues restent inchangés. Son code-barres ne peut pas servir à réceptionner une autre ligne."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "Le verrouillage de l’étude empêche d’enregistrer une nouvelle arrivée.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

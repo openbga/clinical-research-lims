@@ -1,0 +1,77 @@
+{
+  "title": "Formulario de contacto del laboratorio",
+  "purpose": "Registre, modifique o borre el contacto de seguridad, el contacto de privacidad o la dirección del laboratorio e indique el motivo.",
+  "summary": "Indique la persona u oficina a cargo de la seguridad, la privacidad o la dirección del laboratorio, o borre el registro. Indique el motivo. Solo el rol Administrador puede abrir esta página.",
+  "tasks": [
+    {
+      "title": "Registrar o modificar un contacto",
+      "steps": [
+        "Introduzca el [[Nombre u oficina]] y, si corresponde, el cargo, el correo electrónico o el teléfono.",
+        "Escriba el [[Motivo]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Borrar un contacto",
+      "steps": [
+        "Vacíe todos los campos, escriba el [[Motivo]] y seleccione [[Guardar cambios]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El personal ve este contacto en el perfil del laboratorio. Las cuentas del portal de clientes carecen de acceso a este dato.",
+    "La aplicación no usa los datos de los contactos ni de la dirección del laboratorio para verificar información ni conceder permisos a ninguna cuenta.",
+    "Si indica cualquier otro dato, debe indicar el nombre de la persona u oficina.",
+    "Si otra persona cambió el contacto desde que abrió el formulario, se rechaza el guardado y se conserva lo que introdujo. Recargue y compare primero."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "El título indica qué contacto está editando. Puede ser Editar contacto de seguridad, Editar contacto de privacidad o Editar dirección del laboratorio. Los espacios consecutivos dentro de cada valor se reducen a uno antes de guardar. Al guardar o cancelar vuelve a Configuración de seguridad si abrió el formulario allí. En los demás casos, vuelve al perfil del laboratorio."
+      ],
+      "items": [
+        {
+          "label": "Nombre u oficina",
+          "description": "Hasta 160 caracteres. Nombre de la persona u oficina, por ejemplo, Oficina de Seguridad de la Información. Es obligatorio si se introduce cualquier otro dato. En ese caso, si falta, se rechaza el guardado y aparece Indique el nombre de la persona u oficina."
+        },
+        {
+          "label": "Cargo o función",
+          "description": "Opcional, hasta 160 caracteres. Tal como el laboratorio denomina el cargo."
+        },
+        {
+          "label": "Correo electrónico",
+          "description": "Opcional, hasta 254 caracteres. Debe ser una dirección de correo electrónico válida."
+        },
+        {
+          "label": "Teléfono",
+          "description": "Opcional, hasta 40 caracteres, por ejemplo, 555-0100."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 2000 caracteres. Se conserva junto con el cambio en el historial del perfil del laboratorio."
+        }
+      ]
+    },
+    {
+      "title": "Guardado",
+      "items": [
+        {
+          "label": "Guardar cambios",
+          "description": "Guarda y vuelve con un mensaje como Se guardó el contacto: Contacto de seguridad. Si guarda sin modificar nada, aparece No hay cambios que guardar. Se audita el cambio con los valores anteriores y posteriores y el motivo. Una nota de la página lo indica."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve sin guardar."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Si el contacto cambió desde que abrió el formulario, se rechaza el guardado con un mensaje que indica que cambió. Se conserva lo que introdujo."
+        },
+        {
+          "label": "No hay un laboratorio configurado",
+          "description": "Si el laboratorio aún no está configurado, la página lo indica en lugar de mostrar los campos."
+        }
+      ]
+    }
+  ]
+}

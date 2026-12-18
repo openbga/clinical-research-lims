@@ -10,11 +10,11 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 
 | Package | Responsibility |
 | --- | --- |
-| `studies` | Study membership, investigator sites, protocol versions, participant codes and visit schedules |
+| `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules, result masking and study closeout |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
 | `specimens` | Manifests, reconciliation, custody, aliquot lineage, discrepancies and the eligible-specimen query |
-| `results` | Numeric observations, signed CSV previews, independent review and the released-revision query |
-| `transfers` | Sponsor layouts, frozen CSV files, handoff events and reissue references |
+| `results` | Test requests, result revisions in the published format, signed CSV previews, instrument attempt receipts, independent review and request decisions |
+| `transfers` | Sponsor layouts, frozen CSV files, EDC packages, handoff and response events, acknowledgement comparisons and reissue references |
 | `config` | Runtime settings, URL configuration, logging and the digests the security settings compare |
 | `accounts` | User identities, roles, explicit capabilities and their end dates, authentication and its limits, sessions, sign-in history, the second-factor rule's enforcement, compromised passwords, Confirm it is you (before a change to access or security settings), deactivation records, kept typing, the account administration console and the initial setup command |
 | `core` | Laboratory profile (logo, certificates, privacy, security and laboratory director contacts), the security settings facts (patient information among them), session limits, the second-factor rule and the rule for confirming before the first reveal of patient information, the marking of fields that hold patient information, audit events, access records, sign-offs, record retention statement, navigation, preferences, page help, lists and grids, announcements, What's new and the changelog, shared controls, request logging and limits, security headers, error pages and the demonstration commands |
@@ -44,20 +44,45 @@ help (`docs/pages`).
 A scheduled visit points to a plan in a published protocol. Draft revisions advance on
 changes to the schedule. Published plans are protected at the database boundary. An
 amendment copies the schedule into a new draft. Existing visit references and transfers
-retain their historical meaning.
+retain their historical meaning, including the container groups, result formats, units
+and allowed codes on the original requirements. Groups are explicit within a plan and
+share a specimen type. The first test identifies the expected container.
 
 For a write, hold the acting account before the study row and recheck the active assignment.
-Operations that touch the same work then lock the applicable visit, specimen or result in
-that order. Site dispatch and laboratory reconciliation share the same service decisions.
-The database enforces one original dispatch per visit and one primary line per expected
-container. Extra containers and aliquots cannot satisfy an expectation by matching a name.
+Operations that touch the same work then lock the applicable visits, specimens and test
+requests in that order. Site dispatch and laboratory reconciliation share the same
+service decisions. The database enforces one original dispatch per visit and one primary
+line per expected container. Each recorded expected line, including an omission, gets
+one immutable request per test from the published group. Extra containers and aliquots
+have no scheduled requests.
 
-A result revision captures the decimal value and the number of entered decimal places.
-The independent review is a separate record. A new proposal supersedes the previous
-revision for export eligibility. The CSV import confirms the preview in one transaction
-and rechecks all rows before writing. Transfer preparation validates its preview against
-the current layout and released rows, then stores an immutable file with its own rows.
-Sponsor replies add events. A previous download never gets rebuilt from current data.
+A result revision holds one observation in the published format for its specimen and test.
+A numeric revision keeps its decimal places and unit. A qualitative or coded revision has
+an empty unit. Entry, independent review and closure or reopening affect only that request.
+A new proposal supersedes the previous revision of the same request for export eligibility.
+CSV confirmation rechecks each barcode and test against its published requirement, current
+state and access before writing in one transaction. INS1 records each saved attempt with an
+input digest and immutable line outcomes. An accepted attempt links those lines to the
+first revisions in the same transaction.
+
+Transfer preparation validates its preview against the current layout and released rows.
+The archive reproduces the prepared file from its frozen rows and specification. Handoff
+and final response add events. The latest handoff for the same specimen and local test
+establishes correction and reissue references, even when the sponsor mapping changes. An
+acknowledgement compares release IDs within the delivered batch. Repeating the same bytes
+for that transfer returns the original comparison. The application retains the file's
+checksum, counts, findings and attributed review, with a row reference for known releases
+and line references for unexpected input. EDC1 wraps the frozen CSV in a reproducible file
+and binds a numbered reply to the exact package digest. See the [file agreements](exchanges.md).
+
+Closeout and ordinary study changes share the study row lock. A lock or reopening checks the
+acting account, current study scope and the same checklist state the person reviewed.
+Study changes invalidate a pending confirmation even when the counts are unchanged.
+The latest closeout event determines whether study writes are permitted. Each decision adds
+to protected history and commits with its audit event. Access suspension can still take
+effect during a lock. Closeout uses status and release identifiers to check eligible
+requests, including protected ones. It tallies closures without a result separately and
+checks acceptance of each current release. See [Study closeout](workflows.md#close-a-study).
 
 The dashboard uses the same study-scoped queries as the worklists. Counts are computed
 in one database reading and follow the unit of the destination list. The site portal
@@ -72,10 +97,10 @@ Django groups created by `setup_lab`: `admin`, `supervisor`, `reviewer`,
 `study_manager`, `analyst`, `data_manager`, `client_services` and
 `billing`, with the labels in `ROLE_LABELS`. The admin role includes the operational roles
 (`effective_roles`). A capability is an explicit grant, to a person or a group, for a step that
-needs a named person rather than a role; no role implies one, the admin role included. The frame
-defines one, `view_patient_information` ("Can view patient information", `PATIENT_CAPABILITY`);
-`CAPABILITIES` holds it and feature work adds others. Superuser and staff status only open the
-admin console. Portal accounts have a client organization and cannot hold staff roles or
+needs a named person rather than a role; no role implies one, the admin role included.
+`CAPABILITIES` includes the reserved `view_patient_information` and
+`manage_result_masking` for the study decisions described below. Superuser and staff status
+only open the admin console. Portal accounts have a client organization and cannot hold staff roles or
 capabilities. Client organizations are changed by the supervisor and client services roles
 (`clients/permissions.py`); every staff role reads them.
 
@@ -123,6 +148,32 @@ the save is checked and not held through the save. Tests run as confirmed unless
 `confirmation` (the root and e2e `conftest.py`). `start_session` drops the re-authentication
 records at every sign-in, even of the same account in the same browser.
 [Confirm it is you](../accounts/confirmation.py)
+
+### Study result masking
+
+Masking is optional per study. `studies.masking` checks the study and the case-insensitive
+local test code on the actual published requirement. Protection covers older and future
+protocol versions for that code. The original spelling, observations and frozen file bytes
+are preserved.
+
+A study manager, laboratory supervisor or administrator needs a personal account, current
+study scope and the explicit capability to protect a test or decide who has access.
+Reading a protected result requires an effective named grant and the usual role and study
+scope for the action. A grant covers every protected test in the study. Protections, grants
+and revocations add to an append-only history with a reason and identity confirmation.
+The latest decision and current eligibility govern access.
+Suspending the study assignment, deactivating the account or removing a qualifying role held
+at approval ends the grant. Restored eligibility requires a fresh grant. A locked study
+allows revocation and preserves grants that are still effective.
+
+Staff who already have access to **Results** for the study can still see test status.
+Each test request is masked independently. Reading its values, review history or decision
+reasons requires access to that request. Ordinary first-result CSV import resolves each row
+by barcode and test code. It refuses the whole file for a masked target or for an unknown
+test on a barcode with a request masked to the importer. INS1 and sponsor transfer paths
+check access at the study level, including history and downloads. Confirmation rechecks
+access under the existing locks.
+See [Safeguards](safeguards.md#result-masking).
 
 ## The acting account and the access gate
 

@@ -1,0 +1,47 @@
+{
+  "title": "Generar códigos de recuperación",
+  "purpose": "Sustituya los códigos de recuperación de su autenticación de doble factor.",
+  "summary": "Sustituya sus códigos de recuperación por un conjunto nuevo de diez. Los códigos anteriores dejarán de funcionar.",
+  "tasks": [
+    {
+      "title": "Obtener nuevos códigos de recuperación",
+      "steps": [
+        "Seleccione [[Generar]]. Los nuevos códigos se muestran en la página Códigos de recuperación.",
+        "Guarde los nuevos códigos en un lugar privado."
+      ]
+    },
+    {
+      "title": "Conservar los códigos actuales",
+      "steps": [
+        "Use los controles de navegación de la cuenta para salir sin seleccionar Generar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Al generar nuevos códigos se invalidan todos los anteriores, incluso los que no ha usado.",
+    "Su aplicación de autenticación sigue funcionando.",
+    "Cada vez que realiza esta acción se reemplazan todos los códigos. Conserve solo el conjunto más reciente.",
+    "Si su laboratorio envía correo electrónico, recibirá un aviso al realizar esta acción. Así podrá saber si otra persona la realizó."
+  ],
+  "sections": [
+    {
+      "title": "Confirmación",
+      "items": [
+        {
+          "label": "Aviso sobre los códigos existentes",
+          "description": "Si quedan códigos sin usar, advierte que se invalidarán al generar otros. No hay campos editables."
+        },
+        {
+          "label": "Generar",
+          "description": "Debe iniciar sesión, haber vuelto a autenticar la cuenta recientemente y tener otro autenticador además de los códigos de recuperación. Durante el guardado se impiden cambios simultáneos en la cuenta. Se generan diez códigos nuevos de ocho dígitos y de un solo uso. Se invalidan los anteriores y se abre Códigos de recuperación. El cambio genera un evento de auditoría con solo los identificadores, el tipo y la fecha y hora. Si el laboratorio envía correo, se envía un aviso a la dirección de la cuenta que indica que se emitieron nuevos códigos y que los anteriores ya no funcionan."
+        }
+      ]
+    },
+    {
+      "title": "Navegación y límites",
+      "paragraphs": [
+        "Esta confirmación no ofrece botones para volver o cancelar. Para conservar los códigos, salga con los controles de navegación de la cuenta sin enviar el formulario. Generar códigos no desactiva la aplicación de autenticación. Cada vez que se generan códigos, se reemplaza el conjunto anterior. Conserve solo el más reciente. Los códigos son secretos. Guárdelos en un lugar privado."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Archivos de instrumentos",
+  "purpose": "Busque recibos de instrumentos e inicie la comprobación de un archivo.",
+  "summary": "Busque intentos registrados de instrumentos, descargue sus recibos o compruebe un archivo INS1. La lista está disponible para analistas y supervisores del laboratorio asignados y para administradores.",
+  "tasks": [
+    {
+      "title": "Buscar un recibo",
+      "steps": [
+        "Introduzca un código de estudio, un origen o una serie en [[Buscar]] y seleccione [[Aplicar]].",
+        "Abra la serie del intento y seleccione [[Descargar recibo]] para conservar una copia."
+      ]
+    },
+    {
+      "title": "Buscar intentos rechazados",
+      "steps": [
+        "Elija [[Rechazado]] en [[Estado]] y seleccione [[Aplicar]].",
+        "Abra la serie y consulte los motivos de las líneas rechazadas."
+      ]
+    },
+    {
+      "title": "Iniciar la comprobación de un archivo",
+      "steps": [
+        "Seleccione [[Comprobar archivo de instrumento]] y elija un estudio abierto en la página siguiente."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una vista previa válida aparece aquí al confirmarla. Una línea de resultados que falla genera un recibo de rechazo inmediatamente.",
+    "Los recibos se conservan al bloquear un estudio. Si tiene pruebas protegidas, necesita una autorización individual vigente para consultar sus recibos, incluidos los de intentos rechazados.",
+    "Una serie puede tener varios recibos. Compruebe el estudio, el origen y el número de intento antes de elegir uno.",
+    "Abra un recibo aceptado para encontrar el enlace de cada prueba registrada, incluidas las que comparten un código de barras."
+  ],
+  "sections": [
+    {
+      "title": "Alcance y búsqueda",
+      "paragraphs": [
+        "Los analistas y supervisores del laboratorio pueden consultar los recibos de sus estudios asignados, y los administradores pueden consultarlos en todos los estudios. Si un estudio tiene pruebas protegidas, todos necesitan una autorización individual vigente, incluso para los intentos rechazados, los recibos antiguos y los estudios bloqueados.",
+        "La búsqueda encuentra cualquier parte del código del estudio, del origen o de la serie. Estudio limita la lista a uno. Estado filtra por el resultado de todo el intento. Aplicar combina las condiciones. Quite un filtro con su etiqueta o seleccione Borrar todo.",
+        "Si la lista filtrada está vacía, borre los filtros. Si no hay estudios disponibles para los archivos de instrumentos, pida a un responsable del estudio que compruebe su asignación y su acceso a los resultados protegidos. Con acceso a los archivos, aquí verá los rechazados y las importaciones confirmadas. Los filtros no válidos no producen coincidencias. En un teléfono, use Filtrar y ordenar."
+      ]
+    },
+    {
+      "title": "Columnas y controles",
+      "items": [
+        {
+          "label": "Comprobar archivo de instrumento",
+          "description": "Abre el formulario de carga. La acción queda desactivada si no tiene acceso a un estudio abierto."
+        },
+        {
+          "label": "Serie",
+          "description": "Número de la serie del instrumento. Selecciónelo para abrir el recibo de esa fila. Esta columna permanece visible."
+        },
+        {
+          "label": "Estado",
+          "description": "Aceptado indica que se guardaron todos los primeros resultados, incluidos los retenidos. Rechazado indica que falló alguna línea y el intento no guardó resultados."
+        },
+        {
+          "label": "Intento",
+          "description": "Número correlativo dentro del estudio, origen y serie. Cada intento con un resultado registrado tiene su propio recibo."
+        },
+        {
+          "label": "Estudio",
+          "description": "Código del estudio seleccionado."
+        },
+        {
+          "label": "Origen",
+          "description": "Código de origen del archivo. INS1 usa SIM01."
+        },
+        {
+          "label": "Fecha de registro",
+          "description": "Momento de registro del recibo en la zona horaria mostrada. El recibo más reciente aparece primero de forma predeterminada."
+        },
+        {
+          "label": "Registrado por",
+          "description": "Cuenta que comprobó un archivo rechazado o confirmó un archivo aceptado."
+        },
+        {
+          "label": "Controles de tabla",
+          "description": "Seleccione un encabezado para ordenar la lista filtrada y vuelva a seleccionarlo para invertir el orden. Columnas cambia la visibilidad y el orden. Elija 25, 50 o 100 filas por página y navegue con Página anterior o Página siguiente."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Comparar acuse de recibo",
+  "purpose": "Compare el CSV del patrocinador con una transferencia ya entregada.",
+  "summary": "Compruebe qué liberaciones del archivo entregado aceptó, rechazó u omitió el patrocinador. La decisión para todo el archivo se registra por separado.",
+  "tasks": [
+    {
+      "title": "Comprobar un acuse con el archivo entregado",
+      "steps": [
+        "Compruebe que el estudio, el patrocinador y el número de transferencia coincidan con los de la entrega original.",
+        "Seleccione un archivo en [[CSV del acuse de recibo]].",
+        "Seleccione [[Comparar acuse de recibo]] y compruebe las incidencias."
+      ]
+    },
+    {
+      "title": "Corregir un archivo que no supera la validación",
+      "steps": [
+        "Compruebe la línea indicada en el archivo original. Cuente el encabezado como línea 1.",
+        "Confirme el número de transferencia aunque otra transferencia contenga las mismas liberaciones.",
+        "Si hace falta, solicite un archivo corregido y vuelva a seleccionarlo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Conserve el acuse original según el acuerdo de transferencia. Se descartan el archivo cargado, su nombre y los identificadores de liberación desconocidos.",
+    "Un reenvío puede repetir identificadores de liberación. Cada fila debe indicar el número de transferencia de esta entrega.",
+    "Si carga los mismos bytes, se abre la comparación existente. Un archivo modificado genera otra comparación y deja abiertas las revisiones anteriores.",
+    "Un acuse puede incluir todas las liberaciones y aun así contener rechazos."
+  ],
+  "sections": [
+    {
+      "title": "Archivo y acceso",
+      "items": [
+        {
+          "label": "Transferencia, estudio y patrocinador",
+          "description": "Compruebe el nombre del archivo entregado, el código del estudio y el destinatario. La entrega debe estar registrada, incluidas las entregas anteriores verificadas. Puede comparar un acuse después de una respuesta final o una corrección posterior. Las transferencias preparadas o anuladas no admiten comparaciones."
+        },
+        {
+          "label": "CSV del acuse de recibo",
+          "description": "Seleccione un solo archivo .csv de hasta 128 KiB en UTF-8, con o sin marca de orden de bytes. Use el encabezado transfer,release,status en ese orden, seguido de 1 a 500 filas. Cada línea debe tener tres campos. Omita las líneas en blanco, los espacios alrededor de los valores, los datos identificativos y los resultados."
+        }
+      ],
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias. En un estudio con pruebas protegidas, comparar un acuse de recibo requiere una autorización individual vigente, incluso si vuelve a cargar el mismo CSV.",
+        "Use este formulario para el acuse de tres columnas. Para un acuse EDC, abra Comparar acuse de recibo EDC en la transferencia."
+      ]
+    },
+    {
+      "title": "Columnas del CSV",
+      "items": [
+        {
+          "label": "transfer",
+          "description": "Repita el número exacto de transferencia en cada fila, por ejemplo, TR-000123. Omita la extensión .csv. Si alguna línea contiene otro número, se rechaza toda la comparación."
+        },
+        {
+          "label": "release",
+          "description": "Use el identificador de liberación del archivo entregado. Introduzca de 1 a 19 dígitos, empezando por un dígito del 1 al 9. El identificador se conserva aunque la especificación use otro encabezado."
+        },
+        {
+          "label": "status",
+          "description": "Use accepted o rejected en minúsculas. Una fila de ejemplo es TR-000123,45,accepted. Incluya una respuesta por liberación."
+        }
+      ],
+      "paragraphs": [
+        "Acuerde con el patrocinador el formato y el tratamiento de las discrepancias. La especificación guardada solo se aplica al CSV que se entrega."
+      ]
+    },
+    {
+      "title": "Acciones",
+      "items": [
+        {
+          "label": "Comparar acuse de recibo",
+          "description": "Comprueba el acuse con las filas guardadas de esta entrega. Si el archivo tiene un formato incorrecto, no se guarda nada. Si es válido, se registran la suma de verificación, la cuenta, la fecha y hora, los recuentos y las incidencias. Las liberaciones sin respuesta, desconocidas, duplicadas o rechazadas pasan a Acuses de recibo por revisar. El bloqueo del estudio impide hacer nuevas comparaciones. Las anteriores siguen disponibles en la transferencia."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la transferencia sin guardar una comparación."
+        }
+      ]
+    }
+  ]
+}

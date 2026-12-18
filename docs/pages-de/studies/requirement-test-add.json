@@ -1,0 +1,71 @@
+{
+  "title": "Test hinzufügen",
+  "purpose": "Fügen Sie einem bestehenden Behälter einer geplanten Visite einen Test hinzu.",
+  "summary": "Der zusätzliche Test teilt Probenart und Barcode mit dem ersten Test. Geben Sie ihm einen eigenen lokalen Code und ein eigenes Ergebnisformat.",
+  "tasks": [
+    {
+      "title": "Behälter prüfen",
+      "steps": [
+        "Prüfen Sie die geplante Visite, ihren Zeitpunkt und den ersten Testcode oberhalb des Formulars.",
+        "Prüfen Sie die übernommene [[Probenart]]."
+      ]
+    },
+    {
+      "title": "Zusätzlichen Test speichern",
+      "steps": [
+        "Geben Sie den [[Testcode]] ein und wählen Sie das [[Ergebnisformat]].",
+        "Geben Sie die [[Einheit]] für Numerisch oder [[Zulässige Codes]] für Kodiert ein. Lassen Sie bei Qualitativ beide Felder leer.",
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Test hinzufügen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Behälterzahl bleibt gleich. Wählen Sie bei der geplanten Visite [[Probenanforderung hinzufügen]], wenn Sie einen separaten Behälter brauchen.",
+    "Der Testcode muss für diese Visite und diesen Zeitpunkt auch über mehrere Behälter hinweg eindeutig sein. Groß- und Kleinschreibung allein genügt nicht.",
+    "Bereits geplante Visiten behalten ihre ursprünglichen Behälter und Testaufträge."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Probenart",
+          "description": "Schreibgeschützt. Ändern Sie die Probenart beim ersten Test, um sie für alle Tests auf dem Behälter zu übernehmen."
+        },
+        {
+          "label": "Testcode",
+          "description": "Pflichtfeld, bis zu 40 Zeichen. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Zulässig sind nur Buchstaben, Ziffern, Punkte, Bindestriche, Schrägstriche und Unterstriche. Verwenden Sie bei einer abweichenden Sponsorzuordnung einen eigenen lokalen Code."
+        },
+        {
+          "label": "Ergebnisformat",
+          "description": "Pflichtfeld. Numerisch ist voreingestellt und verlangt eine Einheit. Qualitativ erlaubt eine kurze einzeilige Beobachtung. Bei Kodiert muss ein erfasstes oder importiertes Ergebnis exakt einem zulässigen Code entsprechen."
+        },
+        {
+          "label": "Einheit",
+          "description": "Nur bei Numerisch erforderlich, bis zu 30 Zeichen. Geben Sie die Berichtseinheit einzeilig ohne Steuerzeichen und ohne =, +, - oder @ zu Beginn ein. Lassen Sie das Feld bei anderen Formaten leer."
+        },
+        {
+          "label": "Zulässige Codes",
+          "description": "Nur bei Kodiert erforderlich. Geben Sie 1 bis 100 Codes in Auswahlreihenfolge ein, einen je Zeile. Es gelten die Regeln für Testcode. Behalten Sie führende Nullen bei. Leerzeilen und Codes, die sich nur in der Groß- und Kleinschreibung unterscheiden, sind ungültig."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld, bis zu 500 Zeichen. Der Änderungsverlauf erfasst Grund, Konto und Zeitpunkt. Lassen Sie identifizierende Angaben weg."
+        },
+        {
+          "label": "Test hinzufügen",
+          "description": "Fügt den Test zum Behälter des ersten Tests hinzu. Das Protokoll zeigt eine neue Testzeile mit demselben Behältercode und erfasst die Änderung im Verlauf."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Die zugewiesene Studienleitung und Laboraufsicht dürfen offene Entwürfe ändern. Administratoren dürfen Entwürfe jeder offenen Studie verwalten. Veröffentlichte Versionen sind schreibgeschützt.",
+        "Abbrechen oder Esc im Dialog schließt das Formular ohne Speichern. Bei einem Feldfehler bleiben die Eingaben erhalten und der Fokus springt zum ersten ungültigen Feld. Öffnen Sie bei einer Änderung am Entwurf das Protokoll erneut und prüfen Sie die aktuelle Visite.",
+        "Wenn eine Studiensperre das Speichern verhindert und Sie noch Zugriff haben, zeigt Übermittelter Text Ihre Eingaben zur Orientierung. Wählen Sie Abbrechen und bestätigen Sie gegebenenfalls Änderungen verwerfen.",
+        "Nach dem Speichern öffnet sich das Protokoll bei der betreffenden Visite, damit Sie die Probenanforderungen prüfen können."
+      ]
+    }
+  ]
+}

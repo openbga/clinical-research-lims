@@ -1,0 +1,82 @@
+{
+  "title": "Novedades",
+  "purpose": "Consulte los cambios de OpenBGA Clinical Research LIMS.",
+  "summary": "Consulte hasta tres cambios destacados del mes. Abra la lista completa para ver los demás cambios, los enlaces y las notas técnicas.",
+  "tasks": [
+    {
+      "title": "Ponerse al día con los cambios",
+      "steps": [
+        "Abra [[Novedades]] en la barra superior del personal. Busque la etiqueta [[Nuevo]] en [[Destacados]].",
+        "Seleccione el número de cambios debajo de los destacados para ver todo el mes. Si el mes tiene una sola entrada, seleccione [[Detalles del cambio]]."
+      ]
+    },
+    {
+      "title": "Consultar un cambio",
+      "steps": [
+        "Busque la entrada en la lista completa. Use su enlace Ir a si desea abrir la página afectada.",
+        "Despliegue [[Notas técnicas]] si necesita información sobre la instalación o la actualización."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Al abrir [[Novedades]], el contador se borra desde la siguiente página que abra, en todas las pestañas y equipos. Se incluyen los cambios de listas plegadas, hasta los 400 que se recuerdan.",
+    "Los meses anteriores se abren automáticamente cuando tienen cambios sin leer. Seleccione el encabezado de un mes para consultarlo.",
+    "El enlace Ir a solo aparece si el destino figura en el menú del personal."
+  ],
+  "sections": [
+    {
+      "title": "Cambios por mes",
+      "items": [
+        {
+          "label": "Mes",
+          "description": "Se muestra el mes más reciente. Los meses anteriores permanecen plegados salvo si contienen cambios sin leer."
+        },
+        {
+          "label": "Destacados",
+          "description": "Hasta tres titulares con un resumen breve. Se muestran primero los cambios sin leer y luego los destacados seleccionados. Dentro de cada grupo se da prioridad a los de mayor impacto y a los más recientes."
+        },
+        {
+          "label": "Los … cambios / Detalles del cambio",
+          "description": "Despliega todos los cambios del mes, incluidos los destacados. Si el mes tiene varias entradas, el control indica el total. También muestra cuántas quedan sin leer si hay más de las que caben en Destacados."
+        },
+        {
+          "label": "Impacto alto / Impacto medio / Impacto bajo",
+          "description": "La lista completa agrupa los cambios por impacto y muestra primero los más recientes en cada grupo. El impacto alto abarca procesos de trabajo importantes, acciones obligatorias, eliminaciones y correcciones de seguridad. El impacto medio corresponde a mejoras apreciables y el bajo, a correcciones y ajustes menores."
+        },
+        {
+          "label": "Tipo de cambio, fecha y área",
+          "description": "Cada entrada muestra el tipo (Añadido, Modificado, Corregido, Eliminado, En desuso o Seguridad) y la fecha. El área identifica la parte afectada de la aplicación. Si se registró una solicitud de cambios, su número figura en la entrada."
+        },
+        {
+          "label": "Ir a",
+          "description": "Abre la página afectada si la entrada incluye un enlace a un destino de su menú."
+        },
+        {
+          "label": "Notas técnicas",
+          "description": "Despliega los ajustes, comandos o pasos de actualización si figuran en la entrada."
+        },
+        {
+          "label": "Aún no hay cambios registrados",
+          "description": "Aparece cuando esta versión no contiene entradas."
+        }
+      ]
+    },
+    {
+      "title": "Cambios sin leer y acceso",
+      "items": [
+        {
+          "label": "Novedades",
+          "description": "Disponible para todas las cuentas del personal con sesión iniciada, incluidas las que no tienen un rol de laboratorio. La barra superior indica los cambios sin leer de su cuenta. En una cuenta nueva, las entradas actuales figuran como vistas. Se recuerdan hasta 400 cambios vistos de los últimos 60 días. Los cambios que solo figuran en otra versión de la aplicación, por ejemplo durante una actualización, también pueden ocupar algunos de esos 400 lugares. Si se han visto más de 400 cambios entre versiones, alguno puede seguir sin leer después de una visita."
+        },
+        {
+          "label": "Nuevo",
+          "description": "Marca las entradas que estaban sin leer al abrir la página. El contador encima de los meses incluye todas las entradas sin leer. Una entrada añadida con retraso cuya fecha esté dentro de los últimos 60 días también puede contar como nueva."
+        },
+        {
+          "label": "Historial de versiones",
+          "description": "Cada cambio corresponde a un archivo de entrada en la carpeta changelog.d de la aplicación. Esas entradas también sirven para generar el archivo CHANGELOG.md con el comando changelog."
+        }
+      ]
+    }
+  ]
+}

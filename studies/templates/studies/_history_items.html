@@ -1,0 +1,3 @@
+{% load ui study_history %}{% for event in events %}
+  {% history_item title=event.action|study_event_label at=event.occurred_at actor=event.actor reason=event.reason detail=event.detail by=None changes=None extra=None %}
+{% endfor %}

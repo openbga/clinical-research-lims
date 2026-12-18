@@ -1,23 +1,23 @@
-{% load ui %}
+{% load i18n ui %}
 {% comment %}spec is the active revision on the study page or the exact version frozen with a transfer. mapping pairs operator-facing labels and saved headings in CSV order.{% endcomment %}
-{% panel title="File specification" heading_id="specification-heading" collapsible=True %}
+{% panel title=_("File specification") heading_id="specification-heading" collapsible=True %}
   <dl class="vr-facts">
-    {% fact label="Version" value=spec.version %}
-    {% fact label="Saved by" value=spec.created_by.get_username %}
-    {% fact label="Saved at" %}<time datetime="{{ spec.created_at|date:'c' }}">{{ spec.created_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
-    {% fact label="Reason" value=spec.reason wide=True %}
+    {% fact label=_("Version") value=spec.version %}
+    {% fact label=_("Saved by") value=spec.created_by.get_username %}
+    {% fact label=_("Saved at") %}<time datetime="{{ spec.created_at|date:'c' }}">{{ spec.created_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+    {% fact label=_("Reason") value=spec.reason wide=True %}
   </dl>
   {% panel_section %}
-    <h3 class="h6">Sponsor test codes</h3>
+    <h3 class="h6">{% translate "Sponsor test codes" %}</h3>
     <dl class="vr-facts">
       {% for code, destination in spec.code_pairs %}{% fact label=code value=destination %}{% endfor %}
     </dl>
   {% endpanel_section %}
   {% panel_section %}
-    <h3 class="h6">CSV column headings</h3>
+    <h3 class="h6">{% translate "CSV column headings" %}</h3>
     <dl class="vr-facts">
       {% for label, heading in mapping %}{% fact label=label value=heading %}{% endfor %}
     </dl>
-    <p class="vr-muted">UTF-8, comma separated. Import identifiers and original results as text to preserve leading and trailing zeros.</p>
+    <p class="vr-muted">{% translate "UTF-8, comma separated. Import identifiers and original results as text to preserve leading and trailing zeros." %}</p>
   {% endpanel_section %}
 {% endpanel %}

@@ -1,0 +1,54 @@
+{
+  "title": "Vérifier l’accusé de réception",
+  "purpose": "Consignez la résolution de tous les écarts d’une comparaison.",
+  "summary": "Consignez comment vous avez traité les écarts de cet accusé de réception avec le promoteur. Seule la comparaison sélectionnée est retirée de la file de vérification.",
+  "tasks": [
+    {
+      "title": "Consigner la résolution des écarts",
+      "steps": [
+        "Vérifiez le numéro de comparaison, le transfert, l’étude et le promoteur.",
+        "Expliquez comment les écarts ont été traités dans [[Motif de la vérification]].",
+        "Sélectionnez [[Vérifier l’accusé de réception]]. Vérifiez le motif enregistré dans [[Historique]] sur la page de la comparaison."
+      ]
+    },
+    {
+      "title": "Poursuivre le traitement des écarts",
+      "steps": [
+        "Sélectionnez [[Annuler]] pour revenir aux écarts.",
+        "Clarifiez les écarts restants avec le promoteur avant de consigner la vérification."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une seule vérification couvre tous les écarts de la comparaison. Sa consignation est définitive.",
+    "Les écarts d’origine restent consultables après la vérification.",
+    "La vérification traite les écarts par ligne. La décision finale et la possibilité de préparer un fichier de remplacement en sont indépendantes."
+  ],
+  "sections": [
+    {
+      "title": "Vérifier cette comparaison",
+      "items": [
+        {
+          "label": "Transfert, étude, promoteur et comparaison",
+          "description": "Vérifiez que le fichier livré et le numéro ACK correspondent à la réponse examinée. Le formulaire affiche .edc pour un accusé EDC et .csv pour un accusé standard. Seule une comparaison avec des écarts en attente peut être vérifiée."
+        },
+        {
+          "label": "Motif de la vérification",
+          "description": "Obligatoire. Expliquez comment vous avez traité les écarts en 500 caractères au maximum. Omettez les noms, les noms de fichiers, les identifiants de libération, les données identifiantes et les résultats. Le motif reste dans l’historique de la comparaison."
+        },
+        {
+          "label": "Vérifier l’accusé de réception",
+          "description": "Consigne votre compte, l’heure et le motif. Seule cette comparaison est retirée de la file. Si quelqu’un a déjà consigné la vérification, consultez l’historique enregistré. Les autres comparaisons restent ouvertes ou closes selon leur propre statut et le fichier livré reste figé. L’étude doit encore être ouverte au moment de l’enregistrement."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à la comparaison sans consigner la vérification."
+        }
+      ],
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts. Si l’étude comporte des analyses protégées, vous devez avoir une autorisation nominative en cours de validité pour ouvrir et enregistrer cette vérification. L’accès est vérifié de nouveau à l’envoi.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie à titre de référence. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer."
+      ]
+    }
+  ]
+}

@@ -8,6 +8,73 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### High impact
 
+- **Added:** Check and lock a study (2026-12-15, Studies)
+
+  Study managers and supervisors can check outstanding work and lock study records. Supervisors can record an approved reopening for corrections.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before deployment. The studies migration adds a revision counter and protected closeout history. Finish replacing older application instances and open a fresh checklist before locking a study. If you roll back to an earlier version, keep study writes paused until all running instances can enforce locks.
+
+  </details>
+
+- **Added:** Compare sponsor acknowledgements with delivered transfers (2026-12-15, Sponsor transfers)
+
+  Data managers and supervisors can find missing, unknown, duplicate and rejected releases and record how they resolved each comparison.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before serving this version. The transfers migration 0004 adds append-only comparisons, findings and reviews. Agree on the UTF-8 CSV header `transfer,release,status` with the sponsor. Include one reply per delivered release, up to 500 rows and 128 KiB. Keep the original acknowledgement externally. A comparison records a checksum and findings and leaves the final transfer response separate.
+
+  </details>
+
+- **Added:** Exchange instrument files and EDC receipts (2026-12-15, Results)
+
+  Check instrument files before import, download frozen EDC packages and compare replies with delivered releases.
+
+  <details><summary>Technical notes</summary>
+
+  Apply the results and transfers migrations before serving this version. They add instrument attempt history and EDC receipt numbers. Try INS1 and EDC1 with synthetic data and the local receiver. Agree the mapping, archive and reconciliation process with each partner before exchanging study files.
+
+  </details>
+
+- **Added:** Mask selected study results (2026-12-15, Studies)
+
+  Authorized managers can protect selected test results and grant access to named staff. Staff who already have access to Results for the study can still see test status.
+
+  <details><summary>Technical notes</summary>
+
+  Apply the accounts and studies migrations and replace all older application instances before enabling masking. Once a test is protected, keep traffic offline during recovery until all running instances enforce masking. Preserve the decision history.
+
+  </details>
+
+- **Added:** Record qualitative and coded results (2026-12-15, Results)
+
+  Set a result format for each protocol test. Analysts can enter or import numbers, short observations and study-defined codes together.
+
+  <details><summary>Technical notes</summary>
+
+  Run the studies and results migrations. Existing requirements and results remain numeric.
+  Drain all older application instances before creating requirements with the new formats.
+  Older versions cannot read these observations. Once they are in use, keep all instances on
+  a compatible version.
+
+  The import header and sponsor file layout are unchanged. Leave the unit empty for qualitative
+  and coded results. Agree on code meanings with the sponsor and read codes as text to keep
+  leading zeros.
+
+  </details>
+
+- **Added:** Track multiple tests on one container (2026-12-15, Results)
+
+  Group tests on one expected container and decide each request independently. Each container keeps one barcode and custody history.
+
+  <details><summary>Technical notes</summary>
+
+  Back up and rehearse the studies and results migrations on an isolated copy. Apply them in a maintenance window and replace all older processes before using grouping or request decisions. Recheck every pending CSV and INS1 preview and open a fresh closeout checklist. Saved files and receipts are retained. Agree with sponsors on repeated barcodes, per-test corrections and separate absence reporting. Once grouping or request decisions are in use, recover on a version that supports them.
+
+  </details>
+
 - **Added:** Plan visits for a coded study (2026-12-14, Studies)
 
   Create a study and assign its sites and staff. Publish the visit schedule with a window and specimen requirements for each time point. Register participants by code. An amendment changes the schedule for new visits while existing visits keep their protocol version.
@@ -126,6 +193,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   Choose a study, expand visits to compare requirements and jump to the first incomplete visit in a draft.
 
+- **Added:** Choose the interface language (2026-12-15)
+
+  Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site portal. Your browser remembers the choice for a year. Study codes, sponsor headings, date entry, decimal notation and the laboratory time zone stay the same.
+
+  <details><summary>Technical notes</summary>
+
+  Translations ship with the application. English is the fallback. Contributors need GNU gettext to rebuild changed catalogs.
+
+  </details>
+
 - **Changed:** Use the release branch for installations (2026-12-15)
 
   New clones open on the development branch. Use main for released versions.
@@ -134,5 +211,17 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The Docker trial instructions and both deployment templates select main explicitly.
   If your installer clones the repository without specifying a branch, add --branch main.
+
+  </details>
+
+### Low impact
+
+- **Added:** Try a synthetic sponsor mapping (2026-12-15)
+
+  Check an invented sponsor mapping against three bundled result rows and reproduce the report from a source checkout.
+
+  <details><summary>Technical notes</summary>
+
+  Run tools/submission_evaluation.py with Python 3.14 and a new output directory. Add --export to write the synthetic JSON after all checks pass. The command reads only bundled examples.
 
   </details>

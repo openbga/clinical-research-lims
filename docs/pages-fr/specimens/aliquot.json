@@ -1,0 +1,61 @@
+{
+  "title": "Enregistrer une aliquote",
+  "purpose": "Reliez une aliquote identifiée séparément à un échantillon primaire accepté.",
+  "summary": "Saisissez le code-barres de l’aliquote et son premier emplacement. L’aliquote a son propre historique de garde et reste liée à l’échantillon parent accepté.",
+  "tasks": [
+    {
+      "title": "Créer une fiche liée",
+      "steps": [
+        "Vérifiez le code-barres, le type et la visite de l’échantillon parent.",
+        "Saisissez un nouveau [[Code-barres de l’aliquote]] et vérifiez l’[[Heure de préparation de l’aliquote]].",
+        "Renseignez l’[[Emplacement]], puis sélectionnez [[Enregistrer une aliquote]]."
+      ]
+    },
+    {
+      "title": "Vérifier le lien avec l’échantillon parent",
+      "steps": [
+        "Sur la nouvelle fiche, vérifiez l’[[Échantillon parent]].",
+        "Suivez ce lien et repérez le nouveau code-barres sous [[Aliquotes]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seul un contenant primaire accepté peut avoir une aliquote.",
+    "L’aliquote a son propre code-barres et son propre historique de garde.",
+    "Une aliquote ne compte pas comme une nouvelle réception et ne fait pas l’objet d’une analyse prévue distincte.",
+    "Lors de l’enregistrement d’une aliquote, toutes les analyses prévues restent sur le contenant primaire accepté."
+  ],
+  "sections": [
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Code-barres de l’aliquote",
+          "description": "Utilisez un code-barres unique de 80 caractères maximum. Commencez par une lettre ou un chiffre. Seuls les caractères A à Z, a à z, les chiffres, le point, le trait de soulignement, les deux-points, la barre oblique, le signe plus et le trait d’union sont autorisés. Une différence de casse ne suffit pas à rendre un code-barres unique."
+        },
+        {
+          "label": "Heure de préparation de l’aliquote",
+          "description": "Saisissez l’heure de création en heure locale du laboratoire. L’heure actuelle est proposée par défaut. L’heure choisie doit être comprise entre la réception de l’échantillon parent et le moment présent."
+        },
+        {
+          "label": "Emplacement",
+          "description": "Saisissez le code de l’emplacement initial de l’aliquote, jusqu’à 120 caractères. Cette saisie ouvre son historique de garde."
+        }
+      ]
+    },
+    {
+      "title": "Échantillon parent et aliquote",
+      "paragraphs": [
+        "L’aliquote reprend la visite et le type de l’échantillon primaire. Elle ne peut pas servir de parent à son tour. L’enregistrement ouvre la fiche de l’aliquote. L’échantillon parent peut rester lié à plusieurs aliquotes aux codes-barres distincts. Les mouvements ultérieurs sont enregistrés séparément pour chaque code-barres."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "Le verrouillage de l’étude empêche d’enregistrer de nouvelles aliquotes.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

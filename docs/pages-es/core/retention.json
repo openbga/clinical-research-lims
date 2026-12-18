@@ -1,0 +1,81 @@
+{
+  "title": "Conservación de registros",
+  "purpose": "Consulte la declaración del laboratorio sobre el tiempo que se conservan los registros electrónicos y los motivos de los cambios.",
+  "summary": "Declaración de su laboratorio sobre cuánto tiempo se conservan los registros electrónicos e historial de sus cambios. Todos los roles del personal pueden consultarla.",
+  "tasks": [
+    {
+      "title": "Leer la declaración",
+      "steps": [
+        "Consulte el panel [[Declaración de conservación]]. Sin registrar indica que aún no se ha introducido ninguna declaración."
+      ]
+    },
+    {
+      "title": "Consultar cuándo y por qué cambió",
+      "steps": [
+        "Consulte el panel Historial. Cada entrada indica quién registró el cambio, cuándo y por qué."
+      ]
+    },
+    {
+      "title": "Cambiar la declaración",
+      "steps": [
+        "Seleccione [[Editar en administración]]. Solo aparece para un superusuario que también tiene el rol Administrador.",
+        "Cambie la declaración e indique el motivo. El motivo se conserva en el historial."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La aplicación nunca elimina ni purga registros automáticamente. La declaración tampoco programa ninguna acción.",
+    "La declaración recoge la política del propio laboratorio. La aplicación no hace comprobaciones con ese texto.",
+    "Para cambiar o borrar la declaración debe indicar el motivo. Si se modificó desde que abrió la página, se rechaza el guardado para evitar sobrescribir otro cambio.",
+    "El botón Editar en administración permite modificar la declaración. Sin él, la declaración es de solo lectura."
+  ],
+  "sections": [
+    {
+      "title": "Declaración de conservación",
+      "items": [
+        {
+          "label": "Declaración de conservación",
+          "description": "Texto redactado por el laboratorio, con sus saltos de línea. El nombre del laboratorio figura en el encabezado del panel. Sin registrar indica que aún no se ha introducido una declaración. No hay un laboratorio configurado indica que el laboratorio aún no está configurado en este despliegue."
+        },
+        {
+          "label": "Editar en administración",
+          "description": "Solo aparece para una cuenta de superusuario con el atributo de personal y el rol Administrador. Abre el formulario del laboratorio en la consola de administración, donde se modifica la declaración."
+        },
+        {
+          "label": "Nota al pie",
+          "description": "Indica que la declaración es del laboratorio y que la aplicación nunca elimina ni purga registros automáticamente."
+        }
+      ]
+    },
+    {
+      "title": "Historial",
+      "items": [
+        {
+          "label": "Declaración modificada",
+          "description": "Una entrada por cambio registrado, con Declaración modificada, la hora, Registrado por con el nombre de la persona y el motivo. El panel muestra los 20 cambios más recientes y empieza por el más antiguo de ellos."
+        },
+        {
+          "label": "No hay cambios registrados",
+          "description": "Aparece cuando nunca se ha modificado la declaración."
+        }
+      ]
+    },
+    {
+      "title": "Reglas para hacer cambios",
+      "items": [
+        {
+          "label": "Declaración",
+          "description": "Hasta 8000 caracteres. Se quitan los espacios al principio y al final. Una declaración vacía consta como no registrada. Si intenta guardar el mismo texto, se rechaza y se le pide que modifique la declaración antes de guardar."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 2000 caracteres. Se conserva junto con el cambio."
+        },
+        {
+          "label": "Revisión actual",
+          "description": "Si la página está desactualizada, se rechaza el cambio y aparece el mensaje La declaración de conservación cambió. Vuelva a cargar la página y revise la política vigente."
+        }
+      ]
+    }
+  ]
+}

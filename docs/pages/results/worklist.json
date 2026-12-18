@@ -2,14 +2,14 @@
   "id": "results-worklist",
   "routes": ["result-list"],
   "title": "Results",
-  "purpose": "Find accepted specimens for result entry, quality control and independent review.",
-  "summary": "This list shows each eligible specimen and the status of its latest result. Open a barcode to read values or take the next action for your role.",
+  "purpose": "Find test requests on accepted specimens and follow each request to its result.",
+  "summary": "Find test requests and see their status. Tests on the same container share a barcode. Select the row for the test you want to open.",
   "tasks": [
     {
-      "title": "Find a specimen",
+      "title": "Find a test request",
       "steps": [
         "Enter a barcode, study code or test code in [[Search]] and select [[Apply]].",
-        "Select the barcode to open the result."
+        "Select the barcode link for the test you want. On a shared container, the link includes the test code."
       ]
     },
     {
@@ -21,46 +21,57 @@
       ]
     },
     {
-      "title": "Find work awaiting your review",
+      "title": "Find or check an instrument file",
       "steps": [
-        "Choose [[Awaiting review]] under [[Status]] and select [[Apply]].",
-        "Select a barcode and check the result and its history."
+        "Select [[Instrument files]] to find an INS1 receipt.",
+        "To check an INS1 file for an open study, select [[Check instrument file]] on that page."
       ]
     },
     {
-      "title": "Find results that need another entry",
+      "title": "Find work awaiting your review",
+      "steps": [
+        "Choose [[Awaiting review]] under [[Status]] and select [[Apply]].",
+        "Open the row for a test you can access and check its result and history."
+      ]
+    },
+    {
+      "title": "Find held or returned results",
       "steps": [
         "Choose [[QC hold]] or [[Returned]] under [[Status]].",
-        "Select [[Apply]], then open a barcode to read the reason."
+        "Select [[Apply]], then open the row for a test you can access to read the reason."
       ]
     }
   ],
   "good_to_know": [
     "You see work for your assigned studies. Administrators can see every study. Portal users have no access to this list.",
     "Missing an expected specimen? Check receipt and unresolved discrepancies on the specimen record.",
-    "A result marked [[Released]] can be considered for transfer. Check the transfer record for delivery and acceptance."
+    "A result marked [[Released]] can be considered for transfer. Check the transfer record for delivery and acceptance.",
+    "[[Masked]] means you can follow the result’s status. Ask a study manager for access to protected values and history. Other tests stay available.",
+    "[[Closed without result]] stays listed. An independent reviewer can reopen it in an open study with a reason. A protected test also requires a current named grant."
   ],
   "sections": [
     {
       "title": "Scope and search",
       "paragraphs": [
-        "Analysts, reviewers and laboratory supervisors see results in their assigned studies. Administrators have this access across studies. Other roles alone give no access.",
-        "Each row represents an accepted, received specimen linked to a protocol requirement, with no open discrepancy. Aliquots and unexpected arrivals stay outside this list. An empty list means no specimens meet these conditions within your access.",
-        "Search matches any part of the barcode, study code or test code, ignoring case. Status limits the search to the latest state. Apply combines both conditions. Clear a filter with its chip or clear all to start again. Invalid filters show no rows. On a phone, open Filter and sort to reach the controls."
+        "Select Study to limit the list to one study in scope. Combine this with Status to follow up on one closeout check. Status filters include masked results. A study lock preserves your current read access.",
+        "Analysts, reviewers and laboratory supervisors see results in their assigned studies. Administrators have this access across studies. Other roles alone give no access. Only assigned reviewers and laboratory supervisors, or administrators, can close or reopen a request. Anyone who entered a revision of the request is ineligible.",
+        "Each row is one published test request on a received, accepted container with no open discrepancy. Aliquots and unexpected arrivals are excluded. No test requests yet means no requests meet these conditions in your scope. Counts and pagination are by request.",
+        "Search matches any part of the barcode, study code or test code, ignoring case. Status limits the search to the latest state. Apply combines all selected conditions. Clear a filter with its chip or clear all to start again. Invalid filters show no rows. On a phone, open Filter and sort to reach the controls."
       ]
     },
     {
       "title": "Columns and controls",
       "items": [
-        {"label": "Import results", "description": "Analysts and laboratory supervisors can preview and confirm up to 100 first entries in one assigned study. Administrators can do this for any study. Review remains independent."},
-        {"label": "Specimen", "description": "The barcode opens the result page, including the study visit and revision history. The barcode column stays visible."},
-        {"label": "Status", "description": "Awaiting entry means no observation yet. QC hold means an analyst must record a new revision before review. Awaiting review needs an independent decision. Returned needs a correction. Released means the current revision passed review."},
+        {"label": "Import results", "description": "Analysts and laboratory supervisors can import up to 100 first entries in an open assigned study. Administrators can import across open studies. Each row must match a published request you can access and that is awaiting entry. Independent review is required for release. The action appears when you have an open study available for entry."},
+        {"label": "Instrument files", "description": "Opens the INS1 receipt list for an analyst, laboratory supervisor or administrator with access to files in at least one study. For any study with protected tests, a current named grant is required for all its instrument files and receipts, including locked study records. New checks require an open study."},
+        {"label": "Specimen", "description": "Opens the request for that test. The link includes the test code when multiple requests share the barcode. This column stays visible. Masked means you need a current named grant to see values, reasons and history."},
+        {"label": "Status", "description": "Awaiting entry means no observation yet. QC hold means an analyst must record a new revision before review. Awaiting review needs an independent decision. Returned allows a correction as a new revision. If the request has never had a release, an independent reviewer can also close it without a result. Released means the current revision passed review. Closed without result pauses entry until the request is reopened from its details. The status applies to this test only."},
         {"label": "Study", "description": "The code of the study the visit belongs to."},
-        {"label": "Test", "description": "The required test code with the specimen type below it. Sorting uses the test code."},
+        {"label": "Test", "description": "The test code and result format appear above the specimen type. Sorting uses the test code."},
         {"label": "Received", "description": "Laboratory receipt time in the displayed time zone. The oldest receipt comes first by default."},
         {"label": "Table controls", "description": "Select a column heading to sort the whole filtered list, again to reverse it. Columns changes the visible columns and their order. Choose 25, 50 or 100 rows per page. The application remembers the layout, page size and sort for your account."}
       ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html"]
+  "sources": ["studies/forms.py", "studies/locking.py", "results/urls.py", "results/instrument_views.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/services.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

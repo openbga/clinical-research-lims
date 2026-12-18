@@ -1,0 +1,60 @@
+{
+  "title": "Ohne Ergebnis schließen",
+  "purpose": "Erfassen Sie unabhängig die Entscheidung, einen Testauftrag ohne Freigabe zu schließen.",
+  "summary": "Schließen Sie diesen Testauftrag ab und geben Sie an, warum kein Ergebnis übertragen wird. Frühere Erfassungen und Entscheidungen bleiben im Verlauf.",
+  "tasks": [
+    {
+      "title": "Den Abschluss erfassen",
+      "steps": [
+        "Prüfen Sie Barcode, Testcode und Status im Formular.",
+        "Begründen Sie Ihre Entscheidung unter [[Grund]].",
+        "Wählen Sie [[Ohne Ergebnis schließen]]."
+      ]
+    },
+    {
+      "title": "Zum Auftrag zurückkehren",
+      "steps": [
+        "Wählen Sie [[Abbrechen]], um das Formular ohne Entscheidung zu verlassen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein Test mit früherer Freigabe kann nicht ohne Ergebnis geschlossen werden. Über eine Erfassung mit ausstehender Prüfung muss zuerst entschieden werden.",
+    "Wenn Sie eine Revision dieses Testauftrags erfasst haben, muss eine andere berechtigte Person die Entscheidung erfassen.",
+    "Wenn sich der Auftrag während der Bearbeitung ändert, öffnen Sie ihn erneut und prüfen Sie den Status, bevor Sie eine neue Entscheidung treffen."
+  ],
+  "sections": [
+    {
+      "title": "Auftrag und Zugriff",
+      "paragraphs": [
+        "Das Formular zeigt Barcode, Test, aktuellen Status, Studie, Protokollversion, Visite, Probenart und Ergebnisformat. Prüfen Sie bei einer früheren Erfassung die Revision, den erfassten Wert, die QK-Entscheidung, die erfassende Person sowie etwaige Gründe für die Erfassung oder Prüfung.",
+        "Prüfen Sie Testcode und Barcode zusammen. Die Entscheidung gilt nur für den ausgewählten Auftrag auf diesem Behälter.",
+        "Prüfende und Laboraufsicht dürfen diese Entscheidung in einer zugewiesenen offenen Studie treffen. Die Administration darf in allen offenen Studien handeln. Ein geschützter Test erfordert eine aktuelle persönliche Zugriffsfreigabe. Wer eine Revision dieses Auftrags erfasst hat, ist ausgeschlossen, auch als Administratorin oder Administrator.",
+        "Der Abschluss ist vor der Ersterfassung, während einer QK-Sperre oder nach einer Rückgabe zur Korrektur möglich, sofern für den Auftrag noch kein Ergebnis freigegeben wurde. Eine ausstehende unabhängige Prüfung muss zuerst mit einer Freigabe oder Rückgabe abgeschlossen werden.",
+        "Ein geschlossener Auftrag erzeugt keine Zeile für den Sponsor. Die anderen Tests auf dem Behälter können nach den üblichen Regeln weiterbearbeitet werden."
+      ],
+      "items": []
+    },
+    {
+      "title": "Entscheidung und Verlauf",
+      "paragraphs": [
+        "Ändert sich der Auftrag während der Bearbeitung, kann unter Änderungen nicht gespeichert der Übermittelte Text zur Orientierung erscheinen. Wählen Sie Testauftrag öffnen und prüfen Sie vor einem neuen Versuch den aktuellen Status.",
+        "Fehlt der Grund oder ist er ungültig, beachten Sie die Meldung am Feld und senden das Formular erneut ab. Solange die Aktion verfügbar ist, bleibt der eingegebene Text im Formular erhalten. Beim Öffnen des Dialogs erhält Grund den Fokus. Drücken Sie Escape, um den Dialog zu schließen. Bestätigen Sie gegebenenfalls, ob Sie Ihre Eingabe verwerfen möchten."
+      ],
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Begründen Sie Ihre Entscheidung. Lassen Sie identifizierende Angaben und Behandlungszuordnungen weg. Berechtigte Mitarbeitende können den Grund im Verlauf nachlesen."
+        },
+        {
+          "label": "Ohne Ergebnis schließen",
+          "description": "Erfasst den Abschluss mit Grund, Ihrem Konto und dem Zeitpunkt. Der Status wechselt zu Ohne Ergebnis geschlossen. Erfasste Ergebnisse und Entscheidungen bleiben im Verlauf. Eine berechtigte Person muss den Auftrag wieder öffnen, bevor die Arbeit weitergeht."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Testauftrag zurück, ohne eine Entscheidung zu erfassen."
+        }
+      ]
+    }
+  ]
+}

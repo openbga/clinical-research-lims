@@ -1,0 +1,101 @@
+{
+  "title": "Acceso al portal",
+  "purpose": "Vincule una cuenta del portal con un contacto, defina qué puede ver de su organización e indique su último día de acceso.",
+  "summary": "Seleccione los centros a los que puede acceder la cuenta y cuándo termina ese acceso. La selección determina qué visitas puede ver, incluidos los manifiestos de envío que registró.",
+  "tasks": [
+    {
+      "title": "Configurar el acceso de una nueva cuenta del portal",
+      "steps": [
+        "Seleccione el [[Contacto vinculado]] si la cuenta pertenece a uno de los contactos de la organización.",
+        "En [[Qué puede ver esta cuenta]], elija [[Toda la organización]] o [[Solo los centros seleccionados]]. Marque los centros que correspondan en [[Centros seleccionados]].",
+        "Seleccione [[Guardar acceso]]."
+      ]
+    },
+    {
+      "title": "Cambiar lo que puede ver una cuenta",
+      "steps": [
+        "Cambie el contacto o el alcance, indique el [[Motivo del cambio]] y seleccione [[Guardar acceso]]."
+      ]
+    },
+    {
+      "title": "Conceder acceso hasta un día determinado",
+      "steps": [
+        "Fije [[Último día de acceso (opcional)]] en hoy o una fecha posterior. Déjelo vacío para un acceso sin caducidad.",
+        "Si el acceso ya estaba configurado, indique el [[Motivo del cambio]]. Después, seleccione [[Guardar acceso]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Con [[Acceso sin configurar]], Inicio muestra los datos de la organización y los contactos activos que la atienden en su conjunto. Las visitas del estudio no están disponibles.",
+    "Solo la supervisión del laboratorio, recepción de muestras y atención al cliente, y la administración pueden abrir el formulario. Cada cuenta aparece únicamente en su propia organización.",
+    "Indique un motivo para modificar un acceso ya configurado. Si el acceso cambió después de abrir el formulario, se rechaza el guardado y se conserva lo que introdujo.",
+    "El acceso a centros termina al finalizar el último día según la zona horaria del laboratorio. A partir de entonces, la cuenta ya no puede consultar manifiestos ni respuestas anteriores.",
+    "El formulario configura qué puede ver la cuenta. La creación, la desactivación y otros cambios en la cuenta se gestionan por separado."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "El título identifica la cuenta del portal de la organización. Las cuentas del personal del laboratorio no tienen acceso al portal. Se configura el acceso una sola vez por cuenta y luego se puede modificar."
+      ],
+      "items": [
+        {
+          "label": "Contacto vinculado",
+          "description": "Opcional. Seleccione el contacto de la organización al que corresponde la cuenta o elija Sin contacto vinculado. Puede elegir contactos activos o conservar el contacto ya vinculado aunque esté inactivo. El vínculo no da acceso a centros."
+        },
+        {
+          "label": "Qué puede ver esta cuenta",
+          "description": "Obligatorio. Toda la organización incluye todos sus centros y contactos activos. Solo los centros seleccionados da acceso a los centros marcados y a los contactos que los atienden, además de los contactos de toda la organización."
+        },
+        {
+          "label": "Centros seleccionados",
+          "description": "Con Solo los centros seleccionados, elija al menos un centro. Puede seleccionar centros activos de esta organización y conservar centros inactivos ya seleccionados. Los centros inactivos no tienen visitas disponibles. Toda la organización borra la selección."
+        },
+        {
+          "label": "Último día de acceso (opcional)",
+          "description": "El acceso dura hasta el final de este día. Termina al comenzar el día siguiente en la zona horaria del laboratorio vigente al guardar. Un cambio posterior de zona horaria no modifica el fin del acceso. Si elige una fecha nueva, debe ser hoy o posterior y estar dentro de los próximos 100 años. Puede conservar la fecha que mostraba el formulario aunque ya haya pasado. Déjela vacía para que el acceso no caduque. Cambiar únicamente el último día también requiere un motivo si el acceso ya estaba configurado."
+        },
+        {
+          "label": "Motivo del cambio",
+          "description": "Se muestra y es obligatorio si el acceso ya se ha guardado. El motivo se incorpora al historial de acceso con el cambio. La primera configuración no requiere motivo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso a la investigación",
+      "paragraphs": [
+        "La apertura de una visita exige acceso vigente a su centro. La organización, el centro y el vínculo del centro con el estudio deben estar activos. Esta comprobación se hace al abrir una visita o un manifiesto, registrar un envío o responder a una consulta.",
+        "Si se retira un centro del acceso de la cuenta, sus visitas, manifiestos y respuestas anteriores dejan de estar disponibles para ella. Su historial se conserva en el laboratorio. El portal no muestra resultados de laboratorio ni notas del personal."
+      ]
+    },
+    {
+      "title": "Avisos y guardado",
+      "items": [
+        {
+          "label": "Acceso sin configurar",
+          "description": "El acceso no se ha guardado para esta organización, la cuenta se ha trasladado a ella o el registro actual no concede acceso a ningún centro. Inicio sigue mostrando la organización y los contactos que la atienden en su conjunto. Para habilitar las visitas que correspondan, guarde una selección de centros o el acceso a toda la organización."
+        },
+        {
+          "label": "Acceso finalizado",
+          "description": "El último día ya pasó. Las visitas, los manifiestos y las consultas anteriores no están disponibles, aunque esta cuenta los haya registrado. Para restablecer el acceso, seleccione hoy o un día posterior o borre la fecha, y guarde con un motivo."
+        },
+        {
+          "label": "Guardar acceso",
+          "description": "Guarda los cambios y vuelve a la página de la organización con el mensaje «Se guardó el acceso al portal». La auditoría registra la cuenta, el contacto, el alcance, los centros, la caducidad y el motivo. Si no hay cambios que guardar, se muestra «Cambie al menos un dato antes de guardar»."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la página de la organización sin guardar."
+        },
+        {
+          "label": "Modificación durante la edición",
+          "description": "Si el acceso se modificó después de abrir el formulario, se rechaza el guardado con el mensaje «El acceso al portal de esta cuenta cambió. Vuelva a cargar la página y revise el acceso actual». Si la cuenta pasó a otra organización, el mensaje pide volver a cargar la cuenta y configurar allí su acceso."
+        },
+        {
+          "label": "Historial",
+          "description": "Una vez configurado el acceso, el panel Historial que figura bajo el formulario muestra las modificaciones de la más antigua a la más reciente, con su autor, la hora y el motivo."
+        }
+      ]
+    }
+  ]
+}

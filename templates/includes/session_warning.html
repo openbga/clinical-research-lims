@@ -1,4 +1,4 @@
-{% load static ui %}{% comment %}
+{% load i18n static ui %}{% comment %}
 The warning before automatic sign-out (accounts/sessions.py), on every page of a signed-in session:
 layouts/document.html includes it when account_session is set (staff pages and the client portal).
 The hidden element carries what static/js/session.js needs: the status and Stay signed in addresses,
@@ -22,20 +22,22 @@ Without JavaScript there is no warning; the server signs the session out all the
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 class="modal-title h5" id="vr-session-title"><span data-vr-session-for="inactivity">Still there?</span><span data-vr-session-for="maximum" hidden>Your session ends soon</span></h2>
+        <h2 class="modal-title h5" id="vr-session-title"><span data-vr-session-for="inactivity">{% translate "Still there?" %}</span><span data-vr-session-for="maximum" hidden>{% translate "Your session ends soon" %}</span></h2>
       </div>
       <div class="modal-body">
         <div id="vr-session-text">
-          <p class="mb-0" data-vr-session-for="inactivity">You will be signed out in <span class="vr-session-countdown" data-vr-session-countdown aria-live="off">2:00</span> because there has been no activity.</p>
-          <p class="mb-0" data-vr-session-for="maximum" hidden>Your session reaches its longest length in <span class="vr-session-countdown" data-vr-session-countdown aria-live="off">5:00</span>. Save your work; you will need to sign in again.</p>
-          <p class="mb-0 mt-2" data-vr-session-kept hidden>If you are signed out, what you have typed in the form is kept for 24 hours and comes back when you sign in again. Files you chose are not kept.</p>
+          {% capture as inactivity %}<span class="vr-session-countdown" data-vr-session-countdown aria-live="off">2:00</span>{% endcapture %}
+          <p class="mb-0" data-vr-session-for="inactivity">{% blocktranslate %}You will be signed out in {{ inactivity }} because there has been no activity.{% endblocktranslate %}</p>
+          {% capture as maximum %}<span class="vr-session-countdown" data-vr-session-countdown aria-live="off">5:00</span>{% endcapture %}
+          <p class="mb-0" data-vr-session-for="maximum" hidden>{% blocktranslate %}Your session reaches its longest length in {{ maximum }}. Save your work; you will need to sign in again.{% endblocktranslate %}</p>
+          <p class="mb-0 mt-2" data-vr-session-kept hidden>{% translate "If you are signed out, what you have typed in the form is kept for 24 hours and comes back when you sign in again. Files you chose are not kept." %}</p>
         </div>
         {% notice tone="danger" blocking=True hidden=True class="mt-3 mb-0" hook="vr-session-error" %}<span data-vr-notice-text></span>{% endnotice %}
       </div>
       <div class="modal-footer">
-        <form method="post" action="{{ logout_url }}" data-vr-session-for="inactivity">{% csrf_token %}<button type="submit" class="btn btn-outline-secondary">Sign out</button></form>
-        <button type="button" class="btn btn-primary" data-vr-session-for="inactivity" data-vr-session-stay>Stay signed in</button>
-        <button type="button" class="btn btn-primary" data-vr-session-for="maximum" data-vr-session-close hidden>Close</button>
+        <form method="post" action="{{ logout_url }}" data-vr-session-for="inactivity">{% csrf_token %}<button type="submit" class="btn btn-outline-secondary">{% translate "Sign out" %}</button></form>
+        <button type="button" class="btn btn-primary" data-vr-session-for="inactivity" data-vr-session-stay>{% translate "Stay signed in" %}</button>
+        <button type="button" class="btn btn-primary" data-vr-session-for="maximum" data-vr-session-close hidden>{% translate "Close" %}</button>
       </div>
     </div>
   </div>

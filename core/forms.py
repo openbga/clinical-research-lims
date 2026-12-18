@@ -4,10 +4,12 @@ GroupedForm; core/record_form.html is the create and edit page around one."""
 
 from django import forms
 from django.contrib.auth import get_user_model
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, pgettext_lazy
 
 from core.lookups import RemoteSelect
 
-REASON_HELP = "Kept with the change in the record's history."
+REASON_HELP = gettext_lazy("Kept with the change in the record's history.")
 
 
 class CompleteInput(forms.BoundField):
@@ -68,7 +70,7 @@ class StaffChoiceField(forms.ModelChoiceField):
             .objects.filter(is_active=True, client__isnull=True)
             .order_by("first_name", "last_name", "username"),
         )
-        kwargs.setdefault("empty_label", "Not assigned")
+        kwargs.setdefault("empty_label", gettext_lazy("Not assigned"))
         kwargs.setdefault("widget", RemoteSelect("staff"))
         super().__init__(**kwargs)
 
@@ -80,7 +82,7 @@ class SearchFilter(StyledForm, forms.Form):
     """Base of a list page's filter form (core.lists.list_response): free-text search plus the
     page's own fields. A pair of `<prefix>_from` / `<prefix>_to` date fields is checked in order."""
 
-    q = forms.CharField(required=False, max_length=200, label="Search")
+    q = forms.CharField(required=False, max_length=200, label=gettext_lazy("Search"))
     date_ranges = ()  # prefixes of the from/to date pairs this filter has
 
     def clean(self):
@@ -88,7 +90,7 @@ class SearchFilter(StyledForm, forms.Form):
         for prefix in self.date_ranges:
             start, end = data.get(f"{prefix}_from"), data.get(f"{prefix}_to")
             if start and end and start > end:
-                self.add_error(f"{prefix}_to", "End date must be on or after the start date.")
+                self.add_error(f"{prefix}_to", _("End date must be on or after the start date."))
         return data
 
 
@@ -97,6 +99,11 @@ class ActiveFilter(SearchFilter):
 
     active = forms.ChoiceField(
         required=False,
-        choices=[("", "All statuses"), ("all", "All"), ("yes", "Active"), ("no", "Inactive")],
-        label="Status",
+        choices=[
+            ("", gettext_lazy("All statuses")),
+            ("all", pgettext_lazy("status filter", "All")),
+            ("yes", gettext_lazy("Active")),
+            ("no", gettext_lazy("Inactive")),
+        ],
+        label=gettext_lazy("Status"),
     )

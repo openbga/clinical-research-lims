@@ -10,7 +10,7 @@
     {
       "title": "Withdraw an unsent file",
       "steps": [
-        "Match the file name, study and sponsor. Confirm that no delivery took place.",
+        "Match the file number, study and sponsor. Confirm that neither the CSV nor the EDC package was delivered.",
         "Enter a [[Reason]] for withdrawing the file.",
         "Choose [[Void transfer]] and discard any downloaded copies."
       ]
@@ -32,7 +32,7 @@
     {
       "title": "When to use this action",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. Voiding a file in a study with protected tests requires a current named grant for that study.",
         "Verify the study, recipient and file name. Voiding is available only while a transfer is prepared. If the blocked file is unsent, void it before preparing another.",
         "If the blocked file was delivered, retain its reference and ask a supervisor to record the prior delivery. Never void a delivered file."
       ]
@@ -46,12 +46,15 @@
         },
         {
           "label": "Void transfer",
-          "description": "Records the reason, account and time. The file is permanently closed to download and handoff. History and saved rows remain. The specification can be revised and eligible releases can enter the next preview."
+          "description": "Records the reason, account and time. The file is permanently closed to download and handoff. History and saved rows remain. The specification can be revised and eligible releases can enter the next preview. Voiding a file requires an open study."
         },
         {
           "label": "Cancel",
           "description": "Return to the transfer without voiding it."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -68,6 +71,10 @@
     "transfers/templates/transfers/form.html",
     "templates/includes/grouped_fields.html",
     "templates/includes/form_page.html",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py"
   ]
 }

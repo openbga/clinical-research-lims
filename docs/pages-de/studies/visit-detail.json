@@ -1,0 +1,76 @@
+{
+  "title": "Visite",
+  "purpose": "Prüfen Sie vor dem Probenabgleich die Planung der Visite, ihre Protokollversion und die erwarteten Behälter.",
+  "summary": "Das Zeitfenster stammt aus dem veröffentlichten Visitenplan. Solange noch keine Vorgänge zu Proben erfasst sind, können Sie eine Visite als versäumt oder abgesagt kennzeichnen.",
+  "tasks": [
+    {
+      "title": "Den Visitenplan prüfen",
+      "steps": [
+        "Prüfen Sie Studie, Teilnehmendencode und Prüfzentrum unter [[Visitenplan]].",
+        "Lesen Sie die Angaben unter [[Geplantes Zeitfenster]]. Vergleichen Sie [[Erwartete Behälter]] mit den Unterlagen des Prüfzentrums."
+      ]
+    },
+    {
+      "title": "Den Probeneingang prüfen",
+      "steps": [
+        "Öffnen Sie bei einer geplanten Visite [[Proben abgleichen]].",
+        "Prüfen Sie dort den Versand und die tatsächlichen Probeneingänge."
+      ]
+    },
+    {
+      "title": "Einen Visitenstatus korrigieren",
+      "steps": [
+        "Verwenden Sie [[Visitenstatus ändern]], um eine versäumte oder abgesagte Visite zu erfassen, solange es noch keine Vorgänge zu Proben gibt.",
+        "Wählen Sie, falls verfügbar, [[Visite wiederherstellen]], um einen fehlerhaften Eintrag zu korrigieren."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Das Zeitfenster gilt einschließlich der angezeigten Daten. Steht dort nur ein Datum, sind davor und danach keine zusätzlichen Tage vorgesehen.",
+    "Bei versäumten oder abgesagten Visiten bleiben die ursprünglich erwarteten Behälter und der Verlauf erhalten. Der Versand ist gesperrt.",
+    "Sobald eine Versandliste oder ein anderer Vorgang zu Proben vorliegt, ist der Visitenstatus unveränderlich.",
+    "Jeder Behälter zählt einmal, auch bei mehreren angeforderten Tests."
+  ],
+  "sections": [
+    {
+      "title": "Visitenplan und Behälter",
+      "items": [
+        {
+          "label": "Visitenplan",
+          "description": "Studie, Protokollversion und Teilnehmendencode führen zu den jeweiligen Datensätzen. Beim Prüfzentrum stehen sein Sponsorcode und seine Verzeichnisangaben."
+        },
+        {
+          "label": "Geplantes Zeitfenster",
+          "description": "Beginnt am geplanten Datum abzüglich der Tage im Voraus und endet am geplanten Datum zuzüglich der Tage danach. Beide Abstände legt das Protokoll in Kalendertagen fest."
+        },
+        {
+          "label": "Erwartete Behälter",
+          "description": "Eine Zeile je geplantem Behälter. Behälter zeigt seinen ersten Testcode. Die Probenart gilt für alle Tests der Zeile. Angeforderte Tests und Ergebnisformate listet Testcodes, Formate und numerische Einheiten auf. Die zulässigen Codes eines kodierten Tests stehen in der verknüpften Protokollversion. Bei einer Protokolländerung bleibt die ursprüngliche Zuordnung der Tests für diese Visite bestehen."
+        },
+        {
+          "label": "Proben abgleichen",
+          "description": "Öffnet den Arbeitsbereich für Versand und Probeneingang einer geplanten Visite. Die verfügbaren Aktionen richten sich nach der Laborrolle."
+        },
+        {
+          "label": "Visitenstatus ändern und Visite wiederherstellen",
+          "description": "Zugewiesene Studienleitung, Laboraufsicht und Personal für Probenannahme und Kundenbetreuung sowie die Administration können den Status ändern, solange keine Vorgänge zu Proben vorliegen. Für das Wiederherstellen müssen auch Prüfzentrum und Organisation aktiv sein."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Zeigt bis zu 20 der jüngsten Ereignisse in zeitlicher Reihenfolge. Jeder Eintrag nennt die Aktion, die verantwortliche Person, den Zeitpunkt und gegebenenfalls den erfassten Grund."
+        },
+        {
+          "label": "Stand des Probeneingangs",
+          "description": "Im Kopfbereich sehen Sie, wie viele geplante Behälter tatsächlich eingegangen sind und wie viele angenommen wurden. Zusätzliche Behälter und Aliquote sind ausgenommen. Die Zahl offener Abweichungen umfasst alle ungeklärten Rückfragen zur Visite."
+        }
+      ]
+    },
+    {
+      "title": "Wer diese Seite öffnen kann",
+      "paragraphs": [
+        "Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement sehen die ihnen zugewiesenen Studien. Die Administration sieht alle Studien. Abrechnung und Portalkonten haben hier keinen Zugriff.",
+        "Erscheint Studie gesperrt, sind Statusänderungen gesperrt. Wählen Sie bei geplanten Visiten Probendatensätze, um Versandliste und Behälter einzusehen."
+      ]
+    }
+  ]
+}

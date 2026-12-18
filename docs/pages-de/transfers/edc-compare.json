@@ -1,0 +1,89 @@
+{
+  "title": "EDC-Empfangsbestätigung vergleichen",
+  "purpose": "Vergleichen Sie die EDC-Empfangsbestätigung des Sponsors mit einem zugestellten Paket.",
+  "summary": "Gleichen Sie die Antwort des Sponsors mit dem tatsächlich zugestellten EDC-Paket ab. Klären Sie fehlende, doppelte, unbekannte oder abgelehnte Freigaben.",
+  "tasks": [
+    {
+      "title": "Eine EDC-Empfangsbestätigung abgleichen",
+      "steps": [
+        "Gleichen Sie die genaue .edc-Datei und ihre vollständige SHA-256-Prüfsumme mit dem Liefernachweis ab. Prüfen Sie Transfernummer, Studie und Sponsor.",
+        "Wählen Sie unter [[CSV-Datei der EDC-Empfangsbestätigung]] eine Datei aus.",
+        "Wählen Sie [[EDC-Empfangsbestätigung vergleichen]] und prüfen Sie die Auffälligkeiten."
+      ]
+    },
+    {
+      "title": "Einen Dateifehler klären",
+      "steps": [
+        "Prüfen Sie die angegebene Zeile in der ursprünglichen Empfangsbestätigung. Die Kopfzeile zählt als Zeile 1.",
+        "Gleichen Sie die Prüfsumme in der Bestätigung mit der SHA-256-Prüfsumme der gesamten .edc-Datei ab.",
+        "Bitten Sie den Sponsor bei Bedarf um eine korrigierte Empfangsbestätigung mit neuer Nummer und wählen Sie diese Datei aus."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bewahren Sie die ursprüngliche Empfangsbestätigung gemäß Ihrer Transfervereinbarung auf. Upload, Dateiname und unbekannte Freigabe-IDs werden verworfen.",
+    "Eine identische Datei öffnet den ursprünglichen Vergleich. Eine andere Datei mit derselben Bestätigungsnummer für diesen Transfer wird abgelehnt.",
+    "Bei einem erneuten Versand können dieselben Freigabe-IDs vorkommen. Jede Bestätigung nennt den Transfer und die Prüfsumme der zugehörigen Lieferung.",
+    "Eine neue Bestätigung lässt frühere Auffälligkeiten offen. Dokumentieren Sie die Entscheidung des Sponsors für die gesamte Datei separat."
+  ],
+  "sections": [
+    {
+      "title": "Mit der gelieferten Datei vergleichen",
+      "items": [
+        {
+          "label": "Transfer, Studie und Sponsor",
+          "description": "Gleichen Sie vor dem Upload die genaue .edc-Datei und ihre vollständige SHA-256-Prüfsumme anhand des externen Liefernachweises mit Transfer, Studie und Sponsor ab. Der Vergleich setzt eine dokumentierte Lieferung voraus, einschließlich einer bestätigten früheren Lieferung, sowie ein prüfbares EDC-Paket. Solange die Studie offen ist, ist ein Vergleich auch nach der endgültigen Antwort oder einer späteren Korrektur möglich."
+        },
+        {
+          "label": "CSV-Datei der EDC-Empfangsbestätigung",
+          "description": "Wählen Sie eine .csv-Datei mit höchstens 128 KiB. Verwenden Sie UTF-8 mit optionaler Byte-Reihenfolgemarkierung am Anfang. Beginnen Sie mit der exakten Kopfzeile profile,transfer,receipt,package_sha256,release,status und fügen Sie 1 bis 500 Datenzeilen mit je sechs Feldern hinzu. Lassen Sie Leerzeilen, Leerzeichen um Werte, Angaben zu teilnehmenden Personen und Ergebnisse weg."
+        }
+      ],
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar. Bei einer Studie mit geschützten Tests benötigen Sie eine gültige persönliche Zugriffsfreigabe, um einen neuen EDC-Beleg oder dieselbe Datei erneut zu prüfen."
+      ]
+    },
+    {
+      "title": "CSV-Spalten",
+      "items": [
+        {
+          "label": "profile",
+          "description": "Geben Sie in jeder Zeile EDC1 an."
+        },
+        {
+          "label": "transfer",
+          "description": "Geben Sie in jeder Zeile genau die Transfernummer an, zum Beispiel TR-000123. Lassen Sie die Erweiterung .edc weg."
+        },
+        {
+          "label": "receipt",
+          "description": "Geben Sie in jeder Zeile dieselbe positive Nummer an. Verwenden Sie 1 bis 9 Ziffern ohne führende Null. Die Nummer kennzeichnet eine Empfangsbestätigung innerhalb dieses Transfers."
+        },
+        {
+          "label": "package_sha256",
+          "description": "Geben Sie in jeder Zeile die SHA-256-Prüfsumme der gesamten .edc-Datei in Kleinbuchstaben an, einschließlich EDC1-Kopfzeile und enthaltener CSV-Datei. Die beim Transfer angezeigte SHA-256-Prüfsumme bezieht sich auf das wiederhergestellte EDC-Archiv. Gleichen Sie sie anhand des externen Liefernachweises mit der Prüfsumme des tatsächlich versandten Pakets ab."
+        },
+        {
+          "label": "release",
+          "description": "Geben Sie die fixierte Freigabe-ID aus der gelieferten Datei ein. Verwenden Sie 1 bis 19 Ziffern, beginnend mit 1 bis 9. Die ID gilt auch, wenn Ihre Spezifikation eine andere Spaltenüberschrift vorsieht."
+        },
+        {
+          "label": "status",
+          "description": "Verwenden Sie accepted oder rejected in Kleinbuchstaben. Geben Sie pro festgeschriebener Freigabe eine Zeile an."
+        }
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "items": [
+        {
+          "label": "EDC-Empfangsbestätigung vergleichen",
+          "description": "Ein Formatfehler, ein abweichendes Paket oder ein Konflikt bei der Bestätigungsnummer verhindert das Speichern. Eine neue gültige Datei speichert die Bestätigungsnummer, Prüfsumme der hochgeladenen Bytes, das Konto, den Zeitpunkt, die Anzahlen und die Auffälligkeiten. Fehlende, doppelte, unbekannte und abgelehnte Freigaben müssen geprüft werden. Eine Studiensperre verhindert weitere Vergleiche, auch bei Wiederholung. Bestehende Vergleiche finden Sie beim Transfer."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Transfer zurück, ohne einen Vergleich zu speichern."
+        }
+      ]
+    }
+  ]
+}

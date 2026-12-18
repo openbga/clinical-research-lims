@@ -1,0 +1,107 @@
+{
+  "id": "results-instrument-list",
+  "routes": [
+    "instrument-list"
+  ],
+  "title": "Instrument files",
+  "purpose": "Find instrument receipts and start a file check.",
+  "summary": "Find saved instrument attempts, download their receipts or start checking an INS1 file. Assigned analysts, laboratory supervisors and administrators can use this list.",
+  "tasks": [
+    {
+      "title": "Find a receipt",
+      "steps": [
+        "Enter a study code, source or run in [[Search]] and select [[Apply]].",
+        "Open the run for the attempt you need. To keep a copy of that receipt, select [[Download receipt]]."
+      ]
+    },
+    {
+      "title": "Find rejected attempts",
+      "steps": [
+        "Choose [[Rejected]] under [[Status]] and select [[Apply]].",
+        "Open the run and read the reasons for the rejected lines."
+      ]
+    },
+    {
+      "title": "Start checking a file",
+      "steps": [
+        "Select [[Check instrument file]] and choose an open study on the next page."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A valid preview appears here only after confirmation. A failed result line records a rejection receipt immediately.",
+    "Receipts remain in a locked study. If the study has protected tests, keep a current named grant to read its receipts, including rejected attempts.",
+    "The same run can have several receipts. Match the study, source and attempt number when choosing one.",
+    "Open an accepted receipt to find the link for each saved test, including tests that share a barcode."
+  ],
+  "sections": [
+    {
+      "title": "Scope and search",
+      "paragraphs": [
+        "Analysts and laboratory supervisors can read receipts in assigned studies. Administrators can read receipts across studies. Everyone needs a current named grant for a study with protected tests. This includes rejected attempts, older receipts and locked studies.",
+        "Search matches any part of the study code, source or run. Study limits the list to one study. Status filters by the outcome of the entire attempt. Apply combines the conditions. Remove a filter with its chip or choose Clear all.",
+        "If the filtered list is empty, clear the filters. If no study is available for instrument files, ask a study manager to check your assignment and access to protected results. With file access, rejected files and confirmed imports appear here. Invalid filters show no matches. On a phone, use Filter and sort."
+      ]
+    },
+    {
+      "title": "Columns and controls",
+      "items": [
+        {
+          "label": "Check instrument file",
+          "description": "Opens the upload form. The action is disabled if you have no open study within your access."
+        },
+        {
+          "label": "Run",
+          "description": "Instrument run number. Select it to open the receipt for that row. This column stays visible."
+        },
+        {
+          "label": "Status",
+          "description": "Accepted means all first results were saved, including any holds. Rejected means one or more lines failed and the attempt saved no results."
+        },
+        {
+          "label": "Attempt",
+          "description": "Sequence number for the study, source and run. Each attempt with a saved outcome has its own receipt."
+        },
+        {
+          "label": "Study",
+          "description": "Code of the selected study."
+        },
+        {
+          "label": "Source",
+          "description": "Source code in the file. INS1 uses SIM01."
+        },
+        {
+          "label": "Recorded",
+          "description": "Time the receipt was recorded, in the displayed time zone. The newest receipt comes first by default."
+        },
+        {
+          "label": "Recorded by",
+          "description": "Account that checked a rejected file or confirmed an accepted file."
+        },
+        {
+          "label": "Table controls",
+          "description": "Select a column heading to sort the filtered list, again to reverse it. Columns changes visibility and order. Choose 25, 50 or 100 rows per page and use Previous page or Next page to move through results."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "results/urls.py",
+    "results/instrument_views.py",
+    "results/instruments.py",
+    "results/selectors.py",
+    "results/permissions.py",
+    "results/models.py",
+    "studies/permissions.py",
+    "studies/locking.py",
+    "results/forms.py",
+    "results/templates/results/instruments.html",
+    "templates/includes/grid_toolbar.html",
+    "templates/includes/grid_search.html",
+    "core/lists.py",
+    "core/grids.py",
+    "studies/masking.py",
+    "results/templates/results/instrument_receipt.html",
+    "results/tests/test_request_imports.py"
+  ]
+}

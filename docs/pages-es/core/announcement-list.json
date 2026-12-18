@@ -1,0 +1,124 @@
+{
+  "title": "Anuncios",
+  "purpose": "Consulte los avisos que el laboratorio publicó en la página de inicio de sesión, el panel de control del personal y el inicio del portal de clientes. Retire los que deban dejar de mostrarse.",
+  "summary": "Avisos publicados para la página de inicio de sesión, el panel de control del personal y el inicio del portal de clientes. Solo el rol Administrador puede abrir esta página.",
+  "tasks": [
+    {
+      "title": "Publicar un anuncio",
+      "steps": [
+        "Seleccione [[Nuevo anuncio]].",
+        "Escriba el título y el mensaje, elija dónde se muestra y seleccione [[Publicar anuncio]]."
+      ]
+    },
+    {
+      "title": "Modificar un anuncio",
+      "steps": [
+        "Seleccione el título del anuncio para abrir su formulario.",
+        "Haga los cambios necesarios y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Dejar de mostrar un anuncio",
+      "steps": [
+        "Seleccione [[Retirar]] en la fila del anuncio.",
+        "Confirme en el cuadro de diálogo. El anuncio deja de mostrarse inmediatamente en todas partes."
+      ]
+    },
+    {
+      "title": "Buscar un anuncio visible o programado",
+      "steps": [
+        "En [[Estado]], elija Visible o Programado, o elija dónde se muestra en [[Se muestra en]]. Seleccione [[Aplicar]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo el rol Administrador puede consultar esta lista, publicar, modificar y retirar anuncios. El resto del personal y los usuarios del portal solo ven los anuncios destinados a su público.",
+    "Un anuncio retirado queda en la lista con su historial, en modo de solo lectura y sin opción de volver a mostrarlo. Publique uno nuevo.",
+    "Un anuncio en la página de inicio de sesión es público. Cualquiera puede leerlo antes de iniciar sesión. Evite incluir datos de clientes e información confidencial.",
+    "Un anuncio programado empieza a verse a la hora indicada en Mostrar desde y, si se indica Mostrar hasta, deja de verse a esa hora. El estado se calcula a partir de esos valores."
+  ],
+  "sections": [
+    {
+      "title": "Búsqueda y acciones",
+      "items": [
+        {
+          "label": "Buscar",
+          "description": "Busca en el título o el mensaje sin distinguir entre mayúsculas y minúsculas."
+        },
+        {
+          "label": "Estado",
+          "description": "Cualquier estado, Visible (se muestra ahora), Programado (se mostrará más adelante), Finalizado (ya pasó la hora de Mostrar hasta) o Retirado."
+        },
+        {
+          "label": "Se muestra en",
+          "description": "Cualquier lugar, Página de inicio de sesión, Personal o Portal de clientes. Filtra los anuncios que se muestran en el lugar elegido."
+        },
+        {
+          "label": "Nuevo anuncio",
+          "description": "Abre el formulario para publicar un anuncio."
+        },
+        {
+          "label": "Enlace del título",
+          "description": "Abre el formulario del anuncio. Si está retirado, se abre en modo de solo lectura."
+        },
+        {
+          "label": "Retirar",
+          "description": "Aparece en las filas de los anuncios que siguen sin retirarse. Abre el cuadro de diálogo Retirar anuncio, que indica que dejará de mostrarse de inmediato en todas partes y que no podrá volver a mostrarse ni modificarse. Al confirmar, la lista muestra un mensaje que indica que se retiró."
+        }
+      ]
+    },
+    {
+      "title": "Columnas",
+      "items": [
+        {
+          "label": "Título",
+          "description": "Título del anuncio. Siempre visible. Permite ordenar."
+        },
+        {
+          "label": "Estado",
+          "description": "Visible, Programado, Finalizado o Retirado. Se calcula al consultar la página a partir de la retirada y las horas de Mostrar desde y Mostrar hasta. Permite ordenar."
+        },
+        {
+          "label": "Se muestra en",
+          "description": "Lugares donde se muestra el anuncio. Página de inicio de sesión, Personal y Portal de clientes. Esta columna carece de opción de ordenación."
+        },
+        {
+          "label": "Importancia",
+          "description": "Aviso o Importante. Permite ordenar."
+        },
+        {
+          "label": "Mostrar desde",
+          "description": "Momento en que empieza a mostrarse, en la zona horaria del laboratorio. Permite ordenar. Por defecto, aparecen primero los anuncios con el inicio más reciente."
+        },
+        {
+          "label": "Mostrar hasta",
+          "description": "Momento en que deja de mostrarse. Un guion indica que no tiene fin programado. Permite ordenar."
+        },
+        {
+          "label": "Acciones",
+          "description": "Botón Retirar. La columna siempre está visible."
+        }
+      ]
+    },
+    {
+      "title": "Controles de la tabla",
+      "paragraphs": [
+        "Si un filtro no es válido, la tabla queda vacía y aparece el mensaje No se pueden aplicar estos filtros. Si el tamaño de página no es válido, la tabla queda vacía hasta que se corrija. Si aún no hay anuncios, se sugiere publicar uno, por ejemplo para avisar de un cierre por festivo o de un mantenimiento programado, y se ofrece Nuevo anuncio."
+      ],
+      "items": [
+        {
+          "label": "Aplicar, Más filtros, Borrar todo",
+          "description": "Aplicar combina la búsqueda y los filtros y vuelve a la página 1. Borrar todo aparece cuando hay un filtro activo. Al quitar una etiqueta, se elimina ese criterio y se conservan los demás."
+        },
+        {
+          "label": "Columnas",
+          "description": "Muestre, oculte o reordene las columnas. Título y Acciones permanecen visibles. La disposición se guarda en su cuenta. Restablecer columnas recupera la disposición inicial."
+        },
+        {
+          "label": "Filas por página",
+          "description": "El valor predeterminado es 25. Elija 25, 50 o 100 y seleccione Mostrar. El pie indica el intervalo visible y el total."
+        }
+      ]
+    }
+  ]
+}

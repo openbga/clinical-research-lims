@@ -1,0 +1,70 @@
+{
+  "title": "Registrar entrega anterior",
+  "purpose": "Documente la entrega externa de un archivo que ahora está bloqueado.",
+  "summary": "Si es supervisor del laboratorio asignado al estudio o administrador, use este formulario para registrar una entrega anterior verificada. Compruebe el archivo exacto y anote la referencia externa.",
+  "tasks": [
+    {
+      "title": "Verificar la entrega externa",
+      "steps": [
+        "Compruebe el nombre del archivo exacto, el formato y el SHA-256 en el justificante de entrega. Confirme el estudio y el patrocinador.",
+        "Compruebe cuándo se preparó el archivo. Seleccione [[Cancelar]] si no puede confirmar la entrega."
+      ]
+    },
+    {
+      "title": "Registrar la entrega anterior",
+      "steps": [
+        "Introduzca la [[Fecha y hora de entrega]] reales en la hora local del laboratorio y la [[Referencia de entrega]].",
+        "Explique en [[Motivo]] por qué registra la entrega con retraso.",
+        "Marque [[Confirmo que se entregó al patrocinador este mismo archivo]] después de comprobar el justificante.",
+        "Seleccione [[Registrar entrega anterior]]. Consulte el historial y coordine el seguimiento con el patrocinador."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use esta excepción exclusivamente para documentar una entrega que ya se realizó.",
+    "[[Fecha y hora de entrega]] debe corresponder a un momento posterior a la preparación y hasta el presente. También se guarda la fecha y hora del registro.",
+    "Si el archivo aún no se ha enviado, seleccione [[Cancelar]] y luego [[Anular transferencia]] en la página de la transferencia.",
+    "Al registrar la entrega, el archivo queda pendiente de la respuesta del patrocinador. Las correcciones aprobadas se incluyen en otra transferencia."
+  ],
+  "sections": [
+    {
+      "title": "Cuándo está disponible el formulario",
+      "paragraphs": [
+        "Este formulario está reservado a supervisores del laboratorio asignados al estudio y a administradores con el acceso de ese rol. Debe haber un archivo preparado que esté bloqueado porque alguna liberación cambió o dejó de estar disponible. Mientras esté bloqueado, no puede descargarlo ni registrar la entrega mediante el formulario habitual. Un estudio con pruebas protegidas también requiere una autorización individual vigente. Haber entregado o preparado el archivo anteriormente no da acceso a él.",
+        "Use la hora real de entrega del justificante externo, con independencia de cuándo cambió una liberación. El aviso indica cuándo se preparó el archivo. Confirme el archivo exacto enviado, su formato y su suma SHA-256. Si tiene dudas, cancele y confirme lo ocurrido antes de continuar."
+      ]
+    },
+    {
+      "title": "Justificante de entrega anterior",
+      "items": [
+        {
+          "label": "Fecha y hora de entrega",
+          "description": "Obligatorias. Introduzca la fecha y hora reales del registro externo en la hora local del laboratorio. Deben ser posteriores a la preparación del archivo y no pueden ser futuras."
+        },
+        {
+          "label": "Referencia de entrega",
+          "description": "Obligatoria. Introduzca el código de entrega externo, de hasta 120 caracteres. Use un código que identifique el justificante del archivo exacto enviado, su formato y su suma SHA-256. Omita nombres y datos de participantes."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio. Explique el retraso en hasta 500 caracteres. Omita los nombres, los códigos de participantes y los resultados."
+        },
+        {
+          "label": "Confirmo que se entregó al patrocinador este mismo archivo",
+          "description": "Marque esta casilla solo si dispone de un justificante de que este archivo concreto ya se entregó."
+        },
+        {
+          "label": "Registrar entrega anterior",
+          "description": "Comprueba de nuevo el acceso al estudio y el estado de la transferencia. Si alguien ya registró su entrega o anulación, se rechaza el registro. La transferencia pasa a Pendiente de respuesta. El historial conserva la cuenta, la fecha y hora de la entrega y del registro, la referencia y el motivo. Se conservan los resultados guardados. El estudio debe seguir abierto al registrar una entrega anterior."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la transferencia sin registrar una entrega."
+        }
+      ],
+      "paragraphs": [
+        "Si el bloqueo impide guardar y usted conserva el acceso, podrá consultar lo que escribió en «Texto enviado». Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

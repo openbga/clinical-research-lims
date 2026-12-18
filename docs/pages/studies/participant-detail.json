@@ -25,7 +25,7 @@
   "good_to_know": [
     "An amendment does not rewrite the participant’s earlier visits.",
     "If the site is inactive, staff retain earlier records but new scheduling and site portal access are paused.",
-    "Expected container counts come from the protocol and do not establish receipt."
+    "Expected counts are physical containers from each visit’s plan. One container may have several tests."
   ],
   "sections": [
     {
@@ -46,13 +46,18 @@
         {
           "label": "History",
           "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+        },
+        {
+          "label": "Expected containers",
+          "description": "Counts each physical container in the original published plan once, even when several tests share it. Select the visit for its list of planned containers and tests or to check receipt progress."
         }
       ]
     },
     {
       "title": "Who can open this page",
       "paragraphs": [
-        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here.",
+        "When Study locked appears, you can review the registration and earlier visits. Scheduling is unavailable."
       ]
     }
   ],
@@ -64,6 +69,9 @@
     "studies/templates/studies/participant_detail.html",
     "studies/scheduling.py",
     "studies/tests/test_scheduling.py",
-    "studies/tests/test_visit_status.py"
+    "studies/tests/test_visit_status.py",
+    "studies/locking.py",
+    "studies/selectors.py",
+    "studies/tests/test_container_groups.py"
   ]
 }

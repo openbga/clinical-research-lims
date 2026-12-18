@@ -1,0 +1,68 @@
+{
+  "title": "Unerwarteten Eingang erfassen",
+  "purpose": "Erfassen Sie einen nicht aufgeführten Behälter zusätzlich zur Versandmeldung der Visite.",
+  "summary": "Prüfen Sie zuerst das ursprüngliche Versandmanifest. Ein nicht aufgeführter Eingang wird separat gesperrt und ersetzt keinen fehlenden oder nicht versandten Behälter.",
+  "tasks": [
+    {
+      "title": "Die Visite prüfen",
+      "steps": [
+        "Gleichen Sie Studie, Prüfzentrum, Teilnahmecode und Visite mit dem ursprünglichen Versandmanifest ab.",
+        "Steht der Barcode schon im Versandmanifest, wählen Sie [[Abbrechen]] und öffnen Sie die entsprechende Zeile."
+      ]
+    },
+    {
+      "title": "Den zusätzlichen Eingang erfassen",
+      "steps": [
+        "Geben Sie [[Barcode]] und [[Probenart]] ein.",
+        "Prüfen Sie die [[Eingangszeit]] und geben Sie den [[Eingangsort]] ein.",
+        "Erläutern Sie unter [[Sperrgrund]], warum der Behälter zusätzlich eingegangen ist, und wählen Sie [[Unerwarteten Eingang erfassen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein zusätzlicher Eingang setzt eine gespeicherte Versandmeldung voraus.",
+    "Das Labor erfasst eine Sperre und eröffnet eine separate Rückfrage an das Prüfzentrum.",
+    "Beim Schließen der Rückfrage wird der Behälter abgelehnt. Ihm ist kein geplanter Test zugeordnet."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtfelder",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Verwenden Sie einen eindeutigen Barcode mit bis zu 80 Zeichen. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Zulässig sind A–Z, a–z, Ziffern, Punkt, Unterstrich, Doppelpunkt, Schrägstrich, Pluszeichen und Bindestrich. Groß- und Kleinschreibung allein unterscheiden Barcodes nicht."
+        },
+        {
+          "label": "Probenart",
+          "description": "Beschreiben Sie den nicht aufgeführten Behälter mit kodiertem Text ohne identifizierende Angaben (bis zu 120 Zeichen). Die Probenart erscheint bei der Visite im Portal des Prüfzentrums."
+        },
+        {
+          "label": "Eingangszeit",
+          "description": "Geben Sie den Eingang in der Ortszeit des Labors an. Vorgabe ist die aktuelle Uhrzeit. Die Eingangszeit darf weder vor der Versandzeit der Visite noch in der Zukunft liegen."
+        },
+        {
+          "label": "Eingangsort",
+          "description": "Geben Sie einen Standortcode mit bis zu 120 Zeichen ein. Mit dem erfassten Eingang beginnt der Aufbewahrungsverlauf."
+        },
+        {
+          "label": "Sperrgrund",
+          "description": "Erläutern Sie mit bis zu 500 Zeichen, warum der Behälter unerwartet eingegangen ist. Das Prüfzentrum sieht eine Standardfrage. Die interne Feststellung bleibt beim Labor."
+        }
+      ]
+    },
+    {
+      "title": "Zusätzliche Eingänge",
+      "paragraphs": [
+        "Beim Speichern öffnet sich der neue Probendatensatz. Er erscheint bei der Visite unter „Zusätzliche Eingänge“. Die Anzahlen der erwarteten, gemeldeten und eingegangenen erwarteten Behälter bleiben bestehen. Der eigene Barcode des zusätzlichen Behälters kann nicht für den Eingang einer anderen Zeile verwendet werden."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Bei gesperrter Studie können Sie keine weiteren Eingänge erfassen.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ die nicht leeren Werte an, die das Formular anzeigen kann. Gibt es keine solchen Werte, kehren Sie zum Datensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

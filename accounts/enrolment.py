@@ -37,6 +37,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.cache import add_never_cache_headers
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_safe
 
 from .models import AccountSession
@@ -248,7 +249,7 @@ def enrolment_page(request):
         request,
         "accounts/second_factor_required.html",
         {
-            "page_title": "Set up a second sign-in factor",
+            "page_title": _("Set up a second sign-in factor"),
             "reasons": why,
             "locked": user.credentials_locked,
             "codes": codes,

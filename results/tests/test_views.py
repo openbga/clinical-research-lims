@@ -32,7 +32,8 @@ def test_worklist_is_scoped_filterable_and_does_not_show_observations(team, clie
         page = client.get(reverse("result-list"), filters)
         assert b"EX-123" in page.content and b"EX-456" not in page.content
     page = client.get(reverse("result-list"), {"state": "new", "q": "trial-01"})
-    assert page.context["page_obj"][0] == second
+    [row] = page.context["page_obj"]
+    assert row.specimen == second and row.requirement == second.requirement
     assert not client.get(reverse("result-list"), {"state": "unknown"}).context["page_obj"]
 
 

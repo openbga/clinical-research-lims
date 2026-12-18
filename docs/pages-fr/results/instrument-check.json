@@ -1,0 +1,112 @@
+{
+  "title": "Vérifier le fichier d’instrument",
+  "purpose": "Vérifiez un fichier INS1 pour une étude ouverte et confirmez les premiers résultats proposés.",
+  "summary": "Vérifiez un fichier INS1 pour une étude ouverte. Si une ligne de résultat échoue, un reçu de rejet est enregistré. Un fichier valide ouvre un aperçu pour vérifier chaque résultat avant l’enregistrement.",
+  "tasks": [
+    {
+      "title": "Préparer un fichier INS1",
+      "steps": [
+        "Sélectionnez [[Télécharger le modèle CSV]] et conservez l’ordre des colonnes de l’en-tête.",
+        "Répétez INS1, le code de l’étude, SIM01, la série de résultats et la tentative sur chaque ligne de données. Commencez à la tentative 1.",
+        "Utilisez une ligne par analyse demandée. Respectez les deux codes, indiquez l’unité pour les nombres et utilisez pass ou hold. Justifiez chaque blocage."
+      ]
+    },
+    {
+      "title": "Vérifier et enregistrer les résultats",
+      "steps": [
+        "Choisissez l’[[Étude]], puis sélectionnez ou déposez le [[Fichier CSV]].",
+        "Sélectionnez [[Vérifier le fichier]]. Si un reçu s’ouvre, consultez-y l’issue de la tentative.",
+        "Si un aperçu s’ouvre, comparez les détails du fichier et chaque résultat à votre source. Sélectionnez [[Confirmer l’importation]] dans les 15 minutes."
+      ]
+    },
+    {
+      "title": "Relancer une vérification",
+      "steps": [
+        "Pour retrouver un reçu, vérifiez exactement le même fichier dans la même étude. Un changement de fin de ligne suffit à produire un fichier différent.",
+        "Après un rejet, corrigez le fichier et vérifiez-le avec le numéro de tentative suivant. Incluez toutes les lignes à importer."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Pour une étude comportant des analyses protégées, une autorisation nominative en cours de validité est requise pour INS1, même si votre fichier ne contient que des analyses non protégées.",
+    "Un rejet enregistré consomme le numéro de tentative. Une erreur de format, un aperçu annulé ou une confirmation en échec le laisse disponible.",
+    "Conservez le fichier original dans vos archives. L’application conserve le reçu et sa somme de contrôle, et enregistre les résultats après confirmation d’un aperçu valide.",
+    "Une série acceptée est définitive. Pour corriger un résultat, ouvrez la demande d’analyse correspondante. Les résultats ayant passé le contrôle qualité exigent une vérification indépendante.",
+    "Un code-barres peut apparaître une fois par analyse publiée. Une paire code-barres et code d’analyse répétée fait échouer la vérification de la ligne."
+  ],
+  "sections": [
+    {
+      "title": "Exigences du fichier",
+      "paragraphs": [
+        "Déposez un seul fichier .csv en UTF-8 de 128 Kio au plus, avec 1 à 100 lignes de données. L’en-tête compte exactement onze colonnes dans l’ordre du modèle. Séparez les champs par des virgules, encadrez-les de guillemets droits doubles au besoin, et doublez les guillemets internes. Chaque enregistrement tient sur une ligne physique. Les lignes vides et les caractères nuls sont refusés. Une marque d’ordre des octets UTF-8 initiale est facultative.",
+        "Une ligne d’exemple est INS1,TRIAL-01,SIM01,27,1,EX-123,MX1,AU,5.060,pass, avec une virgule finale pour le motif vide. Omettez les données identifiantes et les affectations de traitement dans tous les champs.",
+        "La vérification échoue si la même paire code-barres et code d’analyse apparaît plusieurs fois.",
+        "Une demande close ou ayant déjà fait l’objet d’une saisie est indisponible pour une première saisie. Un échantillon non admissible, par exemple avec un écart ouvert, bloque également la saisie."
+      ],
+      "items": [
+        {
+          "label": "profile, study, source",
+          "description": "Utilisez respectivement INS1, le code de l’étude sélectionnée et SIM01. Répétez les mêmes valeurs sur chaque ligne de données."
+        },
+        {
+          "label": "run, attempt",
+          "description": "Répétez les mêmes numéros positifs de série de résultats (run) et de tentative (attempt) sur chaque ligne. Utilisez des chiffres décimaux sans zéro initial, jusqu’à 9 pour la série et 4 pour la tentative. Une nouvelle série commence à la tentative 1."
+        },
+        {
+          "label": "barcode, test_code, unit",
+          "description": "Utilisez une ligne par demande d’analyse en attente de première saisie. Respectez exactement le code-barres et le code d’analyse publié. Un même code-barres peut correspondre à plusieurs analyses. Utilisez un contenant primaire accepté dans l’étude sélectionnée, sans écart ouvert. Respectez exactement le code d’analyse et l’unité numérique. Laissez l’unité vide pour les résultats codés et qualitatifs."
+        },
+        {
+          "label": "value",
+          "description": "Champ obligatoire au format du protocole d’origine. Utilisez un point décimal, jusqu’à 12 chiffres de chaque côté et un zéro devant le point si la valeur est inférieure à un en valeur absolue. Les zéros décimaux finaux sont conservés. Le zéro négatif est enregistré sans signe. Respectez les codes au caractère près, zéros initiaux compris. Une observation qualitative comporte de 1 à 100 caractères, sans caractère de contrôle ni signe =, +, - ou @ en tête. Les espaces extérieurs sont supprimés."
+        },
+        {
+          "label": "qc, reason",
+          "description": "Utilisez pass ou hold en minuscules. Un blocage exige un motif et empêche la vérification tant qu’une nouvelle révision n’a pas passé le contrôle qualité. Un résultat ayant passé le contrôle peut comporter un motif. Limitez le motif à 500 caractères sans données identifiantes. Conservez la virgule finale si le motif est vide."
+        }
+      ]
+    },
+    {
+      "title": "Vérification et aperçu",
+      "items": [
+        {
+          "label": "Étude",
+          "description": "Obligatoire. Choisissez une étude ouverte dont les fichiers vous sont accessibles. Les analystes et les responsables de la supervision du laboratoire doivent être affectés à l’étude. Les administrateurs peuvent travailler dans toutes les études. Dès qu’une analyse de l’étude est protégée, une autorisation nominative en cours de validité est requise pour tous. Résultats ouvre la liste de travail et Fichiers d’instrument ouvre la liste des reçus."
+        },
+        {
+          "label": "Fichier CSV",
+          "description": "Champ obligatoire. Sélectionnez ou déposez un fichier. Télécharger le modèle CSV fournit l’en-tête INS1. L’application ne conserve ni le fichier déposé ni son nom. Archivez les octets d’origine hors de l’application."
+        },
+        {
+          "label": "Vérifier le fichier",
+          "description": "Une erreur de format ou d’en-tête renvoie au formulaire sans enregistrer de tentative. Si la structure et le numéro de tentative sont valides, une ligne de résultat invalide entraîne le rejet immédiat de toute la tentative. Une nouvelle tentative valide ouvre un aperçu sans reçu ni résultats enregistrés."
+        },
+        {
+          "label": "Aperçu",
+          "description": "Le résumé affiche le code de l’étude, le nombre de premiers résultats proposés et le nombre de résultats bloqués. Fichier d’instrument affiche Profil, Source, Série, Tentative et SHA-256 du fichier. La somme couvre les octets exacts déposés, y compris les fins de ligne et la marque d’ordre des octets éventuelle."
+        },
+        {
+          "label": "Résultats proposés",
+          "description": "Dans Résultats proposés, Échantillon affiche le code-barres et, pour un contenant partagé, le code d’analyse. Ligne désigne la ligne physique du fichier à partir de la ligne 2. Analyse affiche le code publié et le format de la ligne. Valeur du résultat affiche la valeur exacte et, pour un nombre, son unité. Contrôle qualité et Motif indiquent la décision proposée et son explication éventuelle."
+        },
+        {
+          "label": "Confirmer l’importation",
+          "description": "L’aperçu signé est valide pendant 15 minutes et appartient au compte qui a vérifié le fichier. La confirmation revérifie l’accès, le verrouillage de l’étude, l’historique des tentatives et chaque demande d’analyse. En cas de succès, elle enregistre tous les premiers résultats et ouvre leur reçu."
+        },
+        {
+          "label": "Annuler",
+          "description": "Depuis le formulaire de dépôt, revenez à Fichiers d’instrument. Depuis l’aperçu, revenez au formulaire sans enregistrer de tentative."
+        }
+      ]
+    },
+    {
+      "title": "Nouveaux envois et modifications",
+      "paragraphs": [
+        "Une modification de la protection des analyses ou de votre autorisation invalide l’aperçu d’une nouvelle tentative. Vérifiez à nouveau le fichier si vous avez toujours accès à l’étude ouverte. Une modification d’échantillon ou un verrouillage de l’étude peut aussi empêcher la confirmation. Un refus de confirmation ne crée aucun reçu et ne consomme aucun numéro de tentative. Un nouveau contrôle peut enregistrer un rejet si une ligne de résultat est en erreur.",
+        "Avec un accès actif à l’étude ouverte, les octets identiques pour les mêmes étude, source, série et tentative renvoient le reçu d’origine, même après des tentatives ultérieures. Des octets différents sont refusés pour la même tentative. Deux confirmations du même aperçu valide produisent un seul reçu et un seul ensemble de premiers résultats. L’accès est vérifié avant de comparer le fichier à une tentative antérieure. Un refus d’accès ne consomme aucun numéro de tentative.",
+        "Après un rejet, envoyez le fichier corrigé complet avec le numéro de tentative suivant, y compris les lignes mises de côté. Après un rejet à la tentative 9999, conservez les fichiers sources et les reçus, puis utilisez un nouveau numéro de série de résultats à la tentative 1. Pour une série acceptée, corrigez chaque résultat dans Résultats et indiquez un motif.",
+        "Une nouvelle saisie, une clôture ou un changement d’autorisation peut invalider l’aperçu. Ouvrez aussi un nouvel aperçu après la mise à jour permettant plusieurs analyses par contenant. Une confirmation refusée ne consomme aucun numéro de tentative."
+      ]
+    }
+  ]
+}

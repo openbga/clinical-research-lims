@@ -1,192 +1,457 @@
 """Append one observation or one decision under the laboratory's shared lock order.
 
-The study and specimen locks cover the gap before the first entry and serialize amendments
-with sponsor transfers. A revision belongs to the observation, independent of who reviews it.
+The study lock serializes entry with sponsor transfers. The request lock protects the
+gap before the first revision, including decisions to close and reopen a request.
 """
 
+import json
 import re
+from collections import Counter
 from decimal import Decimal
 from uuid import uuid4
 
+from django.contrib.postgres.expressions import ArraySubquery
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.db.models import Exists, OuterRef, Subquery
+from django.db.models.functions import Coalesce
+from django.utils.crypto import constant_time_compare, salted_hmac
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_variables
 
 from accounts.acting import hold_actor
+from accounts.models import Deactivation, User
 from accounts.roles import require_role
 from core.audit import record_event
+from core.concurrency import is_reading_account, one_reading
+from specimens.models import Specimen
 from specimens.selectors import eligible_specimens
-from studies.models import Visit
+from studies.locking import require_open
+from studies.masking import masking_state, require_result_access
+from studies.models import ResultFormat, StudyMember, Visit
 from studies.permissions import lock_study, staff_studies
+from studies.validators import validate_export_text
 
 from . import csv_entry
-from .models import MAX_DECIMALS, MAX_DIGITS, Decision, Quality, Result, ResultReview
+from .models import (
+    MAX_DECIMALS,
+    MAX_DIGITS,
+    MAX_QUALITATIVE,
+    Decision,
+    Disposition,
+    InstrumentReason,
+    Quality,
+    RequestDisposition,
+    Result,
+    ResultReview,
+    TestRequest,
+)
 from .permissions import ENTRY_ROLES, REVIEW_ROLES
+from .selectors import State, result_worklist, with_request_masking, with_result_state
 
 # Restrict the syntax before conversion. No floating point or exponent expansion and no
 # silent rounding by the database. The recorded number of places survives a database read.
 DECIMAL = re.compile(rf"-?[0-9]{{1,{MAX_DIGITS - MAX_DECIMALS}}}(?:\.[0-9]{{1,{MAX_DECIMALS}}})?")
-STALE = "This result changed. Open the specimen again and check the latest revision."
+STALE = gettext_lazy("This result changed. Open the test request again and check its status.")
 
 
-def _value(value):
+class FirstEntryErrors(ValidationError):
+    """Only actual data errors, with a stable code for each failed line."""
+
+    @property
+    def codes_by_line(self):
+        return {error.params["line"]: error.code for error in self.error_list}
+
+
+@sensitive_variables()
+def _value(requirement, value):
+    if requirement.result_format == ResultFormat.CODED:
+        if not isinstance(value, str) or value not in requirement.allowed_codes:
+            raise ValidationError(
+                {"value": _("Use an allowed code exactly as listed for this test.")}
+            )
+        return {"code": value}
+    if requirement.result_format == ResultFormat.QUALITATIVE:
+        if not isinstance(value, str) or not value.strip() or len(value) > MAX_QUALITATIVE:
+            raise ValidationError({"value": _("Enter an observation of 1 to 100 characters.")})
+        try:
+            validate_export_text(value)
+        except ValidationError as exc:
+            raise ValidationError({"value": exc}) from exc
+        return {"qualitative": value.strip()}
+    if requirement.result_format != ResultFormat.NUMERIC:
+        raise ValidationError({"value": _("Check the result format on the protocol.")})
     if not isinstance(value, str) or not DECIMAL.fullmatch(value.strip()):
         raise ValidationError(
-            {"value": "Enter a number with up to 12 digits before and 12 after the decimal point."}
+            {
+                "value": _(
+                    "Enter a number with up to 12 digits before and 12 after the decimal point."
+                )
+            }
         )
     text = value.strip()
     number = Decimal(text)
     # PostgreSQL numeric stores a single zero, regardless of sign.
-    return (number if number else abs(number)), len(text.partition(".")[2])
+    return {
+        "number": number if number else abs(number),
+        "decimal_places": len(text.partition(".")[2]),
+    }
 
 
+@sensitive_variables()
 def _reason(reason, *, required):
     if not isinstance(reason, str) or "\x00" in reason or len(reason.strip()) > 500:
-        raise ValidationError({"reason": "Enter a reason of at most 500 characters."})
+        raise ValidationError({"reason": _("Enter a reason of at most 500 characters.")})
     if required and not reason.strip():
-        raise ValidationError({"reason": "Give a reason for this change."})
+        raise ValidationError({"reason": _("Give a reason for this change.")})
     return reason.strip()
 
 
-def _lock(actor, specimen_id, roles, expected_revision):
+def _roles(intent):
+    if intent == "entry":
+        return ENTRY_ROLES
+    if intent == "review" or intent in Disposition.values:
+        return REVIEW_ROLES
+    raise ValidationError(_("Choose a test request action."))
+
+
+@sensitive_variables()
+def _latest(actor, request, study_id, intent):
+    require_result_access(actor, study_id, request.requirement.test_code)
+    revisions = request.results()
+    if intent != "entry" and revisions.filter(entered_by=actor).exists():
+        raise PermissionDenied(_("Another person must review this result."))
+    return revisions.select_related("review").order_by("-revision").first()
+
+
+def _confirmation_scope(actor, study_id, intent):
+    """Invalidate pending work after lost and restored access, even on ordinary studies.
+
+    These markers only bind an authorized action. Admins need no study membership.
+    """
+    roles = actor.groups.through.objects.filter(
+        user=actor, group__name__in=(*_roles(intent), "admin")
+    ).order_by("pk")
+    member = StudyMember.objects.filter(user_id=actor.pk, study_id=study_id)
+    ended = Deactivation.objects.filter(user_id=actor.pk).order_by("-pk")
+    return {
+        "role_ids": ArraySubquery(roles.values("pk")),
+        "member_revision": Coalesce(Subquery(member.values("revision")[:1]), 0),
+        "deactivation_id": Coalesce(Subquery(ended.values("pk")[:1]), 0),
+    }
+
+
+@sensitive_variables()
+def _proof(actor, request, study_id, intent, latest, sequence):
+    # A review can change the available actions without advancing the revision.
+    scope = _confirmation_scope(actor, study_id, intent)
+    payload = [
+        actor.pk,
+        User.objects.values(**scope).get(pk=actor.pk),
+        intent,
+        study_id,
+        request.pk,
+        request.specimen_id,
+        request.specimen.revision,
+        request.requirement_id,
+        latest.pk if latest else 0,
+        latest.revision if latest else 0,
+        latest.review.pk if latest and hasattr(latest, "review") else 0,
+        sequence,
+        masking_state(actor, study_id),
+    ]
+    return salted_hmac("results.request", json.dumps(payload), algorithm="sha256").hexdigest()
+
+
+@sensitive_variables()
+@one_reading()
+def confirmation_token(*, actor, request_id, intent):
+    """Opaque confirmation for an action form drawn in the caller's authorized reading."""
+    if not is_reading_account(actor):
+        actor = User.objects.filter(pk=getattr(actor, "pk", None)).first()
+    if actor is None:
+        raise PermissionDenied
+    require_role(actor, *_roles(intent))
+    request = result_worklist(actor).filter(pk=request_id).first()
+    if request is None or request.is_masked:
+        raise PermissionDenied
+    study_id = request.specimen.visit.participant.study_id
+    require_open(study_id)
+    latest = _latest(actor, request, study_id, intent)
+    return _proof(actor, request, study_id, intent, latest, request.disposition_sequence)
+
+
+def _target(actor, request_id, specimen_id):
+    """Resolve a legacy ID against all scheduled tests, before masking or completion."""
+    if (request_id is None) == (specimen_id is None):
+        raise ValidationError(_("Choose one test request."))
+    specimens = eligible_specimens().filter(visit__participant__study__in=staff_studies(actor))
+    scope = TestRequest.objects.filter(specimen__in=specimens).values_list(
+        "pk", "specimen_id", "specimen__visit_id", "specimen__visit__participant__study_id"
+    )
+    try:
+        if request_id is not None:
+            return scope.get(pk=request_id)
+        return scope.get(specimen_id=specimen_id)
+    except TestRequest.DoesNotExist:
+        raise PermissionDenied from None
+    except TestRequest.MultipleObjectsReturned:
+        raise ValidationError(_("Choose one test request.")) from None
+
+
+@sensitive_variables()
+def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_sequence, token):
     actor = hold_actor(actor)
     if actor is None:
         raise PermissionDenied
+    roles = _roles(intent)
     require_role(actor, *roles)
-    scope = (
-        eligible_specimens()
-        .filter(pk=specimen_id, visit__participant__study__in=staff_studies(actor))
-        .values_list("visit__participant__study_id", "visit_id")
-        .first()
-    )
-    if not scope:
-        raise PermissionDenied
-    study_id, visit_id = scope
+    request_id, specimen_id, visit_id, study_id = _target(actor, request_id, specimen_id)
     lock_study(actor, study_id, *roles)
     Visit.objects.select_for_update(of=("self",)).get(pk=visit_id, participant__study_id=study_id)
-    specimen = (
-        eligible_specimens()
-        .filter(pk=specimen_id, visit_id=visit_id)
-        .select_related("requirement")
+    specimens = eligible_specimens().filter(pk=specimen_id, visit_id=visit_id)
+    if not specimens.select_for_update(of=("self",)).exists():
+        raise ValidationError(_("This specimen is no longer available for testing."))
+    request = (
+        TestRequest.objects.filter(pk=request_id, specimen__in=specimens)
+        .select_related("specimen", "requirement")
         .select_for_update(of=("self",))
         .first()
     )
-    if specimen is None:
-        raise ValidationError("This specimen is no longer available for testing.")
-    latest = Result.objects.filter(specimen=specimen).order_by("-revision").first()
-    if type(expected_revision) is not int or expected_revision != (
-        latest.revision if latest else 0
-    ):
-        raise ValidationError(STALE)
-    return actor, specimen, latest
-
-
-@sensitive_variables()
-def _observation(value, qc, reason, previous=None):
-    if previous and previous.qc == Quality.PASS and not hasattr(previous, "review"):
-        raise ValidationError("An independent reviewer must release or return this revision first.")
-    if qc not in Quality.values:
-        raise ValidationError({"qc": "Choose a quality control disposition."})
-    number, places = _value(value)
-    reason = _reason(reason, required=previous is not None or qc == Quality.HOLD)
+    if request is None:
+        raise ValidationError(_("This specimen is no longer available for testing."))
+    latest = _latest(actor, request, study_id, intent)
+    disposition = request.dispositions.values_list("sequence", "action").last()
+    sequence, action = disposition or (0, None)
     if (
-        previous
-        and previous.released_at
-        and (number, places, qc) == (previous.number, previous.decimal_places, previous.qc)
+        type(expected_revision) is not int
+        or expected_revision != (latest.revision if latest else 0)
+        or type(expected_sequence) is not int
+        or expected_sequence != sequence
     ):
-        raise ValidationError("An amendment must change the value, precision or QC disposition.")
-    return {"number": number, "decimal_places": places, "qc": qc, "reason": reason}
+        raise ValidationError(STALE, code="stale")
+    if token is not None and (
+        not isinstance(token, str)
+        or not constant_time_compare(
+            token, _proof(actor, request, study_id, intent, latest, sequence)
+        )
+    ):
+        raise ValidationError(STALE, code="stale")
+    if (action == Disposition.CLOSE) != (intent == Disposition.REOPEN):
+        raise ValidationError(_("Check whether this test request is open or closed."))
+    return actor, request, latest
 
 
 @sensitive_variables()
-def _append(actor, specimen, revision, observation, *, batch=None, line=None):
-    """Manual and CSV submissions use the same checks, record and audit event."""
-    result = Result.objects.create(
-        specimen=specimen,
-        revision=revision,
-        test_code=specimen.requirement.test_code,
-        unit=specimen.requirement.unit,
-        entered_by=actor,
-        **observation,
+def _require_completed_review(latest):
+    if latest and latest.qc == Quality.PASS and not hasattr(latest, "review"):
+        raise ValidationError(
+            _("An independent reviewer must release or return this revision first.")
+        )
+
+
+@sensitive_variables()
+def _observation(request, value, qc, reason, previous=None):
+    _require_completed_review(previous)
+    if qc not in Quality.values:
+        raise ValidationError({"qc": _("Choose a quality control disposition.")})
+    requirement = request.requirement
+    result = Result(
+        specimen=request.specimen,
+        revision=previous.revision + 1 if previous else 1,
+        test_code=requirement.test_code,
+        unit=requirement.unit,
+        qc=qc,
+        **_value(requirement, value),
+        reason=_reason(reason, required=previous is not None or qc == Quality.HOLD),
     )
+    if previous and previous.released_at and (result.value, qc) == (previous.value, previous.qc):
+        raise ValidationError(_("An amendment must change the value, precision or QC disposition."))
+    return result
+
+
+@sensitive_variables()
+def _append(actor, result, *, batch=None, instrument=None, line=None):
+    """Manual and CSV submissions use the same checks, record and audit event."""
+    result.entered_by = actor
+    result.save(force_insert=True)
     # Reasons and observations live only on the access-controlled, immutable records.
     details = {"revision": result.revision, "qc": result.qc}
     if batch:
         details.update(csv_batch=batch, line=line)
+    if instrument:
+        details.update(instrument_attempt=instrument.pk, line=line)
     record_event(actor=actor, action="result.submitted", obj=result, after=details)
     return result
 
 
 @sensitive_variables()
 @transaction.atomic
-def submit_result(*, actor, specimen_id, value, qc, expected_revision, reason=""):
+def submit_result(
+    *,
+    actor,
+    request_id=None,
+    specimen_id=None,
+    value,
+    qc,
+    expected_revision,
+    expected_sequence=0,
+    reason="",
+    token=None,
+):
     """A first entry, correction after a return, resolution of a hold, or proposed amendment."""
-    actor, specimen, previous = _lock(actor, specimen_id, ENTRY_ROLES, expected_revision)
-    observation = _observation(value, qc, reason, previous)
-    return _append(actor, specimen, expected_revision + 1, observation)
+    actor, request, previous = _lock(
+        actor, request_id, specimen_id, "entry", expected_revision, expected_sequence, token
+    )
+    observation = _observation(request, value, qc, reason, previous)
+    return _append(actor, observation)
+
+
+def _locked_ids(records):
+    return list(records.order_by("pk").select_for_update(of=("self",)).values_list("pk", flat=True))
 
 
 @sensitive_variables()
-def _first_entries(study_id, rows, *, lock=False):
-    """Both requests check every line. The caller owns the study scope and, on save, locks."""
-    candidates = (
-        eligible_specimens()
-        .filter(
-            visit__participant__study_id=study_id,
-            barcode__in=[r.barcode for r in rows],
-            results__isnull=True,
-        )
-        .select_related("requirement")
-        .order_by("pk")
+def _entry_requests(actor, study_id, rows, lock):
+    """Resolve all published tests for each barcode, including closed or completed work."""
+    specimens = Specimen.objects.filter(
+        visit__participant__study_id=study_id, barcode__in={row.barcode for row in rows}
     )
     if lock:
-        candidates = candidates.select_for_update(of=("self",))
-    available = {specimen.barcode: specimen for specimen in candidates}
+        # The caller holds the study. Lock each level in PK order, independent of file
+        # order, then read status and authorization in a fresh statement after any wait.
+        _locked_ids(Visit.objects.filter(pk__in=specimens.values("visit_id")))
+        specimens = _locked_ids(specimens)
+    requests = TestRequest.objects.filter(specimen__in=specimens)
+    if lock:
+        requests = TestRequest.objects.filter(pk__in=_locked_ids(requests))
+    return (
+        with_result_state(with_request_masking(actor, requests))
+        .select_related("specimen", "requirement")
+        .annotate(
+            eligible=Exists(eligible_specimens().filter(pk=OuterRef("specimen_id"))),
+            **_confirmation_scope(actor, study_id, "entry"),
+        )
+    )
+
+
+@sensitive_variables()
+def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
+    """The caller holds study scope. Each failed line has one stable code, never an input."""
+    candidates = _entry_requests(actor, study_id, rows, lock)
+    requests = {(r.specimen.barcode, r.requirement.test_code): r for r in candidates}
+    per_specimen = Counter(r.specimen_id for r in candidates)
+    protected = {r.specimen.barcode for r in candidates if r.is_masked}
+    awaiting_entry = {
+        r.specimen.barcode for r in candidates if r.eligible and r.result_state == State.NEW
+    }
+    # Check the entire file before validating any value. An exact unmasked sibling is
+    # allowed. An unknown test on a protected container cannot establish that access.
+    for row in rows:
+        request = requests.get((row.barcode, row.test_code))
+        unresolved = request is None and row.barcode in protected
+        if unresolved or (request is not None and request.is_masked):
+            raise PermissionDenied
+    state = masking_state(actor, study_id)
+    if expected is not None and any(
+        [target.protection_id, target.grant_id] != state for target in expected
+    ):
+        raise ValidationError(_("Result masking changed. Check the file and preview again."))
     entries, targets, errors = [], [], []
     seen = set()
     for line, row in enumerate(rows, 2):
-        specimen = available.get(row.barcode)
-        if row.barcode in seen:
-            errors.append(f"Line {line} repeats a barcode already in this file.")
-        elif specimen is None:
+        pair = (row.barcode, row.test_code)
+        request = requests.get(pair)
+        if pair in seen:
             errors.append(
-                f"Line {line} has no specimen awaiting entry in this study. Check the barcode."
+                ValidationError(
+                    _("Line %(line)s repeats a barcode and test code already in this file."),
+                    code=InstrumentReason.DUPLICATE,
+                    params={"line": line},
+                )
             )
-        elif (
-            row.test_code != specimen.requirement.test_code or row.unit != specimen.requirement.unit
+        elif row.barcode not in awaiting_entry or (
+            request is not None and request.result_state != State.NEW
         ):
-            errors.append(f"Line {line} must match the protocol test code and unit exactly.")
+            errors.append(
+                ValidationError(
+                    _(
+                        "Line %(line)s has no specimen awaiting entry in this study. "
+                        "Check the barcode and test code."
+                    ),
+                    code=InstrumentReason.UNAVAILABLE,
+                    params={"line": line},
+                )
+            )
+        elif request is None or row.unit != request.requirement.unit:
+            errors.append(
+                ValidationError(
+                    _("Line %(line)s must match the protocol test code and unit exactly."),
+                    code=InstrumentReason.PROTOCOL,
+                    params={"line": line},
+                )
+            )
         else:
             try:
-                observation = _observation(row.value, row.qc, row.reason)
+                observation = _observation(request, row.value, row.qc, row.reason)
             except ValidationError as exc:
-                errors.append(f"Line {line}. {exc.messages[0]}")
-            else:
-                entries.append((specimen, observation))
-                targets.append(
-                    csv_entry.Target(
-                        specimen.pk, specimen.revision, specimen.visit_id, specimen.requirement_id
+                errors.append(
+                    ValidationError(
+                        _("Line %(line)s. %(error)s"),
+                        code=InstrumentReason(next(iter(exc.error_dict))),
+                        params={"line": line, "error": exc.messages[0]},
                     )
                 )
-        seen.add(row.barcode)
+            else:
+                # Preview renderers need this test's format, which can differ from
+                # the first requirement, and its own access record even if the
+                # file omits every other request on this specimen.
+                request.grouped = per_specimen[request.specimen_id] > 1
+                observation.test_request = request
+                entries.append(observation)
+                specimen = request.specimen
+                targets.append(
+                    csv_entry.Target(
+                        specimen.pk,
+                        specimen.revision,
+                        specimen.visit_id,
+                        request.requirement_id,
+                        request.pk,
+                        request.disposition_sequence,
+                        *state,
+                        request.role_ids,
+                        request.member_revision,
+                        request.deactivation_id,
+                    )
+                )
+        seen.add(pair)
     if errors:
-        raise ValidationError(errors)
+        raise FirstEntryErrors(errors)
     return entries, targets
 
 
 @sensitive_variables()
-def preview_import(*, actor, study_id, content):
+def _normalized_rows(rows, entries):
+    """Sign exactly what the preview shows, including precision and a single sign for zero."""
+    return [
+        row._replace(value=entry.value, reason=entry.reason)
+        for row, entry in zip(rows, entries, strict=True)
+    ]
+
+
+@sensitive_variables()
+@one_reading()
+def preview_import(*, actor, study_id, content, as_results=False):
+    """Return six-column rows, or the unsaved observations for a format-aware preview."""
     require_role(actor, *ENTRY_ROLES)
     if not staff_studies(actor).filter(pk=study_id).exists():
         raise PermissionDenied
+    require_open(study_id)
     rows = csv_entry.read_rows(content)
-    entries, targets = _first_entries(study_id, rows)
-    # Display exactly what will be stored, including precision and a single sign for zero.
-    rows = [
-        row._replace(value=format(obs["number"], "f"), reason=obs["reason"])
-        for row, (_, obs) in zip(rows, entries, strict=True)
-    ]
-    return rows, csv_entry.sign(actor, study_id, rows, targets)
+    entries, targets = _first_entries(actor, study_id, rows)
+    rows = _normalized_rows(rows, entries)
+    return (entries if as_results else rows), csv_entry.sign(actor, study_id, rows, targets)
 
 
 @sensitive_variables()
@@ -196,32 +461,38 @@ def confirm_import(*, actor, token):
     actor = hold_actor(actor)
     study_id, rows, expected = csv_entry.read_preview(actor, token)
     lock_study(actor, study_id, *ENTRY_ROLES)
-    # Lock in primary key order, independent of CSV order. One query per lock level.
-    list(
-        Visit.objects.filter(pk__in={s.visit_id for s in expected}, participant__study_id=study_id)
-        .order_by("pk")
-        .select_for_update(of=("self",))
-        .values_list("pk", flat=True)
-    )
-    entries, current = _first_entries(study_id, rows, lock=True)
+    entries, current = _first_entries(actor, study_id, rows, lock=True, expected=expected)
     if expected != current:
-        raise ValidationError("A specimen changed after preview. Check the file and preview again.")
+        raise ValidationError(
+            _("A specimen changed after preview. Check the file and preview again.")
+        )
     batch = uuid4().hex
-    for line, (specimen, observation) in enumerate(entries, 2):
-        _append(actor, specimen, 1, observation, batch=batch, line=line)
+    for line, observation in enumerate(entries, 2):
+        _append(actor, observation, batch=batch, line=line)
     return len(entries)
 
 
+@sensitive_variables()
 @transaction.atomic
-def review_result(*, actor, specimen_id, expected_revision, decision, reason=""):
+def review_result(
+    *,
+    actor,
+    request_id=None,
+    specimen_id=None,
+    expected_revision,
+    expected_sequence=0,
+    decision,
+    reason="",
+    token=None,
+):
     """Decide only on the current QC-passed observation. A return never overwrites the entry."""
-    actor, specimen, result = _lock(actor, specimen_id, REVIEW_ROLES, expected_revision)
+    actor, _request, result = _lock(
+        actor, request_id, specimen_id, "review", expected_revision, expected_sequence, token
+    )
     if result is None or result.qc != Quality.PASS or hasattr(result, "review"):
-        raise ValidationError("This specimen has no result awaiting review.")
-    if Result.objects.filter(specimen=specimen, entered_by=actor).exists():
-        raise PermissionDenied("Another person must review this result.")
+        raise ValidationError(_("This test request has no result awaiting review."))
     if decision not in Decision.values:
-        raise ValidationError({"decision": "Choose a review decision."})
+        raise ValidationError({"decision": _("Choose a review decision.")})
     reason = _reason(reason, required=decision == Decision.RETURN)
     review = ResultReview.objects.create(
         result=result, reviewer=actor, decision=decision, reason=reason
@@ -233,3 +504,38 @@ def review_result(*, actor, specimen_id, expected_revision, decision, reason="")
         after={"revision": result.revision, "review": review.pk},
     )
     return review
+
+
+@sensitive_variables()
+@transaction.atomic
+def decide_request(
+    *, actor, request_id, expected_revision, expected_sequence, action, reason, token=None
+):
+    """Close without a release or reopen, preserving all entries and decisions."""
+    if action not in Disposition.values:
+        raise ValidationError(_("Choose whether to close or reopen this request."))
+    actor, request, latest = _lock(
+        actor, request_id, None, action, expected_revision, expected_sequence, token
+    )
+    _require_completed_review(latest)
+    if request.results().filter(review__decision=Decision.RELEASE).exists():
+        raise ValidationError(
+            _("A test with a previous release cannot be closed without a result.")
+        )
+    disposition = RequestDisposition.objects.create(
+        request=request,
+        sequence=expected_sequence + 1,
+        action=action,
+        actor=actor,
+        result=latest,
+        reason=_reason(reason, required=True),
+    )
+    record_event(
+        actor=actor,
+        action="result.request_closed"
+        if action == Disposition.CLOSE
+        else "result.request_reopened",
+        obj=request,
+        after={"disposition": disposition.pk},
+    )
+    return disposition

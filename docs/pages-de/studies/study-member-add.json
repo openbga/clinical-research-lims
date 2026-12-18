@@ -1,0 +1,55 @@
+{
+  "title": "Teammitglied hinzufügen",
+  "purpose": "Geben Sie einem Mitglied des Laborpersonals im Rahmen seiner Rolle Zugriff auf die Studie.",
+  "summary": "Die Teamzuweisung gibt Zugriff auf vorhandene Datensätze und neue Aufgaben in der Studie. Die Laborrollen der Person bestimmen weiterhin, welche Aktionen möglich sind.",
+  "tasks": [
+    {
+      "title": "Ein Teammitglied auswählen",
+      "steps": [
+        "Suchen Sie unter [[Teammitglied]] nach Benutzernamen, Vor- oder Nachnamen.",
+        "Prüfen Sie das ausgewählte Konto und den Studiencode."
+      ]
+    },
+    {
+      "title": "Die Zuweisung speichern",
+      "steps": [
+        "Wählen Sie [[Teammitglied hinzufügen]].",
+        "Prüfen Sie, ob das Teammitglied unter [[Studienteam]] als Zugewiesen erscheint."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Auswahl schließt Ihr eigenes Konto, die Administration, inaktive Konten, Portalkonten und Personal ohne passende Studienrolle aus.",
+    "Die Administration hat bereits Zugriff auf alle Studien.",
+    "Ist die Zuweisung bereits vorhanden und ausgesetzt, stellen Sie sie wieder her.",
+    "Eine Teamzuweisung gibt Studienzugriff. Für geschützte Ergebnisse brauchen Sie weiterhin eine persönliche Zugriffsfreigabe und die übliche Ergebnis- oder Exportrolle."
+  ],
+  "sections": [
+    {
+      "title": "Zuweisung",
+      "items": [
+        {
+          "label": "Teammitglied",
+          "description": "Pflichtfeld. Zuweisbar sind Studienleitung, Laboraufsicht, Prüfung, Analyse, Datenmanagement sowie Probenannahme und Kundenbetreuung. Die Rolle Abrechnung allein reicht nicht aus."
+        },
+        {
+          "label": "Teammitglied hinzufügen",
+          "description": "Erfasst eine Zuweisung für dieses Konto und diese Studie. Ändern sich vor dem Speichern die Rolle oder der Kontostatus, kann die Auswahl ungültig werden."
+        },
+        {
+          "label": "Portalzugriff",
+          "description": "Verwalten Sie Prüfzentrumverknüpfungen separat. Aus dieser Personalzuweisung entsteht kein Portalzugang."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
+        "Bestätigen Sie auf Aufforderung Ihre Identität mit Ihrem Passwort und gegebenenfalls mit einem Code aus der Authenticator-App oder einem Wiederherstellungscode. Eine kürzlich in diesem Browser erfolgte Bestätigung kann noch gelten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Sie können ein Teammitglied nur bei offener Studie zuweisen."
+      ]
+    }
+  ]
+}

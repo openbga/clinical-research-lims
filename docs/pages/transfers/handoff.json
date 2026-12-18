@@ -5,13 +5,13 @@
   ],
   "title": "Record handoff",
   "purpose": "Confirm an external delivery of a prepared sponsor file.",
-  "summary": "Record the delivery reference immediately after you have handed this exact file to the sponsor through the agreed channel. This form does not transmit the file.",
+  "summary": "After delivering the exact CSV or EDC package through the agreed channel, record its delivery reference here. Delivery takes place outside the application.",
   "tasks": [
     {
       "title": "Confirm delivery",
       "steps": [
         "Match the file name, study and sponsor above the form to your delivery record.",
-        "Enter the code in [[Delivery reference]].",
+        "Enter the code that points to your external evidence in [[Delivery reference]].",
         "Choose [[Record handoff]]. The transfer will show Awaiting response."
       ]
     },
@@ -19,7 +19,7 @@
       "title": "Leave delivery unconfirmed",
       "steps": [
         "Choose [[Cancel]] if you have the wrong file or delivery has yet to happen.",
-        "On the transfer page, check the status and file checksum before proceeding."
+        "On the transfer page, check the status and SHA-256 for the format you delivered."
       ]
     }
   ],
@@ -32,8 +32,8 @@
     {
       "title": "Before you confirm",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
-        "Check the file name, study code and sponsor against the external delivery. The file must still be prepared and all included releases must remain eligible.",
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. The study must be open. To record delivery in a study with protected tests, you also need a current named grant for the study, even for a file of unprotected results.",
+        "Match the exact file, format and SHA-256 to your external delivery evidence. Check the study code and sponsor. The prepared transfer must still have eligible releases, and its frozen CSV must pass the integrity check in either format.",
         "If the file is blocked and delivery has already taken place, keep the reference. A supervisor can choose Record prior delivery on the blocked file and record the actual time and reason."
       ]
     },
@@ -42,16 +42,19 @@
       "items": [
         {
           "label": "Delivery reference",
-          "description": "Required. Enter the external delivery code, up to 120 characters. Exclude names and participant details."
+          "description": "Required. Enter the external delivery code, up to 120 characters. Use a code that identifies evidence of the exact file sent, its format and its SHA-256 digest. Exclude names and participant details."
         },
         {
           "label": "Record handoff",
-          "description": "Saves the reference, account and recording time to the transfer history. The file moves to Awaiting response, and another file can be prepared. A stale preparation or a repeat handoff is refused."
+          "description": "Records the handoff for the whole transfer, with the reference, account and recording time in its history. The transfer moves to Awaiting response, and another file can be prepared. A stale preparation or a repeat handoff is refused. Recording a handoff requires an open study."
         },
         {
           "label": "Cancel",
           "description": "Return to the transfer without recording delivery."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -68,6 +71,11 @@
     "transfers/templates/transfers/form.html",
     "templates/includes/grouped_fields.html",
     "templates/includes/form_page.html",
-    "transfers/tests/test_changed_deliveries.py"
+    "transfers/tests/test_changed_deliveries.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "transfers/layout.py",
+    "studies/masking.py"
   ]
 }

@@ -1,31 +1,40 @@
 {% extends "base.html" %}
-{% load ui %}
-{% block page_intro %}Select a study to check released results, prepare a CSV or record the sponsor’s response.{% endblock %}
+{% load i18n ui %}
+{% block page_intro %}{% url 'transfer-list' as list_url %}<p class="vr-page-intro">{% blocktranslate %}Open a study to prepare a file or record a response, or go to <a href="{{ list_url }}?queue=acknowledgements">Acknowledgements to review</a>.{% endblocktranslate %}</p>{% endblock %}
 {% block content %}
-{% panel title="Sponsor transfers" table=True hidden_title=True %}
-  {% grid_toolbar label="Filter studies" grid="transfers.studies" invalid=filter_form.errors chips=active_filters sort=sort %}
-  {% list_results items=page_obj noun="studies" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path no_results_title="No studies match these filters" empty_title="No studies assigned" empty_body="Ask a study manager to assign you to a study." %}
+{% panel title=_("Sponsor transfers") heading_id="sponsor-transfers-heading" table=True hidden_title=True %}
+  {% grid_toolbar label=_("Filter studies") grid="transfers.studies" invalid=filter_form.errors chips=active_filters sort=sort %}
+  {% if not page_obj and not active and has_studies %}
+    {% translate "No studies available for transfer" as empty_title %}
+    {% translate "Ask a study manager to check your access to protected results." as empty_body %}
+  {% else %}
+    {% translate "No studies assigned" as empty_title %}
+    {% translate "Ask a study manager to assign you to a study." as empty_body %}
+  {% endif %}
+  {% list_results items=page_obj noun=_("studies") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path no_results_title=_("No studies match these filters") empty_title=empty_title empty_body=empty_body %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" data-vr-grid="transfers.studies" data-vr-grid-version="2" aria-labelledby="sponsor-transfers-heading">
         <thead><tr>
-          {% sort_header label="Study" asc="code" desc="-code" col="code" locked=True %}
-          {% sort_header label="Sponsor" asc="sponsor" desc="-sponsor" col="sponsor" %}
-          {% sort_header label="Specification" asc="mapping_version" desc="-mapping_version" col="mapping_version" priority="low" %}
-          {% sort_header label="Results to prepare" asc="has_results" desc="-has_results" col="has_results" %}
-          {% sort_header label="Handoff" asc="awaiting_handoff" desc="-awaiting_handoff" col="awaiting_handoff" %}
-          {% sort_header label="Affected deliveries" asc="changed_since_delivery" desc="-changed_since_delivery" col="changed_since_delivery" %}
-          {% sort_header label="Response" asc="awaiting_response" desc="-awaiting_response" col="awaiting_response" %}
+          {% sort_header label=_("Study") asc="code" desc="-code" col="code" locked=True %}
+          {% sort_header label=_("Sponsor") asc="sponsor" desc="-sponsor" col="sponsor" %}
+          {% sort_header label=_("Specification") asc="mapping_version" desc="-mapping_version" col="mapping_version" priority="low" %}
+          {% sort_header label=_("Results to prepare") asc="has_results" desc="-has_results" col="has_results" %}
+          {% sort_header label=_("Handoff") asc="awaiting_handoff" desc="-awaiting_handoff" col="awaiting_handoff" %}
+          {% sort_header label=_("Affected deliveries") asc="changed_since_delivery" desc="-changed_since_delivery" col="changed_since_delivery" %}
+          {% sort_header label=_("Response") asc="awaiting_response" desc="-awaiting_response" col="awaiting_response" %}
+          {% sort_header label=_("Row review") asc="acknowledgements_to_review" desc="-acknowledgements_to_review" col="acknowledgements_to_review" %}
         </tr></thead>
         <tbody>
         {% for study in page_obj %}
           <tr>
             <th scope="row"><a class="vr-row-link" href="{% url 'transfer-study' study.pk %}">{{ study.code }}</a></th>
             <td>{{ study.sponsor }}</td>
-            <td>{% if study.mapping_version %}Version {{ study.mapping_version }}{% else %}{% status label="Set up" tone="warning" plain=True %}{% endif %}</td>
-            <td>{% if not study.mapping_version %}Needs specification{% elif study.awaiting_handoff %}On hold{% elif study.has_results %}{% status label="Review rows" tone="info" plain=True %}{% else %}None{% endif %}</td>
-            <td>{% if study.awaiting_handoff %}{% status label="Prepared" tone="progress" plain=True %}{% else %}—{% endif %}</td>
-            <td>{% if study.changed_since_delivery %}{% status label="Check releases" tone="warning" plain=True %}{% else %}—{% endif %}</td>
-            <td>{% if study.awaiting_response %}{% status label="Awaiting response" tone="warning" plain=True %}{% else %}—{% endif %}</td>
+            <td>{% if study.mapping_version %}{% blocktranslate with version=study.mapping_version %}Version {{ version }}{% endblocktranslate %}{% elif study.locked %}{% translate "None" context "file specification" %}{% else %}{% status label=_("Set up") tone="warning" plain=True %}{% endif %}</td>
+            <td>{% if study.locked %}{% status label=_("Locked") tone="hold" plain=True %}{% elif not study.mapping_version %}{% translate "Needs specification" %}{% elif study.awaiting_handoff %}{% translate "On hold" %}{% elif study.has_results %}{% status label=_("Review rows") tone="info" plain=True %}{% else %}{% translate "None" context "results to prepare" %}{% endif %}</td>
+            <td>{% if study.awaiting_handoff %}{% status label=_("Prepared") tone="progress" plain=True %}{% else %}—{% endif %}</td>
+            <td>{% if study.changed_since_delivery %}{% status label=_("Check releases") tone="warning" plain=True %}{% else %}—{% endif %}</td>
+            <td>{% if study.awaiting_response %}{% status label=_("Awaiting response") tone="warning" plain=True %}{% else %}—{% endif %}</td>
+            <td>{% if study.acknowledgements_to_review %}<a href="{% url 'transfer-study' study.pk %}?review=yes#transfers-heading">{% translate "Review findings" %}</a>{% else %}—{% endif %}</td>
           </tr>
         {% endfor %}
         </tbody>

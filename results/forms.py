@@ -1,87 +1,183 @@
 from django import forms
 from django.core.validators import FileExtensionValidator
+from django.utils.translation import gettext_lazy as _
+from django.views.decorators.debug import sensitive_variables
 
-from core.forms import SearchFilter, StyledForm
+from core.forms import StyledForm
 from core.lookups import RemoteSelect
-from studies.models import Study
+from studies.forms import StudyScopeFilter
+from studies.models import ResultFormat, Study
 
 from . import csv_entry
-from .models import Decision, Quality
+from .models import ATTEMPT_CHOICES, MAX_QUALITATIVE, Decision, Quality
 from .selectors import State
 
 
-class WorklistFilter(SearchFilter):
+class WorklistFilter(StudyScopeFilter):
     state = forms.ChoiceField(
-        label="Status", choices=[("", "All statuses"), *State.choices], required=False
+        label=_("Status"), choices=[("", _("All statuses")), *State.choices], required=False
     )
 
 
-class EntryForm(StyledForm, forms.Form):
+class InstrumentFilter(StudyScopeFilter):
+    study = forms.ModelChoiceField(
+        label=_("Study"),
+        queryset=Study.objects.none(),
+        required=False,
+        empty_label=_("All studies"),
+        widget=RemoteSelect("instrument-history-studies"),
+    )
+    status = forms.ChoiceField(
+        label=_("Status"), choices=[("", _("All statuses")), *ATTEMPT_CHOICES], required=False
+    )
+
+
+class RequestForm(StyledForm, forms.Form):
     expected_revision = forms.IntegerField(min_value=0, widget=forms.HiddenInput)
+    expected_sequence = forms.IntegerField(min_value=0, widget=forms.HiddenInput)
+    token = forms.CharField(widget=forms.HiddenInput, max_length=64, strip=False)
+
+    def __init__(self, *args, legacy_post=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        if legacy_post:
+            # The original singleton form submitted only the revision. The service
+            # still checks that the disposition sequence is zero under lock.
+            del self.fields["expected_sequence"], self.fields["token"]
+
+    @sensitive_variables()
+    def submitted_text(self):
+        """Only the visible input, with the original precision and translated choices."""
+        submitted = []
+        for field in self.visible_fields():
+            text = self.data.get(field.html_name)
+            if text:
+                if isinstance(field.field, forms.ChoiceField):
+                    text = dict(field.field.choices).get(text, text)
+                submitted.append((field.label, text))
+        return submitted
+
+
+class EntryForm(RequestForm):
     value = forms.CharField(
-        label="Result value",
+        label=_("Result value"),
         widget=forms.NumberInput,
         max_length=26,
-        help_text="Use a decimal point. Include trailing zeros to record the reported precision.",
+        help_text=_(
+            "Use a decimal point. Include trailing zeros to record the reported precision."
+        ),
     )
     qc = forms.ChoiceField(
-        label="Quality control",
-        choices=[("", "Choose a disposition"), *Quality.choices],
-        help_text="Only a passed result goes to independent review.",
+        label=_("Quality control"),
+        choices=[("", _("Choose a disposition")), *Quality.choices],
+        help_text=_("Only a passed result goes to independent review."),
     )
     reason = forms.CharField(
+        label=_("Reason"),
         required=False,
         max_length=500,
         widget=forms.Textarea(attrs={"rows": 3}),
-        help_text="Required for a hold or a new revision. Leave out identifying details.",
+        help_text=_("Required for a hold or a new revision. Leave out identifying details."),
     )
 
-    def __init__(self, *args, specimen, latest, **kwargs):
+    def __init__(self, *args, requirement, latest, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["value"].widget.attrs["unit"] = specimen.requirement.unit
+        if requirement.result_format == ResultFormat.CODED:
+            self.fields["value"] = forms.ChoiceField(
+                label=_("Result value"),
+                widget=forms.Select(attrs={"class": "vr-break-anywhere"}),
+                choices=[
+                    ("", _("Choose a code")),
+                    *((code, code) for code in requirement.allowed_codes),
+                ],
+                error_messages={"invalid_choice": _("Choose a code from this test’s list.")},
+                help_text=_("Choose the exact code from this protocol version."),
+            )
+        elif requirement.result_format == ResultFormat.QUALITATIVE:
+            # A textarea preserves line breaks in pasted input for server validation.
+            self.fields["value"] = forms.CharField(
+                label=_("Result value"),
+                strip=False,
+                max_length=MAX_QUALITATIVE,
+                widget=forms.Textarea(
+                    attrs={"rows": 2, "autocomplete": "off", "spellcheck": "false"}
+                ),
+                help_text=_(
+                    "Use one line of up to 100 characters. Leave out identifying details and "
+                    "treatment assignments. Do not start with =, +, - or @."
+                ),
+            )
+        else:
+            self.fields["value"].widget.attrs["unit"] = requirement.unit
         self.fields["reason"].required = latest is not None
-        self.initial["expected_revision"] = latest.revision if latest else 0
 
 
-class ReviewForm(StyledForm, forms.Form):
+class ReviewForm(RequestForm):
     expected_revision = forms.IntegerField(min_value=1, widget=forms.HiddenInput)
     decision = forms.ChoiceField(
-        choices=[("", "Choose a decision"), *Decision.choices],
-        help_text="Release makes this revision available for a sponsor transfer.",
+        label=_("Decision"),
+        choices=[("", _("Choose a decision")), *Decision.choices],
+        help_text=_("Release makes this revision available for a sponsor transfer."),
     )
     reason = forms.CharField(
+        label=_("Reason"),
         required=False,
         max_length=500,
         widget=forms.Textarea(attrs={"rows": 3}),
-        help_text="Required when returning a result. Leave out identifying details.",
+        help_text=_("Required when returning a result. Leave out identifying details."),
+    )
+
+
+class DispositionForm(RequestForm):
+    reason = forms.CharField(
+        label=_("Reason"),
+        max_length=500,
+        widget=forms.Textarea(attrs={"rows": 3, "autocomplete": "off", "spellcheck": "false"}),
+        help_text=_(
+            "Explain this decision. Leave out identifying details and treatment assignments."
+        ),
     )
 
 
 class ImportForm(StyledForm, forms.Form):
     study = forms.ModelChoiceField(
+        label=_("Study"),
         queryset=Study.objects.none(),
-        empty_label="Choose a study",
-        widget=RemoteSelect("staff-studies"),
-        help_text="Every specimen in the file must belong to this study.",
+        empty_label=_("Choose a study"),
+        widget=RemoteSelect("result-entry-studies"),
+        help_text=_("Choose an open study. Every specimen in the file must belong to it."),
     )
     file = forms.FileField(
-        label="CSV file",
+        label=_("CSV file"),
         widget=forms.FileInput(attrs={"accept": ".csv"}),
         validators=[
-            FileExtensionValidator(["csv"], message="Choose a file with the .csv extension.")
+            FileExtensionValidator(["csv"], message=_("Choose a file with the .csv extension."))
         ],
-        help_text="Use UTF-8. Include up to 100 result rows in a file of at most 128 KiB.",
+        help_text=_("Use UTF-8. Include up to 100 result rows in a file of at most 128 KiB."),
     )
 
-    def __init__(self, *args, studies, **kwargs):
+    def __init__(self, *args, studies, instrument=False, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["study"].queryset = studies
+        field = self.fields["study"]
+        if instrument:
+            field.widget = RemoteSelect("instrument-entry-studies", attrs=field.widget.attrs)
+        field.queryset = studies
 
     def clean_file(self):
         if len(self.files.getlist("file")) != 1:
-            raise forms.ValidationError("Choose one CSV file at a time.")
+            raise forms.ValidationError(_("Choose one CSV file at a time."))
+        if "study" not in self.cleaned_data:
+            return None
         return self.cleaned_data["file"].read(csv_entry.MAX_BYTES + 1)
 
 
 class ConfirmImportForm(StyledForm, forms.Form):
     preview = forms.CharField(widget=forms.HiddenInput, max_length=csv_entry.MAX_TOKEN)
+
+
+@sensitive_variables()
+def discard_uploads(request):
+    """The exception reporter lists filenames separately from sensitive POST fields."""
+    for _name, uploads in request.FILES.lists():
+        for upload in uploads:
+            upload.close()
+    request.FILES.clear()

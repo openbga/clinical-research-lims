@@ -1,5 +1,6 @@
 """A dispatch is the site's declaration. Receipt and subsequent custody are separate facts."""
 
+import re
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
@@ -8,10 +9,28 @@ from django.db import models
 from django.db.models import F, Q
 from django.db.models.functions import Upper
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, gettext_noop, pgettext, pgettext_lazy
+
+# Keep automatically generated record text in its original form. Only translate it for display.
+DISPATCH_LOCATION = gettext_noop("In transit")
+NO_BARCODE_FINDING = gettext_noop("The dispatch listed no barcode for this item.")
+WINDOW_FINDING = gettext_noop(
+    "Collection on %(date)s (%(zone)s) falls outside %(start)s through %(end)s."
+)
+# Read the dates and time zone from the original finding, including for earlier records.
+_ISO_DATE = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
+_WINDOW_FINDING_PATTERN = re.compile(
+    rf"Collection on (?P<date>{_ISO_DATE}) \((?P<zone>[A-Za-z0-9_+/-]+)\) "
+    rf"falls outside (?P<start>{_ISO_DATE}) through (?P<end>{_ISO_DATE})\."
+)
+
 
 validate_barcode = RegexValidator(
     r"\A[A-Za-z0-9][A-Za-z0-9._:/+-]*\Z",
-    "Start with a letter or digit. Use A–Z, a–z, digits, dot, underscore, colon, /, + or -.",
+    gettext_lazy(
+        "Start with a letter or digit. Use A–Z, a–z, digits, dot, underscore, colon, /, + or -."
+    ),
 )
 
 
@@ -60,21 +79,22 @@ class Shipment(models.Model):
 
 
 class Specimen(models.Model):
-    """One line per protocol requirement, plus separately identified extras and aliquots.
+    """One line per expected container, plus separately identified extras and aliquots.
 
+    The first scheduled test identifies the whole container throughout custody.
     A missing barcode on a line means the site did not send the expected container. Never
     infer a dispatch from an extra arrival, or count child containers as protocol receipts.
     """
 
     class Status(models.TextChoices):
-        DECLARED = "declared", "Awaiting receipt"
-        NOT_SENT = "not_sent", "Not sent"
-        MISSING = "missing", "Missing"
-        ACCEPTED = "accepted", "Accepted"
-        TIMING = "timing", "Timing hold"
-        HELD = "held", "On hold"
-        REJECTED = "rejected", "Rejected"
-        ALIQUOT = "aliquot", "Aliquot"
+        DECLARED = "declared", gettext_lazy("Awaiting receipt")
+        NOT_SENT = "not_sent", gettext_lazy("Not sent")
+        MISSING = "missing", pgettext_lazy("specimen status", "Missing")
+        ACCEPTED = "accepted", pgettext_lazy("specimen status", "Accepted")
+        TIMING = "timing", gettext_lazy("Timing hold")
+        HELD = "held", pgettext_lazy("specimen status", "On hold")
+        REJECTED = "rejected", pgettext_lazy("specimen status", "Rejected")
+        ALIQUOT = "aliquot", gettext_lazy("Aliquot")
 
     visit = models.ForeignKey("studies.Visit", on_delete=models.PROTECT, related_name="specimens")
     requirement = models.ForeignKey(
@@ -94,7 +114,9 @@ class Specimen(models.Model):
             models.UniqueConstraint(
                 Upper("barcode"),
                 name="specimens_barcode_unique",
-                violation_error_message="Use another barcode. This one is unavailable.",
+                violation_error_message=gettext_lazy(
+                    "Use another barcode. This one is unavailable."
+                ),
             ),
             models.UniqueConstraint(
                 fields=("visit", "requirement"), name="specimens_one_line_per_requirement"
@@ -142,6 +164,10 @@ class Specimen(models.Model):
         return self.barcode or f"Line {self.pk}"
 
     @property
+    def display_identifier(self):
+        return self.barcode or _("Line %(number)s") % {"number": self.pk}
+
+    @property
     def tone(self):
         return {
             self.Status.DECLARED: "progress",
@@ -172,10 +198,10 @@ class Specimen(models.Model):
 
 
 ASSIGNMENT_REASONS = {
-    "follow_up": "Follow up with the site",
-    "review": "Review site reply",
-    "handover": "Hand over responsibility",
-    "reassign": "Correct assignment",
+    "follow_up": gettext_noop("Follow up with the site"),
+    "review": gettext_noop("Review site reply"),
+    "handover": gettext_noop("Hand over responsibility"),
+    "reassign": gettext_noop("Correct assignment"),
 }
 
 
@@ -183,11 +209,11 @@ class Discrepancy(models.Model):
     """One site-facing question with a separate, staff-only finding and resolution."""
 
     class Kind(models.TextChoices):
-        NOT_SENT = "not_sent", "Not sent"
-        MISSING = "missing", "Missing on arrival"
-        UNEXPECTED = "unexpected", "Unexpected arrival"
-        UNSUITABLE = "unsuitable", "Unsuitable on arrival"
-        WINDOW = "window", "Collection outside visit window"
+        NOT_SENT = "not_sent", gettext_lazy("Not sent")
+        MISSING = "missing", gettext_lazy("Missing on arrival")
+        UNEXPECTED = "unexpected", gettext_lazy("Unexpected arrival")
+        UNSUITABLE = "unsuitable", gettext_lazy("Unsuitable on arrival")
+        WINDOW = "window", gettext_lazy("Collection outside visit window")
 
     specimen = models.ForeignKey(Specimen, on_delete=models.PROTECT, related_name="discrepancies")
     kind = models.CharField(max_length=12, choices=Kind)
@@ -242,6 +268,22 @@ class Discrepancy(models.Model):
         indexes = [models.Index(fields=["resolved_at", "opened_at"])]
 
     @property
+    def display_question(self):
+        if self.question == QUESTIONS.get(self.kind):
+            return _(self.question)
+        return self.question
+
+    @property
+    def display_finding(self):
+        if self.kind == self.Kind.NOT_SENT and self.finding == NO_BARCODE_FINDING:
+            return _(NO_BARCODE_FINDING)
+        if self.kind == self.Kind.WINDOW and (
+            match := _WINDOW_FINDING_PATTERN.fullmatch(self.finding)
+        ):
+            return _(WINDOW_FINDING) % match.groupdict()
+        return self.finding
+
+    @property
     def tone(self):
         if self.resolved_at:
             return "success"
@@ -250,20 +292,40 @@ class Discrepancy(models.Model):
     @property
     def state_label(self):
         if self.resolved_at:
-            return "Resolved"
+            return _("Resolved")
         if self.answered_at:
-            return "Site replied"
-        return "Open"
+            return _("Site replied")
+        return pgettext("specimen discrepancy state", "Open")
+
+
+QUESTIONS = {
+    Discrepancy.Kind.NOT_SENT: gettext_noop(
+        "Why was this expected container omitted from the dispatch?"
+    ),
+    Discrepancy.Kind.MISSING: gettext_noop(
+        "This declared container did not arrive. Can you confirm what was sent?"
+    ),
+    Discrepancy.Kind.UNEXPECTED: gettext_noop(
+        "This container was absent from the manifest. Can you explain its arrival?"
+    ),
+    Discrepancy.Kind.UNSUITABLE: gettext_noop(
+        "The laboratory placed this container on hold. Can you clarify its history?"
+    ),
+    Discrepancy.Kind.WINDOW: gettext_noop(
+        "Collection was outside the visit window. Can you confirm the collection time and "
+        "explain the timing?"
+    ),
+}
 
 
 class CustodyEvent(models.Model):
     """Append-only movements with the event time and the time it was recorded."""
 
     class Kind(models.TextChoices):
-        DISPATCH = "dispatch", "Dispatch"
-        RECEIPT = "receipt", "Receipt"
-        TRANSFER = "transfer", "Custody transfer"
-        ALIQUOT = "aliquot", "Aliquot recorded"
+        DISPATCH = "dispatch", gettext_lazy("Dispatch")
+        RECEIPT = "receipt", gettext_lazy("Receipt")
+        TRANSFER = "transfer", gettext_lazy("Custody transfer")
+        ALIQUOT = "aliquot", gettext_lazy("Aliquot recorded")
 
     specimen = models.ForeignKey(Specimen, on_delete=models.PROTECT, related_name="custody_events")
     kind = models.CharField(max_length=12, choices=Kind)
@@ -274,3 +336,9 @@ class CustodyEvent(models.Model):
 
     class Meta:
         ordering = ("occurred_at", "pk")
+
+    @property
+    def display_location(self):
+        if self.kind == self.Kind.DISPATCH and self.location == DISPATCH_LOCATION:
+            return _(DISPATCH_LOCATION)
+        return self.location

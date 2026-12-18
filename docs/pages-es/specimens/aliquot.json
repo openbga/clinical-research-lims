@@ -1,0 +1,61 @@
+{
+  "title": "Registrar alícuota",
+  "purpose": "Vincule una alícuota con código propio a una muestra primaria aceptada.",
+  "summary": "Introduzca el código de barras de la alícuota y su primera ubicación. La alícuota tiene su propio historial de custodia y un enlace a la muestra de origen aceptada.",
+  "tasks": [
+    {
+      "title": "Crear un registro vinculado",
+      "steps": [
+        "Compruebe el código de barras, el tipo y la visita de la muestra de origen.",
+        "Introduzca un nuevo [[Código de barras de la alícuota]] y compruebe la [[Hora de preparación de la alícuota]].",
+        "Introduzca la [[Ubicación]] y seleccione [[Registrar alícuota]]."
+      ]
+    },
+    {
+      "title": "Verificar el vínculo con la muestra de origen",
+      "steps": [
+        "En el nuevo registro, compruebe la [[Muestra de origen]].",
+        "Siga ese enlace y busque el nuevo código de barras en [[Alícuotas]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo se admiten recipientes primarios aceptados.",
+    "La alícuota tiene su propio código de barras e historial de custodia.",
+    "La alícuota no cuenta como otra recepción ni tiene una prueba programada propia.",
+    "Al registrar una alícuota, todas las pruebas programadas siguen vinculadas al recipiente primario aceptado."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Código de barras de la alícuota",
+          "description": "Use un código de barras único de hasta 80 caracteres. Empiece por una letra o un dígito. Use solo letras de A a Z y de a a z, dígitos, punto, guion bajo, dos puntos, barra, signo más o guion. Cambiar solo las mayúsculas o minúsculas no basta para que un código sea único."
+        },
+        {
+          "label": "Hora de preparación de la alícuota",
+          "description": "Introduzca la hora de creación en la zona horaria del laboratorio. El valor inicial es la hora actual. No puede ser anterior a la recepción de la muestra de origen ni estar en el futuro."
+        },
+        {
+          "label": "Ubicación",
+          "description": "Introduzca el código de la ubicación inicial de la alícuota, de hasta 120 caracteres. Esta entrada inicia su historial de custodia."
+        }
+      ]
+    },
+    {
+      "title": "Muestra de origen y alícuota",
+      "paragraphs": [
+        "La alícuota conserva la visita y el tipo de la muestra primaria. Una alícuota no puede ser la muestra de origen de otra. Al guardar, se abre el registro de la alícuota. La muestra de origen sigue vinculada y admite varias alícuotas con códigos distintos. Los movimientos posteriores se registran por separado para cada código."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "El bloqueo del estudio impide registrar nuevas alícuotas.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra los valores no vacíos que el formulario puede mostrar. Si no hay ninguno, vuelve al registro. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

@@ -15,6 +15,8 @@
 (function () {
   "use strict";
 
+  var uiText = window.vrUi.text;
+
   var grids = {};
   var narrow = window.matchMedia ? window.matchMedia("(max-width: 1365.98px)") : null;
   var dialogGrid = null;
@@ -201,7 +203,6 @@
       dialog: dialog,
       list: dialog.querySelector("[data-vr-columns-list]"),
       status: dialog.querySelector("[data-vr-columns-status]"),
-      title: dialog.querySelector(".modal-title"),
     };
   }
 
@@ -231,7 +232,7 @@
       if (col.locked) {
         var note = document.createElement("span");
         note.className = "vr-col-locked";
-        note.textContent = "Always shown";
+        note.textContent = uiText("alwaysShown");
         item.append(note);
       } else {
         var position = movable.indexOf(id);
@@ -239,7 +240,7 @@
           var button = window.vrUi.button("", "secondary", true);
           button.setAttribute("data-vr-col-move", spec[0]);
           button.setAttribute("data-vr-col-id", id);
-          button.setAttribute("aria-label", "Move " + col.label + " " + spec[0]);
+          button.setAttribute("aria-label", uiText(spec[0] === "up" ? "moveUp" : "moveDown", { column: col.label }));
           button.disabled = spec[2];
           button.innerHTML = window.vrUi.icon(spec[1]);
           item.append(button);
@@ -276,7 +277,7 @@
     grid.dt.colReorder.order(resolveOrder(grid, movable), true);
     save(grid);
     renderDialog(grid, { id: id, direction: direction });
-    announce(byId(grid, id).label + " moved to position " + (to + 1) + " of " + movable.length + ".");
+    announce(uiText("moved", { column: byId(grid, id).label, position: to + 1, total: movable.length }));
   }
 
   document.addEventListener("click", function (event) {
@@ -292,7 +293,6 @@
         return;
       }
       dialogOpener = opener;
-      parts.title.textContent = "Columns";
       renderDialog(dialogGrid);
       // One dialog at a time: from a phone's "Filter and sort" sheet, the sheet closes first and
       // focus comes back to its button when the Columns dialog closes.
@@ -319,7 +319,7 @@
       applyLayout(dialogGrid, null);
       writeLayout(dialogGrid.key, null);
       renderDialog(dialogGrid); // Focus stays on the Reset button the user pressed.
-      announce("Columns reset to the default layout.");
+      announce(uiText("columnsReset"));
     }
   });
 
@@ -329,7 +329,7 @@
       var id = toggle.getAttribute("data-vr-col-toggle");
       dialogGrid.dt.column(id + ":name").visible(toggle.checked);
       save(dialogGrid);
-      announce(byId(dialogGrid, id).label + (toggle.checked ? " shown." : " hidden."));
+      announce(uiText(toggle.checked ? "columnShown" : "columnHidden", { column: byId(dialogGrid, id).label }));
     }
   });
 
@@ -341,6 +341,9 @@
     if (event.target.id !== "vr-columns-dialog" || !dialogOpener || !dialogOpener.isConnected) {
       return;
     }
+    // Settings apply immediately. Don't leave temporary checkboxes behind for
+    // the language switch to mistake for unsaved form edits.
+    event.target.querySelector("[data-vr-columns-list]").replaceChildren();
     var shown = function (element) {
       return element.checkVisibility
         ? element.checkVisibility({ visibilityProperty: true })

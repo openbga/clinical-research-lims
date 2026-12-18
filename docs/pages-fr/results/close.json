@@ -1,0 +1,60 @@
+{
+  "title": "Clore sans résultat",
+  "purpose": "Consignez une décision indépendante pour clore une demande d’analyse sans libération.",
+  "summary": "Clôturez cette demande d’analyse et indiquez pourquoi aucun résultat ne sera transféré. L’historique conserve les saisies et les décisions antérieures.",
+  "tasks": [
+    {
+      "title": "Consigner la clôture",
+      "steps": [
+        "Vérifiez le code-barres, le code d’analyse et le statut sur le formulaire.",
+        "Expliquez votre décision dans [[Motif]].",
+        "Sélectionnez [[Clore sans résultat]]."
+      ]
+    },
+    {
+      "title": "Revenir à la demande",
+      "steps": [
+        "Sélectionnez [[Annuler]] pour quitter le formulaire sans enregistrer de décision."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une analyse ayant déjà fait l’objet d’une libération ne peut pas être close sans résultat. Une saisie en attente de vérification doit d’abord faire l’objet d’une décision.",
+    "Si vous avez saisi une révision de cette demande d’analyse, une autre personne autorisée doit enregistrer la décision.",
+    "Si la demande change pendant la saisie, rouvrez sa page et vérifiez son statut avant de prendre une nouvelle décision."
+  ],
+  "sections": [
+    {
+      "title": "Demande et accès",
+      "paragraphs": [
+        "Le formulaire indique le code-barres, l’analyse, le statut actuel, l’étude, la version du protocole, la visite, le type d’échantillon et le format du résultat. Si une saisie existe, vérifiez sa révision, la valeur enregistrée, la décision de contrôle qualité, l’auteur et les éventuels motifs de saisie ou de vérification.",
+        "Vérifiez ensemble le code d’analyse et le code-barres. La décision concerne uniquement la demande sélectionnée sur ce contenant.",
+        "Les vérificateurs et les responsables de la supervision du laboratoire peuvent prendre cette décision dans une étude ouverte qui leur est attribuée. L’administration peut intervenir dans toutes les études ouvertes. Une analyse protégée exige une autorisation nominative en cours de validité. Toute personne ayant saisi une révision de cette demande est exclue, y compris au sein de l’administration.",
+        "La clôture est possible avant la première saisie, pendant un blocage pour contrôle qualité ou après un retour pour correction, à condition qu’aucun résultat n’ait été libéré. Une saisie en attente de vérification indépendante doit d’abord être libérée ou renvoyée.",
+        "Une demande close ne produit aucune ligne pour le promoteur. Les autres analyses du contenant suivent les règles habituelles."
+      ],
+      "items": []
+    },
+    {
+      "title": "Décision et historique",
+      "paragraphs": [
+        "Si la demande change pendant la saisie, Modifications non enregistrées peut afficher le Texte soumis à titre de référence. Sélectionnez Ouvrir la demande d’analyse et vérifiez son statut avant de reprendre.",
+        "Si le motif manque ou est invalide, suivez le message du champ et renvoyez le formulaire. Le texte déjà saisi est conservé tant que l’action reste disponible. À l’ouverture de la boîte de dialogue, le champ Motif reçoit le focus. Appuyez sur Échap pour fermer la boîte de dialogue. Si une confirmation s’affiche, indiquez si vous souhaitez abandonner la saisie."
+      ],
+      "items": [
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. Expliquez votre décision. Omettez les données identifiantes et les affectations de traitement. Le personnel autorisé peut le consulter dans l’historique."
+        },
+        {
+          "label": "Clore sans résultat",
+          "description": "Enregistre la clôture, le motif, votre compte et l’heure. Le statut devient Close sans résultat. Les observations et les décisions précédentes restent dans l’historique. Pour reprendre le travail, une personne autorisée doit rouvrir la demande."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à la demande d’analyse sans enregistrer de décision."
+        }
+      ]
+    }
+  ]
+}

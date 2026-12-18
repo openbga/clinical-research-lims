@@ -12,7 +12,7 @@
       "steps": [
         "Check [[Study]], [[Participant]], [[Site]] and [[Scheduled]] against the site's records.",
         "Enter [[Manifest reference]]. Add [[Collection time]] if known and check [[Dispatch time]]. Use the laboratory time zone shown under [[Planned window]].",
-        "Enter each barcode exactly as printed in its matching specimen type and test code field.",
+        "Enter one barcode for each physical container. The field lists all its scheduled test codes.",
         "Review all entries, then select [[Record dispatch]]."
       ]
     },
@@ -28,7 +28,7 @@
     {
       "title": "Correct a problem before saving",
       "steps": [
-        "Review the highlighted fields. Check an unavailable barcode against the printed code and ask the laboratory about any mismatch.",
+        "Review the highlighted fields. Correct any typo in the barcode. If the printed code is entered correctly and still unavailable, contact the laboratory.",
         "If the visit details are wrong, select [[Cancel]] and open the correct visit."
       ]
     }
@@ -78,15 +78,15 @@
       "items": [
         {
           "label": "Barcode",
-          "description": "Each field names one required specimen type and test code. Enter up to 80 characters beginning with a letter A to Z or a digit. Uppercase and lowercase letters, digits, dot, underscore, colon, slash, plus and hyphen are allowed. Enter the original case. Changing case does not make a code unique."
+          "description": "Each field represents one container and names its type and all scheduled test codes, first test first. Enter the barcode as printed. Use up to 80 characters starting with a letter or digit. Uppercase and lowercase ASCII letters, digits, dot, underscore, colon, slash, plus and hyphen are allowed. Barcodes must be unique regardless of case."
         },
         {
-          "label": "Confirm blank barcodes",
-          "description": "A blank declares that item was not sent. If any field is blank, you must confirm all omissions with the checkbox. All barcodes can be blank with confirmation. Each omitted line opens its own laboratory query."
+          "label": "I confirm that each blank barcode means the site did not send that container.",
+          "description": "If you leave a barcode blank, confirm the omission using the checkbox below the barcode fields. A blank confirmed line opens one discrepancy about that container, even if several tests were requested."
         },
         {
           "label": "Record dispatch",
-          "description": "Save the entire declaration and return to the visit. Each entered barcode starts at Awaiting receipt. Each confirmed blank appears as Not sent. You cannot revise the manifest after saving. Contact the laboratory about corrections."
+          "description": "Save the entire declaration and return to the visit. Each entered barcode starts at Awaiting receipt. Each confirmed blank appears as Not sent. You cannot revise the manifest after saving. Contact the laboratory about corrections. A study lock prevents recording the dispatch in the portal."
         },
         {
           "label": "Cancel",
@@ -94,7 +94,9 @@
         }
       ],
       "paragraphs": [
-        "A duplicate barcode or unconfirmed omission stops the whole declaration. Correct any errors before trying again. If the visit changed while the form was open, reload it to check the current requirements or existing manifest. Contact the laboratory if the visit is no longer available."
+        "A duplicate barcode or unconfirmed omission stops the whole declaration. If another manifest was saved, open it from the visit. If the visit is no longer available, contact the laboratory.",
+        "If a lock stops your save and you still have access, Submitted text shows any nonblank values the form can display. If there are none, you return to the record. Choose Cancel and, if asked, Discard changes to leave without saving.",
+        "Use Tab to reach the next barcode field. After a field error in the dialog, entries stay in place and focus returns to the first invalid field. If the list of fields is outdated, reload the visit and review the requirements before trying again."
       ]
     }
   ],
@@ -111,6 +113,11 @@
     "templates/includes/required_note.html",
     "portalresearch/templates/portalresearch/_timing.html",
     "studies/models.py",
-    "studies/scheduling.py"
+    "studies/scheduling.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py",
+    "e2e/test_grouped_dispatch.py"
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "title": "Formulario de la regla del segundo factor de inicio de sesión",
+  "purpose": "Elija qué cuentas deben tener un segundo factor de inicio de sesión (una aplicación de autenticación con códigos de recuperación) e indique el motivo.",
+  "summary": "Exija una aplicación de autenticación a todas las cuentas del personal, a ciertos roles, a quienes pueden ver información de pacientes, a las cuentas con acceso a la consola de administración o a las del portal. Indique el motivo.",
+  "tasks": [
+    {
+      "title": "Exigir un segundo factor a todo el personal",
+      "steps": [
+        "Marque [[Todas las cuentas del personal]].",
+        "Escriba el [[Motivo]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Exigirlo solo para ciertos roles",
+      "steps": [
+        "En [[Personal con estos roles]], marque los roles. Si marca alguno, se incluye también al rol Administrador.",
+        "Escriba el motivo y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Exigirlo al personal que puede ver información de pacientes",
+      "steps": [
+        "Marque [[Personal que puede ver información de pacientes]]. Incluye a todas las cuentas del personal que hayan recibido ese permiso, directamente o mediante un grupo.",
+        "Escriba el [[Motivo]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Dejar de exigir un segundo factor",
+      "steps": [
+        "Desmarque todas las casillas, indique el motivo y seleccione [[Guardar cambios]]. El segundo factor pasa a ser opcional para todas las cuentas."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La regla se aplica al personal que puede ver información de pacientes, sea cual sea su rol, desde su siguiente inicio de sesión. Si el permiso se concede más tarde, la cuenta queda sujeta a la regla.",
+    "La regla se aplica en el próximo inicio de sesión de cada cuenta. Si se exige un segundo factor y la cuenta aún no lo tiene, deberá configurar la aplicación de autenticación antes de continuar.",
+    "Las sesiones a las que no se aplicaba la regla cuando se iniciaron pueden continuar.",
+    "Las cuentas que ya tienen segundo factor lo conservan. Las cuentas pueden añadirlo aunque sea opcional.",
+    "Al guardar se le pide que confirme su identidad, salvo si ya lo hizo hace unos minutos en este navegador."
+  ],
+  "sections": [
+    {
+      "title": "Cuentas que deben tener un segundo factor",
+      "paragraphs": [
+        "Cada opción cuenta solo las cuentas activas. Dejar una opción sin marcar no crea ninguna obligación por esa opción. La regla se aplica a una cuenta si la incluye alguna de las opciones marcadas."
+      ],
+      "items": [
+        {
+          "label": "Todas las cuentas del personal",
+          "description": "Todas las cuentas ajenas al portal de clientes, sea cual sea su rol."
+        },
+        {
+          "label": "Personal con estos roles",
+          "description": "Marque cualquiera de estos roles. Administrador, Supervisor del laboratorio, Revisor, Responsable del estudio, Analista, Responsable de datos, Recepción de muestras y atención al cliente y Facturación. El rol Administrador realiza el trabajo de todos los roles, por lo que queda incluido cuando elige cualquiera. Si el rol elegido no figura en la lista, se rechaza con el mensaje Elija entre los roles de la lista."
+        },
+        {
+          "label": "Personal que puede ver información de pacientes",
+          "description": "Cuentas activas del personal con el permiso Puede ver información de pacientes, concedido directamente o mediante cualquier grupo (de roles o de otro tipo), con o sin rol. Si ha pasado el último día de una concesión directa, el permiso no cuenta. Esta opción excluye las cuentas del portal."
+        },
+        {
+          "label": "Cuentas con acceso a la consola de administración",
+          "description": "Cuentas con el atributo de personal en la consola de administración, incluidos los superusuarios."
+        },
+        {
+          "label": "Cuentas del portal de clientes",
+          "description": "Todas las cuentas del portal de clientes."
+        }
+      ]
+    },
+    {
+      "title": "Motivo, confirmación y guardado",
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 2000 caracteres. Se conserva junto con el cambio en el historial de Configuración de seguridad."
+        },
+        {
+          "label": "Confirme su identidad",
+          "description": "Solo aparece si no ha confirmado su identidad recientemente en este navegador. Pide Su contraseña si su cuenta tiene una que pueda usar, y Código de la aplicación de autenticación o de recuperación si tiene una aplicación de autenticación."
+        },
+        {
+          "label": "Guardar cambios",
+          "description": "Guarda y vuelve a Configuración de seguridad con el mensaje Se guardó la regla del segundo factor de inicio de sesión. Si guarda sin modificar nada, aparece No hay cambios que guardar. Se audita el cambio con la regla anterior, la nueva y el motivo."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a Configuración de seguridad sin guardar."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Si la regla cambió desde que abrió el formulario, se rechaza el guardado y se conserva lo que introdujo. Recargue y compare con la regla vigente antes de volver a guardar."
+        }
+      ]
+    }
+  ]
+}

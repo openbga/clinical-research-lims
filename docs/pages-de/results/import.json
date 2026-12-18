@@ -1,0 +1,99 @@
+{
+  "title": "Ergebnisse importieren",
+  "purpose": "Erfassen Sie das erste Ergebnis für jeden Testauftrag einer einzelnen Studie aus einer CSV-Datei.",
+  "summary": "Wählen Sie eine offene zugewiesene Studie. Prüfen Sie jede Zeile der CSV-Datei mit bis zu 100 neuen Ergebnissen. Jeder Fehler stoppt den Import. Bestandene Ergebnisse werden unabhängig geprüft.",
+  "tasks": [
+    {
+      "title": "Datei vorbereiten",
+      "steps": [
+        "Wählen Sie [[CSV-Vorlage herunterladen]] und behalten Sie die ursprüngliche Reihenfolge der Kopfzeile bei.",
+        "Verwenden Sie eine Zeile je Test mit ausstehender Ersterfassung. Übernehmen Sie Barcode und Testcode exakt. Geben Sie bei Zahlen die Einheit an.",
+        "Geben Sie den Wert ein und setzen Sie qc auf pass oder hold. Begründen Sie jede Sperre.",
+        "Speichern Sie die CSV-Datei in UTF-8. Lassen Sie identifizierende Angaben in allen Spalten weg."
+      ]
+    },
+    {
+      "title": "Ergebnisse prüfen und speichern",
+      "steps": [
+        "Wählen Sie eine [[Studie]] aus. Wählen Sie die [[CSV-Datei]] aus oder ziehen Sie sie in den Uploadbereich.",
+        "Wählen Sie [[Ergebnisvorschau öffnen]]. Vergleichen Sie Studie, Anzahl der Ergebnisse und Anzahl der gesperrten Ergebnisse mit Ihrer Quelle.",
+        "Prüfen Sie Format, Wert, gegebenenfalls Einheit, Qualitätsbewertung und Grund. Wählen Sie innerhalb von 15 Minuten [[Import bestätigen]]."
+      ]
+    },
+    {
+      "title": "Fehler beheben",
+      "steps": [
+        "Suchen Sie die betroffenen Zeilen anhand der Zeilennummern. Das erste Ergebnis steht in Zeile 2.",
+        "Suchen Sie den Auftrag unter Ergebnisse anhand von Barcode und Testcode. Prüfen Sie den Status. Öffnen Sie den Auftrag für eine Korrektur.",
+        "Korrigieren Sie die Datei, wählen Sie sie erneut aus und wählen Sie [[Ergebnisvorschau öffnen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Zugewiesene Analysten und die Laboraufsicht können Ergebnisse importieren. Die Administration kann dies in jeder offenen Studie.",
+    "Brechen Sie die Vorschau ab, um eine andere Datei auszuwählen. Die Anwendung speichert weder einen Entwurf noch die hochgeladene Datei.",
+    "Eine Datei kann numerische, qualitative und kodierte Ersterfassungen enthalten. Eine Sperre verhindert die Prüfung, bis eine neue Revision die Qualitätskontrolle besteht.",
+    "Sie können zugängliche Erstergebnisse auch in einer Studie mit geschützten Tests importieren. Ein einziger maskierter Test blockiert die gesamte Datei.",
+    "Ein Barcode darf einmal je veröffentlichtem Test erscheinen. Prüfen Sie vor der Bestätigung sowohl den Barcode als auch den Testcode."
+  ],
+  "sections": [
+    {
+      "title": "Dateianforderungen",
+      "paragraphs": [
+        "Dieses Formular verwendet die CSV-Vorlage mit sechs Spalten. Um eine INS1-Gerätedatei zu prüfen, kehren Sie zu Ergebnisse zurück und öffnen Sie Gerätedateien. INS1 erfordert Zugriff auf die Gerätedateien der Studie, auch wenn alle Zeilen ungeschützte Tests betreffen.",
+        "Verwenden Sie eine .csv-Datei mit höchstens 128 KiB und 1 bis 100 Ergebnissen. Trennen Sie die Felder durch Kommas. Setzen Sie Felder mit Kommas in Anführungszeichen und verdoppeln Sie darin vorkommende Anführungszeichen. Platzieren Sie jedes Ergebnis mit allen sechs Feldern auf einer Zeile, auch wenn der Grund fehlt.",
+        "Ein numerisches Beispiel ist EX-123,MX1,AU,5.060,pass, mit einem abschließenden Komma für den leeren Grund. Ein kodiertes Beispiel ist EX-456,MX1,,007,pass, mit leerer Einheit. Lassen Sie identifizierende Angaben und Behandlungszuweisungen in allen Feldern weg."
+      ],
+      "items": [
+        {
+          "label": "barcode",
+          "description": "Verwenden Sie den Barcode eines eingegangenen und angenommenen Behälters ohne offene Abweichung in der ausgewählten Studie. Derselbe Barcode darf für verschiedene Tests vorkommen."
+        },
+        {
+          "label": "test_code",
+          "description": "Übernehmen Sie den für diesen Behälter veröffentlichten Testcode exakt, einschließlich Groß- und Kleinschreibung. Die Prüfung schlägt fehl, wenn dieselbe Kombination aus Barcode und Testcode mehrfach vorkommt."
+        },
+        {
+          "label": "unit",
+          "description": "Übernehmen Sie bei numerischen Ergebnissen die Protokolleinheit exakt. Lassen Sie das Feld bei qualitativen und kodierten Ergebnissen leer. Behalten Sie beide Kommas bei."
+        },
+        {
+          "label": "value",
+          "description": "Die veröffentlichte Anforderung für diesen Auftrag bestimmt das Format. Erfassen Sie ein tatsächlich beobachtetes Ergebnis. Bearbeiten Sie einen Auftrag ohne Ergebnis direkt."
+        },
+        {
+          "label": "Numerisch",
+          "description": "Verwenden Sie einen Dezimalpunkt mit bis zu 12 Stellen auf beiden Seiten. Geben Sie eine führende Null für Brüche und ein Minuszeichen für negative Werte ein. Nachgestellte Dezimalnullen bleiben erhalten. Die Vorschau zeigt die Zahl so, wie sie erfasst wird."
+        },
+        {
+          "label": "Qualitativ",
+          "description": "Geben Sie 1 bis 100 Zeichen in einer Zeile ein, ohne Steuerzeichen und ohne =, +, - oder @ am Anfang. Leere Beobachtungen sind unzulässig. Leerzeichen am Anfang und Ende werden entfernt."
+        },
+        {
+          "label": "Kodiert",
+          "description": "Übernehmen Sie einen zulässigen Code einschließlich Groß- und Kleinschreibung und führender Nullen exakt. Behandeln Sie das Feld in einer Tabellenkalkulation als Text."
+        },
+        {
+          "label": "qc",
+          "description": "Geben Sie pass für ein prüfbereites Ergebnis oder hold zum Sperren der Prüfung ein. Verwenden Sie Kleinbuchstaben."
+        },
+        {
+          "label": "reason",
+          "description": "Bei einer Sperre erforderlich, bei bestandenem Ergebnis optional. Verwenden Sie bis zu 500 Zeichen und lassen Sie alle personenbezogenen Kennungen weg."
+        }
+      ]
+    },
+    {
+      "title": "Vorschau und Bestätigung",
+      "paragraphs": [
+        "Studie zeigt nur offene Studien, für die Sie Zugriff haben. Eine Sperre verhindert Vorschau und Bestätigung, auch wenn Sie die Bestätigung schon vor der Sperre begonnen haben.",
+        "Ein zugänglicher Test kann auch importiert werden, wenn ein anderer Test mit demselben Barcode geschützt ist. Ein maskierter Test oder ein unbekannter Testcode zu einem Barcode mit maskiertem Test sperrt die gesamte Datei vor der Prüfung der Werte.",
+        "Unter Vorgeschlagene Ergebnisse zeigt Probe den Barcode und bei einem gemeinsamen Behälter auch den Testcode. Zeile bezeichnet die tatsächliche Dateizeile ab Zeile 2. Test zeigt den veröffentlichten Code und das Format dieser Zeile. Ergebniswert zeigt den exakten Wert bei Zahlen mit Einheit. Qualitätskontrolle und Grund zeigen die vorgesehene Entscheidung und eine etwaige Begründung.",
+        "Die Bestätigung prüft erneut Ihren Zugriff, die offene Studie und jeden Auftrag. Wird ein Auftrag geschlossen, eine Erfassung gespeichert oder ändert sich die Studie oder Ihre Berechtigung, prüfen Sie die Datei erneut und öffnen bei weiter bestehendem Zugriff eine neue Vorschau.",
+        "Ein erfolgreicher Import speichert alle Werte und QK-Entscheidungen gemeinsam. Der Auditeintrag enthält die gemeinsame Referenz des Imports und die ursprünglichen Zeilennummern. Öffnen Sie unter Ergebnisse die Zeile des gewünschten Tests. Erfassungen mit bestandener QK brauchen weiterhin eine unabhängige Prüfung.",
+        "Ein geschlossener Auftrag oder ein Auftrag mit früherer Erfassung ist für die Ersterfassung nicht verfügbar. Auch eine nicht geeignete Probe, etwa mit einer offenen Abweichung, verhindert die Erfassung.",
+        "Abbrechen führt von der Vorschau zum Uploadformular und vom Uploadformular zu Ergebnisse. Wenn die Vorschau abläuft oder vor der Umstellung auf mehrere Tests pro Behälter geöffnet wurde, öffnen Sie eine neue Vorschau und bestätigen Sie innerhalb von 15 Minuten."
+      ]
+    }
+  ]
+}

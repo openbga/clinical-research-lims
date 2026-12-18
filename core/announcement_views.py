@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from accounts.roles import require_role
@@ -68,7 +69,7 @@ def announcement_list(request):
         request,
         "core/announcement_list.html",
         {
-            "page_title": "Announcements",
+            "page_title": _("Announcements"),
             "page_obj": _rows(grid.page(queryset, COLUMNS)),
             "filter_form": form,
             "active_filters": chips,
@@ -102,7 +103,7 @@ def announcement_edit(request, pk=None):
             field.disabled = True
     if request.method == "POST" and form.is_valid():
         try:
-            _, changed = service.save_announcement(
+            _saved_record, changed = service.save_announcement(
                 actor=request.user,
                 instance=form.save(commit=False),
                 expected_state=form.cleaned_data.get("original_state"),
@@ -111,11 +112,11 @@ def announcement_edit(request, pk=None):
             _service_errors(form, exc)
         else:
             if not changed:
-                messages.info(request, "No changes to save.")
+                messages.info(request, _("No changes to save."))
             elif instance:
-                messages.success(request, "Announcement saved.")
+                messages.success(request, _("Announcement saved."))
             else:
-                messages.success(request, "Announcement posted.")
+                messages.success(request, _("Announcement posted."))
             return redirect("announcement-list")
     history = []
     if instance:
@@ -130,10 +131,10 @@ def announcement_edit(request, pk=None):
         request,
         "core/announcement_form.html",
         {
-            "page_title": "New announcement"
+            "page_title": _("New announcement")
             if not instance
-            else (instance.title if withdrawn else f"Edit {instance.title}"),
-            "submit_label": "Save changes" if instance else "Post announcement",
+            else (instance.title if withdrawn else _("Edit %(title)s") % {"title": instance.title}),
+            "submit_label": _("Save changes") if instance else _("Post announcement"),
             "form": form,
             "instance": instance,
             "withdrawn": withdrawn,
@@ -151,5 +152,8 @@ def announcement_withdraw(request, pk):
     except ValidationError as exc:
         messages.error(request, " ".join(exc.messages))
     else:
-        messages.success(request, f"Withdrew “{row.title}”. It is no longer shown anywhere.")
+        messages.success(
+            request,
+            _("Withdrew “%(title)s”. It is no longer shown anywhere.") % {"title": row.title},
+        )
     return redirect("announcement-list")

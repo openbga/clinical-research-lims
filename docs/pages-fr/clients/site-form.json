@@ -1,0 +1,111 @@
+{
+  "title": "Formulaire de centre",
+  "purpose": "Ajoutez un centre à un organisme client, par exemple une clinique, un service hospitalier, un centre de chirurgie ou de prélèvement, ou modifiez ses coordonnées, ses consignes internes et son statut.",
+  "summary": "Ajoutez ou modifiez un centre d’un organisme client. Les centres permettent de limiter l’accès d’un compte du portail et de préciser quels contacts interviennent dans chacun d’eux.",
+  "tasks": [
+    {
+      "title": "Ajouter un centre",
+      "steps": [
+        "Saisissez le [[Nom du centre]] et choisissez son [[Type]].",
+        "Ajoutez l’adresse et le téléphone si vous les connaissez, puis sélectionnez [[Ajouter un centre]]."
+      ]
+    },
+    {
+      "title": "Modifier un centre",
+      "steps": [
+        "Ouvrez l’organisme et sélectionnez le nom du centre dans le panneau [[Centres]].",
+        "Modifiez les données, indiquez le [[Motif de la modification]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Laisser des consignes pour le personnel",
+      "steps": [
+        "Dans [[Consignes internes]], indiquez par exemple les horaires d’ouverture ou le lieu de dépôt des contenants d’échantillons, puis enregistrez."
+      ]
+    },
+    {
+      "title": "Cesser d’utiliser un centre",
+      "steps": [
+        "Décochez [[Actif]], indiquez le motif et sélectionnez [[Enregistrer les modifications]]. Le centre et son historique sont conservés."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seuls la supervision du laboratoire, la réception des échantillons et le service aux clients, et l’administration peuvent ouvrir ce formulaire.",
+    "Les consignes internes s’adressent au personnel du laboratoire. Le client ne les voit pas.",
+    "Un centre inactif ne peut plus être sélectionné lors de la configuration de l’accès au portail ou des centres desservis par un contact. Les sélections existantes sont conservées.",
+    "Si le code du centre est renseigné, il doit être unique dans l’organisme, indépendamment des majuscules et minuscules.",
+    "Si une autre personne a modifié le centre depuis l’ouverture du formulaire, l’enregistrement est refusé. Rechargez la page et vérifiez le dossier."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Le formulaire est organisé en Centre, Adresse et téléphone, et Consignes. En modification, Statut et Motif et historique s’y ajoutent. Les espaces de début et de fin sont retirés du code, du nom, du téléphone, de la ville et du code postal avant l’enregistrement."
+      ],
+      "items": [
+        {
+          "label": "Nom du centre",
+          "description": "Obligatoire, jusqu’à 160 caractères."
+        },
+        {
+          "label": "Code du centre",
+          "description": "Facultatif, jusqu’à 40 caractères. Code court attribué au centre par le laboratoire. Deux centres d’un même organisme ne peuvent pas utiliser le même code, sans distinction de casse. Si le code est déjà utilisé, le message « Un autre centre de cet organisme utilise déjà ce code. » s’affiche. Des organismes différents peuvent réutiliser le même code."
+        },
+        {
+          "label": "Type",
+          "description": "Cabinet médical ou clinique, Hôpital ou service hospitalier, Centre de chirurgie, Laboratoire, Centre de prélèvement, Service administratif ou de facturation, ou Autre. Cabinet médical ou clinique est le choix par défaut."
+        },
+        {
+          "label": "Adresse et complément d’adresse, bâtiment ou boîte postale",
+          "description": "Facultatifs, jusqu’à 160 caractères chacun."
+        },
+        {
+          "label": "Ville, État, province ou région, Code postal et Pays",
+          "description": "Facultatifs. L’adresse est internationale et se saisit en texte libre. Ville, État, province ou région et Pays acceptent jusqu’à 80 caractères chacun. Code postal accepte jusqu’à 20 caractères. Ces champs ne proposent pas de liste de choix."
+        },
+        {
+          "label": "Téléphone",
+          "description": "Facultatif, jusqu’à 40 caractères, affichés tels qu’ils ont été saisis. Sur un téléphone, le lien de la page de l’organisme lance un appel."
+        },
+        {
+          "label": "Consignes internes",
+          "description": "Facultatif. Pour le personnel du laboratoire, par exemple pour l’accès, les horaires et le lieu de dépôt des contenants d’échantillons. Le client ne voit pas ces consignes."
+        },
+        {
+          "label": "Actif",
+          "description": "Uniquement en modification. Désactiver le centre conserve ses dossiers et son historique. Le portail masque ce centre et ses visites d’étude. Les sélections existantes restent en place. Un nouvel accès ne peut pas inclure un centre inactif."
+        },
+        {
+          "label": "Motif de la modification",
+          "description": "Obligatoire en modification. Le motif est conservé avec la modification dans l’historique du centre."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement et historique",
+      "items": [
+        {
+          "label": "Ajouter un centre / Enregistrer les modifications",
+          "description": "Ajouter un centre figure sur le formulaire de création, et Enregistrer les modifications sur celui de modification. Les deux renvoient à la page de l’organisme avec le message « Le centre a été enregistré. » La création est consignée dans l’audit. Les modifications consignent les valeurs avant et après, ainsi que leur motif. En l’absence de changement, le message « Modifiez au moins une information avant d’enregistrer. » s’affiche."
+        },
+        {
+          "label": "Annuler",
+          "description": "Renvoie à la page de l’organisme sans enregistrer."
+        },
+        {
+          "label": "Avis de désactivation",
+          "description": "Tant que le centre est enregistré comme inactif, le formulaire de modification indique que ses dossiers et son historique sont conservés."
+        },
+        {
+          "label": "Modification par une autre personne",
+          "description": "Si le centre a changé depuis l’ouverture du formulaire, l’enregistrement est refusé avec le message « Ce centre a été modifié. Rechargez la page et vérifiez le dossier actuel. »"
+        },
+        {
+          "label": "Historique",
+          "description": "En modification, le panneau Historique sous le formulaire présente les changements consignés du plus ancien au plus récent, avec leur auteur, l’heure et le motif. Un nouveau centre n’a pas encore d’historique."
+        }
+      ]
+    }
+  ]
+}

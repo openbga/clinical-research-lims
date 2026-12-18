@@ -1,28 +1,28 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load ui i18n %}
 {% block page_actions %}
   {% include "studies/study_picker.html" with picker=picker only %}
-  {% if can_manage %}<a class="btn btn-primary" href="{% url 'study-create' %}">{% icon name="plus-lg" %}New study</a>{% endif %}
+  {% if can_manage %}<a class="btn btn-primary" href="{% url 'study-create' %}">{% icon name="plus-lg" %}{% translate "New study" %}</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% panel title="Studies" table=True hidden_title=True %}
-  {% grid_toolbar label="Filter studies" grid="studies.studies" invalid=filter_form.errors chips=active_filters sort=sort %}
-  {% list_results items=page_obj noun="studies" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No studies assigned" empty_body="A study manager or supervisor can set up a study and add you to its team." %}
+{% panel title=_("Studies") table=True hidden_title=True heading_id="studies-heading" %}
+  {% grid_toolbar label=_("Filter studies") grid="studies.studies" invalid=filter_form.errors chips=active_filters sort=sort %}
+  {% list_results items=page_obj noun=_("studies") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path no_results_title=_("No studies match these filters") empty_title=_("No studies assigned") empty_body=_("A study manager or supervisor can set up a study and add you to its team.") %}
   <div class="vr-table-wrap">
     <table class="table table-hover vr-table" data-vr-grid="studies.studies" data-vr-grid-version="1" aria-labelledby="studies-heading">
       <thead><tr>
-        {% sort_header label="Study" asc="code" desc="-code" col="code" locked=True %}
-        {% sort_header label="Current version" asc="current" desc="-current" col="current" %}
-        {% sort_header label="Open draft" asc="draft" desc="-draft" col="draft" %}
-        {% sort_header label="Title" asc="title" desc="-title" col="title" %}
-        {% sort_header label="Sponsor" asc="sponsor" desc="-sponsor" col="sponsor" %}
+        {% sort_header label=_("Study") asc="code" desc="-code" col="code" locked=True %}
+        {% sort_header label=_("Current version") asc="current" desc="-current" col="current" %}
+        {% sort_header label=_("Open draft") asc="draft" desc="-draft" col="draft" %}
+        {% sort_header label=_("Title") asc="title" desc="-title" col="title" %}
+        {% sort_header label=_("Sponsor") asc="sponsor" desc="-sponsor" col="sponsor" %}
       </tr></thead>
       {% chosen_query_string as list_query %}<tbody>
       {% for study in page_obj %}
         <tr>
           <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'study-detail' study.pk %}{% if list_query %}?list={{ list_query|urlencode:'' }}{% endif %}">{{ study.code }}</a></th>
-          <td class="vr-break-anywhere">{{ study.current|default:"Unpublished" }}</td>
-          <td>{% if study.draft %}{% status label="Draft" tone="progress" plain=True %}{% else %}None{% endif %}</td>
+          <td class="vr-break-anywhere">{{ study.current|default:_("Unpublished") }}</td>
+          <td>{% if study.locked %}{% status label=_("Locked") tone="hold" plain=True %}{% elif study.draft %}{% status label=_("Draft") tone="progress" plain=True %}{% else %}{% translate "None" context "study without a draft" %}{% endif %}</td>
           <td class="vr-break-anywhere">{{ study.title }}</td>
           <td class="vr-break-anywhere">{{ study.sponsor }}</td>
         </tr>

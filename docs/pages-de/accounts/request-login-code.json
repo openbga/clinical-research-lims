@@ -1,0 +1,53 @@
+{
+  "title": "Mit einem Code per E-Mail anmelden",
+  "purpose": "Fordern Sie einen einmaligen Code per E-Mail an, um sich ohne Passwort bei einem bereits vom Labor eingerichteten Konto anzumelden.",
+  "summary": "Melden Sie sich ohne Passwort an. Lassen Sie sich einen Einmalcode für Ihr vom Labor eingerichtetes Konto per E-Mail senden.",
+  "tasks": [
+    {
+      "title": "Anmeldecode anfordern",
+      "steps": [
+        "Geben Sie unter [[E-Mail-Adresse]] die Adresse Ihres Laborkontos ein. Ein Anmeldename genügt hier nicht.",
+        "Wählen Sie [[Code senden]] und lassen Sie dieses Browserfenster geöffnet.",
+        "Geben Sie den Code aus der E-Mail innerhalb von fünf Minuten ein."
+      ]
+    },
+    {
+      "title": "Mit Passwort anmelden",
+      "steps": [
+        "Wählen Sie [[Stattdessen mit Passwort anmelden]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die nächste Seite sieht für unbekannte und inaktive Konten gleich aus. Sie bestätigt daher nicht, dass ein Konto existiert.",
+    "Die Zahl der Anfragen ist begrenzt. Warten Sie nach Erreichen des Limits, bevor Sie es erneut versuchen.",
+    "Ein Code ändert weder Rollen noch Kundenzugriffe. Ein eingerichteter zweiter Faktor wird weiterhin abgefragt."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "E-Mail-Adresse",
+          "description": "Geben Sie die E-Mail-Adresse Ihres Laborkontos ein. Das Feld ist erforderlich und akzeptiert keinen Anmeldenamen. Die Adresse bestimmt Empfänger und Konto. Die Eingabe legt kein Konto an und erteilt keine Rollen. Ein ungültiges Adressformat wird am Feld angezeigt."
+        },
+        {
+          "label": "Code senden",
+          "description": "Fordert einen Code an und öffnet „Anmeldecode eingeben“ in derselben Browsersitzung. Ein aktives Konto erhält einen Einmalcode, der fünf Minuten nach dieser Anforderung abläuft. Lassen Sie das Browserfenster geöffnet und geben Sie den Code hier ein, sobald er eintrifft. Die Zahl der Anfragen ist begrenzt. Warten Sie bei Erreichen eines Limits, bevor Sie es erneut versuchen."
+        },
+        {
+          "label": "Stattdessen mit Passwort anmelden",
+          "description": "Kehrt zum Formular für Anmeldenamen oder E-Mail und Passwort zurück. Die Passwortanmeldung bleibt verfügbar. Die Anmeldung per E-Mail-Code ist freiwillig."
+        }
+      ]
+    },
+    {
+      "title": "Konto und Zustellung",
+      "paragraphs": [
+        "Konten von Mitarbeitenden und Kundenkonten verwenden denselben Ablauf. Bei einem unbekannten oder inaktiven Konto erscheint dieselbe Bestätigungsseite, ohne verwendbaren Anmeldecode. Eine Adresse ohne aktives Konto kann stattdessen eine E-Mail mit Kontoinformationen erhalten. Die öffentliche Registrierung ist geschlossen. Wenden Sie sich an Ihr Labor, wenn Sie ein Konto brauchen oder die hinterlegte Adresse falsch ist.",
+        "Die Anmeldung per E-Mail-Code steht zur Verfügung, wenn der E-Mail-Versand in dieser Installation aktiviert ist. Die verfügbare Option garantiert die Zustellung nicht. Prüfen Sie Ihre E-Mail-Ordner und wenden Sie sich an das Labor, wenn der Code nicht eintrifft. Auf der Bestätigungsseite können Sie innerhalb der dort geltenden Grenzen und der ursprünglichen Frist Ersatzcodes anfordern.",
+        "Ein gültiger Code bestätigt die Konto-E-Mail-Adresse und setzt die normalen Anmeldeprüfungen fort, bei eingerichtetem zweiten Faktor einschließlich dieses Schritts. Laborrollen und Zugriffe auf Kundendatensätze bleiben erhalten. Bei bestehender Anmeldung gelangen Sie direkt zum Ziel für angemeldete Konten."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "title": "Transferspezifikation",
+  "purpose": "Legen Sie die Testcodes des Sponsors und die CSV-Spaltenüberschriften für eine Studie fest.",
+  "summary": "Speichern Sie die Vorgaben für künftige Dateien. Sie können Spalten umbenennen und jedem veröffentlichten Test einen Sponsorcode zuordnen. Quellwerte, Einheiten und Spaltenreihenfolge sind fest vorgegeben.",
+  "tasks": [
+    {
+      "title": "Erste Spezifikation erstellen",
+      "steps": [
+        "Prüfen Sie Studiencode und Sponsor auf dem Formular.",
+        "Ersetzen Sie unter [[Testcodes des Sponsors]] die lokalen Codes durch die entsprechenden Sponsorcodes, sofern sie abweichen.",
+        "Gleichen Sie unter [[CSV-Spaltenüberschriften]] jede Überschrift mit der vereinbarten Dateistruktur ab.",
+        "Füllen Sie [[Grund für diese Version]] aus und wählen Sie [[Spezifikation speichern]]."
+      ]
+    },
+    {
+      "title": "Spezifikation überarbeiten",
+      "steps": [
+        "Gehen Sie von der gespeicherten Zuordnung aus. Prüfen Sie neue Tests und neue Spalten, bevor Sie andere Überschriften ändern.",
+        "Begründen Sie die Änderung unter [[Grund für diese Version]] und wählen Sie [[Spezifikation speichern]].",
+        "Prüfen Sie die nächste Vorschau auf der Studienseite. Bereits gespeicherte Transferdateien behalten ihre ursprüngliche Struktur."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sponsorcodes und Überschriften müssen jeweils eindeutig sein. Ein Unterschied nur in der Groß- und Kleinschreibung reicht nicht aus.",
+    "Verwenden Sie für Überschriften bis zu 40 englische Buchstaben, Ziffern oder Unterstriche. Beginnen Sie mit einem Buchstaben.",
+    "Steht eine Übergabe aus, dokumentieren Sie diese oder annullieren Sie die ungesendete Datei, bevor Sie die Spezifikation ändern.",
+    "Bereits akzeptierte Ergebnisse werden durch eine Änderung der Spezifikation nicht erneut übermittelt.",
+    "Je Studie und lokalem Testcode gilt über alle Protokollversionen ein Sponsorcode. Ist in einer Protokolländerung ein eigener Sponsorcode nötig, legen Sie dafür einen neuen lokalen Testcode fest."
+  ],
+  "sections": [
+    {
+      "title": "Wer eine Version speichern kann",
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar. Ist ein Test der Studie geschützt, brauchen Sie auch zum Lesen und Speichern der Spezifikation eine gültige persönliche Zugriffsfreigabe. Das gilt für die gesamte Zuordnung.",
+        "„Neue Spezifikation“ erstellt Version 1. „Spezifikation überarbeiten“ lädt die zuletzt gespeicherte Version. Für beide Aktionen muss ein veröffentlichtes Protokoll mit Tests vorliegen und es darf keine Übergabe ausstehen."
+      ]
+    },
+    {
+      "title": "Testcodes des Sponsors",
+      "items": [
+        {
+          "label": "Sponsorcode für jeden Test",
+          "description": "Geben Sie den Sponsorcode für jeden Test in den veröffentlichten Protokollversionen ein, auch für Tests aus früheren Versionen. Als Vorschlag erscheint der lokale Code. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Verwenden Sie bis zu 40 Buchstaben, Ziffern, Punkte, Bindestriche, Schrägstriche oder Unterstriche. Die Codes müssen unabhängig von der Groß- und Kleinschreibung eindeutig sein. Jedem lokalen Testcode ist pro Studie über alle Protokollversionen hinweg ein Sponsorcode zugeordnet. Benötigt der Sponsor einen eigenen Code, legen Sie in der Protokolländerung einen anderen lokalen Testcode fest. Ordnen Sie jedem veröffentlichten Test einen eigenen Code zu, auch wenn mehrere Tests denselben Behälter nutzen."
+        }
+      ]
+    },
+    {
+      "title": "CSV-Spaltenüberschriften",
+      "paragraphs": [
+        "Jedes Feld braucht eine Überschrift. Beginnen Sie mit einem englischen Buchstaben und verwenden Sie bis zu 40 englische Buchstaben, Ziffern oder Unterstriche. Die Überschriften müssen unabhängig von der Groß- und Kleinschreibung eindeutig sein. Die UTF-8-CSV-Datei verwendet Kommas als Trennzeichen und setzt die Werte in Anführungszeichen. Die Spalten folgen der angezeigten Reihenfolge.",
+        "Numerische Messwerte, qualitative Textbeobachtungen und Laborergebniscodes verwenden dieselben Spalten. Bestehende Spezifikationen behalten ihre gespeicherten Überschriften. Importieren Sie Kennungen und Ergebnisse als Text und behalten Sie Leerzeichen sowie führende und nachgestellte Nullen bei.",
+        "Ein ohne Ergebnis geschlossener Auftrag erzeugt keine Transferzeile. Vereinbaren Sie mit dem Sponsor den Umgang mit wiederholten Barcodes, die Verweise auf frühere Freigaben bei Korrekturen und die gesonderte Meldung fehlender Ergebnisse."
+      ],
+      "items": [
+        {
+          "label": "Studiencode",
+          "description": "Identifiziert die Studie."
+        },
+        {
+          "label": "Protokollversion",
+          "description": "Bezeichnung der Protokollversion, in der die Visite definiert ist."
+        },
+        {
+          "label": "Prüfzentrumscode",
+          "description": "Identifiziert das Prüfzentrum der teilnehmenden Person innerhalb der Studie."
+        },
+        {
+          "label": "Teilnehmendencode",
+          "description": "Codierte Kennung der teilnehmenden Person."
+        },
+        {
+          "label": "Visite",
+          "description": "Name der Visite im Protokoll."
+        },
+        {
+          "label": "Zeitpunkt",
+          "description": "Der für die Visite festgelegte Zeitpunkt. Wenn keiner festgelegt ist, bleibt das Feld leer."
+        },
+        {
+          "label": "Entnahmezeit (UTC)",
+          "description": "Die für die Visite gemeldete tatsächliche Entnahmezeit in UTC. Ist sie unbekannt, bleibt das Feld leer. Das geplante Visitendatum und die Eingangszeit dienen nicht als Ersatz."
+        },
+        {
+          "label": "Probencode (Barcode)",
+          "description": "Kennung auf der Ausgangsprobe. In der CSV kann sie in Zeilen mit verschiedenen Sponsor-Testcodes wiederkehren. Beachten Sie Studie und Prüfzentrum in der vereinbarten Zuordnung und identifizieren Sie die gelieferte Freigabe anhand ihrer Freigabe-ID."
+        },
+        {
+          "label": "Probenart",
+          "description": "Das für die Probe erfasste Material."
+        },
+        {
+          "label": "Testcode des Sponsors",
+          "description": "Der in dieser Zuordnung festgelegte Testcode."
+        },
+        {
+          "label": "Ursprüngliches Ergebnis",
+          "description": "Der exakte freigegebene Wert einschließlich nachgestellter Dezimalnullen im Messwert, Leerzeichen in qualitativen Beobachtungen und führender Nullen in Laborergebniscodes. Die Zuordnung zum Sponsorcode betrifft nur den Test."
+        },
+        {
+          "label": "Ursprüngliche Einheit",
+          "description": "Die ursprüngliche Einheit eines numerischen Messwerts ohne Umrechnung. Bei qualitativen Beobachtungen und Laborergebniscodes bleibt das Feld leer."
+        },
+        {
+          "label": "Freigabe-ID",
+          "description": "Kennung des freigegebenen Ergebnisses."
+        },
+        {
+          "label": "Ergebnisrevision",
+          "description": "Revision des freigegebenen Ergebnisses für diesen Testauftrag."
+        },
+        {
+          "label": "Freigabezeit (UTC)",
+          "description": "Zeitpunkt der Freigabe durch die prüfende Person, in UTC."
+        },
+        {
+          "label": "Lieferart",
+          "description": "NEW kennzeichnet die erste Übergabe zu diesem Testauftrag. REISSUE sendet dieselbe Freigabe erneut, nachdem der Sponsor die gesamte gelieferte Datei abgelehnt hat und die Ablehnung erfasst wurde. Eine abgelehnte Zeile in der Empfangsbestätigung allein reicht für eine erneute Übermittlung nicht aus. CORRECTION sendet eine neuere Freigabe zu diesem Auftrag nach einer früheren Übergabe."
+        },
+        {
+          "label": "Vorheriger Transfer",
+          "description": "Die letzte Datei mit erfasster Übergabe für denselben Testauftrag, auch wenn sich der Sponsor-Testcode geändert hat. Bei der ersten Übergabe bleibt das Feld leer."
+        },
+        {
+          "label": "Vorherige Freigabe-ID",
+          "description": "Die Freigabe-ID in der früheren Datei. Bei der ersten Lieferung bleibt das Feld leer."
+        },
+        {
+          "label": "Vorherige Ergebnisrevision",
+          "description": "Die Revision in der früheren Datei. Bei der ersten Lieferung bleibt das Feld leer."
+        }
+      ]
+    },
+    {
+      "title": "Versionsverlauf und Aktionen",
+      "items": [
+        {
+          "label": "Grund für diese Version",
+          "description": "Pflichtfeld für jede Version, bis zu 500 Zeichen. Lassen Sie Namen, Teilnehmendencodes und Testergebnisse weg."
+        },
+        {
+          "label": "Spezifikation speichern",
+          "description": "Speichert eine neue Version für künftige Dateien. Ändern Sie eine Überschrift oder einen Testcode oder bestätigen Sie neue Felder. Wenn bei geöffnetem Formular eine neue Version oder neue Tests hinzugekommen sind, laden Sie das Formular neu und gleichen Sie die aktuellen Werte ab. Die Studie muss zum Anlegen oder Überarbeiten einer Spezifikation offen sein."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zur Studie zurück, ohne zu speichern."
+        }
+      ],
+      "paragraphs": [
+        "Wird die Studie vor dem Speichern gesperrt und haben Sie weiterhin Zugriff, sehen Sie Ihre Eingaben zur Orientierung unter „Übermittelter Text“. Wählen Sie „Abbrechen“ und bei Rückfrage „Änderungen verwerfen“, um das Formular ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

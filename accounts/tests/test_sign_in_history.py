@@ -3,6 +3,7 @@ that the database writes every session's start and end and refuses to change an 
 page where each person reads their own."""
 
 import datetime
+from secrets import token_urlsafe
 
 import pytest
 from allauth.account.models import EmailAddress
@@ -414,6 +415,25 @@ def test_the_page_lists_only_the_persons_own_entries_newest_first(make_user):
     body = page.content.decode()
     assert "This browser" in body and "1 attempt listed below was not let through" in body
     assert "history-stranger" not in body and TYPED_SECRET not in body
+
+
+@pytest.mark.parametrize(
+    ("language", "detail"), [("en", "New password"), ("es", "Contraseña nueva")]
+)
+def test_the_page_localizes_the_new_password_ending(make_user, language, detail):
+    user = make_user("history-password-change", "analyst")
+    browser().force_login(user)
+    user.set_password(token_urlsafe())
+    user.save(update_fields=["password"])
+    http = browser()
+    http.force_login(user)
+
+    page = http.get(PAGE, HTTP_ACCEPT_LANGUAGE=language)
+
+    assert page.status_code == 200
+    assert page["Content-Language"] == language
+    assert f'<td class="vr-wrap">{detail}</td>' in page.content.decode()
+    assert SignInEvent.objects.get(user=user, kind=Kind.SIGNED_OUT).ending == "new_password"
 
 
 def test_a_portal_account_reads_its_own_history(make_user):

@@ -1,0 +1,109 @@
+{
+  "title": "Chronik der Kundenorganisation",
+  "purpose": "Lesen Sie die erfassten Änderungen einer Kundenorganisation, ihrer Prüfzentren, Kontakte und Portalzugriffe. Die neuesten Einträge stehen oben.",
+  "summary": "Hier stehen die erfassten Änderungen an einer Organisation, ihren Prüfzentren, Kontakten und Portalzugriffen, neueste zuerst. Filtern Sie nach Art der Änderung oder nach Prüfzentrum.",
+  "tasks": [
+    {
+      "title": "Änderung und Grund prüfen",
+      "steps": [
+        "Lesen Sie die Einträge von oben nach unten. Jeder Eintrag zeigt, was wann geändert wurde, wer es geändert hat und welcher Grund angegeben wurde."
+      ]
+    },
+    {
+      "title": "Eine Änderungsart anzeigen",
+      "steps": [
+        "Wählen Sie eine [[Art]] wie Kontakte oder Portalzugriff und wählen Sie [[Anwenden]]."
+      ]
+    },
+    {
+      "title": "Änderungen eines Prüfzentrums verfolgen",
+      "steps": [
+        "Wählen Sie das [[Prüfzentrum]] und dann [[Anwenden]]. Sie sehen die Änderungen des Prüfzentrums und der Kontakte, die es betreuen."
+      ]
+    },
+    {
+      "title": "Zur Organisation zurückkehren",
+      "steps": [
+        "Wählen Sie den Namen der Organisation in der Navigationsleiste oben auf der Seite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Alle Personalrollen können diese Seite lesen. Die Seite dient nur der Ansicht.",
+    "Die erfassten Einträge bleiben erhalten. Eine Korrektur erscheint als neuer Eintrag.",
+    "Wählen Sie ein Prüfzentrum aus, entfallen Änderungen der Organisation und des Portalzugriffs, da sie keinem einzelnen Prüfzentrum zugeordnet sind.",
+    "Jeder Eintrag zeigt Titel, Zeitpunkt, Person und Grund. Die einzelnen geänderten Werte werden hier nicht angezeigt."
+  ],
+  "sections": [
+    {
+      "title": "Filter",
+      "items": [
+        {
+          "label": "Art",
+          "description": "Alle Arten oder Organisation für eigene Angaben der Organisation, Prüfzentren, Kontakte oder Portalzugriff für Änderungen des Zugriffs eines Portalkontos dieser Organisation."
+        },
+        {
+          "label": "Prüfzentrum",
+          "description": "Alle Prüfzentren oder ein Prüfzentrum dieser Organisation, auch inaktive. Bei Auswahl eines Prüfzentrums sehen Sie nur seine Änderungen und die seiner Kontakte. Änderungen der Organisation und des Portalzugriffs entfallen."
+        },
+        {
+          "label": "Anwenden",
+          "description": "Wendet beide Filter an und kehrt zu Seite 1 zurück."
+        },
+        {
+          "label": "Alle zurücksetzen / Filtermarken",
+          "description": "Alle zurücksetzen stellt die ungefilterte Chronik wieder her. Entfernen Sie eine Filtermarke, um nur diesen Filter zu löschen. Diese Seite hat kein Suchfeld."
+        },
+        {
+          "label": "Filtern und sortieren (Telefone)",
+          "description": "Bei schmalem Bildschirm öffnet Filtern und sortieren die Filter. Die Einträge stehen zuerst auf der Seite."
+        }
+      ]
+    },
+    {
+      "title": "Einträge",
+      "paragraphs": [
+        "Ein Eintrag je erfasster Änderung, neueste zuerst. Bei gleicher Uhrzeit bleibt die Reihenfolge über die Seiten hinweg stabil. Die Einträge stammen aus den Verläufen der Organisation, ihrer Prüfzentren, Kontakte und Portalzugriffe."
+      ],
+      "items": [
+        {
+          "label": "Eintragstitel",
+          "description": "Zeigt an, was passiert ist, etwa Organisation angelegt, Organisation geändert, Prüfzentrum angelegt, Prüfzentrum geändert, Kontakt hinzugefügt, Kontakt geändert oder Portalzugriff festgelegt. Der Text leitet sich aus dem Änderungscode ab."
+        },
+        {
+          "label": "Zeitpunkt",
+          "description": "Datum und Uhrzeit der Änderung einschließlich Zeitzone."
+        },
+        {
+          "label": "Grund",
+          "description": "Der mit der Änderung erfasste Grund. Beim Anlegen einer Organisation oder eines Kontakts ist er optional, sodass er in diesen Einträgen fehlen kann."
+        },
+        {
+          "label": "Person",
+          "description": "Die Person aus dem Personal, die die Änderung vorgenommen hat."
+        },
+        {
+          "label": "Seitennavigation",
+          "description": "25 Einträge je Seite. Die Seitengröße lässt sich hier nicht ändern. Erste Seite, Vorherige Seite, Nächste Seite und Letzte Seite behalten die Filter bei. Im Fußbereich stehen der sichtbare Bereich und die Gesamtzahl, bei aktiven Filtern mit einem entsprechenden Hinweis."
+        }
+      ]
+    },
+    {
+      "title": "Zustände",
+      "items": [
+        {
+          "label": "Noch keine Einträge",
+          "description": "Für die Organisation wurden keine Änderungen erfasst."
+        },
+        {
+          "label": "Keine Einträge entsprechen diesen Filtern",
+          "description": "Die ausgewählten Filter ergeben keine Einträge. Setzen Sie sie zurück, um alle Einträge zu sehen."
+        },
+        {
+          "label": "Diese Filter können nicht angewendet werden",
+          "description": "Ein Filterwert ist nicht verfügbar, etwa ein Prüfzentrum einer anderen Organisation. Es werden erst Einträge angezeigt, wenn Sie den Filter korrigieren oder entfernen."
+        }
+      ]
+    }
+  ]
+}

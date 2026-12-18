@@ -1,82 +1,103 @@
 {% extends "base.html" %}
-{% load ui %}
-{% block breadcrumbs %}{% url 'transfer-list' as list_url %}{% breadcrumbs section="Sponsor transfers" section_url=list_url current=study.code %}{% endblock %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% url 'transfer-list' as list_url %}{% breadcrumbs section=_("Sponsor transfers") section_url=list_url current=study.code %}{% endblock %}
 {% block page_meta %}
 {% page_meta %}
-  <li>{% if prepared_blocked %}{% status label="On hold" tone="hold" %}{% elif prepared %}{% status label="Awaiting handoff" tone="progress" %}{% elif warning %}{% status label="On hold" tone="hold" %}{% elif not spec %}{% status label="Setup needed" tone="warning" %}{% elif plan %}{% status label="Review rows" tone="info" %}{% else %}{% status label="No new results" tone="neutral" %}{% endif %}</li>
+  <li>{% if study.locked %}{% status label=_("Locked") tone="hold" %}{% elif prepared_blocked %}{% status label=_("On hold") tone="hold" %}{% elif prepared %}{% status label=_("Awaiting handoff") tone="progress" %}{% elif warning %}{% status label=_("On hold") tone="hold" %}{% elif not spec %}{% status label=_("Setup needed") tone="warning" %}{% elif plan %}{% status label=_("Review rows") tone="info" %}{% else %}{% status label=_("No new results") tone="neutral" %}{% endif %}</li>
   <li>{{ study.sponsor }}</li>
-  {% if spec %}<li>Specification {{ spec.version }}</li>{% endif %}
+  {% if spec %}<li>{% blocktranslate with version=spec.version %}Specification {{ version }}{% endblocktranslate %}</li>{% endif %}
 {% endpage_meta %}
 {% endblock %}
 {% block page_actions %}
+  {% if not study.locked %}
   {% if prepared %}
     <a class="btn btn-primary" href="{% url 'transfer-detail' prepared.pk %}">{{ prepared }}</a>
   {% elif spec %}
-    <a class="btn btn-outline-secondary" href="{% url 'transfer-specification' study.pk %}">Revise specification</a>
-    {% if plan %}{% url 'transfer-prepare' study.pk as prepare_url %}{% post_button action=prepare_url label="Prepare transfer" variant="primary" name="token" value=plan.token %}{% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'transfer-specification' study.pk %}">{% translate "Revise specification" %}</a>
+    {% if plan %}{% url 'transfer-prepare' study.pk as prepare_url %}{% post_button action=prepare_url label=_("Prepare transfer") variant="primary" name="token" value=plan.token %}{% endif %}
   {% elif has_tests %}
-    <a class="btn btn-primary" href="{% url 'transfer-specification' study.pk %}">{% icon name="plus-lg" %}New specification</a>
+    <a class="btn btn-primary" href="{% url 'transfer-specification' study.pk %}">{% icon name="plus-lg" %}{% translate "New specification" %}</a>
+  {% endif %}
   {% endif %}
 {% endblock %}
 {% block content %}
-{% if warning %}{% notice tone="warning" blocking=True label="Check the next file" %}{{ warning }}{% endnotice %}{% endif %}
+{% if study.locked %}{% include "studies/_locked.html" only %}{% endif %}
+{% if warning %}{% notice tone="warning" blocking=True label=_("Check the next file") %}{{ warning }}{% endnotice %}{% endif %}
+{% if has_reviews %}
+  {% notice tone="warning" label=_("Acknowledgements to review") %}
+    {% translate "Check row findings with the sponsor separately from the final response." %}
+    {% if not reviews_only %}<a href="?review=yes#transfers-heading">{% translate "Show transfers to review" %}</a>{% endif %}
+  {% endnotice %}
+{% endif %}
 {% if latest_changed %}
-  {% notice tone="warning" label="Affected deliveries" %}
-    For at least one specimen, the last delivered revision differs from the current release or no release is eligible. Check <a href="{% url 'transfer-detail' latest_changed.pk %}">{{ latest_changed }}</a> and follow up with the sponsor. A correction appears in the preview only after release.
-    {% if not changes_only %}<a href="?changed=yes#transfers-heading">Show affected transfers</a>{% endif %}
+  {% url 'transfer-detail' latest_changed.pk as changed_url %}
+  {% notice tone="warning" label=_("Affected deliveries") %}
+    {% blocktranslate with transfer=latest_changed %}For at least one requested test, the last delivered revision differs from the current release or no release is eligible. Check <a href="{{ changed_url }}">{{ transfer }}</a> and follow up with the sponsor. A correction appears in the preview only after release.{% endblocktranslate %}
+    {% if not changes_only %}<a href="?changed=yes#transfers-heading">{% translate "Show affected transfers" %}</a>{% endif %}
   {% endnotice %}
 {% endif %}
 {% if plan %}{% page_toc items=toc %}{% endif %}
 {% record_layout %}
   {% fill lead %}
-    {% panel title="Next transfer" heading_id="next-transfer-heading" %}
+    {% if study.locked %}{% translate "Transfer archive" as lead_title %}{% else %}{% translate "Next transfer" as lead_title %}{% endif %}
+    {% panel title=lead_title heading_id="next-transfer-heading" %}
       <dl class="vr-facts">
-        {% fact label="Study" wide=True %}<a href="{% url 'study-detail' study.pk %}">{{ study.title }}</a>{% endfact %}
-        {% fact label="Rows in preview" value=plan.rows|length %}
+        {% fact label=_("Study") wide=True %}<a href="{% url 'study-detail' study.pk %}">{{ study.title }}</a>{% endfact %}
+        {% if not study.locked %}{% fact label=_("Rows in preview") value=plan.rows|length %}{% endif %}
       </dl>
-      {% if prepared_blocked %}
-        <p>Do not send <a href="{% url 'transfer-detail' prepared.pk %}">{{ prepared }}</a>. A release has changed. Void an unsent file or ask a supervisor to record a prior delivery.</p>
+      {% if study.locked %}
+        <p>{% translate "Delivered files remain available for download from their transfer records." %}</p>
+      {% elif prepared_blocked %}
+        {% url 'transfer-detail' prepared.pk as prepared_url %}
+        <p>{% blocktranslate %}Do not send <a href="{{ prepared_url }}">{{ prepared }}</a>. A release has changed. Void an unsent file or ask a supervisor to record a prior delivery.{% endblocktranslate %}</p>
       {% elif prepared %}
-        <p>Record the handoff for <a href="{% url 'transfer-detail' prepared.pk %}">{{ prepared }}</a> or void it before preparing another file or changing the specification.</p>
+        {% url 'transfer-detail' prepared.pk as prepared_url %}
+        <p>{% blocktranslate %}Record the handoff for <a href="{{ prepared_url }}">{{ prepared }}</a> or void it before preparing another file or changing the specification.{% endblocktranslate %}</p>
       {% elif not has_tests %}
-        <p>A study manager needs to publish a protocol with tests before you can create a specification.</p>
+        <p>{% translate "A study manager needs to publish a protocol with tests before you can create a specification." %}</p>
       {% elif not spec %}
-        <p>Set the sponsor’s test codes and column headings before preparing the first transfer.</p>
+        <p>{% translate "Set the sponsor’s test codes and column headings before preparing the first transfer." %}</p>
       {% elif plan %}
-        <p>Check these rows against the sponsor’s instructions. Preparing a transfer freezes the file for manual delivery.{% if plan.more %} This preview contains the first {{ plan.rows|length }} results. More will be available after handoff.{% endif %}</p>
+        <p>{% translate "Check these rows against the sponsor’s instructions. Preparing a transfer freezes the file for manual delivery." %}{% if plan.more %} {% blocktranslate count count=plan.rows|length %}This preview contains the first result. More will be available after handoff.{% plural %}This preview contains the first {{ count }} results. More will be available after handoff.{% endblocktranslate %}{% endif %}</p>
       {% elif not warning %}
-        <p>No released results are waiting for delivery. A newly approved correction or rejected file can add rows here.</p>
+        <p>{% translate "No released results are waiting for delivery. A newly approved correction or rejected file can add rows here." %}</p>
       {% endif %}
     {% endpanel %}
   {% endfill %}
-  {% if plan %}{% include "transfers/_rows.html" with rows=plan.rows title="Released results" only %}{% endif %}
+  {% if plan %}{% include "transfers/_rows.html" with rows=plan.rows title=_("Released results") only %}{% endif %}
   {% if spec %}{% include "transfers/_specification.html" with mapping=mapping spec=spec only %}{% endif %}
-  {% panel title="Transfers" heading_id="transfers-heading" count=batches.paginator.count table=True %}
-    {% fill actions %}{% if changes_only %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-study' study.pk %}#transfers-heading">Show all transfers</a>{% endif %}{% endfill %}
-    {% if changes_only and not latest_changed %}
-      <p>No deliveries are still affected.</p>
+  {% panel title=_("Transfers") heading_id="transfers-heading" count=batches.paginator.count table=True %}
+    {% fill actions %}{% if pending_label %}{{ pending_label }}{% endif %}{% if changes_only or reviews_only or pending_label %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'transfer-study' study.pk %}#transfers-heading">{% translate "Show all transfers" %}</a>{% endif %}{% endfill %}
+    {% if pending_label and not batches %}
+      {% empty_state kind="empty" title=_("No transfers at this step") body=_("Show all transfers to check the history.") %}
+    {% elif changes_only and not latest_changed %}
+      <p>{% translate "No deliveries are still affected." %}</p>
+    {% elif reviews_only and not has_reviews %}
+      {% empty_state kind="empty" title=_("No acknowledgements to review") body=_("Show all transfers to check earlier comparisons.") %}
     {% else %}
-    {% list_results items=batches paginate=False empty_title="No transfers yet" empty_body="Prepared files and sponsor responses will appear here." %}
+    {% if study.locked %}{% translate "No files were prepared for this study." as empty_body %}{% else %}{% translate "Prepared files and sponsor responses will appear here." as empty_body %}{% endif %}
+    {% list_results items=batches paginate=False empty_title=_("No transfers yet") empty_body=empty_body %}
       <div class="vr-table-wrap">
         <table class="table table-hover vr-table" aria-labelledby="transfers-heading">
           <thead><tr>
-            <th scope="col">Transfer</th><th scope="col">Status</th><th scope="col">Prepared at</th>
-            <th scope="col">Specification</th><th scope="col" class="text-end">Rows</th>
+            <th scope="col">{% translate "Transfer" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Row review" %}</th><th scope="col">{% translate "Prepared at" %}</th>
+            <th scope="col">{% translate "Specification" %}</th><th scope="col" class="text-end">{% translate "Rows" %}</th>
           </tr></thead>
           <tbody>
           {% for batch in batches %}
             <tr>
               <th scope="row"><a class="vr-row-link" href="{% url 'transfer-detail' batch.pk %}">{{ batch }}</a></th>
-              <td>{% status label=batch.label tone=batch.tone plain=True %}{% if batch.changed_since_delivery %}<br>{% status label="Affected deliveries" tone="warning" plain=True %}{% endif %}</td>
+              <td><div>{% status label=batch.label tone=batch.tone plain=True %}{% if batch.changed_since_delivery %}<br>{% status label=_("Affected deliveries") tone="warning" plain=True %}{% endif %}</div></td>
+              <td>{% if batch.acknowledgements_to_review %}<a href="{% url 'transfer-detail' batch.pk %}?review=yes#acknowledgements-heading">{% translate "Review findings" %}</a>{% else %}—{% endif %}</td>
               <td><time datetime="{{ batch.prepared_at|date:'c' }}">{{ batch.prepared_at|date:"Y-m-d H:i T" }}</time></td>
-              <td>Version {{ batch.specification.version }}</td>
+              <td>{% blocktranslate with version=batch.specification.version %}Version {{ version }}{% endblocktranslate %}</td>
               <td class="text-end">{{ batch.row_count }}</td>
             </tr>
           {% endfor %}
           </tbody>
         </table>
       </div>
-      {% pagination page_obj=batches noun="transfers" fixed_size=True %}
+      {% pagination page_obj=batches noun=_("transfers") fixed_size=True %}
     {% endlist_results %}
     {% endif %}
   {% endpanel %}

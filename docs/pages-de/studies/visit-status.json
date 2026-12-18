@@ -1,0 +1,63 @@
+{
+  "title": "Visitenstatus ändern oder Visite wiederherstellen",
+  "purpose": "Erfassen Sie eine versäumte oder abgesagte Visite oder korrigieren Sie diese Entscheidung, solange noch keine Vorgänge zu Proben vorliegen.",
+  "summary": "Versäumte oder abgesagte Visiten sind für den Versand gesperrt. Das Prüfzentrum sieht den neuen Status. Das Labor erfasst den Grund, die verantwortliche Person und den Zeitpunkt.",
+  "tasks": [
+    {
+      "title": "Den Versand sperren",
+      "steps": [
+        "Prüfen Sie Studie, Teilnehmendencode, Visite und Zieldatum.",
+        "Wählen Sie unter [[Visitenstatus]] die Option [[Versäumt]] oder [[Abgesagt]].",
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Visitenstatus ändern]]."
+      ]
+    },
+    {
+      "title": "Die ursprüngliche Planung wiederherstellen",
+      "steps": [
+        "Prüfen Sie, ob das ursprüngliche Prüfzentrum aktiv ist und ob noch keine Vorgänge zu Proben erfasst wurden.",
+        "Geben Sie einen [[Grund]] für die Korrektur ein und wählen Sie [[Visite wiederherstellen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine Visite kann frühestens ab Beginn des geplanten Zeitfensters als versäumt gekennzeichnet werden.",
+    "Wenn bereits eine Versandliste oder ein Vorgang zu Proben vorliegt, prüfen Sie die Visite im Arbeitsbereich für den Probenabgleich.",
+    "Um zwischen Versäumt und Abgesagt zu wechseln, stellen Sie zuerst die ursprünglich geplante Visite wieder her."
+  ],
+  "sections": [
+    {
+      "title": "Status und Auswirkungen",
+      "items": [
+        {
+          "label": "Versäumt",
+          "description": "Wählen Sie diesen Status, wenn das Prüfzentrum eine versäumte Visite meldet. In der Zeitzone des Labors muss der erste Tag des geplanten Zeitfensters erreicht sein. Die Anwendung setzt diesen Status nie automatisch."
+        },
+        {
+          "label": "Abgesagt",
+          "description": "Auch vor Beginn des geplanten Zeitfensters auswählbar. Versäumt und Abgesagt sperren den Versand. Die Visite bleibt erhalten."
+        },
+        {
+          "label": "Visite wiederherstellen",
+          "description": "Übernimmt ursprünglichen Plan und geplantes Datum und erlaubt den Versand wieder. Die Verknüpfung des Prüfzentrums, sein Verzeichniseintrag und seine Organisation müssen aktiv sein."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Bei geändertem Status",
+          "description": "Wenn sich der Datensatz bei geöffnetem Formular ändert, laden Sie die Seite neu und vergleichen Sie die aktuellen Angaben vor dem erneuten Senden."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung, Laboraufsicht und Personal für Probenannahme und Kundenbetreuung können den Status ändern. Die Administration kann studienübergreifend arbeiten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Bei gesperrter Studie sind alle Änderungen am Visitenstatus blockiert, auch die Wiederherstellung.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

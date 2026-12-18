@@ -1,0 +1,74 @@
+{
+  "title": "Antwort dokumentieren",
+  "purpose": "Speichern Sie die Entscheidung des Sponsors für eine gelieferte Datei.",
+  "summary": "Erfassen Sie die Annahme oder Ablehnung für die gesamte Datei. Gleichen Sie Studie, Sponsor und Transfernummer vor dem Speichern mit der Antwort ab.",
+  "tasks": [
+    {
+      "title": "Annahme dokumentieren",
+      "steps": [
+        "Wählen Sie unter [[Entscheidung des Sponsors]] die Option [[Akzeptiert]].",
+        "Geben Sie unter [[Antwortreferenz]] den Referenzcode des Sponsors ein.",
+        "Wählen Sie [[Antwort dokumentieren]]."
+      ]
+    },
+    {
+      "title": "Ablehnung dokumentieren",
+      "steps": [
+        "Wählen Sie unter [[Entscheidung des Sponsors]] die Option [[Abgelehnt]].",
+        "Tragen Sie die [[Antwortreferenz]] ein und fassen Sie das Problem unter [[Grund]] zusammen.",
+        "Wählen Sie [[Antwort dokumentieren]]. Kehren Sie zur Studie zurück und prüfen Sie Ergebnisse und Zuordnungen, bevor Sie eine Ersatzdatei vorbereiten."
+      ]
+    },
+    {
+      "title": "Uneinheitliche Antwort klären",
+      "steps": [
+        "Wählen Sie [[Abbrechen]] und klären Sie die Entscheidung mit dem Sponsor.",
+        "Kehren Sie zurück, sobald eine Entscheidung für die gesamte Datei vorliegt."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine Entscheidung ist nur möglich, wenn die Übergabe dokumentiert ist und die Antwort noch aussteht. Eine gespeicherte Entscheidung kann nicht ersetzt werden.",
+    "Nach einer Ablehnung stehen übermittlungsfähige Freigaben wieder für die Vorbereitung bereit. Den Ersatztransfer liefern Sie separat.",
+    "Lassen Sie Namen, Teilnehmendencodes und Testergebnisse in Referenz und Begründung weg.",
+    "Erfassen Sie die abschließende Entscheidung unabhängig vom Vergleich der Empfangsbestätigung. Offene Vergleiche bleiben danach in der Arbeitsliste."
+  ],
+  "sections": [
+    {
+      "title": "Vor dem Speichern",
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar. In einer Studie mit geschützten Tests brauchen Sie zum Erfassen einer Antwort eine gültige persönliche Zugriffsfreigabe, auch wenn die Datei vor dem Schutz des ersten Tests übermittelt wurde.",
+        "Gleichen Sie die gelieferte CSV-Datei oder das EDC-Paket, den Studiencode und den Sponsor ab. Die Entscheidung setzt eine dokumentierte Lieferung ohne bisherige Antwort voraus. Teilentscheidungen sind nicht möglich.",
+        "Die Annahme oder Ablehnung einer einzelnen Zeile wird getrennt von der abschließenden Entscheidung geprüft. Alle Auffälligkeiten und Prüfungen zu Empfangsbestätigungen bleiben erhalten."
+      ]
+    },
+    {
+      "title": "Antwort des Sponsors",
+      "items": [
+        {
+          "label": "Entscheidung des Sponsors",
+          "description": "Pflichtfeld. „Akzeptiert“ schließt die Lieferung ab. „Abgelehnt“ bewahrt die ursprüngliche Datei auf und ermöglicht eine Ersatzdatei mit aktuell übermittlungsfähigen Freigaben. Freigegebene Korrekturen haben Vorrang vor früheren Werten."
+        },
+        {
+          "label": "Antwortreferenz",
+          "description": "Pflichtfeld. Geben Sie den Referenzcode des Sponsors mit bis zu 120 Zeichen ein. Lassen Sie Namen und Angaben zu Teilnehmenden weg."
+        },
+        {
+          "label": "Grund",
+          "description": "Bei Ablehnung erforderlich, bei Annahme optional. Geben Sie bis zu 500 Zeichen ein. Lassen Sie Namen, Teilnehmendencodes und Ergebniswerte weg."
+        },
+        {
+          "label": "Antwort dokumentieren",
+          "description": "Speichert die Entscheidung mit Konto und Zeitpunkt im Verlauf. Prüfen Sie den aktuellen Transferstatus, wenn bereits jemand eine Antwort erfasst hat. Die ursprüngliche Datei bleibt erhalten. Die Studie muss offen sein."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Transfer zurück, ohne eine Antwort zu speichern."
+        }
+      ],
+      "paragraphs": [
+        "Wird die Studie vor dem Speichern gesperrt und haben Sie weiterhin Zugriff, sehen Sie Ihre Eingaben zur Orientierung unter „Übermittelter Text“. Wählen Sie „Abbrechen“ und bei Rückfrage „Änderungen verwerfen“, um das Formular ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

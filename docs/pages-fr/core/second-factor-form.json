@@ -1,0 +1,96 @@
+{
+  "title": "Formulaire de la règle du second facteur de connexion",
+  "purpose": "Choisissez quels comptes doivent avoir un second facteur de connexion (une application d’authentification avec des codes de récupération) et indiquez le motif.",
+  "summary": "Exigez une application d’authentification pour le personnel, certains rôles, les comptes autorisés à voir les informations des patients ou à ouvrir la console d’administration, ou les comptes du portail client. Motif requis.",
+  "tasks": [
+    {
+      "title": "Exiger un second facteur pour tout le personnel",
+      "steps": [
+        "Cochez [[Tous les comptes du personnel]].",
+        "Indiquez le [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "L’exiger pour certains rôles",
+      "steps": [
+        "Sous [[Personnel ayant ces rôles]], cochez les rôles concernés. Le rôle Administration est inclus dès que vous cochez un rôle.",
+        "Indiquez le motif et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "L’exiger du personnel autorisé à consulter les informations des patients",
+      "steps": [
+        "Cochez [[Personnel autorisé à consulter les informations des patients]]. La règle couvre tous les comptes du personnel qui ont cette autorisation, directement ou via un groupe.",
+        "Indiquez le [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Cesser de l’exiger",
+      "steps": [
+        "Décochez toutes les cases, indiquez le motif et sélectionnez [[Enregistrer les modifications]]. Aucun compte n’est alors tenu d’avoir un second facteur."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le personnel qui peut consulter les informations des patients est concerné à sa prochaine connexion, quel que soit son rôle. La règle couvre aussi les comptes recevant cette autorisation par la suite.",
+    "La règle s’applique à la prochaine connexion de chaque compte. Si le compte est concerné et n’a pas de second facteur, il doit configurer une application d’authentification avant de poursuivre.",
+    "Les sessions qui échappaient à la règle à leur ouverture se poursuivent.",
+    "Les comptes conservent leur second facteur s’ils en ont un. Ils peuvent en ajouter un même si la règle ne l’exige pas.",
+    "L’enregistrement demande de confirmer votre identité, sauf si vous l’avez déjà fait dans ce navigateur il y a quelques minutes."
+  ],
+  "sections": [
+    {
+      "title": "Comptes devant disposer d’un second facteur",
+      "paragraphs": [
+        "Chaque partie de la règle ne compte que les comptes actifs. Une case décochée n’impose rien par elle-même. Il suffit qu’une des cases cochées vise un compte pour que la règle lui soit applicable."
+      ],
+      "items": [
+        {
+          "label": "Tous les comptes du personnel",
+          "description": "Tous les comptes en dehors du portail client, quel que soit leur rôle."
+        },
+        {
+          "label": "Personnel ayant ces rôles",
+          "description": "Cochez les rôles concernés parmi Administration, Responsable de la supervision du laboratoire, Responsable de la vérification, Responsable de l’étude, Analyste, Responsable des données, Réception des échantillons et service aux clients et Facturation. Le rôle Administration peut exercer toutes les fonctions et est donc inclus dès qu’un rôle est coché. Si un rôle est inconnu, le message « Choisissez parmi les rôles proposés. » s’affiche."
+        },
+        {
+          "label": "Personnel autorisé à consulter les informations des patients",
+          "description": "Comptes actifs du personnel disposant de l’autorisation Peut consulter les informations des patients, directement ou par l’intermédiaire d’un groupe de rôles ou d’un autre groupe, avec ou sans rôle. Une autorisation accordée directement dont le dernier jour est passé ne compte plus. Cette partie ne couvre jamais les comptes du portail."
+        },
+        {
+          "label": "Comptes ayant accès à la console d’administration",
+          "description": "Comptes ayant le statut de membre du personnel dans la console d’administration, y compris les superutilisateurs."
+        },
+        {
+          "label": "Comptes du portail client",
+          "description": "Tous les comptes du portail client."
+        }
+      ]
+    },
+    {
+      "title": "Motif, confirmation et enregistrement",
+      "items": [
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 2 000 caractères au maximum. Conservé avec la modification dans l’historique de Paramètres de sécurité."
+        },
+        {
+          "label": "Confirmer votre identité",
+          "description": "S’affiche seulement si votre dernière confirmation dans ce navigateur est trop ancienne. Renseignez Votre mot de passe si le compte en possède un qui est utilisable et Code de l’application d’authentification ou code de récupération s’il dispose d’une application d’authentification."
+        },
+        {
+          "label": "Enregistrer les modifications",
+          "description": "Enregistre la règle et revient à Paramètres de sécurité avec le message « La règle du second facteur de connexion a été enregistrée. ». Si rien n’a changé, le message « Aucune modification à enregistrer. » s’affiche. L’audit conserve la règle précédente et la nouvelle, ainsi que le motif."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à Paramètres de sécurité sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si la règle a changé depuis l’ouverture du formulaire, l’enregistrement est refusé et votre saisie est conservée. Rechargez la page et comparez la règle en vigueur avant de réessayer."
+        }
+      ]
+    }
+  ]
+}

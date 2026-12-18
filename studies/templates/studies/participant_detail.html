@@ -1,37 +1,39 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load ui i18n %}
 {% block breadcrumbs %}
   {% url 'study-list' as studies_url %}{% url 'study-detail' study.pk as study_url %}{% url 'participant-list' study.pk as all_url %}
-  {% breadcrumbs section="Studies" section_url=studies_url record=study.code record_url=study_url child="Participants" child_url=all_url current=participant.code %}
+  {% breadcrumbs section=_("Studies") section_url=studies_url record=study.code record_url=study_url child=_("Participants") child_url=all_url current=participant.code %}
 {% endblock %}
 {% block page_meta %}{% page_meta %}
-  <li>{% if active %}{% status label="Site active" tone="success" plain=True %}{% else %}{% status label="Site inactive" tone="hold" plain=True %}{% endif %}</li>
-  <li>{{ study.code }}</li><li>Site {{ site_link.code }}</li>
+  <li>{% if active %}{% status label=_("Site active") tone="success" plain=True %}{% else %}{% status label=_("Site inactive") tone="hold" plain=True %}{% endif %}</li>
+  <li>{{ study.code }}</li><li>{% blocktranslate with code=site_link.code %}Site {{ code }}{% endblocktranslate %}</li>
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
-  {% if can_add %}<a class="btn btn-primary" href="{% url 'visit-create' participant.pk %}">{% icon name="plus-lg" %}Schedule visit</a>{% endif %}
+  {% if can_add %}<a class="btn btn-primary" href="{% url 'visit-create' participant.pk %}">{% icon name="plus-lg" %}{% translate "Schedule visit" %}</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% if not active %}
-  {% notice tone="warning" label="Site inactive" %}Scheduling and portal access are paused. Earlier records remain available to the laboratory.{% endnotice %}
+{% if locked %}
+  {% include "studies/_locked.html" only %}
+{% elif not active %}
+  {% notice tone="warning" label=_("Site inactive") %}{% translate "Scheduling and portal access are paused. Earlier records remain available to the laboratory." %}{% endnotice %}
 {% elif can_add %}
-  {% notice tone="info" label="New time points" %}Version {{ current.label }} has additional visit options. Review them before scheduling.{% endnotice %}
+  {% notice tone="info" label=_("New time points") %}{% blocktranslate with version=current.label %}Version {{ version }} has additional visit options. Review them before scheduling.{% endblocktranslate %}{% endnotice %}
 {% endif %}
 {% record_layout %}
   {% fill lead %}
-  {% panel title="Registration" %}
+  {% panel title=_("Registration") %}
     <dl class="vr-facts">
-      {% fact label="Study" %}<a href="{% url 'study-detail' study.pk %}">{{ study.title }}</a>{% endfact %}
-      {% fact label="Day 1" %}<time datetime="{{ participant.reference_on|date:'Y-m-d' }}">{{ participant.reference_on|date:"Y-m-d" }}</time>{% endfact %}
-      {% fact label="Site" value=participant.site.name %}
-      {% fact label="Organization" value=participant.site.client.name %}
+      {% fact label=_("Study") %}<a href="{% url 'study-detail' study.pk %}">{{ study.title }}</a>{% endfact %}
+      {% fact label=_("Day 1") %}<time datetime="{{ participant.reference_on|date:'Y-m-d' }}">{{ participant.reference_on|date:"Y-m-d" }}</time>{% endfact %}
+      {% fact label=_("Site") value=participant.site.name %}
+      {% fact label=_("Organization") value=participant.site.client.name %}
     </dl>
   {% endpanel %}
   {% endfill %}
-  {% panel title="Visits" count=visits|length table=True class="mb-3" %}
-    {% list_results items=visits empty_title="No visits scheduled" empty_body="Review the published visit schedule." %}
+  {% panel title=_("Visits") count=visits|length table=True class="mb-3" %}
+    {% list_results items=visits empty_title=_("No visits scheduled") empty_body=_("Review the published visit schedule.") %}
     <div class="vr-table-wrap"><table class="table table-hover vr-table">
-      <thead><tr><th scope="col">Visit</th><th scope="col">Scheduled</th><th scope="col">Status</th><th scope="col">Version</th><th scope="col">Expected containers</th></tr></thead>
+      <thead><tr><th scope="col">{% translate "Visit" %}</th><th scope="col">{% translate "Scheduled" context "visit date column" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Version" %}</th><th scope="col">{% translate "Expected containers" %}</th></tr></thead>
       <tbody>{% for visit in visits %}
         <tr>
           <th scope="row"><a class="vr-row-link" href="{% url 'visit-detail' visit.pk %}">{{ visit.label }}</a></th>
@@ -44,6 +46,8 @@
     </table></div>
     {% endlist_results %}
   {% endpanel %}
-  {% history_panel events=history newest_first=True count=history|length %}{% endhistory_panel %}
+  {% history_panel events=history newest_first=True count=history|length %}
+    {% include "studies/_history_items.html" with events=history|slice:"::-1" %}
+  {% endhistory_panel %}
 {% endrecord_layout %}
 {% endblock %}

@@ -1,0 +1,54 @@
+{
+  "title": "Quitar visita",
+  "purpose": "Quite una visita planificada que no se utiliza en el borrador del protocolo.",
+  "summary": "Solo puede quitar una visita sin requisitos. Las versiones publicadas anteriores y las visitas de sus participantes se conservan intactas.",
+  "tasks": [
+    {
+      "title": "Comprobar la visita",
+      "steps": [
+        "Verifique el estudio, la versión y el punto temporal indicados en el formulario.",
+        "Si quedan requisitos, vuelva al borrador y quite las pruebas adicionales de cada recipiente antes de quitar la primera."
+      ]
+    },
+    {
+      "title": "Quitar la visita planificada",
+      "steps": [
+        "Introduzca un [[Motivo]] y seleccione [[Quitar visita]].",
+        "Revise el calendario restante antes de publicar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La eliminación aparece en el historial del protocolo.",
+    "Si quita la última visita, el borrador queda incompleto.",
+    "Para cambiar el día o el nombre y conservar los requisitos, use [[Editar visita]] en el borrador."
+  ],
+  "sections": [
+    {
+      "title": "Eliminación del borrador",
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Quitar visita",
+          "description": "Quita la visita seleccionada del borrador. Para volver a incluirla, deberá añadir una visita planificada y sus requisitos. Los calendarios publicados son de solo lectura aquí."
+        },
+        {
+          "label": "Si cambia el borrador",
+          "description": "Cualquier cambio en este borrador incrementa su número de revisión. Si alguien lo editó o lo publicó, vuelva a cargar el protocolo y revise su estado antes de intentarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "El bloqueo del estudio impide quitar visitas del borrador.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

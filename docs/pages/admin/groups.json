@@ -30,7 +30,7 @@
     "The eight role groups are admin, supervisor, reviewer, study_manager, analyst, data_manager, client_services and billing. A group you add never becomes a role.",
     "Members counts inactive accounts too.",
     "Groups cannot be deleted.",
-    "No role group grants a capability at setup. Capabilities granted shows a dash until a superuser gives a group one, such as Can view patient information."
+    "The role groups start without capabilities. A superuser can add Can manage study result masking or Can view patient information in the group’s permissions."
   ],
   "sections": [
     {
@@ -55,7 +55,7 @@
         },
         {
           "label": "Capabilities granted",
-          "description": "The capability names the group grants (Can view patient information), or a dash when it grants none. Members still need active staff accounts to hold a capability. Not sortable."
+          "description": "The capability names the group grants, including Can manage study result masking and Can view patient information, or a dash when it grants none. Members need active staff accounts to use a capability. The masking capability still requires an eligible role and current study access. The column does not support sorting."
         },
         {
           "label": "Search",
@@ -78,6 +78,7 @@
     "accounts/admin.py",
     "accounts/roles.py",
     "accounts/setup.py",
-    "templates/admin/base_site.html"
+    "templates/admin/base_site.html",
+    "studies/masking.py"
   ]
 }

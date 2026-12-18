@@ -1,0 +1,93 @@
+{
+  "title": "Tâches planifiées",
+  "purpose": "Vérifiez si les tâches d’arrière-plan s’exécutent, ce que chacune a fait à sa dernière exécution et quels avis par e-mail sont en échec ou en attente d’un nouvel essai.",
+  "summary": "Consultez l’activité des tâches d’arrière-plan et les avis en échec ou en attente d’un nouvel essai. Seuls les administrateurs peuvent ouvrir cette page de consultation.",
+  "tasks": [
+    {
+      "title": "Vérifier que le planificateur fonctionne",
+      "steps": [
+        "Repérez l’avertissement [[Inactif]] en haut de la page. En son absence, une tâche a démarré au cours des 30 dernières minutes.",
+        "Dans le panneau [[Tâches]], consultez [[Dernière exécution]] et [[Résultat]] pour chaque tâche."
+      ]
+    },
+    {
+      "title": "Retrouver un avis qui n’a pas été envoyé",
+      "steps": [
+        "Dans le panneau [[Avis par e-mail]], consultez les compteurs puis le tableau qui se trouve en dessous.",
+        "Vérifiez le [[Statut]], la [[Dernière erreur]] et le [[Prochain essai]] de l’avis."
+      ]
+    },
+    {
+      "title": "Consulter l’activité de la dernière exécution",
+      "steps": [
+        "Consultez [[Activité de la dernière exécution]] dans le panneau [[Tâches]] pour voir, par exemple, combien d’avis ont été envoyés."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seuls les administrateurs peuvent ouvrir cette page en lecture seule. Le planificateur de l’installation démarre les tâches.",
+    "Un avertissement s’affiche si aucune tâche n’a jamais été exécutée ou si aucune n’a démarré au cours des 30 dernières minutes.",
+    "Le tableau affiche jusqu’à 25 avis en échec ou en attente d’un nouvel essai, les plus récents en premier.",
+    "Le dossier et le destinataire s’affichent si vous pouvez ouvrir le dossier. Un avis sur les facteurs de connexion porte la mention « Avis relatif au compte » sans indiquer le titulaire."
+  ],
+  "sections": [
+    {
+      "title": "Avertissement du planificateur",
+      "items": [
+        {
+          "label": "Inactif",
+          "description": "L’avertissement s’affiche si aucune tâche n’a été exécutée sur cette installation ou au cours des 30 dernières minutes. Dans le second cas, la date du dernier démarrage s’affiche. Les avis par e-mail sont toujours envoyés juste après chaque modification. Pour réessayer les envois et effacer les saisies conservées, le planificateur doit exécuter la commande run_scheduled_jobs toutes les quelques minutes."
+        }
+      ]
+    },
+    {
+      "title": "Tâches",
+      "paragraphs": [
+        "Les tâches enregistrées dans l’application s’affichent dans leur ordre d’exécution. Celles qui enregistrent des avis précèdent la tâche d’envoi. Les nouvelles tâches s’affichent dès leur ajout à l’application."
+      ],
+      "items": [
+        {
+          "label": "Tâche, Description",
+          "description": "« Envoyer les avis par e-mail » envoie les avis en attente et réessaie les envois qui ont échoué. « Effacer les saisies conservées » efface, 24 heures après la déconnexion, les saisies en cours à l’expiration de la session."
+        },
+        {
+          "label": "Dernière exécution",
+          "description": "Date et heure du dernier démarrage de la tâche. Si elle n’a jamais démarré, la mention « Jamais » s’affiche."
+        },
+        {
+          "label": "Résultat",
+          "description": "La tâche peut être « Terminée », « En échec » ou « En cours ». En cas d’échec, l’erreur s’affiche et, si plusieurs exécutions consécutives ont échoué, leur nombre apparaît aussi. Un tiret indique que la tâche n’a jamais été exécutée."
+        },
+        {
+          "label": "Activité de la dernière exécution",
+          "description": "Si l’exécution a réussi, les compteurs indiquent par exemple « 3 avis envoyés », ainsi que les avis à réessayer, en échec ou non envoyés, les saisies conservées effacées et les éléments à traiter à la prochaine exécution. Lorsque tous les compteurs sont à zéro, la mention « Aucune action » s’affiche. Pour les autres résultats, un tiret s’affiche."
+        }
+      ]
+    },
+    {
+      "title": "Avis par e-mail",
+      "items": [
+        {
+          "label": "Envoi d’e-mails désactivé",
+          "description": "S’affiche lorsque l’envoi d’e-mails est désactivé sur l’installation. Les avis sont enregistrés sans être envoyés."
+        },
+        {
+          "label": "En attente d’envoi",
+          "description": "Avis qui n’ont pas encore été envoyés, avec le nombre d’avis à renvoyer après un essai précédent."
+        },
+        {
+          "label": "En échec",
+          "description": "Avis dont l’envoi a échoué."
+        },
+        {
+          "label": "Envoyés au cours des 7 derniers jours / Non envoyés au cours des 7 derniers jours",
+          "description": "Nombre d’avis envoyés et non envoyés au cours des sept derniers jours."
+        },
+        {
+          "label": "Avis à examiner",
+          "description": "Le tableau affiche jusqu’à 25 avis en échec ou en attente d’un nouvel essai, les plus récents en premier. « Date d’enregistrement » indique quand l’avis a été enregistré. « Dossier » contient un lien si vous pouvez ouvrir le dossier, ou la mention « Avis relatif au compte » pour les avis liés aux facteurs de connexion et « Accès indisponible » dans les autres cas. « Destinataire » affiche un nom, un nom d’utilisateur ou un tiret, sans adresse e-mail. « Avis » précise le motif, par exemple « Mot de passe signalé comme compromis », « Authentificateur ajouté », « Authentificateur supprimé » ou « Nouveaux codes de récupération ». Le « Statut » indique « En échec » ou « En attente d’un nouvel essai ». Le tableau indique aussi les « Tentatives », la « Dernière erreur » et le « Prochain essai » pour les avis à réessayer. S’il est vide, la mention « Aucun avis à examiner » s’affiche."
+        }
+      ]
+    }
+  ]
+}

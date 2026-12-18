@@ -1,0 +1,72 @@
+{
+  "title": "Enregistrer l’expédition",
+  "purpose": "Consignez la déclaration d’origine pour une visite planifiée.",
+  "summary": "Saisissez le manifeste du centre une seule fois. Pour chaque contenant attendu, indiquez son code-barres ou confirmez que le centre n’a rien expédié pour cette ligne.",
+  "tasks": [
+    {
+      "title": "Enregistrer une expédition complète",
+      "steps": [
+        "Vérifiez la visite et saisissez la [[Référence du manifeste]].",
+        "Saisissez l’[[Heure de prélèvement]] si vous la connaissez, puis vérifiez l’[[Heure d’expédition]].",
+        "Saisissez un code-barres par contenant physique. Le champ affiche tous ses codes d’analyse prévus.",
+        "Vérifiez toutes les lignes, puis sélectionnez [[Enregistrer l’expédition]]."
+      ]
+    },
+    {
+      "title": "Consigner une omission",
+      "steps": [
+        "Laissez vide la ligne du contenant omis.",
+        "Confirmez que chaque code-barres laissé vide correspond à un contenant que le centre n’a pas expédié.",
+        "Enregistrez l’expédition, puis examinez la ligne créée sur la page de rapprochement de la visite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Saisissez toutes les heures en heure locale du laboratoire. Si l’heure du prélèvement est inconnue, laissez le champ vide.",
+    "Chaque visite peut faire l’objet d’une seule déclaration. Une fois enregistrée, elle ne peut être ni remplacée ni modifiée.",
+    "Un contenant omis ouvre une seule question pour le centre et ne peut pas être reçu par la suite, même s’il sert à plusieurs analyses.",
+    "Un prélèvement hors de la période de visite ouvre une demande distincte pour chaque contenant expédié."
+  ],
+  "sections": [
+    {
+      "title": "Champs de l’expédition",
+      "items": [
+        {
+          "label": "Référence du manifeste",
+          "description": "Obligatoire. Saisissez la référence d’expédition du centre, jusqu’à 80 caractères. Une référence peut couvrir plusieurs visites, avec une déclaration distincte pour chacune."
+        },
+        {
+          "label": "Heure de prélèvement",
+          "description": "Facultative. Si vous la connaissez, saisissez l’heure réelle du prélèvement pour cette visite. Elle doit être égale ou antérieure à l’heure d’expédition et ne peut pas être dans le futur. La date locale du laboratoire est comparée aux bornes incluses de la période indiquée au-dessus du formulaire. Si l’heure est inconnue, la vérification de la période n’a pas lieu."
+        },
+        {
+          "label": "Heure d’expédition",
+          "description": "Obligatoire. L’heure locale actuelle du laboratoire est proposée par défaut. Saisissez l’heure réelle d’expédition, qui ne peut pas être dans le futur. Si rien n’a été expédié, saisissez l’heure à laquelle le centre a consigné l’omission."
+        },
+        {
+          "label": "Code-barres par contenant",
+          "description": "Le libellé du champ indique le type d’échantillon et toutes les analyses du contenant, en commençant par la première. Saisissez le code-barres tel qu’imprimé, avec au maximum 80 caractères et une lettre ou un chiffre au début. Utilisez uniquement A à Z, a à z, les chiffres, le point, le tiret bas, les deux-points, la barre oblique, le signe plus et le trait d’union. Les codes-barres doivent être uniques quelle que soit la casse."
+        },
+        {
+          "label": "Je confirme que chaque code-barres laissé vide correspond à un contenant que le centre n’a pas expédié.",
+          "description": "Si vous laissez un code-barres vide, confirmez l’omission avec la case sous les champs de code-barres. Chaque ligne vide confirmée ouvre un écart pour ce contenant, même si plusieurs analyses étaient demandées."
+        }
+      ]
+    },
+    {
+      "title": "Effets de l’enregistrement",
+      "paragraphs": [
+        "Pour une visite planifiée dont le calendrier est publié, le centre ou l’équipe de réception peut enregistrer un seul manifeste. Un code-barres déclaré ouvre un historique de garde avec le statut En cours d’acheminement. Les omissions figurent sur des lignes distinctes du protocole. Si le prélèvement a eu lieu hors de la période de visite, le laboratoire doit vérifier le moment du prélèvement pour chaque contenant expédié avant la saisie des résultats. Si l’expédition a déjà été enregistrée entre-temps, vérifiez à nouveau la visite.",
+        "Utilisez Tab pour passer au champ de code-barres suivant. Après une erreur de champ dans le dialogue, les saisies sont conservées et le focus revient au premier champ invalide. Si la liste des champs est obsolète, rechargez la visite et vérifiez les exigences avant de réessayer."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "L’étude doit être ouverte au moment d’enregistrer une expédition.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

@@ -54,6 +54,8 @@ from django.contrib.auth.password_validation import (
 )
 from django.core.exceptions import ValidationError
 from django.utils.html import format_html, format_html_join
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
 SINGLE_FACTOR_MINIMUM = 15
 WITH_SECOND_FACTOR_MINIMUM = 8
@@ -73,7 +75,7 @@ SEPARATORS = ("-", "_", ".", ",", "/", "|", ":", ";", "+", "*", "#", "!")
 RUNS = ("abcdefghijklmnopqrstuvwxyz", "qwertyuiopasdfghjklzxcvbnm", "1234567890" * 8)
 # Django's list of common passwords, which CommonPasswordValidator reads too.
 COMMON_LIST = Path(password_validation.__file__).resolve().parent / "common-passwords.txt.gz"
-GUIDANCE = (
+GUIDANCE = gettext_noop(
     "A few unrelated words, with spaces if you like, make a long password that is easy to "
     "remember. Letters of any language, digits, symbols and spaces can be used, and a password "
     "manager can fill it in."
@@ -139,12 +141,22 @@ def minimum_length(user):
 
 
 def length_text(minimum, *, own):
-    whose = "Your" if own else "The"
-    text = f"{whose} password must contain at least {minimum} characters"
-    if minimum == WITH_SECOND_FACTOR_MINIMUM:
-        account = "your account" if own else "this account"
-        return f"{text}, because the laboratory requires a second sign-in factor of {account}."
-    return f"{text}."
+    if own:
+        if minimum == WITH_SECOND_FACTOR_MINIMUM:
+            text = _(
+                "Your password must contain at least %(min_length)s characters, because "
+                "the laboratory requires a second sign-in factor of your account."
+            )
+        else:
+            text = _("Your password must contain at least %(min_length)s characters.")
+    elif minimum == WITH_SECOND_FACTOR_MINIMUM:
+        text = _(
+            "The password must contain at least %(min_length)s characters, because "
+            "the laboratory requires a second sign-in factor of this account."
+        )
+    else:
+        text = _("The password must contain at least %(min_length)s characters.")
+    return text % {"min_length": minimum}
 
 
 class LengthByFactorValidator:
@@ -157,17 +169,19 @@ class LengthByFactorValidator:
             setattr(user, CHECKED_MINIMUM, minimum)
         if len(password) < minimum:
             raise ValidationError(
-                f"This password is too short. It must contain at least {minimum} characters.",
+                _(
+                    "This password is too short. It must contain at least "
+                    "%(min_length)s characters."
+                ),
                 code="password_too_short",
                 params={"min_length": minimum},
             )
 
     def get_help_text(self):
-        return (
-            f"Your password must contain at least {SINGLE_FACTOR_MINIMUM} characters, or "
-            f"{WITH_SECOND_FACTOR_MINIMUM} where the laboratory requires a second sign-in factor "
-            "of the account."
-        )
+        return _(
+            "Your password must contain at least %(single)s characters, or %(with_factor)s "
+            "where the laboratory requires a second sign-in factor of the account."
+        ) % {"single": SINGLE_FACTOR_MINIMUM, "with_factor": WITH_SECOND_FACTOR_MINIMUM}
 
     def help_text_for(self, user, *, own, minimum=None):
         return length_text(minimum_length(user) if minimum is None else minimum, own=own)
@@ -288,32 +302,36 @@ class ExpectedPasswordValidator:
             common = _common_letters()
             if found in common or unit in common:
                 raise ValidationError(
-                    "This password is a common password with only digits, symbols, spaces or "
-                    "letter case changed.",
+                    _(
+                        "This password is a common password with only digits, symbols, spaces or "
+                        "letter case changed."
+                    ),
                     code="password_too_common",
                 )
             for name in context_names(user):
                 name_letters = letters(name)
                 if name_letters and name_letters in (found, unit):
                     raise ValidationError(
-                        "This password is a name of this laboratory, this application or the "
-                        "account with only digits, symbols, spaces or letter case changed.",
+                        _(
+                            "This password is a name of this laboratory, this application or the "
+                            "account with only digits, symbols, spaces or letter case changed."
+                        ),
                         code="password_context_name",
                     )
         joined = "".join(folded.split())
         if _short_repeat([character.casefold() for character in password]):
             raise ValidationError(
-                "This password repeats one character or a short text.",
+                _("This password repeats one character or a short text."),
                 code="password_repeated",
             )
         if len(joined) > 1 and any(joined in run or joined in run[::-1] for run in RUNS):
             raise ValidationError(
-                "This password is a run of letters, digits or keyboard keys.",
+                _("This password is a run of letters, digits or keyboard keys."),
                 code="password_run",
             )
 
     def get_help_text(self):
-        return (
+        return _(
             "Your password can’t be a common password, or a name of this laboratory, this "
             "application or your account, with only digits, symbols, spaces or letter case "
             "changed, nor one character or a short text repeated, nor a run such as 123456789 "
@@ -337,13 +355,15 @@ class MarkedPasswordValidator:
         for encoded in marked.values_list("password", flat=True):
             if check_password(password, encoded):
                 raise ValidationError(
-                    "This password was marked as compromised for this account. Choose a "
-                    "different one.",
+                    _(
+                        "This password was marked as compromised for this account. Choose a "
+                        "different one."
+                    ),
                     code="password_marked_compromised",
                 )
 
     def get_help_text(self):
-        return "Your password can’t be one that was marked as compromised for your account."
+        return _("Your password can’t be one that was marked as compromised for your account.")
 
     def help_text_for(self, user, *, own):
         """Stated only for an account with a marked password: for others it says nothing."""
@@ -441,7 +461,7 @@ def guidance(user, *, own, minimum=None):
             for mine, theirs in OTHER_ACCOUNT:
                 text = text.replace(mine, theirs)
         lines.append(text)
-    return [*lines, GUIDANCE]
+    return [*lines, _(GUIDANCE)]
 
 
 def guidance_html(user, *, own, minimum=None):

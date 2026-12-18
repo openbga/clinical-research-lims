@@ -3,6 +3,7 @@
 import unicodedata
 
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 
 
 def validate_export_text(value):
@@ -12,6 +13,6 @@ def validate_export_text(value):
         unicodedata.category(char) in ("Cc", "Cf", "Zl", "Zp") for char in value
     ):
         raise ValidationError(
-            "Use one line of text without control characters or a leading =, +, - or @ sign.",
+            _("Use one line of text without control characters or a leading =, +, - or @ sign."),
             code="invalid_export_text",
         )

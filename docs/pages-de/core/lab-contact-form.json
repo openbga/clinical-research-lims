@@ -1,0 +1,77 @@
+{
+  "title": "Laborkontakt bearbeiten",
+  "purpose": "Hinterlegen, ändern oder entfernen Sie den Sicherheitskontakt, den Datenschutzkontakt oder die Laborleitung. Geben Sie einen Grund an.",
+  "summary": "Benennen Sie die Person oder Stelle für Sicherheit, Datenschutz oder Laborleitung, oder leeren Sie den Eintrag. Geben Sie einen Grund an. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen.",
+  "tasks": [
+    {
+      "title": "Kontakt erfassen oder ändern",
+      "steps": [
+        "Geben Sie [[Name oder Stelle]] an und ergänzen Sie bei Bedarf Titel oder Funktion, E-Mail und Telefon.",
+        "Geben Sie den [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Kontakt leeren",
+      "steps": [
+        "Leeren Sie alle Kontaktfelder, geben Sie den [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Mitarbeitende sehen den Kontakt im Laborprofil. Im Kundenportal erscheint er nicht.",
+    "Die Anwendung nutzt die Angaben zu Kontakten und Laborleitung weder für Prüfungen noch für Berechtigungen.",
+    "Sobald Sie eine andere Kontaktangabe machen, ist „Name oder Stelle“ erforderlich.",
+    "Wurde der Kontakt zwischenzeitlich geändert, bleiben Ihre Eingaben erhalten und das Speichern wird abgelehnt. Laden Sie die Seite neu und vergleichen Sie die Angaben."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Im Seitentitel steht, ob Sie den Sicherheitskontakt, den Datenschutzkontakt oder die Laborleitung bearbeiten. Mehrere aufeinanderfolgende Leerzeichen in einer Angabe werden beim Speichern zu einem Leerzeichen zusammengefasst. Wenn Sie das Formular aus den Sicherheitseinstellungen öffnen, kehren Sie nach dem Speichern oder Abbrechen dorthin zurück. Andernfalls kehren Sie zum Laborprofil zurück."
+      ],
+      "items": [
+        {
+          "label": "Name oder Stelle",
+          "description": "Höchstens 160 Zeichen. Die Person oder Stelle, etwa „Stelle für Informationssicherheit“. Sobald eine andere Kontaktangabe vorliegt, wird das Speichern ohne diesen Eintrag abgelehnt. Es erscheint „Geben Sie den Namen der Person oder Stelle an.“"
+        },
+        {
+          "label": "Titel oder Funktion",
+          "description": "Optional, höchstens 160 Zeichen. Geben Sie die im Labor verwendete Funktionsbezeichnung an."
+        },
+        {
+          "label": "E-Mail",
+          "description": "Optional. Geben Sie eine gültige E-Mail-Adresse mit höchstens 254 Zeichen ein."
+        },
+        {
+          "label": "Telefon",
+          "description": "Optional, höchstens 40 Zeichen, zum Beispiel 555-0100."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit höchstens 2000 Zeichen. Der Grund bleibt mit der Änderung im Verlauf des Laborprofils erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Speichern",
+      "items": [
+        {
+          "label": "Änderungen speichern",
+          "description": "Speichert und kehrt mit einer Meldung wie „Sicherheitskontakt wurde gespeichert.“ zurück. Bei unveränderten Angaben erscheint „Keine Änderungen zum Speichern.“ Der Hinweis auf der Seite erklärt, dass die Werte vor und nach der Änderung zusammen mit dem Grund protokolliert werden."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zurück."
+        },
+        {
+          "label": "Zwischenzeitlich geändert",
+          "description": "Wenn der Kontakt seit dem Öffnen des Formulars geändert wurde, lehnt die Anwendung das Speichern mit einer Meldung ab. Ihre Eingaben bleiben erhalten."
+        },
+        {
+          "label": "Kein Labor eingerichtet",
+          "description": "Wenn noch kein Labor eingerichtet wurde, erscheint dieser Hinweis anstelle der Eingabefelder."
+        }
+      ]
+    }
+  ]
+}

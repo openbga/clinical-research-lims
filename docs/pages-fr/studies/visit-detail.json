@@ -1,0 +1,76 @@
+{
+  "title": "Visite",
+  "purpose": "Vérifiez la planification d’une visite, la version du protocole utilisée et les contenants attendus avant le rapprochement.",
+  "summary": "La période prévue provient du calendrier publié. Vous pouvez signaler une visite comme manquée ou annulée tant qu’aucune activité liée aux échantillons n’a été enregistrée.",
+  "tasks": [
+    {
+      "title": "Vérifier le calendrier",
+      "steps": [
+        "Vérifiez l’étude, le code du participant et le centre investigateur dans [[Calendrier de la visite]].",
+        "Vérifiez la [[Période prévue]] et comparez les [[Contenants attendus]] aux dossiers du centre."
+      ]
+    },
+    {
+      "title": "Consulter l’avancement de la réception",
+      "steps": [
+        "Pour une visite planifiée, sélectionnez [[Rapprocher les échantillons]].",
+        "Vérifiez les expéditions ou les réceptions enregistrées."
+      ]
+    },
+    {
+      "title": "Corriger le statut d’une visite",
+      "steps": [
+        "Avant toute activité liée aux échantillons, utilisez [[Modifier le statut de la visite]] pour signaler une visite manquée ou annulée.",
+        "Pour corriger une saisie erronée, sélectionnez [[Rétablir la visite]] si l’action est disponible."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La période prévue inclut les deux dates affichées. Une date unique indique que la visite est prévue ce jour-là sans marge avant ni après.",
+    "Une visite manquée ou annulée conserve ses contenants attendus d’origine et son historique. L’expédition est fermée.",
+    "Dès qu’un manifeste ou une autre activité liée aux échantillons est enregistré, le statut de la visite ne peut plus être modifié.",
+    "Chaque contenant compte une fois, même s’il correspond à plusieurs analyses demandées."
+  ],
+  "sections": [
+    {
+      "title": "Calendrier et contenants",
+      "items": [
+        {
+          "label": "Calendrier de la visite",
+          "description": "Les liens Étude, Version du protocole et Participant ouvrent les dossiers correspondants. Le centre investigateur est indiqué avec le code du promoteur et les informations de l’annuaire."
+        },
+        {
+          "label": "Période prévue",
+          "description": "Elle commence à la date prévue moins le nombre de jours d’avance et se termine à la date prévue plus le nombre de jours de retard. Le protocole fixe ces deux écarts en jours calendaires."
+        },
+        {
+          "label": "Contenants attendus",
+          "description": "Une ligne par contenant prévu. Contenant affiche le code de sa première analyse. Le type d’échantillon vaut pour chaque analyse de la ligne. Analyses demandées et formats de résultat affiche les codes, les formats et les unités des résultats numériques. Ouvrez la version liée du protocole pour lire les codes autorisés. La répartition d’origine des analyses reste valable pour cette visite après un amendement."
+        },
+        {
+          "label": "Rapprocher les échantillons",
+          "description": "Ouvre l’espace de suivi des expéditions et des réceptions de la visite planifiée. Les actions disponibles dépendent du rôle du membre du personnel."
+        },
+        {
+          "label": "Modifier le statut de la visite et Rétablir la visite",
+          "description": "Les responsables de l’étude, les responsables de la supervision et les membres du personnel ayant le rôle Réception des échantillons et service aux clients peuvent effectuer ces actions s’ils sont affectés à l’étude. Les administrateurs le peuvent aussi. Ces actions sont possibles avant toute activité liée aux échantillons. Le rétablissement exige également que le centre et son organisme soient actifs."
+        },
+        {
+          "label": "Historique",
+          "description": "L’historique présente jusqu’à 20 événements récents dans l’ordre chronologique. Chaque entrée indique l’action, la personne qui l’a effectuée, la date et l’heure ainsi que le motif, le cas échéant."
+        },
+        {
+          "label": "Avancement de la réception",
+          "description": "L’en-tête indique combien de contenants prévus ont été reçus physiquement et combien ont été acceptés. Les arrivées imprévues et les aliquotes sont exclues de ces totaux. Le nombre d’écarts ouverts inclut toutes les questions non résolues pour cette visite."
+        }
+      ]
+    },
+    {
+      "title": "Qui peut ouvrir cette page",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire, le personnel chargé de la réception des échantillons et du service aux clients, les analystes, les responsables de la vérification et les responsables des données voient les études auxquelles ils sont affectés. Les administrateurs voient toutes les études. Les comptes de facturation et du portail n’ont pas accès à cette page.",
+        "Lorsque la mention Étude verrouillée s’affiche, la modification du statut est désactivée. Pour une visite planifiée, sélectionnez Dossiers des échantillons afin de consulter le manifeste et les contenants."
+      ]
+    }
+  ]
+}

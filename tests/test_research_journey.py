@@ -9,7 +9,8 @@ from results.models import Result
 from specimens.models import Specimen
 from studies.models import Study, Visit
 from studies.services import change_member
-from transfers.models import Transfer
+from transfers.models import State, Transfer
+from transfers.services import compare_acknowledgement, record_step, review_acknowledgement
 
 pytestmark = pytest.mark.django_db
 
@@ -27,20 +28,23 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
     client.force_login(team["supervisor"])
     response = client.get(reverse("dashboard"))
     queues = response.context["queues"]
-    assert {q["label"]: q["count"] for q in queues if q["area"] == "records"} == {
-        "Protocol drafts": 1,
-        "Awaiting receipt": 3,
-        "Open discrepancies": 3,
-        "Awaiting result entry": 2,
-        "Returned for correction": 1,
-        "Quality holds": 1,
-        "Awaiting independent review": 2,
-        "Transfer setup": 0,
-        "Affected deliveries": 0,
-        "Results to prepare": 1,
-        "Prepared files to review": 0,
-        "Awaiting sponsor response": 1,
+    assert {q["label"]: (q["count"], q["unit"]) for q in queues if q["area"] == "records"} == {
+        "Protocol drafts": (1, "study"),
+        "Awaiting receipt": (3, "specimen"),
+        "Open discrepancies": (3, "discrepancy"),
+        "Awaiting result entry": (2, "test_request"),
+        "Returned for correction": (1, "test_request"),
+        "Quality holds": (1, "test_request"),
+        "Awaiting independent review": (2, "test_request"),
+        "Transfer setup": (0, "study"),
+        "Affected deliveries": (0, "study"),
+        "Results to prepare": (1, "study"),
+        "Prepared files to review": (0, "study"),
+        "Awaiting sponsor response": (1, "study"),
+        "Acknowledgements to review": (0, "study"),
     }
+    for label in ("1 test request", "2 test requests", "3 specimens", "3 discrepancies"):
+        assert f'<span class="visually-hidden">{label}</span>' in response.content.decode()
     for queue in queues:
         page = client.get(queue["url"])
         assert page.status_code == 200, queue["url"]
@@ -68,6 +72,7 @@ def test_each_staff_role_gets_its_own_actions_and_worklist(client, team):
             "Results to prepare",
             "Prepared files to review",
             "Awaiting sponsor response",
+            "Acknowledgements to review",
         },
         "billing": set(),
     }
@@ -128,6 +133,56 @@ def test_assignment_change_affects_counts_detail_and_frozen_download_in_one_sess
         assert client.get(url).status_code in (403, 404), url
 
 
+def test_masking_keeps_result_counts_and_limits_transfer_queues_to_readers(client, team):
+    from django.contrib.auth.models import Permission
+
+    from accounts.roles import MASKING_CAPABILITY
+    from studies import masking
+
+    supervisor = team["supervisor"]
+    manager = team["study_manager"]
+    manager.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
+    first = Study.objects.get(code="AURORA-01")
+    second = Study.objects.get(code="ORBIT-02")
+    client.force_login(supervisor)
+
+    def change(study, intent):
+        target = {"test_code": "MX1"} if intent == "protect" else {"user_id": supervisor.pk}
+        request = dict(actor=manager, study_id=study.pk, intent=intent, **target)
+        masking.decide(
+            **request, token=masking.confirmation_token(**request), reason="Access review"
+        )
+
+    def check(ready, sent):
+        dashboard = client.get(reverse("dashboard"))
+        queues = {item["label"]: item for item in dashboard.context["queues"]}
+        for name, expected in (
+            ("Awaiting result entry", 2),
+            ("Returned for correction", 1),
+            ("Quality holds", 1),
+            ("Awaiting independent review", 2),
+            ("Results to prepare", ready),
+            ("Awaiting sponsor response", sent),
+        ):
+            assert queues[name]["count"] == expected
+            assert client.get(queues[name]["url"]).context["page_obj"].paginator.count == expected
+        # The checklist still blocks closeout on the hidden file, without offering its link.
+        response = client.get(reverse("study-closeout", args=[second.pk]))
+        sheet = response.context["sheet"]
+        assert sheet.counts["sent"] == 1 and not sheet.ready
+        link = reverse("transfer-study", args=[second.pk])
+        assert (link in response.content.decode()) is bool(sent)
+
+    change(first, "protect")
+    change(second, "protect")
+    check(0, 0)
+    change(second, "grant")
+    check(0, 1)
+    change(first, "grant")
+    change(second, "revoke")
+    check(1, 0)
+
+
 def test_new_layout_and_changed_delivery_cannot_look_clear_to_the_data_manager(client, team):
     from results.models import Quality
     from results.services import submit_result
@@ -159,6 +214,59 @@ def test_new_layout_and_changed_delivery_cannot_look_clear_to_the_data_manager(c
         assert [row.code for row in page.context["page_obj"]] == [code]
         assert b"6.240" not in page.content
     assert b"6.240" not in dashboard.content
+
+
+def test_final_response_does_not_clear_the_last_acknowledgement_queue(client, team):
+    manager = team["data_manager"]
+    aurora = Study.objects.get(code="AURORA-01")
+    orbit = Study.objects.get(code="ORBIT-02")
+    # Limit the manager to ORBIT, leaving an outstanding comparison on both studies.
+    change_member(
+        actor=team["study_manager"],
+        study_id=aurora.pk,
+        user_id=manager.pk,
+        expected_revision=aurora.members.get(user=manager).revision,
+        reason="Transfer responsibility reassigned",
+    )
+
+    def compare(study, decision):
+        batch = Transfer.objects.get(specification__study=study)
+        release = batch.rows.first().cells["release"]
+        comparison, _ = compare_acknowledgement(
+            actor=team["supervisor"],
+            study_id=study.pk,
+            transfer_id=batch.pk,
+            content=f"transfer,release,status\n{batch},{release},{decision}\n".encode(),
+        )
+        return comparison
+
+    compare(aurora, "rejected")
+    first = compare(orbit, "rejected")
+    second = compare(orbit, "accepted")  # ORBIT has a second release missing from this file.
+    target = dict(actor=manager, study_id=orbit.pk, transfer_id=first.transfer_id)
+    record_step(**target, action=State.ACCEPTED, reference="EX-FINAL")
+    label = "Acknowledgements to review"
+    clear = b'role="status">Nothing is waiting for you right now.'
+
+    def queue(response):
+        return next(q for q in response.context["queues"] if q["label"] == label)
+
+    client.force_login(team["supervisor"])
+    assert queue(client.get("/"))["count"] == 2
+    client.force_login(manager)
+    for comparison in (first, second):
+        dashboard = client.get("/")
+        assert not dashboard.context["queues_clear"]
+        assert clear not in dashboard.content
+        pending = queue(dashboard)
+        assert pending["count"] == 1 and pending["unit"] == "study"
+        assert list(client.get(pending["url"]).context["page_obj"]) == [orbit]
+        review_acknowledgement(
+            **target, acknowledgement_id=comparison.pk, reason="Sponsor clarified the reply"
+        )
+    dashboard = client.get("/")
+    assert queue(dashboard)["count"] == 0 and dashboard.context["queues_clear"]
+    assert clear in dashboard.content
 
 
 @pytest.mark.django_db(transaction=True)
@@ -194,4 +302,4 @@ def test_supervisor_dashboard_bounded_in_a_real_page_read(
     client.get("/")
     with django_assert_max_num_queries(25):
         response = client.get("/")
-    assert response.status_code == 200 and len(response.context["queues"]) == 13
+    assert response.status_code == 200 and len(response.context["queues"]) == 14

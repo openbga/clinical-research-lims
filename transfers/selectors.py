@@ -4,13 +4,20 @@ from dataclasses import dataclass
 from datetime import UTC
 
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Exists, OuterRef, Subquery
+from django.db.models import Exists, OuterRef, Q, Subquery
+from django.utils.crypto import salted_hmac
+from django.utils.translation import gettext as _
+from django.views.decorators.debug import sensitive_variables
 
+from core.concurrency import one_reading
+from results.models import Result
 from results.selectors import released_results
+from studies.locking import with_lock_state
+from studies.masking import masking_state
 from studies.models import Requirement
 
 from .layout import FIELDS, checksum, csv_bytes
-from .models import Specification, State, Transfer, TransferRow
+from .models import Acknowledgement, Specification, State, Transfer, TransferRow
 from .permissions import transfer_studies
 
 BATCH_SIZE = 100
@@ -18,40 +25,70 @@ QUEUES = {
     "ready": {"has_results": True, "awaiting_handoff": False, "mapping_version__isnull": False},
     "prepared": {"awaiting_handoff": True},
     "sent": {"awaiting_response": True},
-    "setup": {"mapping_version__isnull": True},
+    "setup": {"mapping_version__isnull": True, "locked": False},
     "changed": {"changed_since_delivery": True},
+    "acknowledgements": {"acknowledgements_to_review": True},
 }
 
 
+def open_acknowledgements():
+    """For composition within a study scope already authorized by the caller."""
+    return Acknowledgement.objects.filter(review__isnull=True).exclude(
+        missing=0, unknown=0, duplicates=0, rejected=0
+    )
+
+
+def transfer_files(user):
+    """Whole-file scope, shared by detail, history, downloads and locked comparisons."""
+    return Transfer.objects.with_state().filter(specification__study__in=transfer_studies(user))
+
+
+def unresolved_acknowledgements(user, study):
+    return open_acknowledgements().filter(
+        transfer__in=transfer_files(user).filter(specification__study=study)
+    )
+
+
 def study_queue(user):
+    scoped = transfer_studies(user)
     specs = Specification.objects.filter(study_id=OuterRef("pk")).order_by("-version")
     batches = Transfer.objects.with_state().filter(specification__study_id=OuterRef("pk"))
-    pending = _next_results(user, None).filter(
-        specimen__visit__participant__study_id=OuterRef("pk")
+    # Let PostgreSQL compute each set of study IDs once for the dashboard counts.
+    # Scope the transfer independently of the release referenced by its frozen row.
+    pending = _next_results(user, None).order_by().values("specimen__visit__participant__study_id")
+    changed = (
+        _changed_rows(user)
+        .filter(transfer__specification__study__in=scoped)
+        .order_by()
+        .values("transfer__specification__study_id")
     )
-    changed = _changed_rows(user).filter(transfer__specification__study_id=OuterRef("pk"))
-    return transfer_studies(user).annotate(
-        has_results=Exists(pending),
-        changed_since_delivery=Exists(changed),
+    return with_lock_state(scoped).annotate(
+        has_results=Q(pk__in=pending),
+        changed_since_delivery=Q(pk__in=changed),
         mapping_version=Subquery(specs.values("version")[:1]),
         awaiting_handoff=Exists(batches.filter(state=State.PREPARED)),
         awaiting_response=Exists(batches.filter(state=State.SENT)),
+        acknowledgements_to_review=Exists(
+            open_acknowledgements().filter(transfer__specification__study_id=OuterRef("pk"))
+        ),
     )
 
 
-def current_spec(study):
+def current_spec(user, study):
     return (
         Specification.objects.select_related("created_by")
-        .filter(study=study)
+        .filter(study=study, study__in=transfer_studies(user))
         .order_by("-version")
         .first()
     )
 
 
-def published_codes(study):
+def published_codes(user, study):
     return list(
         Requirement.objects.filter(
-            plan__protocol__study=study, plan__protocol__published_at__isnull=False
+            plan__protocol__study=study,
+            plan__protocol__study__in=transfer_studies(user),
+            plan__protocol__published_at__isnull=False,
         )
         .order_by("test_code")
         .values_list("test_code", flat=True)
@@ -60,6 +97,7 @@ def published_codes(study):
 
 
 def batches_for(study):
+    """For an already authorized study, including the value-free closeout counts."""
     return Transfer.objects.with_state().filter(specification__study=study)
 
 
@@ -67,12 +105,13 @@ def _changed_rows(user):
     """A pending amendment suspends a release. Only a later handoff clears its flag.
 
     There can be one outstanding preparation per study, so the latest delivered
-    row for a specimen has the greatest transfer ID among rows with a handoff.
+    row for a requested test has the greatest transfer ID among its handoffs.
     Compare IDs, never exposing an unreviewed amendment or its value.
     """
     sent = TransferRow.objects.filter(transfer__events__action=State.SENT)
     later = sent.filter(
         result__specimen_id=OuterRef("result__specimen_id"),
+        result__test_code=OuterRef("result__test_code"),
         transfer_id__gt=OuterRef("transfer_id"),
     )
     return sent.exclude(Exists(later)).exclude(result__in=released_results(user))
@@ -81,24 +120,35 @@ def _changed_rows(user):
 def delivery_history(user, study):
     changes = _changed_rows(user).filter(transfer_id=OuterRef("pk"))
     return (
-        batches_for(study)
-        .filter(specification__study__in=transfer_studies(user))
-        .annotate(changed_since_delivery=Exists(changes))
+        transfer_files(user)
+        .filter(specification__study=study)
+        .annotate(
+            changed_since_delivery=Exists(changes),
+            acknowledgements_to_review=Exists(
+                open_acknowledgements().filter(transfer_id=OuterRef("pk"))
+            ),
+        )
     )
 
 
-def _prior_rows(results):
-    """At most one row per specimen, across the batches the laboratory actually sent."""
+def _prior_rows(study, results):
+    """Last handoff for each requested test, even if the sponsor mapping changed."""
+    selected = Result.objects.filter(
+        pk__in=[result.pk for result in results],
+        specimen_id=OuterRef("result__specimen_id"),
+        test_code=OuterRef("result__test_code"),
+    )
     previous = (
         TransferRow.objects.filter(
-            result__specimen_id__in=[result.specimen_id for result in results],
+            Exists(selected),
+            transfer__specification__study=study,
             transfer__events__action=State.SENT,
         )
         .select_related("result", "transfer")
-        .order_by("result__specimen_id", "-transfer_id")
-        .distinct("result__specimen_id")
+        .order_by("result__specimen_id", "result__test_code", "-transfer_id")
+        .distinct("result__specimen_id", "result__test_code")
     )
-    return {row.result.specimen_id: row for row in previous}
+    return {(row.result.specimen_id, row.result.test_code): row for row in previous}
 
 
 def _next_results(user, study):
@@ -128,9 +178,11 @@ def _row(spec, sites, result, previous, ordinal):
     plan = specimen.visit.plan
     shipment = getattr(specimen.visit, "shipment", None)
     if participant.site_id not in sites or plan.protocol.study_id != spec.study_id:
-        raise ValidationError(f"Row {ordinal}: Check its study and site assignment.")
+        raise ValidationError(
+            _("Row %(ordinal)s: Check its study and site assignment.") % {"ordinal": ordinal}
+        )
     if result.test_code not in spec.test_codes:
-        raise ValidationError("A released test has no sponsor code. Revise the specification.")
+        raise ValidationError(_("A released test has no sponsor code. Revise the specification."))
     cells = {
         "study": spec.study.code,
         "protocol": plan.protocol.label,
@@ -169,42 +221,59 @@ class Preview:
     token: str
 
 
+@sensitive_variables()
+@one_reading()
 def preview(user, study):
     """Check the release set and produce the same files for preview and preparation.
 
     The preview runs inside the page's single reading. Preparation repeats it
-    after taking the study lock. Any change to the visible rows, mapping version
-    or latest batch invalidates a pending confirmation, even after a void.
+    after taking the study lock. Changes to the rows, mapping, latest batch,
+    protected tests or named grant invalidate a pending confirmation.
     """
-    if not transfer_studies(user).filter(pk=study.pk).exists():
+    locked = (
+        with_lock_state(transfer_studies(user))
+        .filter(pk=study.pk)
+        .values_list("locked", flat=True)
+        .first()
+    )
+    if locked is None:
         raise PermissionDenied
-    spec = current_spec(study)
+    if locked:
+        return None
+    spec = current_spec(user, study)
     batches = batches_for(study)
     if not spec or batches.filter(state=State.PREPARED).exists():
         return None
     # A new source field requires explicit sign-off. Frozen files always use
     # the exact column list saved with their original specification.
     if list(dict(spec.columns)) != list(FIELDS):
-        raise ValidationError("Revise the specification to confirm the updated file columns.")
+        raise ValidationError(_("Revise the specification to confirm the updated file columns."))
     results = list(_next_results(user, study)[: BATCH_SIZE + 1])
     if not results:
         return None
     sites = dict(study.study_sites.values_list("site_id", "code"))
-    prior = _prior_rows(results)
+    selected = results[:BATCH_SIZE]
+    prior = _prior_rows(study, selected)
     rows = [
-        _row(spec, sites, result, prior.get(result.specimen_id), i)
-        for i, result in enumerate(results[:BATCH_SIZE], 1)
+        _row(spec, sites, result, prior.get((result.specimen_id, result.test_code)), i)
+        for i, result in enumerate(selected, 1)
     ]
     digest = checksum(csv_bytes(spec, rows))
     latest = batches.values_list("pk", flat=True).first()
-    token = checksum(f"{spec.pk}:{latest}:{digest}".encode())
+    protection, grant = masking_state(user, study.pk)
+    token = salted_hmac(
+        "transfers.preview",
+        f"{spec.pk}:{latest}:{digest}:{protection}:{grant}",
+        algorithm="sha256",
+    ).hexdigest()
     return Preview(spec, rows, len(results) > BATCH_SIZE, digest, token)
 
 
 def frozen_rows(user, batch):
-    """Indicate which saved rows have changed without fetching any new result values."""
-    current = released_results(user, batch.specification.study).filter(pk=OuterRef("result_id"))
-    return batch.rows.annotate(release_changed=~Exists(current))
+    """A previously loaded batch cannot authorize its frozen values after revocation."""
+    current = released_results(user).filter(pk=OuterRef("result_id"))
+    rows = batch.rows.filter(transfer__in=transfer_files(user))
+    return rows.annotate(release_changed=~Exists(current))
 
 
 def stale(user, batch):

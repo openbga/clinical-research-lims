@@ -1,34 +1,34 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load i18n specimen_ui ui %}
 {% block breadcrumbs %}
   {% url 'specimen-list' as list_url %}
-  {% breadcrumbs section="Specimens" section_url=list_url record=record record_url=cancel_url current=page_title %}
+  {% breadcrumbs section=_("Specimens") section_url=list_url record=record record_url=cancel_url current=page_title %}
 {% endblock %}
 {% block content %}
-  <p class="vr-break-anywhere"><strong>{{ visit.participant.study.code }}</strong> · {{ visit.participant.site.name }} · {{ visit.participant.code }} · {{ visit.label }}{% if specimen %} · <strong>{{ specimen.identifier }}</strong> · {{ specimen.specimen_type }}{% endif %}</p>
+  <p class="vr-break-anywhere"><strong>{{ visit.participant.study.code }}</strong> · {{ visit.participant.site.name }} · {{ visit.participant.code }} · {{ visit.label }}{% if specimen %} · <strong>{{ specimen.display_identifier }}</strong> · {{ specimen.specimen_type }}{% if specimen.requirement_id %} · {{ specimen.requirement|container_codes }}{% endif %}{% endif %}</p>
   {% if request.resolver_match.url_name == "specimen-dispatch" %}
-    <p>Visit window in laboratory local time, {{ visit.window_from|date:"Y-m-d" }} through {{ visit.window_to|date:"Y-m-d" }}.</p>
+    <p>{% blocktranslate with start=visit.window_from|date:"Y-m-d" end=visit.window_to|date:"Y-m-d" %}Visit window in laboratory local time, {{ start }} through {{ end }}.{% endblocktranslate %}</p>
   {% endif %}
   {% if timing_hold %}
-    {% notice tone="warning" label="Timing hold" %}Choosing Accept records receipt and keeps this specimen on timing hold. Review the collection question to accept or reject the specimen.{% endnotice %}
+    {% notice tone="warning" label=_("Timing hold") %}{% translate "Choosing Accept records receipt and keeps this specimen on timing hold. Review the collection question to accept or reject the specimen." %}{% endnotice %}
   {% endif %}
   {% if issue %}
     {% notice tone=issue.tone label=issue.get_kind_display %}
-      <span class="vr-break-anywhere">{{ issue.finding }}</span>
-      {% if issue.answer %}<p class="vr-break-anywhere"><strong>Site reply</strong> {{ issue.answer }}</p>{% endif %}
+      <span class="vr-break-anywhere">{{ issue.display_finding }}</span>
+      {% if issue.answer %}<p class="vr-break-anywhere"><strong>{% translate "Site reply" %}</strong> {{ issue.answer }}</p>{% endif %}
     {% endnotice %}
   {% endif %}
   {% if request.resolver_match.url_name == "discrepancy-resolve" %}
     {% if issue.kind == "window" %}
       {% if form.decision %}
-        {% notice tone="warning" label="Decide the timing hold" %}Accepting allows result entry. Rejecting permanently excludes this specimen from testing. If the review is incomplete, cancel to keep the hold in place.{% endnotice %}
+        {% notice tone="warning" label=_("Decide the timing hold") %}{% translate "Accepting allows result entry. Rejecting permanently excludes this specimen from testing. If the review is incomplete, cancel to keep the hold in place." %}{% endnotice %}
       {% else %}
-        {% notice tone="warning" label="Collection timing" %}This action clears only the timing question. It does not record a receipt or release an unsuitable container.{% endnotice %}
+        {% notice tone="warning" label=_("Collection timing") %}{% translate "This action clears only the timing question. It does not record a receipt or release an unsuitable container." %}{% endnotice %}
       {% endif %}
     {% elif specimen.status == "held" %}
-      {% notice tone="warning" label="Reject container" %}Resolving the discrepancy rejects this container and keeps it out of testing.{% endnotice %}
+      {% notice tone="warning" label=_("Reject container") %}{% translate "Resolving the discrepancy rejects this container and keeps it out of testing." %}{% endnotice %}
     {% elif specimen.status == "missing" %}
-      {% notice tone="warning" label="No receipt" %}Closing this question ends the search. If the container has arrived, cancel and record its receipt instead.{% endnotice %}
+      {% notice tone="warning" label=_("No receipt") %}{% translate "Closing this question ends the search. If the container has arrived, cancel and record its receipt instead." %}{% endnotice %}
     {% endif %}
   {% endif %}
   {% form_page form=form cancel_url=cancel_url submit_label=page_title times=has_time %}{% endform_page %}

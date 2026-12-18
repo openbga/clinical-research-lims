@@ -18,14 +18,15 @@
       "title": "Prepare the revised schedule",
       "steps": [
         "Explain why this amendment is needed in [[Reason]] and select [[Start amendment]].",
-        "Check the copied visits and requirements, then edit the draft."
+        "Check the copied visits, the tests on each container and their formats, then edit the draft."
       ]
     }
   ],
   "good_to_know": [
     "Each study may have only one open draft.",
     "A version label cannot repeat an earlier label, even with different capitalization.",
-    "If the current version changed while the form was open, return to the study and review the new one."
+    "If the current version changed while the form was open, return to the study and review the new one.",
+    "Protection follows the local test code, even if capitalization changes. After publication, review genuinely new codes for separate protection."
   ],
   "sections": [
     {
@@ -45,7 +46,7 @@
         },
         {
           "label": "Start amendment",
-          "description": "Copies all visits and expected requirements from the current version into a draft. No participants or visits are moved. Publish the new version separately when ready."
+          "description": "Copies planned visits, with their tests grouped by container, and each test’s format, unit or ordered code list. Existing visits retain their original assignments. Publish the new version separately when ready."
         }
       ]
     },
@@ -53,7 +54,9 @@
       "title": "Access and saving",
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "A study lock prevents starting an amendment.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -66,6 +69,13 @@
     "studies/forms.py",
     "studies/protocols.py",
     "studies/validators.py",
-    "studies/tests/test_protocols.py"
+    "studies/tests/test_protocols.py",
+    "studies/tests/test_result_formats.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py",
+    "studies/templates/studies/protocol_detail.html",
+    "studies/tests/test_protocol_grouping.py"
   ]
 }

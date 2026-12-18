@@ -1,0 +1,104 @@
+{
+  "title": "Formulaire de contact",
+  "purpose": "Ajoutez un interlocuteur du laboratoire dans un organisme client ou modifiez ses coordonnées, ses responsabilités et les centres qu’il dessert.",
+  "summary": "Ajoutez ou modifiez un contact d’un organisme client. Indiquez comment le joindre, de quoi il s’occupe et quels centres il dessert. Les comptes de connexion se gèrent séparément.",
+  "tasks": [
+    {
+      "title": "Ajouter un contact",
+      "steps": [
+        "Saisissez le [[Nom]] et renseignez au moins [[E-mail]] ou [[Téléphone]].",
+        "Indiquez les attributions de la personne dans [[Responsabilités]], puis sélectionnez [[Ajouter un contact]]."
+      ]
+    },
+    {
+      "title": "Limiter un contact à certains centres",
+      "steps": [
+        "Dans [[Centres desservis]], cochez les centres où intervient le contact. Laissez toutes les cases décochées s’il intervient pour tout l’organisme.",
+        "Sélectionnez [[Ajouter un contact]] ou [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Modifier les données d’un contact",
+      "steps": [
+        "Ouvrez l’organisme et sélectionnez le nom du contact dans le panneau [[Contacts]].",
+        "Modifiez les données, indiquez le [[Motif de la modification]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Désactiver un contact qui a quitté l’organisme",
+      "steps": [
+        "Ouvrez le contact, décochez [[Actif]], indiquez le motif et sélectionnez [[Enregistrer les modifications]]. Le dossier et son historique sont conservés."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seuls la supervision du laboratoire, le personnel chargé de la réception des échantillons et du service aux clients, et l’administration peuvent ajouter ou modifier des contacts.",
+    "Il faut une adresse e-mail ou un numéro de téléphone pour chaque contact. Conservez uniquement les données utiles au travail.",
+    "Les responsabilités facilitent l’orientation des tâches. Elles ne définissent pas qui est habilité à recevoir les résultats.",
+    "L’accueil affiche les contacts actifs accessibles au compte. S’il a accès à tout l’organisme, il les voit tous. Sinon, il voit ceux de ses centres sélectionnés et ceux qui desservent tout l’organisme.",
+    "Si une autre personne modifie le contact après l’ouverture du formulaire, l’enregistrement est refusé. Rechargez la page et vérifiez le contact."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Les espaces de début et de fin sont retirés du nom, de la fonction, de l’e-mail et du téléphone avant l’enregistrement. Le formulaire demande une adresse e-mail ou un numéro de téléphone."
+      ],
+      "items": [
+        {
+          "label": "Nom",
+          "description": "Obligatoire, jusqu’à 160 caractères."
+        },
+        {
+          "label": "Fonction",
+          "description": "Facultatif, jusqu’à 80 caractères. Indique pourquoi le laboratoire contacte cette personne. Choisissez Contact principal, Facturation, Résultats et rapports, Commandes et demandes d’analyse ou Technique ou qualité. Choisissez Autre… pour saisir votre propre libellé. L’enregistrement est refusé si aucun texte n’est saisi. La fonction figure sous le nom sur la page de l’organisme et à l’accueil du portail."
+        },
+        {
+          "label": "E-mail",
+          "description": "Facultatif si un numéro de téléphone est renseigné. L’adresse e-mail doit être valide."
+        },
+        {
+          "label": "Téléphone",
+          "description": "Facultatif si l’e-mail est renseigné. Jusqu’à 40 caractères, affichés tels qu’ils ont été saisis. Si les deux champs sont vides, le message « Indiquez une adresse e-mail ou un numéro de téléphone. » s’affiche."
+        },
+        {
+          "label": "Responsabilités",
+          "description": "Cases facultatives pour Commandes et demandes d’analyse, Résultats et rapports, Facturation, Fournitures, coursiers et expédition, Qualité, Technique et Général. Elles orientent les tâches et ne définissent aucun droit de recevoir les résultats."
+        },
+        {
+          "label": "Centres desservis",
+          "description": "Les centres de l’organisme sont proposés si au moins un est actif ou si le contact en dessert déjà un. Les centres inactifs déjà desservis restent proposés et sont signalés comme inactifs. Tout nouveau centre doit être actif et appartenir à l’organisme. Laissez toutes les cases décochées si le contact intervient pour tout l’organisme."
+        },
+        {
+          "label": "Actif",
+          "description": "Uniquement en modification. Décochez cette option si le contact a quitté l’organisme. Le dossier et son historique sont conservés."
+        },
+        {
+          "label": "Motif de la modification",
+          "description": "Obligatoire en modification. Le motif est enregistré avec la modification dans l’historique du contact."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement et historique",
+      "items": [
+        {
+          "label": "Ajouter un contact / Enregistrer les modifications",
+          "description": "Ajouter un contact figure sur le formulaire de création, et Enregistrer les modifications sur celui de modification. Les deux renvoient à la page de l’organisme avec le message « Le contact a été enregistré. » La création est consignée dans l’audit. Chaque modification enregistre les valeurs avant et après, ainsi que le motif. En l’absence de changement, le message « Modifiez au moins une information avant d’enregistrer. » s’affiche."
+        },
+        {
+          "label": "Annuler",
+          "description": "Renvoie à la page de l’organisme sans enregistrer."
+        },
+        {
+          "label": "Modification par une autre personne",
+          "description": "Si le contact a changé depuis l’ouverture du formulaire, l’enregistrement est refusé avec le message « Ce contact a été modifié. Rechargez la page et vérifiez le dossier actuel. »"
+        },
+        {
+          "label": "Historique",
+          "description": "En modification, le panneau Historique sous le formulaire présente les changements consignés du plus ancien au plus récent, avec leur auteur, l’heure et le motif. Un nouveau contact n’a pas encore de panneau Historique."
+        }
+      ]
+    }
+  ]
+}

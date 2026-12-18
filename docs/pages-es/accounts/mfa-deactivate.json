@@ -1,0 +1,44 @@
+{
+  "title": "Deshabilitar la aplicación de autenticación",
+  "purpose": "Quite de su cuenta el segundo factor basado en una aplicación.",
+  "summary": "Quite la aplicación de autenticación de su cuenta para que no se le pida su código al iniciar sesión.",
+  "tasks": [
+    {
+      "title": "Quitar la aplicación de autenticación",
+      "steps": [
+        "Seleccione [[Desactivar]]. Volverá a Autenticación de doble factor."
+      ]
+    },
+    {
+      "title": "Mantener la aplicación",
+      "steps": [
+        "Salga con los controles de navegación de la cuenta sin seleccionar Desactivar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si no queda otro autenticador, también se eliminan sus códigos de recuperación.",
+    "Quitar la aplicación no cambia su contraseña ni sus roles en el laboratorio.",
+    "Primero se le puede pedir que confirme su contraseña o un código.",
+    "Si el laboratorio exige un segundo factor para su cuenta, deberá configurar otra aplicación para continuar.",
+    "Si su laboratorio envía correo electrónico, recibirá un aviso al realizar esta acción. Así podrá saber si otra persona la realizó."
+  ],
+  "sections": [
+    {
+      "title": "Acción y efecto",
+      "items": [
+        {
+          "label": "Desactivar",
+          "description": "Tras volver a autenticar la cuenta, envía la solicitud para quitar la aplicación de autenticación por códigos temporales (TOTP) de la cuenta con la que inició sesión. Si no queda otro autenticador aparte de los códigos de recuperación, estos también se eliminan. Vuelve a Autenticación de doble factor. Si el laboratorio envía correo, se envía un aviso a la dirección de la cuenta. Se registra un evento de auditoría que solo contiene los identificadores, el tipo y la fecha y hora. El aviso indica que se quitó la aplicación y, si corresponde, que se eliminaron los códigos de recuperación. Si no se puede quitar la aplicación, no se elimina ningún dato, no se registra ningún evento de auditoría ni aviso y no aparece el mensaje Aplicación de autenticación desactivada."
+        }
+      ]
+    },
+    {
+      "title": "Requisitos y navegación",
+      "paragraphs": [
+        "Debe tener una aplicación de autenticación registrada, haber iniciado sesión y haber vuelto a autenticar la cuenta, normalmente en los últimos cinco minutos. Este formulario carece de campos editables y de botones para volver o cancelar. Para mantener la aplicación activa, use los controles de navegación de la cuenta para salir sin enviar el formulario. Quitar la aplicación aquí no cambia la contraseña ni sus roles en el laboratorio. El procedimiento habitual también elimina los códigos de recuperación cuando corresponde. La eliminación directa desde las herramientas de mantenimiento sigue otras reglas.",
+        "Siempre puede quitar la aplicación. Mientras siga vigente la regla del segundo factor para su cuenta, todas las sesiones de su cuenta que ya estaban sujetas a la regla cuando se iniciaron, incluida esta, irán a Configurar un segundo factor de inicio de sesión en su siguiente solicitud. Solo podrán acceder a las páginas de configuración hasta que se active otra aplicación. Las sesiones que no estaban sujetas a la regla cuando se iniciaron quedan sujetas al volver a iniciar sesión."
+      ]
+    }
+  ]
+}

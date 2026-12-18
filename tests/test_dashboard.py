@@ -87,6 +87,30 @@ def test_all_clear_and_the_queue_still_shows_at_zero(client, staff, db):
         assert f'href="{item["url"].replace("&", "&amp;")}"'.encode() in response.content
 
 
+@pytest.mark.parametrize(
+    ("language", "expected_labels"),
+    [
+        ("en", ("0 organizations", "1 organization", "2 organizations")),
+        ("es", ("0 organizaciones", "1 organización", "2 organizaciones")),
+        ("de", ("0 Organisationen", "1 Organisation", "2 Organisationen")),
+        ("fr", ("0 organisme", "1 organisme", "2 organismes")),
+    ],
+)
+def test_queue_count_keeps_its_unit_and_renders_the_localized_label(
+    client, staff, settings, language, expected_labels
+):
+    client.force_login(staff("dash-localized", "client_services"))
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
+    url = reverse("dashboard")
+    for count, label in enumerate(expected_labels):
+        if count:
+            Client.objects.create(name=f"Example Clinic {count}")
+        response = client.get(url)
+        (item,) = response.context["queues"]
+        assert (item["count"], item["unit"], item["count_label"]) == (count, "organization", label)
+        assert f'<span class="visually-hidden">{label}</span>' in response.content.decode()
+
+
 def test_staff_without_client_queues_still_get_the_dashboard(client, staff, db):
     client.force_login(staff("dash-technical", "analyst"))
     response = client.get(reverse("dashboard"))

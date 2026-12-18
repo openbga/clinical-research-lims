@@ -42,7 +42,8 @@
     "Visit status and dispatch are separate. A scheduled visit may already have a manifest.",
     "Missed or cancelled visits remain on the list with their original expected container counts.",
     "The schedule date filter applies to the planned target date. Actual collection or receipt dates do not affect it.",
-    "An unexpected arrival can raise the open discrepancy count. Extra containers and aliquots never increase progress against the plan."
+    "An unexpected arrival can raise the open discrepancy count. Extra containers and aliquots never increase progress against the plan.",
+    "For closeout, choose [[Needs reconciliation]] under [[Attention]]. A resolved omission can still appear in [[Incomplete receipt]]."
   ],
   "sections": [
     {
@@ -70,7 +71,7 @@
         },
         {
           "label": "Attention",
-          "description": "Open discrepancies shows dispatched visits with at least one unresolved question, including a reply awaiting review. Incomplete receipt shows dispatched visits with fewer planned containers received than expected, even if a missing or omitted container was explained. Both exclude stopped visits and visits awaiting dispatch."
+          "description": "Open discrepancies shows dispatched visits with at least one unresolved question, including a reply awaiting review. Incomplete receipt shows dispatched visits with fewer planned containers received than expected, even if a missing or omitted container was explained. Both exclude stopped visits and visits awaiting dispatch. Needs reconciliation shows scheduled visits without dispatch or with an expected line absent from the manifest, a container awaiting receipt or any hold, including an extra arrival. A confirmed omission or missing container leaves this count. Check open discrepancies separately."
         }
       ]
     },
@@ -95,7 +96,7 @@
         },
         {
           "label": "Received",
-          "description": "Number of planned containers physically received out of the number expected. A held or rejected container still counts as received. The second line shows only accepted containers. Missed and cancelled visits show the original plan. Sorting uses the number received."
+          "description": "Physical containers received out of the number expected. Several tests on one container count once. A held or rejected container still counts as received. The second line counts accepted containers only. Missed and cancelled visits show the original plan. Sorting uses the number received."
         },
         {
           "label": "Open discrepancies",
@@ -126,6 +127,7 @@
     "specimens/models.py",
     "studies/selectors.py",
     "studies/tests/test_progress.py",
-    "studies/tests/test_seed.py"
+    "studies/tests/test_seed.py",
+    "studies/tests/test_container_groups.py"
   ]
 }

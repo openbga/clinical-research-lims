@@ -1,0 +1,45 @@
+"""Display study history in the reader's language while keeping its action codes."""
+
+from django import template
+from django.utils.translation import gettext_lazy as _
+
+from core.templatetags.ui import action_label
+
+register = template.Library()
+
+EVENT_LABELS = {
+    "study.created": _("Study created"),
+    "study.member_added": _("Study member added"),
+    "study.assignment_restored": _("Study assignment restored"),
+    "study.assignment_suspended": _("Study assignment suspended"),
+    "study.site_added": _("Study site added"),
+    "study.site_restored": _("Study site restored"),
+    "study.site_suspended": _("Study site suspended"),
+    "study.locked": _("Study locked"),
+    "study.reopened": _("Study reopened"),
+    "study.test_protected": _("Test protected"),
+    "study.result_access_granted": _("Result access granted"),
+    "study.result_access_revoked": _("Result access revoked"),
+    "protocol.drafted": _("Protocol drafted"),
+    "protocol.amendment_started": _("Protocol amendment started"),
+    "protocol.version_edited": _("Protocol version edited"),
+    "protocol.visit_added": _("Protocol visit added"),
+    "protocol.visit_edited": _("Protocol visit edited"),
+    "protocol.visit_removed": _("Protocol visit removed"),
+    "protocol.requirement_added": _("Protocol requirement added"),
+    "protocol.test_added": _("Test added to container"),
+    "protocol.test_moved": _("Test moved"),
+    "protocol.requirement_edited": _("Protocol requirement edited"),
+    "protocol.requirement_removed": _("Protocol requirement removed"),
+    "protocol.published": _("Protocol published"),
+    "participant.registered": _("Participant registered"),
+    "visit.scheduled": _("Visit scheduled"),
+    "visit.missed": _("Visit missed"),
+    "visit.cancelled": _("Visit cancelled"),
+    "visit.restored": _("Visit restored"),
+}
+
+
+@register.filter
+def study_event_label(code):
+    return EVENT_LABELS[code] if code in EVENT_LABELS else action_label(code)

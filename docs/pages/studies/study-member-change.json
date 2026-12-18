@@ -25,7 +25,8 @@
   "good_to_know": [
     "A second manager must change your own assignment.",
     "An administrator can always access all studies through the administrator role.",
-    "Changes affect only this study. Earlier actions remain attributed to the same staff member."
+    "Changes affect only this study. Earlier actions remain attributed to the same staff member.",
+    "Suspending an assignment ends the named grant for protected results. Restoring the assignment requires a fresh grant to return protected access."
   ],
   "sections": [
     {
@@ -54,7 +55,10 @@
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
         "If asked, confirm your identity with your password and any requested authenticator or recovery code. A recent confirmation in this browser may still be valid.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "You can suspend an assignment even while the study is locked. Restoring it requires an open study.",
+        "If a lock stops your save and you still have access, Submitted text shows your entries for reference. Passwords and confirmation codes stay hidden. Choose Cancel and, if asked, Discard changes to leave without saving.",
+        "Suspension ends the person’s protected-result access and study file access that depended on their named grant. After restoration, an authorized masking manager can make a fresh grant for an eligible account in the open study."
       ]
     }
   ],
@@ -67,6 +71,10 @@
     "studies/forms.py",
     "accounts/confirmation.py",
     "studies/services.py",
-    "studies/tests/test_permissions.py"
+    "studies/tests/test_permissions.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py"
   ]
 }

@@ -1,0 +1,144 @@
+{
+  "title": "Laborprofil",
+  "purpose": "Sehen Sie die Anschrift, Kontaktdaten, das Logo, die Laborleitung, Kontakte für Sicherheit und Datenschutz sowie Zertifikate und erfahren Sie, was Mitarbeitende und Kunden sehen. Die Rolle „Administration“ kann die Angaben ändern.",
+  "summary": "Anschrift, Kontaktdaten, Logo, Laborleitung, Kontakte für Sicherheit und Datenschutz sowie Zertifikate des Labors. Alle Mitarbeitendenrollen können das Profil lesen. Die Rolle „Administration“ kann es bearbeiten.",
+  "tasks": [
+    {
+      "title": "Laborangaben nachsehen",
+      "steps": [
+        "Im Abschnitt [[Labor]] finden Sie Anschrift, Telefon, E-Mail und Website.",
+        "Lesen Sie in den Kontaktabschnitten nach, wer für Sicherheit, Datenschutz und Laborleitung zuständig ist."
+      ]
+    },
+    {
+      "title": "Anschrift oder Kontaktdaten ändern",
+      "steps": [
+        "Wählen Sie [[Bearbeiten]], ändern Sie die Angaben und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Logo ersetzen",
+      "steps": [
+        "Wählen Sie im Abschnitt [[Logo]] die Aktion [[Logo ersetzen]] oder [[Logo hochladen]], wenn noch kein Logo vorhanden ist.",
+        "Wählen Sie eine PNG- oder JPEG-Datei aus und speichern Sie sie über die entsprechende Schaltfläche."
+      ]
+    },
+    {
+      "title": "Zertifikat erfassen",
+      "steps": [
+        "Wählen Sie im Abschnitt [[Zertifikate]] die Aktion [[Zertifikat hinzufügen]].",
+        "Geben Sie die ausstellende Stelle und die Zertifikats- oder Labor-ID ein. Wählen Sie [[Zertifikat hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Sicherheitskontakt, Datenschutzkontakt oder Laborleitung benennen",
+      "steps": [
+        "Wählen Sie in der entsprechenden Zeile die Kontaktbezeichnung, geben Sie die Angaben und einen Grund ein und wählen Sie [[Änderungen speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Im Kundenportal erscheinen Anschrift, Kontaktdaten und Logo auf der Startseite. Das Laborprofil, die Zertifikate, die Kontakte und die Laborleitung sind Mitarbeitenden vorbehalten.",
+    "Der Laborname wird bei der Installation festgelegt. Er lässt sich hier nicht ändern.",
+    "Die Anwendung nutzt Zertifikate, Kontakte und Laborleitung nicht für Prüfungen. Sie zeigt Zertifikate mit den Angaben an, die das Labor erfasst hat.",
+    "Wenn Sie das Logo oder ein Zertifikat entfernen, bleiben die Angaben im Verlauf am Seitenende erhalten.",
+    "Die Schaltflächen zum Ändern erscheinen nur mit der Rolle „Administration“. Auch der Server prüft diese Berechtigung."
+  ],
+  "sections": [
+    {
+      "title": "Labor",
+      "items": [
+        {
+          "label": "Laborname",
+          "description": "Der bei der Installation festgelegte Name. Er lässt sich auf dieser Seite nicht ändern."
+        },
+        {
+          "label": "Adresse, Telefon, E-Mail, Website",
+          "description": "Zeigt die erfassten Angaben. Bei leeren Feldern erscheint „Nicht aufgezeichnet“. Mitarbeitende sehen sie hier und Kundenportalkonten auf ihrer Startseite."
+        },
+        {
+          "label": "Bearbeiten",
+          "description": "Nur mit der Rolle „Administration“ verfügbar. Öffnet das Formular für Anschrift und Kontaktdaten."
+        },
+        {
+          "label": "Kein Labor eingerichtet",
+          "description": "Erscheint anstelle des Profils, wenn für diese Installation noch kein Labor eingerichtet wurde."
+        }
+      ]
+    },
+    {
+      "title": "Logo",
+      "items": [
+        {
+          "label": "Laborlogo, Größe, Typ",
+          "description": "Zeigt das aktuelle Logo, seine Größe in Pixeln und seinen Typ (PNG oder JPEG). Ohne Logo erscheint hier „Kein Logo“ und im Kundenportal der Laborname ohne Logo."
+        },
+        {
+          "label": "Logo hochladen / Logo ersetzen",
+          "description": "Nur mit der Rolle „Administration“ verfügbar. Öffnet das Logoformular."
+        },
+        {
+          "label": "Entfernen",
+          "description": "Erscheint nur mit der Rolle „Administration“ und bei vorhandenem Logo. Öffnet den Dialog „Logo entfernen“. Nach der Bestätigung zeigt das Kundenportal den Labornamen ohne Logo. Das Bild bleibt für den Verlauf gespeichert."
+        }
+      ]
+    },
+    {
+      "title": "Kontakte für Sicherheit und Datenschutz und Laborleitung",
+      "paragraphs": [
+        "Zwei Abschnitte zeigen die vom Labor benannten Personen oder Stellen. Sicherheitskontakt und Datenschutzkontakt stehen zusammen, die Laborleitung hat einen eigenen Abschnitt. Nur Mitarbeitende sehen die Angaben. Die Anwendung nutzt sie weder für Prüfungen noch zur Vergabe von Zuständigkeiten."
+      ],
+      "items": [
+        {
+          "label": "Kontakt",
+          "description": "Bezeichnung des Kontakts in dieser Zeile. Mit der Rolle „Administration“ öffnet die Bezeichnung das Kontaktformular."
+        },
+        {
+          "label": "Name oder Stelle, Titel oder Funktion, E-Mail, Telefon",
+          "description": "Zeigt die erfassten Angaben. Bei einem noch nie erfassten Kontakt erscheinen „Nicht aufgezeichnet“ und Striche. Der E-Mail-Link öffnet Ihr E-Mail-Programm."
+        }
+      ]
+    },
+    {
+      "title": "Zertifikate",
+      "paragraphs": [
+        "Zeigt die vom Labor erfassten Zertifizierungen und Akkreditierungen. Die Liste ist nach Position und danach nach ausstellender Stelle sortiert. Die Anwendung prüft keine Angaben anhand eines Zertifikats. Ein Labor kann höchstens 50 Zertifikate auflisten."
+      ],
+      "items": [
+        {
+          "label": "Ausstellende Stelle, Programm oder Geltungsbereich, Zertifikats- oder Labor-ID",
+          "description": "Zeigt die vom Labor erfassten Angaben. Mit der Rolle „Administration“ öffnet die ausstellende Stelle das Zertifikatsformular."
+        },
+        {
+          "label": "Gültig ab, Gültig bis",
+          "description": "Zeigt die erfassten Daten. Ein Strich bedeutet, dass kein Datum erfasst wurde."
+        },
+        {
+          "label": "Status",
+          "description": "Die Anwendung berechnet den Status anhand der erfassten Termine und des heutigen Datums. Ein Zertifikat ist „Noch nicht gültig“ vor dem Gültigkeitsbeginn, „Abgelaufen“ nach dem Gültigkeitsende oder sonst „Gültig“. Beide Grenzdaten zählen mit. Ein leeres Datum setzt keine Grenze."
+        },
+        {
+          "label": "Zertifikat hinzufügen",
+          "description": "Nur mit der Rolle „Administration“ verfügbar. Öffnet das Zertifikatsformular. Bei „Keine Zertifikate erfasst“ steht dieselbe Aktion zur Verfügung."
+        },
+        {
+          "label": "Entfernen",
+          "description": "Erscheint in jeder Zeile für die Rolle „Administration“. Öffnet den Dialog „Zertifikat entfernen“. Nach der Bestätigung verschwindet das Zertifikat aus der Liste. Seine Angaben bleiben im Profilverlauf erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Verwendung dieser Angaben und Verlauf",
+      "items": [
+        {
+          "label": "Verwendung dieser Angaben",
+          "description": "Dieser Abschnitt erklärt, wer welche Angaben sieht. Mitarbeitende lesen das gesamte Profil. Kundenportalkonten sehen Anschrift, Kontaktdaten und Logo. Kontakte und Zertifikate bleiben Mitarbeitenden vorbehalten. Die Anwendung berechnet den Zertifikatsstatus anhand der Gültigkeitsdaten und nimmt keine Prüfung anhand eines Zertifikats vor."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Die 20 jüngsten Änderungen an Anschrift, Kontaktdaten, Logo, Zertifikaten und Kontakten, die neueste zuerst, jeweils mit Zeitpunkt und Person. Bei Zertifikaten erscheinen ausstellende Stelle und Nummer. Bei Kontakten erscheinen die Kontaktbezeichnung und die benannte Person oder Stelle oder ein Hinweis auf die Leerung. Änderungen an Kontakten enthalten den Grund. Ohne Einträge erscheint „Keine Änderungen erfasst“."
+        }
+      ]
+    }
+  ]
+}

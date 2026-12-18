@@ -24,6 +24,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.http import Http404, JsonResponse
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
 from accounts.roles import require_staff
@@ -80,7 +81,7 @@ def portal_client(build):
     def queryset(request):
         user = request.user
         if not user.is_active or user.client_id is None:
-            raise PermissionDenied("Only client-portal users have client records here.")
+            raise PermissionDenied(_("Only client-portal users have client records here."))
         return build(request).filter(client_id=user.client_id)
 
     return queryset
@@ -177,7 +178,7 @@ def lookup(request, name):
 
     entry = LOOKUPS.get(name)
     if entry is None:
-        raise Http404("No such lookup.")
+        raise Http404(_("No such lookup."))
     with one_reading():
         reading_account(request)  # the account as it stands in the reading becomes request.user
         queryset = entry.queryset(request)

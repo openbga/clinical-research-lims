@@ -1,0 +1,127 @@
+{
+  "title": "Transferencias al patrocinador",
+  "purpose": "Busque un estudio para preparar un archivo para el patrocinador o registrar una entrega o respuesta.",
+  "summary": "Busque estudios con resultados por entregar, acuses de recibo por revisar o respuestas finales por registrar. Si un estudio tiene pruebas protegidas, solo aparece si tiene una autorización vigente.",
+  "tasks": [
+    {
+      "title": "Buscar el próximo archivo que debe preparar",
+      "steps": [
+        "En [[Cola de trabajo]], seleccione [[Resultados por preparar]] y pulse [[Aplicar]]. En un teléfono, abra primero [[Filtrar y ordenar]].",
+        "Seleccione el código del estudio. Compruebe el patrocinador y las filas propuestas antes de preparar el archivo."
+      ]
+    },
+    {
+      "title": "Buscar una respuesta del patrocinador por registrar",
+      "steps": [
+        "Seleccione [[Pendiente de respuesta]] en [[Cola de trabajo]] y pulse [[Aplicar]].",
+        "Abra el estudio y luego el número de transferencia que corresponda a la respuesta del patrocinador."
+      ]
+    },
+    {
+      "title": "Buscar estudios pendientes de configuración",
+      "steps": [
+        "Seleccione [[Sin especificación]] en [[Cola de trabajo]] y pulse [[Aplicar]].",
+        "Abra un estudio para revisar sus pruebas publicadas y definir los encabezados de columna del patrocinador."
+      ]
+    },
+    {
+      "title": "Buscar entregas afectadas por una enmienda",
+      "steps": [
+        "En [[Cola de trabajo]], seleccione [[Entregas afectadas]] y pulse [[Aplicar]].",
+        "Abra un estudio con [[Comprobar liberaciones]]. Siga el enlace al archivo afectado y compruebe las filas guardadas antes de consultar al patrocinador."
+      ]
+    },
+    {
+      "title": "Buscar acuses de recibo que requieren seguimiento",
+      "steps": [
+        "Seleccione [[Acuses de recibo por revisar]] en la parte superior de la lista.",
+        "Seleccione [[Revisar incidencias]] para ver solo las transferencias de ese estudio con comparaciones pendientes."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Los indicadores cuentan estudios. Un estudio puede tener varios archivos pendientes de respuesta.",
+    "Un archivo preparado impide preparar otro para el mismo estudio hasta que registre la entrega o anule el archivo sin enviar.",
+    "[[Revisar filas]] indica que hay resultados liberados que comprobar. La página del estudio señala los códigos que faltan y los datos que no se pueden exportar con seguridad.",
+    "[[Entregas afectadas]] sigue pendiente mientras la corrección espera su liberación o entrega. Al registrar la entrega del reemplazo se elimina el aviso de esa solicitud.",
+    "Las incidencias de un acuse siguen abiertas tras la respuesta final del patrocinador. Cada comparación con incidencias requiere su propia revisión."
+  ],
+  "sections": [
+    {
+      "title": "Quién puede usar la lista",
+      "paragraphs": [
+        "Los responsables de datos y supervisores del laboratorio pueden abrir transferencias en sus estudios asignados. Los administradores pueden abrirlas en todos los estudios. Si un estudio tiene alguna prueba protegida, necesita una autorización individual vigente para que aparezca en la lista y en los recuentos de las colas. Esto se aplica aunque un archivo solo contenga resultados sin protección. El portal de centros no da acceso a las transferencias."
+      ]
+    },
+    {
+      "title": "Buscar un estudio",
+      "items": [
+        {
+          "label": "Acuses de recibo por revisar",
+          "description": "El enlace sobre la lista abre todos los estudios a los que tiene acceso que tengan incidencias pendientes y borra la búsqueda actual. Para combinar esta cola con una búsqueda, use Cola de trabajo y Aplicar."
+        },
+        {
+          "label": "Buscar",
+          "description": "Introduzca parte del código del estudio, del título o del nombre del patrocinador. La búsqueda se limita a sus estudios asignados, salvo si tiene acceso de administrador."
+        },
+        {
+          "label": "Cola de trabajo",
+          "description": "Todos los estudios quita el filtro de la cola. Resultados por preparar muestra estudios con especificación, filas aptas y ningún archivo preparado en espera de entrega. Pendiente de entrega busca estudios con un archivo preparado. Pendiente de respuesta busca una entrega registrada sin respuesta final. Sin especificación busca estudios abiertos sin una especificación guardada. Entregas afectadas busca estudios donde la última revisión entregada de alguna solicitud de prueba difiere de su liberación vigente o ya no hay una liberación apta. Acuses de recibo por revisar busca estudios con incidencias por fila pendientes, incluso después de una respuesta final."
+        },
+        {
+          "label": "Aplicar y Borrar todo",
+          "description": "Aplicar ejecuta la búsqueda con los filtros seleccionados. Quite las etiquetas de los filtros por separado o elija Borrar todo para volver a la lista completa. Corrija los filtros inválidos antes de continuar."
+        },
+        {
+          "label": "Filtrar y ordenar",
+          "description": "En un teléfono, abra este panel para buscar, elegir una cola u ordenar la tabla."
+        },
+        {
+          "label": "Columnas y ordenación",
+          "description": "Elija las columnas visibles. Estudio permanece visible. Seleccione un encabezado de columna para ordenar y vuelva a seleccionarlo para invertir el orden. El orden inicial sigue el código del estudio."
+        },
+        {
+          "label": "Lista vacía",
+          "description": "Borre los filtros si ningún estudio coincide. Si aparece No hay estudios asignados, pida a un responsable del estudio que compruebe sus asignaciones. Si aparece No hay estudios disponibles para la transferencia, consúltele sobre el acceso a los resultados protegidos."
+        }
+      ]
+    },
+    {
+      "title": "Filas de la lista de estudios",
+      "items": [
+        {
+          "label": "Estudio",
+          "description": "El código abre la próxima transferencia del estudio, la especificación y el historial de transferencias."
+        },
+        {
+          "label": "Patrocinador",
+          "description": "La organización destinataria de los archivos del estudio."
+        },
+        {
+          "label": "Especificación",
+          "description": "La última versión guardada. Configurar indica que aún no hay una versión. Ninguna indica que el estudio está bloqueado y carece de especificación guardada."
+        },
+        {
+          "label": "Resultados por preparar",
+          "description": "Revisar filas indica que hay revisiones liberadas y aptas para comprobar. Requiere especificación indica que antes hay que definirla. En espera indica que hay un archivo preparado pendiente de entrega. Ninguno indica que no hay filas aptas pendientes. Bloqueado indica que el estudio es de solo lectura. Abra su código para consultar el archivo de transferencias."
+        },
+        {
+          "label": "Entrega",
+          "description": "Preparado indica que aún no se ha registrado la entrega ni la anulación del archivo. Un guion indica que no hay ningún archivo en ese estado."
+        },
+        {
+          "label": "Respuesta",
+          "description": "Pendiente de respuesta indica que se entregó al menos un archivo sin que conste su aceptación o rechazo. Un guion indica que ningún archivo espera respuesta."
+        },
+        {
+          "label": "Entregas afectadas",
+          "description": "Comprobar liberaciones indica que la última revisión entregada de al menos una solicitud de prueba difiere de su liberación actual o ya no tiene una liberación apta. El aviso se refiere a esa solicitud aunque otras pruebas compartan su código de barras. Un guion indica que no hay diferencias pendientes. Los archivos anteriores que ya se reemplazaron quedan excluidos."
+        },
+        {
+          "label": "Revisión de filas",
+          "description": "Revisar incidencias abre las transferencias con una comparación pendiente. Las liberaciones sin respuesta, desconocidas, repetidas o rechazadas requieren revisión. Un guion indica que no hay revisiones pendientes."
+        }
+      ]
+    }
+  ]
+}

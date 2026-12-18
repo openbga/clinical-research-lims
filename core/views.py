@@ -8,13 +8,19 @@ from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import NoReverseMatch, reverse
 from django.utils.cache import add_never_cache_headers
+from django.utils.formats import number_format
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, ngettext, pgettext
 from django.views.decorators.http import require_safe
 
 from accounts.roles import effective_roles, has_role, require_staff
 from clients.models import Client
 from clients.permissions import MANAGE_ROLES as CLIENT_ROLES
+from results.permissions import ENTRY_ROLES, READ_ROLES, REVIEW_ROLES
+from results.selectors import State as ResultState
 from results.selectors import result_worklist
 from specimens.selectors import staff_discrepancies, staff_specimens
+from studies.locking import with_lock_state
 from studies.models import Protocol, Visit
 from studies.permissions import MANAGERS, staff_studies
 from transfers.selectors import QUEUES as TRANSFER_QUEUES
@@ -27,13 +33,13 @@ from .templatetags.navigation import ITEMS, ROUTE_ITEMS, visible_staff_items
 
 # Each area counts its own records, in navigation order. Feature work adds its area here and its
 # queues in _work_queues; a record can appear in several queues of one area.
-QUEUE_AREAS = (("records", "Research"), ("clients", "Clients"))
+QUEUE_AREAS = (("records", gettext_lazy("Research")), ("clients", gettext_lazy("Clients")))
 QUEUE_STATUS = {
-    "hold": "Needs a decision",
-    "info": "Waiting",
-    "progress": "In review",
-    "warning": "Needs attention",
-    "danger": "Overdue",
+    "hold": gettext_lazy("Needs a decision"),
+    "info": gettext_lazy("Waiting"),
+    "progress": gettext_lazy("In review"),
+    "warning": gettext_lazy("Needs attention"),
+    "danger": gettext_lazy("Overdue"),
 }
 RECENT_CLIENTS = 8
 
@@ -52,8 +58,20 @@ def _queue(
         "note": note,
         "area": area,
         "unit": unit,
+        "count_label": _queue_count(count, unit),
         "status": status or QUEUE_STATUS[tone],
     }
+
+
+def _queue_count(count, unit):
+    formats = {
+        "study": ngettext("%(count)s study", "%(count)s studies", count),
+        "specimen": ngettext("%(count)s specimen", "%(count)s specimens", count),
+        "test_request": ngettext("%(count)s test request", "%(count)s test requests", count),
+        "discrepancy": ngettext("%(count)s discrepancy", "%(count)s discrepancies", count),
+        "organization": ngettext("%(count)s organization", "%(count)s organizations", count),
+    }
+    return formats[unit] % {"count": number_format(count, force_grouping=True)}
 
 
 def _queue_groups(queues):
@@ -71,30 +89,30 @@ def _research_queues(user, roles, studies):
     """Each number uses the destination's study scope and counts its unit, even for exports."""
     if roles.intersection(MANAGERS):
         yield _queue(
-            "Protocol drafts",
-            studies.filter(has_draft=True).count(),
+            _("Protocol drafts"),
+            studies.filter(has_draft=True, locked=False).count(),
             "study-list",
             {"draft": "yes"},
             area="records",
             icon="journal-text",
             unit="study",
-            status="In preparation",
-            note="Review the visit plan before publishing the protocol.",
+            status=_("In preparation"),
+            note=_("Review the visit plan before publishing the protocol."),
         )
     if roles.intersection(CLIENT_ROLES):
         yield _queue(
-            "Awaiting receipt",
+            _("Awaiting receipt"),
             staff_specimens(user).filter(status="declared").count(),
             "specimen-list",
             {"status": "declared"},
             area="records",
             icon="inbox",
             unit="specimen",
-            note="Compare the containers received with the shipment manifest.",
+            note=_("Compare the containers received with the shipment manifest."),
         )
     if roles.intersection((*CLIENT_ROLES, "study_manager")):
         yield _queue(
-            "Open discrepancies",
+            _("Open discrepancies"),
             staff_discrepancies(user).filter(resolved_at__isnull=True).count(),
             "discrepancy-list",
             {"state": "open"},
@@ -102,10 +120,10 @@ def _research_queues(user, roles, studies):
             icon="exclamation-triangle",
             unit="discrepancy",
             tone="warning",
-            note="Check the site reply and the laboratory decision still needed.",
+            note=_("Check the site reply and the laboratory decision still needed."),
         )
-    if roles.intersection(("analyst", "reviewer", "supervisor")):
-        # One grouped read of the latest revision for each eligible specimen.
+    if roles.intersection(READ_ROLES):
+        # Count each requested test by its current status, including masked work.
         result_counts = dict(
             result_worklist(user)
             .order_by()
@@ -113,24 +131,24 @@ def _research_queues(user, roles, studies):
             .annotate(total=Count("pk"))
             .values_list("result_state", "total")
         )
-        if roles.intersection(("analyst", "supervisor")):
+        if roles.intersection(ENTRY_ROLES):
             for state, label, note, tone in (
                 (
-                    "new",
-                    "Awaiting result entry",
-                    "Enter a result for each eligible specimen.",
+                    ResultState.NEW,
+                    _("Awaiting result entry"),
+                    _("Enter a result for each requested test."),
                     "info",
                 ),
                 (
-                    "returned",
-                    "Returned for correction",
-                    "Read the review before entering a new revision.",
+                    ResultState.RETURNED,
+                    pgettext("dashboard queue", "Returned for correction"),
+                    _("Read the review before entering a new revision."),
                     "warning",
                 ),
                 (
-                    "hold",
-                    "Quality holds",
-                    "Check the quality decision before entering a new revision.",
+                    ResultState.HOLD,
+                    _("Quality holds"),
+                    _("Check the quality decision before entering a new revision."),
                     "hold",
                 ),
             ):
@@ -141,21 +159,21 @@ def _research_queues(user, roles, studies):
                     {"state": state},
                     area="records",
                     icon="list-check",
-                    unit="specimen",
+                    unit="test_request",
                     tone=tone,
                     note=note,
                 )
-        if roles.intersection(("reviewer", "supervisor")):
+        if roles.intersection(REVIEW_ROLES):
             yield _queue(
-                "Awaiting independent review",
-                result_counts.get("review", 0),
+                _("Awaiting independent review"),
+                result_counts.get(ResultState.REVIEW, 0),
                 "result-list",
-                {"state": "review"},
+                {"state": ResultState.REVIEW},
                 area="records",
                 icon="check2",
-                unit="specimen",
+                unit="test_request",
                 tone="progress",
-                note="A different reviewer must decide on each submitted result.",
+                note=_("A different reviewer must decide on each submitted result."),
             )
     if roles.intersection(("data_manager", "supervisor")):
         # A study can appear in more than one transfer queue.
@@ -165,38 +183,45 @@ def _research_queues(user, roles, studies):
         for queue, label, icon, tone, note in (
             (
                 "changed",
-                "Affected deliveries",
+                _("Affected deliveries"),
                 "exclamation-triangle",
                 "warning",
-                "The last delivered revision differs from the current release or is on hold.",
+                _("The last delivered revision differs from the current release or is on hold."),
             ),
             (
                 "setup",
-                "Transfer setup",
+                _("Transfer setup"),
                 "journal-text",
                 "info",
-                "Studies without a transfer specification. Publish tests before mapping them.",
+                _("Studies without a transfer specification. Publish tests before mapping them."),
             ),
             (
                 "ready",
-                "Results to prepare",
+                _("Results to prepare"),
                 "file-earmark-arrow-up",
                 "info",
-                "Released results for a new file. Check the mapping for any new tests.",
+                _("Released results for a new file. Check the mapping for any new tests."),
             ),
             (
                 "prepared",
-                "Prepared files to review",
+                _("Prepared files to review"),
                 "file-earmark-arrow-up",
                 "info",
-                "Check the file is still current. Never send a superseded preparation.",
+                _("Check the file is still current. Never send a superseded preparation."),
             ),
             (
                 "sent",
-                "Awaiting sponsor response",
+                _("Awaiting sponsor response"),
                 "clock-history",
                 "info",
-                "Studies with a handoff awaiting the sponsor's acceptance or rejection.",
+                _("Studies with a handoff awaiting the sponsor's acceptance or rejection."),
+            ),
+            (
+                "acknowledgements",
+                _("Acknowledgements to review"),
+                "exclamation-triangle",
+                "warning",
+                _("Studies with unresolved row findings, even after a final sponsor response."),
             ),
         ):
             yield _queue(
@@ -221,7 +246,7 @@ def _work_queues(user, studies, has_studies):
     if roles & set(CLIENT_ROLES):
         queues.append(
             _queue(
-                "Active organizations without an active contact",
+                _("Active organizations without an active contact"),
                 Client.objects.filter(is_active=True).exclude(contacts__is_active=True).count(),
                 "clients:client-list",
                 {"active": "yes", "contacts": "none"},
@@ -229,8 +254,8 @@ def _work_queues(user, studies, has_studies):
                 icon="building",
                 unit="organization",
                 tone="warning",
-                status="Incomplete",
-                note="Add the people the laboratory deals with there.",
+                status=_("Incomplete"),
+                note=_("Add the people the laboratory deals with there."),
             )
         )
     return queues
@@ -250,7 +275,7 @@ def _dashboard(request):
     if request.user.client_id:
         return redirect("portal:home")
     require_staff(request.user)
-    studies = staff_studies(request.user).annotate(
+    studies = with_lock_state(staff_studies(request.user)).annotate(
         has_draft=Exists(
             Protocol.objects.filter(study_id=OuterRef("pk"), published_at__isnull=True)
         )
@@ -270,7 +295,7 @@ def _dashboard(request):
         request,
         "core/dashboard.html",
         {
-            "page_title": "Dashboard",
+            "page_title": _("Dashboard"),
             "queues": queues,
             "queue_groups": _queue_groups(queues),
             "queues_clear": not any(queue["count"] for queue in queues),
@@ -305,7 +330,7 @@ def record_retention(request):
         request,
         "core/record_retention.html",
         {
-            "page_title": "Record retention",
+            "page_title": _("Record retention"),
             "lab": lab,
             "statement": lab.record_retention_statement if lab else "",
             "can_manage_policy": request.user.is_staff
@@ -347,7 +372,7 @@ def _whats_new_month(group, visible, new_ids):
     rows.sort(key=lambda row: (row["new"], row["entry"].highlight), reverse=True)
     return {
         "key": group.start.strftime("%Y-%m"),
-        "label": group.label,
+        "start": group.start,
         "sections": sections,
         "count": group.count,
         "new_count": sum(row["new"] for row in rows),
@@ -363,7 +388,7 @@ def whats_new(request):
     when the user arrived are marked New on this visit; an account without a seen mark has
     nothing new (the top bar records one on its first page)."""
     if request.user.client_id is not None:
-        raise PermissionDenied("What's new is part of the staff workspace.")
+        raise PermissionDenied(_("What's new is part of the staff workspace."))
     entries = changelog.entries()
     marker = preferences.for_request(request).get(preferences.WHATS_NEW_KEY)
     new_ids = {entry.id for entry in changelog.unread(entries, marker)} if marker else set()
@@ -390,7 +415,7 @@ def whats_new(request):
         request,
         "core/whats_new.html",
         {
-            "page_title": "What's new",
+            "page_title": _("What's new"),
             "groups": [
                 _whats_new_month(group, visible, new_ids)
                 for group in changelog.group_entries(entries)

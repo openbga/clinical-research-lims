@@ -1,0 +1,82 @@
+{
+  "title": "Nouveautés",
+  "purpose": "Consultez les évolutions d’OpenBGA Clinical Research LIMS.",
+  "summary": "Parcourez jusqu’à trois faits marquants du mois. Ouvrez la liste complète pour voir les autres modifications, les liens et les notes techniques.",
+  "tasks": [
+    {
+      "title": "Prendre connaissance des modifications",
+      "steps": [
+        "Ouvrez [[Nouveautés]] dans la barre supérieure de l’espace du personnel. Repérez la mention [[Nouveau]] sous [[À retenir]].",
+        "Sélectionnez le nombre de modifications sous les faits marquants pour afficher tout le mois. Si le mois ne compte qu’une entrée, sélectionnez [[Détails de la modification]]."
+      ]
+    },
+    {
+      "title": "En savoir plus sur une modification",
+      "steps": [
+        "Repérez l’entrée dans la liste complète. Si elle contient un lien « Aller à », utilisez-le pour ouvrir la page concernée.",
+        "Développez [[Notes techniques]] pour consulter les détails d’installation ou de mise à niveau."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ouvrir [[Nouveautés]] remet le compteur à zéro dès la page suivante, dans tous vos onglets et sur tous vos postes, même si la liste reste repliée. L’application mémorise jusqu’à 400 modifications.",
+    "Les mois précédents se déplient automatiquement s’ils contiennent des modifications non lues. Sélectionnez l’en-tête d’un mois pour le consulter.",
+    "Un lien « Aller à » apparaît seulement si la destination figure dans votre menu du personnel."
+  ],
+  "sections": [
+    {
+      "title": "Modifications du mois",
+      "items": [
+        {
+          "label": "Mois",
+          "description": "Le mois le plus récent est affiché. Les mois précédents restent repliés sauf s’ils contiennent des modifications non lues."
+        },
+        {
+          "label": "À retenir",
+          "description": "Jusqu’à trois titres accompagnés de courts résumés. Les modifications non lues sont prioritaires, suivies des faits marquants sélectionnés. Dans chaque groupe, l’impact le plus élevé puis la date la plus récente priment."
+        },
+        {
+          "label": "Les … modifications / Détails de la modification",
+          "description": "Déplie la liste complète du mois, y compris les faits marquants. Pour les mois qui contiennent plusieurs entrées, la commande indique le nombre total de modifications. Elle indique aussi le nombre d’entrées non lues lorsqu’il dépasse le nombre de faits marquants."
+        },
+        {
+          "label": "Impact élevé / Impact moyen / Impact faible",
+          "description": "La liste complète regroupe les modifications par impact, de la plus récente à la plus ancienne dans chaque groupe. L’impact élevé couvre les principaux processus de travail, les actions obligatoires, les suppressions et les correctifs de sécurité. L’impact moyen couvre les améliorations perceptibles. L’impact faible couvre les corrections et ajustements mineurs."
+        },
+        {
+          "label": "Type, date et domaine de la modification",
+          "description": "Chaque entrée indique son type (Ajout, Modification, Correction, Suppression, Dépréciation ou Sécurité) et sa date. Le domaine indique la partie de l’application concernée. Si le numéro de la demande de fusion a été consigné, il figure comme numéro de modification."
+        },
+        {
+          "label": "Aller à",
+          "description": "Ouvre la page concernée lorsque l’entrée renvoie à une destination de votre menu."
+        },
+        {
+          "label": "Notes techniques",
+          "description": "Déplie les paramètres, commandes ou étapes de mise à niveau, lorsque l’entrée en contient."
+        },
+        {
+          "label": "Aucune modification enregistrée pour le moment",
+          "description": "Ce message s’affiche si cette version ne contient aucune entrée."
+        }
+      ]
+    },
+    {
+      "title": "Modifications non lues et accès",
+      "items": [
+        {
+          "label": "Nouveautés",
+          "description": "Accessible à tout compte du personnel connecté, y compris sans rôle de laboratoire. La barre supérieure indique le nombre de modifications non lues pour votre compte. Les entrées en cours sont déjà marquées comme vues pour un nouveau compte. L’application mémorise comme vues jusqu’à 400 modifications des 60 derniers jours. Les modifications qui ne figurent que dans une autre version de l’application, par exemple lors d’une mise à jour, peuvent occuper une partie de ces 400 places. Si vous avez vu plus de 400 modifications entre les versions, une entrée peut rester non lue après votre visite."
+        },
+        {
+          "label": "Nouveau",
+          "description": "Signale les entrées non lues au moment de l’ouverture de la page. Le compteur au-dessus des mois inclut toutes les entrées non lues. Une entrée ajoutée tardivement avec une date dans les 60 derniers jours peut aussi compter comme nouvelle."
+        },
+        {
+          "label": "Historique des versions",
+          "description": "Chaque modification correspond à un fichier dans le dossier changelog.d de l’application. Ces mêmes entrées alimentent le fichier CHANGELOG.md, que la commande changelog régénère."
+        }
+      ]
+    }
+  ]
+}

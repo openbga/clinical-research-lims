@@ -35,6 +35,21 @@ def study_label(study):
 
 
 def register_lookups():
+    from results.selectors import entry_studies, file_studies, instrument_entry_studies
+
+    for name, studies in (
+        ("result-entry-studies", entry_studies),
+        ("instrument-entry-studies", instrument_entry_studies),
+        ("instrument-history-studies", file_studies),
+    ):
+        register(
+            Lookup(
+                name,
+                lambda request, selector=studies: selector(request.user),
+                ("code", "title", "sponsor"),
+                ("code", "pk"),
+            )
+        )
     register(
         Lookup(
             "study-sites",

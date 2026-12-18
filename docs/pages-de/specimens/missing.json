@@ -1,0 +1,53 @@
+{
+  "title": "Als fehlend markieren",
+  "purpose": "Dokumentieren Sie einen gemeldeten Behälter, der ausgeblieben ist.",
+  "summary": "Erfassen Sie, warum ein gemeldeter Behälter fehlt. Die Rückfrage bleibt offen, bis ein verspäteter Eingang erfasst oder die Abweichung dokumentiert gelöst wird. Das Prüfzentrum kann in der Zwischenzeit antworten.",
+  "tasks": [
+    {
+      "title": "Gemeldeten Behälter als fehlend markieren",
+      "steps": [
+        "Prüfen Sie Visite, Barcode und Probenart.",
+        "Geben Sie unter [[Grund]] eine kurze Erklärung ein und wählen Sie [[Als fehlend markieren]]."
+      ]
+    },
+    {
+      "title": "Die Abweichung weiterverfolgen",
+      "steps": [
+        "Prüfen Sie die neue Rückfrage im Probendatensatz und wählen Sie bei Bedarf [[Abweichung zuweisen]].",
+        "Geht der Behälter ein, wählen Sie [[Eingang erfassen]], solange die Rückfrage zum fehlenden Behälter noch offen ist."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Aktion ist nur für gemeldete Behälter mit ausstehendem Eingang verfügbar.",
+    "Für einen fehlenden Behälter gibt es keine Eingangszeit. Er kommt nicht in die Ergebnisarbeitsliste.",
+    "Das Prüfzentrum sieht eine Standardfrage. Ihre interne Feststellung bleibt beim Labor."
+  ],
+  "sections": [
+    {
+      "title": "Grund und Auswirkung",
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld, maximal 500 Zeichen. Beschreiben Sie die Abweichung mit Codes. Der Text wird als interne Feststellung zur Rückfrage über den fehlenden Behälter gespeichert."
+        },
+        {
+          "label": "Als fehlend markieren",
+          "description": "Erhält den Versand, markiert den ganzen Behälter als fehlend und öffnet eine Rückfrage für das Prüfzentrum, auch wenn mehrere Tests vorgesehen sind. Die geplanten Testcodes stehen über dem Formular. Konto und Zeitpunkt werden erfasst. Zeitfenster-Rückfragen bleiben separat."
+        },
+        {
+          "label": "Weitere Bearbeitung",
+          "description": "Geht der passende Behälter ein, wählen Sie „Eingang erfassen“ und geben Sie einen Grund an. Mit „Abweichung lösen“ schließen Sie die Rückfrage ohne Eingang. Danach lässt sich für diese Zeile kein Eingang mehr erfassen."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Bei gesperrter Studie können Sie Behälter nicht als fehlend markieren.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ die nicht leeren Werte an, die das Formular anzeigen kann. Gibt es keine solchen Werte, kehren Sie zum Datensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

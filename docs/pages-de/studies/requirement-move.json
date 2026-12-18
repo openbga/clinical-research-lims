@@ -1,0 +1,59 @@
+{
+  "title": "Test verschieben",
+  "purpose": "Verschieben Sie einen Test in einen anderen Behälter derselben geplanten Visite.",
+  "summary": "Wählen Sie einen anderen Behälter derselben Probenart oder geben Sie einem zusätzlichen Test einen eigenen Behälter. Testcode und Ergebnisformat bleiben erhalten.",
+  "tasks": [
+    {
+      "title": "Einen anderen Behälter teilen",
+      "steps": [
+        "Prüfen Sie die geplante Visite, ihren Zeitpunkt und den im Formular genannten Test.",
+        "Wählen Sie unter [[Zielbehälter]] den ersten Testcode des gewünschten Behälters aus.",
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Test verschieben]]."
+      ]
+    },
+    {
+      "title": "Einem Test einen eigenen Behälter geben",
+      "steps": [
+        "Wählen Sie für einen zusätzlichen Test unter [[Zielbehälter]] die Option [[Separater Behälter]].",
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Test verschieben]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Verschieben oder entfernen Sie alle zusätzlichen Tests, bevor Sie den ersten Test eines Behälters verschieben.",
+    "Ein eigener Behälter für einen gruppierten Test erhöht die erwartete Anzahl um eins. Wechselt ein Test von einem eigenen Behälter zu einem anderen, sinkt sie um eins.",
+    "Der neue Behälter wird im Entwurfsverlauf erfasst. Bereits geplante Visiten behalten die veröffentlichte Zuordnung der Tests."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Zielbehälter",
+          "description": "Pflichtfeld. Behälter auswählen ist der anfängliche Hinweis. Die Liste zeigt andere Behälter derselben Probenart in dieser geplanten Visite mit erstem Testcode und Probenart. Öffnen Sie bei einem nicht verfügbaren Ziel den Entwurf erneut und wählen Sie erneut."
+        },
+        {
+          "label": "Separater Behälter",
+          "description": "Nur verfügbar, wenn der Test einen Behälter teilt. Der verschobene Test wird der erste Test seines eigenen erwarteten Behälters."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld, bis zu 500 Zeichen. Der Änderungsverlauf erfasst Grund, Konto und Zeitpunkt. Lassen Sie identifizierende Angaben weg."
+        },
+        {
+          "label": "Test verschieben",
+          "description": "Ändert den Behälter dieses Tests und erfasst den bisherigen und den neuen Behältercode. Eine Verschiebung zwischen zwei Gruppen ändert die erwartete Behälterzahl nicht."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Die zugewiesene Studienleitung und Laboraufsicht dürfen offene Entwürfe ändern. Administratoren dürfen Entwürfe jeder offenen Studie verwalten. Veröffentlichte Versionen sind schreibgeschützt.",
+        "Abbrechen oder Esc im Dialog schließt das Formular ohne Speichern. Bei einem Feldfehler bleiben die Eingaben erhalten und der Fokus springt zum ersten ungültigen Feld. Öffnen Sie bei einer Änderung am Entwurf das Protokoll erneut und prüfen Sie die aktuelle Visite.",
+        "Wenn eine Studiensperre das Speichern verhindert und Sie noch Zugriff haben, zeigt Übermittelter Text Ihre Eingaben zur Orientierung. Wählen Sie Abbrechen und bestätigen Sie gegebenenfalls Änderungen verwerfen.",
+        "Nach dem Speichern öffnet sich das Protokoll bei der betreffenden Visite, damit Sie die Probenanforderungen prüfen können."
+      ]
+    }
+  ]
+}

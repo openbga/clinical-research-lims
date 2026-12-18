@@ -1,11 +1,15 @@
 """Study-scoped receiving worklists, manifest reconciliation and laboratory decisions."""
 
+from functools import partial
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db.models import Case, IntegerField, Q, When
+from django.db.models import Case, F, IntegerField, Q, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_safe
 
@@ -17,11 +21,13 @@ from core.lists import list_response, return_list_params
 from core.lookups import staff_label
 from core.models import AccessKind, AuditEvent
 from results.permissions import READ_ROLES as RESULT_ROLES
+from studies.locked_forms import locked_form
+from studies.locking import StudyLocked, is_locked
 from studies.models import Visit
 from studies.permissions import staff_studies
 
 from . import forms, services
-from .models import Discrepancy, Specimen
+from .models import ASSIGNMENT_REASONS, Discrepancy, Specimen
 from .permissions import READ_ROLES, RECEIVE_ROLES, can_receive
 from .selectors import staff_discrepancies, staff_specimens, with_owner_status
 
@@ -45,6 +51,18 @@ QUERY_FIELDS = {
     "state": "display_state",
 }
 
+HISTORY_TITLES = {
+    "specimen.registered": gettext_lazy("Specimen registered"),
+    "specimen.missing": gettext_lazy("Specimen missing"),
+    "specimen.received": gettext_lazy("Specimen received"),
+    "specimen.timing_reviewed": gettext_lazy("Specimen timing reviewed"),
+    "specimen.rejected": gettext_lazy("Specimen rejected"),
+    "discrepancy.opened": gettext_lazy("Discrepancy opened"),
+    "discrepancy.answered": gettext_lazy("Discrepancy answered"),
+    "discrepancy.assigned": gettext_lazy("Discrepancy assigned"),
+    "discrepancy.resolved": gettext_lazy("Discrepancy resolved"),
+}
+
 
 @login_required
 @require_safe
@@ -54,16 +72,18 @@ def specimen_list(request):
     require_role(actor, *READ_ROLES)
     return list_response(
         request,
-        queryset=staff_specimens(actor).select_related(*SPECIMEN_RELATED),
+        queryset=staff_specimens(actor)
+        .select_related(*SPECIMEN_RELATED)
+        .prefetch_related("requirement__additional_tests"),
         columns=LIST_FIELDS,
         default_sort="barcode",
         form_class=forms.SpecimenFilter,
         search_fields=("barcode", "visit__participant__study__code", "visit__shipment__reference"),
         filter_fields={"status": "status"},
         template="specimens/list.html",
-        title="Specimens",
+        title=_("Specimens"),
         inline=("status",),
-        placeholder="Barcode, manifest reference or study code",
+        placeholder=_("Barcode, manifest reference or study code"),
     )
 
 
@@ -90,7 +110,10 @@ def discrepancy_list(request):
     return list_response(
         request,
         queryset=with_owner_status(staff_discrepancies(actor))
-        .select_related("specimen__visit__participant__study", "assigned_to")
+        .select_related(
+            "specimen__visit__participant__study", "specimen__requirement", "assigned_to"
+        )
+        .prefetch_related("specimen__requirement__additional_tests")
         .annotate(
             display_state=Case(
                 When(resolved_at__isnull=False, then=2),
@@ -101,15 +124,15 @@ def discrepancy_list(request):
         ),
         columns=QUERY_FIELDS,
         default_sort="-opened",
-        form_class=forms.DiscrepancyFilter,
+        form_class=partial(forms.DiscrepancyFilter, studies=staff_studies(actor)),
         search_fields=("specimen__barcode", "specimen__visit__participant__study__code"),
-        filter_fields={"kind": "kind"},
+        filter_fields={"kind": "kind", "study": "specimen__visit__participant__study"},
         refine=filter_state,
         template="specimens/discrepancies.html",
-        title="Discrepancies",
-        inline=("state",),
+        title=_("Discrepancies"),
+        inline=("state", "study"),
         more=("kind",),
-        placeholder="Barcode or study code",
+        placeholder=_("Barcode or study code"),
     )
 
 
@@ -128,6 +151,7 @@ def _visit(actor, pk):
 def reconcile(request, pk):
     actor = reading_account(request)
     visit = _visit(actor, pk)
+    locked = is_locked(visit.participant.study_id)
     access.note(request, AccessKind.RECORD, target=visit)
     lines = list(
         visit.specimens.filter(parent__isnull=True)
@@ -135,23 +159,35 @@ def reconcile(request, pk):
         .order_by("requirement_id", "pk")
     )
     planned = {line.requirement_id: line for line in lines if line.requirement_id}
-    required = [(req, planned.get(req.pk)) for req in visit.requirements()]
+    required = [
+        (req, planned.get(req.pk))
+        for req in visit.requirements().prefetch_related("additional_tests")
+    ]
+    shipment = getattr(visit, "shipment", None)
     return render(
         request,
         "specimens/reconcile.html",
         {
-            "page_title": "Reconcile visit",
+            "page_title": _("Reconcile visit"),
             "visit": visit,
-            "shipment": getattr(visit, "shipment", None),
+            "shipment": shipment,
+            "incomplete_manifest": shipment is not None
+            and any(line is None for _, line in required),
             "required": required,
             "additional": [line for line in lines if not line.requirement_id],
             "sent": sum(bool(line.barcode) for line in planned.values()),
             "pending": any(line.status == "declared" for line in planned.values()),
+            "held": any(
+                line.status in (Specimen.Status.HELD, Specimen.Status.TIMING) for line in lines
+            ),
             "received": sum(bool(line.received_at) for line in planned.values()),
             "open_queries": Discrepancy.objects.filter(
                 specimen__visit=visit, resolved_at__isnull=True
             ).count(),
-            "can_receive": can_receive(actor) and visit.status == Visit.Status.SCHEDULED,
+            "locked": locked,
+            "can_receive": not locked
+            and can_receive(actor)
+            and visit.status == Visit.Status.SCHEDULED,
         },
     )
 
@@ -173,15 +209,26 @@ def _history(specimen, issues):
     staff = User.objects.only("first_name", "last_name", "username").in_bulk(assigned)
     statuses = dict(Specimen.Status.choices)
     for event in events:
+        event.title = HISTORY_TITLES.get(event.action)
+        event.display_reason = (
+            _(event.reason)
+            if event.action == "discrepancy.assigned"
+            and event.reason in ASSIGNMENT_REASONS.values()
+            else event.reason
+        )
         if event.object_type == Discrepancy._meta.label_lower:
-            event.detail = kinds[event.object_id]
+            event.detail = str(kinds[event.object_id])
             if owner := staff.get(event.after.get("assigned_to")):
-                event.detail += f" · Assigned to {staff_label(owner)}"
+                event.detail += " · " + _("Assigned to %(owner)s") % {"owner": staff_label(owner)}
             if decision := statuses.get(event.after.get("timing_decision")):
-                event.detail += f" · Timing decision · {decision}"
+                event.detail += " · " + _("Timing decision · %(decision)s") % {"decision": decision}
         elif status := statuses.get(event.after.get("status")):
             prior = statuses.get(event.before.get("status"))
-            event.detail = f"{prior} to {status}" if prior else f"Initial status · {status}"
+            event.detail = (
+                _("%(prior)s to %(status)s") % {"prior": prior, "status": status}
+                if prior
+                else _("Initial status · %(status)s") % {"status": status}
+            )
     return events
 
 
@@ -192,6 +239,7 @@ def detail(request, pk):
     actor = reading_account(request)
     require_role(actor, *READ_ROLES)
     specimen = get_object_or_404(staff_specimens(actor).select_related(*SPECIMEN_RELATED), pk=pk)
+    locked = is_locked(specimen.visit.participant.study_id)
     access.note(request, AccessKind.RECORD, target=specimen)
     access.note(request, AccessKind.HISTORY, target=specimen)
     issues = list(
@@ -201,18 +249,30 @@ def detail(request, pk):
     )
     active = [issue for issue in issues if not issue.resolved_at]
     has_missing = any(issue.kind == Discrepancy.Kind.MISSING for issue in active)
+    result_requests = []
+    if (
+        specimen.status == Specimen.Status.ACCEPTED
+        and not active
+        and has_role(actor, *RESULT_ROLES)
+    ):
+        # Include every request, even a masked or closed one. Its own page checks access to details.
+        result_requests = list(
+            specimen.test_requests.order_by(
+                F("requirement__container_id").asc(nulls_first=True), "requirement_id"
+            ).values_list("pk", "requirement__test_code")
+        )
     movements = list(specimen.custody_events.select_related("recorded_by"))
     aliquots = list(specimen.aliquots.order_by("pk"))
-    toc = [("specimen-record", "Specimen record")]
+    toc = [("specimen-record", _("Specimen record"))]
     toc.extend((f"issue-{row.pk}", row.get_kind_display()) for row in issues)
     if aliquots:
-        toc.append(("aliquots", "Aliquots"))
-    toc.extend([("custody", "Custody"), ("history", "History")])
+        toc.append(("aliquots", _("Aliquots")))
+    toc.extend([("custody", _("Custody")), ("history", _("History"))])
     return render(
         request,
         "specimens/detail.html",
         {
-            "page_title": specimen.identifier,
+            "page_title": specimen.display_identifier,
             "list_url": reverse(
                 "specimen-list", query=return_list_params(request, forms.SpecimenFilter)
             ),
@@ -221,33 +281,48 @@ def detail(request, pk):
             "issues": issues,
             "open_issues": active,
             "movements": movements,
-            "location": movements[-1].location if movements else "",
+            "location": movements[-1].display_location if movements else "",
             "aliquots": aliquots,
             "toc": toc if len(toc) >= 4 else [],
             "history": _history(specimen, issues),
-            "can_receive": can_receive(actor),
+            "locked": locked,
+            "can_receive": not locked and can_receive(actor),
             "can_arrive": specimen.status == Specimen.Status.DECLARED
             or (specimen.status == Specimen.Status.MISSING and has_missing),
-            "can_view_result": specimen.status == Specimen.Status.ACCEPTED
-            and not active
-            and has_role(actor, *RESULT_ROLES),
+            "result_requests": result_requests,
         },
     )
 
 
 ACTIONS = {
-    "specimen-dispatch": ("Record dispatch", forms.DispatchForm, services.dispatch),
+    "specimen-dispatch": (gettext_lazy("Record dispatch"), forms.DispatchForm, services.dispatch),
     "specimen-unexpected": (
-        "Record unexpected arrival",
+        gettext_lazy("Record unexpected arrival"),
         forms.UnexpectedForm,
         services.record_unexpected,
     ),
-    "specimen-receive": ("Record receipt", forms.ReceiptForm, services.receive),
-    "specimen-missing": ("Mark missing", forms.MissingForm, services.mark_missing),
-    "specimen-aliquot": ("Record aliquot", forms.AliquotForm, services.record_aliquot),
-    "specimen-custody": ("Record custody transfer", forms.CustodyForm, services.record_custody),
-    "discrepancy-assign": ("Assign discrepancy", forms.AssignForm, services.assign_query),
-    "discrepancy-resolve": ("Resolve discrepancy", forms.ResolveForm, services.resolve_query),
+    "specimen-receive": (gettext_lazy("Record receipt"), forms.ReceiptForm, services.receive),
+    "specimen-missing": (gettext_lazy("Mark missing"), forms.MissingForm, services.mark_missing),
+    "specimen-aliquot": (
+        gettext_lazy("Record aliquot"),
+        forms.AliquotForm,
+        services.record_aliquot,
+    ),
+    "specimen-custody": (
+        gettext_lazy("Record custody transfer"),
+        forms.CustodyForm,
+        services.record_custody,
+    ),
+    "discrepancy-assign": (
+        gettext_lazy("Assign discrepancy"),
+        forms.AssignForm,
+        services.assign_query,
+    ),
+    "discrepancy-resolve": (
+        gettext_lazy("Resolve discrepancy"),
+        forms.ResolveForm,
+        services.resolve_query,
+    ),
 }
 
 
@@ -291,22 +366,28 @@ def action(request, pk):
             target = {"visit_id": pk}
             kwargs = {"visit": visit} if name == "specimen-dispatch" else {}
             back = reverse("reconcile-visit", args=[pk])
-            record = "Reconcile visit"
+            record = _("Reconcile visit")
         else:
             if name.startswith("discrepancy-"):
                 issue = get_object_or_404(
-                    staff_discrepancies(actor).select_related(
+                    staff_discrepancies(actor)
+                    .select_related(
                         "specimen__visit__participant__study",
                         "specimen__visit__participant__site",
                         "specimen__visit__plan",
-                    ),
+                        "specimen__requirement",
+                    )
+                    .prefetch_related("specimen__requirement__additional_tests"),
                     pk=pk,
                 )
                 specimen = issue.specimen
                 target = {"discrepancy_id": pk}
             else:
                 specimen = get_object_or_404(
-                    staff_specimens(actor).select_related(*SPECIMEN_RELATED), pk=pk
+                    staff_specimens(actor)
+                    .select_related(*SPECIMEN_RELATED)
+                    .prefetch_related("requirement__additional_tests"),
+                    pk=pk,
                 )
                 target = {"specimen_id": pk}
             visit = specimen.visit
@@ -316,10 +397,13 @@ def action(request, pk):
             elif name == "discrepancy-resolve":
                 kwargs["timing_decision"] = services.needs_timing_decision(issue, specimen)
             back = reverse("specimen-detail", args=[specimen.pk])
-            record = specimen.identifier
+            record = specimen.display_identifier
+        form = form_class(data, **kwargs)
+        if is_locked(visit.participant.study_id):
+            return locked_form(request, form, back, target=issue or specimen or visit)
         access.note(request, AccessKind.RECORD, target=issue or specimen or visit)
         if not _available(name, visit, specimen, issue):
-            messages.warning(request, "Check the current status before continuing.")
+            messages.warning(request, _("Check the current status before continuing."))
             return redirect(back)
         timing_hold = (
             name == "specimen-receive"
@@ -327,10 +411,11 @@ def action(request, pk):
                 kind=Discrepancy.Kind.WINDOW, resolved_at__isnull=True
             ).exists()
         )
-        form = form_class(data, **kwargs)
     if data is not None and form.is_valid():
         try:
             saved = service(actor=actor, **target, **form.cleaned_data)
+        except StudyLocked:
+            return locked_form(request, form, back)
         except ValidationError as exc:
             if hasattr(exc, "message_dict"):
                 for key, errors in exc.message_dict.items():
@@ -338,7 +423,7 @@ def action(request, pk):
             else:
                 form.add_error(None, exc)
         else:
-            messages.success(request, "Record saved.")
+            messages.success(request, _("Record saved."))
             if name in ("specimen-unexpected", "specimen-aliquot"):
                 return redirect("specimen-detail", pk=saved.pk)
             return redirect(back)

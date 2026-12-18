@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url child=_("Result masking") child_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+{% if form %}
+  {% if intent == "protect" %}
+    {% notice tone="warning" label=_("Permanent protection") class="vr-break-anywhere" %}
+      <p>{% blocktranslate with code=test_code study=study.code %}Protecting {{ code }} in {{ study }} cannot be undone. It covers every past and future result for this local code, including different letter cases and earlier protocol versions.{% endblocktranslate %}</p>
+      <p>{% translate "Only people with a grant and the right role will be able to work with these results or any instrument or sponsor file for this study, including archives. Earlier downloads cannot be recalled." %}</p>
+    {% endnotice %}
+  {% elif intent == "grant" %}
+    {% notice tone="warning" label=_("Study-wide access") class="vr-break-anywhere" %}
+      <p>{% blocktranslate with study=study.code username=recipient.username %}This gives {{ username }} access to all protected results in {{ study }}, including earlier records and any tests protected later.{% endblocktranslate %}</p>
+      <p>{% translate "Their roles still determine which actions they can take and whether they can open instrument and sponsor files, including archives." %}</p>
+    {% endnotice %}
+  {% else %}
+    {% notice tone="warning" label=_("Revoke access") class="vr-break-anywhere" %}
+      {% blocktranslate with study=study.code username=recipient.username %}End the grant for {{ username }} in {{ study }}. If the study has protected tests, a new grant is required to use those results or open instrument and sponsor files. Earlier downloads cannot be recalled.{% endblocktranslate %}
+    {% endnotice %}
+  {% endif %}
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title destructive=destructive %}
+    {% fill note %}<span class="vr-break-anywhere">{{ study.code }} · {% if recipient %}{{ recipient.username }}{% if recipient.get_full_name %} · {{ recipient.get_full_name }}{% endif %}{% if roles %} · {{ roles }}{% endif %}{% if not recipient.is_active %} · {% translate "Account inactive" %}{% endif %}{% else %}{{ test_code }}{% endif %}</span>{% endfill %}
+    {% form_sections form=form %}
+  {% endform_page %}
+{% else %}
+  {% notice tone="warning" label=_("Decision not saved") blocking=True %}
+    {% if study.locked and intent != "revoke" %}
+      {% translate "This study is locked. You can only revoke access." %}
+    {% else %}
+      {% translate "The selection or confirmation changed. Review the current settings before making a new decision." %}
+    {% endif %}
+    {% if unsaved %}<dl class="vr-facts">{% fact label=_("Reason") class="vr-verbatim" wide=True value=unsaved %}</dl>{% endif %}
+    <p><a href="{{ cancel_url }}">{% translate "Review current settings" %}</a></p>
+  {% endnotice %}
+  {% form_actions cancel_url=cancel_url no_submit=True %}{% endform_actions %}
+{% endif %}
+{% endblock %}

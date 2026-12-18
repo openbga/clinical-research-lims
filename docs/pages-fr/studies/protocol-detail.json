@@ -1,0 +1,129 @@
+{
+  "title": "Protocole",
+  "purpose": "Consultez les visites prévues, les points temporels et les contenants attendus pour une version du protocole.",
+  "summary": "Dans une étude ouverte, vous pouvez modifier un brouillon jusqu’à sa publication. La version en vigueur et les versions antérieures affichent le calendrier exact de leurs visites.",
+  "tasks": [
+    {
+      "title": "Compléter un brouillon",
+      "steps": [
+        "Sélectionnez [[Ajouter une visite]], puis renseignez le jour d’étude et la période prévue.",
+        "Dépliez chaque visite et sélectionnez [[Ajouter une exigence]] pour chaque contenant attendu.",
+        "Ouvrez [[Actions]] sur la première analyse et sélectionnez [[Ajouter une analyse]] pour chaque analyse supplémentaire sur ce contenant.",
+        "Vérifiez chaque [[Format du résultat]], unité ou liste de codes autorisés avant de sélectionner [[Publier le protocole]]."
+      ]
+    },
+    {
+      "title": "Repérer les visites incomplètes",
+      "steps": [
+        "Suivez le lien dans [[Calendrier incomplet]] pour accéder à la première visite sans exigence.",
+        "Pour plusieurs visites, utilisez [[Tout déplier]] pour comparer les contenants et les analyses attendus."
+      ]
+    },
+    {
+      "title": "Corriger le brouillon",
+      "steps": [
+        "Dépliez la visite, puis sélectionnez [[Modifier la visite]] pour changer son nom, son point temporel ou sa période.",
+        "Ouvrez le code d’analyse pour le modifier. Sous [[Actions]], choisissez [[Déplacer l’analyse]] ou [[Retirer]].",
+        "Pour retirer une visite entière, retirez d’abord ses exigences.",
+        "Pour corriger le libellé du promoteur avant la publication, sélectionnez [[Modifier la version]]."
+      ]
+    },
+    {
+      "title": "Préparer un amendement",
+      "steps": [
+        "Ouvrez la version en vigueur et sélectionnez [[Commencer un amendement]].",
+        "Si un autre brouillon existe déjà, ouvrez-le depuis l’étude."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le responsable de l’étude et le responsable de la supervision du laboratoire affectés peuvent modifier un brouillon ouvert. Les administrateurs le peuvent pour toute étude ouverte.",
+    "L’avis [[Calendrier incomplet]] s’affiche jusqu’à ce que le brouillon comporte au moins une visite et que chaque visite ait au moins une exigence.",
+    "Les visites déjà programmées conservent la répartition publiée des analyses par contenant et leurs formats de résultat.",
+    "La protection suit le code d’analyse local, même si la casse change. Après la publication, vérifiez quels nouveaux codes exigent une protection distincte.",
+    "La première analyse identifie le contenant. Les analyses d’un même contenant partagent un code-barres."
+  ],
+  "sections": [
+    {
+      "title": "Lecture du calendrier",
+      "items": [
+        {
+          "label": "Accéder à l’étude",
+          "description": "Recherchez une étude par code, titre ou promoteur. Le menu présente les codes et les titres par groupes de 20, dans l’ordre des codes. Sélectionnez Accéder à l’étude pour l’ouvrir. La recherche porte sur toutes les études accessibles, quels que soient les filtres de la liste."
+        },
+        {
+          "label": "Protocole",
+          "description": "Vérifiez l’étude, le promoteur et le libellé de la version. Pour une version publiée, la page indique la personne à l’origine de la publication, ainsi que la date et l’heure. Pour un brouillon, elle indique sa révision."
+        },
+        {
+          "label": "Visites prévues",
+          "description": "Les visites sont classées par jour d’étude. Leur nom et leur point temporel éventuel les identifient. Les jours d’avance et de retard étendent la période autour de la date prévue. Jour exact signifie que les deux marges sont nulles."
+        },
+        {
+          "label": "Tout déplier et Tout replier",
+          "description": "À partir de deux visites, dépliez-les toutes pour comparer les exigences ou repliez-les pour parcourir le calendrier. Vous pouvez aussi ouvrir plusieurs visites séparément. La première s’ouvre par défaut."
+        },
+        {
+          "label": "Calendrier incomplet",
+          "description": "Un calendrier vide nécessite une visite. Sinon, l’avis indique le nombre de visites sans exigence et propose un lien vers la première. La mention Exigence manquante reste visible quand la visite est repliée."
+        },
+        {
+          "label": "Code d’analyse, Contenant et Type d’échantillon",
+          "description": "Chaque ligne correspond à une analyse. Contenant affiche le code de la première analyse sur toutes les lignes qui partagent ce contenant. L’en-tête de la visite compte chaque contenant une seule fois. Aucune exigence indique qu’aucun contenant n’est attendu."
+        },
+        {
+          "label": "Format du résultat",
+          "description": "Numérique indique l’unité de mesure utilisée dans le rapport. Qualitatif désigne une observation courte. Codé affiche les codes dans l’ordre de sélection. La publication fixe le format, l’unité et la liste de codes pour les visites de cette version."
+        },
+        {
+          "label": "Historique",
+          "description": "Jusqu’à 20 événements récents indiquent l’action, le compte, l’heure et le motif éventuel. Les nouvelles modifications affichent le nom et le point temporel d’origine de la visite, même après un changement de nom, ainsi que le code et le format de l’analyse. Un déplacement affiche les deux codes de contenant. Les événements antérieurs gardent leurs détails d’origine."
+        }
+      ]
+    },
+    {
+      "title": "Actions selon la version",
+      "items": [
+        {
+          "label": "Brouillon",
+          "description": "Ajouter une exigence crée un contenant distinct même si un autre utilise le même type d’échantillon. Sélectionnez le code pour modifier l’analyse. Seule une visite vide peut être supprimée. La publication exige au moins une visite et un contenant attendu par visite. Après l’enregistrement, le protocole s’ouvre sur la visite concernée pour vous permettre de vérifier ses exigences."
+        },
+        {
+          "label": "En vigueur",
+          "description": "La dernière version publiée sert aux nouvelles inscriptions. Un responsable peut commencer un amendement si aucun brouillon n’est ouvert."
+        },
+        {
+          "label": "Antérieure",
+          "description": "Vous pouvez consulter le calendrier des visites déjà rattachées à cette version. Pour préparer des modifications, partez de la version en vigueur."
+        },
+        {
+          "label": "Modifications simultanées",
+          "description": "Toute modification de ce brouillon incrémente sa révision. Si une personne l’a modifié ou publié, rechargez le protocole et vérifiez son nouvel état avant de réessayer."
+        },
+        {
+          "label": "Modifier la version",
+          "description": "Permet à un responsable de corriger le libellé du brouillon en indiquant un motif. Les visites du brouillon sont conservées."
+        },
+        {
+          "label": "Masquage des résultats",
+          "description": "Le brouillon d’amendement rappelle aux responsables que la protection suit les codes locaux d’une version à l’autre. Un code différent doit être protégé séparément après publication. Toute personne qui utilise ces paramètres doit avoir la permission Peut gérer le masquage des résultats d’une étude. Les responsables de l’étude et de la supervision du laboratoire doivent être affectés à l’étude. Les administrateurs y accèdent par leur rôle."
+        },
+        {
+          "label": "Actions",
+          "description": "Le menu de la ligne porte le nom de l’analyse et de la visite prévue. Utilisez Tab pour l’atteindre, Entrée pour l’ouvrir, les flèches pour choisir une action et Échap pour le fermer. Si une option est désactivée, lisez l’explication dans le menu."
+        },
+        {
+          "label": "Ajouter une analyse, Déplacer l’analyse et Retirer",
+          "description": "Ajouter une analyse figure dans le menu de la première analyse et reprend son type d’échantillon. Une analyse peut rejoindre un autre contenant du même type lors de cette visite prévue, ou être placée dans son propre contenant si elle en partage un. Déplacez ou retirez les analyses supplémentaires avant la première. Une analyse déjà seule doit avoir un autre contenant admissible."
+        }
+      ]
+    },
+    {
+      "title": "Qui peut ouvrir cette page",
+      "paragraphs": [
+        "Les responsables de l’étude, les responsables de la supervision du laboratoire, le personnel chargé de la réception des échantillons et du service aux clients, les analystes, les responsables de la vérification et les responsables des données voient les études auxquelles ils sont affectés. Les administrateurs voient toutes les études. Les comptes de facturation et du portail n’ont pas accès à cette page.",
+        "Lorsque la mention Étude verrouillée s’affiche, toutes les versions restent consultables. Il faut rouvrir l’étude pour modifier ou publier un brouillon, ou pour commencer un amendement."
+      ]
+    }
+  ]
+}

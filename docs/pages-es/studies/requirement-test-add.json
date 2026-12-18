@@ -1,0 +1,71 @@
+{
+  "title": "Añadir prueba",
+  "purpose": "Añada una prueba solicitada a un recipiente existente de una visita prevista.",
+  "summary": "La prueba adicional comparte tipo de muestra y código de barras con la primera. Asígnele su propio código local y formato de resultado.",
+  "tasks": [
+    {
+      "title": "Compruebe el recipiente",
+      "steps": [
+        "Compruebe la visita, el punto temporal y el código de la primera prueba encima del formulario.",
+        "Compruebe el [[Tipo de muestra]] heredado."
+      ]
+    },
+    {
+      "title": "Guarde la prueba adicional",
+      "steps": [
+        "Introduzca el [[Código de prueba]] y elija el [[Formato del resultado]].",
+        "Introduzca la [[Unidad]] para Numérico o los [[Códigos permitidos]] para Codificado. Deje ambos campos vacíos para Cualitativo.",
+        "Indique un [[Motivo]] y seleccione [[Añadir prueba]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El número de recipientes se mantiene. Use [[Añadir requisito]] en la visita prevista si necesita un recipiente separado.",
+    "El código de prueba debe ser único en esta visita y punto temporal, aunque haya varios recipientes. Cambiar solo las mayúsculas no basta.",
+    "Las visitas ya programadas conservan sus recipientes y solicitudes de prueba originales."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Tipo de muestra",
+          "description": "Solo lectura. Cámbielo en la primera prueba para actualizar todas las del recipiente."
+        },
+        {
+          "label": "Código de prueba",
+          "description": "Obligatorio. Hasta 40 caracteres. Empiece con una letra o cifra. Use solo letras, cifras, puntos, guiones, barras o guiones bajos. Use otro código local si debe cambiar la correspondencia con el patrocinador."
+        },
+        {
+          "label": "Formato del resultado",
+          "description": "Obligatorio. Numérico es la opción inicial y requiere una unidad. Cualitativo admite una observación breve de una línea. Codificado exige que el resultado registrado o importado coincida exactamente con un código permitido."
+        },
+        {
+          "label": "Unidad",
+          "description": "Obligatoria solo para Numérico, hasta 30 caracteres. Use una sola línea sin caracteres de control ni =, +, - o @ al inicio. Deje el campo vacío para otros formatos."
+        },
+        {
+          "label": "Códigos permitidos",
+          "description": "Obligatorios solo para Codificado. Introduzca entre 1 y 100 códigos, uno por línea, en el orden de selección. Aplique las reglas de Código de prueba. Mantenga los ceros iniciales. No se admiten líneas vacías ni códigos que solo difieran en mayúsculas."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. El historial conserva el motivo, la cuenta y la hora. Omita los datos identificativos."
+        },
+        {
+          "label": "Añadir prueba",
+          "description": "Añade la prueba al recipiente de la primera. El protocolo muestra una fila de prueba nueva con el mismo código de recipiente y registra el cambio en Historial."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "El responsable del estudio y el supervisor del laboratorio asignados pueden cambiar un borrador abierto. Los administradores pueden gestionar borradores de cualquier estudio abierto. Las versiones publicadas son de solo lectura.",
+        "Cancelar, o Esc en el cuadro de diálogo, cierra el formulario sin guardar. Si hay un error, el cuadro conserva los datos y coloca el foco en el primer campo no válido. Si cambió el borrador, vuelva a abrir el protocolo y revise la visita antes de intentarlo de nuevo.",
+        "Si el bloqueo del estudio impide guardar y usted conserva el acceso, Texto enviado muestra sus datos como referencia. Elija Cancelar y confirme Descartar cambios si se solicita.",
+        "Al guardar, se abre el protocolo en la visita correspondiente para que pueda revisar sus requisitos."
+      ]
+    }
+  ]
+}

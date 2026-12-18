@@ -1,0 +1,124 @@
+{
+  "title": "Mitteilungen",
+  "purpose": "Sehen Sie die Mitteilungen des Labors für die Anmeldeseite, die Übersicht für Mitarbeitende oder die Startseite des Kundenportals. Nehmen Sie bei Bedarf Mitteilungen zurück.",
+  "summary": "Hier finden Sie Mitteilungen für die Anmeldeseite, die Übersicht für Mitarbeitende und die Startseite des Kundenportals. Nur mit der Rolle „Administration“ können Sie diese Seite öffnen.",
+  "tasks": [
+    {
+      "title": "Mitteilung veröffentlichen",
+      "steps": [
+        "Wählen Sie [[Neue Mitteilung]].",
+        "Geben Sie einen Titel und eine Nachricht ein, wählen Sie die Anzeigeorte und wählen Sie [[Mitteilung veröffentlichen]]."
+      ]
+    },
+    {
+      "title": "Mitteilung ändern",
+      "steps": [
+        "Wählen Sie den Titel der Mitteilung, um das Formular zu öffnen.",
+        "Nehmen Sie die gewünschten Änderungen vor und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Mitteilung von allen Anzeigeorten entfernen",
+      "steps": [
+        "Wählen Sie in der Zeile der Mitteilung [[Zurücknehmen]].",
+        "Bestätigen Sie die Rücknahme im Dialog. Die Mitteilung verschwindet sofort von allen Anzeigeorten."
+      ]
+    },
+    {
+      "title": "Sichtbare oder geplante Mitteilung finden",
+      "steps": [
+        "Wählen Sie unter [[Status]] „Sichtbar“ oder „Geplant“ oder legen Sie unter [[Angezeigt auf]] einen Anzeigeort fest. Wählen Sie [[Anwenden]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nur die Rolle „Administration“ kann die Liste öffnen und Mitteilungen veröffentlichen, ändern oder zurücknehmen. Andere Konten sehen nur aktuelle Mitteilungen für ihre Zielgruppe.",
+    "Zurückgenommene Mitteilungen bleiben mit ihrem Verlauf in der Liste. Sie lassen sich weder ändern noch erneut anzeigen. Veröffentlichen Sie bei Bedarf eine neue Mitteilung.",
+    "Mitteilungen auf der Anmeldeseite sind öffentlich und ohne Anmeldung lesbar. Geben Sie dort keine Kundendaten oder vertraulichen Informationen an.",
+    "Eine geplante Mitteilung erscheint ab „Anzeigen ab“ bis zu einem gegebenenfalls festgelegten „Anzeigen bis“. Die Anwendung ermittelt den Status aus diesen Zeitpunkten."
+  ],
+  "sections": [
+    {
+      "title": "Suche und Aktionen",
+      "items": [
+        {
+          "label": "Suchen",
+          "description": "Durchsucht Titel und Nachrichtentext unabhängig von der Groß- und Kleinschreibung."
+        },
+        {
+          "label": "Status",
+          "description": "„Beliebiger Status“, „Sichtbar“ (wird derzeit angezeigt), „Geplant“ (beginnt später), „Beendet“ (Anzeigeende erreicht) oder „Zurückgenommen“."
+        },
+        {
+          "label": "Angezeigt auf",
+          "description": "„Beliebiger Ort“, „Anmeldeseite“, „Mitarbeitende“ oder „Kundenportal“. Bei gewähltem Ort erscheinen nur Mitteilungen für diesen Ort."
+        },
+        {
+          "label": "Neue Mitteilung",
+          "description": "Öffnet das Formular zum Veröffentlichen einer Mitteilung."
+        },
+        {
+          "label": "Titel",
+          "description": "Der verlinkte Titel öffnet das Formular zur Mitteilung. Zurückgenommene Mitteilungen öffnen sich schreibgeschützt."
+        },
+        {
+          "label": "Zurücknehmen",
+          "description": "Erscheint in jeder Zeile, deren Mitteilung noch nicht zurückgenommen wurde. Der Dialog „Mitteilung zurücknehmen“ erklärt, dass die Mitteilung sofort von allen Anzeigeorten verschwindet und sich weder erneut anzeigen noch ändern lässt. Nach der Bestätigung erscheint eine Meldung zur Rücknahme."
+        }
+      ]
+    },
+    {
+      "title": "Spalten",
+      "items": [
+        {
+          "label": "Titel",
+          "description": "Titel der Mitteilung. Immer sichtbar und sortierbar."
+        },
+        {
+          "label": "Status",
+          "description": "„Sichtbar“, „Geplant“, „Beendet“ oder „Zurückgenommen“. Beim Seitenaufruf berechnet die Anwendung den Status anhand der Rücknahme sowie der Zeitpunkte „Anzeigen ab“ und „Anzeigen bis“. Sortierbar."
+        },
+        {
+          "label": "Angezeigt auf",
+          "description": "Zeigt die Anzeigeorte „Anmeldeseite“, „Mitarbeitende“ oder „Kundenportal“. Die Spalte ist nicht sortierbar."
+        },
+        {
+          "label": "Wichtigkeit",
+          "description": "„Hinweis“ oder „Wichtig“. Sortierbar."
+        },
+        {
+          "label": "Anzeigen ab",
+          "description": "Beginn der Anzeige in der Zeitzone des Labors. Sortierbar. Standardmäßig steht der jüngste Beginn zuerst."
+        },
+        {
+          "label": "Anzeigen bis",
+          "description": "Ende der Anzeige. Ein Strich steht für eine Anzeige ohne festgelegtes Ende. Sortierbar."
+        },
+        {
+          "label": "Aktionen",
+          "description": "Enthält die Schaltfläche „Zurücknehmen“. Die Spalte ist immer sichtbar."
+        }
+      ]
+    },
+    {
+      "title": "Tabelleneinstellungen",
+      "paragraphs": [
+        "Bei einem ungültigen Filter bleibt die Tabelle leer und zeigt „Diese Filter können nicht angewendet werden“. Auch bei einer ungültigen Zeilenzahl bleibt die Tabelle bis zur Korrektur leer. Sind noch keine Mitteilungen vorhanden, schlägt die Seite etwa eine Feiertagsschließung oder geplante Wartung vor und bietet „Neue Mitteilung“ an."
+      ],
+      "items": [
+        {
+          "label": "Anwenden, Weitere Filter, Alle zurücksetzen",
+          "description": "„Anwenden“ kombiniert Suche und Filter und führt zu Seite 1 zurück. „Alle zurücksetzen“ erscheint bei einem aktiven Filter. Entfernen Sie eine Filtermarke, um nur das entsprechende Kriterium zu löschen."
+        },
+        {
+          "label": "Spalten",
+          "description": "Blenden Sie Spalten ein oder aus oder ändern Sie deren Reihenfolge. „Titel“ und „Aktionen“ bleiben sichtbar. Die Anordnung wird für Ihr Konto gespeichert. „Spalten zurücksetzen“ stellt die Voreinstellung wieder her."
+        },
+        {
+          "label": "Zeilen pro Seite",
+          "description": "Voreingestellt sind 25 Zeilen. Wählen Sie 25, 50 oder 100 und dann „Anzeigen“. Unter der Tabelle stehen der sichtbare Zeilenbereich und die Gesamtzahl."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "title": "Importar resultados",
+  "purpose": "Registre el primer resultado de cada solicitud de prueba de un único estudio a partir de un archivo CSV.",
+  "summary": "Elija un estudio abierto que tenga asignado. Compruebe cada fila del CSV de hasta 100 resultados antes de confirmar. Cualquier error detiene la importación. Los aprobados requieren revisión independiente.",
+  "tasks": [
+    {
+      "title": "Preparar un archivo",
+      "steps": [
+        "Seleccione [[Descargar plantilla CSV]] y conserve el orden original de las columnas del encabezado.",
+        "Use una fila por prueba pendiente de un primer registro. Haga coincidir exactamente el código de barras y el de prueba. Incluya la unidad en resultados numéricos.",
+        "Introduzca el valor y escriba pass o hold en qc. Indique un motivo para cada retención.",
+        "Guarde el archivo CSV en UTF-8. Omita los datos identificativos en todas las columnas."
+      ]
+    },
+    {
+      "title": "Comprobar y guardar los resultados",
+      "steps": [
+        "Elija un [[Estudio]] y seleccione o arrastre el [[Archivo CSV]].",
+        "Seleccione [[Vista previa de resultados]]. Compare el estudio, el número de resultados y el número de retenciones con su fuente.",
+        "Compruebe el formato, el valor, la unidad si procede, el control de calidad y el motivo. Seleccione [[Confirmar importación]] en un plazo de 15 minutos."
+      ]
+    },
+    {
+      "title": "Resolver un error",
+      "steps": [
+        "Use los números de línea para localizar las filas afectadas. El primer resultado está en la línea 2.",
+        "En Resultados, busque la solicitud por código de barras y código de prueba. Compruebe su estado. Para corregir un resultado, abra esa solicitud.",
+        "Corrija el archivo, vuelva a seleccionarlo y elija [[Vista previa de resultados]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Los analistas y los supervisores del laboratorio asignados pueden importar resultados. Los administradores pueden hacerlo en cualquier estudio abierto.",
+    "Cancele la vista previa para elegir otro archivo. La aplicación no guarda borradores ni el archivo cargado.",
+    "Puede combinar primeros registros numéricos, cualitativos y codificados. Una retención impide la revisión hasta que una nueva revisión supere el control de calidad.",
+    "Puede importar los primeros resultados a los que tenga acceso en un estudio con pruebas protegidas. Una sola prueba enmascarada bloquea todo el archivo.",
+    "Un código de barras puede aparecer una vez por cada prueba publicada. Compruebe ambos códigos antes de confirmar."
+  ],
+  "sections": [
+    {
+      "title": "Requisitos del archivo",
+      "paragraphs": [
+        "Este formulario usa la plantilla CSV de seis columnas. Para comprobar un archivo de instrumento INS1, vuelva a Resultados y abra Archivos de instrumentos. INS1 exige acceso a los archivos de instrumentos del estudio incluso si todas las filas corresponden a pruebas sin protección.",
+        "Use un archivo .csv de hasta 128 KiB con entre 1 y 100 resultados. Separe los campos con comas. Ponga entre comillas los campos con comas y duplique las comillas que contengan. Mantenga cada resultado en una sola línea con los seis campos, aunque el motivo esté vacío.",
+        "Un ejemplo numérico es EX-123,MX1,AU,5.060,pass, con una coma final para el motivo vacío. Un ejemplo codificado es EX-456,MX1,,007,pass, con la unidad vacía. Omita los datos identificativos y las asignaciones de tratamiento en todos los campos."
+      ],
+      "items": [
+        {
+          "label": "barcode",
+          "description": "Use el código de barras de un recipiente recibido y aceptado en el estudio seleccionado, sin discrepancias abiertas. El mismo código de barras puede aparecer en varias filas si las pruebas son distintas."
+        },
+        {
+          "label": "test_code",
+          "description": "Haga coincidir el código de prueba publicado para ese recipiente, respetando mayúsculas y minúsculas. Si se repite la combinación de código de barras y código de prueba, la comprobación falla."
+        },
+        {
+          "label": "unit",
+          "description": "Para resultados numéricos, copie exactamente la unidad del protocolo. Para resultados cualitativos y codificados, deje el campo vacío. Conserve las dos comas."
+        },
+        {
+          "label": "value",
+          "description": "El requisito publicado de la solicitud fija el formato. Introduzca un resultado observado. Si no hay resultado, gestione la solicitud directamente."
+        },
+        {
+          "label": "Numérico",
+          "description": "Use un punto decimal con hasta 12 dígitos a cada lado. Incluya un cero inicial en las fracciones y un signo menos para los valores negativos. Se conservan los ceros finales. La vista previa muestra el número tal como se registrará."
+        },
+        {
+          "label": "Cualitativo",
+          "description": "Introduzca de 1 a 100 caracteres en una sola línea, sin caracteres de control y sin =, +, - ni @ como primer carácter. No se admiten observaciones vacías. Se recortan los espacios de los extremos."
+        },
+        {
+          "label": "Codificado",
+          "description": "Copie exactamente un código permitido, incluidas las mayúsculas, minúsculas y los ceros iniciales. En una hoja de cálculo, trate el campo como texto."
+        },
+        {
+          "label": "qc",
+          "description": "Introduzca pass si el resultado está listo para revisión o hold para bloquear la revisión. Use minúsculas."
+        },
+        {
+          "label": "reason",
+          "description": "Obligatorio para una retención y opcional para un resultado aprobado. Use hasta 500 caracteres y omita todos los identificadores personales."
+        }
+      ]
+    },
+    {
+      "title": "Vista previa y confirmación",
+      "paragraphs": [
+        "Estudio solo muestra los estudios abiertos a los que tiene acceso. El bloqueo impide tanto la vista previa como la confirmación, incluso si esta se inició antes del bloqueo.",
+        "Puede importar una prueba accesible aunque otra prueba del mismo código de barras esté protegida. Una prueba enmascarada o un código de prueba desconocido en un código de barras con una prueba enmascarada bloquea todo el archivo antes de comprobar los valores.",
+        "En Resultados propuestos, la columna Muestra indica el código de barras y, en un recipiente compartido, el código de prueba. Línea indica la línea física del archivo a partir de la 2. Prueba muestra el código publicado y el formato de esa fila. Valor del resultado muestra el valor exacto y, si es numérico, la unidad. Control de calidad y Motivo indican la decisión propuesta y su explicación, si la hay.",
+        "La confirmación vuelve a comprobar el acceso, que el estudio siga abierto y cada solicitud. Si se cierra una solicitud, se guarda un registro o cambia el estudio o su autorización, vuelva a comprobar el archivo y genere una nueva vista previa si aún tiene acceso.",
+        "Una importación correcta guarda juntos todos los valores y decisiones de control de calidad. El registro de auditoría conserva la referencia común del lote y los números de línea originales. En Resultados, abra la fila de la prueba que quiera comprobar. Los registros que superaron el control de calidad aún requieren una revisión independiente.",
+        "No se puede hacer un primer registro en una solicitud cerrada o que ya tenga un registro. Una muestra no apta, incluida una con una discrepancia abierta, también impide el registro.",
+        "Cancelar desde la vista previa vuelve al formulario de carga. Cancelar desde el formulario vuelve a Resultados. Si la vista previa caducó o se abrió antes de la actualización para varias pruebas por recipiente, genere otra y confirme en un plazo de 15 minutos."
+      ]
+    }
+  ]
+}

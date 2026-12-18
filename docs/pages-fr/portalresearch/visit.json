@@ -1,0 +1,142 @@
+{
+  "title": "Visite d’étude",
+  "purpose": "Vérifiez les exigences d’une visite planifiée et suivez l’expédition du centre.",
+  "summary": "Avant d’expédier, vérifiez les contenants attendus pour cette visite. Une fois le manifeste enregistré, suivez le statut de chaque contenant et répondez aux demandes adressées à votre centre.",
+  "tasks": [
+    {
+      "title": "Préparer une déclaration",
+      "steps": [
+        "Vérifiez le code du participant, la date prévue et le [[Centre]] d’après vos dossiers.",
+        "Vérifiez la [[Version du protocole]] et comparez les [[Codes d’analyse]] des [[Contenants attendus]] aux contenants à expédier.",
+        "Sélectionnez [[Enregistrer l’expédition]] pour saisir la déclaration du centre."
+      ]
+    },
+    {
+      "title": "Suivre une expédition",
+      "steps": [
+        "Sélectionnez [[Manifeste d’expédition]] pour consulter la déclaration d’origine, puis revenez à cette visite.",
+        "Consultez [[Contenants]] pour vérifier les derniers statuts de réception et les éventuelles arrivées imprévues.",
+        "Sous [[Demandes du laboratoire]], sélectionnez [[Répondre à la demande]] à côté de la question à laquelle vous pouvez répondre."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Réponse requise]] signifie qu’au moins une demande attend la réponse du centre. Sélectionnez [[Consultez les demandes ouvertes]] pour accéder à la liste.",
+    "[[Manifeste enregistré]] confirme la déclaration. Pour connaître l’heure réelle de réception d’un contenant, consultez la colonne [[Reçu]].",
+    "[[Hors de la période]] concerne la date du prélèvement. Une expédition ultérieure ne déclenche pas à elle seule une demande sur le moment du prélèvement.",
+    "Après la réponse du centre, le laboratoire vérifie la demande. Seul le laboratoire peut la résoudre.",
+    "Le portail affiche les codes prévus et le statut des contenants. Les résultats, les décisions sur les demandes et les notes internes restent au laboratoire."
+  ],
+  "sections": [
+    {
+      "title": "Détails de la visite",
+      "paragraphs": [
+        "Votre accès au portail doit encore couvrir le centre et son organisme, tous deux actifs. Le centre doit toujours être affecté à l’étude. Si un lien enregistré vers une visite cesse de fonctionner, consultez Visites d’étude ou contactez le laboratoire."
+      ],
+      "items": [
+        {
+          "label": "Visites d’étude",
+          "description": "Renvoie à la liste avec les filtres du lien vers la visite, s’ils sont disponibles."
+        },
+        {
+          "label": "En-tête de la visite",
+          "description": "Nom de la visite et temps de visite, le cas échéant, codes de l’étude et du participant, et date prévue. Vérifiez ces éléments avant de faire une déclaration ou de répondre."
+        },
+        {
+          "label": "Statut de la visite",
+          "description": "En attente d’expédition indique qu’aucune déclaration n’a été enregistrée. Manifeste enregistré indique qu’elle existe. Réponse requise est prioritaire lorsqu’une question attend la réponse du centre. Consultez les demandes ouvertes renvoie à Demandes du laboratoire. Pour une visite au statut Manquée ou Annulée, le calendrier s’affiche sans action d’expédition ni contenant attendu. Contactez le laboratoire pour corriger le statut. Quand l’indication Étude verrouillée apparaît, vous pouvez encore consulter la visite, son manifeste et ses réponses tant que votre accès au centre est valide. Contactez le laboratoire si une correction est nécessaire."
+        },
+        {
+          "label": "Centre",
+          "description": "Nom du centre et son code dans cette étude."
+        },
+        {
+          "label": "Version du protocole",
+          "description": "Calendrier publié utilisé pour cette visite. Les versions ultérieures ne modifient pas ses exigences."
+        },
+        {
+          "label": "Référence du manifeste",
+          "description": "Référence saisie lors de l’enregistrement de la déclaration par le centre ou le laboratoire. Heure d’expédition indique l’heure fournie, qui correspond à l’enregistrement de l’omission si rien n’a été expédié."
+        },
+        {
+          "label": "Période prévue",
+          "description": "Les première et dernière dates autorisées par le protocole de la visite sont incluses. Si une seule date est indiquée, la période se limite à cette journée. Le fuseau horaire affiché sous les dates est celui du laboratoire."
+        },
+        {
+          "label": "Heure de prélèvement",
+          "description": "Heure réelle indiquée pour la visite. Inconnue signifie qu’aucune heure n’a été saisie et qu’aucune comparaison de dates n’a pu être faite. L’heure enregistrée s’affiche dans le fuseau horaire du laboratoire utilisé pour la déclaration."
+        },
+        {
+          "label": "Hors de la période",
+          "description": "La date du prélèvement précède ou suit la période prévue dans le fuseau horaire enregistré. Chaque code-barres déclaré donne lieu à une demande distincte sur le moment du prélèvement. Le moment du prélèvement déclaré reste visible après la vérification."
+        }
+      ]
+    },
+    {
+      "title": "Avant et après l’expédition",
+      "items": [
+        {
+          "label": "Contenants attendus",
+          "description": "Une ligne par contenant physique attendu. Codes d’analyse affiche toutes les analyses prévues sur le contenant, en commençant par le code de la première. Contactez le laboratoire s’il n’y a aucune ligne."
+        },
+        {
+          "label": "Enregistrer l’expédition",
+          "description": "Ouvre la déclaration si l’étude est déverrouillée et que la visite est planifiée sans manifeste. Le laboratoire doit rétablir toute visite manquée ou annulée avant que l’action soit de nouveau disponible."
+        },
+        {
+          "label": "Manifeste d’expédition",
+          "description": "Ouvre la déclaration d’origine en lecture seule une fois enregistrée. Contactez le laboratoire si vous repérez une erreur."
+        },
+        {
+          "label": "Contenants",
+          "description": "Après la déclaration, le total comprend les lignes déclarées de la visite et les arrivées imprévues. Si aucune ligne ne s’affiche, demandez au laboratoire de vérifier le manifeste."
+        },
+        {
+          "label": "Code-barres ou ligne",
+          "description": "Identifiant du contenant ou numéro de ligne si l’omission a été déclarée. Utilisez-le pour retrouver les demandes correspondantes ci-dessous."
+        },
+        {
+          "label": "Bloqué en raison du moment du prélèvement",
+          "description": "Le laboratoire a reçu le contenant et doit vérifier le moment du prélèvement. La réponse du centre ne suffit pas à lever ce blocage. Une demande distincte peut rester ouverte pour le même contenant."
+        },
+        {
+          "label": "Statut",
+          "description": "Le statut vaut pour le contenant entier. En attente de réception signifie qu’un code-barres a été déclaré. Non expédié indique une omission confirmée. Manquant signifie que le laboratoire n’a pas retrouvé un contenant déclaré. Un contenant reçu peut porter le statut Accepté, Bloqué ou Rejeté."
+        },
+        {
+          "label": "Type d’échantillon et Codes d’analyse",
+          "description": "Le type d’échantillon enregistré et les codes prévus de la ligne. Imprévu signale une arrivée supplémentaire sans exigence correspondante. La liste affiche le statut du contenant physique, y compris s’il est partagé par plusieurs analyses."
+        },
+        {
+          "label": "Reçu",
+          "description": "Heure de réception enregistrée par le laboratoire. Un tiret indique qu’aucune réception n’a été consignée pour cette ligne."
+        }
+      ]
+    },
+    {
+      "title": "Demandes du laboratoire",
+      "items": [
+        {
+          "label": "Contenant",
+          "description": "Code-barres ou numéro de ligne et type d’écart. Le total comprend les demandes résolues. Si la section est vide, il n’y a eu aucune demande pour cette visite."
+        },
+        {
+          "label": "Question",
+          "description": "Question envoyée par le laboratoire au centre et heure d’ouverture."
+        },
+        {
+          "label": "Statut",
+          "description": "Réponse requise indique qu’une demande ouverte attend une réponse du centre. Le centre a répondu indique que la demande est en attente de vérification par le laboratoire. Résolu indique quand le laboratoire a clos la demande, avec ou sans réponse du centre."
+        },
+        {
+          "label": "Réponse du centre",
+          "description": "La réponse enregistrée et son heure. Sans réponse s’affiche si aucune réponse n’a été donnée et que la demande est close ou l’étude verrouillée."
+        },
+        {
+          "label": "Répondre à la demande",
+          "description": "Envoie une seule réponse au nom du centre pour la demande. Plusieurs demandes sur le même contenant peuvent nécessiter des réponses distinctes. Cette action est réservée aux demandes ouvertes sans réponse tant que l’étude est déverrouillée. Rechargez la visite si quelqu’un a déjà répondu ou si le laboratoire a clos la demande."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1015 @@
+# OpenBGA Clinical Research LIMS — Results — Deutsch
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Deutsch\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: csv_entry.py:22
+msgid "This preview is invalid or expired. Choose the file and preview it again."
+msgstr "Die Vorschau ist ungültig oder abgelaufen. Wählen Sie die Datei aus und öffnen Sie die Vorschau erneut."
+
+#: csv_entry.py:47
+msgid "Choose a CSV file no larger than 128 KiB."
+msgstr "Wählen Sie eine CSV-Datei mit höchstens 128 KiB aus."
+
+#: csv_entry.py:51
+msgid "Save the CSV file as UTF-8 and try again."
+msgstr "Speichern Sie die CSV-Datei mit UTF-8-Kodierung und versuchen Sie es erneut."
+
+#: csv_entry.py:56
+msgid "Use the column names and order from the CSV template."
+msgstr "Übernehmen Sie die Spaltennamen und ihre Reihenfolge aus der CSV-Vorlage."
+
+#: csv_entry.py:59
+msgid "Include at most 100 result rows per file."
+msgstr "Die Datei darf höchstens 100 Ergebniszeilen enthalten."
+
+#: csv_entry.py:62
+#, python-format
+msgid "Line %(line)s needs six fields, including a reason column."
+msgstr "Zeile %(line)s muss sechs Felder einschließlich der Spalte für den Grund enthalten."
+
+#: csv_entry.py:66
+#, python-format
+msgid "Line %(line)s contains a line break or a null character."
+msgstr "Zeile %(line)s enthält einen Zeilenumbruch oder ein Nullzeichen."
+
+#: csv_entry.py:71
+#, python-format
+msgid "Check the CSV formatting at line %(line)s."
+msgstr "Prüfen Sie das CSV-Format in Zeile %(line)s."
+
+#: csv_entry.py:74
+msgid "Add at least one row after the header."
+msgstr "Fügen Sie nach der Kopfzeile mindestens eine Zeile hinzu."
+
+#: forms.py:17 templates/results/worklist.html:15
+msgid "Status"
+msgstr "Status"
+
+#: forms.py:17
+msgid "All statuses"
+msgstr "Alle Status"
+
+#: forms.py:24 forms.py:49 forms.py:61 templates/results/detail.html:37
+#: templates/results/import.html:19
+msgid "Result value"
+msgstr "Ergebniswert"
+
+#: forms.py:28
+msgid "Use a decimal point. Include trailing zeros to record the reported precision."
+msgstr "Verwenden Sie einen Dezimalpunkt. Geben Sie nachgestellte Nullen ein, um die angegebene Genauigkeit zu erfassen."
+
+#: forms.py:32 templates/results/detail.html:38
+#: templates/results/import.html:19
+msgid "Quality control"
+msgstr "Qualitätskontrolle"
+
+#: forms.py:33
+msgid "Choose a disposition"
+msgstr "Bewertung auswählen"
+
+#: forms.py:34
+msgid "Only a passed result goes to independent review."
+msgstr "Nur Ergebnisse mit bestandener Qualitätskontrolle gehen in die unabhängige Prüfung."
+
+#: forms.py:37 forms.py:86 templates/results/import.html:19
+msgid "Reason"
+msgstr "Grund"
+
+#: forms.py:41
+msgid "Required for a hold or a new revision. Leave out identifying details."
+msgstr "Bei einer Sperre oder einer neuen Revision erforderlich. Lassen Sie identifizierende Angaben weg."
+
+#: forms.py:52
+msgid "Choose a code"
+msgstr "Code auswählen"
+
+#: forms.py:55
+msgid "Choose a code from this test’s list."
+msgstr "Wählen Sie einen Code aus der Liste für diesen Test."
+
+#: forms.py:56
+msgid "Choose the exact code from this protocol version."
+msgstr "Wählen Sie den exakten Code aus dieser Protokollversion."
+
+#: forms.py:68
+msgid "Use one line of up to 100 characters. Leave out identifying details and treatment assignments. Do not start with =, +, - or @."
+msgstr "Geben Sie eine Zeile mit höchstens 100 Zeichen ein. Lassen Sie identifizierende Angaben und Behandlungszuweisungen weg. Beginnen Sie nicht mit =, +, - oder @."
+
+#: forms.py:81
+msgid "Decision"
+msgstr "Entscheidung"
+
+#: forms.py:82
+msgid "Choose a decision"
+msgstr "Entscheidung auswählen"
+
+#: forms.py:83
+msgid "Release makes this revision available for a sponsor transfer."
+msgstr "Mit der Freigabe kann diese Revision in einen Sponsortransfer aufgenommen werden."
+
+#: forms.py:90
+msgid "Required when returning a result. Leave out identifying details."
+msgstr "Bei einer Rückgabe erforderlich. Lassen Sie identifizierende Angaben weg."
+
+#: forms.py:96 templates/results/action.html:9 templates/results/detail.html:56
+#: templates/results/worklist.html:16
+msgid "Study"
+msgstr "Studie"
+
+#: forms.py:98
+msgid "Choose a study"
+msgstr "Studie auswählen"
+
+#: forms.py:100
+msgid "Choose an open study. Every specimen in the file must belong to it."
+msgstr "Wählen Sie eine offene Studie aus. Alle Proben in der Datei müssen zu dieser Studie gehören."
+
+#: forms.py:103
+msgid "CSV file"
+msgstr "CSV-Datei"
+
+#: forms.py:106
+msgid "Choose a file with the .csv extension."
+msgstr "Wählen Sie eine Datei mit der Erweiterung .csv."
+
+#: forms.py:108
+msgid "Use UTF-8. Include up to 100 result rows in a file of at most 128 KiB."
+msgstr "Verwenden Sie UTF-8. Die Datei darf bis zu 100 Ergebniszeilen und höchstens 128 KiB umfassen."
+
+#: forms.py:117
+msgid "Choose one CSV file at a time."
+msgstr "Wählen Sie jeweils nur eine CSV-Datei aus."
+
+#: models.py:17
+msgctxt "result QC disposition"
+msgid "Passed"
+msgstr "Bestanden"
+
+#: models.py:18
+msgctxt "result QC disposition"
+msgid "On hold"
+msgstr "Zurückgestellt"
+
+#: models.py:22
+msgctxt "result review decision"
+msgid "Release"
+msgstr "Freigeben"
+
+#: models.py:23
+msgctxt "result review decision"
+msgid "Return for correction"
+msgstr "Zur Korrektur zurückgeben"
+
+#: models.py:94
+#, python-format
+msgctxt "result history"
+msgid "Revision %(revision)s · %(value)s · QC %(qc)s"
+msgstr "Revision %(revision)s · %(value)s · QK %(qc)s"
+
+#: selectors.py:18
+msgid "Awaiting entry"
+msgstr "Erfassung ausstehend"
+
+#: selectors.py:19 templates/results/detail.html:22
+msgid "QC hold"
+msgstr "QK-Sperre"
+
+#: selectors.py:20
+msgid "Awaiting review"
+msgstr "Prüfung ausstehend"
+
+#: selectors.py:21
+msgid "Returned"
+msgstr "Zurückgegeben"
+
+#: selectors.py:22
+msgid "Released"
+msgstr "Freigegeben"
+
+#: services.py:41
+msgid "This result changed. Open the specimen again and check the latest revision."
+msgstr "Das Ergebnis wurde geändert. Öffnen Sie die Probe erneut und prüfen Sie die neueste Revision."
+
+#: services.py:49
+msgid "Use an allowed code exactly as listed for this test."
+msgstr "Geben Sie einen zulässigen Code genau so ein, wie er für diesen Test in der Liste steht."
+
+#: services.py:54
+msgid "Enter an observation of 1 to 100 characters."
+msgstr "Geben Sie eine Beobachtung mit 1 bis 100 Zeichen ein."
+
+#: services.py:61
+msgid "Check the result format on the protocol."
+msgstr "Prüfen Sie das Ergebnisformat im Protokoll."
+
+#: services.py:66
+msgid "Enter a number with up to 12 digits before and 12 after the decimal point."
+msgstr "Geben Sie eine Zahl mit bis zu 12 Stellen vor und bis zu 12 Stellen nach dem Dezimalpunkt ein."
+
+#: services.py:81
+msgid "Enter a reason of at most 500 characters."
+msgstr "Geben Sie einen Grund mit höchstens 500 Zeichen ein."
+
+#: services.py:83
+msgid "Give a reason for this change."
+msgstr "Geben Sie einen Grund für diese Änderung an."
+
+#: services.py:111
+msgid "This specimen is no longer available for testing."
+msgstr "Diese Probe steht nicht mehr für die Untersuchung zur Verfügung."
+
+#: services.py:124
+msgid "An independent reviewer must release or return this revision first."
+msgstr "Eine unabhängige prüfende Person muss diese Revision zuerst freigeben oder zurückgeben."
+
+#: services.py:127
+msgid "Choose a quality control disposition."
+msgstr "Wählen Sie eine Bewertung für die Qualitätskontrolle aus."
+
+#: services.py:139
+msgid "An amendment must change the value, precision or QC disposition."
+msgstr "Eine Änderung muss den Wert, die Genauigkeit oder die Bewertung der Qualitätskontrolle ändern."
+
+#: services.py:187
+#, python-format
+msgid "Line %(line)s repeats a barcode already in this file."
+msgstr "Zeile %(line)s wiederholt einen Barcode aus dieser Datei."
+
+#: services.py:191
+#, python-format
+msgid "Line %(line)s has no specimen awaiting entry in this study. Check the barcode."
+msgstr "Zeile %(line)s gehört zu keiner Probe dieser Studie, für die ein Ergebnis zu erfassen ist. Prüfen Sie den Barcode."
+
+#: services.py:198
+#, python-format
+msgid "Line %(line)s must match the protocol test code and unit exactly."
+msgstr "Testcode und Einheit in Zeile %(line)s müssen exakt mit dem Protokoll übereinstimmen."
+
+#: services.py:206
+#, python-format
+msgid "Line %(line)s. %(error)s"
+msgstr "Zeile %(line)s. %(error)s"
+
+#: services.py:255
+msgid "A specimen changed after preview. Check the file and preview again."
+msgstr "Eine Probe wurde nach der Vorschau geändert. Prüfen Sie die Datei und öffnen Sie die Vorschau erneut."
+
+#: services.py:268
+msgid "This specimen has no result awaiting review."
+msgstr "Für diese Probe liegt kein Ergebnis zur Prüfung vor."
+
+#: services.py:270
+msgid "Another person must review this result."
+msgstr "Eine andere Person muss dieses Ergebnis prüfen."
+
+#: services.py:272
+msgid "Choose a review decision."
+msgstr "Wählen Sie eine Prüfentscheidung aus."
+
+#: templates/results/action.html:3 templates/results/detail.html:3
+#: templates/results/import.html:3 templates/results/worklist.html:7
+#: views.py:55
+msgid "Results"
+msgstr "Ergebnisse"
+
+#: templates/results/action.html:10 templates/results/detail.html:57
+msgid "Protocol version"
+msgstr "Protokollversion"
+
+#: templates/results/action.html:11 templates/results/detail.html:59
+msgid "Visit"
+msgstr "Visite"
+
+#: templates/results/action.html:12
+msgid "Specimen type"
+msgstr "Probenart"
+
+#: templates/results/action.html:13 templates/results/detail.html:35
+msgid "Result format"
+msgstr "Ergebnisformat"
+
+#: templates/results/action.html:15
+msgid "Revision"
+msgstr "Revision"
+
+#: templates/results/action.html:16
+msgid "Recorded value"
+msgstr "Erfasster Wert"
+
+#: templates/results/action.html:18
+msgid "Previous release"
+msgstr "Vorherige Freigabe"
+
+#: templates/results/action.html:18
+#, python-format
+msgid "%(value)s (revision %(revision)s)"
+msgstr "%(value)s (Revision %(revision)s)"
+
+#: templates/results/action.html:20
+msgid "QC"
+msgstr "QK"
+
+#: templates/results/action.html:21 templates/results/detail.html:39
+#: templates/results/detail.html:65
+msgid "Entered by"
+msgstr "Erfasst von"
+
+#: templates/results/action.html:22 templates/results/detail.html:41
+msgid "Entry reason"
+msgstr "Grund für die Erfassung"
+
+#: templates/results/action.html:23
+msgctxt "result review"
+msgid "Review reason"
+msgstr "Grund für die Entscheidung"
+
+#: templates/results/action.html:27
+msgid "Amendment"
+msgstr "Änderung"
+
+#: templates/results/action.html:52
+msgid "Saving a revision pauses transfers of this test until an independent reviewer releases it. Other eligible tests can still be sent. Any unsent file containing the previous release becomes stale."
+msgstr "Wenn Sie eine Revision speichern, sind Transfers für diesen Test ausgesetzt, bis eine unabhängige Person die Revision freigibt. Andere transferfähige Tests können weiterhin übermittelt werden. Jede noch nicht übermittelte Datei mit der früheren Freigabe ist dann veraltet."
+
+#: templates/results/detail.html:8
+#, python-format
+msgid "Revision %(revision)s"
+msgstr "Revision %(revision)s"
+
+#: templates/results/detail.html:14 views.py:123
+msgid "Review result"
+msgstr "Ergebnis prüfen"
+
+#: templates/results/detail.html:20 templates/results/detail.html:70
+msgctxt "single result"
+msgid "Returned for correction"
+msgstr "Zur Korrektur zurückgegeben"
+
+#: templates/results/detail.html:24
+msgid "Independent review"
+msgstr "Unabhängige Prüfung"
+
+#: templates/results/detail.html:24
+msgid "You entered a revision of this result. Another person must review it."
+msgstr "Sie haben eine Revision dieses Ergebnisses erfasst. Eine andere Person muss es prüfen."
+
+#: templates/results/detail.html:27
+msgid "Amendment pending"
+msgstr "Änderung ausstehend"
+
+#: templates/results/detail.html:27
+#, python-format
+msgid "Revision %(revision)s remains in the history. Transfers of this test are paused until an independent reviewer releases the amendment. Other eligible tests can still be sent. Any unsent file containing the previous release is stale."
+msgstr "Revision %(revision)s bleibt im Verlauf erhalten. Transfers für diesen Test sind ausgesetzt, bis eine unabhängige Person die Änderung freigibt. Andere transferfähige Tests können weiterhin übermittelt werden. Jede noch nicht übermittelte Datei mit der früheren Freigabe ist veraltet."
+
+#: templates/results/detail.html:29 templates/results/detail.html:54
+msgid "Study visit"
+msgstr "Studienvisite"
+
+#: templates/results/detail.html:31
+msgid "Current result"
+msgstr "Aktuelles Ergebnis"
+
+#: templates/results/detail.html:33 templates/results/import.html:19
+#: templates/results/worklist.html:14
+msgid "Specimen"
+msgstr "Probe"
+
+#: templates/results/detail.html:34 templates/results/import.html:19
+#: templates/results/worklist.html:17
+msgid "Test"
+msgstr "Test"
+
+#: templates/results/detail.html:40
+msgid "Entered"
+msgstr "Erfasst"
+
+#: templates/results/detail.html:43 templates/results/detail.html:68
+#: templates/results/detail.html:70
+msgid "Reviewed by"
+msgstr "Geprüft von"
+
+#: templates/results/detail.html:44
+msgctxt "result review time"
+msgid "Reviewed"
+msgstr "Geprüft"
+
+#: templates/results/detail.html:47
+msgid "Unit"
+msgstr "Einheit"
+
+#: templates/results/detail.html:48 templates/results/worklist.html:18
+msgctxt "specimen receipt time"
+msgid "Received"
+msgstr "Eingegangen"
+
+#: templates/results/detail.html:58
+msgid "Participant code"
+msgstr "Teilnehmendencode"
+
+#: templates/results/detail.html:63
+msgid "No entries yet"
+msgstr "Noch keine Einträge"
+
+#: templates/results/detail.html:68
+msgid "Released for transfer"
+msgstr "Für den Transfer freigegeben"
+
+#: templates/results/import.html:6
+msgid "Preview"
+msgstr "Vorschau"
+
+#: templates/results/import.html:8
+#, python-format
+msgid "%(count)s result"
+msgid_plural "%(count)s results"
+msgstr[0] "%(count)s Ergebnis"
+msgstr[1] "%(count)s Ergebnisse"
+
+#: templates/results/import.html:9
+#, python-format
+msgid "%(count)s on hold"
+msgid_plural "%(count)s on hold"
+msgstr[0] "%(count)s zurückgestellt"
+msgstr[1] "%(count)s zurückgestellt"
+
+#: templates/results/import.html:14
+msgid "Check every result"
+msgstr "Jedes Ergebnis prüfen"
+
+#: templates/results/import.html:14
+msgid "Nothing has been saved. Confirm within 15 minutes. Passed results will need independent review."
+msgstr "Es wurde noch nichts gespeichert. Bestätigen Sie innerhalb von 15 Minuten. Ergebnisse mit bestandener Qualitätskontrolle müssen unabhängig geprüft werden."
+
+#: templates/results/import.html:15
+msgid "Proposed results"
+msgstr "Vorgeschlagene Ergebnisse"
+
+#: templates/results/import.html:19
+msgctxt "CSV row"
+msgid "Line"
+msgstr "Zeile"
+
+#: templates/results/import.html:37
+msgid "Confirm import"
+msgstr "Import bestätigen"
+
+#: templates/results/import.html:42
+msgid "Preview results"
+msgstr "Ergebnisvorschau öffnen"
+
+#: templates/results/import.html:44
+msgid "First results only"
+msgstr "Nur Ersterfassungen"
+
+#: templates/results/import.html:46
+msgid "Download CSV template"
+msgstr "CSV-Vorlage herunterladen"
+
+#: templates/results/import.html:47
+#, python-format
+msgid "<a href=\"%(template_url)s\" download>%(download_template)s</a> for specimens awaiting entry. Match the barcode and test code exactly."
+msgstr "<a href=\"%(template_url)s\" download>%(download_template)s</a> für Proben, deren Ergebnis noch zu erfassen ist. Übernehmen Sie Barcode und Testcode unverändert."
+
+#: templates/results/import.html:48
+msgid "Use the protocol unit for numbers. Leave the unit empty for a short qualitative observation or an exact code, including leading zeros. You can mix formats in one file."
+msgstr "Verwenden Sie bei Zahlen die Protokolleinheit. Lassen Sie die Einheit bei kurzen qualitativen Beobachtungen oder exakten Codes mit etwaigen führenden Nullen leer. Eine Datei kann mehrere Formate enthalten."
+
+#: templates/results/import.html:49
+#, python-format
+msgid "Enter <code>%(passed)s</code> or <code>%(held)s</code> in the <code>%(qc)s</code> column. Give a reason for each hold. Leave out identifying details and treatment assignments."
+msgstr "Geben Sie in der Spalte <code>%(qc)s</code> den Wert <code>%(passed)s</code> oder <code>%(held)s</code> ein. Begründen Sie jede Sperre. Lassen Sie identifizierende Angaben und Behandlungszuweisungen weg."
+
+#: templates/results/worklist.html:4 views.py:207
+msgid "Import results"
+msgstr "Ergebnisse importieren"
+
+#: templates/results/worklist.html:8
+msgid "Filter results"
+msgstr "Ergebnisse filtern"
+
+#: templates/results/worklist.html:9
+msgid "specimens"
+msgstr "Proben"
+
+#: templates/results/worklist.html:9
+msgid "No specimens ready for testing"
+msgstr "Keine Proben für die Untersuchung bereit"
+
+#: templates/results/worklist.html:9
+msgid "Accepted specimens appear here once any open discrepancies are resolved."
+msgstr "Angenommene Proben erscheinen hier, sobald alle offenen Abweichungen geklärt sind."
+
+#: views.py:56
+msgid "Barcode, study code or test code"
+msgstr "Barcode, Studiencode oder Testcode"
+
+#: views.py:76 views.py:130
+msgid "Record result"
+msgstr "Ergebnis erfassen"
+
+#: views.py:77
+msgid "Amend result"
+msgstr "Ergebnis ändern"
+
+#: views.py:78
+msgid "Correct result"
+msgstr "Ergebnis korrigieren"
+
+#: views.py:79
+msgid "Update held result"
+msgstr "Gesperrtes Ergebnis aktualisieren"
+
+#: views.py:102
+#, python-format
+msgid "Result for %(barcode)s"
+msgstr "Ergebnis für %(barcode)s"
+
+#: views.py:125
+msgid "Record decision"
+msgstr "Entscheidung erfassen"
+
+#: views.py:132
+msgid "Save revision"
+msgstr "Revision speichern"
+
+#: views.py:132
+msgid "Save result"
+msgstr "Ergebnis speichern"
+
+#: views.py:136
+msgid "Check the current status before continuing."
+msgstr "Prüfen Sie den aktuellen Status, bevor Sie fortfahren."
+
+#: views.py:143
+msgid "Result released."
+msgstr "Das Ergebnis wurde freigegeben."
+
+#: views.py:145
+msgid "Result returned for correction."
+msgstr "Das Ergebnis wurde zur Korrektur zurückgegeben."
+
+#: views.py:150
+msgid "Result on QC hold."
+msgstr "Das Ergebnis ist für die Qualitätskontrolle gesperrt."
+
+#: views.py:152
+msgid "Result saved for independent review."
+msgstr "Das Ergebnis wurde zur unabhängigen Prüfung gespeichert."
+
+#: views.py:230
+#, python-format
+msgid "No results imported. %(error)s"
+msgstr "Es wurden keine Ergebnisse importiert. %(error)s"
+
+#: views.py:235
+#, python-format
+msgid "Imported %(count)s result. Each passed result needs independent review."
+msgid_plural "Imported %(count)s results. Each passed result needs independent review."
+msgstr[0] "%(count)s Ergebnis wurde importiert. Jedes Ergebnis mit bestandener Qualitätskontrolle muss unabhängig geprüft werden."
+msgstr[1] "%(count)s Ergebnisse wurden importiert. Jedes Ergebnis mit bestandener Qualitätskontrolle muss unabhängig geprüft werden."
+
+#: instrument_views.py:51 templates/results/import.html:7
+#: templates/results/instrument_receipt.html:5
+#: templates/results/instruments.html:12 templates/results/worklist.html:4
+msgid "Instrument files"
+msgstr "Gerätedateien"
+
+#: instrument_views.py:52
+msgid "Study code, source or run"
+msgstr "Studiencode, Quelle oder Lauf"
+
+#: instrument_views.py:73
+msgid "This file already has a receipt. Showing the original."
+msgstr "Für diese Datei liegt bereits ein Beleg vor. Der ursprüngliche Beleg wird angezeigt."
+
+#: instrument_views.py:75
+msgid "Rejection recorded. No results were saved."
+msgstr "Die Ablehnung wurde dokumentiert. Es wurden keine Ergebnisse gespeichert."
+
+#: instrument_views.py:77
+msgid "Results saved. Passed results need independent review."
+msgstr "Die Ergebnisse wurden gespeichert. Ergebnisse mit bestandener QK müssen unabhängig geprüft werden."
+
+#: instrument_views.py:87 templates/results/instrument_receipt.html:17
+#: templates/results/instruments.html:5 templates/results/instruments.html:7
+msgid "Check instrument file"
+msgstr "Gerätedatei prüfen"
+
+#: instrument_views.py:177
+msgid "Instrument receipt"
+msgstr "Gerätebeleg"
+
+#: instruments.py:36
+msgid "This run has reached attempt 9999. Keep the source files and receipts. Use a new run number for a corrected file."
+msgstr "Für diesen Lauf wurde Versuch 9999 erreicht. Bewahren Sie die Quelldateien und Belege auf. Verwenden Sie für die korrigierte Datei eine neue Laufnummer."
+
+#: instruments.py:67
+#, python-format
+msgid "Line %(line)s needs eleven fields, including a reason column."
+msgstr "Zeile %(line)s muss elf Felder enthalten, einschließlich der Spalte für den Grund."
+
+#: instruments.py:76 templates/results/import.html:76
+msgid "Repeat INS1, the selected study code, SIM01, run and attempt on every line."
+msgstr "Wiederholen Sie INS1, den ausgewählten Studiencode, SIM01 sowie die Lauf- und Versuchsnummer in jeder Zeile."
+
+#: instruments.py:81
+msgid "Use positive numbers without leading zeros. Use up to 9 digits for the run and 4 for the attempt."
+msgstr "Verwenden Sie positive Zahlen ohne führende Nullen. Die Laufnummer darf bis zu 9 Stellen und die Versuchsnummer bis zu 4 Stellen haben."
+
+#: instruments.py:105
+msgid "This attempt already has a different file. Check the original receipt."
+msgstr "Für diesen Versuch liegt bereits eine andere Datei vor. Prüfen Sie den ursprünglichen Beleg."
+
+#: instruments.py:111
+msgid "This run was accepted. Correct individual results from the Results page."
+msgstr "Dieser Lauf wurde angenommen. Korrigieren Sie einzelne Ergebnisse auf der Seite Ergebnisse."
+
+#: instruments.py:118
+#, python-format
+msgid "Use attempt %(number)s for this run and include every row."
+msgstr "Verwenden Sie Versuch %(number)s für diesen Lauf und nehmen Sie alle Zeilen auf."
+
+#: models.py:129
+msgctxt "instrument receipt"
+msgid "Accepted"
+msgstr "Angenommen"
+
+#: models.py:130
+msgctxt "instrument receipt"
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#: models.py:131
+msgctxt "instrument receipt"
+msgid "Withheld"
+msgstr "Zurückgehalten"
+
+#: models.py:139
+msgctxt "instrument receipt"
+msgid "Repeated barcode"
+msgstr "Barcode wiederholt"
+
+#: models.py:140
+msgctxt "instrument receipt"
+msgid "No specimen awaiting entry"
+msgstr "Keine Probe zur Erfassung offen"
+
+#: models.py:141
+msgctxt "instrument receipt"
+msgid "Check the test code and unit"
+msgstr "Testcode und Einheit prüfen"
+
+#: models.py:142
+msgctxt "instrument receipt"
+msgid "Check the result value"
+msgstr "Ergebniswert prüfen"
+
+#: models.py:143
+msgctxt "instrument receipt"
+msgid "Use pass or hold"
+msgstr "pass oder hold verwenden"
+
+#: models.py:144
+msgctxt "instrument receipt"
+msgid "Check the reason for this result"
+msgstr "Begründung für dieses Ergebnis prüfen"
+
+#: templates/results/import.html:24
+#: templates/results/instrument_receipt.html:39
+msgid "Instrument file"
+msgstr "Gerätedatei"
+
+#: templates/results/import.html:26
+#: templates/results/instrument_receipt.html:41
+msgid "Profile"
+msgstr "Profil"
+
+#: templates/results/import.html:27 templates/results/instruments.html:23
+msgid "Source"
+msgstr "Quelle"
+
+#: templates/results/import.html:28 templates/results/instruments.html:19
+msgid "Run"
+msgstr "Lauf"
+
+#: templates/results/import.html:29 templates/results/instruments.html:21
+msgid "Attempt"
+msgstr "Versuch"
+
+#: templates/results/import.html:30
+#: templates/results/instrument_receipt.html:43
+msgid "File SHA-256"
+msgstr "SHA-256 der Datei"
+
+#: templates/results/import.html:63
+msgid "Check file"
+msgstr "Datei prüfen"
+
+#: templates/results/import.html:64
+msgid "Before you check"
+msgstr "Vor der Dateiprüfung"
+
+#: templates/results/import.html:64
+msgid "A result row that fails the check immediately saves a rejection receipt for the whole attempt. A valid file opens a preview. Keep the original file in your archive."
+msgstr "Wenn eine Ergebniszeile die Prüfung nicht besteht, wird sofort ein Ablehnungsbeleg für den gesamten Versuch gespeichert. Eine gültige Datei öffnet eine Vorschau. Archivieren Sie die Originaldatei."
+
+#: templates/results/import.html:76
+msgid "Start at attempt 1. For a retry, use the identical file. After a rejection, submit the complete corrected file with the next attempt number."
+msgstr "Beginnen Sie mit Versuch 1. Verwenden Sie bei einer Wiederholung dieselbe unveränderte Datei. Reichen Sie nach einer Ablehnung die vollständige korrigierte Datei mit der nächsten Versuchsnummer ein."
+
+#: templates/results/instrument_receipt.html:12
+#: templates/results/instruments.html:31
+#, python-format
+msgid "Run %(run)s"
+msgstr "Lauf %(run)s"
+
+#: templates/results/instrument_receipt.html:13
+#: templates/results/instrument_receipt.html:44
+#: templates/results/instrument_receipt.html:45
+#: templates/results/instruments.html:31
+#, python-format
+msgid "Attempt %(number)s"
+msgstr "Versuch %(number)s"
+
+#: templates/results/instrument_receipt.html:18
+msgid "Download receipt"
+msgstr "Beleg herunterladen"
+
+#: templates/results/instrument_receipt.html:23
+msgid "No results saved"
+msgstr "Keine Ergebnisse gespeichert"
+
+#: templates/results/instrument_receipt.html:25
+msgid "A later attempt has its own receipt."
+msgstr "Für einen späteren Versuch gibt es einen eigenen Beleg."
+
+#: templates/results/instrument_receipt.html:27
+msgid "Correct the rejected lines and send the complete file again with the next attempt number. Include all withheld lines."
+msgstr "Korrigieren Sie die abgelehnten Zeilen und senden Sie die vollständige Datei mit der nächsten Versuchsnummer erneut. Nehmen Sie alle zurückgehaltenen Zeilen auf."
+
+#: templates/results/instrument_receipt.html:29
+msgid "One or more lines failed the check."
+msgstr "Mindestens eine Zeile hat die Prüfung nicht bestanden."
+
+#: templates/results/instrument_receipt.html:33
+msgid "First results saved"
+msgstr "Erste Ergebnisse gespeichert"
+
+#: templates/results/instrument_receipt.html:34
+msgid "This receipt shows the original quality decisions. Passed results need independent review. Open a specimen to see later revisions."
+msgstr "Dieser Beleg zeigt die ursprünglichen QK-Entscheidungen. Ergebnisse mit bestandener QK müssen unabhängig geprüft werden. Öffnen Sie eine Probe, um spätere Revisionen zu sehen."
+
+#: templates/results/instrument_receipt.html:42
+msgid "Data lines"
+msgstr "Datenzeilen"
+
+#: templates/results/instrument_receipt.html:44
+msgid "Previous attempt"
+msgstr "Vorheriger Versuch"
+
+#: templates/results/instrument_receipt.html:45
+msgctxt "instrument receipt"
+msgid "Next attempt"
+msgstr "Nächster Versuch"
+
+#: templates/results/instrument_receipt.html:49
+msgid "Receipt lines"
+msgstr "Belegzeilen"
+
+#: templates/results/instrument_receipt.html:60
+msgid "Reason code"
+msgstr "Grundcode"
+
+#: templates/results/instrument_receipt.html:67
+#, python-format
+msgctxt "CSV row"
+msgid "Line %(line)s"
+msgstr "Zeile %(line)s"
+
+#: templates/results/instrument_receipt.html:84
+#: templates/results/instruments.html:26
+msgid "Recorded by"
+msgstr "Dokumentiert von"
+
+#: templates/results/instruments.html:10
+msgid "Checking a file requires access to an open study."
+msgstr "Zum Prüfen einer Datei benötigen Sie Zugriff auf eine offene Studie."
+
+#: templates/results/instruments.html:13
+msgid "Filter instrument files"
+msgstr "Gerätedateien filtern"
+
+#: templates/results/instruments.html:14
+msgid "attempts"
+msgstr "Versuche"
+
+#: templates/results/instruments.html:14
+msgid "No instrument receipts yet"
+msgstr "Noch keine Gerätebelege"
+
+#: templates/results/instruments.html:14
+msgid "Rejected files and confirmed imports appear here."
+msgstr "Hier erscheinen abgelehnte Dateien und bestätigte Importe."
+
+#: templates/results/instruments.html:24
+msgctxt "instrument receipt time"
+msgid "Recorded"
+msgstr "Erfasst am"
+
+#: results/templates/results/detail.html:21 results/templates/results/worklist.html:27
+msgid "Masked"
+msgstr "Maskiert"
+
+#: results/instrument_views.py:61
+msgid "No studies available for instrument files"
+msgstr "Keine Studien für Gerätedateien verfügbar"
+
+#: results/services.py:215
+msgid "Result masking changed. Check the file and preview again."
+msgstr "Die Ergebnismaskierung hat sich geändert. Prüfen Sie die Datei und öffnen Sie die Vorschau erneut."
+
+#: results/templates/results/detail.html:21
+msgid "You can see the status of this test. Ask a study manager for access to protected results."
+msgstr "Sie können den Status dieses Tests einsehen. Bitten Sie die Studienleitung um Zugriff auf die geschützten Ergebnisse."
+
+#: results/templates/results/import.html:76 results/templates/results/instruments.html:12
+msgid "Instrument files require access to all protected results in the study."
+msgstr "Für Gerätedateien ist Zugriff auf alle geschützten Ergebnisse der Studie erforderlich."
+
+#: results/templates/results/import.html:79
+msgid "A masked test blocks the entire preview. Include only tests you can access."
+msgstr "Ein maskierter Test blockiert die gesamte Vorschau. Nehmen Sie nur Tests auf, auf die Sie Zugriff haben."
+
+#: results/instrument_views.py:65
+msgid "Ask a study manager to check your study assignment and access to protected results."
+msgstr "Bitten Sie die Studienleitung, Ihre Studienzuweisung und Ihren Zugriff auf die geschützten Ergebnisse zu prüfen."
+
+#: results/forms.py:136
+msgid "Explain this decision. Leave out identifying details and treatment assignments."
+msgstr ""
+"Begründen Sie diese Entscheidung. Lassen Sie identifizierende Angaben und "
+"Behandlungszuordnungen weg."
+
+#: results/models.py:27
+msgctxt "test request"
+msgid "Close without result"
+msgstr "Ohne Ergebnis schließen"
+
+#: results/models.py:28
+msgctxt "test request"
+msgid "Reopen request"
+msgstr "Auftrag wieder öffnen"
+
+#: results/selectors.py:32 results/templates/results/detail.html:72
+msgid "Closed without result"
+msgstr "Ohne Ergebnis geschlossen"
+
+#: results/services.py:56
+msgid "This result changed. Open the test request again and check its status."
+msgstr ""
+"Dieses Ergebnis wurde geändert. Öffnen Sie den Testauftrag erneut und prüfen Sie seinen "
+"Status."
+
+#: results/services.py:116
+msgid "Choose a test request action."
+msgstr "Wählen Sie eine Aktion für den Testauftrag aus."
+
+#: results/services.py:188 results/services.py:200
+msgid "Choose one test request."
+msgstr "Wählen Sie genau einen Testauftrag aus."
+
+#: results/services.py:242
+msgid "Check whether this test request is open or closed."
+msgstr "Prüfen Sie, ob dieser Testauftrag offen oder geschlossen ist."
+
+#: results/services.py:369
+#, python-format
+msgid "Line %(line)s repeats a barcode and test code already in this file."
+msgstr ""
+"Zeile %(line)s wiederholt eine Kombination aus Barcode und Testcode, die bereits in dieser "
+"Datei vorkommt."
+
+#: results/services.py:380
+#, python-format
+msgid "Line %(line)s has no specimen awaiting entry in this study. Check the barcode and test code."
+msgstr ""
+"Für Zeile %(line)s gibt es in dieser Studie keine Probe mit ausstehender Ergebniserfassung. "
+"Prüfen Sie den Barcode und den Testcode."
+
+#: results/services.py:493
+msgid "This test request has no result awaiting review."
+msgstr "Für diesen Testauftrag steht keine Ergebnisprüfung aus."
+
+#: results/services.py:516
+msgid "Choose whether to close or reopen this request."
+msgstr "Wählen Sie, ob Sie diesen Auftrag schließen oder wieder öffnen möchten."
+
+#: results/services.py:523
+msgid "A test with a previous release cannot be closed without a result."
+msgstr ""
+"Ein Testauftrag mit einem bereits freigegebenen Ergebnis kann nicht ohne Ergebnis "
+"geschlossen werden."
+
+#: results/templates/results/action.html:8
+msgid "Open test request"
+msgstr "Testauftrag öffnen"
+
+#: results/templates/results/action.html:10
+msgid "Submitted text"
+msgstr "Übermittelter Text"
+
+#: results/templates/results/action.html:45 results/templates/results/detail.html:37
+msgid "Closure reason"
+msgstr "Grund für den Abschluss"
+
+#: results/templates/results/action.html:48
+msgid "This test will have no result to transfer. Reopen the request to resume work."
+msgstr ""
+"Für diesen Test wird es kein Ergebnis zum Übertragen geben. Öffnen Sie den Auftrag wieder, "
+"um die Bearbeitung fortzusetzen."
+
+#: results/templates/results/action.html:50
+msgid ""
+"This test will return to its previous status. The closure and its reason will stay in the "
+"history."
+msgstr ""
+"Der Test kehrt zu seinem vorherigen Status zurück. Der Abschluss und seine Begründung "
+"bleiben im Verlauf erhalten."
+
+#: results/templates/results/detail.html:31
+msgid "Test request"
+msgstr "Testauftrag"
+
+#: results/templates/results/detail.html:39
+msgid "Last unreleased value"
+msgstr "Letzter nicht freigegebener Wert"
+
+#: results/templates/results/detail.html:72
+msgid "Request reopened"
+msgstr "Auftrag wieder geöffnet"
+
+#: results/templates/results/import.html:24 results/templates/results/import.html:77
+msgid "A barcode can appear once per published test."
+msgstr "Ein Barcode darf einmal pro veröffentlichtem Test vorkommen."
+
+#: results/templates/results/import.html:77
+#, python-format
+msgid ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> for tests awaiting entry. "
+"Match the barcode and test code exactly."
+msgstr ""
+"<a href=\"%(template_url)s\" download>%(download_template)s</a> für Tests mit ausstehender "
+"Ergebniserfassung. Geben Sie Barcode und Testcode exakt an."
+
+#: results/templates/results/instrument_receipt.html:32
+msgid ""
+"A barcode can appear once per published test. Earlier checks could reject a repeated barcode "
+"even when the test codes differed."
+msgstr ""
+"Ein Barcode darf einmal pro veröffentlichtem Test vorkommen. Bei früheren Prüfungen konnte "
+"ein wiederholter Barcode auch bei unterschiedlichen Testcodes zur Ablehnung führen."
+
+#: results/templates/results/instrument_receipt.html:37
+msgid ""
+"This receipt shows the original quality decisions. Passed results need independent review. "
+"Open a test request to see later revisions."
+msgstr ""
+"Dieser Beleg zeigt die ursprünglichen Entscheidungen zur Qualitätskontrolle. Ergebnisse mit "
+"bestandener Qualitätskontrolle müssen unabhängig geprüft werden. Öffnen Sie einen "
+"Testauftrag, um spätere Revisionen einzusehen."
+
+#: results/templates/results/worklist.html:10
+msgid "test requests"
+msgstr "Testaufträge"
+
+#: results/templates/results/worklist.html:10
+msgid "No test requests yet"
+msgstr "Noch keine Testaufträge"
+
+#: results/templates/results/worklist.html:10
+msgid "Tests on accepted specimens appear here once any open discrepancies are resolved."
+msgstr ""
+"Tests für angenommene Proben erscheinen hier, sobald alle offenen Abweichungen geklärt sind."
+
+#: results/views.py:244
+msgid "Changes not saved"
+msgstr "Änderungen nicht gespeichert"
+
+#: results/views.py:292
+msgid "Request closed without result."
+msgstr "Der Auftrag wurde ohne Ergebnis geschlossen."
+
+#: results/views.py:294
+msgid "Request reopened."
+msgstr "Der Auftrag wurde wieder geöffnet."

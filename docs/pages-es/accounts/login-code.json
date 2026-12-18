@@ -1,0 +1,74 @@
+{
+  "title": "Ingrese el código de inicio de sesión",
+  "purpose": "Introduzca el código recibido por correo en la misma ventana del navegador donde lo solicitó para continuar el inicio de sesión en su cuenta del laboratorio.",
+  "summary": "Introduzca el código que recibió por correo para terminar de iniciar sesión. Use la misma ventana del navegador en la que solicitó el código.",
+  "tasks": [
+    {
+      "title": "Terminar de iniciar sesión con el código",
+      "steps": [
+        "Compruebe la dirección indicada en «Hemos enviado un código a». Si es incorrecta, seleccione [[Cancelar]] y solicite otro código.",
+        "Introduzca en [[Código]] el que aparece en el último correo antes de que pasen cinco minutos desde la solicitud.",
+        "Seleccione [[Confirmar]]. Si tiene una aplicación de autenticación, a continuación se le pedirá el código de la aplicación."
+      ]
+    },
+    {
+      "title": "Obtener otro código",
+      "steps": [
+        "Seleccione [[Solicitar nuevo código]]. El nuevo código sustituye a los anteriores. Puede solicitarlo dos veces por intento."
+      ]
+    },
+    {
+      "title": "Iniciar sesión con su contraseña",
+      "steps": [
+        "Seleccione [[Cancelar]] para terminar este intento y volver a la página de inicio de sesión con contraseña."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solicitar otro código no reinicia el plazo de cinco minutos.",
+    "Tres códigos incorrectos ponen fin al intento. Tendrá que solicitar otro código.",
+    "La página se ve igual si la cuenta no existe o está desactivada, por lo que verla no confirma que exista una cuenta.",
+    "Un código solicitado en otro navegador no sirve para completar este inicio de sesión."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Destinatario",
+          "description": "Muestra la dirección de correo electrónico que indicó en la página de solicitud. El enlace abre su aplicación de correo y no cambia el destinatario. Si la dirección es incorrecta, cancele y solicite un código con la dirección correcta. Esta pantalla también aparece con direcciones desconocidas, así que verla no confirma que exista la cuenta."
+        },
+        {
+          "label": "Código",
+          "description": "Código obligatorio de un solo uso que figura en el correo de inicio de sesión más reciente. Introdúzcalo en esta ventana del navegador dentro de los cinco minutos posteriores a la solicitud original. Un código solicitado en otro navegador no puede completar este inicio de sesión."
+        },
+        {
+          "label": "Confirmar",
+          "description": "Comprueba el código del inicio de sesión pendiente. Si es incorrecto, aparece un error en el campo. Tras tres envíos fallidos, el intento termina y vuelve a la página de solicitud. Un código válido verifica el correo de la cuenta. Si ya tiene un segundo factor, se le pide ese factor. Si el laboratorio se lo exige y aún no lo tiene, pasa a Configurar un segundo factor de inicio de sesión. Al final va a la página solicitada si tiene acceso o al panel de control."
+        },
+        {
+          "label": "Solicitar nuevo código",
+          "description": "Envía otro código a la misma dirección sin necesidad de rellenar el campo Código. El nuevo código invalida los anteriores. Puede solicitar hasta dos códigos de sustitución durante un intento y luego la opción desaparece. El reenvío no reinicia el plazo de cinco minutos ni el contador de envíos fallidos."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Termina el inicio de sesión pendiente y vuelve al inicio de sesión con contraseña. No se crea ninguna cuenta ni se concede acceso al laboratorio."
+        }
+      ]
+    },
+    {
+      "title": "Intento de inicio de sesión caducado o inexistente",
+      "paragraphs": [
+        "Esta página requiere una solicitud de código pendiente en la sesión actual del navegador. Si el intento caduca o no existe, volverá a la página de solicitud de código si esa opción sigue habilitada o, si se desactivó, al inicio de sesión con contraseña. Solicite otro código para empezar de nuevo. Un código válido solo sirve para completar el intento pendiente y por sí solo no inicia otra sesión.",
+        "Use la cuenta que le proporcionó su laboratorio. Las cuentas desconocidas o desactivadas no reciben un código utilizable, aunque la página de confirmación se vea igual. Si no recibe el correo, revise la dirección y las carpetas de su buzón. Después, pida ayuda al laboratorio con su cuenta o con la entrega."
+      ]
+    },
+    {
+      "title": "Actividad de inicio de sesión",
+      "paragraphs": [
+        "Si se rechaza un código de una cuenta conocida o se envía su formulario sin código, el intento fallido se registra en los registros de la aplicación. Si el código es válido, el inicio de sesión solo se registra como completado una vez que se verifica el segundo factor configurado, si lo hay. Si el laboratorio exige un segundo factor y la cuenta aún no tiene uno, se registra el inicio de sesión con código. La sesión solo puede abrir las páginas de configuración hasta que añada una aplicación de autenticación. Los registros incluyen el nombre de usuario guardado y nunca la dirección de correo ni el código. Solicitar o reenviar un código no registra un inicio de sesión completado. Los registros se conservan según la configuración del laboratorio, incluso si se reinicia la base de datos.",
+        "Si se introduce un código y se rechaza, también aparece en el Historial de inicios de sesión como Error de inicio de sesión con el detalle Código enviado por correo electrónico rechazado. Si se envía el formulario sin código, no figura en el historial. En las cuentas conocidas, la aplicación sí lo registra porque cuenta como intento fallido de este código. Un inicio de sesión completado figura como Código enviado por correo electrónico, Código enviado por correo electrónico y aplicación de autenticación o Código enviado por correo electrónico y código de recuperación, según el factor usado. El historial no conserva el código ni la dirección escrita. Tampoco registra códigos introducidos después de que caduque el intento, ni solicitudes o reenvíos de códigos."
+      ]
+    }
+  ]
+}

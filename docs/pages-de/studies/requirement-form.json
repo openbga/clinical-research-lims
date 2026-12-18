@@ -1,0 +1,83 @@
+{
+  "title": "Probenanforderung hinzufügen oder bearbeiten",
+  "purpose": "Legen Sie im Entwurf einen separaten Behälter an oder bearbeiten Sie einen Test.",
+  "summary": "Legen Sie Probenart, Test und Ergebnisformat für eine Visite und einen Zeitpunkt fest. Jeder Testcode kann hier einmal vorkommen.",
+  "tasks": [
+    {
+      "title": "Einen erwarteten Behälter hinzufügen",
+      "steps": [
+        "Prüfen Sie Studie, Version und Visite im Formular.",
+        "Geben Sie [[Probenart]] und [[Testcode]] ein. Wählen Sie das [[Ergebnisformat]].",
+        "Geben Sie bei Numerisch die [[Einheit]] ein. Tragen Sie bei Kodiert unter [[Zulässige Codes]] je einen Code pro Zeile in Auswahlreihenfolge ein. Lassen Sie bei Qualitativ beide Felder leer.",
+        "Wählen Sie [[Probenanforderung hinzufügen]] und prüfen Sie die neue Zeile im Protokoll."
+      ]
+    },
+    {
+      "title": "Eine bestehende Probenanforderung korrigieren",
+      "steps": [
+        "Öffnen Sie den Testcode im Entwurf und ändern Sie die entsprechenden Felder.",
+        "Geben Sie einen [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Probenanforderung hinzufügen legt auch bei gleicher Probenart einen separaten Behälter an. Wählen Sie beim ersten Test Test hinzufügen, um den Behälter zu teilen.",
+    "Ein Testcode kann bei anderen Visiten erneut vorkommen. Die Zuordnung zu Sponsorcodes gilt versionsübergreifend. Erfordert der Sponsor unterschiedliche Codes, verwenden Sie verschiedene lokale Codes.",
+    "Änderungen am Entwurf lassen bereits geplante Visiten und erfasste Probeneingänge unverändert.",
+    "Vereinbaren Sie die Bedeutung der Codes mit dem Sponsor. Die Datei für den Sponsor enthält den exakten Ergebniscode einschließlich führender Nullen."
+  ],
+  "sections": [
+    {
+      "title": "Erwarteter Behälter",
+      "items": [
+        {
+          "label": "Probenart",
+          "description": "Pflichtfeld, bis zu 80 Zeichen. Ein zusätzlicher Test übernimmt die Probenart des ersten Tests. Das Feld ist dann schreibgeschützt. Eine Änderung beim ersten Test gilt für alle Tests des Behälters."
+        },
+        {
+          "label": "Testcode",
+          "description": "Pflichtfeld und innerhalb der geplanten Visite und ihres Zeitpunkts eindeutig, auch über mehrere Behälter hinweg. Der erste Testcode kennzeichnet den Behälter. Verwenden Sie zum Ändern der Zuordnung Test verschieben."
+        },
+        {
+          "label": "Codeformat",
+          "description": "Beginnen Sie mit einem Buchstaben oder einer Ziffer. Erlaubt sind bis zu 40 Zeichen aus Buchstaben, Ziffern, Punkten, Bindestrichen, Schrägstrichen und Unterstrichen. Groß- und Kleinschreibung allein macht den Code nicht eindeutig."
+        },
+        {
+          "label": "Ergebnisformat",
+          "description": "Pflichtfeld. Numerisch ist die Voreinstellung für Messwerte. Qualitativ erlaubt eine kurze, einzeilige Beobachtung. Kodiert erlaubt genau einen Wert aus der Liste dieser Anforderung. Lassen Sie identifizierende Angaben und Behandlungszuweisungen bei allen drei Formaten weg."
+        },
+        {
+          "label": "Einheit",
+          "description": "Nur bei Numerisch erforderlich, bis zu 30 Zeichen. Das Labor berichtet das Ergebnis in dieser Einheit. Lassen Sie das Feld bei Qualitativ und Kodiert leer."
+        },
+        {
+          "label": "Zulässige Codes",
+          "description": "Nur bei Kodiert erforderlich. Geben Sie 1 bis 100 Codes in der Reihenfolge ein, in der sie dem Analysepersonal zur Auswahl angezeigt werden sollen. Geben Sie einen Code pro Zeile ein. Es gelten dieselben Zeichenregeln wie für Testcode. Leerzeichen, leere Zeilen und doppelte Codes sind unzulässig, auch wenn sie sich nur in der Groß- und Kleinschreibung unterscheiden. 007 und A-2 sind zwei verschiedene Optionen. Ergebniserfassung und Import verlangen eine exakte Übereinstimmung. Lassen Sie das Feld bei Numerisch und Qualitativ leer."
+        },
+        {
+          "label": "Text für den Transfer",
+          "description": "Verwenden Sie eine einzelne Zeile ohne Steuerzeichen und ohne =, +, - oder @ am Anfang. Das Labor übermittelt diese Angaben unverändert in den Daten für den Sponsor."
+        },
+        {
+          "label": "Grund bei einer Änderung",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Bei geändertem Entwurf",
+          "description": "Jede Änderung erhöht die Revision des gesamten Entwurfs. Wurde der Entwurf bearbeitet oder veröffentlicht, laden Sie das Protokoll neu und prüfen Sie den aktuellen Stand vor einem erneuten Versuch."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie die markierten Felder und versuchen Sie es erneut. Nach einem Fehler im Dialog springt der Fokus zum ersten als ungültig erkannten Feld.",
+        "Jede geplante Visite behält das für sie veröffentlichte Format und die zugehörige Codeliste. Die Datei für den Sponsor enthält den lokalen Ergebniscode. Vereinbaren Sie eine etwaige Übersetzung in beschreibende Begriffe getrennt von der Zuordnung der Testcodes des Sponsors.",
+        "Sie können Probenanforderungen nur bei offener Studie speichern.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen.",
+        "Nach dem Speichern öffnet sich das Protokoll bei der betreffenden Visite, damit Sie die Probenanforderungen prüfen können."
+      ]
+    }
+  ]
+}

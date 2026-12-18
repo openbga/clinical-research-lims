@@ -1,0 +1,60 @@
+{
+  "title": "Configurer un second facteur de connexion",
+  "purpose": "Ajoutez l’application d’authentification exigée par votre laboratoire pour poursuivre.",
+  "summary": "Votre laboratoire exige un second facteur de connexion pour votre compte. Configurez une application d’authentification. D’ici là, la session est limitée aux pages de configuration.",
+  "tasks": [
+    {
+      "title": "Configurer l’application d’authentification",
+      "steps": [
+        "Sélectionnez [[Configurer l’application d’authentification]] et saisissez de nouveau votre mot de passe lorsqu’il est demandé.",
+        "Scannez le code affiché avec votre application d’authentification, saisissez le code à six chiffres qu’elle affiche, puis sélectionnez [[Activer]].",
+        "Gardez les nouveaux codes de récupération en lieu sûr, puis sélectionnez [[Continuer]]. Si vous aviez déjà des codes, ils sont conservés et Authentification à deux facteurs s’ouvre."
+      ]
+    },
+    {
+      "title": "Partir sans configurer d’application",
+      "steps": [
+        "Sélectionnez [[Se déconnecter]]. La configuration vous sera demandée à la prochaine connexion."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Tant que votre compte n’a pas d’application d’authentification, les autres pages, formulaires et la console d’administration vous renvoient ici.",
+    "Continuer ouvre la page demandée à la connexion ou la page de démarrage, puis efface la destination mémorisée.",
+    "Un compte de démonstration partagé ne peut pas ajouter d’application. Déconnectez-vous et utilisez un autre compte.",
+    "Si vous perdez votre téléphone, un code de récupération vous connecte une fois. Si vos codes sont épuisés, générez-en dans Authentification à deux facteurs après la configuration."
+  ],
+  "sections": [
+    {
+      "title": "Pourquoi cette étape est nécessaire",
+      "paragraphs": [
+        "Dans Paramètres de sécurité, un administrateur du laboratoire a choisi quels comptes doivent utiliser un second facteur de connexion. Il peut s’agir de tous les comptes du personnel, du personnel ayant certains rôles, des comptes autorisés à ouvrir la console d’administration ou des comptes du portail client. La rubrique Pourquoi cette étape est nécessaire indique les conditions qui s’appliquent actuellement à votre compte.",
+        "L’application détermine à la connexion si la règle couvre votre compte. Une session qui n’était pas concernée reste accessible, même si la règle change ensuite, jusqu’à votre prochaine connexion. Une session concernée revient ici lorsque votre compte n’a plus d’application et que la règle s’applique toujours."
+      ]
+    },
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Configurer l’application d’authentification",
+          "description": "Ouvre la configuration de l’application d’authentification. Vous devrez peut-être confirmer votre identité au préalable, avec votre mot de passe ou, si vous n’en avez pas, un code de récupération, sauf si vous l’avez fait dans les cinq dernières minutes. Un compte qui ne possède ni mot de passe ni code n’est pas soumis à cette confirmation. Le bouton est masqué pour les comptes de démonstration partagés."
+        },
+        {
+          "label": "Se déconnecter",
+          "description": "Met fin à cette session. La configuration reste à faire et la prochaine connexion vous ramène ici."
+        },
+        {
+          "label": "Continuer",
+          "description": "S’affiche sur la page des codes de récupération ou dans Authentification à deux facteurs une fois l’application configurée. Ouvre la première page demandée dans la fenêtre après la connexion, puis efface la destination mémorisée. Si cette première page était celle-ci ou une autre page d’authentification à deux facteurs, Continuer conduit à la page de démarrage. Si deux onglets choisissent Continuer au même moment, ils peuvent tous les deux ouvrir la destination. Si un autre navigateur termine la configuration pendant que cette page est affichée, rechargez-la pour faire apparaître Continuer."
+        }
+      ]
+    },
+    {
+      "title": "Pages accessibles dans cette session",
+      "paragraphs": [
+        "Tant que le compte n’a pas d’application d’authentification, cette session donne accès à cette page, à Authentification à deux facteurs pour configurer l’application et consulter ou télécharger les codes de récupération existants, à la confirmation requise pour la configuration et aux pages de connexion et de déconnexion. La génération de nouveaux codes exige d’abord l’application. Toute autre page, tout autre formulaire, toute autre boîte de dialogue ou tout téléchargement vous renvoie ici. Le menu, Nouveautés et les autres pages de compte sont masqués. Les seuls codes de récupération ne suffisent pas à constituer un second facteur.",
+        "Après la configuration, vous retrouvez tous les accès autorisés par vos rôles. Si l’application est retirée plus tard, chacune de vos sessions concernées par la règle à la connexion revient ici à sa prochaine requête tant que la règle s’applique à votre compte. Si la règle cesse de s’appliquer, par exemple après le retrait d’un rôle ou la modification de la règle, cette session continue sans second facteur tant que cette situation dure."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "title": "Reçu d’instrument",
+  "purpose": "Consultez l’issue d’une tentative d’envoi d’un fichier d’instrument et téléchargez le reçu détaillé par ligne.",
+  "summary": "Consultez l’issue de chaque ligne d’un fichier INS1. Ouvrez les premiers résultats enregistrés ou utilisez les codes du motif pour corriger une tentative rejetée. Téléchargez le reçu pour vos archives.",
+  "tasks": [
+    {
+      "title": "Consulter l’issue de la tentative",
+      "steps": [
+        "Vérifiez l’étude, la source, la série et la tentative en haut du reçu.",
+        "Si le reçu indique [[Accepté]], ouvrez le lien du code-barres de la ligne. Il inclut le code d’analyse si plusieurs analyses partagent le code-barres.",
+        "Si le statut est [[Rejeté]], repérez les lignes en échec dans [[Lignes du reçu]] et consultez leurs motifs."
+      ]
+    },
+    {
+      "title": "Corriger un fichier rejeté",
+      "steps": [
+        "Corrigez le fichier d’origine à l’aide des numéros de ligne et des codes du motif. Incluez toutes les lignes mises de côté.",
+        "Au dernier rejet d’une étude ouverte, choisissez [[Vérifier le fichier d’instrument]]. Envoyez le fichier complet à la tentative suivante. Après 9999, ouvrez une nouvelle série à la tentative 1."
+      ]
+    },
+    {
+      "title": "Conserver le reçu avec le fichier source",
+      "steps": [
+        "Sélectionnez [[Télécharger le reçu]] pour obtenir le CSV avec la somme de contrôle du fichier source et le statut de chaque ligne."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un fichier rejeté n’enregistre aucun résultat. Une ligne mise de côté n’a pas échoué elle-même et doit figurer dans le fichier corrigé.",
+    "L’acceptation enregistre les premiers résultats, y compris ceux bloqués. Les autres restent à vérifier indépendamment. Le reçu reste inchangé après une révision.",
+    "Si la tentative 9999 a échoué, conservez les fichiers sources et les reçus. Utilisez un nouveau numéro de série de résultats et la tentative 1 pour le fichier corrigé.",
+    "Après le verrouillage de l’étude, vous pouvez encore consulter et télécharger ce reçu tant que vous avez accès aux fichiers. Si cet accès prend fin, demandez au responsable de l’étude de le vérifier.",
+    "Dans les anciens reçus, [[Code-barres répété]] pouvait concerner des codes d’analyse différents sur un même code-barres. Vérifiez le fichier d’origine et la date du reçu."
+  ],
+  "sections": [
+    {
+      "title": "Reçu et historique",
+      "paragraphs": [
+        "Les analystes et les responsables de la supervision du laboratoire peuvent ouvrir les reçus des études qui leur sont attribuées. Les administrateurs peuvent les ouvrir dans toutes les études. Une étude comportant des analyses protégées exige une autorisation nominative en cours de validité pour le reçu, les tentatives précédente et suivante, l’historique et les téléchargements, même si la tentative ne concernait que des analyses non protégées ou n’a enregistré aucun résultat.",
+        "L’en-tête indique l’issue, le code de l’étude, la source, la série et le numéro de tentative. Résultats ouvre la liste de travail. Fichiers d’instrument ramène à la liste des reçus avec les filtres appliqués si le reçu a été ouvert depuis la liste filtrée.",
+        "Conservez le fichier d’origine et ses informations de provenance avec le reçu dans les archives du laboratoire. SHA-256 vérifie le contenu exact du fichier. Le reçu de rejet n’affiche ni ne conserve le fichier, son nom ou les identifiants, valeurs et explications transmis."
+      ],
+      "items": [
+        {
+          "label": "Profil",
+          "description": "Convention de fichier utilisée, INS1."
+        },
+        {
+          "label": "Lignes de données",
+          "description": "Nombre de lignes de données d’origine, hors en-tête."
+        },
+        {
+          "label": "SHA-256 du fichier",
+          "description": "Somme SHA-256 des octets exacts d’entrée, fins de ligne et marque d’ordre des octets éventuelle comprises. Si vous renvoyez le fichier à l’identique dans l’étude ouverte, vous retrouvez ce même reçu, même après une tentative ultérieure."
+        },
+        {
+          "label": "Tentative précédente",
+          "description": "Ouvre, s’il existe, le reçu précédent pour cette étude, cette source et cette série."
+        },
+        {
+          "label": "Tentative suivante",
+          "description": "Ouvre le reçu suivant si une tentative ultérieure a été enregistrée. Chaque reçu conserve son issue d’origine."
+        },
+        {
+          "label": "Historique",
+          "description": "Indique quand l’issue a été consignée et quel compte a vérifié le fichier rejeté ou confirmé le fichier accepté."
+        },
+        {
+          "label": "Vérifier le fichier d’instrument",
+          "description": "Apparaît sur la dernière tentative rejetée d’une étude ouverte. Ouvre une nouvelle vérification sans reprendre les données du reçu. Corrigez le fichier complet et utilisez la tentative suivante. Si la tentative 9999 a été rejetée, commencez une nouvelle série."
+        },
+        {
+          "label": "Télécharger le reçu",
+          "description": "Télécharge le reçu CSV. Les colonnes sont source,run,attempt,sha256,line,status,reason_code. L’en-tête et les valeurs sont identiques dans toutes les langues de l’interface."
+        }
+      ]
+    },
+    {
+      "title": "Lignes du reçu",
+      "items": [
+        {
+          "label": "Ligne",
+          "description": "Numéro de ligne physique dans le fichier source. La première ligne de données est la ligne 2."
+        },
+        {
+          "label": "Statut",
+          "description": "Accepté correspond à accepted, un premier résultat enregistré. Rejeté correspond à rejected, une ligne contenant une erreur. Mis de côté correspond à withheld, une ligne non enregistrée parce qu’une autre a échoué. Un reçu contenant une ligne rejetée n’a aucun résultat enregistré."
+        },
+        {
+          "label": "Échantillon, Analyse et Contrôle qualité",
+          "description": "Un reçu accepté mène à la demande d’analyse et affiche le code d’analyse et la décision de contrôle qualité d’origine. Si le code-barres est partagé, le lien inclut le code d’analyse. Ouvrez la demande pour voir les révisions ou décisions ultérieures."
+        },
+        {
+          "label": "Code du motif et Motif",
+          "description": "Une ligne rejetée comporte un code de motif. duplicate (Code-barres répété) indique que la même paire code-barres et code d’analyse figure plusieurs fois. Les anciennes vérifications pouvaient le signaler pour des analyses distinctes sur un même code-barres. unavailable indique qu’aucune demande n’est admissible à une première saisie, par exemple si elle est close ou déjà saisie. protocol signale un code d’analyse ou une unité incorrecte, value une observation invalide, qc une décision autre que pass ou hold et reason une explication manquante ou invalide. Les lignes acceptées ou retenues n’ont pas de code de motif."
+        }
+      ]
+    }
+  ]
+}

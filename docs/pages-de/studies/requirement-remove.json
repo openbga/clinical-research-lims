@@ -1,0 +1,56 @@
+{
+  "title": "Probenanforderung entfernen",
+  "purpose": "Entfernen Sie einen Test aus einer Visite im Entwurf.",
+  "summary": "Prüfen Sie Studie, geplante Visite und Testcode. Beim Entfernen eines zusätzlichen Tests bleibt der Behälter bestehen. Ohne seinen einzigen Test entfällt er aus dem Entwurf.",
+  "tasks": [
+    {
+      "title": "Die Probenanforderung prüfen",
+      "steps": [
+        "Prüfen Sie Visite, Zeitpunkt und Testcode im Formular.",
+        "Wählen Sie [[Abbrechen]], wenn Sie Probenart, Ergebnisformat, Einheit oder Codeliste ändern wollten."
+      ]
+    },
+    {
+      "title": "Die Anforderung aus dem Entwurf entfernen",
+      "steps": [
+        "Geben Sie einen [[Grund]] ein und wählen Sie [[Probenanforderung entfernen]].",
+        "Prüfen Sie die verbleibenden Probenanforderungen auf der Protokollseite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Öffnen Sie den Testcode zum Korrigieren. Mit Test verschieben bleibt der Test erhalten und wechselt den Behälter.",
+    "War dies die letzte Anforderung, fügen Sie vor der Veröffentlichung eine neue hinzu oder entfernen Sie die jetzt leere Visite.",
+    "Bereits geplante Visiten behalten die veröffentlichte Zuordnung der Tests zu den Behältern und ihre Ergebnisformate.",
+    "Verschieben oder entfernen Sie alle zusätzlichen Tests, bevor Sie den ersten Test des Behälters entfernen."
+  ],
+  "sections": [
+    {
+      "title": "Entfernen",
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Probenanforderung entfernen",
+          "description": "Entfernt diesen Test und hält die Änderung im Entwurfsverlauf fest. Beim Entfernen eines zusätzlichen Tests bleiben die anderen Tests auf dem Behälter. Der erste Test lässt sich erst entfernen, wenn ihm keine Tests mehr zugeordnet sind."
+        },
+        {
+          "label": "Bei geändertem Entwurf",
+          "description": "Jede Änderung erhöht die Revision des gesamten Entwurfs. Wurde der Entwurf bearbeitet oder veröffentlicht, laden Sie das Protokoll neu und prüfen Sie den aktuellen Stand vor einem erneuten Versuch."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Bei gesperrter Studie lässt sich keine Probenanforderung aus dem Entwurf entfernen.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen.",
+        "Nach dem Speichern öffnet sich das Protokoll bei der betreffenden Visite, damit Sie die Probenanforderungen prüfen können."
+      ]
+    }
+  ]
+}

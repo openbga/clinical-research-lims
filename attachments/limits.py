@@ -2,6 +2,8 @@
 MAX_REQUEST_BODY_BYTES (12 MiB by default): raise it together with these."""
 
 from django.conf import settings
+from django.utils.formats import number_format
+from django.utils.translation import gettext, ngettext
 
 MiB = 1024 * 1024
 # Hard ceiling in the database (check constraint); settings may lower the limit, not exceed it.
@@ -22,7 +24,7 @@ def max_files():
 
 def human_size(size):
     if size < 1024:
-        return f"{size} bytes"
+        return ngettext("%(count)s byte", "%(count)s bytes", size) % {"count": size}
     if size < MiB:
-        return f"{size / 1024:.0f} KB"
-    return f"{size / MiB:.1f} MB"
+        return gettext("%(count)s KB") % {"count": f"{size / 1024:.0f}"}
+    return gettext("%(count)s MB") % {"count": number_format(f"{size / MiB:.1f}")}

@@ -1,0 +1,53 @@
+{
+  "title": "Iniciar sesión con un código enviado por correo electrónico",
+  "purpose": "Solicite un código de un solo uso por correo electrónico para iniciar sesión sin contraseña en una cuenta que ya le proporcionó su laboratorio.",
+  "summary": "Reciba por correo electrónico un código de un solo uso para iniciar sesión sin contraseña en la cuenta que le proporcionó su laboratorio.",
+  "tasks": [
+    {
+      "title": "Obtener un código de inicio de sesión",
+      "steps": [
+        "Introduzca en [[Correo electrónico]] la dirección asociada a su cuenta del laboratorio. Este campo requiere una dirección de correo.",
+        "Seleccione [[Enviar código]] y mantenga abierta esta ventana del navegador.",
+        "Introduzca el código que recibió por correo antes de que pasen cinco minutos."
+      ]
+    },
+    {
+      "title": "Iniciar sesión con su contraseña",
+      "steps": [
+        "Seleccione [[Iniciar sesión con una contraseña]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La página siguiente se ve igual para cuentas desconocidas o desactivadas, por lo que no demuestra que exista una cuenta.",
+    "Hay un límite de solicitudes. Si lo alcanza, espere antes de volver a intentarlo.",
+    "Usar un código no cambia sus roles ni su acceso a registros de clientes. Si ya tiene un segundo factor, también se le pedirá."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Correo electrónico",
+          "description": "Introduzca la dirección de correo de su cuenta del laboratorio. Es obligatoria y debe ser una dirección de correo, no un nombre de usuario. Identifica la cuenta y el destinatario del código. No crea cuentas ni concede roles. Si el formato no es válido, el campo muestra un error."
+        },
+        {
+          "label": "Enviar código",
+          "description": "Solicita un código y abre Ingrese el código de inicio de sesión en esta sesión del navegador. Si la cuenta está activa, el correo contiene un código de un solo uso que caduca cinco minutos después de esta solicitud. Mantenga la ventana abierta e introduzca aquí el código cuando llegue. Hay un límite de solicitudes. Si lo alcanza, espere antes de volver a intentarlo."
+        },
+        {
+          "label": "Iniciar sesión con una contraseña",
+          "description": "Vuelve al formulario que pide el nombre de usuario o el correo electrónico y la contraseña. Puede seguir iniciando sesión con contraseña. El código por correo es opcional."
+        }
+      ]
+    },
+    {
+      "title": "Condiciones de cuenta y entrega",
+      "paragraphs": [
+        "El personal y los clientes siguen los mismos pasos. Si la cuenta no existe o está desactivada, aparece la misma página de confirmación, pero no se envía un código que permita iniciar sesión. En una dirección sin cuenta activa puede llegar en su lugar un correo informativo sobre la cuenta. El registro público está cerrado. Póngase en contacto con su laboratorio si necesita una cuenta o si la dirección registrada es incorrecta.",
+        "El código por correo electrónico está habilitado cuando el correo saliente está configurado con un servicio que permite enviar mensajes. Que la opción aparezca no garantiza que llegue el correo. Si no recibe el código, revise las carpetas de correo y póngase en contacto con el laboratorio. Puede solicitar otros códigos en la página de confirmación, sujetos a los límites de esa página y al plazo original.",
+        "Un código válido verifica el correo de la cuenta y da paso a las comprobaciones habituales de inicio de sesión, incluido el segundo factor si está configurado. No cambia los roles en el laboratorio ni los registros de clientes a los que puede acceder. Si la cuenta ya tiene una sesión abierta, se le dirige a la página que corresponde a esa sesión."
+      ]
+    }
+  ]
+}

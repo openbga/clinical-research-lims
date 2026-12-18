@@ -3,6 +3,7 @@ import uuid
 from django.contrib.auth.models import AbstractUser
 from django.db import models, transaction
 from django.db.models.functions import Now
+from django.utils.translation import gettext_noop
 
 from .roles import CAPABILITIES
 
@@ -199,13 +200,13 @@ class SignInFactor(models.TextChoices):
     """What a sign-in proved, or the step at which an attempt failed (accounts.signin_history).
     A failure at the second step names neither kind of code: the form takes either."""
 
-    PASSWORD = "password", "Password"
-    PASSWORD_AUTHENTICATOR = "password_totp", "Password and authenticator app"
-    PASSWORD_RECOVERY_CODE = "password_recovery", "Password and recovery code"
-    CODE = "code", "Emailed code"
-    CODE_AUTHENTICATOR = "code_totp", "Emailed code and authenticator app"
-    CODE_RECOVERY_CODE = "code_recovery", "Emailed code and recovery code"
-    SECOND_FACTOR = "second_factor", "Authenticator or recovery code"
+    PASSWORD = "password", gettext_noop("Password")
+    PASSWORD_AUTHENTICATOR = "password_totp", gettext_noop("Password and authenticator app")
+    PASSWORD_RECOVERY_CODE = "password_recovery", gettext_noop("Password and recovery code")
+    CODE = "code", gettext_noop("Emailed code")
+    CODE_AUTHENTICATOR = "code_totp", gettext_noop("Emailed code and authenticator app")
+    CODE_RECOVERY_CODE = "code_recovery", gettext_noop("Emailed code and recovery code")
+    SECOND_FACTOR = "second_factor", gettext_noop("Authenticator or recovery code")
 
 
 class AccountSession(models.Model):
@@ -216,18 +217,21 @@ class AccountSession(models.Model):
     signed in, accounts.session_list); the account administration shows how many are open."""
 
     class Ending(models.TextChoices):
-        SIGNED_OUT = "signed_out", "Signed out"
-        INACTIVITY = "inactivity", "No activity"
-        MAXIMUM = "maximum", "Longest session reached"
-        DEACTIVATED = "deactivated", "Account deactivated"
-        NEW_PASSWORD = "new_password", "New password"
-        SIGNED_IN_AGAIN = "signed_in_again", "Signed in again in the same browser"
-        CHANGE_REFUSED = "change_refused", "A change found it past a limit"
-        SIGNED_OUT_ELSEWHERE = "signed_out_elsewhere", "Signed out from another session"
-        ADMINISTRATOR = "administrator", "Ended by an administrator"
+        SIGNED_OUT = "signed_out", gettext_noop("Signed out")
+        INACTIVITY = "inactivity", gettext_noop("No activity")
+        MAXIMUM = "maximum", gettext_noop("Longest session reached")
+        DEACTIVATED = "deactivated", gettext_noop("Account deactivated")
+        NEW_PASSWORD = "new_password", gettext_noop("New password")
+        SIGNED_IN_AGAIN = "signed_in_again", gettext_noop("Signed in again in the same browser")
+        CHANGE_REFUSED = "change_refused", gettext_noop("A change found it past a limit")
+        SIGNED_OUT_ELSEWHERE = (
+            "signed_out_elsewhere",
+            gettext_noop("Signed out from another session"),
+        )
+        ADMINISTRATOR = "administrator", gettext_noop("Ended by an administrator")
         # The account's password was marked as compromised (accounts.compromised): every session
         # open then, and a later sign-in that proved nothing but the password.
-        MARKED_COMPROMISED = "password_compromised", "Password marked as compromised"
+        MARKED_COMPROMISED = "password_compromised", gettext_noop("Password marked as compromised")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     # Not PROTECT: this is the state of a sign-in, not history. Accounts are deactivated, never
@@ -289,14 +293,14 @@ class SignInEvent(models.Model):
     password, a code or what was typed as the username or email address."""
 
     class Kind(models.TextChoices):
-        SIGNED_IN = "signed_in", "Signed in"
+        SIGNED_IN = "signed_in", gettext_noop("Signed in")
         # The password was right but the sign-in was not let through: why is in `ending`.
-        REFUSED = "refused", "Sign-in refused"
-        FAILED = "failed", "Sign-in failed"
-        LOCKED_OUT = "locked_out", "Too many failed attempts"
+        REFUSED = "refused", gettext_noop("Sign-in refused")
+        FAILED = "failed", gettext_noop("Sign-in failed")
+        LOCKED_OUT = "locked_out", gettext_noop("Too many failed attempts")
         # A signed-in page asked for the password or a code again, and it was not accepted.
-        REAUTHENTICATION_FAILED = "reauth_failed", "Re-authentication failed"
-        SIGNED_OUT = "signed_out", "Signed out"
+        REAUTHENTICATION_FAILED = "reauth_failed", gettext_noop("Re-authentication failed")
+        SIGNED_OUT = "signed_out", gettext_noop("Signed out")
 
     # The account, by id. Not a constraint in the database: an entry outlives its account (accounts
     # are deactivated, never deleted, by the application; a deletion by other means leaves its

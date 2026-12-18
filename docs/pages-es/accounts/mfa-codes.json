@@ -1,0 +1,64 @@
+{
+  "title": "Códigos de recuperación",
+  "purpose": "Consulte los códigos de recuperación sin usar de su autenticación de doble factor.",
+  "summary": "Consulte los códigos de recuperación que aún no ha usado. Cada código le permite iniciar sesión una vez si pierde el acceso a la aplicación de autenticación.",
+  "tasks": [
+    {
+      "title": "Guardar sus códigos de recuperación",
+      "steps": [
+        "Copie los códigos sin usar o seleccione [[Descarga los códigos]] para guardarlos en un archivo de texto.",
+        "Guárdelos en un lugar privado, fuera de los registros del laboratorio."
+      ]
+    },
+    {
+      "title": "Reemplazar los códigos",
+      "steps": [
+        "Seleccione [[Crear nuevos códigos]] y confirme. Los códigos anteriores dejarán de funcionar."
+      ]
+    },
+    {
+      "title": "Continuar tras configurar un factor obligatorio",
+      "steps": [
+        "Una vez guardados los códigos, seleccione [[Continuar]]. Se abre la página a la que iba cuando inició sesión."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cada código de recuperación funciona una sola vez. El contador indica cuántos de los diez le quedan.",
+    "Puede volver a ver los códigos más adelante. Abrir esta página no consume ninguno.",
+    "Si pierde el acceso a la aplicación y los códigos, no hay recuperación automática de la cuenta."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Cantidad disponible",
+          "description": "Número de códigos sin usar de los diez configurados. Cada vez que se autentica correctamente con un código de recuperación, se consume ese código."
+        },
+        {
+          "label": "Códigos no utilizados",
+          "description": "Área de texto de solo lectura con los códigos de ocho dígitos que quedan sin usar. En esta instalación puede volver a consultarlos. No se muestra una casilla para confirmar que ya guardó los códigos porque está desactivado el modo que los muestra una sola vez."
+        },
+        {
+          "label": "Descarga los códigos",
+          "description": "Solo aparece si quedan códigos sin usar. Descarga el archivo de texto recovery-codes.txt con esos códigos. La descarga no tiene una página de ayuda propia."
+        },
+        {
+          "label": "Crear nuevos códigos",
+          "description": "Abre la confirmación para sustituir los códigos. Está disponible con la configuración predeterminada, que permite volver a ver los códigos. Para generar nuevos códigos debe tener otro autenticador configurado además de los códigos de recuperación."
+        },
+        {
+          "label": "Continuar",
+          "description": "Solo aparece si esta sesión tuvo que configurar un segundo factor exigido por el laboratorio. Abre una sola vez la página a la que iba al iniciar sesión o la página de inicio."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y estado",
+      "paragraphs": [
+        "Debe iniciar sesión, tener códigos de recuperación registrados y haber vuelto a autenticar la cuenta, normalmente en los últimos cinco minutos. Si no hay códigos registrados, la página no está disponible. Si se agotaron, la lista aparece vacía, el contador muestra cero y puede generar nuevos códigos. La opción de descarga no aparece. Abrir la página deja constancia de que consultó el conjunto de códigos, sin consumir ninguno. Guárdelos en un lugar privado, fuera de los registros del laboratorio. La página no ofrece recuperación automática de la cuenta si pierde todos los factores."
+      ]
+    }
+  ]
+}

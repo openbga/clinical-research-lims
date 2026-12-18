@@ -1,15 +1,15 @@
 {
   "id": "results-detail",
-  "routes": ["result-detail"],
+  "routes": ["result-detail", "result-request-detail"],
   "title": "Result",
-  "purpose": "Check a specimen’s current observation and the decisions taken on each revision.",
-  "summary": "Check the test and visit, then read the latest result or start the next action. History keeps every saved entry and review in order.",
+  "purpose": "Check an individual test request, its current observation and its decisions.",
+  "summary": "Check the test, visit and result status. With access to the result, you can read its full history and take the next action for your role.",
   "tasks": [
     {
       "title": "Enter the first result",
       "steps": [
         "Check the barcode, test and [[Study visit]].",
-        "Select [[Record result]] and enter the value in the unit shown.",
+        "Check [[Result format]], select [[Record result]] and enter or choose the value.",
         "Choose [[Quality control]], explain any hold and select [[Save result]]."
       ]
     },
@@ -35,32 +35,57 @@
         "Select [[Amend result]] and check the previous value.",
         "Enter the new value and quality decision, explain the change and select [[Save revision]]."
       ]
+    },
+    {
+      "title": "Close or reopen a test request",
+      "steps": [
+        "Check that the barcode and test code identify the request you intend to change.",
+        "Choose [[Close without result]] or [[Reopen request]] when available.",
+        "Enter a [[Reason]] and confirm the decision."
+      ]
     }
   ],
   "good_to_know": [
-    "Anyone who entered any revision of this result is ineligible to review it, even an administrator.",
-    "A saved amendment pauses new transfers of this result until an independent reviewer releases a revision. Previously prepared files retain their original contents.",
-    "Open the barcode under [[Specimen]] to check the original receipt or the visit link under [[Visit]] to confirm the schedule."
+    "If you entered any revision of this test request, another authorized person must review, close or reopen it.",
+    "An amendment pauses new transfers for this test until independent release. An unsent preparation containing its earlier release is blocked.",
+    "Open the barcode under [[Specimen]] to check the original receipt or the visit link under [[Visit]] to confirm the schedule.",
+    "If you see [[Masked]], use the page to check the status. Ask a study manager for access if you need to read or work on the protected result.",
+    "Several tests can share a barcode. A closure affects just the selected request."
   ],
   "sections": [
     {
       "title": "Reading this page",
       "items": [
-        {"label": "Results", "description": "The breadcrumb returns to the worklist. The page identifies the specimen by barcode and shows the latest status, study code, test code and revision if present."},
-        {"label": "Current result", "description": "The specimen link and type identify the material received. Before entry, check the protocol unit and receipt time. After entry the latest value appears with its unit, quality control disposition, author, time and any reason. A reviewed revision also shows the reviewer and time."},
+        {"label": "Results", "description": "The breadcrumb returns to the worklist. The page shows the barcode, latest status, study code and test code. The revision number appears when you can read the saved result."},
+        {"label": "Current result", "description": "The specimen link and type identify the material received. Before entry, check the receipt time and any reporting unit. After entry, the latest value appears with the quality control disposition, author, time and any reason. A reviewed revision also shows the reviewer and time."},
+        {"label": "Result format", "description": "The visit’s original requirement sets the format. Numeric shows the reported precision and unit. Qualitative displays the recorded text. Coded displays the selected code exactly, including leading zeros."},
         {"label": "Study visit", "description": "Study code, protocol version, coded participant and visit identify the schedule in use. The visit link opens that record."},
-        {"label": "History", "description": "Read oldest first. Each revision shows the recorded value with its precision, unit, quality decision, time, author and optional reason. The review immediately below it shows who released or returned that revision, when and why. A return or amendment leaves earlier records intact."}
+        {"label": "History", "description": "Read oldest first. Each revision shows the recorded value, any unit, quality decision, time, author and optional reason. Spacing within a qualitative observation is preserved. The review immediately below it shows who released or returned that revision, when and why. A return or amendment leaves earlier records intact. Closure and reopening each add an event with the account, time and reason. No entries yet appears until the first observation or decision."},
+        {"label": "Masked", "description": "You can still see the specimen, test format, visit and operational status. Values, revision history, closure and reopening reasons, review details and earlier releases require a current named grant. All result and request actions for the masked test are unavailable."}
       ]
     },
     {
       "title": "Who can act",
       "paragraphs": [
-        "Analysts, reviewers and laboratory supervisors may read results in their assigned studies. Administrators may read all studies. Access to observations and their history is recorded. Unassigned staff and portal users cannot open the result.",
+        "Study locked preserves your current read access. New revisions, review, closure and reopening are unavailable.",
+        "Analysts, reviewers and laboratory supervisors can open results in assigned studies. Administrators can open them across studies. Everyone needs a current named grant to read protected observations or their history. Reads are recorded.",
         "Analysts and laboratory supervisors can record the first result, update a held entry, correct a return or amend a release. A submitted result awaits review before another entry can be made.",
         "Reviewers and laboratory supervisors can decide on a passed observation if another person entered every revision. Administrators may perform both roles, subject to the same independence rule. Only actions available to you in the current state appear.",
         "A new revision always requires a reason. A hold or return shows its reason above the details. The amendment notice identifies the previous release while its replacement is pending."
       ]
+    },
+    {
+      "title": "Request decisions",
+      "paragraphs": [
+        "Assigned reviewers and laboratory supervisors can make this decision in an open study. Administrators can act across open studies. A protected test requires a current named grant. Anyone who entered any revision for this request is excluded, including an administrator.",
+        "Check the test code and barcode together. A decision applies only to the selected request on this container."
+      ],
+      "items": [
+        {"label": "Close without result", "description": "Closure is available while awaiting first entry, on QC hold or returned for correction, provided the request has never had a release. An entry awaiting independent review must first be released or returned."},
+        {"label": "Closed without result", "description": "The Test request panel shows the Closure reason and, if an entry exists, the Last unreleased value. A closed request produces no sponsor row."},
+        {"label": "Reopen request", "description": "Reopening restores the status that applied before closure, with any hold or return still in effect. The history retains both decisions, their reasons and all earlier revisions and reviews."}
+      ]
     }
   ],
-  "sources": ["results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py"]
+  "sources": ["studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py", "studies/models.py", "results/tests/test_result_formats.py", "results/templatetags/result_ui.py", "e2e/test_result_formats.py", "studies/masking.py", "results/tests/test_request_history.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

@@ -15,11 +15,34 @@ Keep identifying information out of codes, notes, uploaded files and query respo
 | Boundary | What the application does | What the operator needs to decide |
 | --- | --- | --- |
 | Staff | A role permits an action. An active study assignment narrows the records. Administrators can work across studies. | Who may administer the deployment, assign staff and perform each job. Review access after personnel changes. |
-| Site portal | Requires an active portal grant and an active study link for the site. A grant can expire. Sites can declare dispatches and answer queries. No results or sponsor downloads are exposed through the portal. | Whether a whole organization should have access or only named sites. Each site sees the participant codes for visits within its scope. |
-| Blinding | No treatment allocation or unblinding workflow is provided. | Keep allocations and the key outside the system. Do not assume individual test or value masking within a staff role. |
-| Visit and receipt | A visit keeps its planned protocol version. The original manifest, physical receipt and custody are separate records. Open discrepancies prevent a specimen moving to results. | Define the acceptable visit windows and the process for resolving an exception. No software decision establishes specimen suitability. |
-| Numeric results | A submitted revision has an author. QC holds and returns require a reason. Release requires a different account. A pending correction pauses new exports for that specimen. | Issue personal accounts, protect credentials and assign independent responsibilities. A second account cannot prove a second person acted. |
+| Site portal | Requires an active portal grant and an active study link for the site. A grant can expire. Sites can declare dispatches and answer queries. The portal shows planned test codes and physical records within the site's scope. Results, request decisions and sponsor files stay in the staff workspace. | Whether a whole organization should have access or only named sites. Each site sees the participant codes for visits within its scope. |
+| Result masking | A study can protect results for selected local test codes. A current named grant is required in addition to the usual role and study scope. | Choose the codes, authorized managers and recipients under the study's own policy. Keep treatment allocation, identity keys and trial unblinding outside the application. |
+| Visit and receipt | A visit keeps its planned protocol version. The original manifest, physical receipt and custody are separate records. An open discrepancy on a container blocks all of its test requests. | Define the acceptable visit windows and the process for resolving an exception. No software decision establishes specimen suitability. |
+| Results | A submitted revision has an author and follows the format in its published requirement. QC holds and returns require a reason. Release, closure without a result and reopening require an account that has never entered a revision for that request. A pending correction pauses new exports for the affected request. | Issue personal accounts, protect credentials and assign independent responsibilities. Define local codes and keep identifying details out of qualitative observations. |
+| Instrument files | An INS1 receipt records the attempt's digest and line dispositions. A successful import records all observations together and uses the normal release rules. | Keep original uploads and source evidence in the agreed archive. Verify the sender and use the digest to locate the exact file. See the [file agreements](exchanges.md). |
 | Sponsor transfer | A preparation records the file, checksum and exact released revisions. A change blocks a stale preparation. A supervisor can document a verified prior delivery with its actual time, reference and reason. Reissues retain earlier delivery references. | Agree the mapping, delivery channel, retention and reconciliation process. Check the file just before delivery and record the handoff immediately. |
+| Sponsor acknowledgement | A comparison checks the delivered releases and preserves the checksum, findings and review history. Unknown releases are shown by CSV line number. The batch response remains a separate recorded decision. | Verify the acknowledgement's source through the agreed channel. Keep the original file in the agreed archive and check its checksum when following up on a finding. |
+| Study closeout | A lock stops study changes while authorized users retain read access. Managers can still suspend study assignments and site links. Reopening an approved correction requires an assigned supervisor or an administrator, a reason and an approval reference. | Set the local closeout and correction approvals, decide who may record them and verify that access revocations still take effect on locked studies. |
+
+## Result masking
+
+Masking protects values, past revisions, review details and request decision reasons
+from future application access without a current grant. It applies separately to each
+test on a shared container. Staff who already have access to **Results** for the study
+can still see test status. Protocol definitions, test existence, collection and custody
+history, and operational counts remain visible within their usual access rules. Consider what staff could infer from those details when deciding
+whether this control suits a study. Keep protected values and explanations out of general
+notes, study or custody identifiers and messages.
+
+Masking cannot undo earlier disclosures. Review prior downloads, screenshots and sponsor
+deliveries before protecting a test. Handle copies outside the application under the
+laboratory's access and retention policy. Masking also cannot detect a copied value in
+unrelated free text or restrict database and backup operators.
+
+Protecting the first code also restricts all INS1 and sponsor transfer files for that study,
+including historical files, receipts and comparisons. These workflows require a current
+named grant and keep files whole. Ordinary first-result CSV import can still process rows
+for tests the importer can access. See the [file agreements](exchanges.md#access-to-study-files).
 
 ## Account controls and history
 
@@ -27,7 +50,8 @@ The deployment owner manages accounts. Application roles do not by themselves gr
 to the administration console. Security settings describe the password policy, authenticator
 requirements and session limits for the running configuration. Shared accounts belong only in
 a demonstration with invented data. The platform's reserved patient-information capability
-does not grant study access. The study workspace uses role and study assignment checks.
+does not grant study access. The study workspace checks roles, study scope and, when
+required, the current result access grant.
 
 Study pages use the application's signed-in browser cache policy. Result previews use a
 time-limited signed form. Signing detects a changed preview but does not encrypt the contents.
@@ -45,9 +69,11 @@ electronic signature or a regulatory certification.
 
 1. Define who can see coded records, the restrictions on sponsor exports and how the site will
    keep its identity key separate. Test the account and site matrix with synthetic data.
+   If using result masking, check access before and after revocation and a fresh grant.
 2. Check protocol amendments, duplicate barcodes, unresolved queries, rejected files and
-   corrections against approved examples. Confirm dates across time zones and that numeric
-   precision survives the receiving system.
+   corrections against approved examples. Exercise a lock, an approved reopening and a
+   fresh lock after correction. Confirm dates across time zones and verify that
+   the receiving system preserves numeric precision and leading zeros in result codes.
 3. Configure the host and backups for encrypted storage. Protect the application signing key,
    mail settings and database credentials. The database contains authentication material.
 4. Set recovery targets and exercise a restore in an isolated environment. Document monitoring,

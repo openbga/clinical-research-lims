@@ -1,0 +1,113 @@
+{
+  "title": "Visitas del estudio",
+  "purpose": "Busque una visita programada de un centro autorizado y consulte si el laboratorio espera una respuesta.",
+  "summary": "Busque visitas por estudio, centro o calendario. Abra una visita para revisar los recipientes previstos, registrar el manifiesto del centro o responder al laboratorio.",
+  "tasks": [
+    {
+      "title": "Buscar visitas pendientes de respuesta",
+      "steps": [
+        "En un teléfono, abra [[Filtrar y ordenar]].",
+        "En [[Estado]], elija [[Pendiente de respuesta]] y seleccione [[Aplicar]].",
+        "Compruebe los códigos del estudio y del participante y seleccione el nombre de la visita."
+      ]
+    },
+    {
+      "title": "Comprobar los próximos envíos",
+      "steps": [
+        "En [[Estado]], elija [[Pendiente de envío]].",
+        "Abra [[Más filtros]] e indique [[Programada desde]] o [[Programada hasta]] para limitar las fechas.",
+        "Seleccione [[Aplicar]] y abra una visita para revisar sus recipientes previstos."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Pendiente de respuesta]] tiene prioridad. Una visita con un manifiesto todavía puede estar pendiente de respuesta.",
+    "Las visitas en estado [[No realizada]] o [[Cancelada]] siguen visibles. El laboratorio debe restablecerlas para que el centro pueda registrar el envío.",
+    "[[Buscar]] admite códigos de estudio, nombres de centros o visitas y puntos temporales. Omita los datos del participante y los códigos de barras.",
+    "Si falta una visita, seleccione [[Borrar todo]] si hay filtros activos y pida al laboratorio que revise su acceso al centro y el calendario."
+  ],
+  "sections": [
+    {
+      "title": "Lista de visitas",
+      "paragraphs": [
+        "Una cuenta del portal solo ve visitas de centros activos de su organización actual con asignaciones activas al estudio. Su acceso vigente debe abarcar el centro o toda la organización. Si el acceso al centro caduca o se retira, ya no podrá consultar los manifiestos ni las respuestas anteriores, incluidos los que registró su cuenta. Si la lista está vacía, compruebe los filtros y comuníquese con el laboratorio."
+      ],
+      "items": [
+        {
+          "label": "Visita",
+          "description": "El nombre de la visita y, si se especificó, el punto temporal. Seleccione el nombre para abrir la visita y consultar sus requisitos o sus recipientes registrados."
+        },
+        {
+          "label": "Estado",
+          "description": "Pendiente de respuesta indica que al menos una consulta abierta espera respuesta del centro. En otro caso, una visita programada muestra Pendiente de envío hasta que se guarde el manifiesto y después muestra Manifiesto registrado. Las visitas No realizada y Cancelada carecen de una acción de envío. Si el estado parece incorrecto, pida al laboratorio que revise el calendario."
+        },
+        {
+          "label": "Estudio",
+          "description": "El código del estudio. Compruébelo junto con el código del participante para distinguir visitas con el mismo nombre."
+        },
+        {
+          "label": "Participante",
+          "description": "El código que identifica al participante dentro del estudio."
+        },
+        {
+          "label": "Programada",
+          "description": "La fecha prevista de la visita, independiente del envío o de la recepción."
+        },
+        {
+          "label": "Centro",
+          "description": "El nombre del centro del participante en el estudio."
+        }
+      ]
+    },
+    {
+      "title": "Búsqueda y orden de las visitas",
+      "items": [
+        {
+          "label": "Filtrar y ordenar",
+          "description": "En un teléfono, abra este panel para cambiar los filtros, las columnas o el orden. El resumen indica los filtros activos."
+        },
+        {
+          "label": "Buscar",
+          "description": "Introduzca hasta 200 caracteres de un código de estudio, un nombre de centro, un nombre de visita o un punto temporal. Se admiten coincidencias parciales en esos campos, sin distinguir mayúsculas y minúsculas. El texto de búsqueda aparece en la dirección de la página."
+        },
+        {
+          "label": "Estado",
+          "description": "Todas las visitas es el valor inicial. Elija Pendiente de respuesta, Pendiente de envío, Manifiesto registrado, No realizada o Cancelada para mostrar solo ese estado."
+        },
+        {
+          "label": "Más filtros",
+          "description": "Programada desde y Programada hasta incluyen las fechas introducidas. Puede indicar una sola fecha o ambas. Si una fecha no es válida o la fecha final es anterior a la inicial, no se muestran resultados hasta que corrija el filtro."
+        },
+        {
+          "label": "Aplicar",
+          "description": "Combina la búsqueda y los filtros seleccionados y vuelve a la primera página. Quite cada filtro mediante su etiqueta o use Borrar todo para empezar de nuevo."
+        },
+        {
+          "label": "Ordenar por",
+          "description": "Al principio, las visitas aparecen de la fecha programada más antigua a la más reciente. Seleccione el encabezado de una columna o una opción de orden en el teléfono. Vuelva a seleccionarla para invertir el orden."
+        }
+      ]
+    },
+    {
+      "title": "Columnas y páginas",
+      "items": [
+        {
+          "label": "Columnas",
+          "description": "Marque o desmarque las casillas para mostrar u ocultar columnas. Visita siempre está visible. Use los controles para subir o bajar columnas o arrastre los encabezados que se pueden mover. Los cambios se aplican de inmediato en su cuenta."
+        },
+        {
+          "label": "Restablecer columnas",
+          "description": "Recupera la disposición original. Listo o Cerrar conserva la disposición actual."
+        },
+        {
+          "label": "Filas por página",
+          "description": "Elija 25, 50 o 100 filas y seleccione Mostrar para volver a la primera página. El valor inicial es 25. Su cuenta guarda el orden y el número de filas por página."
+        },
+        {
+          "label": "Paginación",
+          "description": "El pie de la tabla indica el tramo de filas visible y el total. Los controles Primera página, Página anterior, Página siguiente y Última página conservan los filtros y el orden."
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,12 @@
-{% load ui %}{% load static documentation %}<!doctype html>
+{% load i18n ui %}{% load static documentation %}<!doctype html>
 {% comment %}Rendered without a request context: no user, URL reversal or database access.{% endcomment %}
-<html lang="en" data-bs-theme="light">
+{% get_current_language as language %}<html lang="{{ language }}" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script src="{% static 'js/theme-init.js' %}"></script>
-  <title>Server error · OpenBGA Clinical Research LIMS</title>
+  <title>{% translate 'Server error' %} · OpenBGA Clinical Research LIMS</title>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.8/css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <link rel="stylesheet" href="{% static 'css/documentation.css' %}">
@@ -18,9 +18,9 @@
       <div class="vr-entrance-theme">{% include "documentation/button.html" %}</div>
       {% brand variant="entrance" %}
       <div class="vr-entrance-panel">
-        <h1 class="vr-page-title mb-2">Something went wrong</h1>
-        <p>The server could not complete the request. If you were saving, check whether the change was recorded before trying again.</p>
-        <a class="btn btn-primary" href="/">Go to your home page</a>
+        <h1 class="vr-page-title mb-2">{% translate 'Something went wrong' %}</h1>
+        <p>{% translate 'The server could not complete the request. If you were saving, check whether the change was recorded before trying again.' %}</p>
+        <a class="btn btn-primary" href="/">{% translate 'Go to your home page' %}</a>
       </div>
       {% source_footer css="vr-app-foot-centered" %}
     </div>

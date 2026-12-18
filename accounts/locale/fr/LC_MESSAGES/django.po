@@ -1,0 +1,709 @@
+# OpenBGA Clinical Research LIMS — Français
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Français\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: accounts/compromised.py:99
+msgid "Nothing was saved: your password's mark changed after this page was opened. Choose a new password again if you are still asked to."
+msgstr "Aucune modification n’a été enregistrée. Le statut de votre mot de passe a changé depuis l’ouverture de cette page. Choisissez un nouveau mot de passe si vous y êtes encore invité."
+
+#: accounts/compromised.py:353
+msgid "Marked password"
+msgstr "Mot de passe signalé"
+
+#: accounts/compromised.py:389 accounts/session_list.py:146
+msgid "You can no longer do this."
+msgstr "Vous ne pouvez plus effectuer cette action."
+
+#: accounts/compromised.py:452
+msgid "Your new password is saved."
+msgstr "Votre nouveau mot de passe a été enregistré."
+
+#: accounts/compromised.py:462
+msgid "Choose a new password"
+msgstr "Choisir un nouveau mot de passe"
+
+#: accounts/confirmation.py:92
+msgid "Confirm it is you"
+msgstr "Confirmer votre identité"
+
+#: accounts/confirmation.py:94
+msgid "Your sign-in factors changed, or your confirmation ran out, while this page was open. Confirm it is you again."
+msgstr "Vos facteurs de connexion ont changé ou votre confirmation a expiré pendant que cette page était ouverte. Confirmez de nouveau votre identité."
+
+#: accounts/confirmation.py:98
+msgid "Your account has no password to confirm it is you, so this change cannot be saved. Set a password on Change password first."
+msgstr "Votre compte n’a pas de mot de passe pour confirmer votre identité. Cette modification ne peut donc pas être enregistrée. Définissez d’abord un mot de passe dans « Changer le mot de passe »."
+
+#: accounts/confirmation.py:112
+#, python-format
+msgid "%(count)s second"
+msgid_plural "%(count)s seconds"
+msgstr[0] "%(count)s seconde"
+msgstr[1] "%(count)s secondes"
+
+#: accounts/confirmation.py:113
+#, python-format
+msgid "%(count)s minute"
+msgid_plural "%(count)s minutes"
+msgstr[0] "%(count)s minute"
+msgstr[1] "%(count)s minutes"
+
+#: accounts/confirmation.py:335
+msgid "Your password"
+msgstr "Votre mot de passe"
+
+#: accounts/confirmation.py:338
+msgid "Enter your password to save this change."
+msgstr "Saisissez votre mot de passe pour enregistrer cette modification."
+
+#: accounts/confirmation.py:344 accounts/forms.py:17 accounts/models.py:209
+msgid "Authenticator or recovery code"
+msgstr "Code de l’application d’authentification ou code de récupération"
+
+#: accounts/confirmation.py:350
+msgid "Enter a code from your authenticator app, or a recovery code, to save this change."
+msgstr "Pour enregistrer cette modification, saisissez un code de votre application d’authentification ou un code de récupération."
+
+#: accounts/confirmation.py:414
+msgid "Saving this change asks for your password and a code from your authenticator app (or a recovery code) again."
+msgstr "Pour enregistrer cette modification, saisissez de nouveau votre mot de passe ainsi qu’un code de votre application d’authentification ou un code de récupération."
+
+#: accounts/confirmation.py:419
+msgid "Saving this change asks for a code from your authenticator app (or a recovery code) again."
+msgstr "Pour enregistrer cette modification, saisissez de nouveau un code de votre application d’authentification ou un code de récupération."
+
+#: accounts/confirmation.py:423
+msgid "Saving this change asks for your password again."
+msgstr "Pour enregistrer cette modification, saisissez de nouveau votre mot de passe."
+
+#: accounts/confirmation.py:425
+#, python-format
+msgid "Once you have confirmed, you are not asked again in this browser for %(duration)s."
+msgstr "Une fois votre identité confirmée, vous n’aurez plus à la confirmer dans ce navigateur pendant %(duration)s."
+
+#: accounts/confirmation.py:484
+msgid "Too many attempts to confirm it is you. Wait a minute, then try again."
+msgstr "Trop de tentatives de confirmation de votre identité. Attendez une minute, puis réessayez."
+
+#: accounts/confirmation.py:509
+msgid "Enter your password again with the code."
+msgstr "Saisissez de nouveau votre mot de passe avec le code."
+
+#: accounts/enrolment.py:252
+msgid "Set up a second sign-in factor"
+msgstr "Configurer un second facteur de connexion"
+
+#: accounts/kept.py:235
+msgid "What you were typing is kept for 24 hours. Sign in again and open the same page to get it back."
+msgstr "Vos saisies sont conservées pendant 24 heures. Reconnectez-vous et ouvrez la même page pour les retrouver."
+
+#: accounts/middleware.py:16
+msgid "This is a shared demonstration account. Its password, email addresses and two-factor settings cannot be changed."
+msgstr "Ce compte de démonstration est partagé. Son mot de passe, ses adresses e-mail et ses paramètres d’authentification à deux facteurs ne peuvent pas être modifiés."
+
+#: accounts/models.py:204
+msgid "Password and authenticator app"
+msgstr "Mot de passe et application d’authentification"
+
+#: accounts/models.py:205
+msgid "Password and recovery code"
+msgstr "Mot de passe et code de récupération"
+
+#: accounts/models.py:206
+msgid "Emailed code"
+msgstr "Code reçu par e-mail"
+
+#: accounts/models.py:207
+msgid "Emailed code and authenticator app"
+msgstr "Code reçu par e-mail et application d’authentification"
+
+#: accounts/models.py:208
+msgid "Emailed code and recovery code"
+msgstr "Code reçu par e-mail et code de récupération"
+
+#: accounts/models.py:220 accounts/models.py:303
+msgid "Signed out"
+msgstr "Déconnexion"
+
+#: accounts/models.py:221
+msgid "No activity"
+msgstr "Inactivité"
+
+#: accounts/models.py:222
+msgid "Longest session reached"
+msgstr "Durée maximale de la session atteinte"
+
+#: accounts/models.py:223
+msgid "Account deactivated"
+msgstr "Compte désactivé"
+
+#: accounts/models.py:224
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+#: accounts/models.py:225
+msgid "Signed in again in the same browser"
+msgstr "Nouvelle connexion dans le même navigateur"
+
+#: accounts/models.py:226
+msgid "A change found it past a limit"
+msgstr "Limite de session détectée lors d’une modification"
+
+#: accounts/models.py:229
+msgid "Signed out from another session"
+msgstr "Déconnexion depuis une autre session"
+
+#: accounts/models.py:231
+msgid "Ended by an administrator"
+msgstr "Session terminée par l’administration"
+
+#: accounts/models.py:234
+msgid "Password marked as compromised"
+msgstr "Mot de passe signalé comme compromis"
+
+#: accounts/models.py:296 templates/accounts/sessions.html:27
+msgid "Signed in"
+msgstr "Connexion"
+
+#: accounts/models.py:298
+msgid "Sign-in refused"
+msgstr "Connexion refusée"
+
+#: accounts/models.py:299
+msgid "Sign-in failed"
+msgstr "Échec de la connexion"
+
+#: accounts/models.py:300
+msgid "Too many failed attempts"
+msgstr "Trop de tentatives infructueuses"
+
+#: accounts/models.py:302
+msgid "Re-authentication failed"
+msgstr "Échec de la réauthentification"
+
+#: accounts/passwords.py:79
+msgid "A few unrelated words, with spaces if you like, make a long password that is easy to remember. Letters of any language, digits, symbols and spaces can be used, and a password manager can fill it in."
+msgstr "Quelques mots sans rapport entre eux, séparés par des espaces si vous le souhaitez, forment un mot de passe long et facile à mémoriser. Vous pouvez utiliser des lettres de toute langue, des chiffres, des symboles et des espaces. Un gestionnaire de mots de passe peut le saisir pour vous."
+
+#: accounts/passwords.py:147
+#, python-format
+msgid "Your password must contain at least %(min_length)s characters, because the laboratory requires a second sign-in factor of your account."
+msgstr "Votre mot de passe doit comporter au moins %(min_length)s caractères, car le laboratoire exige un second facteur de connexion pour votre compte."
+
+#: accounts/passwords.py:151
+#, python-format
+msgid "Your password must contain at least %(min_length)s characters."
+msgstr "Votre mot de passe doit comporter au moins %(min_length)s caractères."
+
+#: accounts/passwords.py:154
+#, python-format
+msgid "The password must contain at least %(min_length)s characters, because the laboratory requires a second sign-in factor of this account."
+msgstr "Le mot de passe doit comporter au moins %(min_length)s caractères, car le laboratoire exige un second facteur de connexion pour ce compte."
+
+#: accounts/passwords.py:158
+#, python-format
+msgid "The password must contain at least %(min_length)s characters."
+msgstr "Le mot de passe doit comporter au moins %(min_length)s caractères."
+
+#: accounts/passwords.py:173
+#, python-format
+msgid "This password is too short. It must contain at least %(min_length)s characters."
+msgstr "Ce mot de passe est trop court. Il doit comporter au moins %(min_length)s caractères."
+
+#: accounts/passwords.py:182
+#, python-format
+msgid "Your password must contain at least %(single)s characters, or %(with_factor)s where the laboratory requires a second sign-in factor of the account."
+msgstr "Votre mot de passe doit comporter au moins %(single)s caractères, ou %(with_factor)s si le laboratoire exige un second facteur de connexion pour le compte."
+
+#: accounts/passwords.py:306
+msgid "This password is a common password with only digits, symbols, spaces or letter case changed."
+msgstr "Ce mot de passe est un mot de passe courant dans lequel seuls les chiffres, les symboles, les espaces ou la casse ont été modifiés."
+
+#: accounts/passwords.py:316
+msgid "This password is a name of this laboratory, this application or the account with only digits, symbols, spaces or letter case changed."
+msgstr "Ce mot de passe reprend un nom du laboratoire, de l’application ou du compte en modifiant seulement les chiffres, les symboles, les espaces ou la casse."
+
+#: accounts/passwords.py:324
+msgid "This password repeats one character or a short text."
+msgstr "Ce mot de passe répète un caractère ou un texte court."
+
+#: accounts/passwords.py:329
+msgid "This password is a run of letters, digits or keyboard keys."
+msgstr "Ce mot de passe est une suite de lettres, de chiffres ou de touches du clavier."
+
+#: accounts/passwords.py:335
+msgid "Your password can’t be a common password, or a name of this laboratory, this application or your account, with only digits, symbols, spaces or letter case changed, nor one character or a short text repeated, nor a run such as 123456789 or qwertyuiop."
+msgstr "Évitez les mots de passe courants et les noms du laboratoire, de l’application ou de votre compte, même en modifiant les chiffres, les symboles, les espaces ou la casse. Évitez aussi de répéter un caractère ou un texte court et d’utiliser une suite comme 123456789 ou qwertyuiop."
+
+#: accounts/passwords.py:359
+msgid "This password was marked as compromised for this account. Choose a different one."
+msgstr "Ce mot de passe a été signalé comme compromis pour ce compte. Choisissez-en un autre."
+
+#: accounts/passwords.py:366
+msgid "Your password can’t be one that was marked as compromised for your account."
+msgstr "Vous ne pouvez pas utiliser un mot de passe signalé comme compromis pour votre compte."
+
+#: accounts/roles.py:32
+msgid "Administrator"
+msgstr "Administration"
+
+#: accounts/roles.py:33
+msgid "Laboratory supervisor"
+msgstr "Responsable de la supervision du laboratoire"
+
+#: accounts/roles.py:34
+msgid "Reviewer"
+msgstr "Responsable de la vérification"
+
+#: accounts/roles.py:35
+msgid "Study manager"
+msgstr "Responsable de l’étude"
+
+#: accounts/roles.py:36
+msgid "Analyst"
+msgstr "Analyste"
+
+#: accounts/roles.py:37
+msgid "Data manager"
+msgstr "Responsable des données"
+
+#: accounts/roles.py:38
+msgid "Accessioning and client services"
+msgstr "Réception des échantillons et service aux clients"
+
+#: accounts/roles.py:39
+msgid "Billing"
+msgstr "Facturation"
+
+#: accounts/roles.py:50
+msgid "Can view patient information"
+msgstr "Peut consulter les informations des patients"
+
+#: accounts/roles.py:128
+msgid "Your role does not permit this action."
+msgstr "Votre rôle ne vous autorise pas à effectuer cette action."
+
+#: accounts/roles.py:173
+#, python-format
+msgid "This needs an explicit permission: %(permission)s."
+msgstr "Cette action nécessite l’autorisation explicite « %(permission)s »."
+
+#: accounts/session_list.py:59
+msgid "This is a shared demonstration account. Its other sessions belong to other visitors, so they are not listed and cannot be signed out here."
+msgstr "Ce compte de démonstration est partagé. Les autres sessions appartiennent à d’autres visiteurs et ne peuvent être ni affichées ni fermées ici."
+
+#: accounts/session_list.py:62
+msgid "That session had already ended, so it was not signed out."
+msgstr "Cette session avait déjà pris fin. Aucune déconnexion n’a été effectuée."
+
+#: accounts/session_list.py:172
+msgid "This is the session you are using now. Use Sign out in your account menu to end it."
+msgstr "Vous utilisez cette session. Pour y mettre fin, sélectionnez « Se déconnecter » dans le menu du compte."
+
+#: accounts/session_list.py:275
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr "%(browser)s sur %(system)s"
+
+#: accounts/session_list.py:277
+#, python-format
+msgid "Browser on %(system)s"
+msgstr "Navigateur sur %(system)s"
+
+#: accounts/session_list.py:278
+msgid "Unknown browser"
+msgstr "Navigateur inconnu"
+
+#: accounts/session_views.py:145
+#, python-format
+msgid "Nothing was recorded for your account in the last %(days)s day."
+msgid_plural "Nothing was recorded for your account in the last %(days)s days."
+msgstr[0] "Aucune activité n’a été enregistrée pour votre compte en %(days)s journée."
+msgstr[1] "Aucune activité n’a été enregistrée pour votre compte au cours des %(days)s derniers jours."
+
+#: accounts/session_views.py:175
+msgid "That session was signed out. Its browser goes to the sign-in page at its next request."
+msgstr "Cette session a été fermée. Le navigateur ouvre la page de connexion à sa prochaine requête."
+
+#: accounts/session_views.py:200
+msgid "No other session was open, so none was signed out."
+msgstr "Aucune autre session n’était ouverte. Aucune déconnexion n’a été effectuée."
+
+#: accounts/session_views.py:205
+#, python-format
+msgid "Signed out of %(count)s other session."
+msgid_plural "Signed out of %(count)s other sessions."
+msgstr[0] "%(count)s autre session a été fermée."
+msgstr[1] "%(count)s autres sessions ont été fermées."
+
+#: accounts/session_views.py:211
+#, python-format
+msgid "%(count)s of them was signed in after you opened this page."
+msgid_plural "%(count)s of them were signed in after you opened this page."
+msgstr[0] "%(count)s de ces sessions a été ouverte après l’ouverture de cette page."
+msgstr[1] "%(count)s de ces sessions ont été ouvertes après l’ouverture de cette page."
+
+#: accounts/sessions.py:102
+#, python-format
+msgid "You were signed out after %(inactivity)s without activity. Sign in again to continue."
+msgstr "Vous avez été déconnecté après %(inactivity)s d’inactivité. Reconnectez-vous pour continuer."
+
+#: accounts/sessions.py:105
+#, python-format
+msgid "Your session reached its longest length of %(maximum)s. Sign in again to continue."
+msgstr "Votre session a atteint sa durée maximale de %(maximum)s. Reconnectez-vous pour continuer."
+
+#: accounts/sessions.py:108
+msgid "You were signed out. Sign in again to continue."
+msgstr "Votre session a été fermée. Reconnectez-vous pour continuer."
+
+#: accounts/sessions.py:112
+msgid "You were signed out from another session of your account. Sign in again to continue."
+msgstr "Votre session a été fermée depuis une autre session de votre compte. Reconnectez-vous pour continuer."
+
+#: accounts/sessions.py:115
+msgid "An administrator ended your session. Sign in again to continue."
+msgstr "L’administration a fermé votre session. Reconnectez-vous pour continuer."
+
+#: accounts/sessions.py:118
+msgid "An administrator marked your password as compromised, so it no longer signs you in on its own. If your account has an authenticator app, sign in with your password and a code to choose a new password. Otherwise use Forgot your password? on the sign-in page, or ask the administrator to set a new one."
+msgstr "L’administration a signalé votre mot de passe comme compromis. Il ne suffit plus à lui seul pour vous connecter. Si votre compte est associé à une application d’authentification, connectez-vous avec votre mot de passe et un code pour choisir un nouveau mot de passe. Sinon, sélectionnez « Mot de passe oublié ? » sur la page de connexion ou demandez à l’administration d’en définir un nouveau."
+
+#: accounts/sessions.py:126
+msgid "An administrator marked your password as compromised, so it no longer signs you in on its own. If your account has an authenticator app, sign in with your password and a code to choose a new password. Otherwise ask the administrator to set a new one."
+msgstr "L’administration a signalé votre mot de passe comme compromis. Il ne suffit plus à lui seul pour vous connecter. Si votre compte est associé à une application d’authentification, connectez-vous avec votre mot de passe et un code pour choisir un nouveau mot de passe. Sinon, demandez à l’administration d’en définir un nouveau."
+
+#: accounts/signin_history.py:72
+msgid "Password not accepted"
+msgstr "Mot de passe refusé"
+
+#: accounts/signin_history.py:73
+msgid "Authenticator or recovery code not accepted"
+msgstr "Code de l’application d’authentification ou code de récupération refusé"
+
+#: accounts/signin_history.py:74
+msgid "Emailed code not accepted"
+msgstr "Code reçu par e-mail refusé"
+
+#: accounts/signin_history.py:77
+msgid "Refused before the password was checked"
+msgstr "Tentative refusée avant la vérification du mot de passe"
+
+#: accounts/signin_history.py:78 accounts/signin_history.py:79
+msgid "Refused before the code was checked"
+msgstr "Tentative refusée avant la vérification du code"
+
+#: accounts/signin_history.py:81
+msgid "With Sign out"
+msgstr "Via « Se déconnecter »"
+
+#: accounts/signin_history.py:82 templates/accounts/sessions.html:35
+#: templates/accounts/sessions.html:44
+#: templates/accounts/sign_in_history.html:39
+msgid "Not recorded"
+msgstr "Non enregistré"
+
+#: templates/account/login.html:8 templates/account/login.html:31
+msgid "Sign in"
+msgstr "Se connecter"
+
+#: templates/account/login.html:11
+msgid "Shared demo. Use synthetic data only."
+msgstr "Démonstration partagée. Utilisez uniquement des données synthétiques."
+
+#: templates/account/login.html:15
+msgid "Use the account your laboratory issued to you."
+msgstr "Utilisez le compte fourni par votre laboratoire."
+
+#: templates/account/login.html:24
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+#: templates/account/login.html:25
+msgid "Use the password in the demo notice."
+msgstr "Utilisez le mot de passe indiqué dans l’annonce de démonstration."
+
+#: templates/account/login.html:42
+msgid "Email me a sign-in code"
+msgstr "Recevoir un code par e-mail"
+
+#: templates/account/password_reset.html:6
+#: templates/account/password_reset.html:10
+#: templates/account/password_reset_done.html:5
+msgid "Reset password"
+msgstr "Réinitialiser le mot de passe"
+
+#: templates/account/password_reset.html:17
+msgctxt "account password reset"
+msgid "Forgotten your password? Enter your email address below, and we'll send you an email allowing you to reset it."
+msgstr "Mot de passe oublié ? Saisissez votre adresse e-mail ci-dessous. Nous vous enverrons un lien pour réinitialiser votre mot de passe."
+
+#: templates/account/password_reset.html:34
+msgctxt "account password reset"
+msgid "Please contact us if you have any trouble resetting your password."
+msgstr "Contactez-nous si vous rencontrez des difficultés pour réinitialiser votre mot de passe."
+
+#: templates/account/request_login_code.html:8
+msgid "Sign in with an emailed code"
+msgstr "Se connecter avec un code reçu par e-mail"
+
+#: templates/account/request_login_code.html:9
+msgid "Enter the email address on your laboratory account. We will send a one-time code to type into this window; it expires in 5 minutes."
+msgstr "Saisissez l’adresse e-mail associée à votre compte de laboratoire. Nous vous enverrons un code à usage unique à saisir dans cette fenêtre. Il expire au bout de 5 minutes."
+
+#: templates/account/request_login_code.html:17
+msgid "Send code"
+msgstr "Envoyer le code"
+
+#: templates/account/request_login_code.html:20
+msgid "Sign in with a password instead"
+msgstr "Se connecter avec un mot de passe"
+
+#: templates/account/snippets/reset_without_email.html:1
+msgid "Email recovery is unavailable because this laboratory has turned off outgoing email. Contact your laboratory administrator to reset your password."
+msgstr "La récupération par e-mail est indisponible, car le laboratoire a désactivé l’envoi d’e-mails. Contactez l’administration du laboratoire pour réinitialiser votre mot de passe."
+
+#: templates/account/snippets/reset_without_email.html:2
+msgid "Back to sign in"
+msgstr "Revenir à la connexion"
+
+#: templates/accounts/new_password.html:12
+msgid "Your password was marked as compromised. Choose a new one before you continue."
+msgstr "Votre mot de passe a été signalé comme compromis. Choisissez-en un nouveau avant de continuer."
+
+#: templates/accounts/new_password.html:16
+msgid "This shared demonstration account cannot change its password. Sign out and sign in with another account."
+msgstr "Le mot de passe de ce compte de démonstration partagé ne peut pas être modifié. Déconnectez-vous, puis connectez-vous avec un autre compte."
+
+#: templates/accounts/new_password.html:18
+#: templates/accounts/second_factor_required.html:19
+msgid "Why it is needed"
+msgstr "Pourquoi cette étape est nécessaire"
+
+#: templates/accounts/new_password.html:19
+#, python-format
+msgid "An administrator of your laboratory marked your password as compromised on %(date)s: someone else may know it. It no longer signs you in on its own, and until you choose a new one this session opens only this page. Every session of your account that was open when it was marked has ended."
+msgstr "Le %(date)s, l’administration de votre laboratoire a signalé votre mot de passe comme compromis, car une autre personne pourrait le connaître. Il ne suffit plus à lui seul pour vous connecter. Cette session donne uniquement accès à cette page tant que vous n’avez pas choisi un nouveau mot de passe. Toutes les sessions ouvertes au moment du signalement ont été fermées."
+
+#: templates/accounts/new_password.html:20
+msgid "Choose a password you have not used before, here or anywhere else. The marked password cannot be chosen again."
+msgstr "Choisissez un mot de passe que vous n’avez jamais utilisé, ici ni ailleurs. Le mot de passe signalé ne peut pas être réutilisé."
+
+#: templates/accounts/new_password.html:23
+msgid "Save new password"
+msgstr "Enregistrer le nouveau mot de passe"
+
+#: templates/accounts/second_factor_required.html:13
+msgid "Your laboratory requires a second sign-in factor for your account before you continue."
+msgstr "Votre laboratoire exige un second facteur de connexion pour votre compte avant de continuer."
+
+#: templates/accounts/second_factor_required.html:14
+msgid "Set up authenticator app"
+msgstr "Configurer l’application d’authentification"
+
+#: templates/accounts/second_factor_required.html:17
+msgid "This shared demonstration account cannot add a second factor, so it cannot be used while the laboratory requires one. Sign out and sign in with another account."
+msgstr "Ce compte de démonstration partagé ne permet pas d’ajouter un second facteur. Il ne peut donc pas être utilisé tant que le laboratoire l’exige. Déconnectez-vous, puis connectez-vous avec un autre compte."
+
+#: templates/accounts/second_factor_required.html:20
+#, python-format
+msgid "The laboratory requires a second factor of %(reasons)s."
+msgstr "Le laboratoire exige un second facteur pour les comptes suivants : %(reasons)s."
+
+#: templates/accounts/second_factor_required.html:20
+msgid "The laboratory requires a second factor of your account."
+msgstr "Le laboratoire exige un second facteur pour votre compte."
+
+#: templates/accounts/second_factor_required.html:20
+msgid "Until your account has one, this session opens only the pages that set it up."
+msgstr "Tant que votre compte ne dispose pas d’un second facteur, cette session donne uniquement accès aux pages de configuration."
+
+#: templates/accounts/second_factor_required.html:23
+msgid "How to set it up"
+msgstr "Configurer le second facteur"
+
+#: templates/accounts/second_factor_required.html:25
+msgid "Install an authenticator app on your phone, if you have none."
+msgstr "Si vous n’en avez pas, installez une application d’authentification sur votre téléphone."
+
+#: templates/accounts/second_factor_required.html:26
+msgid "Select Set up authenticator app and enter your password again when asked. Scan the code shown with the app and enter the 6-digit code the app gives."
+msgstr "Sélectionnez « Configurer l’application d’authentification » et saisissez de nouveau votre mot de passe lorsque cela vous est demandé. Scannez le code affiché avec l’application, puis saisissez le code à 6 chiffres qu’elle vous donne."
+
+#: templates/accounts/second_factor_required.html:27
+msgid "Your account keeps its recovery codes. Two-factor authentication opens next: check how many are left there, and select Generate for new ones if you need them."
+msgstr "Votre compte conserve ses codes de récupération. La page « Authentification à deux facteurs » s’ouvre ensuite. Vérifiez combien de codes il vous reste et sélectionnez « Générer » si vous en avez besoin de nouveaux."
+
+#: templates/accounts/second_factor_required.html:27
+msgid "Your account's recovery codes are all used. Two-factor authentication opens next: select Generate there to get new ones, and keep them somewhere safe."
+msgstr "Tous les codes de récupération de votre compte ont été utilisés. La page « Authentification à deux facteurs » s’ouvre ensuite. Sélectionnez « Générer » pour obtenir de nouveaux codes et conservez-les en lieu sûr."
+
+#: templates/accounts/second_factor_required.html:27
+msgid "Save the recovery codes shown next somewhere safe. Each one signs you in once if you lose your phone."
+msgstr "Conservez en lieu sûr les codes de récupération qui s’affichent ensuite. Si vous perdez votre téléphone, chaque code vous permet de vous connecter une fois."
+
+#: templates/accounts/second_factor_required.html:28
+msgid "Select Continue to go on to the page you were opening, or to the start page."
+msgstr "Sélectionnez « Continuer » pour revenir à la page que vous ouvriez ou pour accéder à la page d’accueil."
+
+#: templates/accounts/sessions.html:15
+msgid "The browsers where your account is signed in now. Sign out any you do not recognize or no longer use."
+msgstr "Votre compte est connecté dans les navigateurs suivants. Fermez les sessions que vous ne reconnaissez pas ou que vous n’utilisez plus."
+
+#: templates/accounts/sessions.html:16 templates/accounts/sessions.html:57
+msgid "Sign out of all other sessions"
+msgstr "Fermer toutes les autres sessions"
+
+#: templates/accounts/sessions.html:19
+#: templates/accounts/sign_in_history.html:16
+msgid "Shared demonstration account"
+msgstr "Compte de démonstration partagé"
+
+#: templates/accounts/sessions.html:19
+msgid "Other visitors use this account too."
+msgstr "D’autres visiteurs utilisent aussi ce compte."
+
+#: templates/accounts/sessions.html:19
+#, python-format
+msgid "%(count)s other session is open now."
+msgid_plural "%(count)s other sessions are open now."
+msgstr[0] "%(count)s autre session est ouverte actuellement."
+msgstr[1] "%(count)s autres sessions sont ouvertes actuellement."
+
+#: templates/accounts/sessions.html:19
+msgid "No other session is open now."
+msgstr "Aucune autre session n’est ouverte actuellement."
+
+#: templates/accounts/sessions.html:19
+msgid "Other visitors' sessions are not listed here and cannot be signed out from this page."
+msgstr "Les sessions des autres visiteurs ne sont pas affichées ici et ne peuvent pas être fermées depuis cette page."
+
+#: templates/accounts/sessions.html:21
+msgid "Open sessions"
+msgstr "Sessions actives"
+
+#: templates/accounts/sessions.html:26
+msgid "Address at sign-in"
+msgstr "Adresse à la connexion"
+
+#: templates/accounts/sessions.html:28
+msgid "Last activity"
+msgstr "Dernière activité"
+
+#: templates/accounts/sessions.html:29
+msgid "Actions"
+msgstr "Actions"
+
+#: templates/accounts/sessions.html:34
+#: templates/accounts/sign_in_history.html:36
+msgid "This browser"
+msgstr "Ce navigateur"
+
+#: templates/accounts/sessions.html:38
+msgid "Use Sign out in the account menu"
+msgstr "Utilisez « Se déconnecter » dans le menu du compte"
+
+#: templates/accounts/sessions.html:47
+#, python-format
+msgid "%(browser)s, signed in %(date)s"
+msgstr "%(browser)s, connexion le %(date)s"
+
+#: templates/accounts/sessions.html:53
+#, python-format
+msgid "The browser and the address are as they were reported when each session signed in, and can be wrong. A session leaves this list when it is signed out or passes a session limit. <a href=\"%(history_url)s\">Sign-in history</a> lists past sign-ins, sign-outs and failed attempts."
+msgstr "Le navigateur et l’adresse correspondent aux informations signalées lors de chaque connexion et peuvent être inexacts. Une session disparaît de la liste lorsqu’elle prend fin ou atteint une limite. L’<a href=\"%(history_url)s\">historique des connexions</a> répertorie les connexions, les déconnexions et les tentatives infructueuses."
+
+#: templates/accounts/sessions.html:57
+msgid "Sign out of all other sessions?"
+msgstr "Fermer toutes les autres sessions ?"
+
+#: templates/accounts/sessions.html:57
+msgid "Every other browser where your account is signed in goes to the sign-in page at its next request, including any signed in after you opened this page. Anything typed there and not saved is lost. This browser stays signed in."
+msgstr "Tous les autres navigateurs connectés à votre compte ouvriront la page de connexion à leur prochaine requête, y compris ceux connectés après l’ouverture de cette page. Les saisies non enregistrées dans ces navigateurs seront perdues. Votre session reste ouverte dans ce navigateur."
+
+#: templates/accounts/sessions.html:60
+#, python-format
+msgid "Sign out %(browser)s"
+msgstr "Fermer la session de %(browser)s"
+
+#: templates/accounts/sessions.html:61
+msgid "Sign out this session?"
+msgstr "Fermer cette session ?"
+
+#: templates/accounts/sessions.html:61
+msgid "That browser goes to the sign-in page at its next request. Anything typed there and not saved is lost."
+msgstr "Ce navigateur ouvrira la page de connexion à sa prochaine requête. Les saisies non enregistrées dans ce navigateur seront perdues."
+
+#: templates/accounts/sign_in_history.html:13
+msgid "When your account signed in and out, and attempts to sign in to it that failed. Look for anything you do not recognize."
+msgstr "Consultez les connexions, les déconnexions et les tentatives de connexion infructueuses de votre compte. Repérez toute activité que vous ne reconnaissez pas."
+
+#: templates/accounts/sign_in_history.html:16
+msgid "Other visitors use this account too, so its history includes their sign-ins. The browser and address are shown only for the session you are using."
+msgstr "D’autres visiteurs utilisent aussi ce compte et leurs connexions figurent dans l’historique. Le navigateur et l’adresse sont affichés uniquement pour votre session actuelle."
+
+#: templates/accounts/sign_in_history.html:19
+msgid "Check the attempts that failed"
+msgstr "Vérifier les tentatives infructueuses"
+
+#: templates/accounts/sign_in_history.html:19
+#, python-format
+msgid "%(count)s attempt listed below was not let through. If you do not recognize it, change your password from the account menu and tell the laboratory."
+msgid_plural "%(count)s attempts listed below were not let through. If you do not recognize them, change your password from the account menu and tell the laboratory."
+msgstr[0] "%(count)s tentative ci-dessous a été refusée. Si vous ne la reconnaissez pas, changez votre mot de passe depuis le menu du compte et prévenez le laboratoire."
+msgstr[1] "%(count)s tentatives ci-dessous ont été refusées. Si vous ne les reconnaissez pas, changez votre mot de passe depuis le menu du compte et prévenez le laboratoire."
+
+#: templates/accounts/sign_in_history.html:19
+#, python-format
+msgid "%(count)s attempt listed below was not let through. If you do not recognize it, change your password from the account menu and tell your laboratory's security contact."
+msgid_plural "%(count)s attempts listed below were not let through. If you do not recognize them, change your password from the account menu and tell your laboratory's security contact."
+msgstr[0] "%(count)s tentative ci-dessous a été refusée. Si vous ne la reconnaissez pas, changez votre mot de passe depuis le menu du compte et prévenez le référent sécurité de votre laboratoire."
+msgstr[1] "%(count)s tentatives ci-dessous ont été refusées. Si vous ne les reconnaissez pas, changez votre mot de passe depuis le menu du compte et prévenez le référent sécurité de votre laboratoire."
+
+#: templates/accounts/sign_in_history.html:21
+msgid "Recent activity"
+msgstr "Activité récente"
+
+#: templates/accounts/sign_in_history.html:26
+msgid "When"
+msgstr "Date et heure"
+
+#: templates/accounts/sign_in_history.html:27
+msgid "Event"
+msgstr "Événement"
+
+#: templates/accounts/sign_in_history.html:28
+msgid "Details"
+msgstr "Détails"
+
+#: templates/accounts/sign_in_history.html:30
+msgid "Address"
+msgstr "Adresse"
+
+#: templates/accounts/sign_in_history.html:38
+#: templates/accounts/sign_in_history.html:39
+msgid "Not shown"
+msgstr "Non affiché"
+
+#: templates/accounts/sign_in_history.html:46
+msgid "Nothing recorded yet"
+msgstr "Aucune activité enregistrée pour le moment"
+
+#: templates/accounts/sign_in_history.html:48
+#, python-format
+msgid "The last %(recent_days)s days, the most recent %(recent_limit)s entries. The browser and the address are as each browser and the network reported them, and can be wrong; a sign-out shows those of the session that ended. See <a href=\"%(sessions_url)s\">Where you are signed in</a> to sign out a session."
+msgstr "La liste présente les %(recent_limit)s entrées les plus récentes des %(recent_days)s derniers jours. Le navigateur et l’adresse correspondent aux informations transmises par le navigateur et le réseau et peuvent être inexacts. Une déconnexion affiche les informations de la session fermée. Consultez <a href=\"%(sessions_url)s\">Sessions ouvertes</a> pour fermer une session."
+
+#: accounts/roles.py:51
+msgid "Can manage study result masking"
+msgstr "Peut gérer le masquage des résultats d’une étude"

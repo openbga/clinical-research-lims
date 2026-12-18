@@ -1,0 +1,95 @@
+{
+  "title": "Sesiones abiertas",
+  "purpose": "Consulte los navegadores en los que su cuenta tiene una sesión abierta y cierre las sesiones que no reconozca o ya no use.",
+  "summary": "Consulte los navegadores donde tiene una sesión abierta, cuándo se inició y cuándo se usó por última vez. Cierre las sesiones que no reconozca o ya no use.",
+  "tasks": [
+    {
+      "title": "Cerrar la sesión de un navegador que ya no usa",
+      "steps": [
+        "Identifique la fila por el navegador, la dirección y las horas.",
+        "Seleccione [[Cerrar sesión]] en esa fila y confirme. Ese navegador volverá a la página de inicio de sesión en su siguiente solicitud."
+      ]
+    },
+    {
+      "title": "Cerrar todas las sesiones salvo la actual",
+      "steps": [
+        "Seleccione [[Cerrar todas las demás sesiones]] y confirme.",
+        "El mensaje indica cuántas sesiones se cerraron, incluidas las que se iniciaron después de que abrió la página."
+      ]
+    },
+    {
+      "title": "Comprobar si alguien más está usando su cuenta",
+      "steps": [
+        "Busque un navegador, una dirección o una hora de inicio que no reconozca. Cierre esa sesión y cambie su contraseña desde el menú de la cuenta."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cerrar una sesión no impide que alguien vuelva a iniciarla. Si cree que otra persona conoce su contraseña, cámbiela. Así también cerrará sus demás sesiones.",
+    "Lo que haya escrito y no haya guardado en un navegador cuya sesión cierre se perderá.",
+    "El nombre del navegador y la dirección son los que comunicaron el navegador y la red al iniciar sesión, y pueden ser incorrectos.",
+    "Una sesión sale de la lista al alcanzar un límite del laboratorio o al cerrarse en su navegador. El [[Historial de inicios de sesión]] indica cuándo y por qué terminó.",
+    "Si usa una cuenta de demostración compartida, solo ve su sesión. Las demás pertenecen a otros visitantes."
+  ],
+  "sections": [
+    {
+      "title": "Quién puede usar esta página",
+      "paragraphs": [
+        "Cualquier persona que haya iniciado sesión, tanto del personal como del portal de clientes, puede abrir Sesiones abiertas desde el menú de la cuenta. Solo se listan las sesiones de su cuenta. Un superusuario puede ver en la consola de administración cuántas sesiones de su cuenta están abiertas, sin las horas, los navegadores ni las direcciones.",
+        "La contraseña de una cuenta de demostración compartida se publica en la página de inicio de sesión. En esa cuenta solo ve la sesión que está usando y un aviso con el número de otras sesiones abiertas. No hay botones Cerrar sesión. Las demás sesiones pertenecen a otros visitantes y no se pueden listar ni cerrar aquí."
+      ]
+    },
+    {
+      "title": "Columnas",
+      "items": [
+        {
+          "label": "Navegador",
+          "description": "Navegador y sistema, por ejemplo Firefox en Windows, deducidos de lo que indicó el propio navegador al iniciar sesión. Si no se pudo identificar, aparece Navegador desconocido. Este navegador señala la sesión que está usando, que siempre aparece en primer lugar."
+        },
+        {
+          "label": "Dirección al iniciar sesión",
+          "description": "Dirección de red desde la que se inició la sesión, según lo que comunica la instalación. Si se usa un proxy, debe configurarse cuál es de confianza. De lo contrario, todas las sesiones mostrarán la dirección del proxy. Consulte los ajustes de seguridad. Aparece Sin registrar si la sesión empezó antes de que se guardara este dato o si no había ninguna dirección disponible."
+        },
+        {
+          "label": "Inicio de sesión",
+          "description": "Fecha y hora en que se inició la sesión, en la zona horaria del laboratorio."
+        },
+        {
+          "label": "Última actividad",
+          "description": "Fecha y hora de la última vez que en esa sesión se abrió una página, se guardaron datos, se hizo una búsqueda o se eligió Mantener la sesión abierta. Leer, escribir o las comprobaciones automáticas de la página sobre el tiempo restante no cuentan como actividad."
+        },
+        {
+          "label": "Sesiones activas",
+          "description": "El número que aparece en el encabezado del panel cuenta las filas visibles."
+        },
+        {
+          "label": "Historial de inicios de sesión",
+          "description": "Enlace debajo de la lista. Abre su historial de los últimos 90 días con los inicios de sesión, las sesiones que terminaron y su motivo, y los intentos de inicio de sesión fallidos o rechazados."
+        }
+      ]
+    },
+    {
+      "title": "Acciones",
+      "items": [
+        {
+          "label": "Cerrar sesión",
+          "description": "Aparece en la fila de cada una de las demás sesiones. Pide confirmación y luego cierra esa sesión. En la siguiente solicitud de ese navegador se abre la página de inicio de sesión con un aviso de que se cerró desde otra sesión de su cuenta. Si la sesión ya había terminado por un cierre en ese navegador o por un límite de sesión, se avisa de que ya había terminado y no se vuelve a cerrar. Si se alcanzó un límite, el cierre se registra con ese motivo. La sesión actual no tiene un botón en su fila. Use Cerrar sesión en el menú de la cuenta."
+        },
+        {
+          "label": "Cerrar todas las demás sesiones",
+          "description": "Aparece en el encabezado cuando la lista incluye otra sesión. Pide confirmación y cierra todas las demás sesiones de su cuenta que estén abiertas en ese momento, incluidas las que se iniciaron después de que abrió la página. El mensaje indica cuántas cerró y cuántas de ellas se iniciaron después de abrir la página. Este navegador mantiene su sesión abierta."
+        }
+      ]
+    },
+    {
+      "title": "Reglas y registros",
+      "paragraphs": [
+        "Una sesión aparece en la lista mientras esté abierta y dentro de ambos límites de sesión, según el reloj del servidor. Si se cierra un navegador sin cerrar sesión, la sesión sigue en la lista hasta que alcance un límite. Cuando termina, desaparece de esta lista. El inicio, el cierre y su motivo siguen en el Historial de inicios de sesión.",
+        "Cada cierre realizado desde esta página se registra en el historial de auditoría con las sesiones cerradas, sin sus navegadores ni direcciones, y en el registro de inicios de sesión de la aplicación. En su Historial de inicios de sesión figura como Sesión cerrada desde otra sesión. Si la sesión que está cerrando ya estaba guardando un cambio, ese guardado termina primero. Los cambios que intente guardar después se rechazan y ese navegador pierde la sesión.",
+        "Si su sesión termina mientras esta página está abierta, porque se cerró desde otro navegador o alcanzó un límite, se rechaza cualquier solicitud de cierre enviada desde ella y vuelve a la página de inicio de sesión.",
+        "Si una sesión alcanza un límite durante el cierre, ese límite queda registrado como motivo del cierre.",
+        "Esta acción solo termina sesiones. Conserva su contraseña, su segundo factor y sus permisos de acceso."
+      ]
+    }
+  ]
+}

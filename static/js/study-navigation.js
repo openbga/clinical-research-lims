@@ -23,7 +23,7 @@
     }
 
     function updateLabel() {
-      toggle.textContent = allOpen() ? "Collapse all" : "Expand all";
+      toggle.textContent = allOpen() ? toggle.dataset.collapse : toggle.dataset.expand;
     }
 
     toggle.hidden = false;

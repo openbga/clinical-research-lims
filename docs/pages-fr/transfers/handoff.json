@@ -1,0 +1,57 @@
+{
+  "title": "Consigner la remise",
+  "purpose": "Confirmez la livraison externe d’un fichier préparé pour le promoteur.",
+  "summary": "Après avoir livré le CSV ou le paquet EDC exact par le canal convenu, consignez ici la référence de livraison. La livraison s’effectue hors de l’application.",
+  "tasks": [
+    {
+      "title": "Confirmer la livraison",
+      "steps": [
+        "Vérifiez le nom du fichier, l’étude et le promoteur affichés au-dessus du formulaire à l’aide du justificatif de livraison.",
+        "Dans [[Référence de livraison]], saisissez le code qui permet de retrouver le justificatif externe.",
+        "Sélectionnez [[Consigner la remise]]. Le transfert passe au statut En attente de réponse."
+      ]
+    },
+    {
+      "title": "Quitter sans confirmer la livraison",
+      "steps": [
+        "Sélectionnez [[Annuler]] si le fichier est incorrect ou si la livraison reste à faire.",
+        "Sur la page du transfert, vérifiez le statut et la somme SHA-256 du format livré."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Saisissez uniquement un code de livraison. Omettez les noms et les informations sur les participants.",
+    "Une libération suspendue ou remplacée bloque la remise à l’enregistrement. Si le fichier a déjà été livré, gardez la référence et prévenez votre responsable de la supervision.",
+    "Une fois la livraison consignée, vous pouvez consigner la réponse du promoteur. L’annulation du fichier devient alors impossible."
+  ],
+  "sections": [
+    {
+      "title": "Avant de confirmer",
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts. L’étude doit être ouverte. Si elle comporte des analyses protégées, une autorisation nominative en cours de validité est également nécessaire pour consigner la remise, même si le fichier contient uniquement des résultats non protégés.",
+        "Vérifiez le fichier exact, son format et sa somme SHA-256 dans le justificatif externe de livraison. Vérifiez aussi le code de l’étude et le promoteur. Les libérations du transfert préparé doivent rester admissibles. Quel que soit le format, le CSV figé doit réussir le contrôle d’intégrité.",
+        "Si le fichier est bloqué alors que la livraison a déjà eu lieu, gardez la référence. Un responsable de la supervision du laboratoire peut utiliser Consigner une livraison antérieure sur le fichier bloqué pour indiquer la date et l’heure réelles ainsi que le motif."
+      ]
+    },
+    {
+      "title": "Enregistrement de la livraison",
+      "items": [
+        {
+          "label": "Référence de livraison",
+          "description": "Obligatoire. Saisissez le code de livraison externe, de 120 caractères au maximum. Il doit permettre de retrouver le justificatif du fichier exact envoyé, de son format et de sa somme SHA-256. Omettez les noms et les informations sur les participants."
+        },
+        {
+          "label": "Consigner la remise",
+          "description": "Consigne la remise pour l’ensemble du transfert et enregistre la référence, le compte et l’heure de saisie dans l’historique. Le transfert passe à En attente de réponse et un autre fichier peut être préparé. Une préparation périmée ou une remise répétée est refusée. L’étude doit être ouverte."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au transfert sans consigner la livraison."
+        }
+      ],
+      "paragraphs": [
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie à titre de référence. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer."
+      ]
+    }
+  ]
+}

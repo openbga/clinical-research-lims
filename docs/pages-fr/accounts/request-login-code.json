@@ -1,0 +1,53 @@
+{
+  "title": "Se connecter avec un code reçu par e-mail",
+  "purpose": "Demandez un code à usage unique par e-mail pour vous connecter à un compte déjà délivré par le laboratoire, sans saisir son mot de passe.",
+  "summary": "Connectez-vous sans mot de passe en recevant par e-mail un code à usage unique pour le compte délivré par votre laboratoire.",
+  "tasks": [
+    {
+      "title": "Obtenir un code de connexion",
+      "steps": [
+        "Saisissez l’adresse e-mail de votre compte au laboratoire dans [[Courriel]]. Ce champ exige une adresse e-mail.",
+        "Sélectionnez [[Envoyer le code]] et laissez cette fenêtre ouverte.",
+        "Saisissez le code reçu par e-mail dans les cinq minutes."
+      ]
+    },
+    {
+      "title": "Se connecter avec un mot de passe",
+      "steps": [
+        "Sélectionnez [[Se connecter avec un mot de passe]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La page suivante est la même pour les comptes inconnus ou inactifs. Elle ne permet pas de savoir si un compte existe.",
+    "Les demandes sont limitées. Si vous atteignez la limite, attendez avant de réessayer.",
+    "Un code ne change ni vos rôles ni votre accès aux dossiers clients. Si vous avez configuré un second facteur, celui-ci est toujours demandé."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Courriel",
+          "description": "Adresse e-mail de votre compte au laboratoire, obligatoire. Saisissez une adresse e-mail. Elle désigne le destinataire du code et le compte concerné. La demande ne crée aucun compte et n’attribue aucun rôle. Si le format est invalide, une erreur s’affiche dans le champ."
+        },
+        {
+          "label": "Envoyer le code",
+          "description": "Demande un code et ouvre Entrez le code de connexion dans la session de ce navigateur. Pour un compte actif, l’e-mail contient un code à usage unique qui expire cinq minutes après la demande. Gardez cette fenêtre ouverte et saisissez-y le code à sa réception. Le nombre de demandes est limité. Si vous atteignez une limite, attendez avant de réessayer."
+        },
+        {
+          "label": "Se connecter avec un mot de passe",
+          "description": "Revient au formulaire qui demande un nom d’utilisateur ou une adresse e-mail et un mot de passe. Le mot de passe reste utilisable. Le code par e-mail est facultatif."
+        }
+      ]
+    },
+    {
+      "title": "Conditions de compte et d’envoi",
+      "paragraphs": [
+        "Le personnel et les clients suivent la même procédure. La page de confirmation est identique pour les comptes inconnus ou inactifs, qui ne reçoivent pas de code utilisable. Une adresse sans compte actif peut recevoir un e-mail d’information. Les inscriptions publiques sont fermées. Contactez le laboratoire si vous avez besoin d’un compte ou si l’adresse enregistrée est incorrecte.",
+        "La connexion par code reçu par e-mail est proposée lorsque l’installation utilise un service d’envoi autre que le service factice qui désactive les envois. La présence de l’option ne garantit pas la livraison du message. Consultez les dossiers de votre messagerie et contactez le laboratoire si le code n’arrive pas. Vous pouvez demander des codes de remplacement sur la page de confirmation, dans les limites prévues et avant l’expiration de la demande initiale.",
+        "Un code valide vérifie l’adresse e-mail du compte et la connexion se poursuit avec les contrôles habituels, y compris le second facteur configuré le cas échéant. Cette action ne change ni les rôles au laboratoire ni les dossiers clients accessibles. Si vous êtes déjà connecté, vous êtes redirigé vers la destination prévue pour votre compte."
+      ]
+    }
+  ]
+}

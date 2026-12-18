@@ -1,0 +1,62 @@
+{
+  "title": "Abweichung zuweisen",
+  "purpose": "Legen Sie fest, wer für eine ungelöste Abweichung zuständig ist.",
+  "summary": "Wählen Sie ein Mitglied des Probenannahmeteams für die Bearbeitung der Rückfrage aus. Die Zuweisung und ihr Grund erscheinen im Verlauf des Datensatzes.",
+  "tasks": [
+    {
+      "title": "Eine neue Rückfrage zuweisen",
+      "steps": [
+        "Prüfen Sie die Probe, die Feststellung und eine gegebenenfalls vorliegende Antwort des Prüfzentrums.",
+        "Wählen Sie unter [[Zuweisen an]] ein aktives Teammitglied aus.",
+        "Wählen Sie den [[Grund der Zuweisung]] und dann [[Abweichung zuweisen]]."
+      ]
+    },
+    {
+      "title": "Eine bereits zugewiesene Rückfrage übergeben",
+      "steps": [
+        "Prüfen Sie im Probendatensatz, wer derzeit zuständig ist.",
+        "Wählen Sie eine andere Person und anschließend [[Verantwortung übergeben]].",
+        "Speichern Sie und prüfen Sie im Datensatz den Eintrag [[Zugewiesen an]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Zur Auswahl stehen nur berechtigte, aktive Mitglieder dieser Studie. Frühere Zuständigkeiten bleiben im Verlauf sichtbar, auch wenn der Zugriff endet.",
+    "Sie können die Rückfrage nicht erneut derselben Person zuweisen.",
+    "Die Abweichung bleibt nach der Zuweisung offen. Ob die Probe für die Ergebniserfassung infrage kommt, ändert sich dadurch nicht."
+  ],
+  "sections": [
+    {
+      "title": "Rückfrage prüfen",
+      "paragraphs": [
+        "In der Überschrift stehen Visite und Probe. Zur Prüfung werden die interne Feststellung und eine erfasste Antwort des Prüfzentrums angezeigt. Geschlossene Rückfragen können nicht neu zugewiesen werden.",
+        "Prüfen Sie Barcode oder Zeilennummer, Probenart und alle oberhalb des Formulars aufgeführten geplanten Testcodes."
+      ]
+    },
+    {
+      "title": "Pflichtfelder",
+      "items": [
+        {
+          "label": "Zuweisen an",
+          "description": "Wählen Sie ein anderes aktives Studienteammitglied mit der Rolle Probenannahme und Kundenbetreuung, Laboraufsicht oder Administration aus. Ist die Liste leer, prüfen Sie Studienzugehörigkeit und Rollen."
+        },
+        {
+          "label": "Grund der Zuweisung",
+          "description": "Wählen Sie „Beim Prüfzentrum nachfassen“, „Antwort des Prüfzentrums prüfen“, „Verantwortung übergeben“ oder „Zuweisung korrigieren“. Der gewählte Grund und das Konto, das die Änderung vorgenommen hat, bleiben nachvollziehbar."
+        },
+        {
+          "label": "Abweichung zuweisen",
+          "description": "Legt die zuständige Person fest oder ändert sie. Die Zuweisung wird im Probendatensatz und in der Abweichungsliste angezeigt. Berechtigte Mitarbeitende können die Rückfrage weiterhin lösen."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Bei gesperrter Studie können Sie Abweichungen weder zuweisen noch neu zuweisen.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ den Grund der Zuweisung an, sofern Sie einen angegeben haben. Die ausgewählte Person wird ausgelassen. Ohne Grund kehren Sie zum Probendatensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

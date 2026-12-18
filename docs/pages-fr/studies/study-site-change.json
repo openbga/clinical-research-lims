@@ -1,0 +1,59 @@
+{
+  "title": "Suspendre ou rétablir le centre",
+  "purpose": "Suspendez ou rétablissez la planification et l’accès au portail pour un centre investigateur de cette étude.",
+  "summary": "La suspension conserve les visites planifiées et leur historique. Le rétablissement rend les visites antérieures visibles aux comptes du portail disposant d’un droit d’accès valide.",
+  "tasks": [
+    {
+      "title": "Suspendre un centre",
+      "steps": [
+        "Vérifiez l’étude et le centre indiqués dans le formulaire.",
+        "Saisissez un [[Motif]] et sélectionnez [[Suspendre le centre]]."
+      ]
+    },
+    {
+      "title": "Rétablir un centre",
+      "steps": [
+        "Vérifiez dans l’annuaire que le centre et son organisme sont actifs.",
+        "Saisissez un [[Motif]] et sélectionnez [[Rétablir le centre]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "L’organisme et le centre restent dans Organismes clients.",
+    "Les autres études qui utilisent ce centre conservent leurs propres réglages.",
+    "La suspension conserve le code d’origine du centre dans l’étude et les visites antérieures."
+  ],
+  "sections": [
+    {
+      "title": "Effets sur cette étude",
+      "items": [
+        {
+          "label": "Suspendre le centre",
+          "description": "Bloque les nouvelles inscriptions et la planification de visites supplémentaires dans ce centre. Les visites de l’étude disparaissent de son portail. Le personnel affecté conserve l’accès aux dossiers."
+        },
+        {
+          "label": "Rétablir le centre",
+          "description": "Exige un organisme et un centre actifs. Pour accéder au portail, l’utilisateur doit encore disposer d’un droit d’accès actif couvrant ce centre."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Si le statut a changé",
+          "description": "Si le dossier a changé pendant que le formulaire était ouvert, rechargez la page et vérifiez les informations actuelles avant de soumettre de nouveau."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Si le système vous le demande, confirmez votre identité avec votre mot de passe et le code d’authentification ou de récupération demandé. Une confirmation récente dans ce navigateur peut encore être valable.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Vous pouvez suspendre le rattachement d’un centre même lorsque l’étude est verrouillée. Pour le rétablir, l’étude doit être ouverte.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Les mots de passe et les codes de confirmation restent masqués. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "title": "Manifeste d’expédition",
+  "purpose": "Consultez la déclaration d’expédition d’origine d’une visite d’étude.",
+  "summary": "Vérifiez ce que le centre a déclaré pour cette visite. Les codes-barres d’origine et les omissions confirmées restent sur le manifeste pendant que le laboratoire enregistre les réceptions et traite les demandes.",
+  "tasks": [
+    {
+      "title": "Vérifier la déclaration d’origine",
+      "steps": [
+        "Vérifiez les codes d’étude et de participant ainsi que les champs [[Centre]] et [[Planifiée]].",
+        "Vérifiez la [[Référence du manifeste]] et l’[[Heure d’expédition]].",
+        "Vérifiez les [[Codes d’analyse]] de chaque ligne avec le [[Code-barres déclaré]] ou le statut [[Non expédié]]."
+      ]
+    },
+    {
+      "title": "Consulter le suivi après l’expédition",
+      "steps": [
+        "Suivez le lien [[visite]] en haut de la page.",
+        "Consultez [[Contenants]] pour les réceptions et [[Demandes du laboratoire]] pour les questions concernant l’expédition."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Manifeste enregistré]] signifie que la déclaration figure au dossier. La réception est confirmée séparément.",
+    "[[Enregistrement]] indique l’heure à laquelle la déclaration a été enregistrée. Elle peut être postérieure à l’[[Heure d’expédition]].",
+    "La déclaration d’origine ne peut plus être modifiée. Si vous repérez une erreur, communiquez au laboratoire le code d’étude et la [[Référence du manifeste]].",
+    "[[Hors de la période]] se rapporte à la date du prélèvement. Consultez la [[visite]] pour vérifier le statut actuel des demandes."
+  ],
+  "sections": [
+    {
+      "title": "Détails de l’expédition",
+      "paragraphs": [
+        "Une visite a au plus un manifeste d’origine. À chaque ouverture, votre accès doit couvrir le centre, et l’organisme, le centre et l’affectation du centre à l’étude doivent être actifs. Lorsque votre accès au centre prend fin, vous perdez aussi l’accès aux manifestes que vous avez enregistrés. Si un lien cesse de fonctionner, demandez au laboratoire de vérifier votre accès."
+      ],
+      "items": [
+        {
+          "label": "Manifeste enregistré",
+          "description": "Une déclaration existe pour l’étude, le code du participant et la visite indiqués en haut de page, même si le centre n’a rien expédié. Lorsque l’indication Étude verrouillée apparaît, le manifeste reste consultable tant que votre accès au centre est valide. Contactez le laboratoire pour toute correction."
+        },
+        {
+          "label": "Référence du manifeste",
+          "description": "Référence de l’expédition ou du centre fournie avec la déclaration. Une même référence peut couvrir plusieurs visites."
+        },
+        {
+          "label": "Centre",
+          "description": "Nom du centre du participant et code de ce centre dans l’étude."
+        },
+        {
+          "label": "Version du protocole",
+          "description": "Version du calendrier publié dont proviennent les exigences de la visite."
+        },
+        {
+          "label": "Planifiée",
+          "description": "Date prévue de la visite."
+        },
+        {
+          "label": "Période prévue",
+          "description": "Les première et dernière dates autorisées par le protocole de la visite sont incluses. Si une seule date est indiquée, la période se limite à cette journée. Le fuseau horaire affiché sous les dates est celui du laboratoire."
+        },
+        {
+          "label": "Heure de prélèvement",
+          "description": "Heure réelle indiquée pour la visite. Inconnue signifie qu’aucune heure n’a été saisie et qu’aucune comparaison de dates n’a pu être faite. L’heure enregistrée s’affiche dans le fuseau horaire du laboratoire utilisé pour la déclaration."
+        },
+        {
+          "label": "Hors de la période",
+          "description": "La date du prélèvement précède ou suit la période prévue dans le fuseau horaire enregistré. Chaque code-barres déclaré donne lieu à une demande distincte sur le moment du prélèvement. Le moment du prélèvement déclaré reste visible après la vérification."
+        },
+        {
+          "label": "Heure d’expédition",
+          "description": "Heure à laquelle le centre a expédié les contenants déclarés ou, si rien n’a été expédié, a consigné l’omission."
+        },
+        {
+          "label": "Enregistrement",
+          "description": "Heure à laquelle le système a enregistré le manifeste. Elle est affichée séparément de l’heure déclarée pour l’expédition."
+        }
+      ]
+    },
+    {
+      "title": "Contenants déclarés",
+      "items": [
+        {
+          "label": "Codes d’analyse et Type d’échantillon",
+          "description": "Une ligne par contenant physique attendu. Codes d’analyse affiche toutes les analyses prévues sur le contenant, en commençant par le code de la première. Contactez le laboratoire s’il n’y a aucune ligne. Le total inclut les contenants omis."
+        },
+        {
+          "label": "Code-barres déclaré",
+          "description": "Code-barres inscrit à l’origine sur la ligne. Non expédié indique que le centre a confirmé l’omission du contenant."
+        },
+        {
+          "label": "Visite",
+          "description": "Suivez le lien visite ou le nom de la visite au-dessus de l’en-tête pour consulter les décisions de réception, les arrivées imprévues et les demandes adressées au centre. Visites d’étude ramène à la liste."
+        }
+      ]
+    }
+  ]
+}

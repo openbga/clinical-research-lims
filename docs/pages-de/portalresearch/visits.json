@@ -1,0 +1,113 @@
+{
+  "title": "Studienvisiten",
+  "purpose": "Finden Sie eine geplante Visite an einem Prüfzentrum, für das Sie berechtigt sind, und prüfen Sie, ob das Labor auf eine Antwort wartet.",
+  "summary": "Finden Sie Visiten nach Studie, Prüfzentrum oder Zeitplan. Öffnen Sie eine Visite, um erwartete Behälter zu prüfen, die Versandmeldung des Prüfzentrums zu erfassen oder dem Labor zu antworten.",
+  "tasks": [
+    {
+      "title": "Visiten mit offenen Rückfragen finden",
+      "steps": [
+        "Öffnen Sie auf einem Smartphone [[Filtern und sortieren]].",
+        "Wählen Sie unter [[Status]] die Option [[Antwort erforderlich]] und anschließend [[Anwenden]].",
+        "Prüfen Sie Studien- und Teilnahmecode und wählen Sie dann den Namen der Visite."
+      ]
+    },
+    {
+      "title": "Anstehende Versandmeldungen prüfen",
+      "steps": [
+        "Wählen Sie [[Versand ausstehend]] unter [[Status]].",
+        "Öffnen Sie [[Weitere Filter]] und grenzen Sie mit [[Geplant ab]] oder [[Geplant bis]] den Zeitraum ein.",
+        "Wählen Sie [[Anwenden]] und öffnen Sie eine Visite, um die erwarteten Behälter zu prüfen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Antwort erforderlich]] hat Vorrang. Auch bei einer Visite mit Versandmanifest kann noch eine Antwort ausstehen.",
+    "Visiten mit [[Versäumt]] oder [[Abgesagt]] bleiben sichtbar. Bevor das Prüfzentrum den Versand erfassen kann, muss das Labor den Planungsstatus wiederherstellen.",
+    "[[Suchen]] findet Studiencodes, Prüfzentren, Visitennamen und Zeitpunkte. Geben Sie dort keine Angaben zu teilnehmenden Personen oder Barcodes ein.",
+    "Fehlt eine Visite? Wählen Sie bei aktiven Filtern [[Alle zurücksetzen]] und bitten Sie das Labor, Ihren Zugriff auf das Prüfzentrum und den Zeitplan zu prüfen."
+  ],
+  "sections": [
+    {
+      "title": "Visitenliste",
+      "paragraphs": [
+        "Ein Portalkonto sieht nur Visiten an aktiven Prüfzentren seiner Organisation mit aktiver Studienzuordnung. Die aktuelle Berechtigung muss das Prüfzentrum oder die gesamte Organisation abdecken. Läuft die Berechtigung ab oder wird sie entzogen, sind auch früher selbst erfasste Versandmanifeste und Antworten nicht mehr einsehbar. Ist die Liste leer, prüfen Sie die Filter und wenden Sie sich an das Labor."
+      ],
+      "items": [
+        {
+          "label": "Visite",
+          "description": "Name der Visite und gegebenenfalls der zugehörige Zeitpunkt. Wählen Sie den Namen, um die Visite mit ihren Anforderungen oder den erfassten Behältern zu öffnen."
+        },
+        {
+          "label": "Status",
+          "description": "„Antwort erforderlich“ bedeutet, dass mindestens eine offene Rückfrage auf eine Antwort des Prüfzentrums wartet. Sonst zeigt eine geplante Visite erst „Versand ausstehend“ und nach Speicherung des Versandmanifests „Versandmanifest erfasst“. Bei „Versäumt“ und „Abgesagt“ gibt es keine Versandaktion. Bitten Sie das Labor, den Zeitplan zu prüfen, falls einer dieser Status falsch erscheint."
+        },
+        {
+          "label": "Studie",
+          "description": "Der Studiencode. Prüfen Sie ihn zusammen mit dem Teilnahmecode, um gleichnamige Visiten zu unterscheiden."
+        },
+        {
+          "label": "Teilnehmende Person",
+          "description": "Die codierte Kennung der teilnehmenden Person innerhalb der Studie."
+        },
+        {
+          "label": "Geplant",
+          "description": "Das geplante Datum der Visite. Versand oder Eingang haben darauf keinen Einfluss."
+        },
+        {
+          "label": "Prüfzentrum",
+          "description": "Name des Prüfzentrums der teilnehmenden Person für diese Studie."
+        }
+      ]
+    },
+    {
+      "title": "Visiten finden und sortieren",
+      "items": [
+        {
+          "label": "Filtern und sortieren",
+          "description": "Öffnen Sie auf einem Smartphone diesen Bereich, um Filter, Spalten oder Sortierung zu ändern. Die Zusammenfassung zeigt die aktiven Filter."
+        },
+        {
+          "label": "Suchen",
+          "description": "Geben Sie bis zu 200 Zeichen eines Studiencodes, eines Prüfzentrum- oder Visitennamens oder eines Zeitpunkts ein. Auch Teiltreffer zählen, unabhängig von der Groß- und Kleinschreibung. Der Suchtext erscheint in der Seitenadresse."
+        },
+        {
+          "label": "Status",
+          "description": "Die Vorgabe ist „Alle Visiten“. Wählen Sie „Antwort erforderlich“, „Versand ausstehend“, „Versandmanifest erfasst“, „Versäumt“ oder „Abgesagt“, um nur Visiten mit diesem Status anzuzeigen."
+        },
+        {
+          "label": "Weitere Filter",
+          "description": "„Geplant ab“ und „Geplant bis“ schließen die jeweils eingegebenen Daten ein. Sie können beide Grenzen setzen oder eine offenlassen. Bei ungültigem Datum oder wenn das Enddatum vor dem Anfang liegt, erscheinen bis zur Korrektur keine Ergebnisse."
+        },
+        {
+          "label": "Anwenden",
+          "description": "Kombiniert die Suche mit allen gewählten Filtern und beginnt auf der ersten Seite. Entfernen Sie einen einzelnen Filter über seine Schaltfläche oder wählen Sie „Alle zurücksetzen“, um von vorn zu beginnen."
+        },
+        {
+          "label": "Sortieren nach",
+          "description": "Visiten sind zunächst vom frühesten zum spätesten geplanten Datum sortiert. Wählen Sie eine Spaltenüberschrift oder auf dem Smartphone eine Sortieroption, um die Reihenfolge zu ändern. Wählen Sie sie erneut, um die Reihenfolge umzukehren."
+        }
+      ]
+    },
+    {
+      "title": "Spalten und Seiten",
+      "items": [
+        {
+          "label": "Spalten",
+          "description": "Blenden Sie Spalten mit den Kontrollkästchen ein oder aus. „Visite“ bleibt immer sichtbar. Verschieben Sie Spalten mit den Pfeiltasten im Dialog oder ziehen Sie verschiebbare Überschriften. Änderungen gelten sofort für Ihr Konto."
+        },
+        {
+          "label": "Spalten zurücksetzen",
+          "description": "Stellt die ursprüngliche Spaltenanordnung wieder her. Mit „Fertig“ oder „Schließen“ bleibt die aktuelle Anordnung erhalten."
+        },
+        {
+          "label": "Zeilen pro Seite",
+          "description": "Wählen Sie 25, 50 oder 100 Zeilen und anschließend „Anzeigen“, um auf der ersten Seite zu beginnen. Die Vorgabe ist 25. Ihr Konto speichert Sortierung und Seitengröße."
+        },
+        {
+          "label": "Seitennavigation",
+          "description": "Die Fußzeile zeigt den angezeigten Bereich und die Gesamtzahl. „Erste Seite“, „Vorherige Seite“, „Nächste Seite“ und „Letzte Seite“ wechseln die Seite mit den aktuellen Filtern und der Sortierung."
+        }
+      ]
+    }
+  ]
+}

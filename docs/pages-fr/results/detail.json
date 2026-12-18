@@ -1,0 +1,115 @@
+{
+  "title": "Résultat",
+  "purpose": "Consultez une demande d’analyse, son observation actuelle et les décisions enregistrées.",
+  "summary": "Vérifiez l’analyse, la visite et le statut du résultat. Si vous avez accès au résultat, vous pouvez lire son historique complet et passer à l’action prévue pour votre rôle.",
+  "tasks": [
+    {
+      "title": "Saisir le premier résultat",
+      "steps": [
+        "Vérifiez le code-barres, l’analyse et la [[Visite d’étude]].",
+        "Vérifiez le [[Format du résultat]], sélectionnez [[Saisir un résultat]], puis saisissez ou choisissez la valeur.",
+        "Renseignez le [[Contrôle qualité]], indiquez le motif de tout blocage et sélectionnez [[Enregistrer le résultat]]."
+      ]
+    },
+    {
+      "title": "Vérifier un résultat soumis",
+      "steps": [
+        "Comparez le [[Résultat actuel]] avec l’[[Historique]].",
+        "Sélectionnez [[Vérifier le résultat]], prenez une décision et indiquez un motif en cas de renvoi.",
+        "Sélectionnez [[Enregistrer la décision]]."
+      ]
+    },
+    {
+      "title": "Traiter un blocage ou un renvoi",
+      "steps": [
+        "Lisez le motif affiché au-dessus du résultat.",
+        "Sélectionnez [[Actualiser le résultat bloqué]] ou [[Corriger le résultat]].",
+        "Saisissez une nouvelle observation et un motif, puis sélectionnez [[Enregistrer la révision]]."
+      ]
+    },
+    {
+      "title": "Modifier un résultat libéré",
+      "steps": [
+        "Sélectionnez [[Modifier le résultat]] et vérifiez la valeur précédente.",
+        "Saisissez la nouvelle valeur et la conclusion du contrôle qualité, expliquez la modification et sélectionnez [[Enregistrer la révision]]."
+      ]
+    },
+    {
+      "title": "Clore ou rouvrir une demande d’analyse",
+      "steps": [
+        "Vérifiez que le code-barres et le code d’analyse correspondent à la demande à modifier.",
+        "Choisissez [[Clore sans résultat]] ou [[Rouvrir la demande]] si l’action est disponible.",
+        "Renseignez le [[Motif]] et confirmez la décision."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si vous avez saisi une révision de cette demande, une autre personne autorisée doit la vérifier, la clore ou la rouvrir.",
+    "Une modification suspend les nouveaux transferts pour cette analyse jusqu’à une libération indépendante. Une préparation non envoyée contenant la libération précédente est bloquée.",
+    "Ouvrez le code-barres sous [[Échantillon]] pour vérifier la réception initiale ou le lien sous [[Visite]] pour confirmer le calendrier.",
+    "Si vous voyez [[Masqué]], consultez le statut sur cette page. Demandez l’accès au responsable de l’étude si vous devez lire le résultat protégé ou intervenir dessus.",
+    "Plusieurs analyses peuvent partager un code-barres. La clôture concerne uniquement la demande sélectionnée."
+  ],
+  "sections": [
+    {
+      "title": "Consulter cette page",
+      "items": [
+        {
+          "label": "Résultats",
+          "description": "Le fil d’Ariane revient à la liste des résultats. La page affiche le code-barres, le dernier statut, le code d’étude et le code d’analyse. Le numéro de révision apparaît si vous pouvez lire le résultat enregistré."
+        },
+        {
+          "label": "Résultat actuel",
+          "description": "Le lien et le type d’échantillon identifient le matériel reçu. Avant la saisie, vérifiez l’heure de réception et l’unité éventuelle. Après la saisie, la dernière valeur apparaît avec la conclusion du contrôle qualité, la personne qui l’a saisie, la date et l’heure et le motif éventuel. Une révision vérifiée indique également par qui et quand elle l’a été."
+        },
+        {
+          "label": "Format du résultat",
+          "description": "L’exigence d’origine de la visite fixe le format. Numérique affiche la précision saisie et l’unité. Qualitatif affiche le texte saisi. Codé affiche le code exact, y compris les zéros initiaux."
+        },
+        {
+          "label": "Visite d’étude",
+          "description": "Le code d’étude, la version du protocole, le code du participant et la visite identifient le calendrier utilisé. Le lien de la visite ouvre sa fiche."
+        },
+        {
+          "label": "Historique",
+          "description": "Lisez les entrées de la plus ancienne à la plus récente. Chaque révision indique la valeur saisie, l’unité éventuelle, la conclusion du contrôle qualité, la date et l’heure, l’auteur et le motif éventuel. Les espaces internes d’une observation qualitative sont conservés. La vérification figure juste en dessous et indique qui a libéré ou renvoyé la révision, quand et pourquoi. Les entrées précédentes sont conservées en cas de renvoi ou de modification. La clôture et la réouverture ajoutent chacune un événement avec le compte, l’heure et le motif. L’historique reste vide jusqu’à la première observation ou décision."
+        },
+        {
+          "label": "Masqué",
+          "description": "L’échantillon, le format de l’analyse, la visite et le statut opérationnel restent visibles. Les valeurs, l’historique des révisions, les motifs de clôture et de réouverture, les détails de vérification et les libérations antérieures exigent une autorisation nominative en cours de validité. Les actions sur le résultat et la demande de l’analyse masquée sont indisponibles."
+        }
+      ]
+    },
+    {
+      "title": "Qui peut agir",
+      "paragraphs": [
+        "Étude verrouillée conserve vos droits de lecture actuels. Les nouvelles révisions, les vérifications, la clôture et la réouverture sont indisponibles.",
+        "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire peuvent ouvrir les résultats des études qui leur sont attribuées. Les administrateurs peuvent les ouvrir dans toutes les études. La lecture d’observations protégées ou de leur historique exige pour tous une autorisation nominative en cours de validité. Les consultations sont enregistrées.",
+        "Les analystes et les responsables de la supervision du laboratoire peuvent saisir le premier résultat, actualiser une saisie bloquée, corriger un résultat renvoyé ou modifier un résultat libéré. Tout résultat soumis doit passer en vérification avant une nouvelle saisie.",
+        "Les vérificateurs et les responsables de la supervision du laboratoire peuvent statuer sur une observation conforme si toutes les révisions ont été saisies par d’autres personnes. Les administrateurs peuvent exercer les deux rôles selon la même règle d’indépendance. Seules les actions disponibles pour vous dans le statut actuel s’affichent.",
+        "Toute nouvelle révision nécessite un motif. Le motif d’un blocage ou d’un renvoi apparaît au-dessus des détails. L’avis de modification indique la libération précédente tant que son remplacement est en attente."
+      ]
+    },
+    {
+      "title": "Décisions sur la demande",
+      "paragraphs": [
+        "Les vérificateurs et les responsables de la supervision du laboratoire peuvent prendre cette décision dans une étude ouverte qui leur est attribuée. L’administration peut intervenir dans toutes les études ouvertes. Une analyse protégée exige une autorisation nominative en cours de validité. Toute personne ayant saisi une révision de cette demande est exclue, y compris au sein de l’administration.",
+        "Vérifiez ensemble le code d’analyse et le code-barres. La décision concerne uniquement la demande sélectionnée sur ce contenant."
+      ],
+      "items": [
+        {
+          "label": "Clore sans résultat",
+          "description": "La clôture est possible avant la première saisie, pendant un blocage pour contrôle qualité ou après un retour pour correction, à condition qu’aucun résultat n’ait été libéré. Une saisie en attente de vérification indépendante doit d’abord être libérée ou renvoyée."
+        },
+        {
+          "label": "Close sans résultat",
+          "description": "Le panneau Demande d’analyse affiche le Motif de clôture et, si une saisie existe, la Dernière valeur non libérée. Une demande close ne produit aucune ligne pour le promoteur."
+        },
+        {
+          "label": "Rouvrir la demande",
+          "description": "La réouverture rétablit le statut qui précédait la clôture, y compris tout blocage ou retour. L’historique conserve les deux décisions, leurs motifs et toutes les révisions et vérifications antérieures."
+        }
+      ]
+    }
+  ]
+}

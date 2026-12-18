@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from django import template
 from django.core.exceptions import ImproperlyConfigured
 from django.urls import NoReverseMatch, reverse
+from django.utils.translation import gettext_lazy, pgettext_lazy
 
 from accounts.roles import ROLES, roles_and_capabilities
 
@@ -48,14 +49,19 @@ class TabSet:
 
 
 STAFF_NAV = (
-    NavItem("dashboard", "Dashboard", "dashboard", "house"),
+    NavItem("dashboard", gettext_lazy("Dashboard"), "dashboard", "house"),
     NavItem(
         "studies",
-        "Studies",
+        gettext_lazy("Studies"),
         "study-list",
         "journal-text",
         (
             "study-detail",
+            "study-closeout",
+            "study-masking",
+            "study-masking-protect",
+            "study-masking-grant",
+            "study-masking-revoke",
             "study-create",
             "study-site-add",
             "study-site-change",
@@ -69,7 +75,9 @@ STAFF_NAV = (
             "plan-edit",
             "plan-remove",
             "requirement-add",
+            "requirement-test-add",
             "requirement-edit",
+            "requirement-move",
             "requirement-remove",
             "participant-create",
             "participant-detail",
@@ -77,10 +85,16 @@ STAFF_NAV = (
             "visit-create",
         ),
     ),
-    NavItem("visits", "Visits", "visit-list", "calendar3", ("visit-detail", "visit-status")),
+    NavItem(
+        "visits",
+        gettext_lazy("Visits"),
+        "visit-list",
+        "calendar3",
+        ("visit-detail", "visit-status"),
+    ),
     NavItem(
         "specimens",
-        "Specimens",
+        gettext_lazy("Specimens"),
         "specimen-list",
         "inbox",
         (
@@ -96,21 +110,34 @@ STAFF_NAV = (
     ),
     NavItem(
         "discrepancies",
-        "Discrepancies",
+        gettext_lazy("Discrepancies"),
         "discrepancy-list",
         "exclamation-triangle",
         ("discrepancy-assign", "discrepancy-resolve"),
     ),
     NavItem(
         "results",
-        "Results",
+        gettext_lazy("Results"),
         "result-list",
         "list-check",
-        ("result-detail", "result-entry", "result-review", "result-import"),
+        (
+            "result-detail",
+            "result-entry",
+            "result-review",
+            "result-request-detail",
+            "result-request-entry",
+            "result-request-review",
+            "result-request-close",
+            "result-request-reopen",
+            "result-import",
+            "instrument-list",
+            "instrument-check",
+            "instrument-receipt",
+        ),
     ),
     NavItem(
         "transfers",
-        "Sponsor transfers",
+        gettext_lazy("Sponsor transfers"),
         "transfer-list",
         "file-earmark-arrow-up",
         (
@@ -120,13 +147,17 @@ STAFF_NAV = (
             "transfer-handoff",
             "transfer-prior-delivery",
             "transfer-response",
+            "transfer-compare",
+            "transfer-edc-compare",
+            "transfer-acknowledgement",
+            "transfer-review",
             "transfer-void",
         ),
     ),
     # Clients
     NavItem(
         "clients",
-        "Client organizations",
+        gettext_lazy("Client organizations"),
         "clients:client-list",
         "building",
         (
@@ -144,7 +175,7 @@ STAFF_NAV = (
     # Setup: laboratory profile and the frame's own items
     NavItem(
         "lab-profile",
-        "Laboratory profile",
+        gettext_lazy("Laboratory profile"),
         "lab-profile",
         "sliders",
         (
@@ -157,29 +188,31 @@ STAFF_NAV = (
     ),
     NavItem(
         "security-settings",
-        "Security settings",
+        gettext_lazy("Security settings"),
         "security-settings",
         "shield-lock",
         ("session-limits-edit", "second-factor-edit", "reveal-confirmation-edit"),
     ),
-    NavItem("record-retention", "Record retention", "record-retention", "archive"),
-    NavItem("scheduled-jobs", "Scheduled jobs", "jobs:overview", "arrow-counterclockwise"),
+    NavItem("record-retention", gettext_lazy("Record retention"), "record-retention", "archive"),
+    NavItem(
+        "scheduled-jobs", gettext_lazy("Scheduled jobs"), "jobs:overview", "arrow-counterclockwise"
+    ),
     NavItem(
         "announcements",
-        "Announcements",
+        gettext_lazy("Announcements"),
         "announcement-list",
         "megaphone",
         ("announcement-create", "announcement-edit"),
     ),
     # Django admin renders its own chrome, so no shell page marks this item.
-    NavItem("accounts-roles", "Accounts & roles", "admin:index", "people"),
+    NavItem("accounts-roles", gettext_lazy("Accounts & roles"), "admin:index", "people"),
 )
 
 PORTAL_NAV = (
-    NavItem("portal-home", "Home", "portal:home"),
+    NavItem("portal-home", pgettext_lazy("portal navigation", "Home"), "portal:home"),
     NavItem(
         "research-portal",
-        "Study visits",
+        gettext_lazy("Study visits"),
         "research-portal",
         routes=(
             "portal-visit",
@@ -198,13 +231,13 @@ STAFF_SECTIONS = (
     ("home", "", ("dashboard",)),
     (
         "records",
-        "Research",
+        gettext_lazy("Research"),
         ("studies", "visits", "specimens", "discrepancies", "results", "transfers"),
     ),
-    ("clients", "Clients", ("clients",)),
+    ("clients", gettext_lazy("Clients"), ("clients",)),
     (
         "setup",
-        "Setup",
+        gettext_lazy("Setup"),
         (
             "lab-profile",
             "security-settings",

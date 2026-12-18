@@ -1,0 +1,61 @@
+{
+  "title": "Suspendre ou rétablir l’affectation",
+  "purpose": "Modifiez l’accès d’un membre du personnel à une étude sans changer son compte ni ses rôles au laboratoire.",
+  "summary": "Suspendez l’affectation d’un collègue lorsqu’il cesse de travailler sur l’étude. Rétablissez-la pour lui redonner accès dans le cadre de son rôle actuel.",
+  "tasks": [
+    {
+      "title": "Suspendre une affectation",
+      "steps": [
+        "Vérifiez le code de l’étude et le nom d’utilisateur.",
+        "Expliquez la suspension dans [[Motif]], puis sélectionnez [[Suspendre l’affectation]]."
+      ]
+    },
+    {
+      "title": "Rétablir l’affectation d’un collègue",
+      "steps": [
+        "Vérifiez que le compte est actif et que son rôle au laboratoire lui permet de travailler sur l’étude.",
+        "Saisissez un [[Motif]], puis sélectionnez [[Rétablir l’affectation]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Adressez-vous à un autre responsable pour modifier votre propre affectation.",
+    "Un administrateur a toujours accès à toutes les études grâce à son rôle.",
+    "Les changements concernent uniquement cette étude. Les actions antérieures restent attribuées au membre du personnel qui les a effectuées.",
+    "Suspendre une affectation met fin à l’autorisation d’accès aux résultats protégés. Le rétablissement de l’affectation exige une nouvelle autorisation pour retrouver cet accès."
+  ],
+  "sections": [
+    {
+      "title": "Modification de l’affectation",
+      "items": [
+        {
+          "label": "Suspendre l’affectation",
+          "description": "Retire l’accès accordé par cette affectation. Le membre du personnel reste visible dans la liste de l’équipe avec le statut Suspendu."
+        },
+        {
+          "label": "Rétablir l’affectation",
+          "description": "Exige un compte de laboratoire actif doté d’un rôle autorisé. Les comptes réservés à la facturation et ceux transférés au portail ne peuvent pas être réaffectés ici."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Si le statut a changé",
+          "description": "Si le dossier a changé pendant que le formulaire était ouvert, rechargez la page et vérifiez les informations actuelles avant de soumettre de nouveau."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études.",
+        "Si le système vous le demande, confirmez votre identité avec votre mot de passe et le code d’authentification ou de récupération demandé. Une confirmation récente dans ce navigateur peut encore être valable.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Vous pouvez suspendre une affectation même lorsque l’étude est verrouillée. Pour la rétablir, l’étude doit être ouverte.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Les mots de passe et les codes de confirmation restent masqués. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications.",
+        "La suspension met fin à l’accès aux résultats protégés et aux fichiers de l’étude qui dépend de l’autorisation nominative. Après rétablissement, un responsable habilité à gérer le masquage peut accorder une nouvelle autorisation à un compte admissible tant que l’étude est ouverte."
+      ]
+    }
+  ]
+}

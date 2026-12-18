@@ -5,22 +5,29 @@
   ],
   "title": "Protocol",
   "purpose": "Review the planned visits, time points and expected containers for one protocol version.",
-  "summary": "A draft can be edited until publication. Current and earlier versions show the exact plans that their visits use.",
+  "summary": "In an open study, a draft can be edited until publication. Current and earlier versions show the exact plans that their visits use.",
   "tasks": [
     {
       "title": "Complete a draft",
       "steps": [
         "Select [[Add visit]] and enter the study day and allowed window.",
-        "Follow the link in [[Incomplete schedule]] to reach a visit that still needs a requirement.",
-        "Select [[Add requirement]] once per expected container.",
-        "Use [[Expand all]] for a multi-visit review. Check test codes and units before selecting [[Publish protocol]]."
+        "Expand each visit and select [[Add requirement]] once per expected container.",
+        "Open [[Actions]] on the first test and select [[Add test]] for each additional test on that container.",
+        "Review each [[Result format]], unit or list of allowed codes before selecting [[Publish protocol]]."
+      ]
+    },
+    {
+      "title": "Find gaps in the schedule",
+      "steps": [
+        "Follow the link in [[Incomplete schedule]] to the first visit without a requirement.",
+        "For several visits, use [[Expand all]] to compare the expected containers and tests."
       ]
     },
     {
       "title": "Correct the draft",
       "steps": [
         "Expand the visit, then select [[Edit visit]] to change its name, time point or window.",
-        "Open a test code to edit its requirement. Use [[Remove]] to drop it.",
+        "Open a test code to edit it. Under [[Actions]], choose [[Move test]] or [[Remove]].",
         "To remove an entire visit, remove its requirements first.",
         "To correct the sponsor’s version label before publication, select [[Edit version]]."
       ]
@@ -34,9 +41,11 @@
     }
   ],
   "good_to_know": [
-    "Only assigned study managers, supervisors and administrators see editing actions.",
-    "The [[Incomplete schedule]] notice remains until every planned visit has at least one requirement.",
-    "An amendment leaves all previously scheduled visits attached to their original versions."
+    "Assigned study managers and laboratory supervisors can edit an open draft. Administrators can edit drafts in any open study.",
+    "The [[Incomplete schedule]] notice remains until you have at least one planned visit and each visit has at least one specimen requirement.",
+    "Visits already scheduled keep their published test assignments to containers and their result formats.",
+    "Protection follows the local test code, even if capitalization changes. After publication, review genuinely new codes for separate protection.",
+    "The first test identifies the container. Tests on the same container share one barcode."
   ],
   "sections": [
     {
@@ -63,12 +72,16 @@
           "description": "An empty schedule needs a visit. Otherwise the notice counts visits without requirements and links to the first one. Needs requirement stays visible when a visit is collapsed."
         },
         {
-          "label": "Requirements",
-          "description": "Each row is one expected container with its own test code, specimen type and reporting unit. Receipt and results are recorded separately."
+          "label": "Test code, Container and Specimen type",
+          "description": "Each row is one test. Container shows the first test’s code on every row that shares it. The visit heading counts each physical container once. No requirements means the visit has no expected containers."
+        },
+        {
+          "label": "Result format",
+          "description": "Numeric shows the reporting unit. Qualitative means a short observation. Coded shows the allowed result codes in selection order. Publication fixes the format, unit and list for visits on this version."
         },
         {
           "label": "History",
-          "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+          "description": "Up to 20 recent events identify the action, account, time and any reason. New test changes show the original visit name and time point, even after a rename, along with the test code and format details. A move shows both container codes. Earlier entries keep their original details."
         }
       ]
     },
@@ -77,7 +90,7 @@
       "items": [
         {
           "label": "Draft",
-          "description": "Use Add visit or expand a visit to edit it and its requirements. Saving a visit or requirement reopens that visit. Remove visit requires an empty requirement list. Publish protocol appears when every visit has a requirement."
+          "description": "Add requirement starts a separate container even when the specimen type matches an existing one. Select a test code to edit the test. Remove visit requires an empty visit. Publication requires at least one visit and one expected container per visit. After saving, the protocol opens at the affected visit so you can check its requirements."
         },
         {
           "label": "Current",
@@ -94,13 +107,26 @@
         {
           "label": "Edit version",
           "description": "Allows a manager to correct the draft label with a reason. This leaves the draft's visit rows in place."
+        },
+        {
+          "label": "Result masking",
+          "description": "The amendment draft reminds study managers that protection follows local codes across versions. Once a different code is published, it needs separate protection. Can manage study result masking is required for everyone who uses these settings. Study managers and laboratory supervisors need an active study assignment. Administrators have study access through their role."
+        },
+        {
+          "label": "Actions",
+          "description": "The row menu is named for its test and planned visit. Use Tab to reach it, Enter to open it, arrow keys to reach an action and Escape to close it. When an option is disabled, read the explanation in the menu."
+        },
+        {
+          "label": "Add test, Move test and Remove",
+          "description": "Add test is on the first test’s menu and inherits its specimen type. A test can move only to another container of the same type in this planned visit, or to its own container if grouped. Move or remove additional tests before moving or removing the first test. A test already on its own cannot move without another eligible destination."
         }
       ]
     },
     {
       "title": "Who can open this page",
       "paragraphs": [
-        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
+        "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here.",
+        "When Study locked appears, all versions remain readable. You cannot edit or publish a draft or start an amendment."
       ]
     }
   ],
@@ -112,13 +138,20 @@
     "studies/templates/studies/protocol_detail.html",
     "studies/protocols.py",
     "studies/tests/test_protocols.py",
+    "studies/tests/test_result_formats.py",
+    "studies/locking.py",
+    "studies/masking.py",
+    "studies/actions.py",
     "studies/forms.py",
+    "studies/templatetags/study_history.py",
+    "studies/tests/test_protocol_grouping_views.py",
+    "e2e/test_protocol_grouping.py",
+    "templates/includes/more_actions.html",
     "studies/lookups.py",
     "studies/templates/studies/study_picker.html",
     "static/js/study-navigation.js",
     "studies/tests/test_views.py",
     "studies/templates/studies/schedule.html",
-    "studies/actions.py",
     "e2e/test_studies_journey.py"
   ]
 }

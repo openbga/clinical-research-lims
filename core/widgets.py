@@ -6,6 +6,8 @@ valid and display unchanged. `SuggestInput` is a text box with a suggestion list
 """
 
 from django import forms
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, pgettext_lazy
 
 OTHER = "__other__"
 
@@ -50,11 +52,11 @@ class ListOrOtherField(forms.CharField):
     def __init__(self, options, *, empty_label=None, **kwargs):
         super().__init__(**kwargs)
         if empty_label is None:
-            empty_label = "Select…" if self.required else "Not recorded"
+            empty_label = gettext_lazy("Select…") if self.required else gettext_lazy("Not recorded")
         self.widget.choices = [
             ("", empty_label),
             *((option, option) for option in options),
-            (OTHER, "Other…"),
+            (OTHER, pgettext_lazy("choice outside the list", "Other…")),
         ]
         self.widget.other_maxlength = self.max_length
 
@@ -65,7 +67,7 @@ class ListOrOtherField(forms.CharField):
 
     def clean(self, value):
         if value == OTHER:
-            raise forms.ValidationError('Describe the value after choosing "Other".')
+            raise forms.ValidationError(_('Describe the value after choosing "Other".'))
         return super().clean(value)
 
 

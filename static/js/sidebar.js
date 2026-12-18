@@ -45,7 +45,7 @@
     }
     root.classList.toggle("vr-nav-collapsed", collapsed);
     toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    toggle.setAttribute("aria-label", collapsed ? "Expand menu" : "Collapse menu");
+    toggle.setAttribute("aria-label", collapsed ? toggle.dataset.vrExpand : toggle.dataset.vrCollapse);
     syncTooltips(collapsed);
     if (save && window.vrPreferences) {
       window.vrPreferences.set("nav.collapsed", collapsed);

@@ -1,0 +1,99 @@
+{
+  "title": "Importer des résultats",
+  "purpose": "Saisissez le premier résultat de chaque demande d’analyse d’une même étude à partir d’un fichier CSV.",
+  "summary": "Choisissez une étude ouverte qui vous est affectée. Vérifiez les lignes du CSV de 100 nouveaux résultats maximum avant de confirmer. Toute erreur bloque l’importation. Les résultats conformes restent à vérifier.",
+  "tasks": [
+    {
+      "title": "Préparer un fichier",
+      "steps": [
+        "Sélectionnez [[Télécharger le modèle CSV]] et conservez l’ordre d’origine des colonnes de l’en-tête.",
+        "Utilisez une ligne par analyse en attente de première saisie. Respectez exactement le code-barres et le code d’analyse. Indiquez l’unité pour les nombres.",
+        "Saisissez la valeur et renseignez pass ou hold dans qc. Indiquez un motif pour chaque blocage.",
+        "Enregistrez le fichier CSV en UTF-8. Omettez les données identifiantes dans toutes les colonnes."
+      ]
+    },
+    {
+      "title": "Vérifier et enregistrer les résultats",
+      "steps": [
+        "Choisissez l’[[Étude]], puis sélectionnez ou déposez le [[Fichier CSV]].",
+        "Sélectionnez [[Afficher l’aperçu des résultats]]. Comparez l’étude, le nombre de résultats et le nombre de résultats en attente avec votre source.",
+        "Vérifiez le format, la valeur, l’unité éventuelle, la conclusion du contrôle qualité et le motif. Sélectionnez [[Confirmer l’importation]] dans les 15 minutes."
+      ]
+    },
+    {
+      "title": "Résoudre une erreur",
+      "steps": [
+        "Utilisez les numéros de ligne pour repérer les lignes concernées. Le premier résultat se trouve à la ligne 2.",
+        "Dans Résultats, trouvez la demande par son code-barres et son code d’analyse. Vérifiez son statut. Ouvrez-la pour corriger un résultat.",
+        "Corrigez le fichier, sélectionnez-le de nouveau et choisissez [[Afficher l’aperçu des résultats]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les analystes et les responsables de la supervision du laboratoire affectés à l’étude peuvent importer des résultats. Les administrateurs peuvent le faire dans toute étude ouverte.",
+    "Annulez l’aperçu pour choisir un autre fichier. L’application ne conserve ni brouillon ni fichier chargé.",
+    "Vous pouvez mélanger les premières saisies numériques, qualitatives et codées. Un blocage empêche la vérification jusqu’à ce qu’une nouvelle révision soit conforme au contrôle qualité.",
+    "Vous pouvez importer les premiers résultats accessibles dans une étude comportant des analyses protégées. Une seule analyse masquée bloque tout le fichier.",
+    "Un code-barres peut apparaître une fois par analyse publiée. Vérifiez le code d’analyse et le code-barres avant de confirmer."
+  ],
+  "sections": [
+    {
+      "title": "Exigences relatives au fichier",
+      "paragraphs": [
+        "Ce formulaire utilise le modèle CSV à six colonnes. Pour vérifier un fichier d’instrument INS1, revenez à Résultats et ouvrez Fichiers d’instrument. INS1 exige l’accès aux fichiers d’instrument de l’étude, même si toutes les lignes concernent des analyses non protégées.",
+        "Utilisez un seul fichier .csv de 128 Kio maximum contenant de 1 à 100 résultats. Séparez les champs par des virgules. Placez un champ contenant une virgule entre guillemets et doublez les guillemets qu’il contient. Gardez chaque résultat sur une ligne avec ses six champs, même si le motif est vide.",
+        "Un exemple numérique est EX-123,MX1,AU,5.060,pass, avec une virgule finale pour le motif vide. Un exemple codé est EX-456,MX1,,007,pass, avec l’unité vide. Omettez les données identifiantes et les affectations de traitement dans tous les champs."
+      ],
+      "items": [
+        {
+          "label": "barcode",
+          "description": "Indiquez le code-barres d’un contenant reçu et accepté dans l’étude sélectionnée, sans écart ouvert. Un même code-barres peut figurer sur plusieurs lignes pour des analyses distinctes."
+        },
+        {
+          "label": "test_code",
+          "description": "Respectez le code d’analyse publié pour ce contenant, y compris la casse. La vérification échoue si la même paire code-barres et code d’analyse apparaît plusieurs fois."
+        },
+        {
+          "label": "unit",
+          "description": "Pour les résultats numériques, reproduisez exactement l’unité du protocole. Pour les résultats qualitatifs et codés, laissez ce champ vide. Conservez les deux virgules."
+        },
+        {
+          "label": "value",
+          "description": "L’exigence publiée de cette demande fixe le format. Saisissez un résultat observé. En l’absence de résultat, traitez directement la demande."
+        },
+        {
+          "label": "Numérique",
+          "description": "Utilisez un point décimal avec jusqu’à 12 chiffres de chaque côté. Indiquez un zéro initial pour les fractions inférieures à un et un signe moins pour les valeurs négatives. Les zéros décimaux finaux sont conservés. L’aperçu montre le nombre tel qu’il sera enregistré."
+        },
+        {
+          "label": "Qualitatif",
+          "description": "Saisissez de 1 à 100 caractères sur une seule ligne, sans caractère de contrôle ni signe =, +, - ou @ au début. Les observations vides sont refusées. Les espaces en début et en fin sont retirés."
+        },
+        {
+          "label": "Codé",
+          "description": "Reproduisez exactement un code autorisé, en respectant la casse et les zéros initiaux. Dans un tableur, traitez ce champ comme du texte."
+        },
+        {
+          "label": "qc",
+          "description": "Saisissez pass pour un résultat prêt à être vérifié ou hold pour bloquer la vérification. Utilisez des minuscules."
+        },
+        {
+          "label": "reason",
+          "description": "Obligatoire pour un blocage et facultatif pour un résultat conforme. Utilisez jusqu’à 500 caractères et omettez tout identifiant personnel."
+        }
+      ]
+    },
+    {
+      "title": "Aperçu et confirmation",
+      "paragraphs": [
+        "Étude répertorie uniquement les études ouvertes auxquelles vous avez accès. Un verrouillage empêche l’aperçu et la confirmation, y compris si la confirmation a été entamée avant le verrouillage.",
+        "Une analyse accessible peut être importée même si une autre analyse du même code-barres est protégée. Une analyse masquée ou un code d’analyse inconnu pour un code-barres portant une analyse masquée bloque tout le fichier avant la validation des valeurs.",
+        "Dans Résultats proposés, Échantillon affiche le code-barres et, pour un contenant partagé, le code d’analyse. Ligne désigne la ligne physique du fichier à partir de la ligne 2. Analyse affiche le code publié et le format de la ligne. Valeur du résultat affiche la valeur exacte et, pour un nombre, son unité. Contrôle qualité et Motif indiquent la décision proposée et son explication éventuelle.",
+        "La confirmation vérifie à nouveau l’accès, l’ouverture de l’étude et chaque demande. Si une demande est close, qu’une saisie est enregistrée ou que l’étude ou votre autorisation change, revérifiez le fichier et ouvrez un nouvel aperçu si vous y avez toujours accès.",
+        "Un import réussi enregistre ensemble toutes les valeurs et les décisions de contrôle qualité. Le journal d’audit conserve la référence commune du lot et les numéros de ligne d’origine. Dans Résultats, ouvrez la ligne de l’analyse à vérifier. Les saisies ayant passé le contrôle qualité exigent une vérification indépendante.",
+        "Une demande close ou ayant déjà fait l’objet d’une saisie est indisponible pour une première saisie. Un échantillon non admissible, par exemple avec un écart ouvert, bloque également la saisie.",
+        "Annuler revient de l’aperçu au formulaire de dépôt, ou du formulaire à Résultats. Si l’aperçu a expiré ou a été ouvert avant la mise à jour permettant plusieurs analyses par contenant, ouvrez un nouvel aperçu et confirmez dans les 15 minutes."
+      ]
+    }
+  ]
+}

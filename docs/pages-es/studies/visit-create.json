@@ -1,0 +1,53 @@
+{
+  "title": "Programar visita",
+  "purpose": "Añada a un participante registrado una visita o un punto temporal nuevo del protocolo vigente.",
+  "summary": "Solo aparecen las combinaciones de nombre y punto temporal aún sin programar para el participante. La nueva fecha se calcula a partir del día 1 original.",
+  "tasks": [
+    {
+      "title": "Elegir la nueva visita",
+      "steps": [
+        "Compruebe el código del participante y la versión publicada del protocolo indicados en el formulario.",
+        "Seleccione la [[Visita y punto temporal]] correspondiente."
+      ]
+    },
+    {
+      "title": "Confirmar la nueva visita",
+      "steps": [
+        "Seleccione [[Programar visita]].",
+        "Revise la fecha prevista, el intervalo planificado y los recipientes previstos en la página de la visita."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cada combinación de nombre y punto temporal se programa una sola vez para el participante, aunque se haya cancelado la visita anterior.",
+    "El centro debe seguir activo tanto en el estudio como en el directorio de clientes.",
+    "Al añadir una visita, todas las visitas anteriores conservan su propia versión del protocolo."
+  ],
+  "sections": [
+    {
+      "title": "Programación",
+      "items": [
+        {
+          "label": "Visita y punto temporal",
+          "description": "Obligatorio. Las opciones proceden de la versión publicada vigente. El sistema compara el nombre y el punto temporal en conjunto con todas las visitas del participante, sin distinguir mayúsculas y minúsculas."
+        },
+        {
+          "label": "Programar visita",
+          "description": "Crea una visita programada y la vincula con el plan publicado. El envío y la recepción se registran por separado."
+        },
+        {
+          "label": "Si cambia la lista",
+          "description": "Vuelva a la página del participante y compruebe si hay visitas nuevas o si ha cambiado el protocolo vigente antes de intentarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio, los supervisores del laboratorio y el personal de recepción de muestras y atención al cliente que tengan el estudio asignado. Los administradores pueden trabajar en todos los estudios.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "El bloqueo del estudio impide programar otra visita."
+      ]
+    }
+  ]
+}

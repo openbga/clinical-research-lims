@@ -1,0 +1,172 @@
+{
+  "title": "Kundenorganisationen",
+  "purpose": "Finden Sie die Organisationen, die das Labor betreut, und öffnen Sie deren Prüfzentren, Kontakte und Portalkonten.",
+  "summary": "Hier stehen die Organisationen, die das Labor betreut, etwa Praxen, Kliniken, Krankenhäuser und einsendende Labore. Öffnen Sie eine Organisation, um ihre Prüfzentren, Kontakte und Portalkonten zu sehen.",
+  "tasks": [
+    {
+      "title": "Organisation finden",
+      "steps": [
+        "Geben Sie in [[Suchen]] einen Namen, Kontocode, eine E-Mail-Adresse, Telefonnummer oder einen Ort ein und wählen Sie [[Anwenden]].",
+        "Wählen Sie den Namen der Organisation, um ihre Seite zu öffnen."
+      ]
+    },
+    {
+      "title": "Organisation hinzufügen",
+      "steps": [
+        "Wählen Sie [[Neue Organisation]], geben Sie mindestens den Namen ein und wählen Sie [[Organisation anlegen]].",
+        "Fügen Sie auf der Organisationsseite ihre Prüfzentren und Kontakte hinzu."
+      ]
+    },
+    {
+      "title": "Organisationen ohne aktive Kontakte finden",
+      "steps": [
+        "Wählen Sie [[Weitere Filter]], stellen Sie [[Kontakte]] auf Kein aktiver Kontakt und wählen Sie [[Anwenden]]."
+      ]
+    },
+    {
+      "title": "Organisationen eines Typs oder einer Region auflisten",
+      "steps": [
+        "Wählen Sie [[Weitere Filter]], geben Sie einen [[Organisationstyp]] oder ein [[Bundesland, Provinz oder Region]] an und wählen Sie [[Anwenden]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Alle Personalrollen können diese Liste lesen. Nur die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration dürfen Organisationen anlegen oder bearbeiten.",
+    "Eine inaktive Organisation bleibt mit ihren Datensätzen und ihrem Verlauf in der Liste. Stellen Sie [[Status]] auf Aktiv, um sie auszublenden.",
+    "Die Suche berücksichtigt keine Kontaktnamen, Straßenanschriften, Postleitzahlen, Länder oder internen Notizen.",
+    "Die E-Mail-Adresse öffnet Ihr E-Mail-Programm. Diese Seite verschickt keine E-Mails."
+  ],
+  "sections": [
+    {
+      "title": "Suche und Aktionen",
+      "items": [
+        {
+          "label": "Suchen",
+          "description": "Sucht nach Organisationsname, Kontocode, Fachgebiet, allgemeiner E-Mail-Adresse, zentraler Telefonnummer, Ort oder Region, unabhängig von der Groß- und Kleinschreibung. Kontakte, Straßenanschriften, Postleitzahlen, Länder und Notizen bleiben bei der Suche unberücksichtigt."
+        },
+        {
+          "label": "Status",
+          "description": "Steht neben der Suche. Alle Status und Alle schließen aktive und inaktive Organisationen ein. Aktiv oder Inaktiv zeigt nur Organisationen mit dem gewählten Status."
+        },
+        {
+          "label": "Organisationstyp",
+          "description": "Unter Weitere Filter stehen Alle Typen und die einzelnen Typen zur Auswahl: Arzt- oder Facharztpraxis, Klinik oder Gesundheitszentrum, Ambulantes Operationszentrum, Krankenhaus oder Gesundheitsverbund, Einsendendes Labor, Forschungs- oder Hochschuleinrichtung, Gesundheitsamt oder öffentliche Einrichtung, Interne Abteilung und Sonstige. Ohne erfassten Typ passen Organisationen nicht zu einem gewählten Typ."
+        },
+        {
+          "label": "Bundesland, Provinz oder Region",
+          "description": "Unter Weitere Filter. Zeigt Organisationen, deren Bundesland, Provinz oder Region Ihrer Eingabe genau entspricht, unabhängig von der Groß- und Kleinschreibung. Geben Sie die Region so ein, wie sie erfasst wurde. Organisationen ohne Region erscheinen nicht."
+        },
+        {
+          "label": "Kontakte",
+          "description": "Unter Weitere Filter wählen Sie zwischen Alle Kontakte und Kein aktiver Kontakt. Die zweite Option zeigt nur Organisationen ohne aktive Kontakte, auch solche ganz ohne Kontakte. Kombinieren Sie sie mit Status Aktiv, um inaktive Organisationen auszublenden."
+        },
+        {
+          "label": "Neue Organisation",
+          "description": "Hier können die Laboraufsicht, Probenannahme und Kundenbetreuung sowie die Administration eine Organisation anlegen. Andere Personalrollen sehen die Schaltfläche nicht und der Server lehnt entsprechende Anfragen ab. Die leere Liste bietet dieselbe Aktion."
+        },
+        {
+          "label": "Link zur Organisation",
+          "description": "Der Name öffnet die Organisationsseite. Über Kundenorganisationen in der Pfadnavigation gelangen Sie zur selben Suche mit denselben Filtern, derselben Sortierung und derselben Seite zurück."
+        },
+        {
+          "label": "E-Mail-Link",
+          "description": "Öffnet Ihr E-Mail-Programm. Die Seite verschickt keine E-Mails."
+        }
+      ]
+    },
+    {
+      "title": "Spalten",
+      "items": [
+        {
+          "label": "Organisation",
+          "description": "Name der Organisation. Die Liste ist standardmäßig aufsteigend nach Namen sortiert. Diese Spalte ist immer sichtbar."
+        },
+        {
+          "label": "Kontocode",
+          "description": "Kurzcode des Labors für die Organisation, sonst ein Strich. Die Spalte ist sortierbar."
+        },
+        {
+          "label": "Typ",
+          "description": "Typ der Organisation oder ein Strich. Darunter stehen das Fachgebiet, sofern erfasst, und bei vorhandener übergeordneter Organisation der Hinweis Gehört zu mit deren Namen. Die Spalte ist sortierbar. Unter 1366 Pixeln Bildschirmbreite ist sie ausgeblendet, bis Sie sie über Spalten einblenden."
+        },
+        {
+          "label": "Status",
+          "description": "Aktiv oder Inaktiv. Die Spalte ist sortierbar."
+        },
+        {
+          "label": "E-Mail",
+          "description": "Allgemeine E-Mail-Adresse oder ein Strich. Die Spalte ist sortierbar."
+        },
+        {
+          "label": "Telefon",
+          "description": "Zentrale Telefonnummer oder ein Strich. Die Spalte ist sortierbar."
+        },
+        {
+          "label": "Ort und Region",
+          "description": "Zwei Spalten der Postanschrift, bei fehlenden Angaben mit einem Strich. Beide Spalten sind sortierbar."
+        }
+      ]
+    },
+    {
+      "title": "Tabellensteuerung",
+      "paragraphs": [
+        "Aktives Laborpersonal kann die Liste einsehen. Portalkonten haben keinen Zugriff. Ein ungültiger Filter gibt keine Zeilen aus und zeigt «Diese Filter können nicht angewendet werden». Bei fehlenden Treffern oder einer leeren Liste gibt es jeweils passende Hinweise. Eine nicht unterstützte Seitengröße führt zu einem Fehler. Bei einer nicht unterstützten Sortierung gilt die Standardsortierung."
+      ],
+      "items": [
+        {
+          "label": "Filtern und sortieren (Telefone)",
+          "description": "Auf schmalen Bildschirmen liegen Suche, Filter, Anwenden, Alle zurücksetzen, Spalten und Sortierlinks hinter Filtern und sortieren. So stehen die Zeilen zuerst auf der Seite. Die Schaltfläche zeigt die Anzahl aktiver Filter. Daneben stehen eine Übersicht der Filter und die aktuelle Sortierung."
+        },
+        {
+          "label": "Anwenden",
+          "description": "Kombiniert Suche und gewählte Filter für alle Organisationen und kehrt zu Seite 1 zurück."
+        },
+        {
+          "label": "Weitere Filter",
+          "description": "Öffnet die Filter Organisationstyp, Bundesland, Provinz oder Region und Kontakte. Der Bereich bleibt offen, solange einer dieser Filter aktiv oder ungültig ist."
+        },
+        {
+          "label": "Alle zurücksetzen / Filtermarken",
+          "description": "Alle zurücksetzen erscheint bei aktiver Suche oder aktivem Filter und öffnet die ungefilterte Seite. Das Entfernen einer Filtermarke löscht nur dieses Kriterium. Die übrigen bleiben erhalten, und Sie gelangen zu Seite 1."
+        },
+        {
+          "label": "Spaltenüberschriften",
+          "description": "Verlinkte Überschriften sortieren alle Treffer über alle Seiten hinweg."
+        },
+        {
+          "label": "Spalten",
+          "description": "Blendet Spalten ein oder aus und ändert ihre Reihenfolge. Die Spalte Organisation bleibt sichtbar. Das Layout wird für Ihr Konto gespeichert und gilt an Ihren anderen Arbeitsplätzen. Daten, Suche und Sortierung bleiben erhalten. Spalten zurücksetzen stellt das Standardlayout wieder her."
+        },
+        {
+          "label": "Zeilen pro Seite",
+          "description": "Standardmäßig 25. Wählen Sie 25, 50 oder 100 und dann Anzeigen. Eine Änderung der Seitengröße führt zu Seite 1 zurück. Ihr Konto merkt sich die Seitengröße und Sortierung."
+        },
+        {
+          "label": "Seitennavigation",
+          "description": "Erste Seite, Vorherige Seite, Nächste Seite und Letzte Seite behalten Filter und Sortierung bei. Im Fußbereich stehen der sichtbare Bereich und die Gesamtzahl, bei aktiven Filtern mit einem entsprechenden Hinweis."
+        }
+      ]
+    },
+    {
+      "title": "Dialog für die Spaltenanordnung",
+      "items": [
+        {
+          "label": "Kontrollkästchen für Spalten",
+          "description": "Änderungen werden sofort angewendet. Aktivierte Spalten sind sichtbar, deaktivierte ausgeblendet. Als dauerhaft sichtbar markierte Spalten sind fest."
+        },
+        {
+          "label": "Spalte nach oben oder unten verschieben",
+          "description": "Verschiebt eine Spalte in der angezeigten Reihenfolge. Sie können auch verschiebbare Tabellenüberschriften ziehen."
+        },
+        {
+          "label": "Spalten zurücksetzen",
+          "description": "Stellt für Ihr Konto die Standardreihenfolge und -sichtbarkeit der Spalten dieser Tabelle wieder her."
+        },
+        {
+          "label": "Fertig / Schließen",
+          "description": "Schließt den Dialog. Layoutänderungen sind bereits angewendet und gespeichert. Datensätze bleiben unverändert."
+        }
+      ]
+    }
+  ]
+}

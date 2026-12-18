@@ -1,0 +1,74 @@
+{
+  "title": "Entrez le code de connexion",
+  "purpose": "Saisissez le code reçu par e-mail dans la fenêtre qui l’a demandé pour poursuivre la connexion à votre compte du laboratoire.",
+  "summary": "Pour terminer la connexion, saisissez le code reçu par e-mail dans la fenêtre du navigateur où vous l’avez demandé.",
+  "tasks": [
+    {
+      "title": "Terminer la connexion avec le code",
+      "steps": [
+        "Vérifiez l’adresse après « Nous avons envoyé un code à ». Si elle est incorrecte, sélectionnez [[Annuler]] et demandez un autre code.",
+        "Saisissez le code du dernier e-mail dans [[Code]], au plus tard cinq minutes après la demande.",
+        "Sélectionnez [[Confirmer]]. Si vous avez une application d’authentification, son code vous sera demandé ensuite."
+      ]
+    },
+    {
+      "title": "Obtenir un nouveau code",
+      "steps": [
+        "Sélectionnez [[Demander nouveau code]]. Chaque nouveau code remplace le précédent. Vous pouvez en demander deux par tentative."
+      ]
+    },
+    {
+      "title": "Utiliser votre mot de passe",
+      "steps": [
+        "Sélectionnez [[Annuler]] pour mettre fin à cette tentative et revenir à la connexion par mot de passe."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un nouveau code ne prolonge pas le délai initial de cinq minutes.",
+    "Après trois codes erronés, la tentative prend fin et vous devez demander un autre code.",
+    "La même page s’affiche pour les comptes inconnus ou inactifs. Elle ne confirme pas qu’un compte existe.",
+    "Seul un code demandé dans ce navigateur permet de terminer cette tentative."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Destinataire",
+          "description": "Adresse e-mail saisie sur la page de demande, en lecture seule. Le lien ouvre votre messagerie et laisse le destinataire inchangé. Si l’adresse est incorrecte, annulez et demandez un code à la bonne adresse. La page de confirmation s’affiche aussi pour les adresses inconnues. Elle ne confirme donc pas qu’un compte existe."
+        },
+        {
+          "label": "Code",
+          "description": "Code à usage unique du dernier e-mail de connexion, obligatoire. Saisissez-le dans cette fenêtre dans les cinq minutes suivant la demande initiale. Un code demandé dans un autre navigateur ne termine pas cette tentative."
+        },
+        {
+          "label": "Confirmer",
+          "description": "Vérifie le code de la tentative en cours. Un code incorrect déclenche une erreur dans le champ. Après trois envois infructueux, la tentative prend fin et la page de demande s’ouvre. Un code valide vérifie l’adresse e-mail du compte. Il est suivi du second facteur déjà configuré ou, si le laboratoire l’exige et que le compte n’en a pas, de la page Configurer un second facteur de connexion. Vous rejoignez ensuite la destination demandée si elle est autorisée, ou le tableau de bord."
+        },
+        {
+          "label": "Demander nouveau code",
+          "description": "Envoie un code de remplacement à la même adresse, même si le champ Code est vide. Le nouveau code invalide les précédents. Deux remplacements sont possibles pendant la même tentative, après quoi le bouton disparaît. Le renvoi ne prolonge pas le délai de cinq minutes et ne remet pas à zéro le compteur d’échecs."
+        },
+        {
+          "label": "Annuler",
+          "description": "Met fin à la tentative en cours et ramène à la page de connexion par mot de passe. Cette action ne crée aucun compte et n’accorde aucun accès au laboratoire."
+        }
+      ]
+    },
+    {
+      "title": "Tentative de connexion expirée ou absente",
+      "paragraphs": [
+        "Cette page nécessite une demande de code en cours dans la session du navigateur. Si la tentative est absente ou expirée, vous revenez à la demande de code si la connexion par e-mail est activée, ou à la connexion par mot de passe si elle est désactivée. Demandez un code pour recommencer. Un code valide termine seulement la tentative à laquelle il correspond et ne permet pas à lui seul d’ouvrir une nouvelle session.",
+        "Utilisez le compte fourni par votre laboratoire. Les comptes inconnus ou inactifs ne reçoivent aucun code utilisable, même si la page est identique. Si l’e-mail n’arrive pas, vérifiez l’adresse et les dossiers de votre messagerie, puis contactez le laboratoire pour une question de compte ou de réception."
+      ]
+    },
+    {
+      "title": "Activité de connexion",
+      "paragraphs": [
+        "Un code refusé pour un compte connu, ou un formulaire envoyé sans code, est consigné comme échec de connexion dans les journaux de l’application. Une connexion par code est consignée comme réussie seulement après validation du second facteur configuré, le cas échéant. Si le laboratoire exige un second facteur et que le compte n’en possède pas encore, le journal consigne la connexion par code, puis la session est limitée aux pages de configuration jusqu’à l’ajout d’une application d’authentification. Les journaux indiquent le nom d’utilisateur enregistré et ne contiennent jamais l’adresse e-mail ni le code. Une demande ou un renvoi de code n’y crée pas d’événement de connexion réussie. Ces journaux suivent la politique de conservation de l’installation et sont conservés lors des réinitialisations de la base.",
+        "Un code saisi puis refusé figure également dans l’historique du compte comme « Échec de la connexion », avec le détail « Code reçu par e-mail refusé ». Un formulaire envoyé sans code n’y figure pas. Pour un compte connu, cet envoi reste consigné dans le journal de l’application, puisqu’il est compté comme un échec de validation du code. Une connexion réussie indique « Code reçu par e-mail », ou « Code reçu par e-mail et application d’authentification » ou « Code reçu par e-mail et code de récupération » si un second facteur a suivi. L’historique ne conserve ni le code ni l’adresse e-mail saisie. Les codes saisis après l’expiration de la tentative, ainsi que les demandes et renvois de code, n’y figurent pas."
+      ]
+    }
+  ]
+}

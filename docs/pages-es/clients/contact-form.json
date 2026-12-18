@@ -1,0 +1,104 @@
+{
+  "title": "Formulario de contacto",
+  "purpose": "Añada una persona con la que colabora el laboratorio en una organización cliente o modifique sus datos, responsabilidades y centros que atiende.",
+  "summary": "Añada o modifique un contacto de una organización cliente. Indique cómo localizarlo, de qué se ocupa y a qué centros atiende. Una cuenta de inicio de sesión se gestiona por separado.",
+  "tasks": [
+    {
+      "title": "Añadir un contacto",
+      "steps": [
+        "Escriba el [[Nombre]] y complete al menos [[Correo electrónico]] o [[Teléfono]].",
+        "Indique de qué se ocupa la persona en [[Responsabilidades]] y seleccione [[Añadir contacto]]."
+      ]
+    },
+    {
+      "title": "Limitar un contacto a determinados centros",
+      "steps": [
+        "En [[Centros que atiende]], marque los centros que atiende la persona. Deje todas las casillas sin marcar si atiende a toda la organización.",
+        "Seleccione [[Añadir contacto]] o [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Modificar los datos de un contacto",
+      "steps": [
+        "Abra la organización y seleccione el nombre del contacto en el panel [[Contactos]].",
+        "Modifique los datos, indique el [[Motivo del cambio]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Desactivar un contacto que se ha marchado",
+      "steps": [
+        "Abra el contacto, desmarque [[Activo]], indique el motivo y seleccione [[Guardar cambios]]. Se conservan el registro y su historial."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo los supervisores de laboratorio, el personal de recepción de muestras y atención al cliente, y los administradores pueden añadir o modificar contactos.",
+    "Cada contacto necesita una dirección de correo electrónico o un número de teléfono. Conserve solo los datos necesarios para el trabajo.",
+    "Las responsabilidades permiten derivar tareas. No indican quién puede recibir resultados.",
+    "En Inicio aparecen los contactos activos que la cuenta puede consultar. Son todos si tiene acceso a toda la organización, o los de sus centros seleccionados y los de toda la organización.",
+    "Si alguien modificó el contacto después de que usted abriera el formulario, se rechaza el guardado. Vuelva a cargar la página y revise el contacto."
+  ],
+  "sections": [
+    {
+      "title": "Campos",
+      "paragraphs": [
+        "Antes de guardar, se quitan los espacios iniciales y finales del nombre, la función, el correo electrónico y el teléfono. El formulario solicita una dirección de correo electrónico o un número de teléfono."
+      ],
+      "items": [
+        {
+          "label": "Nombre",
+          "description": "Obligatorio, hasta 160 caracteres."
+        },
+        {
+          "label": "Función",
+          "description": "Opcional, hasta 80 caracteres. Indica por qué el laboratorio se pone en contacto con esta persona. Elija Contacto principal, Facturación, Resultados e informes, Pedidos y solicitudes o Área técnica o de calidad. Para indicar otra función, seleccione Otro… y escriba el texto. Si lo deja vacío, se rechaza el guardado. La función aparece bajo el nombre en la página de la organización y en Inicio del portal."
+        },
+        {
+          "label": "Correo electrónico",
+          "description": "Opcional si se indica un número de teléfono. Debe ser una dirección de correo electrónico válida."
+        },
+        {
+          "label": "Teléfono",
+          "description": "Opcional si se indica una dirección de correo electrónico. Admite hasta 40 caracteres y se muestra tal como se introduce. Si faltan los dos datos, aparece el mensaje «Introduzca una dirección de correo electrónico o un número de teléfono»."
+        },
+        {
+          "label": "Responsabilidades",
+          "description": "Casillas opcionales de Pedidos y solicitudes, Resultados e informes, Facturación, Suministros, mensajería y envíos, Calidad, Área técnica y General. Permiten derivar tareas. No acreditan que el contacto pueda recibir resultados."
+        },
+        {
+          "label": "Centros que atiende",
+          "description": "Se muestran casillas para los centros si la organización tiene un centro activo o si el contacto ya atiende a alguno. Los centros inactivos previamente asignados siguen en la lista, marcados como inactivos. Para añadir un centro, debe estar activo y pertenecer a la organización. Deje todas las casillas sin marcar si el contacto atiende a toda la organización."
+        },
+        {
+          "label": "Activo",
+          "description": "Solo al editar. Desmarque esta opción si la persona se ha marchado. Se conservan el registro y su historial."
+        },
+        {
+          "label": "Motivo del cambio",
+          "description": "Obligatorio al editar. Se guarda junto con el cambio en el historial del contacto."
+        }
+      ]
+    },
+    {
+      "title": "Guardado e historial",
+      "items": [
+        {
+          "label": "Añadir contacto / Guardar cambios",
+          "description": "El formulario nuevo muestra Añadir contacto y el de edición muestra Guardar cambios. Ambos devuelven a la página de la organización con el mensaje «Se guardó el contacto». La creación queda registrada en la auditoría. Para cada modificación se registran el motivo y los valores anteriores y posteriores. Si no se modifica ningún dato, se muestra «Cambie al menos un dato antes de guardar»."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la página de la organización sin guardar."
+        },
+        {
+          "label": "Modificación por otra persona",
+          "description": "Si el contacto cambió después de abrir el formulario, se rechaza el guardado con el mensaje «Este contacto cambió. Vuelva a cargar la página y revise el registro actual»."
+        },
+        {
+          "label": "Historial",
+          "description": "Al editar, el panel Historial situado bajo el formulario muestra las modificaciones del contacto de la más antigua a la más reciente, con su autor, la hora y el motivo. Los contactos nuevos aún no tienen panel Historial."
+        }
+      ]
+    }
+  ]
+}

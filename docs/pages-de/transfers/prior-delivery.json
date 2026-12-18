@@ -1,0 +1,70 @@
+{
+  "title": "Frühere Lieferung dokumentieren",
+  "purpose": "Dokumentieren Sie die externe Lieferung einer inzwischen blockierten Datei.",
+  "summary": "Als zugewiesene Laboraufsicht oder Administration können Sie hier eine bestätigte frühere Lieferung dokumentieren. Gleichen Sie die genaue Datei ab und erfassen Sie die externe Referenz.",
+  "tasks": [
+    {
+      "title": "Externe Lieferung prüfen",
+      "steps": [
+        "Prüfen Sie Dateiname, Format und SHA-256-Prüfsumme im Liefernachweis. Gleichen Sie Studie und Sponsor ab.",
+        "Prüfen Sie, wann die Datei vorbereitet wurde. Wählen Sie [[Abbrechen]], wenn Sie die Lieferung nicht bestätigen können."
+      ]
+    },
+    {
+      "title": "Frühere Lieferung dokumentieren",
+      "steps": [
+        "Geben Sie unter [[Lieferzeitpunkt]] die tatsächliche Lieferzeit in der Ortszeit des Labors ein. Tragen Sie die [[Lieferreferenz]] ein.",
+        "Erläutern Sie unter [[Grund]], warum Sie die Lieferung nachträglich dokumentieren.",
+        "Prüfen Sie den Liefernachweis und wählen Sie [[Ich bestätige, dass genau diese Datei bereits an den Sponsor übermittelt wurde]].",
+        "Wählen Sie [[Frühere Lieferung dokumentieren]]. Prüfen Sie den Verlauf und stimmen Sie das weitere Vorgehen bei Bedarf mit dem Sponsor ab."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Mit dieser Ausnahme dokumentieren Sie eine bereits erfolgte Lieferung. Daraus ergibt sich keine Berechtigung für eine weitere Lieferung.",
+    "Der [[Lieferzeitpunkt]] muss nach der Vorbereitung liegen und darf nicht in der Zukunft liegen. Das System speichert auch, wann Sie diesen Eintrag erfassen.",
+    "Wählen Sie bei einer noch nicht gesendeten Datei [[Abbrechen]] und dann auf der Transferseite [[Transfer annullieren]].",
+    "Sobald Sie die Lieferung dokumentieren, wartet die Datei auf die Antwort des Sponsors. Eine freigegebene Korrektur wird in einem eigenen Transfer übermittelt."
+  ],
+  "sections": [
+    {
+      "title": "Wann das Formular verfügbar ist",
+      "paragraphs": [
+        "Das Formular steht der zugewiesenen Laboraufsicht sowie der Administration zur Verfügung. Es setzt eine vorbereitete Datei voraus, die blockiert ist, weil sich mindestens eine Freigabe geändert hat oder nicht mehr übermittlungsfähig ist. Solange die Vorbereitung blockiert ist, stehen die normale Übergabe und der Download nicht zur Verfügung. In einer Studie mit geschützten Tests ist zusätzlich eine gültige persönliche Zugriffsfreigabe erforderlich. Auch wenn Sie die Datei früher vorbereitet oder geliefert haben, benötigen Sie diese Freigabe.",
+        "Geben Sie den tatsächlichen Lieferzeitpunkt aus dem externen Nachweis an, unabhängig davon, wann sich eine Freigabe geändert hat. Der Hinweis zeigt den Zeitpunkt der Vorbereitung. Prüfen Sie die genaue zugestellte Datei, ihr Format und ihre SHA-256-Prüfsumme. Brechen Sie im Zweifel ab und klären Sie zuerst den Ablauf."
+      ]
+    },
+    {
+      "title": "Nachweis der früheren Lieferung",
+      "items": [
+        {
+          "label": "Lieferzeitpunkt",
+          "description": "Pflichtfeld. Geben Sie das tatsächliche Datum und die Uhrzeit aus dem externen Nachweis in der Ortszeit des Labors ein. Der Zeitpunkt muss nach der Vorbereitung liegen und darf nicht in der Zukunft liegen."
+        },
+        {
+          "label": "Lieferreferenz",
+          "description": "Pflichtfeld. Geben Sie den externen Liefercode mit bis zu 120 Zeichen ein. Der Code soll den Nachweis für die genaue versandte Datei, ihr Format und ihre SHA-256-Prüfsumme auffindbar machen. Lassen Sie Namen und Angaben zu teilnehmenden Personen weg."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld. Begründen Sie die nachträgliche Dokumentation mit bis zu 500 Zeichen. Lassen Sie Namen, Teilnehmendencodes und Ergebnisse weg."
+        },
+        {
+          "label": "Ich bestätige, dass genau diese Datei bereits an den Sponsor übermittelt wurde",
+          "description": "Aktivieren Sie das Kontrollkästchen nur mit einem Nachweis, dass genau diese Datei bereits geliefert wurde."
+        },
+        {
+          "label": "Frühere Lieferung dokumentieren",
+          "description": "Prüft den Studienzugriff und den Transferstatus erneut. Ist der Transfer inzwischen übergeben oder annulliert, schlägt das Speichern fehl. Der Transfer erhält den Status „Antwort ausstehend“. Der Verlauf enthält Konto, Lieferzeitpunkt, Zeitpunkt der Dokumentation, Referenz und Grund. Die fixierten Ergebnisse bleiben erhalten. Die Studie muss offen sein."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Transfer zurück, ohne eine Lieferung zu dokumentieren."
+        }
+      ],
+      "paragraphs": [
+        "Wird die Studie vor dem Speichern gesperrt und haben Sie weiterhin Zugriff, sehen Sie Ihre Eingaben zur Orientierung unter „Übermittelter Text“. Wählen Sie „Abbrechen“ und bei Rückfrage „Änderungen verwerfen“, um das Formular ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Formulaire de contact du laboratoire",
+  "purpose": "Consignez, modifiez ou effacez le contact de sécurité, le contact de confidentialité ou la direction du laboratoire, en indiquant un motif.",
+  "summary": "Indiquez la personne ou le service qui assure la sécurité, la confidentialité ou la direction du laboratoire, ou effacez cette information. Un motif est obligatoire. Seul le rôle Administration donne accès à ce formulaire.",
+  "tasks": [
+    {
+      "title": "Consigner ou modifier un contact",
+      "steps": [
+        "Renseignez le [[Nom ou service]] ainsi que le titre, l’e-mail ou le téléphone, le cas échéant.",
+        "Indiquez le [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Effacer un contact",
+      "steps": [
+        "Videz tous les champs de coordonnées, indiquez le [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le contact est visible par le personnel sur le profil du laboratoire. Les comptes du portail client n’y ont pas accès.",
+    "L’application n’effectue aucune vérification sur la base des contacts ou de la direction et n’accorde aucun droit aux comptes sur cette base.",
+    "Le nom ou le service est obligatoire dès que vous renseignez un autre champ de coordonnées.",
+    "Si le contact a changé depuis l’ouverture du formulaire, l’enregistrement est refusé et votre saisie est conservée. Rechargez la page et comparez les valeurs avant de réessayer."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Le titre de la page précise si vous modifiez le contact de sécurité, le contact de confidentialité ou la direction du laboratoire. Les suites d’espaces dans une valeur sont remplacées par un seul espace avant l’enregistrement. Si vous avez ouvert le formulaire depuis Paramètres de sécurité, l’enregistrement ou l’annulation vous y ramène. Sinon, vous revenez au profil du laboratoire."
+      ],
+      "items": [
+        {
+          "label": "Nom ou service",
+          "description": "160 caractères au maximum. Personne ou service, par exemple Service de la sécurité informatique. Ce champ est obligatoire dès qu’une autre coordonnée est renseignée. Sinon, l’enregistrement est refusé avec le message « Indiquez le nom de la personne ou du service. »."
+        },
+        {
+          "label": "Titre ou fonction",
+          "description": "Facultatif, 160 caractères au maximum. Utilisez l’intitulé employé par le laboratoire."
+        },
+        {
+          "label": "E-mail",
+          "description": "Facultatif, 254 caractères au maximum. L’adresse e-mail doit être valide."
+        },
+        {
+          "label": "Téléphone",
+          "description": "Facultatif, 40 caractères au maximum. Par exemple 555-0100."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 2 000 caractères au maximum. Conservé avec la modification dans l’historique du profil du laboratoire."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement",
+      "items": [
+        {
+          "label": "Enregistrer les modifications",
+          "description": "Enregistre la modification et revient à la page d’origine avec un message de confirmation tel que « Contact enregistré : Contact de sécurité. ». Si rien n’a changé, le message « Aucune modification à enregistrer. » s’affiche. Comme le précise une note sur la page, l’audit conserve les valeurs précédentes et nouvelles ainsi que le motif."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à la page d’origine sans enregistrer."
+        },
+        {
+          "label": "Modification entre-temps",
+          "description": "Si le contact a changé depuis l’ouverture du formulaire, un message vous en informe. L’enregistrement est refusé et votre saisie est conservée."
+        },
+        {
+          "label": "Aucun laboratoire configuré",
+          "description": "Lorsque le laboratoire reste à configurer, la page l’indique à la place du formulaire."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+# OpenBGA Clinical Research LIMS — Study portal — Français
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 07:39-0500\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Français\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: forms.py:12 templates/portalresearch/visit.html:43
+#: templates/portalresearch/visit.html:62
+#: templates/portalresearch/visit_list.html:13
+msgid "Status"
+msgstr "Statut"
+
+#: forms.py:15
+msgid "All visits"
+msgstr "Toutes les visites"
+
+#: forms.py:16 templates/portalresearch/_visit_status.html:3
+#: templates/portalresearch/visit.html:21
+#: templates/portalresearch/visit.html:81
+msgid "Reply needed"
+msgstr "Réponse requise"
+
+#: forms.py:17 templates/portalresearch/_visit_status.html:5
+msgid "Awaiting dispatch"
+msgstr "En attente d’expédition"
+
+#: forms.py:18 templates/portalresearch/_visit_status.html:7
+#: templates/portalresearch/manifest.html:5
+msgid "Manifest recorded"
+msgstr "Manifeste enregistré"
+
+#: forms.py:24
+msgid "Scheduled from"
+msgstr "Planifiée à partir du"
+
+#: forms.py:25
+msgid "Scheduled to"
+msgstr "Planifiée jusqu’au"
+
+#: templates/portalresearch/_timing.html:4
+msgid "Planned window"
+msgstr "Période prévue"
+
+#: templates/portalresearch/_timing.html:8
+#, python-format
+msgid "<time datetime=\"%(start)s\">%(start)s</time> through <time datetime=\"%(end)s\">%(end)s</time>"
+msgstr "Du <time datetime=\"%(start)s\">%(start)s</time> au <time datetime=\"%(end)s\">%(end)s</time>"
+
+#: templates/portalresearch/_timing.html:10
+#, python-format
+msgid "Laboratory time (%(zone)s)"
+msgstr "Heure du laboratoire (%(zone)s)"
+
+#: templates/portalresearch/_timing.html:13
+msgid "Collection time"
+msgstr "Heure de prélèvement"
+
+#: templates/portalresearch/_timing.html:16
+msgid "Outside window"
+msgstr "Hors de la période"
+
+#: templates/portalresearch/_timing.html:17
+msgctxt "specimen collection time"
+msgid "Unknown"
+msgstr "Inconnue"
+
+#: templates/portalresearch/_timing.html:19
+msgid "Dispatch time"
+msgstr "Heure d’expédition"
+
+#: templates/portalresearch/action.html:3
+#: templates/portalresearch/manifest.html:3
+#: templates/portalresearch/visit.html:3
+#: templates/portalresearch/visit_list.html:5 views.py:66
+msgid "Study visits"
+msgstr "Visites d’étude"
+
+#: templates/portalresearch/action.html:7
+#: templates/portalresearch/manifest.html:6
+#: templates/portalresearch/visit.html:6
+#: templates/portalresearch/visit_list.html:14
+msgid "Study"
+msgstr "Étude"
+
+#: templates/portalresearch/action.html:8
+#: templates/portalresearch/manifest.html:7
+#: templates/portalresearch/visit.html:7
+#: templates/portalresearch/visit_list.html:15
+msgid "Participant"
+msgstr "Participant"
+
+#: templates/portalresearch/action.html:9
+#: templates/portalresearch/manifest.html:18
+#: templates/portalresearch/visit.html:29
+#: templates/portalresearch/visit_list.html:17
+msgid "Site"
+msgstr "Centre"
+
+#: templates/portalresearch/action.html:10
+#: templates/portalresearch/manifest.html:20
+#: templates/portalresearch/visit.html:8
+#: templates/portalresearch/visit_list.html:16
+msgid "Scheduled"
+msgstr "Planifiée"
+
+#: templates/portalresearch/action.html:13
+#: templates/portalresearch/visit.html:62
+msgid "Container"
+msgstr "Contenant"
+
+#: templates/portalresearch/action.html:14
+msgid "Query"
+msgstr "Demande"
+
+#: templates/portalresearch/action.html:15
+#: templates/portalresearch/visit.html:62
+msgid "Question"
+msgstr "Question"
+
+#: templates/portalresearch/action.html:22
+msgid "Check the site and participant code. This visit accepts one manifest."
+msgstr "Vérifiez le centre et le code du participant. Cette visite accepte un seul manifeste."
+
+#: templates/portalresearch/manifest.html:10
+#, python-format
+msgid "Check the <a href=\"%(visit_url)s\">visit</a> for receipt updates and questions about this declaration."
+msgstr "Consultez la <a href=\"%(visit_url)s\">visite</a> pour suivre la réception et les demandes concernant cette déclaration."
+
+#: templates/portalresearch/manifest.html:12
+#: templates/portalresearch/visit.html:19
+msgid "Study locked"
+msgstr "Étude verrouillée"
+
+#: templates/portalresearch/manifest.html:12
+msgid "This manifest remains available for reference. Contact the laboratory if a correction is needed."
+msgstr "Ce manifeste reste consultable. Contactez le laboratoire si une correction est nécessaire."
+
+#: templates/portalresearch/manifest.html:15
+msgid "Dispatch details"
+msgstr "Détails de l’expédition"
+
+#: templates/portalresearch/manifest.html:17
+#: templates/portalresearch/visit.html:32
+msgid "Manifest reference"
+msgstr "Référence du manifeste"
+
+#: templates/portalresearch/manifest.html:19
+#: templates/portalresearch/visit.html:30
+msgid "Protocol version"
+msgstr "Version du protocole"
+
+#: templates/portalresearch/manifest.html:22
+msgctxt "specimen dispatch timestamp"
+msgid "Recorded"
+msgstr "Enregistrement"
+
+#: templates/portalresearch/manifest.html:27
+msgid "Declared containers"
+msgstr "Contenants déclarés"
+
+#: templates/portalresearch/manifest.html:28
+msgid "No lines on file"
+msgstr "Aucune ligne enregistrée"
+
+#: templates/portalresearch/manifest.html:28
+msgid "Ask the laboratory to check this manifest."
+msgstr "Demandez au laboratoire de vérifier ce manifeste."
+
+#: templates/portalresearch/manifest.html:30
+#: templates/portalresearch/visit.html:43
+#: templates/portalresearch/visit.html:115
+msgid "Test code"
+msgstr "Code d’analyse"
+
+#: templates/portalresearch/manifest.html:30
+#: templates/portalresearch/visit.html:43
+#: templates/portalresearch/visit.html:115
+msgid "Specimen type"
+msgstr "Type d’échantillon"
+
+#: templates/portalresearch/manifest.html:30
+msgid "Declared barcode"
+msgstr "Code-barres déclaré"
+
+#: templates/portalresearch/manifest.html:36
+msgid "Not sent"
+msgstr "Non expédié"
+
+#: templates/portalresearch/visit.html:12 views.py:134
+msgid "Dispatch manifest"
+msgstr "Manifeste d’expédition"
+
+#: templates/portalresearch/visit.html:14 views.py:181
+msgid "Record dispatch"
+msgstr "Enregistrer l’expédition"
+
+#: templates/portalresearch/visit.html:19
+msgid "The visit and its records are read-only. Contact the laboratory if a correction is needed."
+msgstr "La visite et ses dossiers sont en lecture seule. Contactez le laboratoire si une correction est nécessaire."
+
+#: templates/portalresearch/visit.html:21
+msgid "The laboratory has a question about this visit. <a href=\"#queries-heading\">Check the open queries</a>."
+msgstr "Le laboratoire a une demande concernant cette visite. <a href=\"#queries-heading\">Consultez les demandes ouvertes</a>."
+
+#: templates/portalresearch/visit.html:23
+msgid "This visit cannot accept a dispatch. Contact the laboratory if the schedule needs correction."
+msgstr "Cette visite ne peut pas faire l’objet d’une expédition. Contactez le laboratoire si le calendrier doit être corrigé."
+
+#: templates/portalresearch/visit.html:27
+msgid "Visit details"
+msgstr "Détails de la visite"
+
+#: templates/portalresearch/visit.html:40
+msgid "Containers"
+msgstr "Contenants"
+
+#: templates/portalresearch/visit.html:41
+msgid "No containers on file"
+msgstr "Aucun contenant enregistré"
+
+#: templates/portalresearch/visit.html:41
+msgid "Ask the laboratory to check the manifest."
+msgstr "Demandez au laboratoire de vérifier le manifeste."
+
+#: templates/portalresearch/visit.html:43
+msgid "Barcode or line"
+msgstr "Code-barres ou ligne"
+
+#: templates/portalresearch/visit.html:43
+msgctxt "specimen receipt time"
+msgid "Received"
+msgstr "Reçu"
+
+#: templates/portalresearch/visit.html:50
+msgid "Unexpected"
+msgstr "Imprévu"
+
+#: templates/portalresearch/visit.html:59
+msgid "Laboratory queries"
+msgstr "Demandes du laboratoire"
+
+#: templates/portalresearch/visit.html:60
+msgid "No queries for this visit"
+msgstr "Aucune demande pour cette visite"
+
+#: templates/portalresearch/visit.html:60
+msgid "If the laboratory needs more information, its question will appear here."
+msgstr "Si le laboratoire a besoin de plus d’informations, sa demande apparaîtra ici."
+
+#: templates/portalresearch/visit.html:62
+msgid "Site reply"
+msgstr "Réponse du centre"
+
+#: templates/portalresearch/visit.html:75
+msgid "Resolved"
+msgstr "Résolu"
+
+#: templates/portalresearch/visit.html:79
+msgid "Site replied"
+msgstr "Le centre a répondu"
+
+#: templates/portalresearch/visit.html:98 views.py:221
+msgid "Answer query"
+msgstr "Répondre à la demande"
+
+#: templates/portalresearch/visit.html:98
+#, python-format
+msgid " for %(container)s, %(kind)s"
+msgstr " pour %(container)s, %(kind)s"
+
+#: templates/portalresearch/visit.html:101
+msgid "No reply"
+msgstr "Sans réponse"
+
+#: templates/portalresearch/visit.html:112
+msgid "Expected containers"
+msgstr "Contenants attendus"
+
+#: templates/portalresearch/visit.html:113
+msgid "No requirements"
+msgstr "Aucune exigence"
+
+#: templates/portalresearch/visit.html:113
+msgid "Contact the laboratory to confirm this visit's schedule."
+msgstr "Contactez le laboratoire pour confirmer le calendrier de cette visite."
+
+#: templates/portalresearch/visit_list.html:3
+msgid "Open a visit to check its requirements, record a dispatch or answer the laboratory."
+msgstr "Ouvrez une visite pour vérifier ses exigences, enregistrer une expédition ou répondre au laboratoire."
+
+#: templates/portalresearch/visit_list.html:6
+msgid "Filter study visits"
+msgstr "Filtrer les visites d’étude"
+
+#: templates/portalresearch/visit_list.html:7
+msgid "visits"
+msgstr "visites"
+
+#: templates/portalresearch/visit_list.html:7
+msgid "No study visits to show"
+msgstr "Aucune visite d’étude à afficher"
+
+#: templates/portalresearch/visit_list.html:7
+msgid "Only visits scheduled for your authorized sites appear here. Contact the laboratory if you are missing a visit."
+msgstr "Seules les visites planifiées pour les centres auxquels vous avez accès s’affichent ici. Contactez le laboratoire s’il manque une visite."
+
+#: templates/portalresearch/visit_list.html:12
+msgid "Visit"
+msgstr "Visite"
+
+#: templates/portalresearch/visit_list.html:24
+#, python-format
+msgid " for %(participant)s in %(study)s"
+msgstr " de %(participant)s dans %(study)s"
+
+#: views.py:67
+msgid "Study code, site, visit or time point"
+msgstr "Code d’étude, centre, visite ou temps de visite"
+
+#: views.py:159
+msgid "This visit is no longer scheduled for dispatch."
+msgstr "Aucune expédition n’est désormais prévue pour cette visite."
+
+#: views.py:162
+msgid "A manifest is already on file for this visit."
+msgstr "Un manifeste a déjà été enregistré pour cette visite."
+
+#: views.py:174
+msgid "Dispatch recorded. Check the visit for any queries."
+msgstr "Expédition enregistrée. Vérifiez si des demandes sont ouvertes pour cette visite."
+
+#: views.py:202
+msgid "This query no longer needs a reply."
+msgstr "Cette demande ne nécessite plus de réponse."
+
+#: views.py:214
+msgid "Reply recorded for the laboratory to review."
+msgstr "Réponse enregistrée pour vérification par le laboratoire."
+
+#: portalresearch/templates/portalresearch/manifest.html:30
+#: portalresearch/templates/portalresearch/visit.html:43
+#: portalresearch/templates/portalresearch/visit.html:114
+msgid "Test codes"
+msgstr "Codes d’analyse"

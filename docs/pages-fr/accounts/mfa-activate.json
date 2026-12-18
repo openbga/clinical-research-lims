@@ -1,0 +1,58 @@
+{
+  "title": "Activer l'application d'authentification",
+  "purpose": "Configurez une application qui génère des codes temporaires pour vérifier vos futures connexions.",
+  "summary": "Configurez une application d’authentification comme seconde étape de connexion à votre compte.",
+  "tasks": [
+    {
+      "title": "Configurer l’application d’authentification",
+      "steps": [
+        "Scannez le code QR avec votre application d’authentification ou saisissez manuellement le [[Secret d'authentification]].",
+        "Saisissez le code à six chiffres affiché dans l’application dans [[Code de l'authentificateur]].",
+        "Sélectionnez [[Activer]]. Lors de la première activation, dix codes de récupération sont créés et affichés à la page suivante."
+      ]
+    },
+    {
+      "title": "Interrompre la configuration",
+      "steps": [
+        "Quittez la page par les liens habituels du compte. L’application est activée uniquement lorsque vous sélectionnez Activer."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Recharger cette page renouvelle les données de configuration. Utilisez le code QR affiché actuellement.",
+    "Même juste après la connexion, le mot de passe vous est redemandé, sauf si vous l’avez confirmé dans les cinq dernières minutes.",
+    "Conservez vos codes de récupération dans un endroit sûr. Ils vous permettent de vous connecter si vous perdez l’accès à l’application.",
+    "Votre application d’authentification n’a aucun effet sur vos rôles au laboratoire.",
+    "Si le laboratoire envoie des e-mails, vous recevez un avis d’activation. Vous êtes ainsi averti si une autre personne active une application sur votre compte."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Code QR",
+          "description": "Scannez-le avec votre application d’authentification. Ces données de configuration sont propres au compte connecté."
+        },
+        {
+          "label": "Secret d'authentification",
+          "description": "Secret de configuration affiché sous le code QR dans un champ désactivé et en lecture seule. Utilisez-le pour une configuration manuelle ou conservez-le en lieu sûr pour pouvoir réinstaller l’application."
+        },
+        {
+          "label": "Code de l'authentificateur",
+          "description": "Code à six chiffres affiché dans la nouvelle application, obligatoire. Par défaut, le code change toutes les 30 secondes et seuls les codes de l’intervalle en cours sont acceptés. Un code incorrect ou bloqué par la limite de tentatives laisse l’activation en suspens."
+        },
+        {
+          "label": "Activer",
+          "description": "Vérifie le code et ajoute l’application qui génère les codes temporaires (TOTP). En l’absence de codes de récupération, crée automatiquement dix codes à huit chiffres et ouvre leur page. Si le compte a déjà des codes, la page Authentification à deux facteurs s’ouvre. Si l’installation envoie des e-mails, un seul avis de modification est envoyé à l’adresse du compte. Un événement d’audit consigne uniquement les identifiants, le type et les heures. L’avis ne mentionne de nouveaux codes de récupération que si l’activation en a créé. Un compte qui en possède déjà les conserve."
+        }
+      ]
+    },
+    {
+      "title": "Conditions et configuration",
+      "paragraphs": [
+        "Vous devez être connecté et avoir confirmé votre mot de passe ou un code dans les cinq dernières minutes. La connexion elle-même ne vaut pas confirmation. Un compte sans mot de passe ni code utilisable pour la confirmation n’est pas soumis à cette vérification. Une adresse e-mail non vérifiée ne bloque pas l’activation dans cette installation. Si une application est déjà active, cette page ouvre sa désactivation. Recharger le formulaire avant de l’envoyer renouvelle les données de configuration. Utilisez le code QR ou le secret actuellement affiché. Le formulaire ne comporte ni bouton Retour ni bouton Annuler. Pour abandonner la configuration, quittez la page par les liens habituels du compte.",
+        "Si le laboratoire exige un second facteur pour votre compte et que vous vous êtes connecté sans ce facteur, la page Configurer un second facteur de connexion vous dirige ici. La session est limitée à la configuration tant que l’activation n’a pas réussi. La page des codes de récupération propose ensuite Continuer."
+      ]
+    }
+  ]
+}

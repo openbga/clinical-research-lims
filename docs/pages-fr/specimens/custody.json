@@ -1,0 +1,58 @@
+{
+  "title": "Enregistrer un transfert de garde",
+  "purpose": "Consignez un changement d’emplacement pour un contenant reçu ou une aliquote.",
+  "summary": "Indiquez l’heure réelle du transfert et le nouvel emplacement pour compléter l’historique de garde. La réception et la décision relative à l’analyse sont conservées telles qu’enregistrées.",
+  "tasks": [
+    {
+      "title": "Consigner un mouvement",
+      "steps": [
+        "Vérifiez que le code-barres correspond au contenant déplacé.",
+        "Vérifiez l’[[Heure du transfert]] et saisissez le [[Nouvel emplacement]].",
+        "Sélectionnez [[Enregistrer un transfert de garde]]."
+      ]
+    },
+    {
+      "title": "Vérifier le transfert",
+      "steps": [
+        "Revenez à l’échantillon et vérifiez le [[Dernier emplacement enregistré]].",
+        "Repérez la nouvelle ligne sous [[Garde]] et comparez l’heure du mouvement et l’heure de son enregistrement."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le nouvel emplacement doit être différent du précédent.",
+    "L’heure du transfert doit être égale ou postérieure à celle du dernier mouvement du contenant.",
+    "Un déplacement ne lève pas le blocage lié au moment du prélèvement ou à l’aptitude à l’analyse.",
+    "Une aliquote a son propre historique de garde. Enregistrez ses déplacements séparément de ceux de l’échantillon parent.",
+    "Le transfert concerne le contenant physique, y compris lorsque plusieurs analyses partagent son code-barres."
+  ],
+  "sections": [
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Heure du transfert",
+          "description": "Saisissez l’heure locale du laboratoire. L’heure actuelle est proposée par défaut. L’heure saisie doit être égale ou postérieure à celle du dernier événement du contenant, sans dépasser le moment présent."
+        },
+        {
+          "label": "Nouvel emplacement",
+          "description": "Saisissez un autre code d’emplacement de 120 caractères maximum. Il devient le dernier emplacement enregistré."
+        }
+      ]
+    },
+    {
+      "title": "Contenants admissibles et historique",
+      "paragraphs": [
+        "Vous pouvez consigner le déplacement d’un contenant primaire accepté, d’un contenant bloqué à la réception ou en raison du moment du prélèvement, ou d’une aliquote. Les contenants en cours d’acheminement, omis, manquants ou rejetés sont exclus. L’enregistrement ajoute un événement avec le compte et l’heure de saisie. Les mouvements précédents ne peuvent plus être modifiés."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "Vous pouvez consulter l’historique de garde lorsque l’étude est verrouillée. L’étude doit être ouverte pour enregistrer un transfert.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à la fiche, Texte soumis affiche les valeurs non vides que le formulaire peut afficher. En l’absence de telles valeurs, vous revenez à la fiche. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité."
+      ]
+    }
+  ]
+}

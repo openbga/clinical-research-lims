@@ -1,0 +1,127 @@
+{
+  "title": "Transferts au promoteur",
+  "purpose": "Trouvez une étude pour préparer un fichier destiné au promoteur ou consigner une livraison ou une réponse.",
+  "summary": "Repérez les études avec des résultats à livrer, des accusés de réception à vérifier ou une réponse finale à consigner. Une étude comportant des analyses protégées apparaît uniquement si votre autorisation est en vigueur.",
+  "tasks": [
+    {
+      "title": "Trouver le prochain fichier à préparer",
+      "steps": [
+        "Dans [[File de travail]], sélectionnez [[Résultats à préparer]], puis [[Appliquer]]. Sur un téléphone, ouvrez d’abord [[Filtrer et trier]].",
+        "Sélectionnez le code de l’étude. Vérifiez le promoteur et les lignes proposées avant de préparer le fichier."
+      ]
+    },
+    {
+      "title": "Trouver un fichier dont la réponse est à consigner",
+      "steps": [
+        "Sélectionnez [[En attente de réponse]] dans [[File de travail]], puis [[Appliquer]].",
+        "Ouvrez l’étude, puis le numéro de transfert qui correspond à la réponse du promoteur."
+      ]
+    },
+    {
+      "title": "Trouver les études à configurer",
+      "steps": [
+        "Sélectionnez [[Sans spécification]] dans [[File de travail]], puis [[Appliquer]].",
+        "Ouvrez une étude pour vérifier les analyses publiées et définir les en-têtes de colonne convenus avec le promoteur."
+      ]
+    },
+    {
+      "title": "Trouver les livraisons concernées par une modification",
+      "steps": [
+        "Dans [[File de travail]], sélectionnez [[Livraisons concernées]], puis [[Appliquer]].",
+        "Sélectionnez le code d’une étude qui affiche [[Contrôler les libérations]]. Ouvrez le fichier concerné et vérifiez les lignes enregistrées avant de contacter le promoteur."
+      ]
+    },
+    {
+      "title": "Trouver les accusés de réception à traiter",
+      "steps": [
+        "Sélectionnez [[Accusés de réception à vérifier]] en haut de la liste.",
+        "Sélectionnez [[Vérifier les écarts]] pour voir uniquement les transferts de cette étude dont les comparaisons restent à vérifier."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les indicateurs comptent les études. Une étude peut avoir plusieurs fichiers en attente de réponse.",
+    "Un fichier préparé bloque la préparation suivante pour l’étude jusqu’à ce que vous consigniez sa remise ou l’annuliez s’il n’a pas été envoyé.",
+    "[[Vérifier les lignes]] signale des résultats libérés à contrôler. La page de l’étude signale les codes du promoteur manquants et les données incompatibles avec un export CSV sûr.",
+    "[[Livraisons concernées]] reste en attente tant que la correction attend sa libération ou sa remise. Une remise de remplacement enregistrée lève le signalement pour cette demande.",
+    "Les écarts dans un accusé de réception restent ouverts après la réponse finale du promoteur. Chaque comparaison comportant des écarts exige sa propre vérification."
+  ],
+  "sections": [
+    {
+      "title": "Qui peut consulter cette liste",
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire peuvent ouvrir les transferts des études qui leur sont attribuées. Les administrateurs peuvent les ouvrir dans toutes les études. Dès qu’une analyse est protégée, une autorisation nominative en cours de validité est nécessaire pour que l’étude figure dans la liste et dans les décomptes des files. Cette règle s’applique même à un fichier qui contient uniquement des résultats non protégés. Le portail des centres ne donne pas accès aux transferts."
+      ]
+    },
+    {
+      "title": "Trouver une étude",
+      "items": [
+        {
+          "label": "Accusés de réception à vérifier",
+          "description": "Le lien au-dessus de la liste ouvre toutes les études de votre périmètre qui présentent des écarts à traiter et efface la recherche en cours. Pour associer cette file à une recherche, utilisez File de travail et Appliquer."
+        },
+        {
+          "label": "Rechercher",
+          "description": "Saisissez une partie du code de l’étude, du titre ou du nom du promoteur. La recherche se limite aux études qui vous sont affectées, sauf si vous disposez du rôle Administration."
+        },
+        {
+          "label": "File de travail",
+          "description": "Toutes les études retire le filtre de file. Résultats à préparer affiche les études avec une spécification et des lignes admissibles, sans fichier préparé. En attente de remise repère les fichiers préparés. En attente de réponse repère les livraisons consignées sans réponse. Sans spécification affiche les études ouvertes sans spécification enregistrée. Livraisons concernées repère les études dont la dernière révision livrée d’une demande d’analyse diffère de sa libération actuelle ou pour lesquelles aucune libération n’est admissible pour cette demande. Accusés de réception à vérifier repère les études avec des écarts à traiter, même après une réponse finale."
+        },
+        {
+          "label": "Appliquer et Tout effacer",
+          "description": "Appliquer combine la recherche et les filtres. Retirez les filtres un à un ou sélectionnez Tout effacer pour revenir à la liste complète. Corrigez les filtres non valides avant de poursuivre."
+        },
+        {
+          "label": "Filtrer et trier",
+          "description": "Sur un téléphone, ouvrez ce panneau pour rechercher, choisir une file de travail ou trier le tableau."
+        },
+        {
+          "label": "Colonnes et tri",
+          "description": "Choisissez les colonnes à afficher. Étude reste visible. Sélectionnez un en-tête de colonne pour trier les lignes, puis sélectionnez-le de nouveau pour inverser l’ordre. Le tri initial suit le code de l’étude."
+        },
+        {
+          "label": "Liste vide",
+          "description": "Effacez les filtres si aucune étude ne correspond. Si vous voyez Aucune étude attribuée, demandez au responsable de l’étude de vérifier vos affectations. Si vous voyez Aucune étude disponible pour un transfert, demandez-lui de vérifier votre accès aux résultats protégés."
+        }
+      ]
+    },
+    {
+      "title": "Lignes du tableau des études",
+      "items": [
+        {
+          "label": "Étude",
+          "description": "Le code ouvre le prochain transfert de l’étude, sa spécification et son historique de transferts."
+        },
+        {
+          "label": "Promoteur",
+          "description": "Organisme destinataire des fichiers de l’étude."
+        },
+        {
+          "label": "Spécification",
+          "description": "Dernière version enregistrée. Configurer indique qu’aucune version n’existe. Aucune indique qu’une étude verrouillée est dépourvue de spécification enregistrée."
+        },
+        {
+          "label": "Résultats à préparer",
+          "description": "Vérifier les lignes signale les révisions libérées admissibles à contrôler. Spécification requise indique que les codes et colonnes restent à définir. En attente indique qu’un fichier préparé attend la remise. Aucun indique qu’aucune ligne admissible n’attend de préparation. Verrouillée indique que l’étude est en lecture seule. Ouvrez son code pour consulter les archives."
+        },
+        {
+          "label": "Remise",
+          "description": "Préparé indique un fichier dont la remise ou l’annulation reste à consigner. Un tiret indique l’absence d’un tel fichier."
+        },
+        {
+          "label": "Réponse",
+          "description": "En attente de réponse indique qu’au moins un fichier a été remis et qu’aucune acceptation ou aucun rejet n’a encore été consigné pour ce fichier. Un tiret indique qu’aucun fichier n’attend de réponse."
+        },
+        {
+          "label": "Livraisons concernées",
+          "description": "Contrôler les libérations signifie que, pour au moins une demande d’analyse, la dernière révision remise diffère de sa libération actuelle ou qu’aucune libération n’est admissible. Le signalement s’applique à cette demande même si d’autres analyses partagent le code-barres. Un tiret indique l’absence d’écart en cours. Les archives déjà remplacées sont exclues."
+        },
+        {
+          "label": "Vérification des lignes",
+          "description": "Vérifier les écarts affiche les transferts dont une comparaison reste à vérifier. Les libérations sans réponse, les identifiants inconnus, les réponses en double et les rejets exigent une vérification. Un tiret indique qu’aucune vérification ne reste à faire."
+        }
+      ]
+    }
+  ]
+}

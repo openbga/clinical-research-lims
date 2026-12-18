@@ -1,0 +1,74 @@
+{
+  "title": "Anmeldecode eingeben",
+  "purpose": "Geben Sie den per E-Mail erhaltenen Code in dem Browserfenster ein, in dem Sie ihn angefordert haben, um sich weiter anzumelden.",
+  "summary": "Geben Sie den Anmeldecode aus Ihrer E-Mail ein, um die Anmeldung abzuschließen. Verwenden Sie dasselbe Browserfenster wie bei der Anforderung.",
+  "tasks": [
+    {
+      "title": "Anmeldung mit dem Code abschließen",
+      "steps": [
+        "Prüfen Sie die E-Mail-Adresse im Hinweis zum Codeversand. Ist sie falsch, wählen Sie [[Abbrechen]] und fordern Sie einen neuen Code an.",
+        "Geben Sie den Code aus der neuesten E-Mail innerhalb von fünf Minuten nach der Anforderung in [[Code]] ein.",
+        "Wählen Sie [[Bestätigen]]. Wenn Sie eine Authenticator-App eingerichtet haben, werden Sie anschließend nach dem App-Code gefragt."
+      ]
+    },
+    {
+      "title": "Neuen Code anfordern",
+      "steps": [
+        "Wählen Sie [[Neuen Code anfordern]]. Der neue Code ersetzt frühere Codes. Pro Versuch können Sie zwei Ersatzcodes anfordern."
+      ]
+    },
+    {
+      "title": "Mit Passwort anmelden",
+      "steps": [
+        "Wählen Sie [[Abbrechen]], um den Versuch zu beenden und zur Anmeldung mit Passwort zurückzukehren."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein neuer Code setzt die Fünf-Minuten-Frist nicht zurück.",
+    "Drei falsche Codes beenden den Versuch. Fordern Sie dann erneut einen Code an.",
+    "Die Seite sieht für unbekannte und inaktive Konten gleich aus. Sie bestätigt daher nicht, dass ein Konto existiert.",
+    "Ein in einem anderen Browser angeforderter Code kann diese Anmeldung nicht abschließen."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Empfängeradresse",
+          "description": "Schreibgeschützte E-Mail-Adresse von der Anforderungsseite. Der Link öffnet Ihr E-Mail-Programm, ohne die Empfängeradresse zu ändern. Ist die Adresse falsch, brechen Sie den Vorgang ab und fordern Sie für die richtige Adresse einen neuen Code an. Die Bestätigungsseite erscheint auch für unbekannte Adressen und gibt daher keine Auskunft darüber, ob ein Konto existiert."
+        },
+        {
+          "label": "Code",
+          "description": "Erforderlicher Einmalcode aus der jüngsten Anmelde-E-Mail. Geben Sie ihn innerhalb von fünf Minuten nach der ersten Anforderung in diesem Browserfenster ein. Ein in einem anderen Browser angeforderter Code kann diese Anmeldung nicht abschließen."
+        },
+        {
+          "label": "Bestätigen",
+          "description": "Prüft den Code für die laufende Anmeldung. Bei einem falschen Code erscheint ein Feldfehler. Nach drei erfolglosen Eingaben endet der Versuch, und Sie kehren zur Anforderungsseite zurück. Ein gültiger Code bestätigt die E-Mail-Adresse des Kontos. Danach folgt, falls eingerichtet, der zweite Faktor. Schreibt das Labor einen Faktor vor, der noch fehlt, öffnet sich „Zweiten Anmeldefaktor einrichten“. Anschließend öffnet sich das zulässige angeforderte Ziel oder die Übersicht."
+        },
+        {
+          "label": "Neuen Code anfordern",
+          "description": "Sendet einen Ersatzcode an dieselbe Adresse. Das Feld „Code“ muss dafür nicht ausgefüllt sein. Der Ersatzcode macht alle früheren Codes ungültig. Sie können während eines Versuchs zwei Ersatzcodes anfordern. Danach verschwindet die Aktion. Der erneute Versand verlängert die Fünf-Minuten-Frist nicht und setzt fehlgeschlagene Versuche nicht zurück."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Beendet den begonnenen Anmeldeversuch und führt zur Passwortanmeldung zurück. Dabei wird kein Konto angelegt und kein Laborzugriff gewährt."
+        }
+      ]
+    },
+    {
+      "title": "Abgelaufener oder fehlender Anmeldeversuch",
+      "paragraphs": [
+        "Diese Seite setzt eine offene Codeanforderung in der aktuellen Browsersitzung voraus. Ist der Versuch abgelaufen oder fehlt er, kehren Sie bei aktiver Anmeldung per E-Mail-Code zur Codeanforderung zurück, sonst zur Anmeldung per Passwort. Fordern Sie einen neuen Code an, um von vorn zu beginnen. Ein gültiger Code schließt nur den zugehörigen laufenden Versuch ab. Allein kann er keine neue Sitzung eröffnen.",
+        "Verwenden Sie das Konto, das Ihnen Ihr Labor eingerichtet hat. Unbekannte oder inaktive Konten erhalten keinen verwendbaren Anmeldecode, obwohl die Bestätigungsseite gleich aussieht. Wenn keine E-Mail ankommt, prüfen Sie die Adresse und Ihre E-Mail-Ordner. Wenden Sie sich dann bei Konto- oder Zustellproblemen an Ihr Labor."
+      ]
+    },
+    {
+      "title": "Anmeldeaktivität",
+      "paragraphs": [
+        "Wird für ein bekanntes Konto der Code abgelehnt oder das Formular ohne Code abgesendet, erscheint im Anwendungsprotokoll der Installation eine fehlgeschlagene Anmeldung. Bei einem gültigen Code wird die Anmeldung erst als abgeschlossen protokolliert, wenn auch der eingerichtete zweite Faktor akzeptiert wurde. Schreibt das Labor einen zweiten Faktor vor, der noch fehlt, erfasst das Ereignis die Codeanmeldung. Die Sitzung lässt dann ausschließlich die Einrichtungsseiten zu, bis eine Authenticator-App eingerichtet ist. Das Protokoll enthält den gespeicherten Anmeldenamen. E-Mail-Adresse und Code werden nie protokolliert. Das Anfordern und erneute Senden eines Codes erzeugen keinen Eintrag über eine abgeschlossene Anmeldung. Die Installation legt die Aufbewahrung der Protokolle fest. Sie bleiben bei einem Zurücksetzen der Datenbank erhalten.",
+        "Ein eingegebener und abgelehnter Code erscheint zusätzlich im Anmeldeverlauf als „Anmeldung fehlgeschlagen“ mit dem Grund „Code per E-Mail nicht akzeptiert“. Ein ohne Code eingesandtes Formular erscheint dort nicht, zählt aber bei einem bekannten Konto als Fehlversuch und wird im Anwendungsprotokoll festgehalten. Eine abgeschlossene Anmeldung erscheint als „Code per E-Mail“, „Code per E-Mail und Authenticator-App“ oder „Code per E-Mail und Wiederherstellungscode“, je nach zweitem Faktor. Der Verlauf speichert weder den eingegebenen Code noch die eingegebene E-Mail-Adresse. Codes nach Ablauf eines Versuchs, Anforderungen und erneuter Versand erscheinen dort nicht."
+      ]
+    }
+  ]
+}

@@ -73,6 +73,8 @@ from django.urls import NoReverseMatch, reverse
 from django.utils.cache import add_never_cache_headers
 from django.utils.crypto import constant_time_compare
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
 from .models import AccountSession, SignInEvent
 
@@ -96,24 +98,31 @@ Ending = AccountSession.Ending
 
 
 ENDED_MESSAGES = {
-    Ending.INACTIVITY: "You were signed out after {inactivity} without activity. Sign in again "
-    "to continue.",
-    Ending.MAXIMUM: "Your session reached its longest length of {maximum}. Sign in again to "
-    "continue.",
+    Ending.INACTIVITY: gettext_noop(
+        "You were signed out after %(inactivity)s without activity. Sign in again to continue."
+    ),
+    Ending.MAXIMUM: gettext_noop(
+        "Your session reached its longest length of %(maximum)s. Sign in again to continue."
+    ),
 }
-ENDED_MESSAGE = "You were signed out. Sign in again to continue."
+ENDED_MESSAGE = gettext_noop("You were signed out. Sign in again to continue.")
 # Endings by a person, named in the notice whatever limits are in force.
 ENDED_BY_MESSAGES = {
-    Ending.SIGNED_OUT_ELSEWHERE: "You were signed out from another session of your account. Sign "
-    "in again to continue.",
-    Ending.ADMINISTRATOR: "An administrator ended your session. Sign in again to continue.",
-    Ending.MARKED_COMPROMISED: "An administrator marked your password as compromised, so it no "
-    "longer signs you in on its own. If your account has an authenticator app, sign in with your "
-    "password and a code to choose a new password. Otherwise use Forgot your password? on the "
-    "sign-in page, or ask the administrator to set a new one.",
+    Ending.SIGNED_OUT_ELSEWHERE: gettext_noop(
+        "You were signed out from another session of your account. Sign in again to continue."
+    ),
+    Ending.ADMINISTRATOR: gettext_noop(
+        "An administrator ended your session. Sign in again to continue."
+    ),
+    Ending.MARKED_COMPROMISED: gettext_noop(
+        "An administrator marked your password as compromised, so it no "
+        "longer signs you in on its own. If your account has an authenticator app, sign in with "
+        "your password and a code to choose a new password. Otherwise use Forgot your password? "
+        "on the sign-in page, or ask the administrator to set a new one."
+    ),
 }
 # The same where the deployment sends no email, so Forgot your password? cannot help.
-COMPROMISED_WITHOUT_MAIL = (
+COMPROMISED_WITHOUT_MAIL = gettext_noop(
     "An administrator marked your password as compromised, so it no longer signs you in on its "
     "own. If your account has an authenticator app, sign in with your password and a code to "
     "choose a new password. Otherwise ask the administrator to set a new one."
@@ -867,9 +876,9 @@ def _sign_out(request, ending, limits=None, *, ended=0):
     if ending == Ending.MARKED_COMPROMISED:
         from jobs.outbox import mail_enabled
 
-        text = ENDED_BY_MESSAGES[ending] if mail_enabled() else COMPROMISED_WITHOUT_MAIL
+        text = _(ENDED_BY_MESSAGES[ending] if mail_enabled() else COMPROMISED_WITHOUT_MAIL)
     elif ending in ENDED_BY_MESSAGES:
-        text = ENDED_BY_MESSAGES[ending]
+        text = _(ENDED_BY_MESSAGES[ending])
     elif ending in ENDED_MESSAGES and limits is not None:
         if ended:
             logger.info(
@@ -879,12 +888,12 @@ def _sign_out(request, ending, limits=None, *, ended=0):
                 ended,
                 extra={"request": request},
             )
-        text = ENDED_MESSAGES[ending].format(
-            inactivity=duration_text(limits[0].total_seconds()),
-            maximum=duration_text(limits[1].total_seconds()),
-        )
+        text = _(ENDED_MESSAGES[ending]) % {
+            "inactivity": duration_text(limits[0].total_seconds()),
+            "maximum": duration_text(limits[1].total_seconds()),
+        }
     else:
-        text = ENDED_MESSAGE
+        text = _(ENDED_MESSAGE)
     messages.info(request, text, fail_silently=True)
 
 

@@ -5,7 +5,7 @@
   ],
   "title": "Dashboard",
   "purpose": "See the studies and work queues available to you.",
-  "summary": "Open a study or follow a queue to the records needing attention. Without study assignments the dashboard shows recently added organizations.",
+  "summary": "Open a study or follow a queue to the records needing attention. If no studies are visible to you, the dashboard shows recently added organizations.",
   "tasks": [
     {
       "title": "Find work for a study",
@@ -42,10 +42,11 @@
     }
   ],
   "good_to_know": [
-    "Your role determines which queues you see. Study assignments determine which records count. Administrators see all studies.",
-    "The queue count is the same number you get when you open its list, so what you see on the dashboard is what you find there.",
+    "Your role and study scope determine what appears. Administrators can open any study in the register. Sponsor transfer queues require file access for every account.",
+    "Queue counts use the same filters as their linked lists. Receipt counts containers. Results count each test request.",
     "Client portal accounts do not see this page. They are taken to the portal home page.",
-    "Transfer queues count studies. One study can have more than one file awaiting a response."
+    "Result queues include masked work status. Sponsor transfer queues exclude protected studies unless you have an effective named grant.",
+    "[[Acknowledgements to review]] stays open after a final sponsor response until someone reviews each comparison with findings."
   ],
   "sections": [
     {
@@ -78,7 +79,7 @@
         },
         {
           "label": "Protocol",
-          "description": "Draft open means there is a version in preparation, including amendments to a published schedule. Published means there is no open draft."
+          "description": "Draft open means there is a version in preparation, including amendments to a published schedule. Published means there is no open draft. Locked means the study is read-only, even if it still has an unpublished draft."
         }
       ]
     },
@@ -98,12 +99,13 @@
     {
       "title": "Your work queues",
       "paragraphs": [
-        "The panel appears only when your role has at least one queue. Each queue is a link to the list that holds its records, filtered the same way, with the number of records. A queue at zero is shown in a neutral tone and listed after queues that carry work. When every queue is at zero the panel says Nothing is waiting for you right now."
+        "The panel appears only when your role has at least one queue. Each queue is a link to the list that holds its records, filtered the same way, with the number of records. A queue at zero is shown in a neutral tone and listed after queues that carry work. When every queue is at zero the panel says Nothing is waiting for you right now.",
+        "Result queues count requests within your role and study access, including the individual status of protected tests. The worklist marks those that are masked to you. Access to protected details requires a current named grant. Every sponsor transfer queue uses whole-file access. Data managers and laboratory supervisors need a study assignment. Administrators can work across studies. A study with protected tests requires an effective named grant for all three roles."
       ],
       "items": [
         {
           "label": "Protocol drafts",
-          "description": "Studies with an unpublished version. Check the schedule before publishing it."
+          "description": "Open studies with an unpublished version. Check the schedule before publishing it."
         },
         {
           "label": "Awaiting receipt",
@@ -115,27 +117,27 @@
         },
         {
           "label": "Awaiting result entry",
-          "description": "Eligible specimens without a recorded result."
+          "description": "Eligible test requests awaiting a first result. Several requests can share a barcode. A request closed without a result leaves this queue."
         },
         {
           "label": "Returned for correction",
-          "description": "Specimens whose latest result was returned by a reviewer."
+          "description": "Test requests whose current result was returned for correction."
         },
         {
           "label": "Quality holds",
-          "description": "Specimens with a quality hold on the current result."
+          "description": "Test requests whose current result is held for quality review."
         },
         {
           "label": "Awaiting independent review",
-          "description": "Specimens with a submitted result awaiting a decision. The person who entered a result cannot approve it."
+          "description": "Test requests with a submitted result waiting for independent review. Staff who entered a revision on that request cannot review it."
         },
         {
           "label": "Affected deliveries",
-          "description": "Studies where the last revision delivered for a specimen differs from the current release, or the specimen has no eligible release. Check the affected file and follow up with the sponsor."
+          "description": "Studies where the last result delivered for a test request differs from its current release, or the request has no eligible release. The comparison uses both the barcode and test code. Check the affected file and follow up with the sponsor."
         },
         {
           "label": "Transfer setup",
-          "description": "Studies with no sponsor file specification yet. A published protocol with tests is needed to finish the mapping."
+          "description": "Open studies with no sponsor file specification yet. A published protocol with tests is needed to finish the mapping."
         },
         {
           "label": "Results to prepare",
@@ -148,6 +150,10 @@
         {
           "label": "Awaiting sponsor response",
           "description": "Studies with a file handed off but no recorded response for that file."
+        },
+        {
+          "label": "Acknowledgements to review",
+          "description": "Counts each study with outstanding row findings once, within the sponsor file access described above. Open Review findings to investigate missing, unknown, duplicate or rejected releases. Each comparison needs its own review, separate from the final sponsor response."
         },
         {
           "label": "Active organizations without an active contact",
@@ -197,6 +203,12 @@
     "studies/permissions.py",
     "specimens/selectors.py",
     "results/selectors.py",
-    "transfers/selectors.py"
+    "transfers/selectors.py",
+    "transfers/templates/transfers/list.html",
+    "tests/test_research_journey.py",
+    "studies/locking.py",
+    "studies/masking.py",
+    "transfers/permissions.py",
+    "results/permissions.py"
   ]
 }

@@ -33,7 +33,8 @@
     {
       "title": "Reading the question",
       "paragraphs": [
-        "The heading identifies the visit and specimen. The internal finding and any recorded site reply are shown for review. A closed question cannot be reassigned."
+        "The heading identifies the visit and specimen. The internal finding and any recorded site reply are shown for review. A closed question cannot be reassigned.",
+        "Check the barcode or line number, specimen type and all scheduled test codes shown above the form."
       ]
     },
     {
@@ -56,7 +57,9 @@
     {
       "title": "Access and changes",
       "paragraphs": [
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Choose Cancel and, if asked, Discard changes to leave without saving. If another change takes precedence, reopen the record and review it before trying again.",
+        "A study lock prevents assigning or reassigning discrepancies.",
+        "If a lock stops your save and you still have access, Submitted text shows the assignment reason if you provided one. The selected assignee is omitted. If there is no reason, you return to the specimen record. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -74,6 +77,10 @@
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
     "specimens/templates/specimens/action.html",
-    "templates/includes/form_page.html"
+    "templates/includes/form_page.html",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

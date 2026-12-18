@@ -10,7 +10,7 @@
     {
       "title": "Check the version",
       "steps": [
-        "Compare the draft revision and planned visit count with the protocol page.",
+        "Compare the revision and planned visit count, then check the tests grouped under each container and their formats on the protocol page.",
         "Use [[Cancel]] if any visit or requirement needs correction."
       ]
     },
@@ -24,8 +24,9 @@
   ],
   "good_to_know": [
     "Publication requires at least one visit and one expected container for every visit.",
-    "Publishing a new version leaves existing visits and expected containers unchanged.",
-    "A published version can only be revised by starting an amendment."
+    "Visits already scheduled keep their original test assignments to containers, result formats and allowed codes.",
+    "A published version can only be revised by starting an amendment.",
+    "Existing protection follows its local test code into the new version. Check any different codes after publication if they should be protected."
   ],
   "sections": [
     {
@@ -41,7 +42,7 @@
         },
         {
           "label": "Publish protocol",
-          "description": "Records the staff member and publication time, freezes this schedule and makes it current. Registration is possible when there is an active linked investigator site."
+          "description": "Checks grouping, specimen types and each test’s result format, unit or code list. Publication records who published and when, then freezes the schedule. Registration requires an active linked site. Protection follows each local code, including changes in case. Review new codes for separate protection after publication."
         },
         {
           "label": "Existing participants",
@@ -57,7 +58,9 @@
       "title": "Access and saving",
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again."
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "A study lock leaves any draft unpublished and prevents publication.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -70,6 +73,14 @@
     "studies/forms.py",
     "studies/protocols.py",
     "studies/scheduling.py",
-    "studies/tests/test_protocols.py"
+    "studies/tests/test_protocols.py",
+    "studies/tests/test_result_formats.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py",
+    "studies/templates/studies/protocol_detail.html",
+    "studies/tests/test_protocol_grouping.py",
+    "studies/tests/test_protocol_grouping_views.py"
   ]
 }

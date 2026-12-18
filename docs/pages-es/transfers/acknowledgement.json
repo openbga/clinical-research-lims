@@ -1,0 +1,133 @@
+{
+  "title": "Comparación del acuse de recibo",
+  "purpose": "Identifique las incidencias por fila y haga el seguimiento con el patrocinador.",
+  "summary": "Compruebe la respuesta del patrocinador con las liberaciones exactas de una transferencia entregada. Consulte el acuse original para localizar las líneas que requieren seguimiento.",
+  "tasks": [
+    {
+      "title": "Investigar una incidencia",
+      "steps": [
+        "Compruebe que la [[Suma de verificación SHA-256]] coincida con la respuesta original. Si es un acuse EDC, compruebe también el [[Número de acuse de recibo EDC]].",
+        "En [[Incidencias]], siga un enlace en [[Liberación del archivo entregado]] para comprobar la fila guardada.",
+        "Use [[Líneas de aceptación]] y [[Líneas de rechazo]] para comprobar el acuse. El encabezado cuenta como línea 1.",
+        "Consulte [[Seguimiento]] para aclarar cada incidencia con el patrocinador."
+      ]
+    },
+    {
+      "title": "Completar una revisión",
+      "steps": [
+        "Compruebe todas las páginas de [[Incidencias]].",
+        "Cuando haya resuelto todas las incidencias, seleccione [[Revisar acuse de recibo]] y explique cómo las resolvió."
+      ]
+    },
+    {
+      "title": "Registrar la decisión final del patrocinador",
+      "steps": [
+        "Abra el enlace en [[Transferencia]].",
+        "Si sigue [[Pendiente de respuesta]], seleccione [[Registrar respuesta]] cuando el patrocinador confirme la decisión para todo el archivo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una liberación duplicada solo cuenta una vez. Si las respuestas se contradicen, la incidencia sigue abierta hasta que registre la revisión.",
+    "Un identificador desconocido solo queda en el acuse original. Use los números de línea para localizarlo.",
+    "La cobertura completa indica que cada liberación tiene una sola respuesta y que no hay identificadores adicionales. Aun así, puede haber rechazos.",
+    "Esta revisión sigue abierta aunque compare otro acuse de recibo o registre la respuesta final del patrocinador."
+  ],
+  "sections": [
+    {
+      "title": "Comparación del acuse de recibo",
+      "items": [
+        {
+          "label": "Número de comparación, transferencia, estudio y patrocinador",
+          "description": "El número ACK identifica un acuse concreto. El número TR identifica la entrega. Compruebe el código del estudio y el patrocinador antes de proceder."
+        },
+        {
+          "label": "Transferencia",
+          "description": "Abre el archivo entregado y su historial. El estado junto al enlace indica si se registraron la entrega y la respuesta final del patrocinador. La comparación y su revisión no cambian ese estado."
+        },
+        {
+          "label": "Número de acuse de recibo EDC",
+          "description": "Aparece en una comparación EDC. El número del patrocinador identifica el acuse de esta transferencia. El número ACK identifica la comparación guardada en la aplicación."
+        },
+        {
+          "label": "Suma de verificación SHA-256",
+          "description": "Suma de verificación de los bytes de la respuesta cargada, incluidos los finales de línea. En un acuse EDC corresponde al CSV del acuse. Conserve el original fuera de la aplicación según el acuerdo de transferencia."
+        },
+        {
+          "label": "Líneas de datos",
+          "description": "Filas del acuse de recibo del patrocinador. Incluye las líneas repetidas y excluye el encabezado."
+        },
+        {
+          "label": "Cobertura",
+          "description": "Una por liberación indica que cada liberación del archivo entregado tiene una sola respuesta y que no hay identificadores adicionales. Comprobar filas indica que hay liberaciones sin respuesta, repetidas o desconocidas."
+        },
+        {
+          "label": "Aceptadas y Rechazadas",
+          "description": "Cada recuento incluye las liberaciones del archivo entregado con una única respuesta de ese tipo. Basta un rechazo para requerir revisión, aunque la cobertura sea completa."
+        },
+        {
+          "label": "Sin respuesta",
+          "description": "Una liberación del archivo entregado quedó sin respuesta. Pida al patrocinador la decisión que falta."
+        },
+        {
+          "label": "Duplicadas",
+          "description": "Una liberación del archivo entregado aparece varias veces. Respuestas contradictorias indica que figuran ambas decisiones. Confirme una sola con el patrocinador."
+        },
+        {
+          "label": "Desconocidas",
+          "description": "Cuenta una vez cada identificador que no pertenece al archivo entregado, aunque se repita. Compruebe con el patrocinador la transferencia y las líneas indicadas."
+        }
+      ],
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias. En un estudio con pruebas protegidas, necesita una autorización individual vigente para ver la comparación, sus hallazgos y su historial, incluso tras el bloqueo del estudio.",
+        "Cada liberación se cuenta una sola vez. Los identificadores desconocidos se cuentan en Desconocidas aunque se repitan o tengan respuestas contradictorias."
+      ]
+    },
+    {
+      "title": "Incidencias",
+      "items": [
+        {
+          "label": "Liberación del archivo entregado",
+          "description": "Seleccione una liberación conocida para abrir su fila en la transferencia. Desconocida indica que el identificador no pertenece a esa entrega. La aplicación conserva los números de línea del CSV, pero no guarda ese identificador."
+        },
+        {
+          "label": "Incidencia",
+          "description": "Una fila por incidencia. Los identificadores del acuse se ordenan por su primera aparición. Al final figuran las liberaciones sin respuesta, en el orden de la transferencia. Cada página muestra hasta 25 incidencias."
+        },
+        {
+          "label": "Líneas de aceptación y Líneas de rechazo",
+          "description": "Números de línea del CSV original para cada decisión. El encabezado cuenta como línea 1. Un guion indica que no hay líneas con esa decisión."
+        },
+        {
+          "label": "Seguimiento",
+          "description": "Indica qué comprobar para cada incidencia. La aplicación no envía mensajes ni modifica resultados."
+        },
+        {
+          "label": "Sin incidencias",
+          "description": "Cada liberación del archivo entregado tiene una sola respuesta de aceptación y no hay identificadores adicionales. No hace falta una revisión."
+        }
+      ]
+    },
+    {
+      "title": "Acciones e historial",
+      "items": [
+        {
+          "label": "Pendiente de revisión",
+          "description": "Esta comparación tiene incidencias y permanece en la cola. Las nuevas comparaciones, los reenvíos y las respuestas finales dejan abiertas sus incidencias."
+        },
+        {
+          "label": "Revisar acuse de recibo",
+          "description": "Tras aclarar todas las incidencias, explique la resolución para cerrar esta revisión. La acción está disponible una sola vez por comparación con incidencias."
+        },
+        {
+          "label": "Revisada",
+          "description": "La revisión está completa. Los recuentos y las incidencias originales siguen visibles."
+        },
+        {
+          "label": "Historial",
+          "description": "Muestra la fecha y hora y la cuenta de cada acción y, cuando se registra la revisión, su motivo. La comparación y su revisión se pueden consultar si el estudio está bloqueado."
+        }
+      ]
+    }
+  ]
+}

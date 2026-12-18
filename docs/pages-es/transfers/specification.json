@@ -1,0 +1,155 @@
+{
+  "title": "Especificación de transferencia",
+  "purpose": "Defina los códigos de prueba y los encabezados de las columnas del CSV que usa el patrocinador para un estudio.",
+  "summary": "Guarde el formato acordado para futuros archivos. Puede cambiar el nombre de las columnas y asignar un código del patrocinador a cada prueba publicada. Se conservan los valores, las unidades y el orden de las columnas.",
+  "tasks": [
+    {
+      "title": "Crear la primera especificación",
+      "steps": [
+        "Compruebe el código del estudio y el patrocinador en el formulario.",
+        "En [[Códigos de prueba del patrocinador]], sustituya cada código local por el del patrocinador si son distintos.",
+        "En [[Encabezados de las columnas del CSV]], compruebe que cada nombre coincida con el formato acordado.",
+        "Indique el [[Motivo de esta versión]] y seleccione [[Guardar especificación]]."
+      ]
+    },
+    {
+      "title": "Revisar una especificación",
+      "steps": [
+        "Parta de la especificación guardada. Compruebe las pruebas y las columnas nuevas antes de cambiar otros encabezados.",
+        "Explique el cambio en [[Motivo de esta versión]] y seleccione [[Guardar especificación]].",
+        "Compruebe la siguiente vista previa en la página del estudio. Las transferencias existentes conservan su formato original."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cada código de prueba del patrocinador y cada encabezado debe ser único en su lista. Las diferencias de mayúsculas y minúsculas no cuentan.",
+    "Use encabezados de hasta 40 letras del alfabeto inglés, dígitos y guiones bajos. Empiece por una letra.",
+    "Si un archivo está pendiente de entrega, registre la entrega o anule el archivo aún sin enviar antes de editar la especificación.",
+    "Al cambiar el formato, los resultados ya aceptados no se vuelven a enviar.",
+    "Cada código de prueba local tiene un solo código del patrocinador por estudio en todas las versiones del protocolo. Si una enmienda requiere otro código del patrocinador, defina otro código local."
+  ],
+  "sections": [
+    {
+      "title": "Quién puede guardar una versión",
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias. Si el estudio tiene alguna prueba protegida, también se requiere una autorización individual vigente para consultar o guardar su especificación. Esto se aplica a toda la asignación de códigos.",
+        "Nueva especificación crea la versión 1. Revisar especificación parte de la última versión guardada. Ambas opciones requieren un protocolo publicado con pruebas y que no haya archivos pendientes de entrega."
+      ]
+    },
+    {
+      "title": "Códigos de prueba del patrocinador",
+      "items": [
+        {
+          "label": "Código del patrocinador para cada prueba",
+          "description": "Introduzca el código del patrocinador para cada prueba de las versiones publicadas del protocolo, incluidas las anteriores. El formulario propone inicialmente el código local. Empiece por una letra o dígito y use hasta 40 letras, dígitos, puntos, guiones, barras o guiones bajos. Los códigos deben ser únicos aunque difieran en mayúsculas o minúsculas. Cada código de prueba local tiene un solo código del patrocinador por estudio en todas las versiones del protocolo. Si el patrocinador necesita un código distinto para una enmienda, defina otro código local en esa enmienda. Asigne un código a cada prueba publicada, aunque varias utilicen el mismo recipiente."
+        }
+      ]
+    },
+    {
+      "title": "Encabezados de las columnas del CSV",
+      "paragraphs": [
+        "Cada campo requiere un encabezado. Empiece por una letra del alfabeto inglés y use hasta 40 letras de ese alfabeto, dígitos o guiones bajos. Los encabezados deben ser únicos aunque difieran en mayúsculas o minúsculas. El CSV en UTF-8 separa los campos con comas y pone los valores entre comillas en el orden indicado.",
+        "Las mediciones numéricas, las observaciones cualitativas en texto y los códigos de resultados de laboratorio usan las mismas columnas. Las especificaciones existentes conservan sus encabezados. Importe los identificadores y resultados como texto para conservar los espacios y los ceros iniciales y finales.",
+        "Una solicitud cerrada sin resultado no genera una fila de transferencia. Acuerde con el patrocinador cómo tratar los códigos de barras repetidos, las referencias a liberaciones anteriores para las correcciones y la notificación por separado de resultados ausentes."
+      ],
+      "items": [
+        {
+          "label": "Código del estudio",
+          "description": "Identifica el estudio."
+        },
+        {
+          "label": "Versión del protocolo",
+          "description": "La etiqueta del protocolo que definió esta visita."
+        },
+        {
+          "label": "Código del centro",
+          "description": "Identifica el centro del participante en este estudio."
+        },
+        {
+          "label": "Código del participante",
+          "description": "El identificador codificado del participante."
+        },
+        {
+          "label": "Visita",
+          "description": "El nombre de la visita en el protocolo."
+        },
+        {
+          "label": "Punto temporal",
+          "description": "El punto temporal de la visita. Si no consta, el campo queda vacío."
+        },
+        {
+          "label": "Toma de muestra (UTC)",
+          "description": "La fecha y hora reales de toma de muestra declaradas para la visita, en UTC. Si se desconocen, el campo queda vacío. No se usa la fecha de la visita programada ni la de recepción como sustituto."
+        },
+        {
+          "label": "Código de barras de la muestra",
+          "description": "Identificador de la muestra de origen. El CSV puede repetirlo en filas con códigos de prueba del patrocinador distintos. Use el contexto de estudio y centro de la asignación acordada e identifique la liberación entregada por su identificador."
+        },
+        {
+          "label": "Tipo de muestra",
+          "description": "El material registrado para la muestra."
+        },
+        {
+          "label": "Código de prueba del patrocinador",
+          "description": "El código del patrocinador asignado a la prueba en la especificación."
+        },
+        {
+          "label": "Resultado original",
+          "description": "El valor exacto liberado, incluidos los ceros decimales finales de una medición, los espacios de una observación cualitativa o los ceros iniciales de un código de resultado de laboratorio. La asignación de códigos del patrocinador se aplica solo a la prueba."
+        },
+        {
+          "label": "Unidad original",
+          "description": "La unidad original de una medición numérica, sin conversiones. El campo queda vacío para las observaciones cualitativas y los códigos de resultados de laboratorio."
+        },
+        {
+          "label": "Identificador de liberación",
+          "description": "El identificador de este resultado liberado."
+        },
+        {
+          "label": "Revisión del resultado",
+          "description": "Revisión del resultado liberado de esta solicitud de prueba."
+        },
+        {
+          "label": "Fecha y hora de liberación (UTC)",
+          "description": "La fecha y hora en que el revisor liberó el resultado, en UTC."
+        },
+        {
+          "label": "Tipo de entrega",
+          "description": "NEW identifica la primera entrega de esta solicitud de prueba. REISSUE vuelve a enviar la misma liberación tras registrar el rechazo del patrocinador para todo el archivo entregado. Un rechazo por fila en el CSV del acuse de recibo no habilita por sí solo el reenvío. CORRECTION envía una liberación posterior de esta solicitud después de una entrega previa."
+        },
+        {
+          "label": "Transferencia anterior",
+          "description": "El último archivo con una entrega registrada para esta misma solicitud de prueba, aunque haya cambiado el código de prueba del patrocinador. Se deja en blanco en la primera entrega."
+        },
+        {
+          "label": "Identificador de liberación anterior",
+          "description": "El identificador de liberación que figura en el archivo anterior. Queda vacío en la primera entrega."
+        },
+        {
+          "label": "Revisión anterior del resultado",
+          "description": "La revisión que figura en el archivo anterior. Queda vacío en la primera entrega."
+        }
+      ]
+    },
+    {
+      "title": "Historial de versiones y acciones",
+      "items": [
+        {
+          "label": "Motivo de esta versión",
+          "description": "Obligatorio para cada versión. Use hasta 500 caracteres y omita los nombres, los códigos de participantes y los resultados de las pruebas."
+        },
+        {
+          "label": "Guardar especificación",
+          "description": "Guarda una nueva versión para futuros archivos. Cambie un encabezado o un código de prueba, o confirme los nuevos campos. Si se guardó otra versión o se publicaron nuevas pruebas mientras el formulario estaba abierto, vuelva a cargarlo y compare los valores vigentes. El estudio debe estar abierto para añadir o revisar una especificación."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve al estudio sin guardar."
+        }
+      ],
+      "paragraphs": [
+        "Si el bloqueo impide guardar y usted conserva el acceso, podrá consultar lo que escribió en «Texto enviado». Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

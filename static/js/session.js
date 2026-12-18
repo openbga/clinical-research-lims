@@ -19,7 +19,7 @@
   var REQUEST_TIMEOUT_MS = 15000;
   var KEEP_TIMEOUT_MS = 8000; // sending what was typed, before going to the sign-in page
   var LONGEST_DELAY_MS = 2147483647; // setTimeout's limit
-  var REQUEST_FAILED = "The request could not be completed. Check the connection and try again.";
+  var REQUEST_FAILED = window.vrUi.text("requestFailed");
 
   function csrfToken() {
     try {

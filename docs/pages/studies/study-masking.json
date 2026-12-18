@@ -1,0 +1,90 @@
+{
+  "id": "studies-study-masking",
+  "routes": [
+    "study-masking"
+  ],
+  "title": "Result masking",
+  "purpose": "Choose which local test codes to protect and record who can use protected results in this study.",
+  "summary": "Protect selected test results and manage named study access. Use this page if you are an assigned study manager or laboratory supervisor, or an administrator, with the masking capability.",
+  "tasks": [
+    {
+      "title": "Protect a test",
+      "steps": [
+        "Check that staff can enter results, review them independently and handle sponsor files.",
+        "In [[Published tests]], find the local code and select [[Protect test]]. Review the consequences before saving."
+      ]
+    },
+    {
+      "title": "Give someone access",
+      "steps": [
+        "In [[Eligible accounts]], verify the account and its roles. Select [[Grant access]] beside it.",
+        "Explain the decision and confirm it is you if asked. For your own access, ask another authorized manager."
+      ]
+    },
+    {
+      "title": "Withdraw access",
+      "steps": [
+        "Find the account in [[Access decisions]] and select [[Revoke access]].",
+        "Check the account, explain why and save. Find the recorded decision in [[Decision history]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Protection is permanent and follows the same local code across protocol versions, including changes in letter case.",
+    "A grant covers all protected results in this study, including earlier results and tests protected later. Each action still needs its usual role.",
+    "Protecting one test restricts all instrument and sponsor files for the study, including archives. Earlier downloads cannot be recalled.",
+    "Suspension, deactivation or loss of a qualifying role held at approval ends the grant. The person needs a fresh grant after eligibility returns.",
+    "Valid grants survive a study lock. You can revoke them while locked. Protecting a code or granting access requires an open study."
+  ],
+  "sections": [
+    {
+      "title": "Study and access",
+      "paragraphs": [
+        "Verify the study code. Open or Locked shows the current closeout state. The counts show all protected codes and currently effective grants, including any grants made before the first protection. Study closeout opens the checklist and lock history.",
+        "Only active personal staff accounts with both current study scope and Can manage study result masking can make these decisions. Study managers and laboratory supervisors need an active assignment. Administrators have study scope through their role. The capability can come from the account or a group.",
+        "Before protecting a test suggests approving the people who will need access. No active grants warns that nobody can work on protected results or open the study’s instrument or sponsor files. Study locked explains that only revocation remains available."
+      ]
+    },
+    {
+      "title": "Protected tests and Published tests",
+      "paragraphs": [
+        "Protected tests lists the Test code, Protected on date and time, and Protected by name or username. It shows the spelling chosen when the test was protected. No protected tests means the usual result and file permissions still apply.",
+        "Published tests offers one row per unprotected local Test code from any published version, including earlier versions. Under Action, Protect test opens the confirmation for that code. If the list is empty, publish a version with an unprotected code before trying again. This section is hidden during a lock.",
+        "Protection covers values, review explanations and closure reasons for the selected test code in this study. It applies separately to each test, even on a shared container. Other tests on the container follow their own access rules. Test definitions, physical specimen work and status remain visible within existing access. Keep protected information out of unrelated notes. Keep treatment assignments and trial unblinding outside the application."
+      ]
+    },
+    {
+      "title": "Access decisions and Eligible accounts",
+      "paragraphs": [
+        "Access decisions shows only the latest decision for each account. Account is the username and, when available, the name. Recorded is the decision time. Recorded by identifies the person who made it.",
+        "Active means the grant still applies. Revoked means the latest decision ended it. New grant required means the latest decision was a grant that no longer gives access. Account inactive appears separately. Under Action, Revoke access remains available on the latest grant even if the grant is ineffective or the account is inactive.",
+        "Eligible accounts lists other active personal staff accounts without an effective grant. The account needs an active assignment or the Administrator role, and at least one qualifying role: Analyst, Reviewer, Laboratory supervisor, Data manager or Administrator. Shared demo and portal accounts are excluded.",
+        "Qualifying roles lists the account’s current qualifying roles. Grant access in the Action column opens the review for that account. An empty list means nobody currently meets these conditions. This section is hidden during a lock.",
+        "Adding a role while earlier qualifying roles are retained does not end the grant. A new grant is needed after revocation, a change to the team assignment, deactivation or removal of any qualifying role the account held at approval. Returning to an earlier study lock state does not restore access."
+      ]
+    },
+    {
+      "title": "Decision history and page controls",
+      "paragraphs": [
+        "Decision history keeps each protection, grant and revocation with its date, time, author, code or recipient username, and reason. Earlier decisions remain on file. No masking decisions yet means there is no recorded decision.",
+        "Use the heading links to jump between sections. Each list shows up to ten records per page with its own first, previous, next and last page controls. The test lists are ordered by code and the eligible list by username. The first decision and history pages contain the newest records. History events on each page are shown in time order."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/masking_views.py",
+    "studies/masking.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "studies/templates/studies/masking.html",
+    "studies/templatetags/study_history.py",
+    "studies/tests/test_masking.py",
+    "results/permissions.py",
+    "templates/includes/pagination.html",
+    "templates/includes/history_panel.html",
+    "accounts/roles.py",
+    "results/selectors.py",
+    "results/tests/test_masking.py"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Autenticación de doble factor",
+  "purpose": "Gestione la aplicación de autenticación y los códigos de recuperación que protegen su cuenta.",
+  "summary": "Proteja su cuenta con una aplicación de autenticación y códigos de recuperación. Su laboratorio puede exigírselo. Sus roles se mantienen.",
+  "tasks": [
+    {
+      "title": "Activar la autenticación de doble factor",
+      "steps": [
+        "En [[Aplicación de autenticación]], seleccione [[Activar]] y siga las instrucciones."
+      ]
+    },
+    {
+      "title": "Ver o guardar sus códigos de recuperación",
+      "steps": [
+        "En [[Códigos de recuperación]], seleccione [[Vista]] o [[Descargar]]."
+      ]
+    },
+    {
+      "title": "Sustituir sus códigos de recuperación",
+      "steps": [
+        "En [[Códigos de recuperación]], seleccione [[Generar]] y confirme. Los códigos anteriores dejarán de funcionar."
+      ]
+    },
+    {
+      "title": "Desactivar la aplicación de autenticación",
+      "steps": [
+        "En [[Aplicación de autenticación]], seleccione [[Desactivar]] y confirme."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si el laboratorio exige un segundo factor para su cuenta e inicia sesión sin él, deberá configurarlo para poder continuar.",
+    "Para ver los códigos o realizar otras acciones de esta página, puede que se le pida confirmar su contraseña o un código.",
+    "Cada código de recuperación funciona una sola vez y sustituye a un código de la aplicación.",
+    "No se ofrecen llaves de seguridad ni llaves de acceso.",
+    "Si el laboratorio envía correo electrónico, recibirá un aviso al añadir o quitar la aplicación o al generar nuevos códigos de recuperación."
+  ],
+  "sections": [
+    {
+      "title": "Factores disponibles y alcance de la cuenta",
+      "paragraphs": [
+        "Debe iniciar sesión. La página solo muestra sus propios autenticadores. Esta instalación habilita la Aplicación de autenticación y los Códigos de recuperación. Configurarlos es opcional, salvo si la regla del segundo factor de inicio de sesión se aplica a su cuenta según los ajustes de seguridad. No se ofrecen llaves de seguridad, llaves de acceso ni la opción de omitir comprobaciones en navegadores de confianza. La autenticación de doble factor no concede roles en el laboratorio."
+      ]
+    },
+    {
+      "title": "Secciones y acciones",
+      "items": [
+        {
+          "label": "Aplicación de autenticación",
+          "description": "Indica si hay una aplicación activa. Activar inicia la configuración mediante un código QR o una clave secreta. Desactivar abre la confirmación para quitar la aplicación."
+        },
+        {
+          "label": "Códigos de recuperación",
+          "description": "Si hay un conjunto disponible, indica cuántos de los diez códigos quedan sin usar. De lo contrario, muestra No se han configurado códigos de recuperación. Cada código de ocho dígitos puede reemplazar un código de la aplicación una sola vez."
+        },
+        {
+          "label": "Vista / Descargar",
+          "description": "Aparecen si la autenticación de doble factor está activa y quedan códigos de recuperación sin usar. Vista muestra los códigos que quedan. Descargar guarda el archivo de texto recovery-codes.txt. Puede volver a verlos, ya que el modo de visualización única está desactivado."
+        },
+        {
+          "label": "Generar",
+          "description": "Aparece cuando hay un autenticador activo. Abre la confirmación para sustituir todos los códigos de recuperación, incluso los que aún no ha usado. Si no hay un autenticador activo, la opción no aparece."
+        }
+      ]
+    },
+    {
+      "title": "Configuración y acciones sensibles",
+      "paragraphs": [
+        "Al activar la aplicación por primera vez, se crean automáticamente códigos de recuperación si aún no existen y se abre la página que los muestra. Para realizar acciones sensibles, ver los códigos o descargarlos, debe haber vuelto a autenticar la cuenta, normalmente en los últimos cinco minutos. Para abrir esta página general no se pide otra comprobación. Una dirección de correo sin verificar no impide la activación. El registro público está cerrado y todas las cuentas las crea el laboratorio.",
+        "Si su laboratorio exige un segundo factor para su cuenta y esta sesión le ha pedido que lo configure, puede abrir esta página aunque el resto de la aplicación siga bloqueado. Una vez activa la aplicación, aparece Continuar para volver a la página que estaba abriendo cuando inició sesión. Si desactiva la aplicación en una sesión de este tipo, vuelve a Configurar un segundo factor de inicio de sesión.",
+        "Activar una aplicación, generar nuevos códigos de recuperación o desactivar la aplicación registra un evento de auditoría en su cuenta. Solo guarda los identificadores, los tipos y las fechas y horas, sin claves secretas ni códigos. Si el laboratorio envía correo, también recibe un aviso del cambio. No hay un ajuste para desactivar ese aviso. Consultar o descargar códigos no envía avisos."
+      ]
+    }
+  ]
+}

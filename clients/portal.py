@@ -11,6 +11,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 
 from core.lab_profile import logo_facts
 from core.models import Lab
@@ -23,7 +24,7 @@ def client_required(view):
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if request.user.client_id is None or not request.user.is_active:
-            raise PermissionDenied("The client portal is for client accounts.")
+            raise PermissionDenied(_("The client portal is for client accounts."))
         return view(request, *args, **kwargs)
 
     return wrapper

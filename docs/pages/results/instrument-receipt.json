@@ -1,0 +1,121 @@
+{
+  "id": "results-instrument-receipt",
+  "routes": [
+    "instrument-receipt"
+  ],
+  "title": "Instrument receipt",
+  "purpose": "Read the outcome of one instrument file attempt and download its line-by-line receipt.",
+  "summary": "See what happened to each line of an INS1 file. Open saved first results or use the reason codes to fix a rejected attempt. Download the receipt for your archive.",
+  "tasks": [
+    {
+      "title": "Read the outcome",
+      "steps": [
+        "Check the study, source, run and attempt at the top of the receipt.",
+        "If it shows [[Accepted]], open the row’s barcode link. It includes the test code when multiple tests share the barcode.",
+        "If it shows [[Rejected]], find the failed lines in [[Receipt lines]] and read their reasons."
+      ]
+    },
+    {
+      "title": "Correct a rejected file",
+      "steps": [
+        "Use the line numbers and reason codes to correct the original file. Include every withheld line in the corrected file.",
+        "From the latest rejection in an open study, select [[Check instrument file]]. Submit the complete file at the next attempt, or start a new run at attempt 1 after 9999."
+      ]
+    },
+    {
+      "title": "Keep the receipt with the source file",
+      "steps": [
+        "Select [[Download receipt]] for the CSV with the input checksum and each line's status."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "If a file was rejected, no results from it were saved. A withheld line had no failure of its own and belongs in the corrected file.",
+    "Acceptance records the first results, including holds. Passed results still need independent review. The receipt stays the same when a result is revised.",
+    "If attempt 9999 failed, keep the source files and receipts. Use a new run number and start at attempt 1 for the corrected file.",
+    "You can still read and download this receipt after study lock while you have file access. If you lose access, ask a study manager to check it.",
+    "Older [[Repeated barcode]] rejections could concern different test codes on one barcode. Check the original file and receipt date."
+  ],
+  "sections": [
+    {
+      "title": "Receipt and history",
+      "paragraphs": [
+        "Analysts and laboratory supervisors can open receipts in assigned studies. Administrators can open receipts across studies. A study with protected tests requires a current named grant for the receipt, adjacent attempts, history and downloads, even when this attempt had only unprotected rows or saved no results.",
+        "The heading identifies the attempt outcome, study code, source, run and attempt number. Results returns to the worklist. Instrument files returns to the receipt list, with your list filters when you opened the receipt from a filtered list.",
+        "Keep the original upload and source details in the laboratory's archive along with the receipt. SHA-256 checks exact file content. The original file, filename and submitted identifiers, values and explanations from a rejected attempt are absent from the receipt and never saved with it."
+      ],
+      "items": [
+        {
+          "label": "Profile",
+          "description": "File agreement used for the attempt, INS1."
+        },
+        {
+          "label": "Data lines",
+          "description": "Number of original data lines, excluding the header."
+        },
+        {
+          "label": "File SHA-256",
+          "description": "SHA-256 checksum of the exact input bytes, including line endings and any byte order mark. If you retry the identical file while the study is open, you receive this same record even after a later attempt."
+        },
+        {
+          "label": "Previous attempt",
+          "description": "Opens the preceding receipt for this study, source and run, if one exists."
+        },
+        {
+          "label": "Next attempt",
+          "description": "Opens the next receipt if a later attempt was recorded. Each receipt retains its original outcome."
+        },
+        {
+          "label": "History",
+          "description": "Shows when the outcome was recorded and the account that checked a rejected file or confirmed an accepted one."
+        },
+        {
+          "label": "Check instrument file",
+          "description": "Appears on the latest rejected attempt of an open study. Opens a new check, with nothing copied from this receipt. Correct the entire file and use the next attempt, or start a new run if attempt 9999 was rejected."
+        },
+        {
+          "label": "Download receipt",
+          "description": "Downloads the receipt CSV. The columns are source,run,attempt,sha256,line,status,reason_code. The values and header stay the same in every interface language."
+        }
+      ]
+    },
+    {
+      "title": "Receipt lines",
+      "items": [
+        {
+          "label": "Line",
+          "description": "Physical line number in the source file. The first data line is 2."
+        },
+        {
+          "label": "Status",
+          "description": "Accepted corresponds to accepted, a first result saved. Rejected corresponds to rejected, a line with its own error. Withheld corresponds to withheld, a line left unsaved because another line failed. A receipt with any rejected line has no saved results."
+        },
+        {
+          "label": "Specimen, Test and Quality control",
+          "description": "An accepted receipt links to the test request and shows the original test code and quality decision. When a barcode is shared, the link includes the test code. Open the request to see later revisions or decisions."
+        },
+        {
+          "label": "Reason code and Reason",
+          "description": "A rejected line has one reason code. duplicate (Repeated barcode) means the same barcode and test code appear twice. Older checks could report it even for distinct tests on one barcode. unavailable means no eligible request awaiting first entry, including a closed or previously entered request. protocol means a test code or unit mismatch, value means an invalid observation, qc means a disposition other than pass or hold, and reason means a missing or invalid explanation. Accepted and withheld lines have no reason code."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "results/urls.py",
+    "results/instrument_views.py",
+    "results/instruments.py",
+    "results/selectors.py",
+    "results/permissions.py",
+    "results/models.py",
+    "studies/permissions.py",
+    "studies/locking.py",
+    "results/templates/results/instrument_receipt.html",
+    "studies/templates/studies/_locked.html",
+    "results/services.py",
+    "attachments/downloads.py",
+    "core/lists.py",
+    "studies/masking.py",
+    "results/tests/test_request_imports.py"
+  ]
+}

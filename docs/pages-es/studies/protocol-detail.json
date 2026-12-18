@@ -1,0 +1,129 @@
+{
+  "title": "Protocolo",
+  "purpose": "Revise las visitas planificadas, los puntos temporales y los recipientes previstos de una versión del protocolo.",
+  "summary": "Si el estudio está abierto, el borrador se puede editar hasta su publicación. La versión vigente y las anteriores muestran los planes exactos que usan sus visitas.",
+  "tasks": [
+    {
+      "title": "Completar un borrador",
+      "steps": [
+        "Seleccione [[Añadir visita]] e introduzca el día del estudio y el intervalo permitido.",
+        "Expanda cada visita y seleccione [[Añadir requisito]] por cada recipiente previsto.",
+        "Abra [[Acciones]] en la primera prueba y seleccione [[Añadir prueba]] por cada prueba adicional del recipiente.",
+        "Revise cada [[Formato del resultado]], unidad o lista de códigos permitidos antes de seleccionar [[Publicar protocolo]]."
+      ]
+    },
+    {
+      "title": "Detectar omisiones en el calendario",
+      "steps": [
+        "Siga el enlace en [[Calendario incompleto]] para ir a la primera visita sin requisitos.",
+        "Si hay varias visitas, use [[Expandir todo]] para comparar los recipientes y las pruebas previstos."
+      ]
+    },
+    {
+      "title": "Corregir el borrador",
+      "steps": [
+        "Expanda la visita y seleccione [[Editar visita]] para cambiar el nombre, el punto temporal o el intervalo.",
+        "Abra el código de una prueba para editarla. En [[Acciones]], elija [[Mover prueba]] o [[Quitar]].",
+        "Para quitar una visita completa, quite primero sus requisitos.",
+        "Para corregir la etiqueta de versión del patrocinador antes de publicar, seleccione [[Editar versión]]."
+      ]
+    },
+    {
+      "title": "Planificar una enmienda",
+      "steps": [
+        "Abra la versión vigente y seleccione [[Iniciar enmienda]].",
+        "Si ya hay un borrador en curso, ábralo desde el estudio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El responsable del estudio y el supervisor del laboratorio asignados pueden editar un borrador abierto. Los administradores pueden editar borradores de cualquier estudio abierto.",
+    "El aviso [[Calendario incompleto]] se mantiene hasta que haya al menos una visita planificada y cada visita tenga al menos un requisito de muestra.",
+    "Las visitas ya programadas conservan la asignación publicada de pruebas a recipientes y sus formatos de resultado.",
+    "La protección sigue al código de prueba local, aunque cambien las mayúsculas o minúsculas. Tras publicar, revise los códigos nuevos para protegerlos por separado.",
+    "La primera prueba identifica el recipiente. Las pruebas de un mismo recipiente comparten un código de barras."
+  ],
+  "sections": [
+    {
+      "title": "Consultar el calendario",
+      "items": [
+        {
+          "label": "Ir al estudio",
+          "description": "Busque por código, título o patrocinador. El menú muestra los códigos y títulos en grupos de 20, ordenados por código. Seleccione Ir al estudio para abrirlo. La búsqueda incluye todos los estudios a los que tiene acceso, independientemente de los filtros de la lista."
+        },
+        {
+          "label": "Protocolo",
+          "description": "Revise el estudio, el patrocinador y la etiqueta de versión. Las versiones publicadas indican quién las publicó y cuándo. Los borradores muestran su revisión actual."
+        },
+        {
+          "label": "Visitas planificadas",
+          "description": "Las visitas se ordenan por día del estudio. Cada visita se identifica por el nombre y un punto temporal opcional. Los días de adelanto y retraso amplían el intervalo en torno a la fecha prevista. Día exacto indica que ambos márgenes son cero."
+        },
+        {
+          "label": "Expandir todo y Contraer todo",
+          "description": "Si hay dos o más visitas, expándalas todas para comparar requisitos o contráigalas para revisar el calendario. También puede abrir varias visitas por separado. La primera se abre de forma predeterminada."
+        },
+        {
+          "label": "Calendario incompleto",
+          "description": "Un calendario vacío necesita una visita. En los demás casos, el aviso cuenta las visitas sin requisitos y enlaza con la primera. Falta un requisito sigue visible al contraer la visita."
+        },
+        {
+          "label": "Código de prueba, Recipiente y Tipo de muestra",
+          "description": "Cada fila corresponde a una prueba. Recipiente muestra el código de la primera prueba en todas las filas que comparten ese recipiente. El encabezado de la visita cuenta cada recipiente físico una vez. No hay requisitos indica que no hay recipientes previstos."
+        },
+        {
+          "label": "Formato del resultado",
+          "description": "Numérico muestra la unidad del resultado. Cualitativo indica una observación breve. Codificado muestra los códigos permitidos en el orden en que aparecen al elegir un resultado. La publicación fija el formato, la unidad y la lista para las visitas de esta versión."
+        },
+        {
+          "label": "Historial",
+          "description": "Hasta 20 eventos recientes indican la acción, la cuenta, la hora y el motivo, si lo hay. Los cambios nuevos muestran el nombre y el punto temporal originales de la visita, aunque se cambie su nombre, además del código y el formato de la prueba. Un traslado muestra los códigos de ambos recipientes. Los registros anteriores conservan sus detalles originales."
+        }
+      ]
+    },
+    {
+      "title": "Acciones según la versión",
+      "items": [
+        {
+          "label": "Borrador",
+          "description": "Añadir requisito crea un recipiente separado aunque ya exista otro del mismo tipo de muestra. Seleccione el código para editar la prueba. Solo se puede quitar una visita vacía. Para publicar, hace falta al menos una visita y un recipiente previsto por visita. Al guardar, se abre el protocolo en la visita correspondiente para que pueda revisar sus requisitos."
+        },
+        {
+          "label": "Vigente",
+          "description": "La última versión publicada se usa para los nuevos registros. Un responsable puede iniciar una enmienda si no hay un borrador abierto."
+        },
+        {
+          "label": "Anterior",
+          "description": "El calendario sigue disponible para consultar las visitas vinculadas a él. Inicie los cambios desde la versión vigente."
+        },
+        {
+          "label": "Cambios simultáneos",
+          "description": "Cualquier cambio en este borrador incrementa su número de revisión. Si alguien lo editó o lo publicó, vuelva a cargar el protocolo y revise su estado antes de intentarlo de nuevo."
+        },
+        {
+          "label": "Editar versión",
+          "description": "Permite a un responsable corregir la etiqueta del borrador e indicar un motivo. Las filas de visitas del borrador se conservan."
+        },
+        {
+          "label": "Enmascaramiento de resultados",
+          "description": "El borrador de la enmienda recuerda a los responsables que la protección sigue a los códigos locales entre versiones. Una vez publicado un código distinto, requiere su propia protección. Toda persona que use esta configuración necesita el permiso Puede gestionar el enmascaramiento de resultados del estudio. Los responsables del estudio y supervisores del laboratorio necesitan una asignación activa. Los administradores acceden por su rol."
+        },
+        {
+          "label": "Acciones",
+          "description": "El nombre del menú de cada fila incluye la prueba y la visita prevista. Use Tab para llegar, Intro para abrir, las flechas para elegir una acción y Esc para cerrar. Si una opción está desactivada, lea la explicación en el menú."
+        },
+        {
+          "label": "Añadir prueba, Mover prueba y Quitar",
+          "description": "Añadir prueba está en el menú de la primera prueba y hereda su tipo de muestra. Una prueba solo se puede mover a otro recipiente del mismo tipo en la misma visita prevista o a uno propio si comparte recipiente. Mueva o quite las pruebas adicionales antes de mover o quitar la primera. Una prueba que ya tiene recipiente propio requiere otro destino apto."
+        }
+      ]
+    },
+    {
+      "title": "Quién puede abrir esta página",
+      "paragraphs": [
+        "Los responsables del estudio, supervisores del laboratorio, personal de recepción de muestras y atención al cliente, analistas, revisores y responsables de datos ven los estudios que tienen asignados. Los administradores ven todos los estudios. Las cuentas de facturación y las del portal carecen de acceso a esta página.",
+        "Cuando aparece Estudio bloqueado, puede consultar todas las versiones. La edición y publicación de borradores y el inicio de enmiendas quedan bloqueados."
+      ]
+    }
+  ]
+}

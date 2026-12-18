@@ -1,0 +1,86 @@
+{
+  "title": "Rückfrage beantworten",
+  "purpose": "Senden Sie die Antwort Ihres Prüfzentrums auf eine Laborrückfrage zu einem Behälter der Visite.",
+  "summary": "Prüfen Sie, auf welche Visite und welchen Behälter sich die Rückfrage bezieht. Antworten Sie dann im Namen Ihres Prüfzentrums. Das Labor prüft Ihre Antwort und entscheidet, wann es die Rückfrage schließt.",
+  "tasks": [
+    {
+      "title": "Dem Labor antworten",
+      "steps": [
+        "Gleichen Sie die Einträge [[Studie]], [[Teilnehmende Person]], [[Prüfzentrum]] und [[Geplant]] mit der betreffenden Visite ab.",
+        "Prüfen Sie den Eintrag [[Behälter]] und lesen Sie die [[Frage]].",
+        "Geben Sie unter [[Antwort des Prüfzentrums]] eine kurze Antwort ein. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg.",
+        "Wählen Sie [[Rückfrage beantworten]] und prüfen Sie die erfasste Antwort bei der Visite."
+      ]
+    },
+    {
+      "title": "Die Visite vor der Antwort prüfen",
+      "steps": [
+        "Wählen Sie [[Abbrechen]], um ohne Antwort zur Visite zurückzukehren.",
+        "Prüfen Sie bei Bedarf den Behälter und das ursprüngliche [[Versandmanifest]].",
+        "Kehren Sie bei der Visite zu [[Rückfragen des Labors]] zurück, um zu antworten, solange die Rückfrage offen ist."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Pro Rückfrage kann das Prüfzentrum einmal antworten. Prüfen Sie die Antwort vor dem Speichern.",
+    "Das Labor und berechtigte Personen im Prüfzentrum können die Antwort lesen. Lassen Sie unter [[Antwort des Prüfzentrums]] Namen und andere identifizierende Angaben weg.",
+    "Nach der Antwort bleibt die Rückfrage zur Prüfung durch das Labor offen. Den aktuellen Status finden Sie bei der Visite.",
+    "Wenn bereits jemand geantwortet oder das Labor die Rückfrage gelöst hat, laden Sie die Visite neu.",
+    "Gleichen Sie bei Zeitrückfragen [[Entnahmezeit]] und [[Geplantes Zeitfenster]] ab. Weitere Rückfragen zum selben Behälter erfordern eigene Antworten."
+  ],
+  "sections": [
+    {
+      "title": "Die Rückfrage prüfen",
+      "paragraphs": [
+        "Nur Portalnutzer mit aktuellem Zugriff auf das aktive Prüfzentrum und seine Organisation können antworten. Das Prüfzentrum muss der Studie weiterhin zugeordnet sein. Die Aktion ist verfügbar, solange das Prüfzentrum noch nicht geantwortet und das Labor die Rückfrage noch nicht geschlossen hat."
+      ],
+      "items": [
+        {
+          "label": "Überschrift der Visite",
+          "description": "Name der Visite und gegebenenfalls Zeitpunkt. „Studie“ und „Teilnehmende Person“ zeigen die Codes der Visite. „Prüfzentrum“ zeigt Name und Studiencode des Prüfzentrums. „Geplant“ zeigt das vorgesehene Datum."
+        },
+        {
+          "label": "Behälter",
+          "description": "Barcode oder Zeilennummer der Auslassung, Probenart und alle geplanten Testcodes, sofern der Behälter einer Anforderung entspricht. Die Frage betrifft einen physischen Behälter. Seine geplanten Codes kennzeichnen die Zeile. Ergebnisse und Auftragsentscheidungen sind nur für befugtes Laborpersonal zugänglich."
+        },
+        {
+          "label": "Rückfrage",
+          "description": "Die Art der Abweichung, die geprüft wird."
+        },
+        {
+          "label": "Frage",
+          "description": "Die Frage des Labors an Ihr Prüfzentrum. Prüfen Sie vor der Antwort die Angaben zur Visite und zum Behälter oberhalb der Frage."
+        },
+        {
+          "label": "Geplantes Zeitfenster",
+          "description": "Bei einer Rückfrage zum Entnahmezeitpunkt gilt der geplante Zeitraum in der angezeigten Zeitzone des Labors. Das erste und letzte Datum zählen zum Zeitfenster."
+        },
+        {
+          "label": "Entnahmezeit und Versandzeit",
+          "description": "Vergleichen Sie bei einer Rückfrage zum Entnahmezeitpunkt die ursprünglich erfasste Entnahmezeit mit dem Visitenfenster. „Außerhalb des Zeitfensters“ bedeutet, dass das Kalenderdatum der Entnahme außerhalb des geplanten Zeitraums lag. Die Versandzeit wird separat angezeigt. Beide Zeitangaben sind hier schreibgeschützt."
+        }
+      ]
+    },
+    {
+      "title": "Eine Antwort senden",
+      "items": [
+        {
+          "label": "Antwort des Prüfzentrums",
+          "description": "Pflichtfeld, maximal 500 Zeichen. Eine leere Antwort oder eine Eingabe aus Leerzeichen lässt sich nicht speichern. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg."
+        },
+        {
+          "label": "Rückfrage beantworten",
+          "description": "Speichert die einmalige Antwort des Prüfzentrums mit dem Zeitpunkt der Erfassung und führt zur Visite zurück. Bis das Labor die Rückfrage löst, steht dort „Prüfzentrum hat geantwortet“. Eine gespeicherte Antwort lässt sich nicht bearbeiten. Wenden Sie sich bei einem Fehler an das Labor. Bei gesperrter Studie können Sie keine weiteren Antworten senden."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Bringt Sie ohne Antwort zur Visite zurück. Auf der ganzen Seite führt der Name der Visite zum Datensatz und „Studienvisiten“ zur Liste."
+        }
+      ],
+      "paragraphs": [
+        "Korrigieren Sie etwaige Eingabefehler vor dem erneuten Speichern. Hat bereits jemand geantwortet oder das Labor die Rückfrage gelöst, bleibt die frühere Aktion bestehen. Laden Sie die Visite neu, um den aktuellen Stand zu sehen. Wenden Sie sich bei geändertem Prüfzentrumzugriff an das Labor.",
+        "Wenn die Studiensperre das Speichern verhindert und Sie weiterhin Zugriff haben, zeigt „Übermittelter Text“ die nicht leeren Werte an, die das Formular anzeigen kann. Gibt es keine solchen Werte, kehren Sie zum Datensatz zurück. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

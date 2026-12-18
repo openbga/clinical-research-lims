@@ -25,7 +25,7 @@
   "good_to_know": [
     "You cannot deactivate your own account. Another account with Staff and Superuser status can.",
     "Every session of the account ends at once, and anything typed there and not saved is lost.",
-    "A deactivated account keeps its roles and portal access. If it is reactivated, check which grants are still in force.",
+    "Deactivation ends named grants to protected study results. A reactivated account needs fresh study grants. Its saved roles and portal access are retained.",
     "The record keeps what the account held, your reason, who saved and when. Nobody can change or delete it.",
     "If what the account holds changes after you open this page, the save is refused and the page shows the new list. Your reason is kept."
   ],
@@ -50,7 +50,7 @@
         },
         {
           "label": "What deactivating does",
-          "description": "Ends every session of the account at once, with how many are open now (counted only); stops it signing in, while what it holds stays and gives nothing until it is made active again with Active on the account's page; and records what it holds, with your reason, on the account's page."
+          "description": "Deactivation ends all sessions for this account at once and prevents further sign-ins. The page shows the number of open sessions. The account keeps its roles, capabilities and portal access. Those permissions take effect again when you select Active on the account’s page, subject to their usual expiry. The account’s page keeps a record of what it held at deactivation and your reason. Deactivation ends all named grants to protected study results. After reactivation, a masking manager can make a fresh grant in each study where the account needs protected access."
         },
         {
           "label": "Reason",
@@ -127,6 +127,7 @@
     "jobs/actor.py",
     "accounts/tests/test_deactivation.py",
     "clients/portal.py",
-    "studies/permissions.py"
+    "studies/permissions.py",
+    "studies/masking.py"
   ]
 }

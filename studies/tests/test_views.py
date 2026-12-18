@@ -55,6 +55,9 @@ def test_create_a_study_and_schedule_a_visit_from_the_forms(manager, client):
         ).status_code
         == 302
     )
+    publication = client.get(url("protocol-publish", draft))
+    assert b"Existing visits keep their original versions." in publication.content
+    assert b"Review any new codes" not in publication.content
     assert (
         client.post(
             url("protocol-publish", draft), {"reason": "Ready", "expected_revision": 3}
@@ -293,3 +296,32 @@ def test_draft_schedule_loads_all_requirements_in_one_query(study, manager, clie
         assert response.context["ready"] and response.context["can_edit"]
         assert b"TEST-31" in response.content
         assert sum('FROM "studies_requirement"' in q["sql"] for q in captured) == 1
+
+
+def test_study_schedule_groups_tests_after_a_move_and_hides_locked_draft_controls(
+    study, manager, client
+):
+    from studies.tests.closeout_helpers import lock
+
+    draft = study.protocols.get()
+    plan = draft.plans.create(name="Baseline", day=1)
+    first, second = [
+        plan.requirements.create(test_code=code, specimen_type="Matrix A", unit="AU")
+        for code in ("MX1", "MX2")
+    ]
+    # A moved test can have a lower primary key than its container.
+    first.container = second
+    first.save(update_fields=["container"])
+    client.force_login(manager)
+    path = url("study-detail", study)
+    edit = url("requirement-edit", first)
+    page = client.get(path)
+    assert page.context["plans"][0].containers == [second]
+    assert page.context["plans"][0].containers[0].tests == [second, first]
+    assert "1 expected container" in page.content.decode()
+    assert edit in page.content.decode()
+    lock(manager, study)
+    locked = client.get(path).content.decode()
+    assert "Study locked" in locked and "MX1" in locked and "MX2" in locked
+    assert edit not in locked and url("requirement-test-add", second) not in locked
+    assert url("plan-add", draft) not in locked and url("plan-edit", plan) not in locked

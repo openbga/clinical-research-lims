@@ -1,0 +1,57 @@
+{
+  "title": "Registrar entrega",
+  "purpose": "Confirme la entrega externa de un archivo preparado para el patrocinador.",
+  "summary": "Tras entregar el CSV o el paquete EDC exacto por el canal acordado, registre aquí la referencia de entrega. La entrega se realiza fuera de la aplicación.",
+  "tasks": [
+    {
+      "title": "Confirmar la entrega",
+      "steps": [
+        "Compruebe que el nombre del archivo, el estudio y el patrocinador que figuran sobre el formulario coincidan con los del registro de entrega.",
+        "Introduzca en [[Referencia de entrega]] el código que identifica el justificante externo.",
+        "Seleccione [[Registrar entrega]]. La transferencia pasará a Pendiente de respuesta."
+      ]
+    },
+    {
+      "title": "Dejar la entrega sin confirmar",
+      "steps": [
+        "Seleccione [[Cancelar]] si el archivo no corresponde a la entrega o aún no lo ha entregado.",
+        "En la página de transferencia, compruebe el estado y el SHA-256 del formato entregado."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Use solo un código de entrega. Omita los nombres y los datos de los participantes en la referencia.",
+    "Al guardar se comprueban de nuevo las liberaciones. Una liberación retenida o sustituida impide registrar la entrega. Si ya entregó el archivo, conserve la referencia y avise a su supervisor.",
+    "Una vez registrada la entrega, puede registrar la respuesta del patrocinador. Un archivo entregado ya no se puede anular."
+  ],
+  "sections": [
+    {
+      "title": "Antes de confirmar",
+      "paragraphs": [
+        "Los responsables de datos y los supervisores del laboratorio pueden trabajar en sus estudios asignados. Los administradores pueden trabajar en cualquier estudio. El portal de centros no da acceso a las transferencias. El estudio debe estar abierto. Para registrar una entrega en un estudio con pruebas protegidas también necesita una autorización individual vigente para el estudio, aunque el archivo solo contenga resultados sin protección.",
+        "Compruebe el archivo exacto, el formato y el SHA-256 en el justificante externo de entrega. Verifique el código del estudio y el patrocinador. La transferencia preparada debe seguir teniendo liberaciones aptas y el CSV guardado debe superar la comprobación de integridad en ambos formatos.",
+        "Si el archivo está bloqueado y ya se entregó, conserve la referencia. Un supervisor puede seleccionar Registrar entrega anterior en el archivo bloqueado e indicar la fecha y hora reales y el motivo."
+      ]
+    },
+    {
+      "title": "Registro de entrega",
+      "items": [
+        {
+          "label": "Referencia de entrega",
+          "description": "Obligatoria. Introduzca el código de entrega externo, de hasta 120 caracteres. Use un código que identifique el justificante del archivo exacto enviado, su formato y su suma SHA-256. Omita nombres y datos de participantes."
+        },
+        {
+          "label": "Registrar entrega",
+          "description": "Registra la entrega de toda la transferencia y guarda la referencia, la cuenta y la hora de registro en el historial. La transferencia pasa a Pendiente de respuesta y se puede preparar otro archivo. Se rechazan las preparaciones obsoletas y las entregas duplicadas. Para registrar la entrega, el estudio debe estar abierto."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la transferencia sin registrar la entrega."
+        }
+      ],
+      "paragraphs": [
+        "Si el bloqueo impide guardar y usted conserva el acceso, podrá consultar lo que escribió en «Texto enviado». Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

@@ -208,10 +208,15 @@ def test_choose_study_compare_visits_and_finish_the_missing_requirement(page: Pa
 
 
 def test_long_version_and_requirement_fit_the_schedule(page: Page):
+    from django.contrib.auth.models import Permission
+    from test_language import choose
+
+    from accounts.roles import MASKING_CAPABILITY
     from studies.services import create_study
 
     password = secrets.token_urlsafe(18)
     manager = make_user("study_lead", password, "study_manager")
+    manager.user_permissions.add(Permission.objects.get(codename=MASKING_CAPABILITY))
     study = create_study(
         actor=manager, code="DEMO-22", title="Example", sponsor="Example sponsor", label="V" * 60
     )
@@ -226,4 +231,19 @@ def test_long_version_and_requirement_fit_the_schedule(page: Page):
         assert page.evaluate("document.documentElement.scrollWidth") <= width
         assert page.locator(".vr-schedule .vr-table-wrap").evaluate(
             "el => el.scrollWidth <= el.clientWidth"
+        )
+
+    # A long translated picker and all manager actions must fit together at tablet widths.
+    choose(page, "Français")
+    expect(page.locator("html")).to_have_attribute("lang", "fr")
+    go = page.get_by_role("button", name="Accéder à l’étude")
+    masking = page.locator(f'a[href="{reverse("study-masking", args=[study.pk])}"]')
+    for width in (992, 1100):
+        page.set_viewport_size({"width": width, "height": 800})
+        expect(go).to_be_visible()
+        expect(masking).to_be_visible()
+        button, link = go.bounding_box(), masking.bounding_box()
+        assert (
+            button["x"] + button["width"] <= link["x"]
+            or button["y"] + button["height"] <= link["y"]
         )

@@ -1,0 +1,155 @@
+{
+  "title": "Spécification du transfert",
+  "purpose": "Définissez les codes d’analyse du promoteur et les en-têtes de colonne CSV pour une étude.",
+  "summary": "Enregistrez la spécification convenue pour les prochains fichiers. Vous pouvez renommer les colonnes et associer chaque analyse publiée à un code du promoteur. Les valeurs, les unités et l’ordre des colonnes restent fixes.",
+  "tasks": [
+    {
+      "title": "Créer la première spécification",
+      "steps": [
+        "Vérifiez le code de l’étude et le promoteur sur le formulaire.",
+        "Sous [[Codes d’analyse du promoteur]], remplacez chaque code local par le code du promoteur s’il diffère.",
+        "Sous [[En-têtes des colonnes CSV]], comparez chaque nom à la spécification convenue.",
+        "Renseignez [[Motif de cette version]] puis sélectionnez [[Enregistrer la spécification]]."
+      ]
+    },
+    {
+      "title": "Réviser une spécification",
+      "steps": [
+        "Partez de la spécification enregistrée. Vérifiez les nouvelles analyses et colonnes avant de modifier les autres en-têtes.",
+        "Expliquez la modification dans [[Motif de cette version]] puis sélectionnez [[Enregistrer la spécification]].",
+        "Vérifiez le prochain aperçu sur la page de l’étude. Les fichiers précédents conservent leur spécification d’origine."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les codes d’analyse du promoteur doivent être uniques, tout comme les en-têtes. Changer seulement la casse ne suffit pas à les distinguer.",
+    "Limitez les en-têtes à 40 lettres de l’alphabet anglais, chiffres ou tirets bas. Commencez par une lettre.",
+    "Si un fichier attend d’être remis, consignez sa remise ou annulez-le s’il n’a pas été envoyé avant de modifier la spécification.",
+    "La nouvelle spécification s’applique aux préparations à venir. Les résultats déjà acceptés restent enregistrés dans leur transfert d’origine.",
+    "Un code local correspond au même code du promoteur dans toutes les versions du protocole de l’étude. Si un amendement exige un autre code du promoteur, définissez un code local distinct."
+  ],
+  "sections": [
+    {
+      "title": "Qui peut enregistrer une version",
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts. Si une analyse de l’étude est protégée, la consultation et l’enregistrement de sa spécification exigent aussi une autorisation nominative en cours de validité. Cette règle s’applique à toute la correspondance des codes.",
+        "Nouvelle spécification crée la version 1. Réviser la spécification reprend la dernière version enregistrée. Dans les deux cas, un protocole comportant des analyses doit être publié et aucun fichier ne doit attendre sa remise."
+      ]
+    },
+    {
+      "title": "Codes d’analyse du promoteur",
+      "items": [
+        {
+          "label": "Code du promoteur pour chaque analyse",
+          "description": "Saisissez le code du promoteur pour chaque analyse des versions publiées du protocole, versions antérieures comprises. Le code local est proposé par défaut. Commencez par une lettre ou un chiffre. Utilisez au maximum 40 caractères parmi les lettres, chiffres, points, traits d’union, barres obliques et tirets bas. Les codes doivent être uniques, quelle que soit leur casse. Chaque code local est associé à un seul code du promoteur dans toutes les versions du protocole de l’étude. Si un amendement exige un autre code du promoteur, définissez un code local distinct dans cet amendement. Associez un code à chaque analyse publiée, même si plusieurs analyses utilisent le même contenant."
+        }
+      ]
+    },
+    {
+      "title": "En-têtes des colonnes CSV",
+      "paragraphs": [
+        "Chaque champ requiert un en-tête. Commencez par une lettre de l’alphabet anglais et utilisez au maximum 40 lettres de cet alphabet, chiffres ou tirets bas. Les en-têtes doivent être uniques, quelle que soit leur casse. Le CSV en UTF-8 sépare les valeurs par des virgules et les place entre guillemets dans l’ordre affiché.",
+        "Les mesures numériques, les observations qualitatives en texte et les codes de résultat du laboratoire utilisent les mêmes colonnes. Les spécifications existantes conservent leurs en-têtes. Importez les identifiants et les résultats comme texte pour conserver les espaces ainsi que les zéros initiaux et finaux.",
+        "Une demande close sans résultat ne produit aucune ligne de transfert. Convenez avec le promoteur de la gestion des codes-barres répétés, des références aux libérations antérieures pour les corrections et du signalement séparé des résultats absents."
+      ],
+      "items": [
+        {
+          "label": "Code de l’étude",
+          "description": "Identifie l’étude."
+        },
+        {
+          "label": "Version du protocole",
+          "description": "Libellé de la version du protocole qui définit cette visite."
+        },
+        {
+          "label": "Code du centre",
+          "description": "Identifie le centre du participant dans cette étude."
+        },
+        {
+          "label": "Code du participant",
+          "description": "Identifiant codé du participant."
+        },
+        {
+          "label": "Visite",
+          "description": "Nom de la visite dans le protocole."
+        },
+        {
+          "label": "Point temporel",
+          "description": "Point temporel de la visite. Le champ reste vide s’il n’a pas été renseigné."
+        },
+        {
+          "label": "Prélèvement (UTC)",
+          "description": "Date et heure réelles du prélèvement déclarées pour la visite, en UTC. Le champ reste vide si l’information est inconnue, même si la date de visite prévue ou l’heure de réception est connue."
+        },
+        {
+          "label": "Code-barres de l’échantillon",
+          "description": "Identifiant de l’échantillon source. Le CSV peut le répéter sur des lignes aux codes d’analyse du promoteur distincts. Utilisez le contexte de l’étude et du centre défini dans la correspondance convenue, et identifiez la libération remise par son identifiant."
+        },
+        {
+          "label": "Type d’échantillon",
+          "description": "Nature de la matière enregistrée pour cet échantillon."
+        },
+        {
+          "label": "Code d’analyse du promoteur",
+          "description": "Code de l’analyse défini dans cette spécification."
+        },
+        {
+          "label": "Résultat d’origine",
+          "description": "Valeur libérée exacte, y compris les zéros décimaux finaux d’une mesure, les espaces d’une observation qualitative ou les zéros initiaux d’un code de résultat du laboratoire. La correspondance avec le code du promoteur concerne uniquement l’analyse."
+        },
+        {
+          "label": "Unité d’origine",
+          "description": "Unité d’origine d’une mesure numérique, sans conversion. Le champ reste vide pour les observations qualitatives et les codes de résultat."
+        },
+        {
+          "label": "Identifiant de libération",
+          "description": "Identifiant de la libération de ce résultat."
+        },
+        {
+          "label": "Révision du résultat",
+          "description": "Révision du résultat libéré pour cette demande d’analyse."
+        },
+        {
+          "label": "Date et heure de libération (UTC)",
+          "description": "Date et heure auxquelles le résultat a été libéré après vérification, en UTC."
+        },
+        {
+          "label": "Type de livraison",
+          "description": "NEW indique la première remise pour cette demande d’analyse. REISSUE renvoie la même libération après enregistrement du rejet du fichier entier par le promoteur. Le rejet d’une ligne de l’accusé de réception CSV ne suffit pas pour une réémission. CORRECTION envoie une libération plus récente pour cette demande après une remise antérieure."
+        },
+        {
+          "label": "Transfert précédent",
+          "description": "Dernier fichier avec une remise enregistrée pour cette même demande d’analyse, même si le code d’analyse du promoteur a changé. Le champ est vide pour une première remise."
+        },
+        {
+          "label": "Identifiant de libération précédent",
+          "description": "Identifiant de libération dans le fichier précédent. Le champ reste vide lors de la première livraison."
+        },
+        {
+          "label": "Révision précédente du résultat",
+          "description": "Révision du résultat dans le fichier précédent. Le champ reste vide lors de la première livraison."
+        }
+      ]
+    },
+    {
+      "title": "Historique des versions et actions",
+      "items": [
+        {
+          "label": "Motif de cette version",
+          "description": "Obligatoire pour chaque version, jusqu’à 500 caractères. Omettez les noms, les codes des participants et les résultats d’analyse."
+        },
+        {
+          "label": "Enregistrer la spécification",
+          "description": "Enregistre une nouvelle version pour les fichiers à venir. Modifiez un en-tête ou un code d’analyse, ou confirmez les nouveaux champs. Si une version ou de nouvelles analyses sont apparues pendant la saisie, rechargez le formulaire et vérifiez les valeurs actuelles. L’étude doit être ouverte pour créer ou réviser une spécification."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à l’étude sans enregistrer."
+        }
+      ],
+      "paragraphs": [
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie à titre de référence. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer."
+      ]
+    }
+  ]
+}

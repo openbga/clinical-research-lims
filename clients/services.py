@@ -8,6 +8,8 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import IntegrityError, connection, transaction
 from django.forms.models import model_to_dict
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from accounts.acting import hold_actor
 from accounts.roles import ROLES
@@ -53,7 +55,7 @@ SITE_FIELDS = (
 def _reason(reason):
     reason = (reason or "").strip()
     if not reason:
-        raise ValidationError({"reason": "A reason is required."})
+        raise ValidationError({"reason": _("A reason is required.")})
     return reason
 
 
@@ -62,7 +64,7 @@ def _strip(obj, names):
         setattr(obj, name, (getattr(obj, name) or "").strip())
 
 
-OWNER_REFUSED = "Choose an active laboratory staff account as the account owner."
+OWNER_REFUSED = gettext_lazy("Choose an active laboratory staff account as the account owner.")
 
 
 # On the transaction's connection: owner id -> (account, roles) held already for a block of work
@@ -126,7 +128,7 @@ def _held_owner(owner):
 # The advisory lock of the organization directory (PostgreSQL's two-key form; the first key is
 # this lock's own, as accounts.acting.ACCESS_GATE is the access gates').
 DIRECTORY_LOCK = (19554, 0)
-CHANGED = "This client organization changed. Reload and review the current record."
+CHANGED = gettext_lazy("This client organization changed. Reload and review the current record.")
 
 
 def hold_directory():
@@ -160,7 +162,7 @@ def _held_manager(actor):
     wait for the directory lock, and a role taken away meanwhile then refuses it."""
     current = hold_actor(actor)
     if current is None:
-        raise PermissionDenied("Your role does not permit this action.")
+        raise PermissionDenied(_("Your role does not permit this action."))
     require_client_manager(current)
     return current
 
@@ -192,10 +194,10 @@ def _check_parent(obj):
     while node_id is not None:
         if obj.pk is not None and node_id == obj.pk:
             raise ValidationError(
-                {"parent": "This parent would make the organization part of its own group."}
+                {"parent": _("This parent would make the organization part of its own group.")}
             )
         if node_id in seen:  # an existing loop: never extend it
-            raise ValidationError({"parent": "The chosen parent's group is not consistent."})
+            raise ValidationError({"parent": _("The chosen parent's group is not consistent.")})
         seen.add(node_id)
         node_id = (
             Client.objects.select_for_update()
@@ -210,7 +212,7 @@ def _normalise_responsibilities(contact):
     order = Responsibility.values
     unknown = chosen.difference(order)
     if unknown:
-        raise ValidationError({"responsibilities": "Choose responsibilities from the list."})
+        raise ValidationError({"responsibilities": _("Choose responsibilities from the list.")})
     contact.responsibilities = [code for code in order if code in chosen]
 
 
@@ -318,7 +320,7 @@ def update_client(*, actor, client_id, expected_revision, reason, **data):
         _check_parent(obj)
     obj.full_clean()
     if snapshot(obj) == before:
-        raise ValidationError("Change at least one detail before saving.")
+        raise ValidationError(_("Change at least one detail before saving."))
     if obj.account_owner_id not in (before["account_owner"], None) and not appointing:
         # The stored owner changed without a new revision (a write that bypassed these
         # services), so this save would set an owner it did not hold: refused as changed.
@@ -354,13 +356,13 @@ def _served_sites(contact, sites):
     share_lock(ClientSite, wanted)
     sites = list(ClientSite.objects.filter(pk__in=wanted).order_by("pk"))
     if len(sites) != len(set(wanted)):
-        raise ValidationError({"sites": "Choose sites of this contact's organization."})
+        raise ValidationError({"sites": _("Choose sites of this contact's organization.")})
     current = set(contact.sites.values_list("pk", flat=True)) if contact.pk else set()
     for site in sites:
         if site.client_id != contact.client_id:
-            raise ValidationError({"sites": "Choose sites of this contact's organization."})
+            raise ValidationError({"sites": _("Choose sites of this contact's organization.")})
         if not site.is_active and site.pk not in current:
-            raise ValidationError({"sites": f"{site.name} is inactive."})
+            raise ValidationError({"sites": _("%(name)s is inactive.") % {"name": site.name}})
     return {site.pk for site in sites}
 
 
@@ -401,11 +403,11 @@ def update_contact(*, actor, contact_id, expected_revision, reason, sites=None, 
         hold_directory()
     contact = ClientContact.objects.select_for_update().get(pk=contact_id)
     if contact.revision != expected_revision:
-        raise ValidationError("This contact changed. Reload and review the current record.")
+        raise ValidationError(_("This contact changed. Reload and review the current record."))
     if not directory and _contact_identity_changes(
         {"email": contact.email, "name": contact.name}, data
     ):
-        raise ValidationError("This contact changed. Reload and review the current record.")
+        raise ValidationError(_("This contact changed. Reload and review the current record."))
     current = set(contact.sites.values_list("pk", flat=True))
     before = _contact_state(contact, current)
     for name in CONTACT_FIELDS:
@@ -417,7 +419,7 @@ def update_contact(*, actor, contact_id, expected_revision, reason, sites=None, 
     site_ids = current if sites is None else _served_sites(contact, sites)
     after = _contact_state(contact, site_ids)
     if after == before:
-        raise ValidationError("Change at least one detail before saving.")
+        raise ValidationError(_("Change at least one detail before saving."))
     contact.revision += 1
     contact.save()
     contact.sites.set(site_ids)
@@ -472,9 +474,9 @@ def update_site(*, actor, site_id, expected_revision, reason, **data):
         hold_directory()
     site = ClientSite.objects.select_for_update().get(pk=site_id)
     if site.revision != expected_revision:
-        raise ValidationError("This site changed. Reload and review the current record.")
+        raise ValidationError(_("This site changed. Reload and review the current record."))
     if not directory and _value_changes(site.code, data, "code"):
-        raise ValidationError("This site changed. Reload and review the current record.")
+        raise ValidationError(_("This site changed. Reload and review the current record."))
     before = snapshot(site)
     for name in SITE_FIELDS:
         if name in data:
@@ -482,7 +484,7 @@ def update_site(*, actor, site_id, expected_revision, reason, **data):
     _strip(site, ("code", "name", "phone", "city", "region", "postal_code", "country"))
     site.full_clean()
     if snapshot(site) == before:
-        raise ValidationError("Change at least one detail before saving.")
+        raise ValidationError(_("Change at least one detail before saving."))
     site.revision += 1
     _save_unique(site)
     record_event(
@@ -566,37 +568,37 @@ def set_portal_access(
     close_access([user_id])  # waits for the account's changes under way (accounts.acting)
     account = User.objects.select_for_update().get(pk=user_id)
     if account.client_id is None:
-        raise ValidationError("Portal access is for client portal accounts only.")
+        raise ValidationError(_("Portal access is for client portal accounts only."))
     _check_organization(account, expected_client_id)
     if contact is not None and contact.client_id != account.client_id:
-        raise ValidationError({"contact": "Choose a contact of this account's organization."})
+        raise ValidationError({"contact": _("Choose a contact of this account's organization.")})
     access = PortalAccess.objects.select_for_update().filter(user=account).first()
     before = portal_access_state(access)
     current = set(before["sites"])
     if access is None:
         if expected_revision not in (None, 0):
             raise ValidationError(
-                "This account's portal access changed. Reload and review the current access."
+                _("This account's portal access changed. Reload and review the current access.")
             )
         access = PortalAccess(user=account)
         reason = (reason or "").strip()
     else:
         if expected_revision != access.revision:  # missing counts as stale: never overwrite
             raise ValidationError(
-                "This account's portal access changed. Reload and review the current access."
+                _("This account's portal access changed. Reload and review the current access.")
             )
         reason = _reason(reason)
     site_ids = set()
     if not whole_organization:
         for site in sites or ():
             if site.client_id != account.client_id:
-                raise ValidationError({"sites": "Choose sites of this account's organization."})
+                raise ValidationError({"sites": _("Choose sites of this account's organization.")})
             if not site.is_active and site.pk not in current:
-                raise ValidationError({"sites": f"{site.name} is inactive."})
+                raise ValidationError({"sites": _("%(name)s is inactive.") % {"name": site.name}})
             site_ids.add(site.pk)
         if not site_ids:
             raise ValidationError(
-                {"sites": "Choose at least one site, or give access to the whole organization."}
+                {"sites": _("Choose at least one site, or give access to the whole organization.")}
             )
     # Only an end of access granted for this organization is kept: one left from another
     # organization (or none) is never this organization's choice.
@@ -613,7 +615,7 @@ def set_portal_access(
     after = portal_access_state(access, site_ids)
     if access.pk is not None:
         if after == before:
-            raise ValidationError("Change at least one detail before saving.")
+            raise ValidationError(_("Change at least one detail before saving."))
         access.revision += 1
     access.save()
     access.sites.set(site_ids)
@@ -629,7 +631,9 @@ def set_portal_access(
 
 
 ORGANIZATION_CHANGED = "The account's organization changed; portal access was reset."
-MOVED = "This account moved to another organization. Reload it and decide its access there."
+MOVED = gettext_lazy(
+    "This account moved to another organization. Reload it and decide its access there."
+)
 
 
 def _check_organization(account, expected_client_id):

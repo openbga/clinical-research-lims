@@ -1,0 +1,987 @@
+# OpenBGA Clinical Research LIMS — Specimens — Deutsch
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenBGA Clinical Research LIMS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 07:39-0500\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: OpenBGA contributors\n"
+"Language-Team: Deutsch\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: forms.py:13
+msgid "Use codes only. Leave out names and other personal details."
+msgstr "Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben weg."
+
+#: forms.py:20 templates/specimens/list.html:16
+#: templates/specimens/reconcile.html:74 templates/specimens/reconcile.html:92
+msgid "Status"
+msgstr "Status"
+
+#: forms.py:22
+msgid "All statuses"
+msgstr "Alle Status"
+
+#: forms.py:28 templates/specimens/detail.html:71
+#: templates/specimens/discrepancies.html:11
+msgid "State"
+msgstr "Status"
+
+#: forms.py:31
+msgid "All states"
+msgstr "Alle Status"
+
+#: forms.py:32
+msgid "All unresolved"
+msgstr "Alle ungelösten"
+
+#: forms.py:33 models.py:296
+msgid "Site replied"
+msgstr "Prüfzentrum hat geantwortet"
+
+#: forms.py:34
+msgid "Needs assignment"
+msgstr "Zuweisung erforderlich"
+
+#: forms.py:35
+msgid "Assigned to me"
+msgstr "Mir zugewiesen"
+
+#: forms.py:36 models.py:294
+msgid "Resolved"
+msgstr "Gelöst"
+
+#: forms.py:40 templates/specimens/discrepancies.html:12
+msgid "Kind"
+msgstr "Art"
+
+#: forms.py:40
+msgid "All kinds"
+msgstr "Alle Arten"
+
+#: forms.py:63 templates/specimens/reconcile.html:39
+msgid "Manifest reference"
+msgstr "Versandmanifest-Referenz"
+
+#: forms.py:65
+msgid "Use a shipment or site reference. Use codes only. Leave out names and other personal details."
+msgstr "Verwenden Sie eine Versandreferenz oder eine Referenz des Prüfzentrums. Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben weg."
+
+#: forms.py:70 templates/specimens/reconcile.html:55
+msgid "Collection time"
+msgstr "Entnahmezeit"
+
+#: forms.py:74
+msgid "Use laboratory local time for this visit. Leave blank if unknown. Outside the visit window, each sent item needs a timing review before result entry."
+msgstr "Verwenden Sie für diese Visite die Ortszeit des Labors. Lassen Sie das Feld leer, wenn die Zeit unbekannt ist. Bei einer Entnahme außerhalb des Visitenfensters muss der Entnahmezeitpunkt für jeden versandten Behälter vor der Ergebniserfassung geprüft werden."
+
+#: forms.py:79 templates/specimens/reconcile.html:40
+msgid "Dispatch time"
+msgstr "Versandzeit"
+
+#: forms.py:82
+msgid "For a visit with nothing sent, use the time the site recorded the omission."
+msgstr "Wenn für die Visite nichts versandt wurde, verwenden Sie den Zeitpunkt, zu dem das Prüfzentrum dies erfasst hat."
+
+#: forms.py:86
+msgid "I confirm that each blank barcode means the site did not send that container."
+msgstr "Ich bestätige, dass jedes leere Barcodefeld für einen Behälter steht, den das Prüfzentrum nicht versandt hat."
+
+#: forms.py:87
+msgid "Each omission opens a discrepancy. A recorded manifest cannot be edited."
+msgstr "Für jeden nicht versandten Behälter wird eine Abweichung eröffnet. Ein erfasstes Versandmanifest kann nicht bearbeitet werden."
+
+#: forms.py:95
+#, python-format
+msgid "%(specimen_type)s · %(test_code)s barcode"
+msgstr "Barcode für %(specimen_type)s · %(test_code)s"
+
+#: forms.py:101
+msgid "Enter the barcode as printed, or leave blank if not sent."
+msgstr "Geben Sie den Barcode wie aufgedruckt ein. Lassen Sie das Feld leer, wenn der Behälter nicht versandt wurde."
+
+#: forms.py:110
+msgid "Reload the visit and review its specimen requirements."
+msgstr "Laden Sie die Visite neu und prüfen Sie die Probenanforderungen."
+
+#: forms.py:116
+msgid "Use a different barcode for each container."
+msgstr "Verwenden Sie für jeden Behälter einen eigenen Barcode."
+
+#: forms.py:118
+msgid "Confirm the blank barcodes or complete them."
+msgstr "Bestätigen oder ergänzen Sie die leeren Barcodefelder."
+
+#: forms.py:127 templates/specimens/action.html:18
+#: templates/specimens/detail.html:76
+msgid "Site reply"
+msgstr "Antwort des Prüfzentrums"
+
+#: forms.py:129
+msgid "The laboratory will see your reply. You can reply once. Use codes only. Leave out names and other personal details."
+msgstr "Das Labor kann Ihre Antwort einsehen. Sie können nur einmal antworten. Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben weg."
+
+#: forms.py:137
+msgid "Expected revision"
+msgstr "Erwartet"
+
+#: forms.py:143
+msgid "Scan or enter barcode"
+msgstr "Barcode scannen oder eingeben"
+
+#: forms.py:146 forms.py:184
+msgid "Receipt time"
+msgstr "Eingangszeit"
+
+#: forms.py:148 forms.py:186
+msgid "Receipt location"
+msgstr "Eingangsort"
+
+#: forms.py:150
+msgid "Suitability decision"
+msgstr "Eignungsentscheidung"
+
+#: forms.py:152 forms.py:242
+msgid "Choose a decision"
+msgstr "Entscheidung auswählen"
+
+#: forms.py:153
+msgid "Accept"
+msgstr "Annehmen"
+
+#: forms.py:154
+msgid "Hold as unsuitable"
+msgstr "Als ungeeignet sperren"
+
+#: forms.py:159
+msgid "Reason for hold or late receipt"
+msgstr "Grund für Sperre oder verspäteten Eingang"
+
+#: forms.py:163
+msgid "Required for a hold or a previously missing container. Use codes only. Leave out names and other personal details."
+msgstr "Erforderlich bei einer Sperre oder bei Eingang eines zuvor fehlenden Behälters. Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben weg."
+
+#: forms.py:171
+msgid "Reason"
+msgstr "Grund"
+
+#: forms.py:175
+msgid "Describe the missing item. Use codes only. Leave out names and other personal details."
+msgstr "Beschreiben Sie den fehlenden Behälter. Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben weg."
+
+#: forms.py:181 templates/specimens/detail.html:48
+#: templates/specimens/detail.html:87 templates/specimens/discrepancies.html:10
+#: templates/specimens/list.html:15 templates/specimens/reconcile.html:92
+msgid "Barcode"
+msgstr "Barcode"
+
+#: forms.py:182 templates/specimens/list.html:19
+msgid "Specimen type"
+msgstr "Probenart"
+
+#: forms.py:188
+msgid "Reason for hold"
+msgstr "Sperrgrund"
+
+#: forms.py:192
+msgid "Explain why this container is unexpected. Use codes only. Leave out names and other personal details."
+msgstr "Erklären Sie, warum dieser Behälter nicht erwartet wurde. Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben weg."
+
+#: forms.py:200
+msgid "Transfer time"
+msgstr "Transferzeit"
+
+#: forms.py:202
+msgid "New location"
+msgstr "Neuer Standort"
+
+#: forms.py:207
+msgid "Aliquot barcode"
+msgstr "Barcode des Aliquots"
+
+#: forms.py:210
+msgid "Aliquot time"
+msgstr "Zeitpunkt der Aliquotierung"
+
+#: forms.py:212 templates/specimens/detail.html:102
+msgid "Location"
+msgstr "Standort"
+
+#: forms.py:217
+msgid "Assign to"
+msgstr "Zuweisen an"
+
+#: forms.py:219
+msgid "Choose someone on the study team who can manage discrepancies."
+msgstr "Wählen Sie ein Mitglied des Studienteams aus, das Abweichungen bearbeiten darf."
+
+#: forms.py:222
+msgid "Assignment reason"
+msgstr "Grund der Zuweisung"
+
+#: forms.py:224
+msgid "Choose a reason"
+msgstr "Grund auswählen"
+
+#: forms.py:240
+msgid "Timing decision"
+msgstr "Entscheidung zum Entnahmezeitpunkt"
+
+#: forms.py:243
+msgid "Accept for result entry"
+msgstr "Zur Ergebniserfassung annehmen"
+
+#: forms.py:244
+msgid "Reject specimen"
+msgstr "Probe ablehnen"
+
+#: forms.py:246 services.py:424
+msgid "Choose whether to accept or reject this specimen."
+msgstr "Wählen Sie aus, ob die Probe angenommen oder abgelehnt werden soll."
+
+#: forms.py:249 templates/specimens/detail.html:78
+msgid "Resolution"
+msgstr "Lösung"
+
+#: forms.py:253
+msgid "Record how the issue was settled. Use codes only. Leave out names and other personal details."
+msgstr "Erfassen Sie, wie die Abweichung geklärt wurde. Verwenden Sie nur Codes. Lassen Sie Namen und andere personenbezogene Angaben weg."
+
+#: forms.py:267
+msgid "This question does not take a timing decision."
+msgstr "Für diese Rückfrage ist keine Entscheidung zum Entnahmezeitpunkt vorgesehen."
+
+#: forms.py:269
+msgid "Choose one timing decision."
+msgstr "Wählen Sie genau eine Entscheidung zum Entnahmezeitpunkt aus."
+
+#: models.py:16
+msgid "In transit"
+msgstr "Unterwegs"
+
+#: models.py:17
+msgid "The dispatch listed no barcode for this item."
+msgstr "Im Versandmanifest war für diesen Behälter kein Barcode angegeben."
+
+#: models.py:19
+#, python-format
+msgid "Collection on %(date)s (%(zone)s) falls outside %(start)s through %(end)s."
+msgstr "Die Entnahme am %(date)s (%(zone)s) liegt außerhalb des Zeitfensters vom %(start)s bis zum %(end)s."
+
+#: models.py:32
+msgid "Start with a letter or digit. Use A–Z, a–z, digits, dot, underscore, colon, /, + or -."
+msgstr "Beginnen Sie mit einem Buchstaben oder einer Ziffer. Verwenden Sie A–Z, a–z, Ziffern, Punkt, Unterstrich, Doppelpunkt, /, + oder -."
+
+#: models.py:89 templates/specimens/reconcile.html:10
+msgid "Awaiting receipt"
+msgstr "Eingang ausstehend"
+
+#: models.py:90 models.py:211
+msgid "Not sent"
+msgstr "Nicht versandt"
+
+#: models.py:91
+msgctxt "specimen status"
+msgid "Missing"
+msgstr "Fehlend"
+
+#: models.py:92
+msgctxt "specimen status"
+msgid "Accepted"
+msgstr "Angenommen"
+
+#: models.py:93 templates/specimens/action.html:13
+msgid "Timing hold"
+msgstr "Sperre wegen Entnahmezeitpunkt"
+
+#: models.py:94 templates/specimens/reconcile.html:9
+msgctxt "specimen status"
+msgid "On hold"
+msgstr "Gesperrt"
+
+#: models.py:95 templates/specimens/detail.html:38
+msgctxt "specimen status"
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#: models.py:96
+msgid "Aliquot"
+msgstr "Aliquot"
+
+#: models.py:117 services.py:47
+msgid "Use another barcode. This one is unavailable."
+msgstr "Verwenden Sie einen anderen Barcode. Dieser ist nicht verfügbar."
+
+#: models.py:167
+#, python-format
+msgid "Line %(number)s"
+msgstr "Zeile %(number)s"
+
+#: models.py:200
+msgid "Follow up with the site"
+msgstr "Beim Prüfzentrum nachfassen"
+
+#: models.py:201
+msgid "Review site reply"
+msgstr "Antwort des Prüfzentrums prüfen"
+
+#: models.py:202
+msgid "Hand over responsibility"
+msgstr "Verantwortung übergeben"
+
+#: models.py:203
+msgid "Correct assignment"
+msgstr "Zuweisung korrigieren"
+
+#: models.py:212
+msgid "Missing on arrival"
+msgstr "Bei Eingang fehlend"
+
+#: models.py:213
+msgid "Unexpected arrival"
+msgstr "Unerwarteter Eingang"
+
+#: models.py:214
+msgid "Unsuitable on arrival"
+msgstr "Bei Eingang ungeeignet"
+
+#: models.py:215
+msgid "Collection outside visit window"
+msgstr "Entnahme außerhalb des Visitenfensters"
+
+#: models.py:297
+msgctxt "specimen discrepancy state"
+msgid "Open"
+msgstr "Offen"
+
+#: models.py:302
+msgid "Why was this expected container omitted from the dispatch?"
+msgstr "Warum wurde dieser erwartete Behälter nicht versandt?"
+
+#: models.py:305
+msgid "This declared container did not arrive. Can you confirm what was sent?"
+msgstr "Dieser im Versandmanifest aufgeführte Behälter ist nicht eingegangen. Können Sie bestätigen, was versandt wurde?"
+
+#: models.py:308
+msgid "This container was absent from the manifest. Can you explain its arrival?"
+msgstr "Dieser Behälter war nicht im Versandmanifest aufgeführt. Können Sie erklären, warum er eingegangen ist?"
+
+#: models.py:311
+msgid "The laboratory placed this container on hold. Can you clarify its history?"
+msgstr "Das Labor hat diesen Behälter gesperrt. Können Sie die Vorgeschichte des Behälters erläutern?"
+
+#: models.py:314
+msgid "Collection was outside the visit window. Can you confirm the collection time and explain the timing?"
+msgstr "Die Entnahme lag außerhalb des Visitenfensters. Können Sie den Entnahmezeitpunkt bestätigen und erläutern?"
+
+#: models.py:324
+msgid "Dispatch"
+msgstr "Versand"
+
+#: models.py:325
+msgid "Receipt"
+msgstr "Eingang"
+
+#: models.py:326
+msgid "Custody transfer"
+msgstr "Aufbewahrungstransfer"
+
+#: models.py:327
+msgid "Aliquot recorded"
+msgstr "Aliquot erfasst"
+
+#: services.py:45
+msgid "This record changed. Reload it and review the latest information before saving."
+msgstr "Dieser Datensatz wurde geändert. Laden Sie ihn neu und prüfen Sie den aktuellen Stand, bevor Sie speichern."
+
+#: services.py:54
+#, python-format
+msgid "Enter 1 to %(limit)s characters."
+msgstr "Geben Sie 1 bis %(limit)s Zeichen ein."
+
+#: services.py:66
+msgid "Enter the date and time."
+msgstr "Geben Sie Datum und Uhrzeit ein."
+
+#: services.py:68
+msgid "The event cannot be in the future."
+msgstr "Das Ereignis darf nicht in der Zukunft liegen."
+
+#: services.py:70
+msgid "The event cannot precede the last recorded movement."
+msgstr "Das Ereignis darf nicht vor der zuletzt erfassten Bewegung liegen."
+
+#: services.py:103
+msgid "This visit is no longer scheduled. Reload the visit."
+msgstr "Diese Visite ist nicht mehr geplant. Laden Sie die Visite neu."
+
+#: services.py:219
+msgid "This visit already has a manifest. Reload the visit."
+msgstr "Für diese Visite liegt bereits ein Versandmanifest vor. Laden Sie die Visite neu."
+
+#: services.py:226
+msgid "Review the specimen requirements for this visit."
+msgstr "Prüfen Sie die Probenanforderungen für diese Visite."
+
+#: services.py:231
+msgid "Collection cannot be later than dispatch."
+msgstr "Die Entnahme darf nicht nach dem Versand liegen."
+
+#: services.py:234
+msgid "Confirm each omission before recording."
+msgstr "Bestätigen Sie vor der Erfassung jeden nicht versandten Behälter."
+
+#: services.py:281
+msgid "Only a declared container awaiting receipt can be marked missing."
+msgstr "Nur ein im Versandmanifest aufgeführter Behälter mit ausstehendem Eingang kann als fehlend markiert werden."
+
+#: services.py:295
+msgid "Only a declared or missing container can be received."
+msgstr "Nur für einen im Versandmanifest aufgeführten oder als fehlend markierten Behälter kann ein Eingang erfasst werden."
+
+#: services.py:297
+msgid "This barcode does not match the declared container."
+msgstr "Dieser Barcode stimmt nicht mit dem Barcode des gemeldeten Behälters überein."
+
+#: services.py:300
+msgid "Choose whether to accept or hold the container."
+msgstr "Wählen Sie aus, ob der Behälter angenommen oder gesperrt werden soll."
+
+#: services.py:308
+msgid "This missing container has already been reconciled."
+msgstr "Für diesen fehlenden Behälter wurde der Abgleich bereits abgeschlossen."
+
+#: services.py:311
+msgid "Use a reason only for a hold or late receipt."
+msgstr "Geben Sie nur bei einer Sperre oder einem verspäteten Eingang einen Grund an."
+
+#: services.py:331
+msgid "Record the visit manifest before reconciling additional items."
+msgstr "Erfassen Sie das Versandmanifest der Visite, bevor Sie zusätzliche Behälter abgleichen."
+
+#: services.py:368
+msgid "A site reply has already been recorded."
+msgstr "Eine Antwort des Prüfzentrums wurde bereits erfasst."
+
+#: services.py:391
+msgid "Choose an active member of this study's team."
+msgstr "Wählen Sie ein aktives Mitglied dieses Studienteams aus."
+
+#: services.py:393
+msgid "This person is already assigned."
+msgstr "Die Abweichung ist dieser Person bereits zugewiesen."
+
+#: services.py:395
+msgid "Choose an assignment reason."
+msgstr "Wählen Sie einen Grund für die Zuweisung aus."
+
+#: services.py:427
+msgid "Only a received specimen on timing hold needs a timing decision."
+msgstr "Eine Entscheidung zum Entnahmezeitpunkt ist nur für eine eingegangene, wegen des Entnahmezeitpunkts gesperrte Probe erforderlich."
+
+#: services.py:443
+msgid "Only a container held by the laboratory can be transferred."
+msgstr "Nur ein Behälter in der Obhut des Labors kann transferiert werden."
+
+#: services.py:448
+msgid "Enter a different location."
+msgstr "Geben Sie einen anderen Standort ein."
+
+#: services.py:458
+msgid "Only an accepted primary container can have an aliquot."
+msgstr "Nur für einen angenommenen Primärbehälter kann ein Aliquot erfasst werden."
+
+#: templates/specimens/action.html:5 templates/specimens/detail.html:3
+#: templates/specimens/list.html:8 views.py:82
+msgid "Specimens"
+msgstr "Proben"
+
+#: templates/specimens/action.html:10
+#, python-format
+msgid "Visit window in laboratory local time, %(start)s through %(end)s."
+msgstr "Visitenfenster in der Ortszeit des Labors: %(start)s bis %(end)s."
+
+#: templates/specimens/action.html:13
+msgid "Choosing Accept records receipt and keeps this specimen on timing hold. Review the collection question to accept or reject the specimen."
+msgstr "Mit Annehmen wird der Eingang erfasst. Die Probe bleibt wegen des Entnahmezeitpunkts gesperrt. Prüfen Sie die Rückfrage zur Entnahme, um die Probe anzunehmen oder abzulehnen."
+
+#: templates/specimens/action.html:24
+msgid "Decide the timing hold"
+msgstr "Über die Sperre wegen des Entnahmezeitpunkts entscheiden"
+
+#: templates/specimens/action.html:24
+msgid "Accepting allows result entry. Rejecting permanently excludes this specimen from testing. If the review is incomplete, cancel to keep the hold in place."
+msgstr "Die Annahme erlaubt die Ergebniserfassung. Die Ablehnung schließt die Probe dauerhaft von Tests aus. Brechen Sie ab, wenn die Prüfung noch läuft und die Sperre bestehen bleiben soll."
+
+#: templates/specimens/action.html:26 templates/specimens/reconcile.html:51
+msgid "Collection timing"
+msgstr "Entnahmezeitpunkt"
+
+#: templates/specimens/action.html:26
+msgid "This action clears only the timing question. It does not record a receipt or release an unsuitable container."
+msgstr "Dabei wird nur die Rückfrage zum Entnahmezeitpunkt geschlossen. Ein Eingang wird nicht erfasst und ein ungeeigneter Behälter bleibt gesperrt."
+
+#: templates/specimens/action.html:29
+msgid "Reject container"
+msgstr "Behälter ablehnen"
+
+#: templates/specimens/action.html:29
+msgid "Resolving the discrepancy rejects this container and keeps it out of testing."
+msgstr "Wenn Sie die Abweichung lösen, wird der Behälter abgelehnt und von Tests ausgeschlossen."
+
+#: templates/specimens/action.html:31
+msgid "No receipt"
+msgstr "Kein Eingang"
+
+#: templates/specimens/action.html:31
+msgid "Closing this question ends the search. If the container has arrived, cancel and record its receipt instead."
+msgstr "Mit dem Schließen dieser Rückfrage endet die Suche. Wenn der Behälter eingegangen ist, brechen Sie ab und erfassen Sie den Eingang."
+
+#: templates/specimens/detail.html:16 views.py:289
+msgid "Record aliquot"
+msgstr "Aliquot erfassen"
+
+#: templates/specimens/detail.html:19 views.py:294
+msgid "Record custody transfer"
+msgstr "Aufbewahrungstransfer erfassen"
+
+#: templates/specimens/detail.html:22 views.py:287
+msgid "Mark missing"
+msgstr "Als fehlend markieren"
+
+#: templates/specimens/detail.html:26 views.py:286
+msgid "Record receipt"
+msgstr "Eingang erfassen"
+
+#: templates/specimens/detail.html:28
+msgid "Laboratory result"
+msgstr "Laborergebnis"
+
+#: templates/specimens/detail.html:35
+msgid "Review discrepancy"
+msgstr "Abweichung prüfen"
+
+#: templates/specimens/detail.html:39
+msgid "This container cannot enter the results worklist."
+msgstr "Dieser Behälter kann nicht in die Ergebnisarbeitsliste aufgenommen werden."
+
+#: templates/specimens/detail.html:41
+msgid "Resolved without receipt"
+msgstr "Ohne Eingang geklärt"
+
+#: templates/specimens/detail.html:41
+msgid "The question was closed without a container. No result is expected from this line."
+msgstr "Die Rückfrage wurde ohne Eingang des Behälters geschlossen. Für diese Zeile wird kein Ergebnis erwartet."
+
+#: templates/specimens/detail.html:46 views.py:246
+msgid "Specimen record"
+msgstr "Probendatensatz"
+
+#: templates/specimens/detail.html:48
+msgid "Not declared"
+msgstr "Nicht deklariert"
+
+#: templates/specimens/detail.html:49 templates/specimens/list.html:20
+#: templates/specimens/reconcile.html:73
+msgid "Test"
+msgstr "Test"
+
+#: templates/specimens/detail.html:49
+msgid "No scheduled test"
+msgstr "Kein Test geplant"
+
+#: templates/specimens/detail.html:50 templates/specimens/list.html:18
+#: templates/specimens/reconcile.html:32
+msgid "Site"
+msgstr "Prüfzentrum"
+
+#: templates/specimens/detail.html:51 templates/specimens/reconcile.html:33
+msgid "Protocol version"
+msgstr "Protokollversion"
+
+#: templates/specimens/detail.html:52
+msgid "Visit"
+msgstr "Visite"
+
+#: templates/specimens/detail.html:53 templates/specimens/reconcile.html:30
+msgid "Visit manifest"
+msgstr "Versandmanifest der Visite"
+
+#: templates/specimens/detail.html:53 views.py:163 views.py:351
+msgid "Reconcile visit"
+msgstr "Visite abgleichen"
+
+#: templates/specimens/detail.html:55
+msgid "Parent specimen"
+msgstr "Ursprungsprobe"
+
+#: templates/specimens/detail.html:57
+msgid "Last recorded location"
+msgstr "Zuletzt erfasster Standort"
+
+#: templates/specimens/detail.html:66 views.py:299
+msgid "Assign discrepancy"
+msgstr "Abweichung zuweisen"
+
+#: templates/specimens/detail.html:67 views.py:304
+msgid "Resolve discrepancy"
+msgstr "Abweichung lösen"
+
+#: templates/specimens/detail.html:72 templates/specimens/discrepancies.html:15
+msgid "Opened"
+msgstr "Eröffnet"
+
+#: templates/specimens/detail.html:73 templates/specimens/discrepancies.html:14
+msgid "Assigned to"
+msgstr "Zugewiesen an"
+
+#: templates/specimens/detail.html:73 templates/specimens/discrepancies.html:24
+msgid "Unassigned"
+msgstr "Nicht zugewiesen"
+
+#: templates/specimens/detail.html:73 templates/specimens/discrepancies.html:24
+msgid "Needs reassignment"
+msgstr "Erneute Zuweisung erforderlich"
+
+#: templates/specimens/detail.html:74
+msgid "Internal finding"
+msgstr "Interne Feststellung"
+
+#: templates/specimens/detail.html:75
+msgid "Question for site"
+msgstr "Rückfrage an das Prüfzentrum"
+
+#: templates/specimens/detail.html:76
+msgid "No reply recorded"
+msgstr "Keine Antwort erfasst"
+
+#: templates/specimens/detail.html:85 views.py:249
+msgid "Aliquots"
+msgstr "Aliquote"
+
+#: templates/specimens/detail.html:87
+msgid "Created"
+msgstr "Erstellt"
+
+#: templates/specimens/detail.html:99 views.py:250
+msgid "Custody"
+msgstr "Aufbewahrung"
+
+#: templates/specimens/detail.html:100
+msgid "No movements recorded"
+msgstr "Keine Bewegungen erfasst"
+
+#: templates/specimens/detail.html:100
+msgid "An omitted requirement has no dispatch or receipt."
+msgstr "Für einen nicht versandten erwarteten Behälter gibt es weder einen Versand noch einen Eingang."
+
+#: templates/specimens/detail.html:102
+msgid "Movement"
+msgstr "Bewegung"
+
+#: templates/specimens/detail.html:102
+msgid "Event time"
+msgstr "Ereigniszeit"
+
+#: templates/specimens/detail.html:102 templates/specimens/reconcile.html:41
+msgctxt "specimen custody recorder"
+msgid "Recorded by"
+msgstr "Erfasst von"
+
+#: templates/specimens/detail.html:102
+msgid "Recorded at"
+msgstr "Erfassungszeit"
+
+#: templates/specimens/discrepancies.html:4 views.py:127
+msgid "Discrepancies"
+msgstr "Abweichungen"
+
+#: templates/specimens/discrepancies.html:5
+msgid "Filter discrepancies"
+msgstr "Abweichungen filtern"
+
+#: templates/specimens/discrepancies.html:6
+msgid "discrepancies"
+msgstr "Abweichungen"
+
+#: templates/specimens/discrepancies.html:6
+msgid "No discrepancies"
+msgstr "Keine Abweichungen"
+
+#: templates/specimens/discrepancies.html:6
+msgid "Omitted, missing, unexpected and held containers create a question for the site."
+msgstr "Bei nicht versandten, fehlenden, unerwarteten oder gesperrten Behältern wird eine Rückfrage an das Prüfzentrum eröffnet."
+
+#: templates/specimens/discrepancies.html:13 templates/specimens/list.html:17
+msgid "Study"
+msgstr "Studie"
+
+#: templates/specimens/list.html:4
+msgid "Unresolved discrepancies"
+msgstr "Ungelöste Abweichungen"
+
+#: templates/specimens/list.html:5
+msgid "Find a visit"
+msgstr "Visite suchen"
+
+#: templates/specimens/list.html:9
+msgid "Filter specimens"
+msgstr "Proben filtern"
+
+#: templates/specimens/list.html:10
+msgid "specimens"
+msgstr "Proben"
+
+#: templates/specimens/list.html:10
+msgid "No specimens yet"
+msgstr "Noch keine Proben"
+
+#: templates/specimens/list.html:10
+msgid "Find a visit to review its expected containers and dispatch."
+msgstr "Suchen Sie eine Visite, um die erwarteten Behälter und den Versand zu prüfen."
+
+#: templates/specimens/list.html:21
+msgid "Received or created"
+msgstr "Eingang oder Erstellung"
+
+#: templates/specimens/reconcile.html:5
+msgid "Visits"
+msgstr "Visiten"
+
+#: templates/specimens/reconcile.html:10
+msgid "Awaiting dispatch"
+msgstr "Versand ausstehend"
+
+#: templates/specimens/reconcile.html:10
+msgid "Incomplete manifest"
+msgstr "Unvollständiges Versandmanifest"
+
+#: templates/specimens/reconcile.html:10
+msgid "Open discrepancies"
+msgstr "Offene Abweichungen"
+
+#: templates/specimens/reconcile.html:10
+msgid "Reconciled"
+msgstr "Abgeglichen"
+
+#: templates/specimens/reconcile.html:19 views.py:282
+msgid "Record unexpected arrival"
+msgstr "Unerwarteten Eingang erfassen"
+
+#: templates/specimens/reconcile.html:20 views.py:280
+msgid "Record dispatch"
+msgstr "Versand erfassen"
+
+#: templates/specimens/reconcile.html:25
+msgid "Check the original manifest"
+msgstr "Ursprüngliches Versandmanifest prüfen"
+
+#: templates/specimens/reconcile.html:25
+msgid "An expected container has no manifest line. Report this visit to a supervisor. Recording an extra arrival cannot replace that line."
+msgstr "Für einen erwarteten Behälter fehlt eine Zeile im Versandmanifest. Melden Sie die Visite der Aufsicht. Ein zusätzlicher Eingang kann diese Zeile nicht ersetzen."
+
+#: templates/specimens/reconcile.html:26
+msgid "Check the hold"
+msgstr "Sperre prüfen"
+
+#: templates/specimens/reconcile.html:26
+msgid "A container remains on hold without an open discrepancy. Report this visit to a supervisor."
+msgstr "Ein Behälter ist ohne offene Abweichung weiterhin gesperrt. Melden Sie die Visite der Aufsicht."
+
+#: templates/specimens/reconcile.html:27
+msgid "Follow up"
+msgstr "Nachfassen"
+
+#: templates/specimens/reconcile.html:27
+#, python-format
+msgid "%(count)s open discrepancy. Select the affected line to review the question and site reply."
+msgid_plural "%(count)s open discrepancies. Select the affected line to review the question and site reply."
+msgstr[0] "%(count)s offene Abweichung. Wählen Sie die betroffene Zeile aus, um die Rückfrage und die Antwort des Prüfzentrums zu prüfen."
+msgstr[1] "%(count)s offene Abweichungen. Wählen Sie die betroffene Zeile aus, um die Rückfrage und die Antwort des Prüfzentrums zu prüfen."
+
+#: templates/specimens/reconcile.html:34
+msgid "Expected"
+msgstr "Erwartet"
+
+#: templates/specimens/reconcile.html:36 templates/specimens/reconcile.html:74
+msgid "Declared"
+msgstr "Gemeldet"
+
+#: templates/specimens/reconcile.html:37
+msgid "Expected items received"
+msgstr "Eingegangene erwartete Behälter"
+
+#: templates/specimens/reconcile.html:38 templates/specimens/reconcile.html:90
+msgid "Additional arrivals"
+msgstr "Zusätzliche Eingänge"
+
+#: templates/specimens/reconcile.html:43
+msgctxt "specimen dispatch timestamp"
+msgid "Recorded"
+msgstr "Erfasst"
+
+#: templates/specimens/reconcile.html:46
+msgid "Manifest"
+msgstr "Versandmanifest"
+
+#: templates/specimens/reconcile.html:46
+msgid "No declaration yet"
+msgstr "Noch keine Versandmeldung"
+
+#: templates/specimens/reconcile.html:53
+msgid "Visit window"
+msgstr "Visitenfenster"
+
+#: templates/specimens/reconcile.html:53
+#, python-format
+msgid "<time class=\"text-nowrap\" datetime=\"%(start)s\">%(start)s</time> to <time class=\"text-nowrap\" datetime=\"%(end)s\">%(end)s</time>"
+msgstr "<time class=\"text-nowrap\" datetime=\"%(start)s\">%(start)s</time> bis <time class=\"text-nowrap\" datetime=\"%(end)s\">%(end)s</time>"
+
+#: templates/specimens/reconcile.html:54
+msgctxt "specimen collection time"
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: templates/specimens/reconcile.html:62
+msgid "Laboratory time zone"
+msgstr "Zeitzone des Labors"
+
+#: templates/specimens/reconcile.html:65
+msgid "Calendar check"
+msgstr "Zeitfensterabgleich"
+
+#: templates/specimens/reconcile.html:66
+msgid "No collection time to compare"
+msgstr "Keine Entnahmezeit für den Abgleich"
+
+#: templates/specimens/reconcile.html:66
+msgid "Outside visit window"
+msgstr "Außerhalb des Visitenfensters"
+
+#: templates/specimens/reconcile.html:66
+msgid "Within visit window"
+msgstr "Innerhalb des Visitenfensters"
+
+#: templates/specimens/reconcile.html:70
+msgid "Expected containers"
+msgstr "Erwartete Behälter"
+
+#: templates/specimens/reconcile.html:73
+msgid "Container"
+msgstr "Behälter"
+
+#: templates/specimens/reconcile.html:73 templates/specimens/reconcile.html:92
+msgid "Type"
+msgstr "Typ"
+
+#: templates/specimens/reconcile.html:74 templates/specimens/reconcile.html:92
+msgctxt "specimen receipt time"
+msgid "Received"
+msgstr "Eingegangen"
+
+#: templates/specimens/reconcile.html:81
+msgid "Pending"
+msgstr "Ausstehend"
+
+#: templates/specimens/reconcile.html:81
+msgid "Yes"
+msgstr "Ja"
+
+#: templates/specimens/reconcile.html:81
+msgid "No"
+msgstr "Nein"
+
+#: templates/specimens/reconcile.html:83
+msgctxt "planned specimen status"
+msgid "Expected"
+msgstr "Erwartet"
+
+#: views.py:55
+msgid "Specimen registered"
+msgstr "Probe registriert"
+
+#: views.py:56
+msgid "Specimen missing"
+msgstr "Probe fehlt"
+
+#: views.py:57
+msgid "Specimen received"
+msgstr "Probe eingegangen"
+
+#: views.py:58
+msgid "Specimen timing reviewed"
+msgstr "Entnahmezeitpunkt der Probe geprüft"
+
+#: views.py:59
+msgid "Specimen rejected"
+msgstr "Probe abgelehnt"
+
+#: views.py:60
+msgid "Discrepancy opened"
+msgstr "Abweichung eröffnet"
+
+#: views.py:61
+msgid "Discrepancy answered"
+msgstr "Abweichung beantwortet"
+
+#: views.py:62
+msgid "Discrepancy assigned"
+msgstr "Abweichung zugewiesen"
+
+#: views.py:63
+msgid "Discrepancy resolved"
+msgstr "Abweichung gelöst"
+
+#: views.py:84
+msgid "Barcode, manifest reference or study code"
+msgstr "Barcode, Versandmanifest-Referenz oder Studiencode"
+
+#: views.py:130
+msgid "Barcode or study code"
+msgstr "Barcode oder Studiencode"
+
+#: views.py:214
+#, python-format
+msgid "Assigned to %(owner)s"
+msgstr "Zugewiesen an %(owner)s"
+
+#: views.py:216
+#, python-format
+msgid "Timing decision · %(decision)s"
+msgstr "Entscheidung zum Entnahmezeitpunkt · %(decision)s"
+
+#: views.py:220
+#, python-format
+msgid "%(prior)s to %(status)s"
+msgstr "%(prior)s → %(status)s"
+
+#: views.py:222
+#, python-format
+msgid "Initial status · %(status)s"
+msgstr "Anfangsstatus · %(status)s"
+
+#: views.py:250
+msgid "History"
+msgstr "Verlauf"
+
+#: views.py:382
+msgid "Check the current status before continuing."
+msgstr "Prüfen Sie den aktuellen Status, bevor Sie fortfahren."
+
+#: views.py:402
+msgid "Record saved."
+msgstr "Datensatz gespeichert."
+
+#: specimens/templates/specimens/detail.html:50
+msgid "Laboratory results"
+msgstr "Laborergebnisse"
+
+#: specimens/templates/specimens/detail.html:58 specimens/templates/specimens/list.html:20
+#: specimens/templates/specimens/reconcile.html:73
+msgid "Tests"
+msgstr "Tests"

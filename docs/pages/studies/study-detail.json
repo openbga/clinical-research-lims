@@ -11,7 +11,7 @@
       "title": "Check a visit plan",
       "steps": [
         "Check the version beside [[Planned visits]].",
-        "Select a visit to see its required tests, specimen types and units.",
+        "Select a visit to see its containers, tests and result formats.",
         "Use [[Expand all]] to compare several visits."
       ]
     },
@@ -34,14 +34,23 @@
       "title": "Review access",
       "steps": [
         "Check [[Investigator sites]] for suspended or inactive entries.",
-        "Check [[Study team]] before using [[Add team member]] or changing an assignment."
+        "Check [[Study team]] before using [[Add team member]] or changing an assignment.",
+        "If you manage result masking, open [[Result masking]] to review protected codes and named access."
+      ]
+    },
+    {
+      "title": "Check whether the study can be locked",
+      "steps": [
+        "Select [[Study closeout]] and check the outstanding counts.",
+        "Follow a linked check or contact the team named for that work."
       ]
     }
   ],
   "good_to_know": [
     "A published version remains available while a new draft is in progress.",
     "Staff assignments and investigator site access are separate. Linking a site can allow existing portal accounts to see visits there.",
-    "Only study managers, laboratory supervisors and administrators see setup actions."
+    "Only study managers, laboratory supervisors and administrators see setup actions.",
+    "A study lock leaves existing records available. You can still suspend a team assignment or site link."
   ],
   "sections": [
     {
@@ -53,15 +62,23 @@
         },
         {
           "label": "Study",
-          "description": "Check the title and sponsor. Participants opens registrations for this study. Study visits opens the visits queue for its participants."
+          "description": "The study title, sponsor and participant count. Participants opens registrations for this study. Study visits opens the visits queue with the study selected."
         },
         {
           "label": "Study transfers",
-          "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace."
+          "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace. When the study has protected tests, this link also requires an effective named grant for the study."
+        },
+        {
+          "label": "Study closeout",
+          "description": "Assigned study managers and laboratory supervisors can review outstanding work, record a lock and read the decision history. An assigned supervisor can reopen a locked study for an approved correction. Administrators can do both."
+        },
+        {
+          "label": "Result masking",
+          "description": "Open the protection and access decisions for this study. Can manage study result masking is required for everyone who uses these settings. Study managers and laboratory supervisors need an active study assignment. Administrators have study access through their role."
         },
         {
           "label": "Protocol versions",
-          "description": "Newest first. Current is the latest published version. Earlier versions stay attached to their original visits. Draft versions are still editable."
+          "description": "Newest first. Current is the latest published version. Earlier versions stay attached to their original visits. Draft versions are editable only while the study is open."
         },
         {
           "label": "Review draft",
@@ -82,7 +99,7 @@
       "items": [
         {
           "label": "Planned visits",
-          "description": "The version label opens the protocol and its history. Each visit shows the day, name, optional time point, allowed days early and late, and requirement count. Exact day means the date cannot vary within the planned window."
+          "description": "The version label opens the protocol and its history. Each visit shows the day, name, optional time point, days allowed early and late, and expected container count. Exact day means both allowances are zero."
         },
         {
           "label": "Expand all and Collapse all",
@@ -90,15 +107,19 @@
         },
         {
           "label": "Requirements",
-          "description": "Each row gives the test code, specimen type and unit for one expected container. Needs requirement marks a visit that prevents publication."
+          "description": "Each row shows a test code, container, specimen type and result format. Tests with the same container code share a barcode and count as one container. Needs requirement marks a visit that prevents publication."
         },
         {
           "label": "Add visit and Edit visit",
-          "description": "On the first draft, managers, supervisors and administrators can add a visit or expand one to change its timing. Saving takes you to that visit on the protocol page. Use Review draft to work on an amendment."
+          "description": "In the first draft of an open study, managers, supervisors and administrators can add a visit or expand one to change its timing. Saving takes you to that visit on the protocol page. Use Review draft to work on an amendment."
         },
         {
-          "label": "Add requirement and Remove",
-          "description": "Expand a draft visit to add a requirement. Select a test code to edit it or Remove to drop it. Remove visit is available only after you remove all requirements. Edits and removals require a reason."
+          "label": "Add requirement",
+          "description": "Expand a draft visit. Add requirement starts a new container. Select a test code to edit it. Remove visit is available once the visit has no requirements. Edits and removals require a reason."
+        },
+        {
+          "label": "Actions",
+          "description": "On the first test, choose Add test to share its container. Move test offers other containers of the same type in this visit. Move or remove additional tests before moving or removing the first. Each action requires a reason."
         },
         {
           "label": "Access history",
@@ -115,15 +136,19 @@
         },
         {
           "label": "Study team",
-          "description": "An active assignment is needed in addition to a laboratory role. Administrators have access through their role. Another manager must change your own assignment."
+          "description": "An active assignment is needed in addition to a laboratory role. Administrators have access through their role. Another manager must change your own assignment. A team assignment gives study scope. Access to protected results still requires a named grant and the usual result or export role."
         },
         {
           "label": "Suspend and Restore",
-          "description": "These change the selected site link or team assignment only. A directory entry must be active before a suspended site can be restored."
+          "description": "These change the selected site link or team assignment only. A directory entry must be active before a suspended site can be restored. While the study is locked you can suspend access. Adding or restoring access requires an open study."
         },
         {
           "label": "History",
           "description": "History shows up to 20 recent events in time order. An entry identifies the action, staff member and time, alongside any recorded reason."
+        },
+        {
+          "label": "Study locked",
+          "description": "Study and site records are read-only. You can still open the published schedule, draft, participants and visits within your usual access."
         }
       ]
     },
@@ -145,12 +170,17 @@
     "results/permissions.py",
     "studies/tests/test_views.py",
     "studies/tests/test_permissions.py",
+    "studies/closeout_views.py",
+    "studies/closeout.py",
+    "studies/masking.py",
+    "studies/selectors.py",
     "studies/forms.py",
     "studies/lookups.py",
     "studies/templates/studies/study_picker.html",
     "static/js/study-navigation.js",
     "studies/templates/studies/schedule.html",
     "studies/actions.py",
-    "e2e/test_studies_journey.py"
+    "e2e/test_studies_journey.py",
+    "studies/tests/test_protocol_grouping_views.py"
   ]
 }

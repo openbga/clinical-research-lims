@@ -1,0 +1,152 @@
+{
+  "id": "transfers-acknowledgement",
+  "routes": [
+    "transfer-acknowledgement"
+  ],
+  "title": "Acknowledgement comparison",
+  "purpose": "Identify row findings and follow up with the sponsor.",
+  "summary": "Check a sponsor reply against the exact releases delivered in one transfer. Use the original acknowledgement to find the lines that need follow-up.",
+  "tasks": [
+    {
+      "title": "Investigate a finding",
+      "steps": [
+        "Match [[SHA-256 checksum]] to the original reply. For an EDC reply, also check the [[EDC receipt number]].",
+        "Under [[Findings]], follow a [[Frozen release]] link to check the saved row.",
+        "Use [[Accepted lines]] and [[Rejected lines]] to check the reply. The header counts as line 1.",
+        "Use [[Follow-up]] to clarify each issue with the sponsor."
+      ]
+    },
+    {
+      "title": "Finish a review",
+      "steps": [
+        "Check every page of [[Findings]].",
+        "When you have resolved all the findings, select [[Review acknowledgement]] and explain the resolution."
+      ]
+    },
+    {
+      "title": "Record the final sponsor decision",
+      "steps": [
+        "Open the link under [[Transfer]].",
+        "If it still shows [[Awaiting response]], use [[Record response]] when the sponsor confirms a decision for the whole file."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A release that appears twice counts only once. A conflicting duplicate remains unresolved until you review the file.",
+    "An unknown ID stays in your original file. Use the line numbers here to locate it.",
+    "One reply per release can include rejections. Coverage and acceptance answer different questions.",
+    "Another acknowledgement or a final sponsor response leaves this review open."
+  ],
+  "sections": [
+    {
+      "title": "Acknowledgement comparison",
+      "items": [
+        {
+          "label": "Comparison number, transfer, study and sponsor",
+          "description": "The ACK number identifies one distinct reply. The TR number identifies the delivery. Check the study code and sponsor before acting."
+        },
+        {
+          "label": "Transfer",
+          "description": "Open the delivered file and history. The state beside the link reflects handoff and the final sponsor response. Comparing or reviewing a reply never changes this state."
+        },
+        {
+          "label": "EDC receipt number",
+          "description": "Shown for an EDC comparison. The sponsor’s number identifies the receipt for this transfer. The ACK number identifies the saved comparison in the application."
+        },
+        {
+          "label": "SHA-256 checksum",
+          "description": "Digest of the uploaded reply bytes, including line endings. This covers the receipt CSV for EDC replies. Keep the original externally under your transfer agreement."
+        },
+        {
+          "label": "Data lines",
+          "description": "Rows in the sponsor reply, excluding the header and including every repeated line."
+        },
+        {
+          "label": "Coverage",
+          "description": "One per release means the reply names every frozen release exactly once, with no extras. Check rows indicates missing, repeated or unknown IDs."
+        },
+        {
+          "label": "Accepted and Rejected",
+          "description": "Each counts frozen releases with exactly one reply of that kind. A single rejection requires review even with complete coverage."
+        },
+        {
+          "label": "Missing",
+          "description": "A frozen release has no reply. Ask the sponsor for the missing decision."
+        },
+        {
+          "label": "Duplicate",
+          "description": "A frozen release appears more than once. Conflicting duplicate means both decisions appear. Confirm a single decision with the sponsor."
+        },
+        {
+          "label": "Unknown",
+          "description": "Each distinct ID outside the delivered set counts once, including repeated IDs. Check the transfer and lines with the sponsor."
+        }
+      ],
+      "paragraphs": [
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. In a study with protected tests, a current named grant is required to see the comparison, its findings and its history, including after the study is locked.",
+        "Counts classify each distinct release once. Unknown IDs stay in Unknown even when they repeat or conflict."
+      ]
+    },
+    {
+      "title": "Findings",
+      "items": [
+        {
+          "label": "Frozen release",
+          "description": "Select a known release to open its row on the transfer. Unknown means the ID is absent from that transfer. The application keeps no copy of the unknown ID."
+        },
+        {
+          "label": "Finding",
+          "description": "One row per issue. The first occurrence sets the order for submitted IDs. Missing releases follow in transfer order. Pages show up to 25 findings."
+        },
+        {
+          "label": "Accepted lines and Rejected lines",
+          "description": "Line numbers by decision in the original CSV, counting the header as line 1. A dash means there were no such lines."
+        },
+        {
+          "label": "Follow-up",
+          "description": "A suggested check for each issue. The application sends no messages and changes no results."
+        },
+        {
+          "label": "No findings",
+          "description": "All releases have one accepted reply each and there are no additional IDs. No review is necessary."
+        }
+      ]
+    },
+    {
+      "title": "Actions and history",
+      "items": [
+        {
+          "label": "Needs review",
+          "description": "This comparison has findings and remains in the queue. New comparisons, reissues and final responses leave its findings open."
+        },
+        {
+          "label": "Review acknowledgement",
+          "description": "After clarifying all findings, give a reason to close this review only. This action is available once for a comparison with findings."
+        },
+        {
+          "label": "Reviewed",
+          "description": "The review is complete. The original counts and findings remain visible."
+        },
+        {
+          "label": "History",
+          "description": "Shows comparison and review times, accounts and the review reason when recorded. A locked study preserves the comparison and its review for reference."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "transfers/urls.py",
+    "transfers/views.py",
+    "transfers/forms.py",
+    "transfers/permissions.py",
+    "transfers/services.py",
+    "transfers/acknowledgements.py",
+    "transfers/models.py",
+    "transfers/selectors.py",
+    "transfers/tests/test_acknowledgements.py",
+    "transfers/templates/transfers/acknowledgement.html",
+    "transfers/templates/transfers/_acknowledgement_status.html",
+    "studies/locking.py",
+    "studies/masking.py"
+  ]
+}

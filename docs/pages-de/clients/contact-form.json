@@ -1,0 +1,104 @@
+{
+  "title": "Kontaktformular",
+  "purpose": "Erfassen Sie eine Ansprechperson in einer Kundenorganisation oder ändern Sie ihre Daten, Zuständigkeiten und betreuten Prüfzentren.",
+  "summary": "Erfassen oder bearbeiten Sie einen Kontakt einer Kundenorganisation. Geben Sie an, wie die Person erreichbar ist und welche Aufgaben und Prüfzentren sie betreut. Anmeldekonten werden separat verwaltet.",
+  "tasks": [
+    {
+      "title": "Kontakt hinzufügen",
+      "steps": [
+        "Geben Sie den [[Name]] und mindestens eine Angabe unter [[E-Mail]] oder [[Telefon]] ein.",
+        "Wählen Sie unter [[Zuständigkeiten]] die Aufgaben der Person und wählen Sie [[Kontakt hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Kontakt auf bestimmte Prüfzentren beschränken",
+      "steps": [
+        "Markieren Sie unter [[Betreute Prüfzentren]] die Prüfzentren, die der Kontakt betreut. Lassen Sie alle Felder frei, wenn er die gesamte Organisation betreut.",
+        "Wählen Sie [[Kontakt hinzufügen]] oder [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Kontaktdaten ändern",
+      "steps": [
+        "Öffnen Sie die Organisation und wählen Sie im Bereich [[Kontakte]] den Namen des Kontakts aus.",
+        "Ändern Sie die Angaben, geben Sie den [[Änderungsgrund]] ein und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Kontakt nach Ausscheiden deaktivieren",
+      "steps": [
+        "Öffnen Sie den Kontakt, deaktivieren Sie [[Aktiv]], geben Sie den Grund ein und wählen Sie [[Änderungen speichern]]. Der Datensatz und sein Verlauf bleiben erhalten."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nur die Laboraufsicht, das Personal in Probenannahme und Kundenbetreuung sowie die Administration dürfen Kontakte hinzufügen oder bearbeiten.",
+    "Für jeden Kontakt ist eine E-Mail-Adresse oder Telefonnummer erforderlich. Erfassen Sie nur die Angaben, die für die Arbeit benötigt werden.",
+    "Zuständigkeiten helfen bei der Weiterleitung von Aufgaben. Sie legen keine Empfangsberechtigung für Ergebnisse fest.",
+    "Die Startseite zeigt aktive Kontakte im Umfang des Zugriffs. Bei Zugriff auf die gesamte Organisation sind es alle, sonst die Kontakte für ausgewählte Prüfzentren und für die ganze Organisation.",
+    "Hat jemand den Kontakt seit dem Öffnen des Formulars geändert, wird das Speichern abgelehnt. Laden Sie die Seite neu und prüfen Sie den Kontakt."
+  ],
+  "sections": [
+    {
+      "title": "Felder",
+      "paragraphs": [
+        "Leerzeichen am Anfang und Ende von Name, Funktion, E-Mail-Adresse und Telefonnummer werden beim Speichern entfernt. Das Formular bittet um eine E-Mail-Adresse oder Telefonnummer."
+      ],
+      "items": [
+        {
+          "label": "Name",
+          "description": "Pflichtfeld mit bis zu 160 Zeichen."
+        },
+        {
+          "label": "Funktion",
+          "description": "Optional, bis zu 80 Zeichen. Gibt an, weshalb das Labor diese Person kontaktiert. Wählen Sie Hauptkontakt, Abrechnung, Ergebnisse und Berichte, Aufträge und Anforderungsscheine oder Technik oder Qualität. Wählen Sie Andere… für eine eigene Angabe. Ohne Text wird diese Auswahl abgelehnt. Die Funktion steht unter dem Namen auf der Organisationsseite und auf der Startseite des Portals."
+        },
+        {
+          "label": "E-Mail",
+          "description": "Optional, wenn eine Telefonnummer angegeben ist. Die E-Mail-Adresse muss gültig sein."
+        },
+        {
+          "label": "Telefon",
+          "description": "Optional, wenn eine E-Mail-Adresse angegeben ist. Bis zu 40 Zeichen, angezeigt wie eingegeben. Fehlen beide Angaben, erscheint «Geben Sie eine E-Mail-Adresse oder Telefonnummer an.»"
+        },
+        {
+          "label": "Zuständigkeiten",
+          "description": "Optionale Kontrollkästchen für Aufträge und Anforderungsscheine, Ergebnisse und Berichte, Abrechnung, Material, Kurierdienste und Versand, Qualität, Technik und Allgemeines. Sie helfen bei der Weiterleitung von Aufgaben und geben keine Berechtigung zum Empfang von Ergebnissen an."
+        },
+        {
+          "label": "Betreute Prüfzentren",
+          "description": "Die Prüfzentren der Organisation stehen als Kontrollkästchen zur Verfügung, wenn es ein aktives Prüfzentrum gibt oder der Kontakt bereits eines betreut. Schon zugewiesene inaktive Prüfzentren bleiben als inaktiv gekennzeichnet sichtbar. Neu ausgewählte Prüfzentren müssen aktiv sein und zu dieser Organisation gehören. Lassen Sie alle Kästchen frei, wenn der Kontakt die ganze Organisation betreut."
+        },
+        {
+          "label": "Aktiv",
+          "description": "Nur beim Bearbeiten. Deaktivieren Sie die Option für ausgeschiedene Kontakte. Datensatz und Verlauf bleiben erhalten."
+        },
+        {
+          "label": "Änderungsgrund",
+          "description": "Pflichtfeld beim Bearbeiten. Der Grund wird mit der Änderung im Kontaktverlauf gespeichert."
+        }
+      ]
+    },
+    {
+      "title": "Speichern und Verlauf",
+      "items": [
+        {
+          "label": "Kontakt hinzufügen / Änderungen speichern",
+          "description": "Zum Anlegen gibt es Kontakt hinzufügen, zum Bearbeiten Änderungen speichern. Beide führen mit der Meldung «Der Kontakt wurde gespeichert.» zur Organisationsseite zurück. Das Anlegen wird protokolliert. Bei Änderungen enthält das Protokoll die alten und neuen Werte sowie den Grund. Ohne Änderung erscheint «Ändern Sie vor dem Speichern mindestens eine Angabe.»"
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zur Organisationsseite zurück."
+        },
+        {
+          "label": "Änderung durch eine andere Person",
+          "description": "Wurde der Kontakt seit dem Öffnen des Formulars geändert, erscheint «Dieser Kontakt wurde geändert. Laden Sie die Seite neu und prüfen Sie den aktuellen Datensatz.» Das Speichern wird abgelehnt."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Beim Bearbeiten stehen die protokollierten Änderungen mit Person, Uhrzeit und Grund in zeitlich aufsteigender Reihenfolge im Verlauf unter dem Formular. Bei einem neuen Kontakt gibt es keinen Verlauf."
+        }
+      ]
+    }
+  ]
+}

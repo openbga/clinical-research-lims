@@ -1,0 +1,61 @@
+{
+  "title": "Suspender o restablecer asignación",
+  "purpose": "Cambie el acceso de un miembro del personal al estudio y conserve su cuenta y sus funciones de laboratorio.",
+  "summary": "Suspenda una asignación cuando la persona deje de trabajar en el estudio. Restablézcala para devolverle el acceso según su función actual.",
+  "tasks": [
+    {
+      "title": "Suspender una asignación",
+      "steps": [
+        "Compruebe el código del estudio y el nombre de usuario.",
+        "Explique el cambio en [[Motivo]] y seleccione [[Suspender asignación]]."
+      ]
+    },
+    {
+      "title": "Restablecer la asignación de una persona",
+      "steps": [
+        "Compruebe que la cuenta esté activa y tenga una función de laboratorio habilitada para el estudio.",
+        "Introduzca un [[Motivo]] y seleccione [[Restablecer asignación]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Otro responsable debe encargarse de cambiar su asignación.",
+    "Los administradores pueden acceder a todos los estudios por su función.",
+    "Los cambios afectan solo a este estudio. Las acciones anteriores siguen atribuidas a la misma persona.",
+    "Suspender una asignación pone fin a la autorización de resultados protegidos. Al restaurar la asignación se necesita una autorización nueva para recuperar ese acceso."
+  ],
+  "sections": [
+    {
+      "title": "Cambio de asignación",
+      "items": [
+        {
+          "label": "Suspender asignación",
+          "description": "Retira el acceso concedido por esta asignación. La persona sigue en la lista del equipo con el estado Suspendido."
+        },
+        {
+          "label": "Restablecer asignación",
+          "description": "Requiere una cuenta activa del laboratorio con una función habilitada. Las cuentas que hayan pasado al portal y las que solo tengan la función de facturación quedan excluidas."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Si cambia el estado",
+          "description": "Si el registro cambia mientras el formulario está abierto, vuelva a cargar la página y compare los datos más recientes antes de enviarlo de nuevo."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios.",
+        "Si se le solicita, confirme su identidad con su contraseña y el código de la aplicación de autenticación o de recuperación que se le pida. Una confirmación reciente en este navegador puede seguir siendo válida.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "Puede suspender una asignación aunque el estudio esté bloqueado. Para restablecerla, el estudio debe estar abierto.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Las contraseñas y los códigos de confirmación siguen ocultos. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar.",
+        "La suspensión pone fin al acceso a resultados protegidos y archivos del estudio que dependía de la autorización personal. Tras restaurar la asignación, un responsable de enmascaramiento puede conceder una nueva autorización a una cuenta apta mientras el estudio esté abierto."
+      ]
+    }
+  ]
+}

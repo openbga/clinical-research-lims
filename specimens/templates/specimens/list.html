@@ -1,34 +1,34 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load i18n specimen_ui ui %}
 {% block page_actions %}
-  <a class="btn btn-outline-secondary" href="{% url 'discrepancy-list' %}?state=open">Unresolved discrepancies</a>
-  <a class="btn btn-primary" href="{% url 'visit-list' %}">Find a visit</a>
+  <a class="btn btn-outline-secondary" href="{% url 'discrepancy-list' %}?state=open">{% translate "Unresolved discrepancies" %}</a>
+  <a class="btn btn-primary" href="{% url 'visit-list' %}">{% translate "Find a visit" %}</a>
 {% endblock %}
 {% block content %}
-{% panel title="Specimens" heading_id="specimens-heading" hidden_title=True table=True %}
-  {% grid_toolbar label="Filter specimens" grid="specimens.specimens" %}
-  {% list_results items=page_obj noun="specimens" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No specimens yet" empty_body="Find a visit to review its expected containers and dispatch." %}
+{% panel title=_("Specimens") heading_id="specimens-heading" hidden_title=True table=True %}
+  {% grid_toolbar label=_("Filter specimens") grid="specimens.specimens" %}
+  {% list_results items=page_obj noun=_("specimens") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No specimens yet") empty_body=_("Find a visit to review its expected containers and dispatch.") %}
     {% chosen_query_string as list_query %}
     <div class="vr-table-wrap">
       <table class="table table-hover vr-table" data-vr-grid="specimens.specimens" data-vr-grid-version="1" aria-labelledby="specimens-heading">
         <thead><tr>
-          {% sort_header label="Barcode" asc="barcode" desc="-barcode" col="barcode" locked=True %}
-          {% sort_header label="Status" asc="status" desc="-status" col="status" %}
-          {% sort_header label="Study" asc="study" desc="-study" col="study" %}
-          {% sort_header label="Site" asc="site" desc="-site" col="site" priority="low" %}
-          {% sort_header label="Specimen type" asc="type" desc="-type" col="type" %}
-          {% sort_header label="Test" asc="test" desc="-test" col="test" %}
-          {% sort_header label="Received or created" asc="received" desc="-received" col="received" %}
+          {% sort_header label=_("Barcode") asc="barcode" desc="-barcode" col="barcode" locked=True %}
+          {% sort_header label=_("Status") asc="status" desc="-status" col="status" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Site") asc="site" desc="-site" col="site" priority="low" %}
+          {% sort_header label=_("Specimen type") asc="type" desc="-type" col="type" %}
+          {% sort_header label=_("Tests") asc="test" desc="-test" col="test" %}
+          {% sort_header label=_("Received or created") asc="received" desc="-received" col="received" %}
         </tr></thead>
         <tbody>
         {% for item in page_obj %}
           <tr>
-            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' item.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ item.identifier }}</a></th>
+            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' item.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ item.display_identifier }}</a></th>
             <td>{% status label=item.get_status_display tone=item.tone plain=True %}</td>
             <td class="vr-id">{{ item.visit.participant.study.code }}</td>
             <td>{{ item.visit.participant.site.name }}</td>
             <td>{{ item.specimen_type }}</td>
-            <td>{{ item.requirement.test_code|default:"—" }}</td>
+            <td class="vr-break-anywhere">{{ item.requirement|container_codes|default:"—" }}</td>
             <td>{% if item.received_at %}<time datetime="{{ item.received_at|date:'c' }}">{{ item.received_at|date:"Y-m-d H:i T" }}</time>{% else %}—{% endif %}</td>
           </tr>
         {% endfor %}

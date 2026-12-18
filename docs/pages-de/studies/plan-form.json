@@ -1,0 +1,77 @@
+{
+  "title": "Visite hinzufügen oder bearbeiten",
+  "purpose": "Legen Sie Visitenname, Zeitpunkt und Zeitfenster für eine Visite im Entwurf fest.",
+  "summary": "Jede Kombination aus Visitenname und Zeitpunkt kommt pro Version einmal vor. Tag 1 der teilnehmenden Person bestimmt das geplante Kalenderdatum.",
+  "tasks": [
+    {
+      "title": "Eine Visite hinzufügen",
+      "steps": [
+        "Füllen Sie [[Visitenname]] und gegebenenfalls [[Zeitpunkt]] aus.",
+        "Geben Sie [[Studientag]], [[Tage im Voraus]] und [[Tage danach]] ein.",
+        "Wählen Sie [[Visite hinzufügen]] und ergänzen Sie auf der Protokollseite die erwarteten Behälter."
+      ]
+    },
+    {
+      "title": "Eine geplante Visite ändern",
+      "steps": [
+        "Prüfen Sie vor dem Bearbeiten die Version und die aktuelle Visite.",
+        "Ändern Sie die entsprechenden Felder und geben Sie einen [[Grund]] an.",
+        "Wählen Sie [[Änderungen speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Tag 1 ist der Bezugstag. Tag −1 ist der Tag davor. Es gibt keinen Tag null.",
+    "Unterscheiden Sie gleichnamige geplante Visiten durch unterschiedliche Zeitpunkte.",
+    "Die Probenanforderungen bleiben bei einer Änderung der Entwurfsvisite erhalten. Prüfen Sie sie separat."
+  ],
+  "sections": [
+    {
+      "title": "Visite und Zeitfenster",
+      "items": [
+        {
+          "label": "Visitenname",
+          "description": "Pflichtfeld mit bis zu 80 Zeichen. Die Kombination aus Name und Zeitpunkt muss in der Version eindeutig sein, unabhängig von Groß- und Kleinschreibung."
+        },
+        {
+          "label": "Zeitpunkt",
+          "description": "Optional, bis zu 60 Zeichen. Verwenden Sie eine Angabe wie 30 min vorher. Auch bei leerem Feld zählt die Visite unter diesem Namen als eigener Eintrag."
+        },
+        {
+          "label": "Studientag",
+          "description": "Ganze Zahl von −36500 bis −1 oder von 1 bis 36500. Tag 2 folgt einen Kalendertag nach Tag 1."
+        },
+        {
+          "label": "Tage im Voraus",
+          "description": "Ganze Zahl von 0 bis 3650. Ziehen Sie diese Anzahl an Kalendertagen vom Zieldatum ab, um den ersten Tag des Zeitfensters zu erhalten."
+        },
+        {
+          "label": "Tage danach",
+          "description": "Ganze Zahl von 0 bis 3650. Addieren Sie diese Anzahl an Kalendertagen zum Zieldatum, um den letzten Tag des Fensters zu erhalten. Erster und letzter Tag zählen mit."
+        },
+        {
+          "label": "Text für den Transfer",
+          "description": "Verwenden Sie eine einzelne Zeile ohne Steuerzeichen und ohne =, +, - oder @ am Anfang. Das Labor übermittelt diese Angaben unverändert in den Daten für den Sponsor."
+        },
+        {
+          "label": "Grund bei einer Änderung",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Bei geändertem Entwurf",
+          "description": "Jede Änderung erhöht die Revision des gesamten Entwurfs. Wurde der Entwurf bearbeitet oder veröffentlicht, laden Sie das Protokoll neu und prüfen Sie den aktuellen Stand vor einem erneuten Versuch."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Sie können geplante Visiten nur bei offener Studie speichern.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen.",
+        "Nach dem Speichern öffnet sich das Protokoll bei der betreffenden Visite, damit Sie die Probenanforderungen prüfen können."
+      ]
+    }
+  ]
+}

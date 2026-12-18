@@ -1,0 +1,33 @@
+{% load i18n ui %}{% comment %}
+Language choice for this browser. Use the same POST outside the menu without scripts, in
+another tab so the page with any unsubmitted fields remains open. Held sessions cannot use it.
+{% endcomment %}{% if not session_held %}
+{% get_current_language as current %}{% get_available_languages as codes %}{% get_language_info_list for codes as languages %}
+<form action="{% url 'set-language' %}" method="post" aria-label="{% translate 'Language' %}" novalidate
+      {% if no_scripts %}target="_blank" rel="noopener"{% else %}class="dropdown" data-vr-language{% if request.method != "GET" %} data-vr-preserve{% endif %} hidden{% endif %}>
+  {% csrf_token %}
+  {% if no_scripts %}
+    {# Never pass on query strings, record identifiers or account tokens. #}
+    {% if request.method == "GET" and request.resolver_match and not request.resolver_match.kwargs and not request.resolver_match.args %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+    {% endif %}
+    <p>{% translate "Open the workspace in another language in a new tab." %}</p>
+  {% else %}
+    <button class="btn btn-sm vr-topbar-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% translate 'Language' %} ({{ current|upper }})">
+      <span data-vr-language-code>{{ current|upper }}</span>{% icon name="chevron-down" class="vr-caret" %}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end">
+  {% endif %}
+    {% for language in languages %}
+    <button type="submit" name="language" value="{{ language.code }}" lang="{{ language.code }}" class="{% if no_scripts %}btn btn-link{% else %}dropdown-item{% endif %}"{% if language.code == current %} aria-current="true" disabled{% endif %}>
+      {{ language.name_local|capfirst }}{% if language.code == current %}{% icon name="check2" %}{% endif %}
+    </button>
+    {% endfor %}
+  {% if not no_scripts %}
+    </div>
+    <template data-vr-language-saved>{% notice tone="info" label=_("Language") focus=True %}{% translate "Your next page will use the new language. Your entries are still here." %}{% endnotice %}</template>
+    <template data-vr-language-restored>{% notice tone="info" label=_("Language") focus=True %}{% translate "You kept the current language. Your entries are still here." %}{% endnotice %}</template>
+    <template data-vr-language-error>{% notice tone="danger" label=_("Language") focus=True blocking=True %}{% translate "The language could not be changed. Your entries are still here." %}{% endnotice %}</template>
+  {% endif %}
+</form>
+{% endif %}

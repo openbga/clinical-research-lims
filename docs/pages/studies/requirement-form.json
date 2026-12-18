@@ -5,14 +5,15 @@
     "requirement-edit"
   ],
   "title": "Add or edit requirement",
-  "purpose": "Specify one expected container and the test and reporting unit associated with it.",
-  "summary": "A requirement defines what the laboratory should expect at a particular visit and time point. Each test code may appear there once.",
+  "purpose": "Start a separate expected container or edit a test on the draft schedule.",
+  "summary": "Set the specimen type, test and result format for one visit and time point. Each test code can appear here once.",
   "tasks": [
     {
       "title": "Add an expected container",
       "steps": [
         "Check the study, version and visit named in the form.",
-        "Enter [[Specimen type]], [[Test code]] and [[Unit]].",
+        "Enter [[Specimen type]] and [[Test code]], then choose [[Result format]].",
+        "For Numeric, enter [[Unit]]. For Coded, enter [[Allowed codes]] in order, one per line. For Qualitative, leave both fields empty.",
         "Select [[Add requirement]] and review the new row on the protocol."
       ]
     },
@@ -25,9 +26,10 @@
     }
   ],
   "good_to_know": [
-    "The number of requirement rows determines the expected container count.",
+    "Add requirement starts a separate container, even when another uses the same specimen type. Use Add test on the first test to share a container.",
     "A test code can recur at other visits. Sponsor mappings apply across versions. Use distinct local codes if the sponsor requires different codes.",
-    "A change to a draft leaves previously scheduled visits and receipts intact."
+    "A change to a draft leaves previously scheduled visits and receipts intact.",
+    "Agree on code meanings with the sponsor. A sponsor file carries the exact result code, including leading zeros."
   ],
   "sections": [
     {
@@ -35,19 +37,27 @@
       "items": [
         {
           "label": "Specimen type",
-          "description": "Required, up to 80 characters. Use the type named on the study schedule."
+          "description": "Required, up to 80 characters. A shared test inherits the first test’s specimen type and shows it read-only. Editing the type on the first test updates every test on that container."
         },
         {
           "label": "Test code",
-          "description": "Required, unique within the planned visit and time point. It identifies the requirement for reconciliation."
+          "description": "Required and unique within this planned visit and time point, including other containers. The first test’s code identifies its container. Moving a test requires Move test."
         },
         {
           "label": "Code format",
           "description": "Start with a letter or digit. Use up to 40 letters, digits, periods, hyphens, slashes or underscores. Case alone does not make a code distinct."
         },
         {
+          "label": "Result format",
+          "description": "Required. Numeric is the default for a measurement. Qualitative accepts a short, single-line observation. Coded restricts the result to one value from this requirement’s list. Keep identifying details and treatment assignments out of all three formats."
+        },
+        {
           "label": "Unit",
-          "description": "Required reporting unit, up to 30 characters. This is the source unit for the recorded result."
+          "description": "Required for Numeric only, up to 30 characters. The laboratory reports the result in this unit. Leave this field empty for Qualitative and Coded."
+        },
+        {
+          "label": "Allowed codes",
+          "description": "Required for Coded only. Enter 1 to 100 codes, one per line, in the order analysts should see them. Use the same character rules as for Test code. Spaces, empty lines and duplicates, including differences in case alone, are invalid. For example, 007 and A-2 are distinct choices. Result entry and import require an exact match. Leave this field empty for Numeric and Qualitative."
         },
         {
           "label": "Transfer text",
@@ -67,7 +77,10 @@
       "title": "Access and saving",
       "paragraphs": [
         "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies.",
-        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "Cancel closes the form without saving. Correct highlighted fields and try again. After an error in the dialog, focus returns to the first invalid field when one is identified.",
+        "Each scheduled visit keeps its own published format and code list. The sponsor file retains the local result code. Agree on any conversion to descriptive terms separately from the sponsor’s test code mapping.",
+        "The study must still be open when you save a requirement.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
         "After saving, the protocol opens at the affected visit so you can check its requirements."
       ]
     }
@@ -82,6 +95,15 @@
     "studies/protocols.py",
     "studies/validators.py",
     "studies/tests/test_protocols.py",
+    "results/services.py",
+    "transfers/selectors.py",
+    "transfers/tests/test_result_formats.py",
+    "studies/tests/test_result_formats.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "studies/tests/test_protocol_grouping_views.py",
+    "e2e/test_protocol_grouping.py",
     "studies/views.py",
     "studies/templates/studies/schedule.html"
   ]

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load i18n ui %}
 {% comment %}
 Scheduled jobs (admin role): whether the scheduler runs, each job's last run, and the email
 notices that need attention. Overview page: no breadcrumbs, no primary action.
@@ -10,31 +10,31 @@ failed, attempts, last_error, next_attempt_at, account (a notice about a person'
 "Account notice", whose account not shown); reference and recipient are blank when the reader
 may not open the record), mail_enabled.
 {% endcomment %}
-{% block page_intro %}<p class="vr-page-intro">The jobs that run in the background, and email notices that could not be sent.</p>{% endblock %}
+{% block page_intro %}<p class="vr-page-intro">{% translate "The jobs that run in the background, and email notices that could not be sent." %}</p>{% endblock %}
 {% block content %}
 {% if scheduler == "never" %}
-{% notice tone="warning" label="Not running" class="mb-3" %}The scheduled jobs have never run on this deployment. Email notices are still sent right after each change, but retries and the removal of kept typing need a scheduler that runs <code>python manage.py run_scheduled_jobs</code> every few minutes. See the operations guide.{% endnotice %}
+{% notice tone="warning" label=_("Not running") class="mb-3" %}{% blocktranslate with command="python manage.py run_scheduled_jobs" %}The scheduled jobs have never run on this deployment. Email notices are still sent right after each change, but retries and the removal of kept typing need a scheduler that runs <code>{{ command }}</code> every few minutes. See the operations guide.{% endblocktranslate %}{% endnotice %}
 {% elif scheduler == "stale" %}
-{% notice tone="warning" label="Not running" class="mb-3" %}No scheduled job has run in the last 30 minutes. The last run started <time datetime="{{ latest_start|date:'c' }}">{{ latest_start|date:"Y-m-d H:i" }}</time>. Check that the scheduler still runs <code>python manage.py run_scheduled_jobs</code> every few minutes.{% endnotice %}
+{% notice tone="warning" label=_("Not running") class="mb-3" %}{% blocktranslate with command="python manage.py run_scheduled_jobs" timestamp=latest_start|date:"c" started=latest_start|date:"Y-m-d H:i" %}No scheduled job has run in the last 30 minutes. The last run started <time datetime="{{ timestamp }}">{{ started }}</time>. Check that the scheduler still runs <code>{{ command }}</code> every few minutes.{% endblocktranslate %}{% endnotice %}
 {% endif %}
 
-{% panel title="Jobs" heading_id="jobs-heading" count=jobs|length table=True class="mb-3" %}
-  {% list_results items=jobs empty_title="No scheduled jobs" %}
+{% panel title=_("Jobs") heading_id="jobs-heading" count=jobs|length table=True class="mb-3" %}
+  {% list_results items=jobs empty_title=_("No scheduled jobs") %}
   <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="jobs-heading">
     <thead><tr>
-      <th scope="col">Job</th>
-      <th scope="col">What it does</th>
-      <th scope="col">Last run</th>
-      <th scope="col">Outcome</th>
-      <th scope="col">Last run did</th>
+      <th scope="col">{% translate "Job" %}</th>
+      <th scope="col">{% translate "What it does" %}</th>
+      <th scope="col">{% translate "Last run" %}</th>
+      <th scope="col">{% translate "Outcome" %}</th>
+      <th scope="col">{% translate "Last run did" %}</th>
     </tr></thead>
     <tbody>
       {% for job in jobs %}
       <tr>
         <th scope="row">{{ job.label }}</th>
         <td class="vr-wrap">{{ job.summary }}</td>
-        <td class="vr-nowrap">{% if job.started_at %}<time datetime="{{ job.started_at|date:'c' }}">{{ job.started_at|date:"Y-m-d H:i" }}</time>{% else %}<span class="vr-muted">Never</span>{% endif %}</td>
-        <td>{% if job.outcome %}<div>{% status label=job.outcome tone=job.tone %}{% if job.error %}<span class="vr-sub">{{ job.error }}{% if job.failures > 1 %}, {{ job.failures }} runs in a row{% endif %}</span>{% endif %}</div>{% else %}<span class="vr-muted">—</span>{% endif %}</td>
+        <td class="vr-nowrap">{% if job.started_at %}<time datetime="{{ job.started_at|date:'c' }}">{{ job.started_at|date:"Y-m-d H:i" }}</time>{% else %}<span class="vr-muted">{% translate "Never" %}</span>{% endif %}</td>
+        <td>{% if job.outcome %}<div>{% status label=job.outcome tone=job.tone %}{% if job.error %}<span class="vr-sub">{{ job.error }}{% if job.failures > 1 %}{% blocktranslate with count=job.failures %}, {{ count }} runs in a row{% endblocktranslate %}{% endif %}</span>{% endif %}</div>{% else %}<span class="vr-muted">—</span>{% endif %}</td>
         <td class="vr-wrap">{% if job.did %}{{ job.did }}{% else %}<span class="vr-muted">—</span>{% endif %}</td>
       </tr>
       {% endfor %}
@@ -43,36 +43,36 @@ may not open the record), mail_enabled.
   {% endlist_results %}
 {% endpanel %}
 
-{% panel title="Email notices" heading_id="notices-heading" table=True class="mb-3" %}
+{% panel title=_("Email notices") heading_id="notices-heading" table=True class="mb-3" %}
   {% panel_section %}
-    {% if not mail_enabled %}{% notice tone="neutral" label="Email is off" %}Email is off on this deployment. Notices are recorded but not sent.{% endnotice %}{% endif %}
+    {% if not mail_enabled %}{% notice tone="neutral" label=_("Email is off") %}{% translate "Email is off on this deployment. Notices are recorded but not sent." %}{% endnotice %}{% endif %}
     <dl class="vr-facts">
-      {% fact label="Waiting to send" %}{{ counts.waiting }}{% if counts.retrying %} <span class="vr-muted">({{ counts.retrying }} to retry)</span>{% endif %}{% endfact %}
-      {% fact label="Failed" value=counts.failed %}
-      {% fact label="Sent in the last 7 days" value=counts.sent %}
-      {% fact label="Not sent in the last 7 days" value=counts.not_sent %}
+      {% fact label=_("Waiting to send") %}{{ counts.waiting }}{% if counts.retrying %} <span class="vr-muted">{% blocktranslate with count=counts.retrying %}({{ count }} to retry){% endblocktranslate %}</span>{% endif %}{% endfact %}
+      {% fact label=_("Failed") value=counts.failed %}
+      {% fact label=_("Sent in the last 7 days") value=counts.sent %}
+      {% fact label=_("Not sent in the last 7 days") value=counts.not_sent %}
     </dl>
   {% endpanel_section %}
-  {% list_results items=notices empty_title="Nothing needs attention" empty_body="No email notice has failed or is waiting to be retried." %}
-  <div class="vr-table-wrap"><table class="table vr-table" aria-label="Notices that need attention">
+  {% list_results items=notices empty_title=_("Nothing needs attention") empty_body=_("No email notice has failed or is waiting to be retried.") %}
+  <div class="vr-table-wrap"><table class="table vr-table" aria-label="{% translate "Notices that need attention" %}">
     <thead><tr>
-      <th scope="col">Recorded</th>
-      <th scope="col">Record</th>
-      <th scope="col">For</th>
-      <th scope="col">Notice</th>
-      <th scope="col">Status</th>
-      <th scope="col" class="text-end" data-vr-col-priority="low">Attempts</th>
-      <th scope="col">Last error</th>
-      <th scope="col">Next attempt</th>
+      <th scope="col">{% translate "Recorded" %}</th>
+      <th scope="col">{% translate "Record" %}</th>
+      <th scope="col">{% translate "For" context "notice recipient column" %}</th>
+      <th scope="col">{% translate "Notice" %}</th>
+      <th scope="col">{% translate "Status" %}</th>
+      <th scope="col" class="text-end" data-vr-col-priority="low">{% translate "Attempts" %}</th>
+      <th scope="col">{% translate "Last error" %}</th>
+      <th scope="col">{% translate "Next attempt" %}</th>
     </tr></thead>
     <tbody>
       {% for notice in notices %}
       <tr>
         <th scope="row" class="vr-nowrap"><time datetime="{{ notice.created_at|date:'c' }}">{{ notice.created_at|date:"Y-m-d H:i" }}</time></th>
-        <td class="vr-nowrap">{% if notice.url %}<a class="vr-id" href="{{ notice.url }}">{{ notice.reference }}</a>{% elif notice.account %}<span class="vr-muted">Account notice</span>{% else %}<span class="vr-muted">Not available to you</span>{% endif %}</td>
+        <td class="vr-nowrap">{% if notice.url %}<a class="vr-id" href="{{ notice.url }}">{{ notice.reference }}</a>{% elif notice.account %}<span class="vr-muted">{% translate "Account notice" %}</span>{% else %}<span class="vr-muted">{% translate "Not available to you" %}</span>{% endif %}</td>
         <td>{% if notice.url %}{{ notice.recipient }}{% else %}<span class="vr-muted">—</span>{% endif %}</td>
         <td>{{ notice.events }}</td>
-        <td class="vr-nowrap">{% if notice.failed %}{% status label="Failed" tone="danger" plain=True %}{% else %}{% status label="Waiting to retry" tone="progress" plain=True %}{% endif %}</td>
+        <td class="vr-nowrap">{% if notice.failed %}{% status label=_("Failed") tone="danger" plain=True %}{% else %}{% status label=_("Waiting to retry") tone="progress" plain=True %}{% endif %}</td>
         <td class="text-end">{{ notice.attempts }}</td>
         <td>{% if notice.last_error %}<span class="vr-id">{{ notice.last_error }}</span>{% else %}<span class="vr-muted">—</span>{% endif %}</td>
         <td class="vr-nowrap">{% if notice.next_attempt_at %}<time datetime="{{ notice.next_attempt_at|date:'c' }}">{{ notice.next_attempt_at|date:"Y-m-d H:i" }}</time>{% else %}<span class="vr-muted">—</span>{% endif %}</td>

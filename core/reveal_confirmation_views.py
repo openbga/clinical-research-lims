@@ -15,6 +15,7 @@ from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
@@ -88,11 +89,11 @@ def confirm_before_reveal(request):
     if posted and form.is_valid():
         reveal_confirmation.remember(request)
         messages.success(
-            request, "Confirmed. You can reveal patient information until this session ends."
+            request, _("Confirmed. You can reveal patient information until this session ends.")
         )
         return redirect(back)
     return render(
         request,
         "core/confirm_before_reveal.html",
-        {"page_title": "Confirm it is you", "form": form, "cancel_url": back},
+        {"page_title": _("Confirm it is you"), "form": form, "cancel_url": back},
     )

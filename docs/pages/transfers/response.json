@@ -34,14 +34,16 @@
   "good_to_know": [
     "Only a handed-off file awaiting a response can receive a decision. A saved decision cannot be replaced.",
     "A rejection makes eligible releases available again. It does not send a replacement.",
-    "Leave names, participant codes and test results out of the reference and reason."
+    "Leave names, participant codes and test results out of the reference and reason.",
+    "Acknowledgement comparisons leave this decision to you. Saving a response keeps outstanding comparisons in the review queue."
   ],
   "sections": [
     {
       "title": "Before saving",
       "paragraphs": [
-        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access.",
-        "Check the file name, study code and sponsor shown on the form. A decision requires a recorded delivery with no previous response. Partial decisions are unavailable."
+        "Data managers and supervisors can work on their assigned studies. Administrators can work on any study. The site portal has no transfer access. In a study with protected tests, recording a response requires a current named grant even if the original file was sent before any test was protected.",
+        "Match the delivered CSV or EDC package, study code and sponsor. A decision requires a recorded delivery with no previous response. Partial decisions are unavailable.",
+        "A row-level acceptance or rejection is separate from the final decision. Recording the decision leaves all acknowledgement findings and reviews in place."
       ]
     },
     {
@@ -61,12 +63,15 @@
         },
         {
           "label": "Record response",
-          "description": "Saves the decision with the account and time in History. If someone has already recorded a response, check the latest transfer state. The original file is preserved."
+          "description": "Saves the decision with the account and time in History. If someone has already recorded a response, check the latest transfer state. The original file is preserved. Recording a response requires an open study."
         },
         {
           "label": "Cancel",
           "description": "Return to the transfer without saving a response."
         }
+      ],
+      "paragraphs": [
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -82,6 +87,12 @@
     "transfers/tests/test_delivery.py",
     "transfers/templates/transfers/form.html",
     "templates/includes/grouped_fields.html",
-    "templates/includes/form_page.html"
+    "templates/includes/form_page.html",
+    "transfers/acknowledgements.py",
+    "transfers/tests/test_acknowledgements.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "studies/masking.py"
   ]
 }

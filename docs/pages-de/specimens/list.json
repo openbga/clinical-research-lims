@@ -1,0 +1,95 @@
+{
+  "title": "Proben",
+  "purpose": "Finden Sie eine Probe oder einen nicht versandten Behälter im Versandmanifest einer Visite.",
+  "summary": "Suchen Sie nach einem Barcode oder einer Versandmanifest-Referenz, um den Eingang, eine Sperre oder die Aufbewahrung zu prüfen. Über „Visite suchen“ finden Sie Visiten, für die noch kein Versandmanifest vorliegt.",
+  "tasks": [
+    {
+      "title": "Einen Behälter finden",
+      "steps": [
+        "Geben Sie unter [[Suchen]] den Barcode, die Versandmanifest-Referenz oder den Studiencode ganz oder teilweise ein.",
+        "Wählen Sie [[Anwenden]] und öffnen Sie den Barcode."
+      ]
+    },
+    {
+      "title": "Ausstehende Eingänge finden",
+      "steps": [
+        "Wählen Sie [[Eingang ausstehend]] unter [[Status]] und wenden Sie den Filter an.",
+        "Öffnen Sie den Behälter, um den Eingang zu erfassen oder ihn als fehlend zu markieren."
+      ]
+    },
+    {
+      "title": "Eine Sperre prüfen",
+      "steps": [
+        "Wählen Sie [[Ungelöste Abweichungen]].",
+        "Öffnen Sie eine Zeile, um die Feststellung und eine etwaige Antwort des Prüfzentrums einzusehen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein nicht versandter Behälter wird mit einer Zeilennummer angezeigt, da das Prüfzentrum keinen Barcode gemeldet hat.",
+    "Wählen Sie [[Visite suchen]], wenn für die Visite noch kein Versand erfasst wurde.",
+    "Eine Sperre wegen des Entnahmezeitpunkts blockiert die Ergebniserfassung auch nach dem erfassten Eingang.",
+    "Für einen gemeinsam genutzten Behälter gibt es einen Barcode und einen Eingangsstatus für alle geplanten Tests."
+  ],
+  "sections": [
+    {
+      "title": "Die Liste lesen",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Öffnet den Probendatensatz mit Visite und Aufbewahrung. Wählen Sie bei einem nicht versandten Behälter die Zeilennummer. Die Suche findet Barcodes, Versandmanifest-Referenzen und Studiencodes unabhängig von der Groß- und Kleinschreibung. Zeilennummern dienen nur der Anzeige und sind nicht als Barcode durchsuchbar."
+        },
+        {
+          "label": "Studie und Prüfzentrum",
+          "description": "Studiencode und Prüfzentrum kennzeichnen die Visite. Die Liste enthält zunächst alle für Sie sichtbaren Studien und ist nach Barcode sortiert, sofern Sie keine andere Reihenfolge gespeichert haben."
+        },
+        {
+          "label": "Probenart und Tests",
+          "description": "Die Probenart beschreibt den Behälter. Tests listet alle dafür geplanten Testcodes auf, beginnend mit dem ersten Test. Nach diesem Code wird sortiert. Die Suche verwendet Barcode, Manifestreferenz oder Studiencode. Zusätzliche Eingänge und Aliquote haben keine geplanten Tests."
+        },
+        {
+          "label": "Eingang oder Erstellung",
+          "description": "Zeitpunkt des Laboreingangs eines Primärbehälters oder eines zusätzlichen Behälters oder der erfasste Erstellungszeitpunkt eines Aliquots. Ein leerer Wert bedeutet, dass kein Eingang erfasst ist."
+        }
+      ]
+    },
+    {
+      "title": "Status",
+      "items": [
+        {
+          "label": "Eingang ausstehend",
+          "description": "Ein Barcode wurde gemeldet. Das Labor muss noch den Eingang erfassen oder den Behälter als fehlend markieren."
+        },
+        {
+          "label": "Nicht versandt und Fehlend",
+          "description": "Das Prüfzentrum hat den Behälter nicht versandt oder das Labor konnte einen gemeldeten Behälter beim Eingang nicht zuordnen. Wird die Rückfrage ohne Eingang gelöst, bleibt der Status bestehen."
+        },
+        {
+          "label": "Gesperrt und Abgelehnt",
+          "description": "Ein ungeeigneter oder unerwarteter Eingang wird gesperrt. Beim Schließen der Abweichung wird der Behälter abgelehnt. Auch die Prüfung des Entnahmezeitpunkts kann zur Ablehnung einer eingegangenen Probe führen. Abgelehnte Behälter kommen nicht in die Ergebnisarbeitsliste."
+        },
+        {
+          "label": "Sperre wegen Entnahmezeitpunkt",
+          "description": "Das Labor hat den Eingang erfasst und muss das Entnahmedatum prüfen. Die Ergebniserfassung bleibt gesperrt, bis das Labor die Probe trotz der zeitlichen Abweichung ausdrücklich annimmt. Eine Ablehnung ist endgültig."
+        },
+        {
+          "label": "Angenommen und Aliquot",
+          "description": "Eine angenommene Primärprobe kann in die Ergebnisarbeitsliste aufgenommen werden. Ein verknüpftes Aliquot hat einen eigenen Aufbewahrungsverlauf und kein eigenes Ergebnis."
+        }
+      ]
+    },
+    {
+      "title": "Offene Aufgaben finden",
+      "paragraphs": [
+        "Wählen Sie „Visite suchen“, um erwartete Behälter ohne Versandmeldung zu finden. „Ungelöste Abweichungen“ öffnet die separate Arbeitsliste mit allen offenen Rückfragen, auch wenn Antworten vorliegen."
+      ]
+    },
+    {
+      "title": "Zugriff und Navigation",
+      "paragraphs": [
+        "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal.",
+        "Wählen Sie eine Spaltenüberschrift zum Sortieren und erneut zum Umkehren der Reihenfolge. Wählen Sie 25, 50 oder 100 Zeilen pro Seite. Die Vorgabe ist 25, sofern Sie keine andere Einstellung gespeichert haben. Unter „Spalten“ ändern Sie die sichtbaren Felder. Eine neue Suche beginnt auf der ersten Seite. „Alle zurücksetzen“ entfernt die Filter. Bei ungültigen Filtern erscheinen keine Zeilen."
+      ]
+    }
+  ]
+}

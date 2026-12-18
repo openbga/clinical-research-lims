@@ -1,0 +1,71 @@
+{
+  "title": "Ajouter une analyse",
+  "purpose": "Ajoutez une analyse demandée à un contenant existant d’une visite prévue.",
+  "summary": "L’analyse supplémentaire partage le type d’échantillon et le code-barres de la première. Attribuez-lui un code local et un format de résultat propres.",
+  "tasks": [
+    {
+      "title": "Vérifier le contenant",
+      "steps": [
+        "Vérifiez la visite prévue, le point temporel et le code de la première analyse au-dessus du formulaire.",
+        "Vérifiez le [[Type d’échantillon]] repris du contenant."
+      ]
+    },
+    {
+      "title": "Enregistrer l’analyse supplémentaire",
+      "steps": [
+        "Saisissez le [[Code d’analyse]] et choisissez le [[Format du résultat]].",
+        "Renseignez l’[[Unité]] pour Numérique ou les [[Codes autorisés]] pour Codé. Laissez les deux champs vides pour Qualitatif.",
+        "Saisissez un [[Motif]] et sélectionnez [[Ajouter une analyse]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le nombre de contenants reste identique. Dans la visite prévue, utilisez [[Ajouter une exigence]] pour créer un contenant distinct.",
+    "Le code d’analyse doit être unique pour cette visite et ce point temporel, quel que soit le contenant. Un changement de casse ne suffit pas.",
+    "Les visites déjà programmées conservent leurs contenants et demandes d’analyse d’origine."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Type d’échantillon",
+          "description": "En lecture seule. Modifiez le type sur la première analyse pour mettre à jour toutes les analyses du contenant."
+        },
+        {
+          "label": "Code d’analyse",
+          "description": "Obligatoire, 40 caractères au maximum. Commencez par une lettre ou un chiffre. Utilisez uniquement des lettres, des chiffres, des points, des traits d’union, des barres obliques ou des tirets bas. Utilisez un autre code local si la correspondance du promoteur doit différer."
+        },
+        {
+          "label": "Format du résultat",
+          "description": "Obligatoire. Numérique est l’option par défaut et exige une unité. Qualitatif accepte une observation courte sur une ligne. En mode Codé, la saisie ou l’import exige un code autorisé exact."
+        },
+        {
+          "label": "Unité",
+          "description": "Obligatoire uniquement pour Numérique, 30 caractères au maximum. Saisissez l’unité sur une ligne, sans caractère de contrôle ni signe =, +, - ou @ au début. Laissez ce champ vide pour les autres formats."
+        },
+        {
+          "label": "Codes autorisés",
+          "description": "Obligatoires uniquement pour Codé. Saisissez de 1 à 100 codes dans l’ordre de sélection, un par ligne. Appliquez les règles du Code d’analyse. Conservez les zéros initiaux. Les lignes vides et les codes qui diffèrent uniquement par la casse sont invalides."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 500 caractères au maximum. L’historique consigne le motif, le compte et l’heure. Omettez les renseignements permettant une identification."
+        },
+        {
+          "label": "Ajouter une analyse",
+          "description": "Ajoute l’analyse au contenant de la première. Le protocole affiche une nouvelle ligne d’analyse avec le même code de contenant et consigne l’ajout dans l’historique."
+        }
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Le responsable de l’étude et le responsable de la supervision du laboratoire affectés peuvent modifier un brouillon ouvert. Les administrateurs peuvent gérer les brouillons de toute étude ouverte. Les versions publiées sont en lecture seule.",
+        "Annuler, ou Échap dans le dialogue, quitte le formulaire sans enregistrer. En cas d’erreur de champ, le dialogue conserve vos saisies et place le focus sur le premier champ invalide. Si le brouillon a changé, rouvrez le protocole et vérifiez la visite avant de réessayer.",
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie pour référence. Choisissez Annuler et confirmez Ignorer les modifications si cette option s’affiche.",
+        "Après l’enregistrement, le protocole s’ouvre sur la visite concernée pour vous permettre de vérifier ses exigences."
+      ]
+    }
+  ]
+}

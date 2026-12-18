@@ -7,6 +7,7 @@ Later work adds its periodic job to JOBS and its notices to NOTICE_TOPICS; the o
 from dataclasses import dataclass
 
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext_lazy as _
 
 
 @dataclass(frozen=True)
@@ -25,15 +26,17 @@ class Job:
 JOBS = (
     Job(
         "send_notices",
-        "Send email notices",
-        "Sends email notices that are waiting and retries those that could not be sent.",
+        _("Send email notices"),
+        _("Sends email notices that are waiting and retries those that could not be sent."),
         "jobs.outbox.deliver_due",
     ),
     Job(
         "remove_kept_typing",
-        "Remove kept typing",
-        "Removes what people were typing when a session limit signed them out, 24 hours after "
-        "the sign-out.",
+        _("Remove kept typing"),
+        _(
+            "Removes what people were typing when a session limit signed them out, 24 hours after "
+            "the sign-out."
+        ),
         "accounts.kept.remove_expired",
     ),
 )

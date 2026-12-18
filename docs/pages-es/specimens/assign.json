@@ -1,0 +1,62 @@
+{
+  "title": "Asignar discrepancia",
+  "purpose": "Indique quién se encargará de una discrepancia pendiente de resolución.",
+  "summary": "Elija a un miembro del equipo de recepción para que se ocupe de la consulta. La asignación y el motivo figuran en el historial.",
+  "tasks": [
+    {
+      "title": "Asignar una consulta nueva",
+      "steps": [
+        "Compruebe la muestra y el hallazgo. Revise la respuesta del centro, si la hay.",
+        "Elija a un miembro activo del equipo en [[Asignar a]].",
+        "Elija el [[Motivo de la asignación]] y seleccione [[Asignar discrepancia]]."
+      ]
+    },
+    {
+      "title": "Delegar una consulta ya asignada",
+      "steps": [
+        "Compruebe en el registro de la muestra quién tiene asignada la consulta.",
+        "Elija a otra persona y seleccione [[Transferir la responsabilidad]].",
+        "Guarde y compruebe el campo [[Asignada a]] en el registro."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La lista incluye solo a miembros activos del estudio que pueden gestionar discrepancias. Si alguien pierde el acceso, su asignación anterior queda en el historial.",
+    "No puede volver a asignar una consulta a quien ya la tiene asignada.",
+    "La asignación deja abierta la discrepancia y no afecta a la posibilidad de registrar resultados para la muestra."
+  ],
+  "sections": [
+    {
+      "title": "Lectura de la consulta",
+      "paragraphs": [
+        "El encabezado identifica la visita y la muestra. Puede consultar el hallazgo interno y cualquier respuesta registrada del centro. Una consulta cerrada no se puede reasignar.",
+        "Compruebe el código de barras o número de línea, el tipo de muestra y todos los códigos de prueba que figuran encima del formulario."
+      ]
+    },
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Asignar a",
+          "description": "Seleccione a otro miembro activo del equipo del estudio que tenga la función de recepción de muestras y atención al cliente, supervisor del laboratorio o administrador. Si la lista está vacía, revise las asignaciones al estudio y las funciones."
+        },
+        {
+          "label": "Motivo de la asignación",
+          "description": "Elija Hacer seguimiento con el centro, Revisar la respuesta del centro, Transferir la responsabilidad o Corregir la asignación. Se conservan el motivo elegido y la cuenta que realizó el cambio."
+        },
+        {
+          "label": "Asignar discrepancia",
+          "description": "Designa o sustituye a la persona responsable en el registro de la muestra y en la lista de discrepancias. El personal autorizado puede resolver la consulta."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "El bloqueo del estudio impide asignar o reasignar discrepancias.",
+        "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra el motivo de la asignación si lo indicó. Se omite la persona seleccionada. Si no indicó un motivo, vuelve al registro de la muestra. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

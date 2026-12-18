@@ -50,7 +50,7 @@
       "items": [
         {
           "label": "Finding and Site reply",
-          "description": "Confirm the affected item and read the internal finding. A reply is shown if the site has submitted one. You can close a question without an assignment or reply."
+          "description": "Check the barcode or line number, specimen type and all scheduled test codes shown above the form. Read the finding and any site reply. The decision applies to this discrepancy on the whole container. You can close a question without an assignment or reply."
         },
         {
           "label": "Timing decision",
@@ -86,7 +86,9 @@
     {
       "title": "Access and changes",
       "paragraphs": [
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Cancel returns without saving. If another change takes precedence, reopen the record and review it before trying again."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Choose Cancel and, if asked, Discard changes to leave without saving. If another change takes precedence, reopen the record and review it before trying again.",
+        "The study must still be open when you record a resolution.",
+        "If a lock stops your save and you still have access, Submitted text shows any nonblank values the form can display. If there are none, you return to the record. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
     }
   ],
@@ -104,6 +106,10 @@
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
     "specimens/templates/specimens/action.html",
-    "templates/includes/form_page.html"
+    "templates/includes/form_page.html",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/locked_form.html",
+    "specimens/templatetags/specimen_ui.py"
   ]
 }

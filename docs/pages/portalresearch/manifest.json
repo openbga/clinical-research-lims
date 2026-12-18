@@ -12,7 +12,7 @@
       "steps": [
         "Match the study and participant codes with [[Site]] and [[Scheduled]].",
         "Check [[Manifest reference]] and [[Dispatch time]].",
-        "Review each [[Declared barcode]] or [[Not sent]] entry against the site record."
+        "Compare [[Test codes]] for each line with [[Declared barcode]] or [[Not sent]]."
       ]
     },
     {
@@ -38,7 +38,7 @@
       "items": [
         {
           "label": "Manifest recorded",
-          "description": "A declaration exists for the study code, participant code and visit shown at the top, even if the site sent nothing."
+          "description": "A declaration exists for the study code, participant code and visit shown at the top, even if the site sent nothing. When Study locked appears, the manifest stays available with your current site access. Contact the laboratory about any correction."
         },
         {
           "label": "Manifest reference",
@@ -82,8 +82,8 @@
       "title": "Declared containers",
       "items": [
         {
-          "label": "Test code and Specimen type",
-          "description": "Each row represents one requirement on the visit's schedule. The count includes omissions. Contact the laboratory if there are no lines."
+          "label": "Test codes and Specimen type",
+          "description": "One row per expected physical container. Test codes lists every test scheduled on it, with the first test code first. Contact the laboratory if there are no lines. The total includes omitted containers."
         },
         {
           "label": "Declared barcode",
@@ -108,6 +108,9 @@
     "specimens/services.py",
     "portalresearch/templates/portalresearch/_timing.html",
     "studies/models.py",
-    "studies/scheduling.py"
+    "studies/scheduling.py",
+    "studies/locking.py",
+    "specimens/templatetags/specimen_ui.py",
+    "e2e/test_grouped_dispatch.py"
   ]
 }

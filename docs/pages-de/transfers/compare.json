@@ -1,0 +1,81 @@
+{
+  "title": "Empfangsbestätigung vergleichen",
+  "purpose": "Vergleichen Sie eine CSV-Datei des Sponsors mit einem gelieferten Transfer.",
+  "summary": "Prüfen Sie, welche fixierten Freigaben der Sponsor akzeptiert, abgelehnt oder ausgelassen hat. Die Entscheidung für die gesamte Datei wird separat dokumentiert.",
+  "tasks": [
+    {
+      "title": "Antwort mit der gelieferten Datei abgleichen",
+      "steps": [
+        "Gleichen Sie Studie, Sponsor und Transfernummer mit der ursprünglichen Lieferung ab.",
+        "Wählen Sie unter [[CSV-Datei der Empfangsbestätigung]] genau eine Datei aus.",
+        "Wählen Sie [[Empfangsbestätigung vergleichen]] und prüfen Sie die Auffälligkeiten."
+      ]
+    },
+    {
+      "title": "Datei nach einer fehlgeschlagenen Prüfung korrigieren",
+      "steps": [
+        "Prüfen Sie die angegebene Zeile in der Originaldatei. Die Kopfzeile zählt als Zeile 1.",
+        "Prüfen Sie die Transfernummer auch dann, wenn ein anderer Transfer dieselben Freigaben enthält.",
+        "Bitten Sie bei Bedarf um eine korrigierte Datei und wählen Sie diese anschließend aus."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bewahren Sie die ursprüngliche Antwort gemäß Ihrer Transfervereinbarung auf. Das System verwirft die hochgeladene Datei, ihren Namen und unbekannte Freigabe-IDs.",
+    "Bei einer erneuten Übermittlung können dieselben Freigabe-IDs vorkommen. Jede Zeile muss die Transfernummer dieser Lieferung enthalten.",
+    "Ein erneuter Upload identischer Bytes öffnet den bestehenden Vergleich. Eine geänderte Datei erzeugt einen eigenen Vergleich. Frühere offene Prüfungen bleiben bestehen.",
+    "Eine Antwort kann alle Freigaben abdecken und trotzdem Ablehnungen enthalten."
+  ],
+  "sections": [
+    {
+      "title": "Datei und Zugriff",
+      "items": [
+        {
+          "label": "Transfer, Studie und Sponsor",
+          "description": "Prüfen Sie den Dateinamen, den Studiencode und den Empfänger der Lieferung. Der Vergleich setzt eine dokumentierte Übergabe oder eine nachweislich bereits erfolgte und nachträglich dokumentierte Lieferung voraus. Er ist auch nach einer abschließenden Antwort oder späteren Korrektur möglich. Vorbereitete und annullierte Transfers sind ausgeschlossen."
+        },
+        {
+          "label": "CSV-Datei der Empfangsbestätigung",
+          "description": "Wählen Sie genau eine .csv-Datei mit höchstens 128 KiB. Verwenden Sie UTF-8 mit oder ohne Byte Order Mark. Verwenden Sie die Kopfzeile transfer,release,status in dieser Reihenfolge und danach 1 bis 500 Datenzeilen. Jede Zeile muss drei Felder enthalten. Lassen Sie Leerzeilen, Leerzeichen um Werte, identifizierende Angaben und Ergebnisse weg."
+        }
+      ],
+      "paragraphs": [
+        "Datenmanagement und Laboraufsicht haben Zugriff auf ihre aktiv zugewiesenen Studien. Die Administration hat Zugriff auf alle Studien. Im Prüfzentrenportal sind keine Transfers verfügbar. In einer Studie mit geschützten Tests braucht der Abgleich einer Empfangsbestätigung eine gültige persönliche Zugriffsfreigabe, auch wenn Sie dieselbe CSV-Datei erneut hochladen.",
+        "Verwenden Sie dieses Formular für die dreispaltige Empfangsbestätigung. Öffnen Sie für eine EDC-Empfangsbestätigung die Aktion EDC-Empfangsbestätigung vergleichen beim Transfer."
+      ]
+    },
+    {
+      "title": "CSV-Spalten",
+      "items": [
+        {
+          "label": "transfer",
+          "description": "Geben Sie in jeder Zeile dieselbe Transfernummer wie bei der Lieferung an, zum Beispiel TR-000123. Lassen Sie die Erweiterung .csv weg. Eine abweichende Nummer in einer Zeile stoppt den gesamten Vergleich."
+        },
+        {
+          "label": "release",
+          "description": "Geben Sie die fixierte Freigabe-ID aus der gelieferten Datei ein. Verwenden Sie 1 bis 19 Ziffern, beginnend mit 1 bis 9. Die ID gilt auch, wenn Ihre Spezifikation eine andere Spaltenüberschrift vorsieht."
+        },
+        {
+          "label": "status",
+          "description": "Verwenden Sie accepted oder rejected in Kleinschreibung. Eine Beispielzeile lautet TR-000123,45,accepted. Geben Sie je Freigabe genau eine Antwort an."
+        }
+      ],
+      "paragraphs": [
+        "Vereinbaren Sie dieses Format und den Umgang mit Abweichungen mit dem Sponsor. Die gespeicherte Dateispezifikation gilt nur für die gelieferte CSV-Datei."
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "items": [
+        {
+          "label": "Empfangsbestätigung vergleichen",
+          "description": "Gleicht die Antwort mit den fixierten Zeilen dieser Lieferung ab. Bei einem Formatfehler wird nichts gespeichert. Bei einer gültigen Datei speichert das System Prüfsumme, Konto, Zeitpunkt, Anzahlen und Auffälligkeiten. Fehlende Antworten, unbekannte Freigaben, doppelte Antworten und Ablehnungen führen in die Arbeitsliste „Zu prüfende Empfangsbestätigungen“. Eine Studiensperre verhindert weitere Vergleiche. Frühere Vergleiche bleiben am Transfer abrufbar."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Transfer zurück, ohne einen Vergleich zu speichern."
+        }
+      ]
+    }
+  ]
+}

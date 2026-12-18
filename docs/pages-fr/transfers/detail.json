@@ -1,0 +1,245 @@
+{
+  "title": "Fichier de transfert",
+  "purpose": "Consultez les résultats exacts enregistrés pour un transfert et consignez le suivi du fichier.",
+  "summary": "Vérifiez le fichier destiné au promoteur, consignez sa livraison, comparez les accusés de réception par ligne et consignez la réponse finale pour l’ensemble du fichier.",
+  "tasks": [
+    {
+      "title": "Livrer un fichier préparé",
+      "steps": [
+        "Vérifiez le numéro du transfert, l’étude et le promoteur. Contrôlez les [[Résultats figés]] et la [[Spécification du fichier]].",
+        "Dans [[Fichier de transfert]], choisissez [[Télécharger le CSV]] ou [[Télécharger le paquet EDC]] selon l’accord. Vérifiez la somme SHA-256 du fichier.",
+        "Livrez la copie exacte par le canal convenu.",
+        "Sélectionnez [[Consigner la remise]] et saisissez la référence de livraison."
+      ]
+    },
+    {
+      "title": "Contrôler une réponse et consigner la décision",
+      "steps": [
+        "Vérifiez que le numéro du transfert correspond à la réponse du promoteur.",
+        "Choisissez [[Comparer l’accusé de réception]] pour un CSV standard ou [[Comparer l’accusé de réception EDC]] pour un accusé EDC.",
+        "Ouvrez une comparaison dans [[Accusés de réception]] pour examiner les écarts et consigner leur vérification.",
+        "Au statut [[En attente de réponse]], sélectionnez [[Consigner la réponse]] lorsque le promoteur confirme une décision pour l’ensemble du fichier."
+      ]
+    },
+    {
+      "title": "Suivre une correction ou un rejet",
+      "steps": [
+        "Consultez les actions et leurs motifs dans [[Historique]]. Suivez le numéro de transfert précédent dans une ligne pour comparer les libérations.",
+        "Suivez un lien dans [[Transferts ultérieurs]] si un remplacement a été préparé. Sinon, revenez à l’étude pour vérifier le prochain fichier."
+      ]
+    },
+    {
+      "title": "Annuler un fichier non envoyé",
+      "steps": [
+        "Si [[Ne pas envoyer]] s’affiche, vérifiez que le fichier n’a pas été envoyé. S’il a déjà été livré, prévenez votre responsable de la supervision du laboratoire.",
+        "Sélectionnez [[Annuler le transfert]] et expliquez pourquoi le fichier reste sans envoi. Revenez à l’étude pour vérifier les libérations actuelles."
+      ]
+    },
+    {
+      "title": "Consigner la livraison externe d’un fichier bloqué",
+      "steps": [
+        "Si [[Ne pas envoyer]] s’affiche et que vous avez un justificatif de livraison, gardez sa référence et contactez un responsable de la supervision du laboratoire.",
+        "Le responsable peut utiliser [[Consigner une livraison antérieure]] pour saisir la date et l’heure réelles, la référence et le motif du retard de consignation."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le téléchargement récupère une copie. Vous livrez le fichier par le canal convenu en dehors de l’application.",
+    "[[Télécharger le CSV archivé]] et [[Télécharger le paquet EDC archivé]] peuvent être proposés ensemble. Consultez le justificatif pour vérifier le format envoyé.",
+    "Le message [[Résultats historiques]] signale une libération modifiée ou suspendue. Consultez les lignes figées et les archives vérifiées disponibles.",
+    "[[Consigner la réponse]] s’applique à l’ensemble du fichier. Clarifiez d’abord avec le promoteur toute réponse divergente.",
+    "Si [[Fichier indisponible]] s’affiche, le contrôle d’intégrité a échoué. Consultez l’historique et prévenez la personne qui supervise le laboratoire avant d’utiliser une copie."
+  ],
+  "sections": [
+    {
+      "title": "Fichier de transfert",
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire peuvent ouvrir les fichiers des études qui leur sont attribuées. Les administrateurs peuvent les ouvrir dans toutes les études. Dès qu’une analyse est protégée, il faut une autorisation nominative en cours de validité pour ouvrir le fichier, ses lignes figées, son historique, ses reçus et ses comparaisons ou effectuer toute action de transfert, même si le fichier contient uniquement des résultats non protégés."
+      ],
+      "items": [
+        {
+          "label": "Numéro de transfert, étude, promoteur et lignes",
+          "description": "L’en-tête indique le fichier enregistré, son statut actuel, le destinataire et le nombre de lignes de résultats."
+        },
+        {
+          "label": "Nom du fichier",
+          "description": "Numéro du transfert suivi de l’extension .csv."
+        },
+        {
+          "label": "Spécification",
+          "description": "Version utilisée pour préparer le fichier."
+        },
+        {
+          "label": "Préparé par",
+          "description": "Compte qui a préparé le fichier."
+        },
+        {
+          "label": "Paquet EDC",
+          "description": "Lorsqu’il est disponible, le paquet porte le numéro du transfert et l’extension .edc. Il contient une ligne EDC1 avec le numéro du transfert, la version de la spécification, le nombre de lignes et la somme de contrôle du CSV, suivie du CSV figé à l’identique. Le paquet accepte de 1 à 100 lignes figées et jusqu’à 1 Mio."
+        },
+        {
+          "label": "SHA-256 du CSV",
+          "description": "Somme de contrôle des octets exacts du CSV en UTF-8, y compris les en-têtes de colonne, les champs entre guillemets et les fins de ligne."
+        },
+        {
+          "label": "SHA-256 du paquet EDC",
+          "description": "Somme de contrôle du fichier .edc complet, y compris la ligne EDC1. Chaque ligne de l’accusé doit répéter cette somme."
+        },
+        {
+          "label": "Télécharger le CSV / Télécharger le paquet EDC",
+          "description": "Téléchargez le format convenu dans ce panneau avant la livraison. Le transfert doit être préparé, admissible à la remise et rattaché à une étude ouverte. Si le fichier satisfait uniquement aux exigences CSV, seul ce format peut être téléchargé. Les téléchargements sont journalisés et la livraison s’effectue hors de l’application."
+        },
+        {
+          "label": "Télécharger le CSV archivé / Télécharger le paquet EDC archivé",
+          "description": "Reproduisez l’un ou l’autre format vérifié à partir du transfert figé. Une archive EDC peut être disponible pour une livraison antérieure en CSV. Le justificatif externe identifie le fichier exact envoyé, son format et sa somme SHA-256. Les archives qui passent le contrôle restent disponibles après une correction, un rejet, un renvoi ou le verrouillage de l’étude. Les deux formats d’archive exigent des droits d’accès aux fichiers en cours de validité, même si le fichier a été préparé avant la protection de la première analyse de l’étude."
+        },
+        {
+          "label": "Transferts ultérieurs",
+          "description": "Chaque lien ouvre un fichier ultérieur, au statut autre qu’Annulé, dont au moins une ligne réémet ou corrige directement une ligne de ce fichier. Vérifiez son statut avant d’agir."
+        }
+      ]
+    },
+    {
+      "title": "Statuts et actions",
+      "items": [
+        {
+          "label": "Préparé",
+          "description": "Le transfert est enregistré pour la livraison. Consigner la remise documente la livraison pour l’ensemble du transfert. Utilisez la référence de livraison pour retrouver le justificatif du fichier exact envoyé. Annuler le transfert clôt un fichier non envoyé et exige un motif."
+        },
+        {
+          "label": "Ne pas envoyer",
+          "description": "Une libération n’est plus admissible. Le téléchargement et la consignation de la remise sont bloqués. Si le fichier n’a pas été envoyé, supprimez les copies téléchargées et annulez-le avant de retourner à l’étude. S’il a déjà été livré, gardez sa référence et prévenez votre responsable de la supervision du laboratoire. Une correction en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
+        },
+        {
+          "label": "En attente de réponse",
+          "description": "La livraison est consignée. Lorsque le promoteur répond, sélectionnez Consigner la réponse. La décision s’applique à l’ensemble du fichier."
+        },
+        {
+          "label": "Accepté",
+          "description": "Le promoteur a accepté le fichier. Les corrections ultérieures font l’objet de transferts distincts."
+        },
+        {
+          "label": "Rejeté",
+          "description": "Consultez le motif dans Historique. Ouvrez l’étude, vérifiez les lignes et apportez les modifications nécessaires avant de préparer un remplacement. Une révision plus récente approuvée prime sur la réémission."
+        },
+        {
+          "label": "Fichier indisponible",
+          "description": "Si le CSV reconstitué échoue au contrôle de sécurité ou de somme de contrôle, les téléchargements et la remise ordinaire sont refusés. Le personnel autorisé peut consulter les lignes enregistrées et l’historique."
+        },
+        {
+          "label": "Résultats historiques",
+          "description": "Certaines lignes seraient désormais exclues d’un nouveau transfert. Ouvrez le lien vers l’étude pour consulter les libérations actuelles."
+        },
+        {
+          "label": "Annulé",
+          "description": "Le fichier non envoyé reste dans l’historique. Le téléchargement et la remise sont bloqués. Supprimez les copies éventuelles et revenez à l’étude."
+        },
+        {
+          "label": "Consigner une livraison antérieure",
+          "description": "Seuls les responsables de la supervision du laboratoire affectés à l’étude et les administrateurs peuvent consigner la livraison externe antérieure d’un fichier bloqué. Cette exception exige une confirmation explicite, la date et l’heure réelles, une référence et un motif. Elle s’applique exclusivement aux livraisons déjà effectuées."
+        }
+      ]
+    },
+    {
+      "title": "Accusés de réception",
+      "items": [
+        {
+          "label": "Comparer l’accusé de réception",
+          "description": "Après avoir consigné la livraison, comparez le CSV standard à trois colonnes du promoteur aux identifiants des libérations figées de ce transfert. Cette action reste possible après la réponse finale tant que l’étude est ouverte."
+        },
+        {
+          "label": "Comparer l’accusé de réception EDC",
+          "description": "Consultez le justificatif externe de livraison pour confirmer que le promoteur a reçu le paquet EDC. Cette action compare son accusé EDC aux libérations figées et à la somme de contrôle du paquet complet. Elle exige une remise consignée, une étude ouverte et un paquet EDC vérifiable. Consignez séparément la réponse pour l’ensemble du fichier."
+        },
+        {
+          "label": "Accusés de réception à vérifier",
+          "description": "Afficher les comparaisons à vérifier limite le tableau aux fichiers comportant des écarts à traiter. Afficher toutes les comparaisons rétablit l’historique complet. Un tableau vide indique qu’aucune comparaison n’a été faite ou qu’aucune ne correspond au filtre actif."
+        },
+        {
+          "label": "Comparaison",
+          "description": "Sélectionnez le numéro ACK pour consulter les décomptes, les écarts et l’historique de vérification. Pour les accusés EDC, le numéro du promoteur apparaît sous le lien. Chaque comparaison apparaît une fois, de la plus récente à la plus ancienne, à raison de 20 par page."
+        },
+        {
+          "label": "Statut",
+          "description": "À vérifier signale des libérations sans réponse, des réponses en double, des libérations inconnues ou des rejets. Vérifiée indique que la résolution a été consignée. Aucun écart signifie que chaque libération figée a reçu une seule réponse d’acceptation et qu’aucun identifiant inconnu ne figure dans la réponse."
+        },
+        {
+          "label": "Couverture",
+          "description": "Une réponse par libération indique que le CSV contient exactement une réponse par libération enregistrée, sans identifiant supplémentaire. Contrôler les lignes signale les réponses manquantes, les doublons ou les identifiants inconnus. Dans les deux cas, consultez la comparaison pour repérer les rejets."
+        },
+        {
+          "label": "Comparé par et Date de comparaison",
+          "description": "Compte, date et heure de la première comparaison de ce fichier. Un fichier identique importé de nouveau renvoie à cette première comparaison."
+        }
+      ]
+    },
+    {
+      "title": "Résultats figés",
+      "paragraphs": [
+        "Ces lignes reflètent le contenu du fichier lors de sa préparation. Elles restent figées si le dossier d’origine évolue."
+      ],
+      "items": [
+        {
+          "label": "Échantillon",
+          "description": "Le code-barres ouvre l’échantillon source. Son type s’affiche en dessous. Plusieurs lignes peuvent partager le code-barres, une par libération incluse. Identifiez l’observation par le code-barres et le code d’analyse du promoteur. Utilisez l’identifiant de libération pour le rapprochement avec le promoteur."
+        },
+        {
+          "label": "Centre / participant",
+          "description": "Code du centre dans l’étude et identifiant codé du participant."
+        },
+        {
+          "label": "Visite / point temporel",
+          "description": "Nom de la visite et point temporel s’il est renseigné."
+        },
+        {
+          "label": "Prélèvement (UTC)",
+          "description": "Date et heure de prélèvement enregistrées pour la visite, converties en UTC. Un tiret signale que cette information est indisponible pour ces lignes. Le champ est alors vide dans le CSV."
+        },
+        {
+          "label": "Analyse / résultat",
+          "description": "Le code d’analyse du promoteur figure au-dessus de la mesure numérique, de l’observation qualitative en texte ou du code de résultat du laboratoire tel qu’il a été figé. Les mesures conservent leur unité d’origine. L’unité est vide dans le CSV pour les observations qualitatives et les codes. Importez les résultats comme texte pour conserver les espaces, les zéros initiaux des codes et les zéros décimaux finaux des mesures."
+        },
+        {
+          "label": "Libération / révision",
+          "description": "L’identifiant de libération et le numéro de révision figurent au-dessus de la version du protocole."
+        },
+        {
+          "label": "Livraison",
+          "description": "Nouvelle indique la première remise pour cette demande d’analyse. Une réémission renvoie la même libération après l’enregistrement du rejet du fichier remis dans son ensemble. Le rejet d’une ligne d’accusé de réception ne suffit pas pour une réémission. Une correction envoie une libération plus récente pour la même demande. Le lien ouvre la ligne correspondante du transfert précédent, même si le code d’analyse du promoteur a changé. L’identifiant et la révision de la libération précédente figurent sous le lien. Une préparation annulée ne crée aucun historique de remise."
+        },
+        {
+          "label": "Libération modifiée",
+          "description": "La libération enregistrée dans le fichier n’est plus la libération actuelle. La valeur d’origine reste visible pour comparaison. Seules les valeurs libérées peuvent s’afficher. L’avertissement peut rester dans une archive même après la livraison d’une correction. L’avertissement s’applique à cette demande d’analyse, y compris lorsque le même code-barres figure sur d’autres libérations."
+        }
+      ]
+    },
+    {
+      "title": "Spécification du fichier",
+      "items": [
+        {
+          "label": "Version, Enregistré par et Date d’enregistrement",
+          "description": "Numéro de version, compte, date et heure d’enregistrement de cette spécification."
+        },
+        {
+          "label": "Motif",
+          "description": "Raison donnée par le responsable des données ou de la supervision du laboratoire lors de l’enregistrement de cette version."
+        },
+        {
+          "label": "Codes d’analyse du promoteur",
+          "description": "Chaque code d’analyse local publié est associé au code du promoteur. Chaque code local est associé à un seul code du promoteur dans toutes les versions du protocole de l’étude. Si un amendement exige un autre code du promoteur, définissez un code local distinct dans cet amendement."
+        },
+        {
+          "label": "En-têtes des colonnes CSV",
+          "description": "Champ d’origine et en-tête enregistré de chaque colonne, dans l’ordre du fichier. Les fichiers précédents conservent les en-têtes de leur spécification. Le CSV en UTF-8 sépare les valeurs par des virgules et les place entre guillemets. Importez les identifiants et les résultats comme texte pour conserver les espaces ainsi que les zéros initiaux et finaux."
+        }
+      ]
+    },
+    {
+      "title": "Historique",
+      "paragraphs": [
+        "Consultez le compte, la date et l’heure de la préparation et de chaque action ultérieure. La remise et la réponse du promoteur comportent leur référence externe. Un rejet ou une annulation comporte son motif.",
+        "Livraison antérieure consignée identifie une livraison externe consignée après coup. L’historique indique l’heure de consignation et, à la ligne Livraison le, l’heure réelle du justificatif externe."
+      ]
+    }
+  ]
+}

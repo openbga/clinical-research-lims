@@ -1,0 +1,112 @@
+{
+  "title": "Comprobar archivo de instrumento",
+  "purpose": "Compruebe un archivo INS1 de un estudio abierto y confirme los primeros resultados propuestos.",
+  "summary": "Compruebe un archivo INS1 de un estudio abierto. Si falla una línea de resultados, se registra un recibo de rechazo. Con un archivo válido, revise cada resultado en la vista previa antes de guardarlo.",
+  "tasks": [
+    {
+      "title": "Preparar un archivo INS1",
+      "steps": [
+        "Seleccione [[Descargar plantilla CSV]] y conserve el orden del encabezado.",
+        "Repita INS1, el código del estudio, SIM01, la serie y el intento en cada línea de datos. Empiece por el intento 1.",
+        "Use una fila por prueba solicitada. Haga coincidir ambos códigos, incluya la unidad en resultados numéricos e indique pass o hold. Explique cada retención."
+      ]
+    },
+    {
+      "title": "Comprobar y guardar los resultados",
+      "steps": [
+        "Elija [[Estudio]] y seleccione o arrastre el [[Archivo CSV]].",
+        "Seleccione [[Comprobar archivo]]. Si se abre un recibo, consulte el resultado en él.",
+        "Si se abre una vista previa, compare los datos del archivo y cada resultado con el original. Seleccione [[Confirmar importación]] en un plazo de 15 minutos."
+      ]
+    },
+    {
+      "title": "Repetir una comprobación",
+      "steps": [
+        "Para recuperar un recibo, compruebe exactamente el mismo archivo en el mismo estudio. Hasta un cambio de los saltos de línea cuenta como archivo distinto.",
+        "Después de un rechazo, corrija el archivo y vuelva a comprobarlo con el número de intento siguiente. Incluya todas las líneas que desea importar."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un estudio con pruebas protegidas requiere una autorización individual vigente para INS1, aunque su archivo solo incluya pruebas sin protección.",
+    "Un rechazo registrado consume el número de intento. Un error de formato, una vista previa cancelada o una confirmación fallida dejan el número disponible.",
+    "Conserve el archivo original. La aplicación guarda el recibo y su suma de comprobación, y registra los resultados al confirmar una vista previa válida.",
+    "Una ejecución aceptada queda cerrada. Para corregir un resultado, abra su solicitud de prueba. Los resultados que superaron el control de calidad aún requieren revisión independiente.",
+    "Un código de barras puede aparecer una vez por cada prueba publicada. Si se repiten el código de barras y el de prueba en la misma combinación, la comprobación de la línea falla."
+  ],
+  "sections": [
+    {
+      "title": "Requisitos del archivo",
+      "paragraphs": [
+        "Cargue un solo archivo .csv en UTF-8 de hasta 128 KiB y con 1 a 100 líneas de datos. El encabezado tiene exactamente once columnas en el orden de la plantilla. Separe con comas, delimite con comillas dobles y duplique las comillas dentro de campos entrecomillados. Cada registro ocupa una línea física. Se rechazan las líneas en blanco y los caracteres nulos. La marca de orden de bytes de UTF-8 inicial es opcional.",
+        "Una línea de ejemplo es INS1,TRIAL-01,SIM01,27,1,EX-123,MX1,AU,5.060,pass, con una coma final para el motivo vacío. Omita los datos identificativos y las asignaciones de tratamiento en todos los campos.",
+        "Si se repite la misma combinación de código de barras y código de prueba, la comprobación falla.",
+        "No se puede hacer un primer registro en una solicitud cerrada o que ya tenga un registro. Una muestra no apta, incluida una con una discrepancia abierta, también impide el registro."
+      ],
+      "items": [
+        {
+          "label": "profile, study, source",
+          "description": "Use INS1, el código del estudio seleccionado y SIM01, respectivamente. Repita los valores en todas las líneas de datos."
+        },
+        {
+          "label": "run, attempt",
+          "description": "Repita los mismos números positivos de serie e intento en todas las líneas de datos. Use dígitos decimales sin ceros iniciales. La serie tiene hasta 9 dígitos y el intento hasta 4. Una serie nueva empieza por el intento 1."
+        },
+        {
+          "label": "barcode, test_code, unit",
+          "description": "Use una fila por solicitud de prueba pendiente de un primer registro. Haga coincidir exactamente el código de barras y el código de prueba publicado. El código de barras puede repetirse para pruebas distintas. Use un recipiente primario aceptado en el estudio seleccionado y sin discrepancias abiertas. Haga coincidir exactamente el código de prueba y la unidad numérica. Deje la unidad en blanco en resultados codificados y cualitativos."
+        },
+        {
+          "label": "value",
+          "description": "Campo obligatorio con el formato del protocolo original. Use punto decimal, hasta 12 dígitos a cada lado y un cero inicial en las fracciones. Se conservan los ceros decimales finales y el cero negativo se guarda sin signo. Copie los códigos exactamente, incluidos los ceros iniciales. Las observaciones cualitativas admiten de 1 a 100 caracteres, sin caracteres de control ni =, +, - o @ al inicio. Se recortan los espacios exteriores."
+        },
+        {
+          "label": "qc, reason",
+          "description": "Use pass o hold en minúsculas. Un resultado retenido requiere un motivo y queda fuera de revisión hasta que una nueva revisión supere el control de calidad. Un resultado aprobado puede incluir un motivo. Use hasta 500 caracteres y omita los datos identificativos. Conserve la coma final si no hay motivo."
+        }
+      ]
+    },
+    {
+      "title": "Comprobación y vista previa",
+      "items": [
+        {
+          "label": "Estudio",
+          "description": "Obligatorio. Elija un estudio abierto en el que tenga acceso a los archivos. Los analistas y supervisores del laboratorio necesitan una asignación. Los administradores pueden trabajar en todos los estudios. Si el estudio tiene alguna prueba protegida, todos necesitan una autorización individual vigente. Resultados abre la lista de trabajo y Archivos de instrumentos abre la lista de recibos."
+        },
+        {
+          "label": "Archivo CSV",
+          "description": "Campo obligatorio. Seleccione o arrastre un archivo. Descargar plantilla CSV proporciona el encabezado INS1. La aplicación no conserva la carga ni su nombre. Archive los bytes originales fuera de la aplicación."
+        },
+        {
+          "label": "Comprobar archivo",
+          "description": "Un error de formato o encabezado devuelve el formulario sin registrar un intento. Si la estructura y el número de intento son válidos, una línea de resultados no válida registra de inmediato un rechazo de todo el intento. Un intento nuevo válido abre una vista previa sin recibo ni resultados guardados."
+        },
+        {
+          "label": "Vista previa",
+          "description": "El resumen muestra el código del estudio, el número de primeros resultados propuestos y cuántos quedan retenidos. Archivo del instrumento muestra Perfil, Origen, Serie, Intento y SHA-256 del archivo. La suma corresponde a los bytes exactos cargados, incluidos los saltos de línea y la posible marca de orden de bytes."
+        },
+        {
+          "label": "Resultados propuestos",
+          "description": "En Resultados propuestos, la columna Muestra indica el código de barras y, en un recipiente compartido, el código de prueba. Línea indica la línea física del archivo a partir de la 2. Prueba muestra el código publicado y el formato de esa fila. Valor del resultado muestra el valor exacto y, si es numérico, la unidad. Control de calidad y Motivo indican la decisión propuesta y su explicación, si la hay."
+        },
+        {
+          "label": "Confirmar importación",
+          "description": "La vista previa firmada es válida durante 15 minutos y pertenece a la cuenta que comprobó el archivo. La confirmación vuelve a comprobar el acceso, el bloqueo del estudio, el historial de intentos y cada solicitud de prueba. Si se acepta, guarda todos los primeros resultados y abre su recibo."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Desde el formulario, vuelva a Archivos de instrumentos. Desde la vista previa, vuelva al formulario sin registrar un intento."
+        }
+      ]
+    },
+    {
+      "title": "Repeticiones y cambios",
+      "paragraphs": [
+        "Un cambio en la protección de las pruebas o en su autorización invalida la vista previa para un nuevo intento. Compruebe el archivo de nuevo si conserva acceso al estudio abierto. Un cambio en la muestra o el bloqueo del estudio también pueden impedir la confirmación. Una confirmación denegada no crea un recibo ni consume un intento. Una nueva comprobación puede registrar un rechazo si falla una fila de resultados.",
+        "Con acceso vigente al estudio abierto, la coincidencia exacta de los bytes y del estudio, origen, serie e intento registrados devuelve el recibo original incluso tras intentos posteriores. Se rechazan bytes distintos para el mismo intento. Dos confirmaciones de la misma vista previa válida generan un solo recibo y un solo conjunto de primeros resultados. El acceso se comprueba antes de comparar el archivo con un intento anterior. La denegación de acceso no consume ningún número de intento.",
+        "Tras un rechazo, presente el archivo corregido completo con el número de intento siguiente, incluidas todas las líneas retenidas. Si se rechaza el intento 9999, conserve los archivos de origen y los recibos y use una serie nueva con el intento 1. Para una serie aceptada, corrija cada resultado en Resultados e indique el motivo.",
+        "Un nuevo registro, un cierre o un cambio de autorización puede invalidar la vista previa. Genere una nueva vista previa también tras la actualización para varias pruebas por recipiente. Una confirmación rechazada no consume el número de intento."
+      ]
+    }
+  ]
+}

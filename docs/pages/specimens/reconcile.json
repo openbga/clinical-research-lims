@@ -33,8 +33,9 @@
   "good_to_know": [
     "One visit has one recorded manifest. It cannot be edited after it is saved.",
     "An omitted item remains a separate line even when an extra container arrives.",
-    "A held arrival counts as received. It cannot enter the results worklist while held.",
-    "A date outside the visit window remains visible after staff finish the review."
+    "Expected items on hold or rejected count as received. Timing review can accept only specimens in Timing hold. Resolving an unsuitable or unexpected arrival rejects it.",
+    "A date outside the visit window remains visible after staff finish the review.",
+    "A shared container has one barcode and one receipt status for all its scheduled tests."
   ],
   "sections": [
     {
@@ -46,7 +47,7 @@
         },
         {
           "label": "Visit manifest",
-          "description": "Site and protocol version determine the context. Expected counts required items. Declared counts required items with barcodes. Expected items received includes held and rejected arrivals. Additional arrivals excludes aliquots."
+          "description": "Site and protocol version identify the schedule. Expected counts each planned container once. Declared counts planned containers with a barcode. Expected items received includes held and rejected arrivals. Additional arrivals excludes aliquots."
         },
         {
           "label": "Manifest reference, Dispatch time, Recorded by and Recorded",
@@ -54,7 +55,7 @@
         },
         {
           "label": "Status",
-          "description": "Awaiting dispatch means no declaration. Open discrepancies takes priority over Awaiting receipt. Reconciled means every declaration has been addressed and no question remains open. Missing items can be reconciled without receipt."
+          "description": "Awaiting dispatch means no declaration. Incomplete manifest means an expected container has no manifest line. Report the visit to a supervisor. Adding an extra arrival cannot replace that line. Open discrepancies takes priority over Awaiting receipt. Report On hold to a supervisor if the container has no open question. Reconciled means every declaration has been addressed and no question remains open. Missing items can be reconciled without receipt."
         }
       ]
     },
@@ -80,7 +81,7 @@
       "items": [
         {
           "label": "Expected containers",
-          "description": "Type and Test come from the scheduled requirement. Declared shows whether a barcode was supplied. Received is the receipt time. Status shows the laboratory decision. Select the container to act or inspect a discrepancy."
+          "description": "One row per expected physical container. Container uses the first test code until there is a barcode or omission line. Type comes from the published plan. Tests lists all scheduled codes, with the first test first. Declared shows whether a barcode was supplied. Received gives the receipt time. Status applies to the whole container. Open the barcode or line to act or inspect a discrepancy."
         },
         {
           "label": "Additional arrivals",
@@ -92,7 +93,8 @@
       "title": "Access and navigation",
       "paragraphs": [
         "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
-        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies."
+        "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies.",
+        "When Study locked appears you can open existing records. Dispatch, receipt and recording additional arrivals are unavailable."
       ]
     }
   ],
@@ -109,6 +111,9 @@
     "specimens/tests/test_views.py",
     "specimens/tests/test_services.py",
     "specimens/tests/test_collection.py",
-    "specimens/templates/specimens/reconcile.html"
+    "specimens/templates/specimens/reconcile.html",
+    "studies/locking.py",
+    "specimens/templatetags/specimen_ui.py",
+    "specimens/tests/test_grouped_containers.py"
   ]
 }

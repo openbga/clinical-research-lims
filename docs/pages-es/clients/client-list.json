@@ -1,0 +1,172 @@
+{
+  "title": "Organizaciones cliente",
+  "purpose": "Busque las organizaciones a las que presta servicios el laboratorio y consulte sus centros, contactos y cuentas del portal.",
+  "summary": "Aquí figuran las organizaciones que atiende el laboratorio, como consultas, clínicas, hospitales y laboratorios remitentes. Abra una para ver sus centros, contactos y cuentas del portal.",
+  "tasks": [
+    {
+      "title": "Encontrar una organización",
+      "steps": [
+        "Introduzca un nombre, código de cuenta, correo electrónico, teléfono o ciudad en [[Buscar]] y seleccione [[Aplicar]].",
+        "Seleccione el nombre de la organización para abrir su página."
+      ]
+    },
+    {
+      "title": "Añadir una organización",
+      "steps": [
+        "Seleccione [[Nueva organización]], escriba al menos el nombre de la organización y seleccione [[Crear organización]].",
+        "En la página de la organización, añada sus centros y contactos."
+      ]
+    },
+    {
+      "title": "Encontrar organizaciones sin contactos activos",
+      "steps": [
+        "Seleccione [[Más filtros]], elija Sin contacto activo en [[Contactos]] y seleccione [[Aplicar]]."
+      ]
+    },
+    {
+      "title": "Listar las organizaciones de un tipo o región",
+      "steps": [
+        "Seleccione [[Más filtros]], elija un [[Tipo de organización]] o escriba un [[Estado, provincia o región]] y seleccione [[Aplicar]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Todo el personal puede consultar la lista. Solo la supervisión del laboratorio, recepción de muestras y atención al cliente y la administración pueden añadir o modificar organizaciones.",
+    "Una organización inactiva permanece en la lista con sus registros e historial. Elija Activo en [[Estado]] para excluirla.",
+    "La búsqueda no incluye nombres de contactos, líneas de dirección, código postal, país ni notas internas.",
+    "Al seleccionar una dirección de correo electrónico, se abre su aplicación de correo. Esta página no envía mensajes."
+  ],
+  "sections": [
+    {
+      "title": "Búsqueda y acciones",
+      "items": [
+        {
+          "label": "Buscar",
+          "description": "Busca por nombre de la organización, código de cuenta, especialidad, correo electrónico general, teléfono principal, ciudad o región, sin distinguir mayúsculas de minúsculas. No busca contactos, líneas de dirección, código postal, país ni notas."
+        },
+        {
+          "label": "Estado",
+          "description": "Aparece junto a la búsqueda. Todos los estados y Todos incluyen las organizaciones activas e inactivas. Activo o Inactivo muestra solo las del estado seleccionado."
+        },
+        {
+          "label": "Tipo de organización",
+          "description": "En Más filtros puede elegir Cualquier tipo o uno de los siguientes: Consulta médica o de especialidad, Clínica o centro de salud, Centro de cirugía ambulatoria, Hospital o sistema de salud, Laboratorio remitente, Institución de investigación o académica, Organismo de salud pública o gubernamental, Departamento interno u Otro. Si elige un tipo, quedan fuera las organizaciones sin tipo registrado."
+        },
+        {
+          "label": "Estado, provincia o región",
+          "description": "En Más filtros. Admite texto libre. Muestra las organizaciones cuyo Estado, provincia o región coincide exactamente con lo que se escribe, sin distinguir mayúsculas de minúsculas. Escriba la región tal como se registró. Se excluyen las organizaciones sin región."
+        },
+        {
+          "label": "Contactos",
+          "description": "En Más filtros. Elija Cualquier contacto o Sin contacto activo. La segunda opción incluye organizaciones con todos los contactos inactivos o sin ningún contacto. Combínela con el estado Activo para excluir las organizaciones inactivas."
+        },
+        {
+          "label": "Nueva organización",
+          "description": "La supervisión del laboratorio, recepción de muestras y atención al cliente y la administración pueden crear una organización aquí. El resto del personal no ve el botón y el servidor rechaza sus solicitudes. El estado vacío ofrece la misma acción."
+        },
+        {
+          "label": "Enlace de la organización",
+          "description": "El nombre abre la página de la organización. En la ruta de navegación de esa página, el enlace Organizaciones cliente vuelve a la misma búsqueda, con sus filtros, orden y página."
+        },
+        {
+          "label": "Enlace de correo electrónico",
+          "description": "Abre su aplicación de correo electrónico. Esta página no envía mensajes."
+        }
+      ]
+    },
+    {
+      "title": "Columnas",
+      "items": [
+        {
+          "label": "Organización",
+          "description": "Es el nombre de la organización. El orden predeterminado es ascendente por nombre. Esta columna siempre aparece."
+        },
+        {
+          "label": "Código de cuenta",
+          "description": "Código corto asignado por el laboratorio a la organización, o un guion si no se indicó. Permite ordenar la lista."
+        },
+        {
+          "label": "Tipo",
+          "description": "Tipo de organización o un guion si no se indicó. Debajo aparecen la especialidad, si está registrada, y la indicación Parte de con el nombre de su organización matriz, si corresponde. Permite ordenar la lista. En pantallas de menos de 1366 píxeles queda oculta hasta que la active en Columnas."
+        },
+        {
+          "label": "Estado",
+          "description": "Activo o Inactivo. Permite ordenar la lista."
+        },
+        {
+          "label": "Correo electrónico",
+          "description": "Correo electrónico general o un guion si no se registró. Permite ordenar la lista."
+        },
+        {
+          "label": "Teléfono",
+          "description": "Teléfono principal o un guion si no se registró. Permite ordenar la lista."
+        },
+        {
+          "label": "Ciudad y Región",
+          "description": "Dos columnas de la dirección postal, con un guion si no hay valor. Ambas permiten ordenar la lista."
+        }
+      ]
+    },
+    {
+      "title": "Controles de la tabla",
+      "paragraphs": [
+        "El personal activo puede consultar la lista. Las cuentas del portal de clientes no tienen acceso. Un filtro no válido deja la lista sin filas y muestra «No se pueden aplicar estos filtros». Si no hay coincidencias o no hay registros, el mensaje indica qué hacer en cada caso. Un tamaño de página no admitido da un error y un valor de orden no admitido restaura el orden predeterminado."
+      ],
+      "items": [
+        {
+          "label": "Filtrar y ordenar (teléfonos)",
+          "description": "En pantallas estrechas, el botón Filtrar y ordenar agrupa los controles de búsqueda, filtros, Aplicar, Borrar todo, Columnas y los enlaces de ordenación, para que las filas ocupen el primer plano. El botón indica cuántos filtros se aplican y una línea a su lado resume los filtros y el orden actual."
+        },
+        {
+          "label": "Aplicar",
+          "description": "Combina la búsqueda y los filtros seleccionados en todas las organizaciones y vuelve a la primera página."
+        },
+        {
+          "label": "Más filtros",
+          "description": "Muestra los filtros Tipo de organización, Estado, provincia o región y Contactos. Permanece abierto mientras alguno esté activo o sea inválido."
+        },
+        {
+          "label": "Borrar todo / indicadores de filtros",
+          "description": "Borrar todo aparece cuando una búsqueda o un filtro está activo y vuelve a la página sin filtros. Si quita un indicador, solo elimina ese criterio. Los demás se conservan y se vuelve a la primera página."
+        },
+        {
+          "label": "Encabezados de columnas",
+          "description": "Los encabezados con enlace ordenan todos los registros coincidentes de todas las páginas."
+        },
+        {
+          "label": "Columnas",
+          "description": "Muestre, oculte o reordene columnas. Organización siempre queda visible. El diseño se guarda en su cuenta y se aplica también en otros equipos. Los datos, la búsqueda y el orden de la lista se conservan. Restablecer columnas restaura el diseño predeterminado."
+        },
+        {
+          "label": "Filas por página",
+          "description": "El valor predeterminado es 25. Puede elegir 25, 50 o 100 y seleccionar Mostrar. Si cambia el tamaño, vuelve a la primera página. Su cuenta conserva el tamaño y el orden elegidos."
+        },
+        {
+          "label": "Paginación",
+          "description": "Primera página, Página anterior, Página siguiente y Última página conservan los filtros y el orden. El pie indica el intervalo visible y el total de registros, con una indicación si los filtros están activos."
+        }
+      ]
+    },
+    {
+      "title": "Cuadro de diálogo de diseño de columnas",
+      "items": [
+        {
+          "label": "Casillas de columnas",
+          "description": "Los cambios se aplican de inmediato. Marque una columna para mostrarla o desmárquela para ocultarla. Las columnas que se muestran siempre quedan fijas."
+        },
+        {
+          "label": "Subir o bajar columna",
+          "description": "Cambia la posición de una columna en el orden que se muestra. También puede arrastrar los encabezados de columna que permiten moverse."
+        },
+        {
+          "label": "Restablecer columnas",
+          "description": "Restaura el orden y la visibilidad predeterminados de las columnas de esta tabla para su cuenta."
+        },
+        {
+          "label": "Listo / Cerrar",
+          "description": "Cierra el cuadro de diálogo. Los cambios de diseño ya se han aplicado y guardado. No se modifica ningún registro."
+        }
+      ]
+    }
+  ]
+}

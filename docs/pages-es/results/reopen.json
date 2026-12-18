@@ -1,0 +1,64 @@
+{
+  "title": "Reabrir solicitud",
+  "purpose": "Registre el motivo para retomar el trabajo en una solicitud de prueba cerrada.",
+  "summary": "Retome el trabajo en una solicitud de prueba cerrada. Se restablece el estado anterior y ambas decisiones quedan en el historial.",
+  "tasks": [
+    {
+      "title": "Reanudar el trabajo de la solicitud",
+      "steps": [
+        "Compruebe el código de barras, el código de prueba y el estado en el formulario. Lea el [[Motivo del cierre]].",
+        "Explique su decisión en [[Motivo]].",
+        "Seleccione [[Reabrir solicitud]]."
+      ]
+    },
+    {
+      "title": "Volver a la solicitud",
+      "steps": [
+        "Seleccione [[Cancelar]] para salir sin registrar una decisión."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una retención o devolución anterior sigue vigente tras la reapertura. El primer registro solo está disponible si la solicitud no tenía una observación previa.",
+    "Si registró alguna revisión de esta solicitud de prueba, otra persona autorizada debe registrar la decisión.",
+    "Si la solicitud cambia mientras trabaja, ábrala de nuevo y compruebe su estado antes de tomar otra decisión."
+  ],
+  "sections": [
+    {
+      "title": "Solicitud y acceso",
+      "paragraphs": [
+        "El formulario identifica el código de barras, la prueba, el estado actual, el estudio, la versión del protocolo, la visita, el tipo de muestra y el formato del resultado. Si ya hay un registro, compruebe su revisión, valor, decisión de control de calidad, autor y motivos de registro o revisión.",
+        "Compruebe el código de prueba junto con el código de barras. La decisión solo se aplica a la solicitud seleccionada de ese recipiente.",
+        "Los revisores y supervisores del laboratorio asignados pueden tomar esta decisión en un estudio abierto. Los administradores pueden actuar en cualquier estudio abierto. Una prueba protegida requiere una autorización nominativa vigente. Queda excluida toda persona que haya registrado alguna revisión de esta solicitud, incluidos los administradores.",
+        "La reapertura restablece el estado anterior al cierre, incluida cualquier retención o devolución. El historial conserva ambas decisiones, sus motivos y todas las revisiones y verificaciones anteriores."
+      ],
+      "items": [
+        {
+          "label": "Motivo del cierre",
+          "description": "Motivo registrado en el cierre actual. Léalo antes de decidir si retoma el trabajo."
+        }
+      ]
+    },
+    {
+      "title": "Decisión e historial",
+      "paragraphs": [
+        "Si la solicitud cambia mientras trabaja, Cambios sin guardar puede mostrar el Texto enviado como referencia. Seleccione Abrir solicitud de prueba y compruebe el estado antes de volver a empezar.",
+        "Si falta el motivo o no es válido, siga el mensaje del campo y vuelva a enviar el formulario. El texto introducido se conserva si la acción sigue disponible. Al abrir el cuadro de diálogo, el foco pasa a Motivo. Pulse Escape para cerrarlo. Si se le pregunta, confirme si quiere descartar lo escrito."
+      ],
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique el motivo de la decisión. Omita los datos identificativos y las asignaciones de tratamiento. El personal autorizado podrá leerlo en el historial."
+        },
+        {
+          "label": "Reabrir solicitud",
+          "description": "Registra la reapertura, el motivo, su cuenta y la hora. Se restablece el estado anterior de la prueba. El personal autorizado puede seguir consultando cualquier resultado y revisión anteriores."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a la solicitud de prueba sin registrar una decisión."
+        }
+      ]
+    }
+  ]
+}

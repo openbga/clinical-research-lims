@@ -1,0 +1,85 @@
+{
+  "id": "results-reopen",
+  "routes": [
+    "result-request-reopen"
+  ],
+  "title": "Reopen request",
+  "purpose": "Record why work should resume on one closed test request.",
+  "summary": "Resume work on one closed test request. The previous status returns, and both decisions stay in the history.",
+  "tasks": [
+    {
+      "title": "Resume work on the request",
+      "steps": [
+        "Check the barcode, test code and status on the form. Read the [[Closure reason]].",
+        "Explain your decision in [[Reason]].",
+        "Select [[Reopen request]]."
+      ]
+    },
+    {
+      "title": "Return to the request",
+      "steps": [
+        "Select [[Cancel]] to leave without recording a decision."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "An earlier hold or return is still in effect after reopening. First entry resumes only if the request had no earlier observation.",
+    "If you entered any revision for this test request, another authorized person must record the decision.",
+    "If the request changes while you work, open it again and check the status before starting a new decision."
+  ],
+  "sections": [
+    {
+      "title": "Request and access",
+      "paragraphs": [
+        "The form identifies the barcode, test, current status, study, protocol version, visit, specimen type and result format. If there is an earlier entry, check its revision, recorded value, QC decision, author and any entry or review reason.",
+        "Check the test code and barcode together. A decision applies only to the selected request on this container.",
+        "Assigned reviewers and laboratory supervisors can make this decision in an open study. Administrators can act across open studies. A protected test requires a current named grant. Anyone who entered any revision for this request is excluded, including an administrator.",
+        "Reopening restores the status that applied before closure, with any hold or return still in effect. The history retains both decisions, their reasons and all earlier revisions and reviews."
+      ],
+      "items": [
+        {
+          "label": "Closure reason",
+          "description": "The reason recorded with the current closure. Read it before deciding whether to resume work."
+        }
+      ]
+    },
+    {
+      "title": "Decision and history",
+      "paragraphs": [
+        "If this request changes while you work, Changes not saved may show Submitted text for reference. Select Open test request to check the current status before starting again.",
+        "If the reason is missing or invalid, follow the field message and submit again. The form retains any text you already entered while the action is still available. In the dialog, the Reason field receives focus when you open it. Press Escape to close the dialog. If asked, confirm whether to discard your typing."
+      ],
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain why you are making this decision. Leave out identifying details and treatment assignments. Authorized staff can read it in history."
+        },
+        {
+          "label": "Reopen request",
+          "description": "Records the reopening, the reason, your account and time. The test’s previous status returns. Any earlier result and review remain available to authorized readers."
+        },
+        {
+          "label": "Cancel",
+          "description": "Returns to the test request without recording a decision."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "results/urls.py",
+    "results/views.py",
+    "results/templates/results/action.html",
+    "results/templates/results/detail.html",
+    "results/forms.py",
+    "results/models.py",
+    "results/permissions.py",
+    "results/services.py",
+    "results/selectors.py",
+    "studies/masking.py",
+    "studies/locking.py",
+    "results/tests/test_request_history.py",
+    "results/tests/test_request_services.py",
+    "results/tests/test_request_views.py",
+    "e2e/test_multi_test_containers.py"
+  ]
+}

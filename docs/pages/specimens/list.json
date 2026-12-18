@@ -32,7 +32,8 @@
   "good_to_know": [
     "An omitted item uses a line number because the site declared no barcode.",
     "Use [[Find a visit]] when the site has yet to record dispatch.",
-    "A timing hold prevents result entry even after the laboratory records receipt."
+    "A timing hold prevents result entry even after the laboratory records receipt.",
+    "A shared container has one barcode and one receipt status for all its scheduled tests."
   ],
   "sections": [
     {
@@ -47,8 +48,8 @@
           "description": "The study code and collecting site identify the visit. The initial list includes every visible study in barcode order, unless a saved order applies."
         },
         {
-          "label": "Specimen type and Test",
-          "description": "The type describes the item. A test code comes from a protocol requirement. Extra arrivals and aliquots carry no scheduled test."
+          "label": "Specimen type and Tests",
+          "description": "The type describes the item. Tests lists all scheduled codes on one physical container, with the first test’s code first. Sort this column by that code. Search uses the barcode, manifest reference or study code. Extra arrivals and aliquots have no scheduled tests."
         },
         {
           "label": "Received or created",
@@ -111,6 +112,8 @@
     "specimens/templates/specimens/list.html",
     "core/grids.py",
     "core/lists.py",
-    "templates/includes/grid_toolbar.html"
+    "templates/includes/grid_toolbar.html",
+    "specimens/templatetags/specimen_ui.py",
+    "specimens/tests/test_grouped_containers.py"
   ]
 }

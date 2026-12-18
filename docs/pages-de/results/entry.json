@@ -1,0 +1,81 @@
+{
+  "title": "Ergebnis erfassen",
+  "purpose": "Erfassen Sie eine Beobachtung oder bearbeiten Sie ein gesperrtes, zurückgegebenes oder freigegebenes Ergebnis.",
+  "summary": "Geben Sie eine Zahl oder eine kurze Beobachtung ein oder wählen Sie einen Code. Bewerten Sie dann die Qualitätskontrolle. Ein späterer Eintrag fügt eine Revision hinzu. Alle bisherigen Werte bleiben erhalten.",
+  "tasks": [
+    {
+      "title": "Ergebnis zur Prüfung erfassen",
+      "steps": [
+        "Prüfen Sie Barcode, Studie, Visite und Testcode.",
+        "Prüfen Sie das [[Ergebnisformat]]. Geben Sie dann den [[Ergebniswert]] aus Ihrer Quelle ein oder wählen Sie ihn aus.",
+        "Wählen Sie [[Bestanden]] unter [[Qualitätskontrolle]] und anschließend [[Ergebnis speichern]]."
+      ]
+    },
+    {
+      "title": "Ergebnis sperren",
+      "steps": [
+        "Geben Sie den [[Ergebniswert]] ein und wählen Sie [[Zurückgestellt]] unter [[Qualitätskontrolle]].",
+        "Begründen Sie die Sperre im Feld [[Grund]].",
+        "Wählen Sie [[Ergebnis speichern]] für den ersten Eintrag oder [[Revision speichern]] für einen späteren Eintrag."
+      ]
+    },
+    {
+      "title": "Vorherigen Wert überarbeiten",
+      "steps": [
+        "Prüfen Sie das Feld [[Erfasster Wert]] und gegebenenfalls den Grund für die Rückgabe.",
+        "Geben Sie den [[Ergebniswert]] ein und bewerten Sie die [[Qualitätskontrolle]] erneut.",
+        "Begründen Sie die Änderung im Feld [[Grund]] und wählen Sie [[Revision speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine Sperre verhindert die Prüfung und neue Transfers, bis eine neue Revision die Qualitätskontrolle und anschließend die Prüfung besteht.",
+    "Eine neue Revision setzt Transfers für diesen Test aus, bis eine andere Person sie freigibt. Eine ungesendete Vorbereitung mit der früheren Freigabe wird gesperrt.",
+    "Das Protokoll der Visite legt Test, Format und gegebenenfalls die Einheit oder Codeliste fest. Wenn etwas nicht stimmt, brechen Sie ab und prüfen Sie die Probe.",
+    "Endet Ihr Zugriff auf einen geschützten Test während der Erfassung, wird das Speichern verweigert. Bitten Sie die Studienleitung, Ihren Zugriff zu prüfen.",
+    "Schließt jemand den Auftrag bei offenem Formular, erscheint [[Änderungen nicht gespeichert]]. Wählen Sie [[Testauftrag öffnen]] und prüfen Sie den Status."
+  ],
+  "sections": [
+    {
+      "title": "Erfassung und Revision",
+      "paragraphs": [
+        "Wenn eine Sperre das Speichern verhindert und Sie noch Zugriff haben, zeigt Übermittelter Text Ihre Eingaben. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen.",
+        "Eine Studiensperre verhindert neue Einträge und Änderungen. Wenden Sie sich an die Laboraufsicht, wenn eine Korrektur erforderlich ist.",
+        "Zugewiesene Analysten und die Laboraufsicht können Ergebnisse erfassen. Die Administration kann dies in allen Studien. Ergebnis erfassen beginnt die erste Beobachtung. Gesperrtes Ergebnis aktualisieren, Ergebnis korrigieren und Ergebnis ändern fügen nach einer Sperre, Rückgabe bzw. Freigabe eine neue Revision hinzu. Während eine Revision zur Prüfung aussteht, ist keine neue Erfassung möglich. Geschützte Tests erfordern zusätzlich eine gültige persönliche Zugriffsfreigabe. Das gilt auch, wenn Sie eine QK-Sperre bearbeiten, ein zurückgegebenes Ergebnis korrigieren oder eine frühere eigene Erfassung ändern.",
+        "Barcode und Testcode identifizieren die Beobachtung. Prüfen Sie Studie, Protokollversion, Visite, Probenart und Ergebnisformat. Eine Revision zeigt die jüngste Revisionsnummer, den erfassten Wert, gegebenenfalls die Einheit, die Qualitätsbewertung, die erfassende Person sowie etwaige Gründe für Erfassung oder Entscheidung.",
+        "Prüfen Sie den Testcode zusammen mit dem Barcode. Ein Behälter kann mehrere Aufträge mit unterschiedlichen Formaten und Status haben. Bei einem geschlossenen Auftrag muss eine berechtigte Person ihn wieder öffnen, bevor Sie die Erfassung fortsetzen können.",
+        "Ändert sich der Auftrag während der Bearbeitung, kann unter Änderungen nicht gespeichert der Übermittelte Text zur Orientierung erscheinen. Wählen Sie Testauftrag öffnen und prüfen Sie vor einem neuen Versuch den aktuellen Status."
+      ],
+      "items": [
+        {
+          "label": "Ergebniswert",
+          "description": "Für jedes Format erforderlich. Erfassen Sie eine tatsächliche Beobachtung. Trennen Sie ausstehende Arbeiten von Entscheidungen zur Qualitätskontrolle. Lassen Sie identifizierende Angaben und Behandlungszuweisungen weg."
+        },
+        {
+          "label": "Numerisch",
+          "description": "Geben Sie bis zu 12 Stellen vor und bis zu 12 Stellen nach dem Dezimalpunkt ein. Verwenden Sie ein führendes Minuszeichen für negative Zahlen und eine führende Null für Brüche unter eins. Nachgestellte Dezimalnullen bleiben erhalten. Buchstaben, Kommas und Exponenten sind unzulässig. Die Einheit ist vorgegeben."
+        },
+        {
+          "label": "Qualitativ",
+          "description": "Verwenden Sie eine Zeile mit 1 bis 100 Zeichen. Beginnen Sie nicht mit =, +, - oder @. Steuerzeichen und leere Beobachtungen sind unzulässig. Leerzeichen am Anfang und Ende werden entfernt. Innere Leerzeichen und Groß- und Kleinschreibung bleiben erhalten."
+        },
+        {
+          "label": "Kodiert",
+          "description": "Wählen Sie einen Code aus der veröffentlichten Liste der Visite. Das Labor sendet dem Sponsor den exakten Code einschließlich Groß- und Kleinschreibung und führender Nullen. Nur numerische Ergebnisse haben eine Einheit."
+        },
+        {
+          "label": "Qualitätskontrolle",
+          "description": "Bei jeder Revision erforderlich. Bestanden gibt den Eintrag zur unabhängigen Prüfung weiter. Zurückgestellt speichert den Wert und sperrt die Prüfung, bis eine spätere Revision die Qualitätskontrolle besteht. Das Labor trifft die Entscheidung."
+        },
+        {
+          "label": "Grund",
+          "description": "Bis zu 500 Zeichen. Bei jeder Sperre und bei jeder Revision nach dem ersten Eintrag erforderlich. Beim ersten bestandenen Eintrag optional. Lassen Sie personenbezogene Kennungen weg. Der Grund bleibt im Verlauf sichtbar."
+        },
+        {
+          "label": "Ergebnis speichern oder Revision speichern",
+          "description": "Speichert den Eintrag mit Ihrem Konto und dem Zeitpunkt. Eine Änderung muss den Wert, die numerische Genauigkeit oder die Bewertung der Qualitätskontrolle ändern. Wenn zuerst ein anderer Eintrag gespeichert wurde, öffnen Sie den Datensatz erneut und vergleichen Sie die neueste Revision vor der Erfassung. Abbrechen lässt den Datensatz unverändert."
+        }
+      ]
+    }
+  ]
+}

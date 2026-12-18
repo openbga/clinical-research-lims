@@ -1,0 +1,74 @@
+{
+  "title": "Consigner la réponse",
+  "purpose": "Consignez la décision du promoteur pour un fichier livré.",
+  "summary": "Consignez une seule décision d’acceptation ou de rejet pour l’ensemble du fichier. Vérifiez l’étude, le promoteur et le numéro du transfert dans la réponse avant d’enregistrer.",
+  "tasks": [
+    {
+      "title": "Consigner une acceptation",
+      "steps": [
+        "Sélectionnez [[Accepté]] dans [[Décision du promoteur]].",
+        "Saisissez la référence du promoteur dans [[Référence de réponse]].",
+        "Sélectionnez [[Consigner la réponse]]."
+      ]
+    },
+    {
+      "title": "Consigner un rejet",
+      "steps": [
+        "Sélectionnez [[Rejeté]] dans [[Décision du promoteur]].",
+        "Saisissez la [[Référence de réponse]] et résumez le problème dans [[Motif]].",
+        "Sélectionnez [[Consigner la réponse]]. Revenez à l’étude pour vérifier les résultats et la spécification avant de préparer un fichier de remplacement."
+      ]
+    },
+    {
+      "title": "Traiter une réponse divergente",
+      "steps": [
+        "Sélectionnez [[Annuler]] et clarifiez la décision avec le promoteur.",
+        "Revenez lorsque vous avez une décision unique pour l’ensemble du fichier."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seul un fichier remis dont la réponse est en attente peut recevoir une décision. La décision enregistrée est définitive.",
+    "Un rejet rend les libérations admissibles à nouveau disponibles pour préparer un fichier de remplacement à livrer séparément.",
+    "Omettez les noms, les codes des participants et les résultats d’analyse dans la référence et le motif.",
+    "Consignez la décision finale séparément des accusés de réception. Les comparaisons en cours restent dans la file de vérification."
+  ],
+  "sections": [
+    {
+      "title": "Avant d’enregistrer",
+      "paragraphs": [
+        "Les responsables des données et les responsables de la supervision du laboratoire interviennent dans les études auxquelles ils sont affectés. Les administrateurs peuvent intervenir dans toutes les études. Le portail des centres ne donne pas accès aux transferts. Dans une étude comportant des analyses protégées, il faut une autorisation nominative en cours de validité pour consigner une réponse, même si le fichier d’origine a été envoyé avant la protection de la première analyse.",
+        "Vérifiez le CSV ou le paquet EDC livré, le code de l’étude et le promoteur. Pour consigner une décision, la livraison doit être enregistrée et aucune réponse ne doit avoir été saisie. Les décisions partielles sont indisponibles.",
+        "Les acceptations ou rejets par ligne et la décision finale sont des opérations distinctes. La consignation de la décision conserve tous les écarts et toutes les vérifications des accusés de réception."
+      ]
+    },
+    {
+      "title": "Réponse du promoteur",
+      "items": [
+        {
+          "label": "Décision du promoteur",
+          "description": "Obligatoire. Accepté clôt la livraison. Rejeté conserve le fichier d’origine et permet d’en préparer un autre à partir des libérations actuellement admissibles. Les corrections approuvées priment sur les valeurs antérieures."
+        },
+        {
+          "label": "Référence de réponse",
+          "description": "Obligatoire. Utilisez le code de référence du promoteur, jusqu’à 120 caractères. Omettez les noms et les informations sur les participants."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire en cas de rejet, facultatif en cas d’acceptation. Saisissez jusqu’à 500 caractères. Omettez les noms, les codes des participants et les valeurs des résultats."
+        },
+        {
+          "label": "Consigner la réponse",
+          "description": "Consigne la décision, le compte et l’heure dans l’Historique. Si une réponse a déjà été consignée entre-temps, vérifiez le statut actuel du transfert. Le fichier d’origine est conservé. L’étude doit être ouverte."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient au transfert sans consigner de réponse."
+        }
+      ],
+      "paragraphs": [
+        "Si le verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, Texte soumis affiche votre saisie à titre de référence. Sélectionnez Annuler puis, si demandé, Ignorer les modifications pour quitter sans enregistrer."
+      ]
+    }
+  ]
+}

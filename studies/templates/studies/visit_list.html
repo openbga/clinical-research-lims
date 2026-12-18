@@ -1,41 +1,41 @@
 {% extends "base.html" %}
-{% load ui %}
-{% block page_intro %}Review planned visits, received containers and unresolved discrepancies.{% endblock %}
+{% load ui i18n %}
+{% block page_intro %}{% translate "Review planned visits, received containers and unresolved discrepancies." %}{% endblock %}
 {% block content %}
-{% panel title="Visits" table=True hidden_title=True %}
-  {% grid_toolbar label="Filter visits" grid="studies.visits" invalid=filter_form.errors chips=active_filters sort=sort %}
-  {% list_results items=page_obj noun="visits" filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title="No scheduled visits" empty_body="Register a coded participant under a published protocol to create the expected visits." %}
+{% panel title=_("Visits") table=True hidden_title=True heading_id="visits-heading" %}
+  {% grid_toolbar label=_("Filter visits") grid="studies.visits" invalid=filter_form.errors chips=active_filters sort=sort %}
+  {% list_results items=page_obj noun=_("visits") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path no_results_title=_("No visits match these filters") empty_title=_("No scheduled visits") empty_body=_("Register a coded participant under a published protocol to create the expected visits.") %}
   <div class="vr-table-wrap">
     <table class="table table-hover vr-table" data-vr-grid="studies.visits" data-vr-grid-version="3" aria-labelledby="visits-heading">
       <thead><tr>
-        {% sort_header label="Visit" asc="visit" desc="-visit" col="visit" locked=True %}
-        {% sort_header label="Scheduled" asc="scheduled" desc="-scheduled" col="scheduled" %}
-        {% sort_header label="Status" asc="status" desc="-status" col="status" %}
-        {% sort_header label="Study" asc="study" desc="-study" col="study" %}
-        {% sort_header label="Participant" asc="participant" desc="-participant" col="participant" %}
-        {% sort_header label="Site" asc="site" desc="-site" col="site" %}
-        {% sort_header label="Received" asc="received" desc="-received" col="received" %}
-        {% sort_header label="Open discrepancies" asc="open" desc="-open" col="open" %}
+        {% sort_header label=_("Visit") asc="visit" desc="-visit" col="visit" locked=True %}
+        {% translate "Scheduled" context "visit date column" as scheduled_date %}{% sort_header label=scheduled_date asc="scheduled" desc="-scheduled" col="scheduled" %}
+        {% sort_header label=_("Status") asc="status" desc="-status" col="status" %}
+        {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+        {% sort_header label=_("Participant") asc="participant" desc="-participant" col="participant" %}
+        {% sort_header label=_("Site") asc="site" desc="-site" col="site" %}
+        {% sort_header label=_("Received") asc="received" desc="-received" col="received" %}
+        {% sort_header label=_("Open discrepancies") asc="open" desc="-open" col="open" %}
       </tr></thead>
       {% chosen_query_string as list_query %}<tbody>
       {% for visit in page_obj %}
         <tr>
-          <th scope="row"><a class="vr-row-link" href="{% url 'visit-detail' visit.pk %}{% if list_query %}?list={{ list_query|urlencode:'' }}{% endif %}">{{ visit.label }}<span class="visually-hidden"> for {{ visit.participant.code }} in {{ visit.participant.study.code }}</span></a></th>
+          <th scope="row"><a class="vr-row-link" href="{% url 'visit-detail' visit.pk %}{% if list_query %}?list={{ list_query|urlencode:'' }}{% endif %}">{{ visit.label }}<span class="visually-hidden">{% blocktranslate with participant=visit.participant.code study=visit.participant.study.code %} for {{ participant }} in {{ study }}{% endblocktranslate %}</span></a></th>
           <td class="vr-nowrap"><time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time></td>
           <td>
             {{ visit.get_status_display }}
-            {% if visit.status == "scheduled" %}<br><span class="vr-muted small">{{ visit.dispatched|yesno:"Dispatch recorded,Awaiting dispatch" }}</span>{% endif %}
+            {% if visit.status == "scheduled" %}<br><span class="vr-muted small">{% if visit.dispatched %}{% translate "Dispatch recorded" %}{% else %}{% translate "Awaiting dispatch" %}{% endif %}</span>{% endif %}
           </td>
           <td><a href="{% url 'study-detail' visit.participant.study_id %}">{{ visit.participant.study.code }}</a></td>
           <td><a href="{% url 'participant-detail' visit.participant_id %}">{{ visit.participant.code }}</a></td>
           <td>{{ visit.participant.site.name }}<br><span class="vr-muted small">{{ visit.participant.site.client.name }}</span></td>
           <td class="text-end">
             {% if visit.status == "scheduled" %}
-              {{ visit.received }} of {{ visit.expected }}<br><span class="vr-muted small">{{ visit.accepted }} accepted</span>
-            {% else %}{{ visit.expected }} planned{% endif %}
+              {% blocktranslate with received=visit.received expected=visit.expected %}{{ received }} of {{ expected }}{% endblocktranslate %}<br><span class="vr-muted small">{% blocktranslate count count=visit.accepted %}{{ count }} accepted{% plural %}{{ count }} accepted{% endblocktranslate %}</span>
+            {% else %}{% blocktranslate count count=visit.expected %}{{ count }} planned{% plural %}{{ count }} planned{% endblocktranslate %}{% endif %}
           </td>
           <td class="text-end">
-            {% if visit.open_count %}<a href="{% url 'reconcile-visit' visit.pk %}">{{ visit.open_count }} open<span class="visually-hidden"> for {{ visit.label }}, {{ visit.participant.code }}, {{ visit.participant.study.code }}</span></a>{% else %}None{% endif %}
+            {% if visit.open_count %}<a href="{% url 'reconcile-visit' visit.pk %}">{% blocktranslate with count=visit.open_count %}{{ count }} open{% endblocktranslate %}<span class="visually-hidden">{% blocktranslate with visit=visit.label participant=visit.participant.code study=visit.participant.study.code %} for {{ visit }}, {{ participant }}, {{ study }}{% endblocktranslate %}</span></a>{% else %}{% translate "None" context "visit with no open discrepancies" %}{% endif %}
           </td>
         </tr>
       {% endfor %}

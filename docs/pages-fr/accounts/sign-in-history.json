@@ -1,0 +1,143 @@
+{
+  "title": "Historique des connexions",
+  "purpose": "Consultez les connexions et déconnexions de votre compte, ainsi que les tentatives échouées ou refusées, pour repérer celles que vous ne reconnaissez pas.",
+  "summary": "Consultez les connexions et déconnexions des 90 derniers jours ainsi que les tentatives échouées ou refusées. Repérez les événements que vous ne reconnaissez pas.",
+  "tasks": [
+    {
+      "title": "Vérifier les connexions que vous ne reconnaissez pas",
+      "steps": [
+        "Ouvrez [[Historique des connexions]] dans le menu du compte.",
+        "Consultez l’heure, le navigateur et l’adresse de chaque [[Connexion]]. [[Ce navigateur]] indique la connexion de votre session en cours.",
+        "Si une session vous est inconnue, fermez-la dans [[Sessions ouvertes]], puis changez votre mot de passe. Un compte de démonstration partagé peut contenir les connexions d’autres visiteurs."
+      ]
+    },
+    {
+      "title": "Examiner les tentatives infructueuses",
+      "steps": [
+        "Repérez les entrées [[Échec de la connexion]], [[Trop de tentatives infructueuses]], [[Connexion refusée]] ou [[Échec de la réauthentification]] et consultez leurs [[Détails]].",
+        "Si elles ne sont pas de vous, changez votre mot de passe et prévenez votre contact de sécurité, ou le laboratoire si vous utilisez le portail. Le mot de passe d’un compte partagé est fixe."
+      ]
+    },
+    {
+      "title": "Comprendre pourquoi une session a pris fin",
+      "steps": [
+        "Repérez l’entrée [[Déconnexion]] à cette heure. Les [[Détails]] indiquent le motif, par exemple Inactivité, Nouveau mot de passe ou Session terminée par l’administration."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous seul voyez l’historique de votre compte. Un mot de passe erroné saisi avec un identifiant qui correspond à plusieurs comptes ou à aucun ne figure dans aucun historique.",
+    "Aucune entrée ne conserve ce que vous avez saisi comme mot de passe, code, nom d’utilisateur ou adresse e-mail.",
+    "Le navigateur et l’adresse proviennent des informations signalées par le navigateur et le réseau. Elles peuvent être inexactes.",
+    "Les entrées sont conservées sans modification ni suppression.",
+    "Dans un compte de démonstration partagé, le navigateur et l’adresse des autres visiteurs portent la mention « Non affiché »."
+  ],
+  "sections": [
+    {
+      "title": "Accès à cette page",
+      "paragraphs": [
+        "Tout compte connecté, du personnel ou du portail client, peut ouvrir Historique des connexions depuis le menu du compte ou le lien au bas de Sessions ouvertes. Seules les entrées du compte connecté sont listées. Aucun autre compte ne peut les consulter, y compris un administrateur ou un superutilisateur.",
+        "Si votre session est limitée à la configuration d’un second facteur ou au remplacement d’un mot de passe signalé comme compromis, le menu masque l’historique et son ouverture vous renvoie à l’étape requise.",
+        "Cette page est en lecture seule. Pour fermer une session, ouvrez Sessions ouvertes."
+      ]
+    },
+    {
+      "title": "Colonnes",
+      "items": [
+        {
+          "label": "Date et heure",
+          "description": "Date et heure de l’entrée selon l’horloge de la base de données, dans le fuseau horaire du laboratoire. Pour la déconnexion d’une session ayant atteint une limite, indique l’instant où la limite a été atteinte, qui peut être antérieur à l’enregistrement de l’entrée. Voir Règles et historique."
+        },
+        {
+          "label": "Événement",
+          "description": "Type d’événement, décrit dans Événements et détails. Les entrées « Échec de la connexion », « Connexion refusée », « Trop de tentatives infructueuses » et « Échec de la réauthentification » s’affichent sous forme d’avertissements. La mention « Ce navigateur » marque uniquement l’entrée Connexion de la session où vous lisez cette page."
+        },
+        {
+          "label": "Détails",
+          "description": "Pour une connexion, indique les facteurs validés. Pour un échec, indique ce qui a été refusé. Pour une connexion refusée ou une déconnexion, indique le motif. Si l’information est inconnue, « Non enregistré » s’affiche."
+        },
+        {
+          "label": "Navigateur",
+          "description": "Le navigateur et son système, par exemple Firefox sous Windows, sont déterminés d’après les renseignements fournis par le navigateur. « Navigateur inconnu » s’affiche si rien ne permet de le reconnaître. Pour une déconnexion, il s’agit du navigateur signalé à la connexion. Dans un compte de démonstration partagé, les autres sessions portent la mention « Non affiché »."
+        },
+        {
+          "label": "Adresse",
+          "description": "Adresse réseau d’origine de la requête d’après les informations de l’installation. Si un serveur mandataire est utilisé, l’installation doit savoir auquel faire confiance. Sinon, toutes les entrées affichent l’adresse du serveur mandataire. Pour une déconnexion, l’adresse est celle signalée à la connexion. « Non enregistré » s’affiche si aucune adresse n’est disponible. Dans un compte de démonstration partagé, les autres sessions portent la mention « Non affiché »."
+        },
+        {
+          "label": "Activité récente",
+          "description": "Titre du panneau. Le nombre à côté du titre compte les entrées affichées."
+        },
+        {
+          "label": "Vérifier les tentatives infructueuses",
+          "description": "Avertissement au-dessus de la liste lorsqu’elle contient une entrée « Échec de la connexion », « Connexion refusée », « Trop de tentatives infructueuses » ou « Échec de la réauthentification ». Il indique leur nombre et la marche à suivre si elles ne sont pas de vous. Il est masqué dans un compte de démonstration partagé."
+        },
+        {
+          "label": "Aucune activité enregistrée pour le moment",
+          "description": "Ce message s’affiche si aucune activité n’a été enregistrée pour le compte dans les 90 derniers jours, par exemple si vous ne vous êtes pas connecté pendant cette période."
+        }
+      ]
+    },
+    {
+      "title": "Événements et détails",
+      "items": [
+        {
+          "label": "Connexion",
+          "description": "Une session a commencé. Dans Détails figurent les facteurs validés, à savoir « Mot de passe », « Mot de passe et application d’authentification », « Mot de passe et code de récupération », « Code reçu par e-mail », « Code reçu par e-mail et application d’authentification » ou « Code reçu par e-mail et code de récupération ». « Non enregistré » apparaît si les étapes sont inconnues, par exemple si une session a été ouverte par une version antérieure encore en cours d’exécution pendant la mise à jour de l’installation."
+        },
+        {
+          "label": "Connexion refusée",
+          "description": "Le mot de passe ou le code reçu par e-mail a été accepté, mais la connexion a été refusée. « Mot de passe signalé comme compromis » signifie que le mot de passe a été utilisé seul alors qu’un superutilisateur l’avait signalé. La session a pris fin dès son ouverture. « Compte désactivé » signifie qu’un mot de passe correct ou un code reçu par e-mail a été fourni pour un compte désactivé, ou que le compte a été désactivé pendant la connexion. Aucune session utilisable n’a été ouverte. L’entrée est consignée pour le compte dont le mot de passe ou le code a été accepté."
+        },
+        {
+          "label": "Échec de la connexion",
+          "description": "La tentative de connexion a échoué. Les détails possibles sont « Mot de passe refusé », « Code de l’application d’authentification ou code de récupération refusé » pour l’étape qui accepte l’un ou l’autre de ces codes, ou « Code reçu par e-mail refusé »."
+        },
+        {
+          "label": "Trop de tentatives infructueuses",
+          "description": "La limite d’échecs a bloqué la tentative avant de vérifier le mot de passe ou le code, lors de la connexion ou lorsqu’une page l’a demandé de nouveau. L’entrée indique « Tentative refusée avant la vérification du mot de passe » ou « Tentative refusée avant la vérification du code ». Une seule entrée est ajoutée au plus par minute pour la même étape et la même adresse. Les refus supplémentaires sur cette minute n’ajoutent aucune entrée."
+        },
+        {
+          "label": "Échec de la réauthentification",
+          "description": "Vous étiez connecté lorsqu’un mot de passe ou un code vous a été redemandé et refusé. Cela peut arriver lors de la configuration ou du retrait d’une application d’authentification, dans Confirmer votre identité avant d’enregistrer un changement de compte ou de rôle dans la console d’administration, ou avant de modifier les limites de session ou la règle du second facteur dans Paramètres de sécurité. Le refus du mot de passe actuel sur Modifier le mot de passe, y compris dans la console d’administration, compte aussi. L’entrée indique « Mot de passe refusé » ou « Code de l’application d’authentification ou code de récupération refusé »."
+        },
+        {
+          "label": "Déconnexion",
+          "description": "Une session a pris fin. Les motifs affichés sont Via « Se déconnecter » (dans le menu du compte ou dans la console d’administration), « Inactivité », « Durée maximale de la session atteinte », « Compte désactivé », « Nouveau mot de passe », « Nouvelle connexion dans le même navigateur », « Déconnexion depuis une autre session » (dans Sessions ouvertes), « Session terminée par l’administration », « Mot de passe signalé comme compromis » et « Limite de session détectée lors d’une modification » (une modification en cours d’enregistrement a détecté que la session avait atteint une limite et le navigateur a été déconnecté)."
+        }
+      ]
+    },
+    {
+      "title": "Contenu de l’historique",
+      "paragraphs": [
+        "Le début et la fin de chaque session sont consignés, quel que soit le motif de la fin. Une tentative échouée ou bloquée par la limite d’échecs n’est consignée dans l’historique que si le nom d’utilisateur ou l’adresse e-mail fournie désigne un seul compte, indépendamment de la casse. Si la saisie correspond à plusieurs comptes ou à aucun, elle ne figure que dans le journal des connexions de l’installation. Une connexion refusée est consignée pour le compte dont le mot de passe ou le code reçu par e-mail a été accepté. Les codes refusés et les échecs de réauthentification sont consignés pour le compte déjà identifié à cette étape.",
+        "Aucune entrée ne contient de mot de passe ni de code, ni le texte saisi comme nom d’utilisateur ou adresse e-mail.",
+        "L’historique ne conserve pas les tentatives bloquées par le plafond de requêtes par adresse avant lecture du formulaire, les confirmations d’identité refusées après trop de tentatives du compte dans la même minute, les formulaires de code par e-mail envoyés sans code, les codes saisis après expiration de la tentative, ni les demandes de code par e-mail. Les tentatives encore traitées par une version antérieure pendant sa mise à jour ne figurent pas non plus dans l’historique. Les sessions que cette version ouvre ou termine y sont toutefois consignées.",
+        "Le navigateur et l’adresse sont ceux signalés par la requête. Ils indiquent sa provenance apparente et ne constituent pas une preuve à eux seuls."
+      ]
+    },
+    {
+      "title": "Comptes de démonstration partagés",
+      "paragraphs": [
+        "Un compte de démonstration partagé, dont le mot de passe est publié sur la page de connexion, est aussi utilisé par d’autres visiteurs. Les événements de ces visiteurs figurent dans son historique. Le navigateur et l’adresse sont visibles uniquement pour la session en cours, avec la mention « Non affiché » pour les autres entrées. Un avis l’explique et l’avertissement sur les tentatives infructueuses est masqué. Les connexions et les échecs d’autres visiteurs y sont normaux. Le mot de passe ne peut pas être changé et les autres sessions ne peuvent pas être fermées depuis ce compte."
+      ]
+    },
+    {
+      "title": "Règles et historique",
+      "paragraphs": [
+        "La liste présente au plus les 100 entrées les plus récentes des 90 derniers jours, selon l’horloge de la base de données, de la plus récente à la plus ancienne.",
+        "La base de données refuse toute modification ou suppression des entrées. Les comptes sont désactivés. Si un compte est supprimé par un autre moyen, son historique reste conservé. L’application ne fixe aucune durée de conservation.",
+        "La base de données consigne la connexion ou la déconnexion au moment même où elle ouvre ou ferme la session. Si une session atteint une limite, elle est enregistrée comme déconnectée à l’heure où la limite a été atteinte, même si cela est constaté plus tard, par exemple lors d’une nouvelle connexion du compte ou à l’ouverture suivante d’une page dans cette session.",
+        "Le journal des connexions de l’installation, un journal d’exploitation distinct, consigne aussi les connexions."
+      ]
+    },
+    {
+      "title": "Si vous ne reconnaissez pas une entrée",
+      "paragraphs": [
+        "Pour une connexion que vous n’avez pas effectuée, fermez cette session dans Sessions ouvertes, changez votre mot de passe depuis le menu du compte pour fermer aussi les autres sessions, puis prévenez la personne chargée de la sécurité au laboratoire, ou le laboratoire si vous utilisez le portail client. Cette procédure ne s’applique pas aux comptes de démonstration partagés.",
+        "Si vous ne reconnaissez pas des tentatives infructueuses, quelqu’un essaie peut-être votre nom d’utilisateur ou votre adresse e-mail. Changez votre mot de passe si vous pensez qu’il est connu et prévenez le même contact. Dans Authentification à deux facteurs, configurer une application d’authentification rend le mot de passe seul insuffisant pour se connecter. Dans un compte de démonstration partagé, le mot de passe et les paramètres d’authentification à deux facteurs sont fixes et les tentatives infructueuses d’autres visiteurs sont normales.",
+        "Vérifiez le fuseau horaire et les heures avant de conclure. Une session laissée ouverte dans un navigateur se termine pour « Inactivité » ou « Durée maximale de la session atteinte »."
+      ]
+    }
+  ]
+}

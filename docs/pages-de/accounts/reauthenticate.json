@@ -1,0 +1,63 @@
+{
+  "title": "Zugriff bestätigen",
+  "purpose": "Bestätigen Sie vor einer sensiblen Kontoaktion erneut Ihre Identität.",
+  "summary": "Bestätigen Sie Ihr Passwort vor einer sensiblen Kontoänderung, etwa an der Zwei-Faktor-Authentifizierung.",
+  "tasks": [
+    {
+      "title": "Bestätigen und fortfahren",
+      "steps": [
+        "Geben Sie Ihr aktuelles [[Passwort]] ein.",
+        "Wählen Sie [[Bestätigen]]. Die begonnene Aktion wird fortgesetzt."
+      ]
+    },
+    {
+      "title": "Mit der Authenticator-App bestätigen",
+      "steps": [
+        "Wählen Sie [[Verwenden Sie eine Authentifizierungs-App oder einen Code]], wenn Sie diese Möglichkeit eingerichtet haben."
+      ]
+    },
+    {
+      "title": "Vergessenes Passwort wiederherstellen",
+      "steps": [
+        "Wählen Sie [[Passwort vergessen?]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Geben Sie hier Ihr aktuelles Passwort ein.",
+    "Eine Bestätigung gilt fünf Minuten als aktuell.",
+    "Die Zahl der fehlgeschlagenen Passwortversuche ist begrenzt.",
+    "Ein hier abgelehntes Passwort erscheint im Anmeldeverlauf im Kontomenü als „Erneute Authentifizierung fehlgeschlagen“."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Passwort",
+          "description": "Geben Sie das aktuelle Passwort für das angemeldete Konto ein. Das Feld ist erforderlich."
+        },
+        {
+          "label": "Bestätigen",
+          "description": "Erfasst eine aktuelle Identitätsprüfung und setzt den geschützten Vorgang fort oder führt zurück zum Ziel in der Anwendung. Bei einem falschen Passwort bleibt die Aktion gesperrt. Die Zahl der Versuche ist begrenzt."
+        },
+        {
+          "label": "Passwort vergessen?",
+          "description": "Öffnet die Passwortwiederherstellung über den Hinweis am Feld für das aktuelle Passwort."
+        },
+        {
+          "label": "Alternative Optionen",
+          "description": "Ist die Bestätigung per Code eingerichtet, öffnet „Verwenden Sie eine Authentifizierungs-App oder einen Code“ die erneute Identitätsprüfung mit dem Faktor. Das ursprünglich vorgesehene Ziel bleibt erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Verfügbarkeit",
+      "paragraphs": [
+        "Erfordert eine Anmeldung und die Möglichkeit, sich per Passwort zu bestätigen. Ohne verwendbares Passwort wird auf eine verfügbare Faktormethode umgeleitet. Steht keine Methode zur erneuten Bestätigung bereit, wird die Anfrage verweigert. Nach erfolgreicher Prüfung kann eine vorgemerkte Aktion weiterlaufen. Die Seite kann auch ohne vorgemerkte Aktion geöffnet werden. Sensible Aktionen für die Zwei-Faktor-Authentifizierung setzen eine aktuelle Bestätigung voraus, standardmäßig aus den letzten fünf Minuten.",
+        "Eine hier erteilte Passwortbestätigung gilt für dieselben fünf Minuten auch auf Formularen, die vor Änderungen an Zugriff oder Sicherheitseinstellungen „Identität bestätigen“ verlangen. Dazu zählen die Kontoverwaltung, Sitzungsgrenzen und die Regel für den zweiten Anmeldefaktor. Alle eingerichteten Faktoren des Kontos müssen in diesen fünf Minuten bestätigt worden sein, bei einer Authenticator-App also zusätzlich ein Code. Nach einer Bestätigung auf jenen Formularen entfällt hier innerhalb derselben fünf Minuten die erneute Abfrage.",
+        "Ein hier abgelehntes Passwort erscheint im Anmeldeverlauf als „Erneute Authentifizierung fehlgeschlagen“ mit dem Grund „Passwort nicht akzeptiert“. Verweigert das Versuchslimit schon die Prüfung, erscheint „Zu viele fehlgeschlagene Versuche“ mit dem Grund „Vor der Passwortprüfung verweigert“, höchstens einmal pro Minute für dieselbe Adresse. Das Passwort wird nie gespeichert."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "title": "Formulaire d’organisme client",
+  "purpose": "Créez un organisme client, ou modifiez son nom, son code de compte, son type, sa spécialité, son organisme de rattachement, son responsable de compte, ses coordonnées, son adresse postale et ses notes internes. En modification, vous pouvez aussi définir son statut.",
+  "summary": "Créez un organisme client ou modifiez ses données, dont son type, sa spécialité, son organisme de rattachement et son responsable de compte. La modification exige un motif et permet de désactiver l’organisme.",
+  "tasks": [
+    {
+      "title": "Créer un organisme",
+      "steps": [
+        "Saisissez le [[Nom de l’organisme]]. Les autres champs sont facultatifs.",
+        "Sélectionnez [[Créer l’organisme]]. La page de l’organisme s’ouvre pour vous permettre d’ajouter ses centres et ses contacts."
+      ]
+    },
+    {
+      "title": "Modifier un organisme",
+      "steps": [
+        "Modifiez les données, puis indiquez le [[Motif de la modification]].",
+        "Sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Rattacher un organisme à un autre",
+      "steps": [
+        "Sélectionnez l’[[Organisme de rattachement]], par exemple le réseau de santé ou le groupe médical auquel il appartient, puis le [[Type d’organisme]].",
+        "En modification, indiquez le [[Motif de la modification]] et sélectionnez [[Enregistrer les modifications]]."
+      ]
+    },
+    {
+      "title": "Désigner la personne qui suit le compte",
+      "steps": [
+        "Choisissez le [[Responsable de compte]] parmi le personnel du laboratoire. Indiquez un motif en cas de modification, puis enregistrez."
+      ]
+    },
+    {
+      "title": "Cesser de travailler avec un organisme",
+      "steps": [
+        "Décochez [[Actif]], indiquez le motif, puis enregistrez. Ses dossiers et son historique restent consultables."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seuls la supervision du laboratoire, la réception des échantillons et le service aux clients, et l’administration peuvent ouvrir ce formulaire.",
+    "Un organisme ne peut être rattaché ni à lui-même ni à l’un de ses organismes membres. Un tel rattachement est refusé.",
+    "Le responsable de compte doit avoir un compte actif du personnel du laboratoire et un rôle. Le code de compte doit être unique s’il est renseigné.",
+    "Pour enregistrer, modifiez au moins une information et indiquez un motif. Les deux apparaissent dans l’historique de l’organisme.",
+    "Si l’organisme a été modifié depuis l’ouverture du formulaire, l’enregistrement est refusé et votre saisie est conservée. Rechargez la page et vérifiez le dossier."
+  ],
+  "sections": [
+    {
+      "title": "Champs",
+      "paragraphs": [
+        "Le formulaire est organisé en Organisme, Coordonnées de l’organisme, Adresse postale et Notes. En modification s’ajoutent Statut et Motif et historique. Les espaces de début et de fin sont retirés du nom, du code de compte, du téléphone, de la ville et du code postal avant l’enregistrement. Conservez uniquement les coordonnées nécessaires au travail, car elles concernent une personne."
+      ],
+      "items": [
+        {
+          "label": "Nom de l’organisme",
+          "description": "Obligatoire, jusqu’à 160 caractères."
+        },
+        {
+          "label": "Code de compte",
+          "description": "Facultatif, jusqu’à 40 caractères. Code court attribué à l’organisme par le laboratoire. Si un autre organisme utilise le même code, même s’il lui est attribué au moment où vous enregistrez, la saisie est refusée avec « Un autre organisme client utilise déjà ce code de compte. »"
+        },
+        {
+          "label": "Type d’organisme",
+          "description": "Facultatif. Choisissez Cabinet médical ou spécialisé, Clinique ou centre de santé, Centre de chirurgie ambulatoire, Hôpital ou réseau de santé, Laboratoire adresseur, Établissement de recherche ou d’enseignement supérieur, Organisme de santé publique ou organisme gouvernemental, Service interne ou Autre. Le type figure sur la page de l’organisme et dans la liste des clients où il sert aussi de filtre."
+        },
+        {
+          "label": "Spécialité",
+          "description": "Texte libre facultatif, jusqu’à 80 caractères. Spécialité clinique principale des demandes adressées au laboratoire, le cas échéant. Par exemple, dermatologie, gastro-entérologie, urologie ou santé des femmes. La spécialité est visible sur la page de l’organisme et dans la liste des clients et peut être recherchée dans la liste. Le laboratoire utilise ses propres termes sans vérification dans une liste."
+        },
+        {
+          "label": "Organisme de rattachement",
+          "description": "Facultatif. Choisissez Aucun organisme de rattachement s’il n’y en a pas. Il s’agit du réseau de santé, du groupe médical ou du réseau auquel l’organisme est rattaché. Saisissez une partie du nom pour choisir un organisme existant. Il est impossible de rattacher un organisme à lui-même ou à l’un de ses membres, quel que soit leur niveau dans le groupe. Tout rattachement qui créerait une boucle est refusé avec un message. En modification, l’organisme courant ne figure pas parmi les choix. Le rattachement est vérifié quand il est défini ou modifié."
+        },
+        {
+          "label": "Responsable de compte",
+          "description": "Facultatif. Choisissez Aucun responsable de compte si personne n’est chargé de suivre l’organisme. Le responsable doit disposer d’un compte actif avec l’un des huit rôles du personnel. Un compte du portail client ou un compte inactif est refusé avec le message « Sélectionnez un compte actif du personnel du laboratoire comme responsable de compte. » Lors de l’affectation ou de son changement, le compte est contrôlé à l’enregistrement. Une personne partie reste affichée avec la mention « inactif » et reste affectée si d’autres informations changent. Seuls les comptes actifs dotés d’un rôle du personnel sont proposés pour la remplacer."
+        },
+        {
+          "label": "Adresse e-mail générale",
+          "description": "Facultatif. L’adresse e-mail partagée de l’organisme doit être valide."
+        },
+        {
+          "label": "Téléphone principal",
+          "description": "Facultatif, jusqu’à 40 caractères, affichés tels qu’ils ont été saisis."
+        },
+        {
+          "label": "Adresse et complément d’adresse, bâtiment ou boîte postale",
+          "description": "Facultatifs, jusqu’à 160 caractères chacun."
+        },
+        {
+          "label": "Ville, État, province ou région, Code postal et Pays",
+          "description": "Facultatifs. L’adresse est internationale et se saisit en texte libre. Ville, État, province ou région et Pays acceptent jusqu’à 80 caractères chacun. Code postal accepte jusqu’à 20 caractères. Aucune liste de choix ni aucun format particulier n’est imposé. Laissez Pays vide s’il s’agit du pays du laboratoire."
+        },
+        {
+          "label": "Notes internes",
+          "description": "Facultatif. Notes pour le personnel du laboratoire, invisibles pour le client."
+        },
+        {
+          "label": "Actif",
+          "description": "Uniquement en modification. Décochez cette option pour conserver les dossiers et l’historique tout en retirant les visites de l’organisme du portail. Les comptes du portail conservent leur propre statut Actif. Les personnes qui peuvent se connecter gardent accès à l’annuaire de l’organisme sur l’accueil."
+        },
+        {
+          "label": "Motif de la modification",
+          "description": "Obligatoire en modification. Le motif est conservé avec le changement dans l’historique de l’organisme."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrement",
+      "items": [
+        {
+          "label": "Créer l’organisme / Enregistrer les modifications",
+          "description": "Créer l’organisme figure sur le formulaire de création et Enregistrer les modifications sur celui de modification. Les deux enregistrent et ouvrent la page de l’organisme. Toute création et modification est consignée dans l’audit avec l’auteur et l’heure. Pour une modification, les valeurs avant et après sont aussi consignées, dont le type, le rattachement et le responsable de compte. Sans modification, « Modifiez au moins une information avant d’enregistrer. » s’affiche. Si votre rôle permettant de gérer les organismes clients vous est retiré pendant l’enregistrement, celui-ci est refusé."
+        },
+        {
+          "label": "Annuler",
+          "description": "Renvoie sans enregistrer à la liste des clients en création, ou à la page de l’organisme en modification."
+        },
+        {
+          "label": "Saisie conservée après la déconnexion",
+          "description": "Le formulaire de création conserve pendant 24 heures votre saisie si une limite de session vous déconnecte. Elle ne reste que dans ce navigateur et uniquement pour votre compte. À votre prochaine connexion, elle est restituée une seule fois dans le même formulaire. La saisie du formulaire de modification n’est pas conservée. Les fichiers, les mots de passe et les champs contenant des données de patients ne sont jamais conservés."
+        },
+        {
+          "label": "Modification par une autre personne",
+          "description": "Si l’organisme a changé depuis l’ouverture du formulaire, l’enregistrement est refusé avec le message « Cet organisme client a été modifié. Rechargez la page et vérifiez le dossier actuel. » Cela arrive également si une valeur laissée inchangée n’est plus proposée, par exemple si le responsable de compte a été remplacé et désactivé."
+        },
+        {
+          "label": "Avis d’organisme inactif",
+          "description": "Tant que l’organisme est enregistré comme inactif, le formulaire de modification indique que ses dossiers et son historique restent consultables."
+        }
+      ]
+    }
+  ]
+}

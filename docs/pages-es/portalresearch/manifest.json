@@ -1,0 +1,95 @@
+{
+  "title": "Manifiesto de envío",
+  "purpose": "Revise la declaración original de envío de una visita del estudio.",
+  "summary": "Compruebe lo que el centro declaró para esta visita. El manifiesto conserva los códigos de barras originales y las omisiones confirmadas mientras el laboratorio registra las llegadas y atiende las consultas.",
+  "tasks": [
+    {
+      "title": "Comprobar la declaración original",
+      "steps": [
+        "Compruebe los códigos del estudio y del participante junto con [[Centro]] y [[Programada]].",
+        "Compruebe la [[Referencia del manifiesto]] y la [[Hora de envío]].",
+        "Compare los [[Códigos de prueba]] de cada línea con [[Código de barras declarado]] o el estado [[No enviado]]."
+      ]
+    },
+    {
+      "title": "Comprobar qué pasó después del envío",
+      "steps": [
+        "Siga el enlace [[visita]] cerca de la parte superior de la página.",
+        "Revise [[Recipientes]] para ver las llegadas y [[Consultas del laboratorio]] para ver las preguntas sobre el envío."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "[[Manifiesto registrado]] indica que se guardó la declaración. Para confirmar la llegada, consulte la recepción en la visita.",
+    "[[Registro]] indica cuándo se guardó la declaración. Puede ser posterior a la [[Hora de envío]].",
+    "La declaración original es de solo lectura. Si detecta un error, comunique al laboratorio el código del estudio y la [[Referencia del manifiesto]].",
+    "[[Fuera del intervalo]] se refiere a la fecha de toma. Consulte la [[visita]] para ver el estado actual de las consultas."
+  ],
+  "sections": [
+    {
+      "title": "Detalles del envío",
+      "paragraphs": [
+        "Cada visita tiene como máximo un manifiesto original. Para consultarlo necesita acceso vigente al centro y que la organización, el centro y su asignación al estudio sigan activos. Si pierde el acceso al centro, tampoco podrá consultar los manifiestos que registró. Pida al laboratorio que revise su acceso si un enlace deja de funcionar."
+      ],
+      "items": [
+        {
+          "label": "Manifiesto registrado",
+          "description": "Existe una declaración para el código del estudio, el código del participante y la visita que aparecen arriba, incluso si el centro no envió nada. Cuando aparece Estudio bloqueado, puede seguir consultando el manifiesto con su acceso vigente al centro. Para solicitar una corrección, comuníquese con el laboratorio."
+        },
+        {
+          "label": "Referencia del manifiesto",
+          "description": "Referencia del envío o del centro indicada en la declaración. Puede abarcar más de una visita."
+        },
+        {
+          "label": "Centro",
+          "description": "El nombre del centro del participante y su código en el estudio."
+        },
+        {
+          "label": "Versión del protocolo",
+          "description": "La versión del calendario publicado que establece los requisitos de la visita."
+        },
+        {
+          "label": "Programada",
+          "description": "La fecha prevista para la visita."
+        },
+        {
+          "label": "Intervalo planificado",
+          "description": "La primera y la última fecha permitidas por el protocolo de la visita, ambas incluidas. Si aparece una sola fecha, el intervalo se limita a ese día. La zona horaria que aparece debajo de las fechas es la del laboratorio."
+        },
+        {
+          "label": "Hora de toma de muestra",
+          "description": "La hora real que se indicó para la visita. Desconocida significa que no se introdujo una hora y no fue posible comparar la fecha. Si se indicó una hora, aparece en la zona horaria del laboratorio que se usó para declarar el envío."
+        },
+        {
+          "label": "Fuera del intervalo",
+          "description": "La fecha de toma fue anterior o posterior al intervalo planificado según la zona horaria registrada. Cada código de barras declarado abre su propia consulta sobre el momento de la toma. La fecha y hora originales siguen visibles después de la revisión."
+        },
+        {
+          "label": "Hora de envío",
+          "description": "La hora en que el centro envió los recipientes declarados o, si no envió nada, la hora en que registró la omisión."
+        },
+        {
+          "label": "Registro",
+          "description": "La hora a la que el sistema guardó el manifiesto. Aparece por separado de la hora indicada para el envío."
+        }
+      ]
+    },
+    {
+      "title": "Recipientes declarados",
+      "items": [
+        {
+          "label": "Códigos de prueba y Tipo de muestra",
+          "description": "Una fila por recipiente físico previsto. Códigos de prueba muestra todas las pruebas programadas del recipiente, empezando por el código de la primera. Consulte al laboratorio si no hay líneas. El total incluye los recipientes omitidos."
+        },
+        {
+          "label": "Código de barras declarado",
+          "description": "El código de barras original de esa línea. No enviado indica que la declaración confirmó que el centro omitió ese recipiente."
+        },
+        {
+          "label": "Visita",
+          "description": "Use el enlace visita o el nombre de la visita situado encima del encabezado para ver las decisiones de recepción vigentes, las llegadas imprevistas y las consultas para el centro. Visitas del estudio vuelve a la lista."
+        }
+      ]
+    }
+  ]
+}
