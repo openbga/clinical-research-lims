@@ -10,7 +10,7 @@ from results import services
 from results.models import RepeatRequest, ResultReview
 from results.selectors import released_results, result_worklist
 from results.tests.factories import make_grouped_team, release_result, worker
-from results.tests.test_masking import lock, masking_decisions
+from results.tests.test_masking import lock, masking_decisions, reads
 from results.tests.test_ranges import limits, main
 from results.tests.test_request_views import proof, url
 from studies.closeout import checklist
@@ -234,3 +234,37 @@ def test_repeat_invalidates_review_and_legacy_forms(team, client):
     )
     assert b"Changes not saved" in response.content and target.results().count() == 1
     assert enter(team, first, "3.40", repeat=repeat).observation == 2
+
+
+def test_reads_follow_the_displayed_measurement_and_repeat_note(team, client):
+    target = team.specimen.test_requests.get()
+    first = release_result(team.specimen, team.analyst, team.reviewer)
+    repeat = ask(team, first, "other", note="Repeat note")
+    client.force_login(team.analyst)
+    entry = client.get(url(target, "entry"))
+    assert reads(entry).filter(object_type="results.repeatrequest", object_id=repeat.pk).exists()
+    second = enter(team, first, "3.39", repeat=repeat)
+    services.review_result(
+        actor=team.reviewer,
+        request_id=target.pk,
+        expected_revision=2,
+        decision="release",
+        reported_id=first.pk,
+        reason="Original reading confirmed",
+    )
+
+    def read_results(action):
+        response = client.get(url(target, action))
+        return set(
+            reads(response).filter(object_type="results.result").values_list("object_id", flat=True)
+        )
+
+    for action in ("detail", "entry", "repeat"):
+        assert read_results(action) == {str(first.pk), str(second.pk)}
+
+    third = enter(team, second, "3.410")
+    client.force_login(team.reviewer)
+    assert read_results("review") == {str(r.pk) for r in (first, second, third)}
+    masking_decisions(team)()
+    assert not read_results("detail")
+    assert not reads(client.get(url(target, "review"))).exists()

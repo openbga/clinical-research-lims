@@ -243,6 +243,15 @@ the storage position. If you roll back to older code, pause custody changes unti
 worker supports storage again. Keep the migrated schema and compare specimen inventories
 with the same application version on both sides of a restore.
 
+## Deploying repeat analysis
+
+Apply the results migration and retire all older workers before requesting a repeat
+or adding a repeat count to a sponsor specification. Reopen pending result forms.
+Existing measurements belong to observation 1 and keep their original revisions.
+Once a repeat exists, keep the migrated schema. During recovery, keep result and
+transfer work offline until every worker understands the reviewer's selection.
+Older versions can report the last entry instead of the chosen observation.
+
 ## Deploying result masking
 
 1. Back up the deployment. Apply the accounts and studies migrations. Replace every

@@ -85,7 +85,9 @@
   {% history_panel events=history class="vr-break-anywhere" empty_title=_("No entries yet") %}
     {% fill count %}{{ specimen.barcode }} · {{ test_request.requirement.test_code }}{% endfill %}
     {% for entry in history %}
-      {% if entry.action %}
+      {% if entry.requested_at %}
+        {% history_item title=_("Repeat requested") detail=entry.get_category_display at=entry.requested_at actor=entry.actor by=_("Recorded by") reason=entry.note %}
+      {% elif entry.action %}
         {% if entry.action == "close" %}{% translate "Closed without result" as decision %}{% else %}{% translate "Request reopened" as decision %}{% endif %}
         {% history_item title=decision at=entry.recorded_at actor=entry.actor by=_("Recorded by") reason=entry.reason %}
       {% else %}
@@ -99,9 +101,6 @@
           {% else %}
             {% history_item title=returned_label at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
           {% endif %}
-        {% endif %}
-        {% if entry.repeat %}
-          {% history_item title=_("Repeat requested") detail=entry.repeat.get_category_display at=entry.repeat.requested_at actor=entry.repeat.actor by=_("Recorded by") reason=entry.repeat.note %}
         {% endif %}
       {% endif %}
     {% endfor %}

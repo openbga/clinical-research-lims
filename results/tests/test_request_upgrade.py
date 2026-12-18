@@ -12,8 +12,9 @@ from django.db import DatabaseError, connection, connections, transaction
 from django.db.migrations.executor import MigrationExecutor
 from django.utils import timezone
 
-from results.models import RequestDisposition, Result
+from results.models import RepeatRequest, RequestDisposition, Result
 from results.models import TestRequest as Request
+from results.services import request_repeat
 from results.tests.factories import make_grouped_visit, release_result
 from specimens.tests.factories import make_specimen
 
@@ -338,3 +339,18 @@ def test_range_snapshot_blocks_reverse(restore_schema, team):
     # The failed reverse stops at 0008, before the repeat columns exist.
     result.refresh_from_db(fields=["range_on", "range_indicator"])
     assert result.range_indicator == "none" and result.range_on
+
+
+@pytest.mark.django_db(transaction=True)
+def test_repeat_blocks_reverse_even_before_measurement(restore_schema, team):
+    first = release_result(team.specimen, team.analyst, team.reviewer)
+    repeat = request_repeat(
+        actor=team.analyst,
+        request_id=team.specimen.test_requests.get().pk,
+        expected_revision=1,
+        category="qc",
+    )
+    with pytest.raises(DatabaseError, match="Cannot discard repeat requests"):
+        migrate(("results", "0008_result_range"))
+    assert RepeatRequest.objects.get() == repeat
+    assert Result.objects.get() == first

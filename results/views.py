@@ -184,7 +184,20 @@ def _history(row, revisions):
     for revision in revisions:
         history.append(revision)
         history.extend(decisions[revision.pk])
+        # A repeat can follow a reopening. Once requested, it blocks any
+        # further dispositions on this revision.
+        if hasattr(revision, "repeat"):
+            history.append(revision.repeat)
     return history
+
+
+def _note_current(request, context):
+    latest = context.get("latest")
+    access.note(request, AccessKind.RECORD, target=latest or context["target"])
+    if latest:
+        access.note(request, AccessKind.RECORD, target=latest.reported)
+        if hasattr(latest, "repeat"):
+            access.note(request, AccessKind.RECORD, target=latest.repeat)
 
 
 @login_required
@@ -212,7 +225,7 @@ def result_detail(request, pk, *, legacy=False):
             context["closure"] = context["history"][-1]
         if context["history"]:
             access.note(request, AccessKind.HISTORY, target=context["target"])
-    access.note(request, AccessKind.RECORD, target=context.get("latest") or context["target"])
+    _note_current(request, context)
     return render(request, "results/detail.html", context)
 
 
@@ -275,7 +288,7 @@ def _show_action(request, context, form, intent, *, locked=False, stale=False):
                 "submitted": form.submitted_text(),
             },
         )
-    access.note(request, AccessKind.RECORD, target=latest or context["target"])
+    _note_current(request, context)
     if intent == "entry":
         row = context["test_request"]
         day, version = ranges.for_entry(row, row.specimen.visit.participant.study_id)
@@ -284,6 +297,7 @@ def _show_action(request, context, form, intent, *, locked=False, stale=False):
         access.note(request, AccessKind.HISTORY, target=context["test_request"])
     if intent == "review" and context["prior_release"]:
         access.note(request, AccessKind.RECORD, target=context["prior_release"])
+        access.note(request, AccessKind.RECORD, target=context["prior_release"].reported)
     if intent == Disposition.REOPEN:
         closure = context["test_request"].dispositions.last()
         access.note(request, AccessKind.RECORD, target=closure)
