@@ -28,6 +28,14 @@
         "Enter [[Result value]] and choose [[Quality control]] again.",
         "Explain the change in [[Reason]] and select [[Save revision]]."
       ]
+    },
+    {
+      "title": "Record the repeat measurement",
+      "steps": [
+        "On the test request, check the repeat reason and select [[Record repeat]].",
+        "Enter [[Result value]] and choose [[Quality control]] again.",
+        "Add a [[Reason]] for the new entry and select [[Save revision]]."
+      ]
     }
   ],
   "good_to_know": [
@@ -52,11 +60,12 @@
         "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving.",
         "A study lock prevents new entries and amendments. Contact a supervisor if a correction is needed.",
         "Assigned analysts and laboratory supervisors can enter results. Administrators can do this in all studies. Record result starts the first observation. Update held result, Correct result and Amend result add a new revision after a hold, return or release respectively. Entry is unavailable while a revision awaits review. Protected tests also require a current named grant, including when you update a hold, correct a return or amend a result you previously entered.",
-        "The barcode and test code identify the observation. Check the study, protocol version, visit, specimen type and result format. A revision shows the latest number, recorded value, any unit, QC disposition, entrant and any entry or review reason.",
+        "Check the study, protocol version, visit, specimen type and result format. A revision shows the latest number, recorded value, any unit, QC disposition, entrant and any entry or review reason.",
         "Confirm the test code as well as the barcode. A container can have several requests with different formats and statuses. A closed request must be reopened by an authorized person before entry can resume.",
         "If this request changes while you work, Changes not saved may show Submitted text for reference. Select Open test request to check the current status before starting again."
       ],
       "items": [
+        {"label": "Record repeat", "description": "Each repeat starts a numbered observation, even if its value matches an earlier one. Revision numbers continue across the request. An amendment revises the observation chosen for release. After a hold or return, correct the latest entry."},
         {"label": "Result value", "description": "Required for every format. Record an actual observation. Keep missing work and QC decisions separate. Leave out identifying details and treatment assignments."},
         {"label": "Numeric", "description": "Enter up to 12 digits before the decimal point and up to 12 after. Use a leading minus sign for negative numbers and a leading zero for fractions under one. Trailing decimal zeros are preserved. Letters, commas and exponents are rejected. The unit is fixed."},
         {"label": "Qualitative", "description": "Use one line of 1 to 100 characters. Do not start with =, +, - or @. Control characters and blank observations are rejected. Outer spaces are trimmed. Internal spaces and case are preserved."},

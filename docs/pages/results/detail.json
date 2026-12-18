@@ -18,21 +18,24 @@
       "steps": [
         "Compare [[Current result]] with [[History]].",
         "Select [[Review result]], choose a decision and give a reason for any return.",
+        "To release after a repeat, choose the [[Reported observation]] and explain your choice in [[Reason]].",
         "Select [[Record decision]]."
       ]
     },
     {
-      "title": "Resolve a hold or return",
+      "title": "Request and record a repeat",
       "steps": [
-        "Read the reason above the result.",
-        "Select [[Update held result]] or [[Correct result]].",
-        "Enter a new observation and a reason, then select [[Save revision]]."
+        "Select [[Request repeat]], choose a reason and add any required reference or note.",
+        "Confirm with [[Request repeat]].",
+        "Once the measurement is available, open the test request and select [[Record repeat]].",
+        "Enter the value, quality decision and reason, then select [[Save revision]]."
       ]
     },
     {
-      "title": "Amend a released result",
+      "title": "Correct an entry",
       "steps": [
-        "Select [[Amend result]] and check the previous value.",
+        "Check the previous value and any reason for a hold or return.",
+        "Select [[Update held result]], [[Correct result]] or [[Amend result]].",
         "Enter the new value and quality decision, explain the change and select [[Save revision]]."
       ]
     },
@@ -65,7 +68,7 @@
       "title": "Reading this page",
       "items": [
         {"label": "Results", "description": "The breadcrumb returns to the worklist. The page shows the barcode, latest status, study code and test code. The revision number appears when you can read the saved result."},
-        {"label": "Current result", "description": "The specimen link and type identify the material received. Before entry, check the receipt time and any reporting unit. After entry, the latest value appears with the quality control disposition, author, time and any reason. A reviewed revision also shows the reviewer and time."},
+        {"label": "Current result", "description": "Check the specimen link, type, receipt time and any unit before entry. After entry, check the value, quality decision, author, time and any reason. After release, the value is the one the reviewer chose. The reviewer and review time appear with the decision."},
         {"label": "Result format", "description": "The visit’s original requirement sets the format. Numeric shows the reported precision and unit. Qualitative displays the recorded text. Coded displays the selected code exactly, including leading zeros."},
         {"label": "Study visit", "description": "Study code, protocol version, coded participant and visit identify the schedule in use. The visit link opens that record."},
         {"label": "History", "description": "Read oldest first. Each revision shows the recorded value, any unit, quality decision, time, author and optional reason. Spacing within a qualitative observation is preserved. The review immediately below it shows who released or returned that revision, when and why. A return or amendment leaves earlier records intact. Closure and reopening each add an event with the account, time and reason. No entries yet appears until the first observation or decision."},
@@ -77,9 +80,21 @@
       "paragraphs": [
         "Study locked preserves your current read access. New revisions, review, closure and reopening are unavailable.",
         "Analysts, reviewers and laboratory supervisors can open results in assigned studies. Administrators can open them across studies. Everyone needs a current named grant to read protected observations or their history. Reads are recorded.",
-        "Analysts and laboratory supervisors can record the first result, update a held entry, correct a return or amend a release. A submitted result awaits review before another entry can be made.",
+        "Analysts and laboratory supervisors can record the first result, update a held entry, correct a return or amend a release. They can also request and record a repeat.",
         "Reviewers and laboratory supervisors can decide on a passed observation if another person entered every revision. Administrators may perform both roles, subject to the same independence rule. Only actions available to you in the current state appear.",
         "A new revision always requires a reason. A hold or return shows its reason above the details. The amendment notice identifies the previous release while its replacement is pending."
+      ]
+    },
+    {
+      "title": "Repeat analysis",
+      "paragraphs": [
+        "A repeat pauses new transfers of this test until independent release. An unsent file containing the earlier release is blocked."
+      ],
+      "items": [
+        {"label": "Request repeat", "description": "You can request another measurement after a hold, return or release, or while a result awaits review. The request must be open and cannot already be awaiting a repeat."},
+        {"label": "Record repeat", "description": "While awaiting a repeat, enter the new value, QC decision and reason. The observation number increases with each repeat. A correction adds a revision to one observation."},
+        {"label": "Repeat count", "description": "Counts additional measurements recorded for this test. Corrections keep the same count. Use the history to check who requested each repeat, when and why. It retains every measurement, including values left out of the sponsor file."},
+        {"label": "Reported observation", "description": "After a repeat, check the independent reviewer’s selection and justification. Only the selected value goes into the sponsor file."}
       ]
     },
     {
@@ -89,7 +104,7 @@
         "Check the test code and barcode together. A decision applies only to the selected request on this container."
       ],
       "items": [
-        {"label": "Close without result", "description": "Closure is available while awaiting first entry, on QC hold or returned for correction, provided the request has never had a release. An entry awaiting independent review must first be released or returned."},
+        {"label": "Close without result", "description": "Closure is available while awaiting first entry, on QC hold or returned for correction, provided the request has never had a release. An open repeat blocks closure until a new observation is recorded."},
         {"label": "Closed without result", "description": "The Test request panel shows the Closure reason and, if an entry exists, the Last unreleased value. A closed request produces no sponsor row."},
         {"label": "Reopen request", "description": "Reopening restores the status that applied before closure, with any hold or return still in effect. The history retains both decisions, their reasons and all earlier revisions and reviews."}
       ]

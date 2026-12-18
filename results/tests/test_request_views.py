@@ -256,6 +256,9 @@ def test_closure_history_keeps_decision_order_before_and_after_held_entries(grou
     assert "Source absent" not in str(list(AuditEvent.objects.values()))
     save(client, row, "reopen", reason="Resume held entry")
     assert b"Update held result" in client.get(url(row)).content
+    save(client, row, "repeat", category="instrument", note="Repeat after repair")
+    history = client.get(url(row)).content.split(b'vr-timeline"', 1)[1]
+    assert history.index(b"Resume held entry") < history.index(b"Repeat after repair")
 
 
 def test_no_closing_pending_or_amended_releases(group, client):

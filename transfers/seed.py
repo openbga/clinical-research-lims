@@ -46,7 +46,8 @@ def seed_records(ctx):
                     "range_upper": "RANGE_UPPER",
                     "range_indicator": "RANGE_INDICATOR",
                     "specimen_condition": "SPECIMEN_CONDITION",
+                    "repeat_count": "REPEAT_COUNT",
                 },
                 test_codes=spec.test_codes,
-                reason="Use the sponsor’s ASSAY heading and include ranges and specimen condition.",
+                reason="Use ASSAY and include ranges, specimen condition and repeat count.",
             )

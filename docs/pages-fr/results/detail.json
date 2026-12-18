@@ -16,21 +16,24 @@
       "steps": [
         "Comparez le [[Résultat actuel]] avec l’[[Historique]].",
         "Sélectionnez [[Vérifier le résultat]], prenez une décision et indiquez un motif en cas de renvoi.",
+        "Pour libérer le résultat après une répétition, choisissez l’[[Observation retenue]] et justifiez votre choix dans [[Motif]].",
         "Sélectionnez [[Enregistrer la décision]]."
       ]
     },
     {
-      "title": "Traiter un blocage ou un renvoi",
+      "title": "Demander et saisir une répétition",
       "steps": [
-        "Lisez le motif affiché au-dessus du résultat.",
-        "Sélectionnez [[Actualiser le résultat bloqué]] ou [[Corriger le résultat]].",
-        "Saisissez une nouvelle observation et un motif, puis sélectionnez [[Enregistrer la révision]]."
+        "Sélectionnez [[Demander une répétition]], choisissez un motif et ajoutez la référence ou la note requise.",
+        "Confirmez avec [[Demander une répétition]].",
+        "Lorsque la mesure est disponible, ouvrez la demande d’analyse et sélectionnez [[Saisir la répétition]].",
+        "Indiquez la valeur, la décision de contrôle qualité et le motif, puis sélectionnez [[Enregistrer la révision]]."
       ]
     },
     {
-      "title": "Modifier un résultat libéré",
+      "title": "Corriger une saisie",
       "steps": [
-        "Sélectionnez [[Modifier le résultat]] et vérifiez la valeur précédente.",
+        "Vérifiez la valeur précédente et le motif éventuel du blocage ou du renvoi.",
+        "Choisissez [[Actualiser le résultat bloqué]], [[Corriger le résultat]] ou [[Modifier le résultat]].",
         "Saisissez la nouvelle valeur et la conclusion du contrôle qualité, expliquez la modification et sélectionnez [[Enregistrer la révision]]."
       ]
     },
@@ -68,7 +71,7 @@
         },
         {
           "label": "Résultat actuel",
-          "description": "Le lien et le type d’échantillon identifient le matériel reçu. Avant la saisie, vérifiez l’heure de réception et l’unité éventuelle. Après la saisie, la dernière valeur apparaît avec la conclusion du contrôle qualité, la personne qui l’a saisie, la date et l’heure et le motif éventuel. Une révision vérifiée indique également par qui et quand elle l’a été."
+          "description": "Avant la saisie, vérifiez le lien et le type d’échantillon, l’heure de réception et l’unité éventuelle. Après la saisie, vérifiez la valeur, la conclusion du contrôle qualité, l’auteur, l’heure et le motif éventuel. Après la libération, la valeur affichée est celle retenue par le vérificateur. La décision indique qui a vérifié le résultat et quand."
         },
         {
           "label": "Format du résultat",
@@ -93,9 +96,33 @@
       "paragraphs": [
         "Étude verrouillée conserve vos droits de lecture actuels. Les nouvelles révisions, les vérifications, la clôture et la réouverture sont indisponibles.",
         "Les analystes, les vérificateurs et les responsables de la supervision du laboratoire peuvent ouvrir les résultats des études qui leur sont attribuées. Les administrateurs peuvent les ouvrir dans toutes les études. La lecture d’observations protégées ou de leur historique exige pour tous une autorisation nominative en cours de validité. Les consultations sont enregistrées.",
-        "Les analystes et les responsables de la supervision du laboratoire peuvent saisir le premier résultat, actualiser une saisie bloquée, corriger un résultat renvoyé ou modifier un résultat libéré. Tout résultat soumis doit passer en vérification avant une nouvelle saisie.",
+        "Les analystes et les responsables de la supervision du laboratoire peuvent saisir le premier résultat, actualiser une saisie bloquée, corriger un résultat renvoyé ou modifier un résultat libéré. Ils peuvent aussi demander et saisir une répétition.",
         "Les vérificateurs et les responsables de la supervision du laboratoire peuvent statuer sur une observation conforme si toutes les révisions ont été saisies par d’autres personnes. Les administrateurs peuvent exercer les deux rôles selon la même règle d’indépendance. Seules les actions disponibles pour vous dans le statut actuel s’affichent.",
         "Toute nouvelle révision nécessite un motif. Le motif d’un blocage ou d’un renvoi apparaît au-dessus des détails. L’avis de modification indique la libération précédente tant que son remplacement est en attente."
+      ]
+    },
+    {
+      "title": "Répétition de l’analyse",
+      "paragraphs": [
+        "Une répétition suspend les nouveaux transferts de cette analyse jusqu’à la libération indépendante. Un fichier non envoyé contenant la libération précédente est bloqué."
+      ],
+      "items": [
+        {
+          "label": "Demander une répétition",
+          "description": "Vous pouvez demander une autre mesure après un blocage, un renvoi ou une libération, ou pendant l’attente d’une vérification. La demande doit être ouverte et aucune répétition ne doit être en attente."
+        },
+        {
+          "label": "Saisir la répétition",
+          "description": "Lorsqu’une répétition est en attente, saisissez la nouvelle valeur, la décision de contrôle qualité et le motif. Le numéro d’observation augmente à chaque répétition. Une correction ajoute une révision à une observation."
+        },
+        {
+          "label": "Nombre de répétitions",
+          "description": "Indique le nombre de mesures supplémentaires saisies pour cette analyse. Les corrections ne modifient pas ce nombre. Consultez l’historique pour savoir qui a demandé chaque répétition, quand et pourquoi. Il conserve toutes les mesures, y compris celles qui ne figurent pas dans le fichier du promoteur."
+        },
+        {
+          "label": "Observation retenue",
+          "description": "Après une répétition, vérifiez le choix et la justification du vérificateur indépendant. Seule la valeur retenue figure dans le fichier du promoteur."
+        }
       ]
     },
     {
@@ -107,7 +134,7 @@
       "items": [
         {
           "label": "Clore sans résultat",
-          "description": "La clôture est possible avant la première saisie, pendant un blocage pour contrôle qualité ou après un retour pour correction, à condition qu’aucun résultat n’ait été libéré. Une saisie en attente de vérification indépendante doit d’abord être libérée ou renvoyée."
+          "description": "La clôture est possible avant la première saisie, pendant un blocage pour contrôle qualité ou après un retour pour correction, à condition qu’aucun résultat n’ait été libéré. Une répétition en attente empêche la clôture jusqu’à la saisie d’une nouvelle observation."
         },
         {
           "label": "Close sans résultat",

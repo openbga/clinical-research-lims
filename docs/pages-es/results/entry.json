@@ -26,6 +26,14 @@
         "Introduzca el [[Valor del resultado]] y vuelva a indicar el estado en [[Control de calidad]].",
         "Explique el cambio en [[Motivo]] y seleccione [[Guardar revisión]]."
       ]
+    },
+    {
+      "title": "Registrar la medición repetida",
+      "steps": [
+        "En la solicitud de prueba, compruebe el motivo de la repetición y seleccione [[Registrar repetición]].",
+        "Introduzca el [[Valor del resultado]] y vuelva a indicar el estado en [[Control de calidad]].",
+        "Añada un [[Motivo]] para el nuevo registro y seleccione [[Guardar revisión]]."
+      ]
     }
   ],
   "good_to_know": [
@@ -50,11 +58,15 @@
         "Si un bloqueo impide guardar y aún tiene acceso, Texto enviado muestra lo que introdujo. Seleccione Cancelar y, si se le pide, Descartar cambios para salir sin guardar.",
         "El bloqueo de un estudio impide nuevos registros y modificaciones. Si se necesita una corrección, póngase en contacto con un supervisor.",
         "Los analistas y los supervisores del laboratorio asignados pueden registrar resultados. Los administradores pueden hacerlo en todos los estudios. Registrar resultado inicia la primera observación. Actualizar resultado retenido, Corregir resultado y Modificar resultado añaden una revisión después de una retención, devolución o liberación, respectivamente. El registro no está disponible mientras haya una revisión pendiente. Las pruebas protegidas también requieren una autorización individual vigente, incluso para actualizar un resultado retenido, corregir uno devuelto o modificar uno que registró anteriormente.",
-        "El código de barras y el código de prueba identifican la observación. Compruebe el estudio, la versión del protocolo, la visita, el tipo de muestra y el formato. Una revisión muestra el último número de revisión, el valor registrado, la unidad si corresponde, el estado del control de calidad, el autor y cualquier motivo de registro o revisión.",
+        "Compruebe el estudio, la versión del protocolo, la visita, el tipo de muestra y el formato. Una revisión muestra el último número de revisión, el valor registrado, la unidad si corresponde, el estado del control de calidad, el autor y cualquier motivo de registro o revisión.",
         "Compruebe el código de prueba junto con el código de barras. Un recipiente puede tener varias solicitudes con formatos y estados distintos. Una persona autorizada debe reabrir una solicitud cerrada para reanudar el registro.",
         "Si la solicitud cambia mientras trabaja, Cambios sin guardar puede mostrar el Texto enviado como referencia. Seleccione Abrir solicitud de prueba y compruebe el estado antes de volver a empezar."
       ],
       "items": [
+        {
+          "label": "Registrar repetición",
+          "description": "Cada repetición inicia una observación numerada, aunque su valor coincida con otro anterior. Las revisiones se numeran en orden para toda la solicitud. Una modificación revisa la observación elegida para la liberación. Tras una retención o devolución, corrija el último registro."
+        },
         {
           "label": "Valor del resultado",
           "description": "Obligatorio en todos los formatos. Registre una observación real. Separe las tareas pendientes de las decisiones de control de calidad. Omita los datos identificativos y las asignaciones de tratamiento."

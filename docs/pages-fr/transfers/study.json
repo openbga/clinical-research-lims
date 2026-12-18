@@ -44,7 +44,7 @@
   ],
   "good_to_know": [
     "L’aperçu affiche jusqu’à 100 libérations, de la plus ancienne à la plus récente. Après avoir consigné la remise, revenez ici pour consulter les lignes restantes.",
-    "Une correction en attente suspend les nouveaux transferts pour cette analyse. Les autres libérations sur le même code-barres peuvent rester admissibles.",
+    "Une correction ou une répétition en attente suspend les nouveaux transferts pour cette analyse. Les autres libérations sur le même code-barres peuvent rester admissibles.",
     "Un fichier préparé sans remise bloque les modifications de la spécification. Ouvrez le transfert pour consigner la remise ou annulez le fichier s’il n’a pas été envoyé.",
     "Si la protection des analyses ou votre accès change pendant que l’aperçu est ouvert, rouvrez-le et vérifiez-le avant de préparer le fichier.",
     "Même après la décision finale, l’accusé de réception peut rester à vérifier."
@@ -70,7 +70,7 @@
         },
         {
           "label": "Vérifier les lignes",
-          "description": "Vérifiez le fichier proposé pour le promoteur. Seule la dernière révision libérée admissible peut s’afficher. Elle est exclue si elle figure déjà dans un fichier préparé, en attente de réponse ou accepté. Un rejet ou une annulation rend les lignes admissibles de nouveau disponibles pour la préparation. Une correction en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
+          "description": "Vérifiez le fichier proposé pour le promoteur. Seule la dernière révision libérée admissible peut s’afficher. Elle est exclue si elle figure déjà dans un fichier préparé, en attente de réponse ou accepté. Un rejet ou une annulation rend les lignes admissibles de nouveau disponibles pour la préparation. Une correction ou une répétition en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
         },
         {
           "label": "Aucun nouveau résultat",
@@ -127,15 +127,19 @@
         },
         {
           "label": "Analyse / résultat",
-          "description": "Le code d’analyse du promoteur figure au-dessus de la mesure numérique, de l’observation qualitative en texte ou du code de résultat du laboratoire libéré. Les mesures conservent leur unité d’origine. L’unité est vide dans le CSV pour les observations qualitatives et les codes. Importez les résultats comme texte pour conserver les espaces, les zéros initiaux des codes et les zéros décimaux finaux des mesures."
+          "description": "Le code d’analyse du promoteur figure au-dessus de la mesure numérique, de l’observation qualitative en texte ou du code de résultat du laboratoire libéré. Les mesures conservent leur unité d’origine. L’unité est vide dans le CSV pour les observations qualitatives et les codes. Importez les résultats comme texte pour conserver les espaces, les zéros initiaux des codes et les zéros décimaux finaux des mesures. Après une répétition, seuls la valeur choisie lors de la vérification et son intervalle peuvent figurer dans le fichier."
+        },
+        {
+          "label": "Nombre de répétitions",
+          "description": "Si cette colonne est prévue, le nombre d’observations supplémentaires à la libération figure sous la valeur communiquée. Les corrections sont exclues. Sans répétition, le nombre est de 0."
         },
         {
           "label": "Intervalle de référence",
-          "description": "Seuls les limites et l’indicateur choisis dans la spécification du fichier apparaissent. Ils proviennent de la révision libérée, même après correction de l’intervalle. Les codes sont low, within, high et none (aucun intervalle enregistré). Un tiret indique que les champs choisis sont vides."
+          "description": "Seuls les limites et l’indicateur choisis dans la spécification du fichier apparaissent. Ils proviennent de l’observation choisie, même après correction de l’intervalle. Les codes sont low, within, high et none (aucun intervalle enregistré). Un tiret indique que les champs choisis sont vides."
         },
         {
           "label": "Libération / révision",
-          "description": "L’identifiant de libération et le numéro de révision figurent au-dessus de la version du protocole."
+          "description": "L’identifiant de libération et le numéro de révision figurent au-dessus de la version du protocole. La révision identifie la décision de libération même si une observation antérieure a été choisie."
         },
         {
           "label": "Livraison",

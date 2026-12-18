@@ -108,7 +108,7 @@
         },
         {
           "label": "Ne pas envoyer",
-          "description": "Une libération n’est plus admissible ou les codes d’état de l’échantillon du fichier ont changé. Le téléchargement et la consignation de la remise sont bloqués. Si le fichier n’a pas été envoyé, supprimez les copies téléchargées et annulez-le avant de retourner à l’étude. S’il a déjà été livré, gardez sa référence et prévenez votre responsable de la supervision du laboratoire. Une correction en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
+          "description": "Une libération n’est plus admissible ou les codes d’état de l’échantillon du fichier ont changé. Le téléchargement et la consignation de la remise sont bloqués. Si le fichier n’a pas été envoyé, supprimez les copies téléchargées et annulez-le avant de retourner à l’étude. S’il a déjà été livré, gardez sa référence et prévenez votre responsable de la supervision du laboratoire. Une correction ou une répétition en attente suspend l’admissibilité de cette demande d’analyse. Une préparation non envoyée qui contient la libération précédente est bloquée. Les libérations admissibles d’autres analyses peuvent figurer dans une préparation ultérieure."
         },
         {
           "label": "En attente de réponse",
@@ -201,15 +201,19 @@
         },
         {
           "label": "Analyse / résultat",
-          "description": "Le code d’analyse du promoteur figure au-dessus de la mesure numérique, de l’observation qualitative en texte ou du code de résultat du laboratoire tel qu’il a été figé. Les mesures conservent leur unité d’origine. L’unité est vide dans le CSV pour les observations qualitatives et les codes. Importez les résultats comme texte pour conserver les espaces, les zéros initiaux des codes et les zéros décimaux finaux des mesures."
+          "description": "Le code d’analyse du promoteur figure au-dessus de la mesure numérique, de l’observation qualitative en texte ou du code de résultat du laboratoire tel qu’il a été figé. Les mesures conservent leur unité d’origine. L’unité est vide dans le CSV pour les observations qualitatives et les codes. Importez les résultats comme texte pour conserver les espaces, les zéros initiaux des codes et les zéros décimaux finaux des mesures. Après une répétition, seuls la valeur choisie lors de la vérification et son intervalle peuvent figurer dans le fichier."
+        },
+        {
+          "label": "Nombre de répétitions",
+          "description": "Si cette colonne est prévue, le nombre d’observations supplémentaires à la libération figure sous la valeur communiquée. Les corrections sont exclues. Sans répétition, le nombre est de 0."
         },
         {
           "label": "Intervalle de référence",
-          "description": "Seuls les limites et l’indicateur choisis dans la spécification du fichier apparaissent. Ils proviennent de la révision libérée, même après correction de l’intervalle. Les codes sont low, within, high et none (aucun intervalle enregistré). Un tiret indique que les champs choisis sont vides."
+          "description": "Seuls les limites et l’indicateur choisis dans la spécification du fichier apparaissent. Ils proviennent de l’observation choisie, même après correction de l’intervalle. Les codes sont low, within, high et none (aucun intervalle enregistré). Un tiret indique que les champs choisis sont vides."
         },
         {
           "label": "Libération / révision",
-          "description": "L’identifiant de libération et le numéro de révision figurent au-dessus de la version du protocole."
+          "description": "L’identifiant de libération et le numéro de révision figurent au-dessus de la version du protocole. La révision identifie la décision de libération même si une observation antérieure a été choisie."
         },
         {
           "label": "Livraison",

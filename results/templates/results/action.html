@@ -40,21 +40,35 @@
       {% endif %}
       {% if latest %}
         {% fact label=_("Revision") value=latest.revision %}
-        {% fact label=_("Recorded value") wide=True %}<strong class="vr-verbatim">{{ latest.display_value }}</strong>{% endfact %}
-        {% if latest.range_indicator and not closure and intent != "close" %}{% fact label=_("Recorded range") wide=True %}
-          {{ latest|range_summary }}
-          {% include "results/_range_date.html" with day=latest.range_on specimen=specimen only %}
+        {% if latest.review.reported_id %}{% fact label=_("Reported observation") value=current.observation %}{% endif %}
+        {% fact label=_("Recorded value") wide=True %}<strong class="vr-verbatim">{{ current.display_value }}</strong>{% endfact %}
+        {% if current.range_indicator and not closure and intent != "close" %}{% fact label=_("Recorded range") wide=True %}
+          {{ current|range_summary }}
+          {% include "results/_range_date.html" with day=current.range_on specimen=specimen only %}
         {% endfact %}{% endif %}
         {% if intent == "review" and prior_release %}
-          {% fact label=_("Previous release") class="vr-verbatim" wide=True %}{% blocktranslate with value=prior_release.display_value revision=prior_release.revision %}{{ value }} (revision {{ revision }}){% endblocktranslate %}{% endfact %}
+          {% fact label=_("Previous release") class="vr-verbatim" wide=True %}{% blocktranslate with value=prior_release.reported.display_value revision=prior_release.revision %}{{ value }} (revision {{ revision }}){% endblocktranslate %}{% endfact %}
         {% endif %}
-        {% fact label=_("QC") value=latest.get_qc_display %}
-        {% fact label=_("Entered by") %}{{ latest.entered_by.get_full_name|default:latest.entered_by.get_username }}{% endfact %}
-        {% if latest.reason %}{% fact label=_("Entry reason") value=latest.reason wide=True %}{% endif %}
+        {% fact label=_("QC") value=current.get_qc_display %}
+        {% fact label=_("Entered by") %}{{ current.entered_by.get_full_name|default:current.entered_by.get_username }}{% endfact %}
+        {% if current.reason %}{% fact label=_("Entry reason") value=current.reason wide=True %}{% endif %}
         {% if latest.review.reason %}
           {% translate "Review reason" context "result review" as review_reason_label %}
           {% fact label=review_reason_label value=latest.review.reason wide=True %}
         {% endif %}
+      {% endif %}
+      {% if latest.repeat %}
+        {% fact label=_("Repeat reason") wide=True %}{{ latest.repeat.get_category_display }}{% if latest.repeat.note %} · {{ latest.repeat.note }}{% endif %}{% endfact %}
+      {% endif %}
+      {% if intent == "review" and repeat_count %}
+        {% for revision in revisions %}
+          {% if revision != latest %}
+            {% fact label=revision.get_qc_display wide=True class="vr-verbatim" %}{{ revision.observation_label }}{% if revision.range_indicator %} · {{ revision|range_summary }}{% endif %}{% if revision.review.decision == "return" %} · {{ revision.review.get_decision_display }}{% endif %}{% endfact %}
+          {% endif %}
+          {% if revision.repeat %}
+            {% fact label=_("Repeat reason") wide=True %}{{ revision.repeat.get_category_display }}{% if revision.repeat.note %} · {{ revision.repeat.note }}{% endif %}{% endfact %}
+          {% endif %}
+        {% endfor %}
       {% endif %}
       {% if closure %}{% fact label=_("Closure reason") value=closure.reason wide=True %}{% endif %}
     </dl>
@@ -62,7 +76,9 @@
       {% notice tone="info" label=page_title %}{% translate "This test will have no result to transfer. Reopen the request to resume work." %}{% endnotice %}
     {% elif intent == "reopen" %}
       {% notice tone="info" label=page_title %}{% translate "This test will return to its previous status. The closure and its reason will stay in the history." %}{% endnotice %}
-    {% elif latest.released_at %}
+    {% elif intent == "repeat" %}
+      {% notice tone="warning" label=page_title %}{% translate "Transfers of this test are paused until independent release." %}{% endnotice %}
+    {% elif latest.released_at and not latest.repeat %}
       {% notice tone="warning" label=_("Amendment") %}{% translate "Saving a revision pauses transfers of this test until an independent reviewer releases it. Other eligible tests can still be sent. Any unsent file containing the previous release becomes stale." %}{% endnotice %}
     {% endif %}
     {% for field in form.hidden_fields %}{{ field }}{% endfor %}

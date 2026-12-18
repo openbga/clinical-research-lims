@@ -44,7 +44,7 @@
   ],
   "good_to_know": [
     "La vista previa muestra hasta 100 liberaciones, de la más antigua a la más reciente. Después de registrar una entrega, compruebe si quedan filas.",
-    "Una corrección pendiente suspende las nuevas transferencias de esa prueba. Las demás liberaciones del mismo código de barras pueden seguir siendo aptas.",
+    "Una corrección o repetición pendiente suspende las nuevas transferencias de esa prueba. Las demás liberaciones del mismo código de barras pueden seguir siendo aptas.",
     "Un archivo preparado sin enviar impide cambiar la especificación. Abra esa transferencia para registrar la entrega o anular la copia sin enviar.",
     "Si cambia la protección de las pruebas o su acceso mientras la vista previa está abierta, vuelva a abrirla y revísela antes de preparar el archivo.",
     "Una transferencia con respuesta final puede tener pendiente una revisión del acuse de recibo."
@@ -70,7 +70,7 @@
         },
         {
           "label": "Revisar filas",
-          "description": "Compruebe las filas propuestas para el patrocinador. Solo puede aparecer la última revisión liberada y apta. Queda fuera si un archivo preparado, entregado o aceptado ya incluye esa revisión. Un rechazo o una anulación permiten volver a preparar las filas aptas. Una corrección pendiente suspende la posibilidad de transferir esa solicitud de prueba. Si una preparación sin enviar contiene la liberación anterior, queda bloqueada. Las liberaciones aptas de otras pruebas pueden incluirse en una preparación posterior."
+          "description": "Compruebe las filas propuestas para el patrocinador. Solo puede aparecer la última revisión liberada y apta. Queda fuera si un archivo preparado, entregado o aceptado ya incluye esa revisión. Un rechazo o una anulación permiten volver a preparar las filas aptas. Una corrección o repetición pendiente suspende la posibilidad de transferir esa solicitud de prueba. Si una preparación sin enviar contiene la liberación anterior, queda bloqueada. Las liberaciones aptas de otras pruebas pueden incluirse en una preparación posterior."
         },
         {
           "label": "No hay resultados nuevos",
@@ -127,15 +127,19 @@
         },
         {
           "label": "Prueba / resultado",
-          "description": "El código de prueba del patrocinador aparece sobre la medición numérica liberada, la observación cualitativa en texto o el código de resultado de laboratorio. Las mediciones conservan sus unidades originales. En el CSV, la unidad queda vacía para las observaciones y los códigos. Importe los resultados como texto para conservar los espacios, los ceros iniciales de los códigos y los ceros decimales finales de las mediciones."
+          "description": "El código de prueba del patrocinador aparece sobre la medición numérica liberada, la observación cualitativa en texto o el código de resultado de laboratorio. Las mediciones conservan sus unidades originales. En el CSV, la unidad queda vacía para las observaciones y los códigos. Importe los resultados como texto para conservar los espacios, los ceros iniciales de los códigos y los ceros decimales finales de las mediciones. Tras una repetición, el archivo solo puede incluir el valor que eligió el revisor y su intervalo."
+        },
+        {
+          "label": "Número de repeticiones",
+          "description": "Si se incluye, debajo del valor comunicado aparece el número de observaciones adicionales al liberar el resultado. Se excluyen las correcciones. Si no hubo repeticiones, aparece 0."
         },
         {
           "label": "Intervalo de referencia",
-          "description": "Solo muestra los límites y el indicador incluidos en la especificación del archivo. Corresponden a la revisión liberada, incluso después de corregir el intervalo. Los códigos son low, within, high y none (sin intervalo registrado). Un guion indica que los campos elegidos están en blanco."
+          "description": "Solo muestra los límites y el indicador incluidos en la especificación del archivo. Corresponden a la observación elegida, incluso después de corregir el intervalo. Los códigos son low, within, high y none (sin intervalo registrado). Un guion indica que los campos elegidos están en blanco."
         },
         {
           "label": "Liberación / revisión",
-          "description": "El identificador de liberación y el número de revisión aparecen sobre la versión del protocolo."
+          "description": "El identificador de liberación y el número de revisión aparecen sobre la versión del protocolo. La revisión identifica la decisión de liberación, aunque el revisor haya elegido una observación anterior."
         },
         {
           "label": "Entrega",

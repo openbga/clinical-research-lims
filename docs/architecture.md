@@ -66,7 +66,9 @@ a barcode only within the reader’s specimen access.
 A result revision holds one observation in the published format for its specimen and test.
 A numeric revision keeps its decimal places and unit. A qualitative or coded revision has
 an empty unit. Entry, independent review and closure or reopening affect only that request.
-A new proposal supersedes the previous revision of the same request for export eligibility.
+A new proposal or repeat request suspends the previous release for export. A release after
+repeat analysis identifies both the request revision decided on and the exact observation
+revision selected for reporting. Only the selected observation supplies the value and limits.
 CSV confirmation rechecks each barcode and test against its published requirement, current
 state and access before writing in one transaction. INS1 records each saved attempt with an
 input digest and immutable line outcomes. An accepted attempt links those lines to the

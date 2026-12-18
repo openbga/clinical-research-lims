@@ -60,6 +60,7 @@ def _checks(actor, sheet):
             _("Awaiting entry"),
             _("Analysts enter the first result for each requested test."),
         ),
+        ("repeat", _("Awaiting repeat"), _("Record the requested repeat result.")),
         ("hold", _("QC hold"), _("Analysts investigate the hold and enter a new revision.")),
         (
             "returned",

@@ -3,6 +3,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import gettext as _
 from django.utils.translation import pgettext, pgettext_lazy
 
 from studies.models import validate_code
@@ -26,6 +27,15 @@ class Quality(models.TextChoices):
 class Decision(models.TextChoices):
     RELEASE = "release", pgettext_lazy("result review decision", "Release")
     RETURN = "return", pgettext_lazy("result review decision", "Return for correction")
+
+
+class RepeatReason(models.TextChoices):
+    QC = "qc", pgettext_lazy("repeat reason", "QC failure")
+    INSTRUMENT = "instrument", pgettext_lazy("repeat reason", "Instrument fault")
+    RANGE = "range", pgettext_lazy("repeat reason", "Outside the measuring range")
+    SPECIMEN = "specimen", pgettext_lazy("repeat reason", "Specimen problem")
+    SPONSOR = "sponsor", pgettext_lazy("repeat reason", "Sponsor request")
+    OTHER = "other", pgettext_lazy("repeat reason", "Other")
 
 
 class Disposition(models.TextChoices):
@@ -62,7 +72,11 @@ class Result(models.Model):
     specimen = models.ForeignKey(
         "specimens.Specimen", on_delete=models.PROTECT, related_name="results"
     )
+    # Revisions still advance across the whole request. An amendment can return
+    # to observation 1 even after several repeats.
     revision = models.PositiveIntegerField()
+    observation = models.PositiveIntegerField(default=1, db_default=1)
+    repeat_count = models.PositiveIntegerField(default=0, db_default=0)
     test_code = models.CharField(max_length=100)
     number = models.DecimalField(
         max_digits=MAX_DIGITS, decimal_places=MAX_DECIMALS, null=True, blank=True
@@ -101,6 +115,14 @@ class Result(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=("specimen", "test_code", "revision"), name="result_test_revision"
+            ),
+            models.CheckConstraint(
+                condition=Q(
+                    observation__gte=1,
+                    observation__lte=models.F("repeat_count") + 1,
+                    repeat_count__lt=models.F("revision"),
+                ),
+                name="result_observation_order",
             ),
             models.CheckConstraint(condition=Q(revision__gte=1), name="result_positive_revision"),
             models.CheckConstraint(
@@ -151,6 +173,20 @@ class Result(models.Model):
         return f"{self.value} {self.unit}" if self.unit else self.value
 
     @property
+    def reported(self):
+        """The exact measurement chosen at release, otherwise the entry itself."""
+        review = getattr(self, "review", None)
+        return review.reported if review and review.reported_id else self
+
+    @property
+    def observation_label(self):
+        return _("Observation %(number)s · Revision %(revision)s · %(value)s") % {
+            "number": self.observation,
+            "revision": self.revision,
+            "value": self.display_value,
+        }
+
+    @property
     def history_title(self):
         return pgettext("result history", "Revision %(revision)s · %(value)s · QC %(qc)s") % {
             "revision": self.revision,
@@ -166,10 +202,36 @@ class Result(models.Model):
         return None
 
 
+class RepeatRequest(models.Model):
+    """Open while the triggering revision remains the latest on this request."""
+
+    after = models.OneToOneField(Result, on_delete=models.PROTECT, related_name="repeat")
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    requested_at = models.DateTimeField(auto_now_add=True)
+    category = models.CharField(max_length=10, choices=RepeatReason)
+    note = models.CharField(max_length=500, blank=True)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(category__in=RepeatReason.values)
+                & (
+                    ~Q(category__in=[RepeatReason.SPONSOR, RepeatReason.OTHER])
+                    | Q(note__regex=r"\S")
+                ),
+                name="result_repeat_reason",
+            )
+        ]
+
+
 class ResultReview(models.Model):
     """One decision by an independent reviewer, tied to one revision forever."""
 
     result = models.OneToOneField(Result, on_delete=models.PROTECT, related_name="review")
+    reported = models.ForeignKey(
+        Result, null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
     reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     reviewed_at = models.DateTimeField(auto_now_add=True)
     decision = models.CharField(max_length=8, choices=Decision.choices)
@@ -182,7 +244,12 @@ class ResultReview(models.Model):
                 condition=Q(decision=Decision.RELEASE)
                 | (Q(decision=Decision.RETURN) & ~Q(reason="")),
                 name="result_review_decision",
-            )
+            ),
+            models.CheckConstraint(
+                condition=Q(reported__isnull=True)
+                | Q(decision=Decision.RELEASE, reason__regex=r"\S"),
+                name="result_reported_justification",
+            ),
         ]
 
 

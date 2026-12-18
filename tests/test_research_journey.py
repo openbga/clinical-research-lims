@@ -34,6 +34,7 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
         "Open discrepancies": (3, "discrepancy"),
         "Awaiting result entry": (2, "test_request"),
         "Returned for correction": (1, "test_request"),
+        "Awaiting repeat": (0, "test_request"),
         "Quality holds": (1, "test_request"),
         "Awaiting independent review": (2, "test_request"),
         "Transfer setup": (0, "study"),
@@ -64,7 +65,12 @@ def test_each_staff_role_gets_its_own_actions_and_worklist(client, team):
     expected = {
         "study_manager": {"Protocol drafts", "Open discrepancies"},
         "client_services": {"Open discrepancies", "Awaiting receipt"},
-        "analyst": {"Awaiting result entry", "Returned for correction", "Quality holds"},
+        "analyst": {
+            "Awaiting result entry",
+            "Awaiting repeat",
+            "Returned for correction",
+            "Quality holds",
+        },
         "reviewer": {"Awaiting independent review"},
         "data_manager": {
             "Transfer setup",
@@ -302,4 +308,4 @@ def test_supervisor_dashboard_bounded_in_a_real_page_read(
     client.get("/")
     with django_assert_max_num_queries(25):
         response = client.get("/")
-    assert response.status_code == 200 and len(response.context["queues"]) == 14
+    assert response.status_code == 200 and len(response.context["queues"]) == 15

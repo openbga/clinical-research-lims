@@ -27,7 +27,12 @@
         <td>{{ row.cells.site }}<br>{{ row.cells.participant }}</td>
         <td>{{ row.cells.visit }}{% if row.cells.timepoint %}<br>{{ row.cells.timepoint }}{% endif %}</td>
         <td>{% if row.cells.collected_at %}<time datetime="{{ row.cells.collected_at }}">{{ row.cells.collected_at|slice:":10" }}<br>{{ row.cells.collected_at|slice:"11:" }}</time>{% else %}—{% endif %}</td>
-        <td><span>{{ row.cells.test }}<br><span class="vr-verbatim">{{ row.cells.result }}{% if row.cells.unit %} {{ row.cells.unit }}{% endif %}</span></span></td>
+        <td><span>
+          {{ row.cells.test }}<br><span class="vr-verbatim">{{ row.cells.result }}{% if row.cells.unit %} {{ row.cells.unit }}{% endif %}</span>
+          {% if "repeat_count" in row.cells %}
+            <span class="d-block small text-break">{% translate "Repeat count" %} · {{ row.cells.repeat_count }}</span>
+          {% endif %}
+        </span></td>
         {% if row.has_range_columns %}
           <td><span class="text-break">
             {% if row.cells.range_lower and row.cells.range_upper %}

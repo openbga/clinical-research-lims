@@ -35,9 +35,9 @@
       ]
     },
     {
-      "title": "Find held or returned results",
+      "title": "Find holds, returns or repeats",
       "steps": [
-        "Choose [[QC hold]] or [[Returned]] under [[Status]].",
+        "Choose [[QC hold]], [[Returned]] or [[Awaiting repeat]] under [[Status]].",
         "Select [[Apply]], then open the row for a test you can access to read the reason."
       ]
     }
@@ -72,7 +72,8 @@
         {"label": "Import results", "description": "Analysts and laboratory supervisors can import up to 100 first entries in an open assigned study. Administrators can import across open studies. Each row must match a published request you can access and that is awaiting entry. Independent review is required for release. The action appears when you have an open study available for entry."},
         {"label": "Instrument files", "description": "Opens the INS1 receipt list for an analyst, laboratory supervisor or administrator with access to files in at least one study. For any study with protected tests, a current named grant is required for all its instrument files and receipts, including locked study records. New checks require an open study."},
         {"label": "Specimen", "description": "Opens the request for that test. The link includes the test code when multiple requests share the barcode. This column stays visible. Masked means you need a current named grant to see values, reasons and history."},
-        {"label": "Status", "description": "Awaiting entry means no observation yet. QC hold means an analyst must record a new revision before review. Awaiting review needs an independent decision. Returned allows a correction as a new revision. If the request has never had a release, an independent reviewer can also close it without a result. Released means the current revision passed review. Closed without result pauses entry until the request is reopened from its details. The status applies to this test only."},
+        {"label": "Status", "description": "Awaiting entry means no observation yet. QC hold means an analyst must record a new revision before review. Awaiting review needs an independent decision. Returned allows a correction as a new revision. If the request has never had a release, an independent reviewer can also close it without a result. Released means a reviewer approved a value for transfer. After a repeat, the indicator follows the chosen observation. Closed without result pauses entry until the request is reopened from its details. The status applies to this test only."},
+        {"label": "Awaiting repeat", "description": "A repeat has been requested. Open the test to record the new observation. Review, new transfers for this test and study closeout are blocked until the repeat is resolved."},
         {"label": "Study", "description": "The code of the study the visit belongs to."},
         {"label": "Test", "description": "The test code and result format appear above the specimen type. Sorting uses the test code."},
         {"label": "Received", "description": "Laboratory receipt time in the displayed time zone. The oldest receipt comes first by default."},

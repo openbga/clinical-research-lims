@@ -546,3 +546,63 @@ def test_release_title_summary_notes_and_link_use_the_request_language(client, l
     assert ui["change_summary"] in card and ui["change_notes"] in card
     assert f"<summary>{ui['technical_notes']}</summary>" in card
     assert f'<a href="{reverse("result-list")}">{ui["results_link"]}</a>' in card
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "language,request_label,pending,record,choice,headline",
+    [
+        (
+            "es",
+            "Solicitar repetición",
+            "Pendiente de repetición",
+            "Registrar repetición",
+            "Observación comunicada",
+            "Elegir el resultado que se comunica tras repetir el análisis",
+        ),
+        (
+            "de",
+            "Wiederholung anfordern",
+            "Wiederholung ausstehend",
+            "Wiederholung erfassen",
+            "Gemeldete Beobachtung",
+            "Ergebnis nach einer Wiederholung zur Meldung auswählen",
+        ),
+        (
+            "fr",
+            "Demander une répétition",
+            "En attente de répétition",
+            "Saisir la répétition",
+            "Observation retenue",
+            "Choisir le résultat à communiquer après une répétition",
+        ),
+    ],
+)
+def test_repeat_and_reported_choice(
+    client, language, request_label, pending, record, choice, headline
+):
+    team = make_grouped_team()
+    first = release_result(team.coded, team.analyst, team.reviewer, value="007")
+    client.force_login(team.analyst)
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
+    assert headline in _body(client.get(reverse("whats-new")), language)
+    detail = _url("result-request-detail", team.coded)
+    repeat = _url("result-request-repeat", team.coded)
+    form = _dialog(client, repeat, language, request_label, request_label)
+    _saved(client, repeat, detail, {**_proof(form), "category": "qc"})
+    assert pending in _body(client.get(reverse("dashboard")), language)
+    entry = _url("result-request-entry", team.coded)
+    form = _dialog(client, entry, language, record)
+    _saved(client, entry, detail, {**_proof(form), "value": "A-2", "qc": "pass", "reason": "EX-22"})
+    client.force_login(team.reviewer)
+    review = _url("result-request-review", team.coded)
+    form = _dialog(client, review, language, LANGUAGES[language]["review"])
+    assert choice in _body(form, language)
+    _saved(
+        client,
+        review,
+        detail,
+        {**_proof(form), "decision": "release", "reported_id": first.pk, "reason": "EX-23"},
+    )
+    body = _body(client.get(detail), language)
+    assert all(value in body for value in (choice, "007", "A-2", "EX-22", "EX-23"))

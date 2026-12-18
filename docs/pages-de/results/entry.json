@@ -26,6 +26,14 @@
         "Geben Sie den [[Ergebniswert]] ein und bewerten Sie die [[Qualitätskontrolle]] erneut.",
         "Begründen Sie die Änderung im Feld [[Grund]] und wählen Sie [[Revision speichern]]."
       ]
+    },
+    {
+      "title": "Wiederholungsmessung erfassen",
+      "steps": [
+        "Prüfen Sie im Testauftrag den Grund der Wiederholung und wählen Sie [[Wiederholung erfassen]].",
+        "Geben Sie den [[Ergebniswert]] ein und bewerten Sie die [[Qualitätskontrolle]] erneut.",
+        "Geben Sie einen [[Grund]] für den neuen Eintrag an und wählen Sie [[Revision speichern]]."
+      ]
     }
   ],
   "good_to_know": [
@@ -50,11 +58,15 @@
         "Wenn eine Sperre das Speichern verhindert und Sie noch Zugriff haben, zeigt Übermittelter Text Ihre Eingaben. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen.",
         "Eine Studiensperre verhindert neue Einträge und Änderungen. Wenden Sie sich an die Laboraufsicht, wenn eine Korrektur erforderlich ist.",
         "Zugewiesene Analysten und die Laboraufsicht können Ergebnisse erfassen. Die Administration kann dies in allen Studien. Ergebnis erfassen beginnt die erste Beobachtung. Gesperrtes Ergebnis aktualisieren, Ergebnis korrigieren und Ergebnis ändern fügen nach einer Sperre, Rückgabe bzw. Freigabe eine neue Revision hinzu. Während eine Revision zur Prüfung aussteht, ist keine neue Erfassung möglich. Geschützte Tests erfordern zusätzlich eine gültige persönliche Zugriffsfreigabe. Das gilt auch, wenn Sie eine QK-Sperre bearbeiten, ein zurückgegebenes Ergebnis korrigieren oder eine frühere eigene Erfassung ändern.",
-        "Barcode und Testcode identifizieren die Beobachtung. Prüfen Sie Studie, Protokollversion, Visite, Probenart und Ergebnisformat. Eine Revision zeigt die jüngste Revisionsnummer, den erfassten Wert, gegebenenfalls die Einheit, die Qualitätsbewertung, die erfassende Person sowie etwaige Gründe für Erfassung oder Entscheidung.",
+        "Prüfen Sie Studie, Protokollversion, Visite, Probenart und Ergebnisformat. Eine Revision zeigt die jüngste Revisionsnummer, den erfassten Wert, gegebenenfalls die Einheit, die Qualitätsbewertung, die erfassende Person sowie etwaige Gründe für Erfassung oder Entscheidung.",
         "Prüfen Sie den Testcode zusammen mit dem Barcode. Ein Behälter kann mehrere Aufträge mit unterschiedlichen Formaten und Status haben. Bei einem geschlossenen Auftrag muss eine berechtigte Person ihn wieder öffnen, bevor Sie die Erfassung fortsetzen können.",
         "Ändert sich der Auftrag während der Bearbeitung, kann unter Änderungen nicht gespeichert der Übermittelte Text zur Orientierung erscheinen. Wählen Sie Testauftrag öffnen und prüfen Sie vor einem neuen Versuch den aktuellen Status."
       ],
       "items": [
+        {
+          "label": "Wiederholung erfassen",
+          "description": "Jede Wiederholung beginnt eine nummerierte Beobachtung, auch bei gleichem Wert. Die Revisionsnummern laufen für den gesamten Auftrag weiter. Eine Änderung betrifft die zur Freigabe gewählte Beobachtung. Korrigieren Sie nach einer Sperre oder Rückgabe den letzten Eintrag."
+        },
         {
           "label": "Ergebniswert",
           "description": "Für jedes Format erforderlich. Erfassen Sie eine tatsächliche Beobachtung. Trennen Sie ausstehende Arbeiten von Entscheidungen zur Qualitätskontrolle. Lassen Sie identifizierende Angaben und Behandlungszuweisungen weg."

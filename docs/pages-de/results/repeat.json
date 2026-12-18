@@ -1,0 +1,62 @@
+{
+  "title": "Wiederholung anfordern",
+  "purpose": "Erfassen Sie, warum dieser Test eine weitere Messung an derselben Probe erfordert.",
+  "summary": "Fordern Sie eine weitere Beobachtung an und behalten Sie alle früheren Messungen bei. Bei einem Eingabefehler korrigieren Sie die bestehende Beobachtung.",
+  "tasks": [
+    {
+      "title": "Weitere Messung anfordern",
+      "steps": [
+        "Prüfen Sie Barcode, Testcode und das Feld [[Erfasster Wert]].",
+        "Wählen Sie den [[Grund der Wiederholung]].",
+        "Geben Sie unter [[Referenz oder Notiz]] bei [[Anforderung des Sponsors]] die Referenz des Sponsors und bei [[Sonstige]] eine Begründung ein.",
+        "Wählen Sie [[Wiederholung anfordern]]."
+      ]
+    },
+    {
+      "title": "Wiederholungsmessung erfassen",
+      "steps": [
+        "Öffnen Sie den Testauftrag, sobald die Messung vorliegt, und wählen Sie [[Wiederholung erfassen]].",
+        "Erfassen Sie Wert, Qualitätsentscheidung und Grund und wählen Sie [[Revision speichern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine Wiederholung setzt neue Transfers für diesen Test bis zur unabhängigen Freigabe aus. Eine noch nicht gesendete Datei mit der früheren Freigabe wird gesperrt.",
+    "Beim Status [[Wiederholung ausstehend]] sind Prüfung und Studienabschluss gesperrt.",
+    "Wer einen Wert für diesen Auftrag erfasst hat, darf die zu meldende Beobachtung nicht auswählen."
+  ],
+  "sections": [
+    {
+      "title": "Auftrag und Zugriff",
+      "paragraphs": [
+        "Gleichen Sie Barcode und Testcode mit Studie, Protokollversion, Visite, Probenart und Ergebnisformat ab. Prüfen Sie vor der Anforderung Status, Revision, erfassten Wert, etwaigen Referenzbereich, QK-Entscheidung, erfassende Person und Gründe.",
+        "Zugewiesene Analysten und die Laboraufsicht können in offenen Studien eine Wiederholung anfordern. Die Administration kann dies in allen offenen Studien. Für geschützte Tests ist zusätzlich eine gültige persönliche Zugriffsfreigabe erforderlich.",
+        "Eine weitere Messung ist nach einer Sperre, Rückgabe oder Freigabe sowie bei ausstehender Prüfung möglich. Der Auftrag muss offen sein und es darf keine Wiederholung ausstehen."
+      ]
+    },
+    {
+      "title": "Grund und Verlauf",
+      "paragraphs": [
+        "Ändert sich der Auftrag während der Bearbeitung, kann unter Änderungen nicht gespeichert der Übermittelte Text zur Orientierung erscheinen. Wählen Sie Testauftrag öffnen und prüfen Sie vor einem neuen Versuch den aktuellen Status."
+      ],
+      "items": [
+        {
+          "label": "Grund der Wiederholung",
+          "description": "Wählen Sie einen Grund aus Qualitätskontrolle fehlgeschlagen, Gerätefehler, Außerhalb des Messbereichs, Problem mit der Probe, Anforderung des Sponsors und Sonstige."
+        },
+        {
+          "label": "Referenz oder Notiz",
+          "description": "Bis zu 500 Zeichen. Erforderlich für die Referenz des Sponsors oder zur Erläuterung von Sonstige. Bei anderen Gründen freiwillig. Lassen Sie identifizierende Angaben und Behandlungszuweisungen weg."
+        },
+        {
+          "label": "Wiederholung anfordern",
+          "description": "Ergänzt den Testverlauf um Grund, gegebenenfalls Notiz, Konto und Zeitpunkt. Die nächste Eingabe beginnt eine neue nummerierte Beobachtung. Der Status anderer Tests am selben Behälter bleibt unverändert."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt zum Testauftrag zurück, ohne eine Entscheidung zu erfassen."
+        }
+      ]
+    }
+  ]
+}

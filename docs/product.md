@@ -53,7 +53,8 @@ A **result** is an exact decimal, a short qualitative observation or one code fr
 requirement's allowed list. The format and list come from the visit's published protocol.
 All three formats use the same quality decision and independent release. A correction
 leaves the previous revision available for traceability and pauses new exports for that
-test request until the replacement is released. An instrument file can bring in first
+test request until the replacement is released. A [repeat](workflows.md#repeat-a-test) keeps
+every measurement and the independent reviewer’s reason for selecting the reported value. An instrument file can bring in first
 observations and record an attributed receipt with the attempt's line dispositions.
 
 A laboratory can opt in to **result masking** by protecting selected published local test

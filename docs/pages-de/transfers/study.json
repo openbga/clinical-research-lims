@@ -44,7 +44,7 @@
   ],
   "good_to_know": [
     "Die Vorschau zeigt bis zu 100 Freigaben, die ältesten zuerst. Prüfen Sie nach der dokumentierten Übergabe, ob noch Zeilen ausstehen.",
-    "Eine ausstehende Korrektur setzt neue Transfers für diesen Test aus. Andere Freigaben für denselben Barcode können weiterhin übertragen werden.",
+    "Eine ausstehende Korrektur oder Wiederholung setzt neue Transfers für diesen Test aus. Andere Freigaben für denselben Barcode können weiterhin übertragen werden.",
     "Eine ausstehende Übergabe blockiert Änderungen an der Spezifikation. Öffnen Sie den Transfer, um die Übergabe zu dokumentieren oder die ungesendete Datei zu annullieren.",
     "Wenn sich bei geöffneter Vorschau der Testschutz oder Ihr Zugriff ändert, öffnen und prüfen Sie die Vorschau erneut, bevor Sie die Datei vorbereiten.",
     "Auch nach einer abschließenden Antwort kann eine Prüfung der Empfangsbestätigung ausstehen."
@@ -70,7 +70,7 @@
         },
         {
           "label": "Zeilen prüfen",
-          "description": "Prüfen Sie die vorgeschlagene Datei für den Sponsor. Nur die neueste übermittlungsfähige freigegebene Revision kann angezeigt werden. Ist sie bereits in einer vorbereiteten, gelieferten und noch unbeantworteten oder akzeptierten Datei enthalten, wird sie nicht erneut vorgeschlagen. Nach einer Ablehnung oder Annullierung stehen übermittlungsfähige Zeilen wieder zur Vorbereitung bereit. Eine ausstehende Korrektur setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
+          "description": "Prüfen Sie die vorgeschlagene Datei für den Sponsor. Nur die neueste übermittlungsfähige freigegebene Revision kann angezeigt werden. Ist sie bereits in einer vorbereiteten, gelieferten und noch unbeantworteten oder akzeptierten Datei enthalten, wird sie nicht erneut vorgeschlagen. Nach einer Ablehnung oder Annullierung stehen übermittlungsfähige Zeilen wieder zur Vorbereitung bereit. Eine ausstehende Korrektur oder Wiederholung setzt die Übertragbarkeit dieses Testauftrags aus. Eine noch nicht gesendete Vorbereitung mit der früheren Freigabe ist gesperrt. Geeignete Freigaben anderer Tests können in eine spätere Vorbereitung aufgenommen werden."
         },
         {
           "label": "Keine neuen Ergebnisse",
@@ -127,15 +127,19 @@
         },
         {
           "label": "Test / Ergebnis",
-          "description": "Über dem freigegebenen numerischen Messwert, der qualitativen Textbeobachtung oder dem Laborergebniscode steht der Testcode des Sponsors. Messwerte behalten ihre ursprüngliche Einheit. Bei qualitativen und codierten Ergebnissen bleibt die Einheit in der CSV-Datei leer. Importieren Sie Ergebnisse als Text, damit Leerzeichen, führende Nullen in Codes und nachgestellte Dezimalnullen in Messwerten erhalten bleiben."
+          "description": "Über dem freigegebenen numerischen Messwert, der qualitativen Textbeobachtung oder dem Laborergebniscode steht der Testcode des Sponsors. Messwerte behalten ihre ursprüngliche Einheit. Bei qualitativen und codierten Ergebnissen bleibt die Einheit in der CSV-Datei leer. Importieren Sie Ergebnisse als Text, damit Leerzeichen, führende Nullen in Codes und nachgestellte Dezimalnullen in Messwerten erhalten bleiben. Nach einer Wiederholung enthält die Datei nur den von der prüfenden Person gewählten Wert und gegebenenfalls den zugehörigen Referenzbereich."
+        },
+        {
+          "label": "Anzahl der Wiederholungen",
+          "description": "Falls vereinbart, steht unter dem gemeldeten Wert die Anzahl der zusätzlichen Beobachtungen zum Zeitpunkt der Freigabe. Korrekturen zählen nicht mit. Ohne Wiederholungen steht hier 0."
         },
         {
           "label": "Referenzbereich",
-          "description": "Zeigt nur die in der Dateispezifikation gewählten Grenzen und den Indikator. Auch nach einer Korrektur stammen sie aus der freigegebenen Revision. Die Codes sind low, within, high und none (kein erfasster Bereich). Ein Strich bedeutet, dass die gewählten Felder leer sind."
+          "description": "Zeigt nur die in der Dateispezifikation gewählten Grenzen und den Indikator. Auch nach einer Korrektur stammen sie aus der gewählten Beobachtung. Die Codes sind low, within, high und none (kein erfasster Bereich). Ein Strich bedeutet, dass die gewählten Felder leer sind."
         },
         {
           "label": "Freigabe / Revision",
-          "description": "Die Freigabe-ID und die Revisionsnummer stehen oberhalb der Protokollversion."
+          "description": "Die Freigabe-ID und die Revisionsnummer stehen oberhalb der Protokollversion. Die Revision kennzeichnet die Freigabeentscheidung, auch wenn die prüfende Person eine frühere Beobachtung gewählt hat."
         },
         {
           "label": "Lieferung",

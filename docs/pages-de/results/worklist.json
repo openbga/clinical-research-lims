@@ -33,9 +33,9 @@
       ]
     },
     {
-      "title": "Gesperrte oder zurückgegebene Ergebnisse finden",
+      "title": "Sperren, Rückgaben oder Wiederholungen finden",
       "steps": [
-        "Wählen Sie [[QK-Sperre]] oder [[Zurückgegeben]] unter [[Status]].",
+        "Wählen Sie [[QK-Sperre]], [[Zurückgegeben]] oder [[Wiederholung ausstehend]] unter [[Status]].",
         "Wählen Sie [[Anwenden]] und öffnen Sie die Zeile eines Tests mit Zugriff, um den Grund zu lesen."
       ]
     }
@@ -81,7 +81,11 @@
         },
         {
           "label": "Status",
-          "description": "Erfassung ausstehend bedeutet, dass noch keine Beobachtung vorliegt. Bei QK-Sperre muss vor der Prüfung eine neue Revision erfasst werden. Prüfung ausstehend erfordert eine unabhängige Entscheidung. Bei Zurückgegeben kann eine Korrektur als neue Revision erfasst werden. Wurde für den Auftrag bisher kein Ergebnis freigegeben, können unabhängige Prüfende ihn auch ohne Ergebnis schließen. Freigegeben bedeutet, dass die aktuelle Revision die Prüfung bestanden hat. Ohne Ergebnis geschlossen setzt die Erfassung aus, bis der Auftrag in der Detailansicht wieder geöffnet wird. Der Status gilt nur für diesen Test."
+          "description": "Erfassung ausstehend bedeutet, dass noch keine Beobachtung vorliegt. Bei QK-Sperre muss vor der Prüfung eine neue Revision erfasst werden. Prüfung ausstehend erfordert eine unabhängige Entscheidung. Bei Zurückgegeben kann eine Korrektur als neue Revision erfasst werden. Wurde für den Auftrag bisher kein Ergebnis freigegeben, können unabhängige Prüfende ihn auch ohne Ergebnis schließen. Freigegeben bedeutet, dass ein Wert für den Transfer genehmigt wurde. Nach einer Wiederholung bezieht sich die Einstufung auf die gewählte Beobachtung. Ohne Ergebnis geschlossen setzt die Erfassung aus, bis der Auftrag in der Detailansicht wieder geöffnet wird. Der Status gilt nur für diesen Test."
+        },
+        {
+          "label": "Wiederholung ausstehend",
+          "description": "Eine Wiederholung wurde angefordert. Öffnen Sie den Test, um die neue Beobachtung zu erfassen. Bis zur Klärung sind Prüfung, neue Transfers dieses Tests und Studienabschluss gesperrt."
         },
         {
           "label": "Studie",

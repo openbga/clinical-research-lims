@@ -16,21 +16,24 @@
       "steps": [
         "Compare el [[Resultado actual]] con el [[Historial]].",
         "Seleccione [[Revisar resultado]], tome una decisión e indique el motivo si lo devuelve.",
+        "Para liberar tras una repetición, elija la [[Observación comunicada]] y justifique su elección en [[Motivo]].",
         "Seleccione [[Registrar decisión]]."
       ]
     },
     {
-      "title": "Resolver una retención o devolución",
+      "title": "Solicitar y registrar una repetición",
       "steps": [
-        "Lea el motivo encima del resultado.",
-        "Seleccione [[Actualizar resultado retenido]] o [[Corregir resultado]].",
-        "Introduzca una nueva observación y un motivo y seleccione [[Guardar revisión]]."
+        "Seleccione [[Solicitar repetición]], elija el motivo y añada la referencia o nota si se requiere.",
+        "Confirme con [[Solicitar repetición]].",
+        "Cuando disponga de la medición, abra la solicitud de prueba y seleccione [[Registrar repetición]].",
+        "Introduzca el valor, la decisión de control de calidad y el motivo y seleccione [[Guardar revisión]]."
       ]
     },
     {
-      "title": "Modificar un resultado liberado",
+      "title": "Corregir un registro",
       "steps": [
-        "Seleccione [[Modificar resultado]] y compruebe el valor anterior.",
+        "Compruebe el valor anterior y el motivo de la retención o devolución si lo hay.",
+        "Seleccione [[Actualizar resultado retenido]], [[Corregir resultado]] o [[Modificar resultado]].",
         "Introduzca el valor y el estado del control de calidad, explique el cambio y seleccione [[Guardar revisión]]."
       ]
     },
@@ -68,7 +71,7 @@
         },
         {
           "label": "Resultado actual",
-          "description": "El enlace y el tipo de muestra identifican el material recibido. Antes del registro, compruebe la hora de recepción y la unidad, si corresponde. Tras el registro, se muestran el último valor, el estado del control de calidad, el autor, la hora y el motivo si lo hay. En una revisión verificada figuran también quién la revisó y cuándo."
+          "description": "Antes del registro, compruebe el enlace y el tipo de muestra, la hora de recepción y la unidad si corresponde. Después, compruebe el valor, el estado del control de calidad, el autor, la hora y el motivo si lo hay. Tras la liberación se muestra el valor elegido por el revisor. La decisión indica quién revisó el resultado y cuándo."
         },
         {
           "label": "Formato del resultado",
@@ -93,9 +96,33 @@
       "paragraphs": [
         "Estudio bloqueado conserva su acceso de lectura actual. Las revisiones nuevas, la verificación, el cierre y la reapertura no están disponibles.",
         "Los analistas, revisores y supervisores del laboratorio pueden abrir los resultados de sus estudios asignados. Los administradores pueden abrirlos en todos los estudios. Para consultar observaciones protegidas o su historial, todos necesitan una autorización individual vigente. Las consultas quedan registradas.",
-        "Los analistas y los supervisores del laboratorio pueden registrar el primer resultado, actualizar uno retenido, corregir uno devuelto o modificar uno liberado. Tras enviar un resultado, la revisión debe resolverse antes de volver a registrarlo.",
+        "Los analistas y los supervisores del laboratorio pueden registrar el primer resultado, actualizar uno retenido, corregir uno devuelto o modificar uno liberado. También pueden solicitar y registrar una repetición.",
         "Los revisores y los supervisores del laboratorio pueden decidir sobre una observación que superó el control si otras personas registraron todas sus revisiones. Los administradores pueden actuar en ambas funciones bajo la misma regla de independencia. Solo se muestran las acciones disponibles para usted en el estado actual.",
         "Toda nueva revisión requiere un motivo. El motivo de una retención o devolución aparece encima de los detalles. El aviso de modificación identifica la liberación anterior mientras la sustitución sigue pendiente."
+      ]
+    },
+    {
+      "title": "Repetición del análisis",
+      "paragraphs": [
+        "La repetición suspende las nuevas transferencias de esta prueba hasta la liberación independiente. Se bloquea todo archivo sin enviar que incluya la liberación anterior."
+      ],
+      "items": [
+        {
+          "label": "Solicitar repetición",
+          "description": "Puede pedir otra medición tras una retención, devolución o liberación, o mientras el resultado esté pendiente de revisión. La solicitud debe estar abierta y sin otra repetición pendiente."
+        },
+        {
+          "label": "Registrar repetición",
+          "description": "Cuando haya una repetición pendiente, registre el nuevo valor, la decisión de control de calidad y el motivo. Cada repetición aumenta el número de observación. Una corrección añade una revisión a una observación."
+        },
+        {
+          "label": "Número de repeticiones",
+          "description": "Cuenta las mediciones adicionales registradas para esta prueba. Las correcciones no cambian la cifra. En el historial puede ver quién solicitó cada repetición, cuándo y por qué. Se conservan todas las mediciones, incluso las que no figuran en el archivo del patrocinador."
+        },
+        {
+          "label": "Observación comunicada",
+          "description": "Después de una repetición, compruebe la elección del revisor independiente y su justificación. Solo el valor elegido se incluye en el archivo del patrocinador."
+        }
       ]
     },
     {
@@ -107,7 +134,7 @@
       "items": [
         {
           "label": "Cerrar sin resultado",
-          "description": "El cierre está disponible antes del primer registro, durante una retención por control de calidad o tras una devolución para corregir, siempre que nunca se haya liberado un resultado. Los registros pendientes de revisión independiente deben liberarse o devolverse primero."
+          "description": "El cierre está disponible antes del primer registro, durante una retención por control de calidad o tras una devolución para corregir, siempre que nunca se haya liberado un resultado. Una repetición pendiente impide cerrar la solicitud hasta que se registre una nueva observación."
         },
         {
           "label": "Cerrada sin resultado",

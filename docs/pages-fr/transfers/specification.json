@@ -16,7 +16,7 @@
       "title": "Réviser une spécification",
       "steps": [
         "Partez de la spécification enregistrée. Vérifiez les nouvelles analyses et colonnes avant de modifier les autres en-têtes.",
-        "Sous [[En-têtes de colonnes facultatifs]], nommez les colonnes demandées pour l’intervalle ou l’état de l’échantillon. Effacez un en-tête pour omettre la colonne.",
+        "Sous [[En-têtes de colonnes facultatifs]], nommez les colonnes demandées pour l’intervalle, l’état de l’échantillon ou le nombre de répétitions. Effacez un en-tête pour omettre la colonne.",
         "Expliquez la modification dans [[Motif de cette version]] puis sélectionnez [[Enregistrer la spécification]].",
         "Vérifiez le prochain aperçu sur la page de l’étude. Les fichiers précédents conservent leur spécification d’origine."
       ]
@@ -96,7 +96,7 @@
         },
         {
           "label": "Résultat d’origine",
-          "description": "Valeur libérée exacte, y compris les zéros décimaux finaux d’une mesure, les espaces d’une observation qualitative ou les zéros initiaux d’un code de résultat du laboratoire. La correspondance avec le code du promoteur concerne uniquement l’analyse."
+          "description": "Valeur libérée exacte, y compris les zéros décimaux finaux d’une mesure, les espaces d’une observation qualitative ou les zéros initiaux d’un code de résultat du laboratoire. La correspondance avec le code du promoteur concerne uniquement l’analyse. Après une répétition, seuls la valeur choisie lors de la vérification et son intervalle peuvent figurer dans le fichier."
         },
         {
           "label": "Unité d’origine",
@@ -108,7 +108,7 @@
         },
         {
           "label": "Révision du résultat",
-          "description": "Révision du résultat libéré pour cette demande d’analyse."
+          "description": "Révision du résultat libéré pour cette demande d’analyse. La révision identifie la décision de libération même si une observation antérieure a été choisie."
         },
         {
           "label": "Date et heure de libération (UTC)",
@@ -136,7 +136,7 @@
       "title": "En-têtes de colonnes facultatifs",
       "paragraphs": [
         "Le CSV ajoute à la fin chaque colonne nommée ici. Respectez les mêmes règles que pour les autres en-têtes. Laissez un en-tête vide pour omettre la colonne. Les transferts antérieurs conservent leurs colonnes.",
-        "Les limites et l’indicateur proviennent de la révision libérée, même après correction de l’intervalle. Les trois champs restent vides pour les résultats qualitatifs et codés."
+        "Les limites et l’indicateur proviennent de l’observation choisie, même après correction de l’intervalle. Les trois champs restent vides pour les résultats qualitatifs et codés."
       ],
       "items": [
         {
@@ -154,6 +154,10 @@
         {
           "label": "État de l’échantillon",
           "description": "Codes de l’état à réception à la date de préparation, séparés par des virgules dans une cellule. Elle reste vide si aucun code n’a été consigné. Le fichier exclut la température, la référence de l’enregistreur et les notes."
+        },
+        {
+          "label": "Nombre de répétitions",
+          "description": "Nombre d’observations supplémentaires enregistrées pour cette demande au moment de la libération. La première observation et les corrections sont exclues. Sans répétition, le nombre est de 0."
         }
       ]
     },

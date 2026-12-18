@@ -190,6 +190,7 @@ def _next_results(user, study):
         .exclude(Exists(taken))
         .select_related(
             "reference_range",
+            "review__reported__reference_range",
             "specimen__visit__participant",
             "specimen__visit__plan__protocol",
             "specimen__visit__shipment",
@@ -213,6 +214,8 @@ def _row(spec, sites, result, previous, ordinal):
         )
     if result.test_code not in spec.test_codes:
         raise ValidationError(_("A released test has no sponsor code. Revise the specification."))
+    # The release identifies the decision even when the reviewer chose an earlier observation.
+    reported = result.reported
     cells = {
         "study": spec.study.code,
         "protocol": plan.protocol.label,
@@ -224,8 +227,9 @@ def _row(spec, sites, result, previous, ordinal):
         "specimen": specimen.barcode,
         "material": specimen.specimen_type,
         "test": spec.test_codes[result.test_code],
-        "result": result.value,
-        "unit": result.unit,
+        "result": reported.value,
+        "unit": reported.unit,
+        "repeat_count": str(result.repeat_count),
         "release": str(result.pk),
         "revision": str(result.revision),
         "released_at": _utc(result.released_at),
@@ -239,14 +243,13 @@ def _row(spec, sites, result, previous, ordinal):
         cells["prior_batch"] = str(previous.transfer)
         cells["prior_release"] = str(previous.result_id)
         cells["prior_revision"] = previous.cells["revision"]
-    # Project only agreed columns. The range belongs to the submitted revision,
-    # including when the laboratory has since replaced its limits.
-    limits = result.reference_range
+    # The reported observation keeps the limits in force at entry.
+    limits = reported.reference_range
     cells.update(
         range_lower=limits.lower_text if limits else "",
         range_upper=limits.upper_text if limits else "",
-        range_indicator=result.range_indicator
-        or (RangeIndicator.NONE if result.number is not None else ""),
+        range_indicator=reported.range_indicator
+        or (RangeIndicator.NONE if reported.number is not None else ""),
     )
     if "specimen_condition" in dict(spec.columns):
         cells["specimen_condition"] = result.specimen_condition

@@ -16,21 +16,24 @@
       "steps": [
         "Vergleichen Sie [[Aktuelles Ergebnis]] und [[Verlauf]].",
         "Wählen Sie [[Ergebnis prüfen]], treffen Sie eine Entscheidung und begründen Sie eine mögliche Rückgabe.",
+        "Wählen Sie zur Freigabe nach einer Wiederholung die [[Gemeldete Beobachtung]] aus und begründen Sie Ihre Wahl unter [[Grund]].",
         "Wählen Sie [[Entscheidung erfassen]]."
       ]
     },
     {
-      "title": "Sperre oder Rückgabe bearbeiten",
+      "title": "Wiederholung anfordern und erfassen",
       "steps": [
-        "Lesen Sie den Grund oberhalb des Ergebnisses.",
-        "Wählen Sie [[Gesperrtes Ergebnis aktualisieren]] oder [[Ergebnis korrigieren]].",
-        "Geben Sie eine neue Beobachtung und einen Grund ein und wählen Sie [[Revision speichern]]."
+        "Wählen Sie [[Wiederholung anfordern]], geben Sie einen Grund und bei Bedarf eine Referenz oder Notiz an.",
+        "Bestätigen Sie mit [[Wiederholung anfordern]].",
+        "Öffnen Sie den Testauftrag, sobald die Messung vorliegt, und wählen Sie [[Wiederholung erfassen]].",
+        "Erfassen Sie Wert, Qualitätsentscheidung und Grund und wählen Sie [[Revision speichern]]."
       ]
     },
     {
-      "title": "Freigegebenes Ergebnis ändern",
+      "title": "Eintrag korrigieren",
       "steps": [
-        "Wählen Sie [[Ergebnis ändern]] und prüfen Sie den bisherigen Wert.",
+        "Prüfen Sie den bisherigen Wert und den Grund für eine eventuelle Sperre oder Rückgabe.",
+        "Wählen Sie [[Gesperrtes Ergebnis aktualisieren]], [[Ergebnis korrigieren]] oder [[Ergebnis ändern]].",
         "Geben Sie den neuen Wert und die Bewertung der Qualitätskontrolle ein, begründen Sie die Änderung und wählen Sie [[Revision speichern]]."
       ]
     },
@@ -68,7 +71,7 @@
         },
         {
           "label": "Aktuelles Ergebnis",
-          "description": "Der Probenlink und die Probenart bezeichnen das eingegangene Material. Prüfen Sie vor der Erfassung den Eingangszeitpunkt und gegebenenfalls die Einheit. Danach erscheinen der neueste Wert, die Bewertung der Qualitätskontrolle, die erfassende Person, der Zeitpunkt und gegebenenfalls der Grund. Bei einer geprüften Revision sehen Sie zudem, wer sie wann geprüft hat."
+          "description": "Prüfen Sie vor der Erfassung Probenlink, Probenart, Eingangszeitpunkt und gegebenenfalls Einheit. Prüfen Sie danach Wert, Qualitätsentscheidung, erfassende Person, Zeitpunkt und etwaige Gründe. Nach der Freigabe sehen Sie den zur Meldung ausgewählten Wert. Die Entscheidung zeigt, wer das Ergebnis wann geprüft hat."
         },
         {
           "label": "Ergebnisformat",
@@ -93,9 +96,33 @@
       "paragraphs": [
         "Bei gesperrter Studie bleibt Ihr aktueller Lesezugriff bestehen. Neue Revisionen, Prüfungen, Abschluss und Wiederöffnung sind nicht möglich.",
         "Analysten, Prüfende und die Laboraufsicht können Ergebnisse zugewiesener Studien öffnen. Administratoren können dies studienübergreifend. Geschützte Beobachtungen und deren Verlauf erfordern für alle eine gültige persönliche Zugriffsfreigabe. Lesezugriffe werden protokolliert.",
-        "Analysten und die Laboraufsicht können das erste Ergebnis erfassen, einen gesperrten Eintrag aktualisieren, ein zurückgegebenes Ergebnis korrigieren oder ein freigegebenes Ergebnis ändern. Auf einen eingereichten Eintrag muss vor einer weiteren Erfassung eine Prüfung folgen.",
+        "Analysten und die Laboraufsicht können das erste Ergebnis erfassen, einen gesperrten Eintrag aktualisieren, ein zurückgegebenes Ergebnis korrigieren oder ein freigegebenes Ergebnis ändern. Sie können auch eine Wiederholung anfordern und erfassen.",
         "Prüfende Personen und die Laboraufsicht dürfen über eine Beobachtung mit bestandener Qualitätskontrolle entscheiden, wenn sie selbst keine Revision davon erfasst haben. Die Administration darf beide Aufgaben ausüben und ist an dieselbe Unabhängigkeitsregel gebunden. Sie sehen die im aktuellen Status für Sie verfügbaren Aktionen.",
         "Für jede neue Revision ist ein Grund erforderlich. Bei einer Sperre oder Rückgabe steht der Grund oberhalb der Details. Der Änderungshinweis nennt die vorherige Freigabe, solange ihr Ersatz aussteht."
+      ]
+    },
+    {
+      "title": "Wiederholungsanalyse",
+      "paragraphs": [
+        "Eine Wiederholung setzt neue Transfers für diesen Test bis zur unabhängigen Freigabe aus. Eine noch nicht gesendete Datei mit der früheren Freigabe wird gesperrt."
+      ],
+      "items": [
+        {
+          "label": "Wiederholung anfordern",
+          "description": "Eine weitere Messung ist nach einer Sperre, Rückgabe oder Freigabe sowie bei ausstehender Prüfung möglich. Der Auftrag muss offen sein und es darf keine Wiederholung ausstehen."
+        },
+        {
+          "label": "Wiederholung erfassen",
+          "description": "Erfassen Sie bei einer ausstehenden Wiederholung den neuen Wert, die QK-Entscheidung und den Grund. Jede Wiederholung erhöht die Beobachtungsnummer. Eine Korrektur fügt einer Beobachtung eine Revision hinzu."
+        },
+        {
+          "label": "Anzahl der Wiederholungen",
+          "description": "Zählt die für diesen Test erfassten zusätzlichen Messungen. Korrekturen ändern die Anzahl nicht. Prüfen Sie im Verlauf, wer wann und warum jede Wiederholung angefordert hat. Alle Messungen bleiben erhalten, auch die Werte, die in der Sponsordatei fehlen."
+        },
+        {
+          "label": "Gemeldete Beobachtung",
+          "description": "Prüfen Sie nach einer Wiederholung die Auswahl und Begründung der unabhängigen prüfenden Person. Nur der gewählte Wert wird in die Sponsordatei übernommen."
+        }
       ]
     },
     {
@@ -107,7 +134,7 @@
       "items": [
         {
           "label": "Ohne Ergebnis schließen",
-          "description": "Der Abschluss ist vor der Ersterfassung, während einer QK-Sperre oder nach einer Rückgabe zur Korrektur möglich, sofern für den Auftrag noch kein Ergebnis freigegeben wurde. Eine ausstehende unabhängige Prüfung muss zuerst mit einer Freigabe oder Rückgabe abgeschlossen werden."
+          "description": "Der Abschluss ist vor der Ersterfassung, während einer QK-Sperre oder nach einer Rückgabe zur Korrektur möglich, sofern für den Auftrag noch kein Ergebnis freigegeben wurde. Bei einer ausstehenden Wiederholung bleibt der Abschluss bis zur Erfassung einer neuen Beobachtung gesperrt."
         },
         {
           "label": "Ohne Ergebnis geschlossen",

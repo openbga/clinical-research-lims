@@ -9,7 +9,7 @@ from studies.forms import StudyScopeFilter
 from studies.models import ResultFormat, Study
 
 from . import csv_entry
-from .models import ATTEMPT_CHOICES, MAX_QUALITATIVE, Decision, Quality
+from .models import ATTEMPT_CHOICES, MAX_QUALITATIVE, Decision, Quality, RepeatReason
 from .selectors import State
 
 
@@ -111,6 +111,23 @@ class EntryForm(RequestForm):
         self.fields["reason"].required = latest is not None
 
 
+class RepeatForm(RequestForm):
+    category = forms.ChoiceField(
+        label=_("Repeat reason"),
+        choices=[("", _("Choose a repeat reason.")), *RepeatReason.choices],
+    )
+    note = forms.CharField(
+        label=_("Reference or note"),
+        required=False,
+        max_length=500,
+        widget=forms.Textarea(attrs={"rows": 3, "autocomplete": "off", "spellcheck": "false"}),
+        help_text=_(
+            "For a sponsor request, give the reference. For Other, explain why. "
+            "Leave out identifying details."
+        ),
+    )
+
+
 class ReviewForm(RequestForm):
     expected_revision = forms.IntegerField(min_value=1, widget=forms.HiddenInput)
     decision = forms.ChoiceField(
@@ -125,6 +142,29 @@ class ReviewForm(RequestForm):
         widget=forms.Textarea(attrs={"rows": 3}),
         help_text=_("Required when returning a result. Leave out identifying details."),
     )
+
+    def __init__(self, *args, observations=(), **kwargs):
+        super().__init__(*args, **kwargs)
+        if observations:
+            self.fields["decision"].help_text = _(
+                "For release, choose an observation. For a return, leave it blank."
+            )
+            self.fields["reported_id"] = forms.TypedChoiceField(
+                label=_("Reported observation"),
+                coerce=int,
+                required=False,
+                empty_value=None,
+                choices=[
+                    ("", "—"),
+                    *((str(row.pk), row.observation_label) for row in observations),
+                ],
+                widget=forms.Select(attrs={"class": "vr-break-anywhere"}),
+            )
+            self.fields["reason"].required = True
+            self.fields["reason"].help_text = _(
+                "Justify your choice or explain the return. Leave out identifying details."
+            )
+            self.order_fields(["decision", "reported_id", "reason"])
 
 
 class DispositionForm(RequestForm):

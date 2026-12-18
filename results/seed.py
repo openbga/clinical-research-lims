@@ -7,7 +7,7 @@ from accounts.models import User
 from studies.ranges import record_range
 
 from .models import Decision, Quality
-from .services import review_result, submit_result
+from .services import request_repeat, review_result, submit_result
 
 
 def seed_setup(ctx):
@@ -47,18 +47,45 @@ def seed_records(ctx):
             reason=reason,
         )
 
-    def release(entry):
+    def release(entry, **choice):
         return review_result(
             actor=reviewer,
             specimen_id=entry.specimen_id,
             expected_revision=entry.revision,
             decision=Decision.RELEASE,
+            **choice,
         ).result
 
-    released = [
-        release(enter(i, value))
-        for i, value in enumerate(("1.40", "3.72", "4.16", "7.50", "2.36", "6.19"))
-    ]
+    released = []
+    for i, value in enumerate(("1.40", "3.72", "4.16", "7.50", "2.36", "6.19")):
+        entry = enter(i, value)
+        if i != 2:
+            released.append(release(entry))
+            continue
+        repeat = request_repeat(
+            actor=analyst,
+            request_id=samples[i].test_requests.get().pk,
+            expected_revision=1,
+            category="qc",
+            note="Control failed on the next run.",
+        )
+        second = submit_result(
+            actor=analyst,
+            specimen_id=entry.specimen_id,
+            expected_revision=1,
+            repeat_id=repeat.pk,
+            value="4.20",
+            qc=Quality.PASS,
+            reason="Rechecked after QC.",
+        )
+        released.append(
+            release(
+                second,
+                reported_id=entry.pk,
+                reason="The first run passed its controls. The repeat confirmed the value.",
+            )
+        )
+
     record_range(
         **setup,
         upper=Decimal("4.50"),

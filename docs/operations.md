@@ -61,9 +61,9 @@ succeeded before taking the dump. Allow time to read every stored file.
   discrepancies, storage units, boxes and current placements across all studies. It writes only a count and a combined
   SHA-256 digest for each table. Barcodes, locations and query text stay
   out of the output.
-- `result_inventory` reads every result revision and review decision across all
+- `result_inventory` reads every result revision, repeat request and review decision across all
   studies, including results that never went to a sponsor. It writes only a
-  count and a combined SHA-256 digest for each of the two tables.
+  count and a combined SHA-256 digest for each table.
 - `transfer_inventory` checks frozen sponsor files across all studies, including
   voided transfers. It writes the file count and a SHA-256 digest covering each
   transfer ID and file checksum. With `--include-events`, it also writes a count
@@ -242,6 +242,15 @@ recording the first placement. Older workers can record a custody transfer witho
 the storage position. If you roll back to older code, pause custody changes until every
 worker supports storage again. Keep the migrated schema and compare specimen inventories
 with the same application version on both sides of a restore.
+
+## Deploying repeat analysis
+
+Apply the results migration and retire all older workers before requesting a repeat
+or adding a repeat count to a sponsor specification. Reopen pending result forms.
+Existing measurements belong to observation 1 and keep their original revisions.
+Once a repeat exists, keep the migrated schema. During recovery, keep result and
+transfer work offline until every worker understands the reviewer's selection.
+Older versions can report the last entry instead of the chosen observation.
 
 ## Deploying result masking
 

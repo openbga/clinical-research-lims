@@ -146,6 +146,7 @@ STAFF_NAV = (
             "result-review",
             "result-request-detail",
             "result-request-entry",
+            "result-request-repeat",
             "result-request-review",
             "result-request-close",
             "result-request-reopen",

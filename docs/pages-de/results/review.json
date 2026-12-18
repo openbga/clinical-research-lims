@@ -1,14 +1,23 @@
 {
   "title": "Ergebnis prüfen",
   "purpose": "Geben Sie eine unabhängig geprüfte Revision für den Transfer frei oder geben Sie sie mit einer Begründung zurück.",
-  "summary": "Prüfen Sie die angezeigte Revision. Ihre Entscheidung gilt nur für diese Revision und wird Teil des Ergebnisverlaufs.",
+  "summary": "Prüfen Sie die aktuelle Revision. Wählen Sie nach einer Wiederholung die zu meldende Beobachtung und begründen Sie Ihre Wahl.",
   "tasks": [
     {
-      "title": "Revision freigeben",
+      "title": "Ergebnis ohne Wiederholungen freigeben",
       "steps": [
         "Prüfen Sie Barcode, Testcode, Studie und Visite.",
         "Prüfen Sie [[Ergebnisformat]] und gleichen Sie das Feld [[Erfasster Wert]] mit Ihrer Quelle ab. Prüfen Sie bei einer Änderung auch [[Vorherige Freigabe]].",
         "Wählen Sie [[Freigeben]] unter [[Entscheidung]] und anschließend [[Entscheidung erfassen]]."
+      ]
+    },
+    {
+      "title": "Wert zur Meldung nach einer Wiederholung auswählen",
+      "steps": [
+        "Prüfen Sie im Auftragsverlauf alle Beobachtungen und Gründe für Wiederholungen.",
+        "Wählen Sie [[Freigeben]] und legen Sie die [[Gemeldete Beobachtung]] fest.",
+        "Begründen Sie Ihre Auswahl unter [[Grund]].",
+        "Wählen Sie [[Entscheidung erfassen]]."
       ]
     },
     {
@@ -51,11 +60,15 @@
         },
         {
           "label": "Entscheidung",
-          "description": "Erforderlich. Freigeben akzeptiert die Revision für den Transfer. Zur Korrektur zurückgeben fordert eine neue Revision an. Der ursprüngliche Wert bleibt in beiden Fällen erhalten."
+          "description": "Erforderlich. Freigeben lässt den gewählten Wert für den Transfer zu. Zur Korrektur zurückgeben fordert eine neue Revision an. Die ursprünglichen Messungen bleiben erhalten."
+        },
+        {
+          "label": "Gemeldete Beobachtung",
+          "description": "Wählen Sie nach einer Wiederholung eine Beobachtung zur Freigabe aus. Prüfen Sie Beobachtungsnummer, Revision und Wert zusammen. Nur die letzte Revision jeder Beobachtung steht zur Wahl. Gesperrte oder zurückgegebene Revisionen sind ausgeschlossen. Lassen Sie die Auswahl bei Rückgabe leer. Die Sponsordatei enthält nur den gewählten Wert."
         },
         {
           "label": "Grund",
-          "description": "Bei einer Rückgabe erforderlich, bei einer Freigabe optional. Bis zu 500 Zeichen. Lassen Sie personenbezogene Kennungen weg. Der Rückgabegrund erscheint oberhalb des Ergebnisses und im Verlauf."
+          "description": "Bei einer Rückgabe oder einer Freigabe nach einer Wiederholung erforderlich. Sonst freiwillig. Bis zu 500 Zeichen. Lassen Sie personenbezogene Kennungen weg. Der Rückgabegrund erscheint oberhalb des Ergebnisses und im Verlauf."
         },
         {
           "label": "Entscheidung erfassen",

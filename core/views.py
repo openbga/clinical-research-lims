@@ -140,6 +140,12 @@ def _research_queues(user, roles, studies):
                     "info",
                 ),
                 (
+                    ResultState.REPEAT,
+                    _("Awaiting repeat"),
+                    _("Record the requested repeat result."),
+                    "warning",
+                ),
+                (
                     ResultState.RETURNED,
                     pgettext("dashboard queue", "Returned for correction"),
                     _("Read the review before entering a new revision."),

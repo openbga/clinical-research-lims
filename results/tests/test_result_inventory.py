@@ -12,7 +12,7 @@ from django.core.management.base import CommandError
 from django.db import transaction
 
 from results.models import Decision, Quality
-from results.services import review_result, submit_result
+from results.services import request_repeat, review_result, submit_result
 from results.tests.factories import release_result, worker
 
 pytestmark = pytest.mark.django_db
@@ -36,11 +36,18 @@ def test_counts_released_returned_and_held_revisions_without_printing_records(te
         reason="Private review\nΔ",
     )
     submit_result(**scope, qc=Quality.HOLD, expected_revision=2, reason="Private hold")
+    request_repeat(
+        actor=team.analyst,
+        request_id=team.specimen.test_requests.get().pk,
+        expected_revision=3,
+        category="other",
+        note="Private reason",
+    )
     source = tmp_path / "source.json"
     source.write_text(inventory(), encoding="utf-8")
     data = json.loads(source.read_text(encoding="utf-8"))
-    assert set(data) == {"results", "reviews"}
-    for key, count in (("results", 3), ("reviews", 2)):
+    assert set(data) == {"results", "reviews", "repeats"}
+    for key, count in (("results", 3), ("reviews", 2), ("repeats", 1)):
         digest = data[key]["sha256"]
         assert data[key] == {"count": count, "sha256": bytes.fromhex(digest).hex()}
         assert len(digest) == 64
@@ -92,4 +99,4 @@ def test_empty_history_still_requires_a_matching_source(tmp_path):
     with pytest.raises(CommandError, match="inventories differ"):
         inventory("--check", str(source))
     empty = {"count": 0, "sha256": sha256(b"").hexdigest()}
-    assert json.loads(inventory()) == {"results": empty, "reviews": empty}
+    assert json.loads(inventory()) == {"results": empty, "reviews": empty, "repeats": empty}

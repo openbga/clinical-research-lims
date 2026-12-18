@@ -1,0 +1,62 @@
+{
+  "title": "Demander une répétition",
+  "purpose": "Indiquez pourquoi cette analyse nécessite une autre mesure sur le même échantillon.",
+  "summary": "Demandez une autre observation pour cette analyse en conservant les mesures précédentes. En cas d’erreur de saisie, corrigez l’observation existante.",
+  "tasks": [
+    {
+      "title": "Demander une autre mesure",
+      "steps": [
+        "Vérifiez le code-barres, le code d’analyse et la [[Valeur saisie]].",
+        "Choisissez le [[Motif de la répétition]].",
+        "Dans [[Référence ou note]], indiquez la référence du promoteur pour [[Demande du promoteur]] ou précisez le motif pour [[Autre]].",
+        "Sélectionnez [[Demander une répétition]]."
+      ]
+    },
+    {
+      "title": "Saisir la nouvelle mesure",
+      "steps": [
+        "Lorsque la mesure est disponible, ouvrez la demande d’analyse et sélectionnez [[Saisir la répétition]].",
+        "Indiquez la valeur, la décision de contrôle qualité et le motif, puis sélectionnez [[Enregistrer la révision]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une répétition suspend les nouveaux transferts de cette analyse jusqu’à la libération indépendante. Un fichier non envoyé contenant la libération précédente est bloqué.",
+    "Le statut [[En attente de répétition]] bloque la vérification et la clôture de l’étude.",
+    "Toute personne ayant saisi une valeur pour cette demande ne peut pas choisir l’observation à communiquer."
+  ],
+  "sections": [
+    {
+      "title": "Demande et accès",
+      "paragraphs": [
+        "Comparez le code-barres et le code d’analyse à l’étude, à la version du protocole, à la visite, au type d’échantillon et au format du résultat. Avant de demander la répétition, vérifiez le statut, la révision, la valeur saisie, l’intervalle éventuel, la décision de contrôle qualité, l’auteur et les motifs.",
+        "Les analystes et les responsables de la supervision du laboratoire affectés à une étude ouverte peuvent demander une répétition. Les administrateurs peuvent le faire dans toute étude ouverte. Une analyse protégée exige aussi une autorisation nominative en cours de validité.",
+        "Vous pouvez demander une autre mesure après un blocage, un renvoi ou une libération, ou pendant l’attente d’une vérification. La demande doit être ouverte et aucune répétition ne doit être en attente."
+      ]
+    },
+    {
+      "title": "Motif et historique",
+      "paragraphs": [
+        "Si la demande change pendant la saisie, Modifications non enregistrées peut afficher le Texte soumis à titre de référence. Sélectionnez Ouvrir la demande d’analyse et vérifiez son statut avant de reprendre."
+      ],
+      "items": [
+        {
+          "label": "Motif de la répétition",
+          "description": "Choisissez un motif parmi Échec du contrôle qualité, Panne de l’instrument, Hors de la plage de mesure, Problème d’échantillon, Demande du promoteur et Autre."
+        },
+        {
+          "label": "Référence ou note",
+          "description": "Jusqu’à 500 caractères. Obligatoire pour la référence du promoteur ou pour expliquer le choix Autre. Facultatif pour les autres motifs. Omettez les données identifiantes et les traitements attribués."
+        },
+        {
+          "label": "Demander une répétition",
+          "description": "Ajoute à l’historique de l’analyse le motif, la note éventuelle, votre compte et l’heure. La prochaine saisie crée une nouvelle observation numérotée. Les autres analyses du même contenant gardent leur statut."
+        },
+        {
+          "label": "Annuler",
+          "description": "Revient à la demande d’analyse sans enregistrer de décision."
+        }
+      ]
+    }
+  ]
+}
