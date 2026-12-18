@@ -5,7 +5,7 @@ from functools import partial
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db.models import Case, F, IntegerField, Q, When
+from django.db.models import Case, F, IntegerField, OuterRef, Q, Subquery, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -26,8 +26,8 @@ from studies.locking import StudyLocked, is_locked
 from studies.models import Visit
 from studies.permissions import staff_studies
 
-from . import forms, services
-from .models import ASSIGNMENT_REASONS, Discrepancy, Specimen
+from . import forms, services, storage
+from .models import ASSIGNMENT_REASONS, CustodyEvent, Discrepancy, Specimen
 from .permissions import READ_ROLES, RECEIVE_ROLES, can_receive
 from .selectors import current_arrival, staff_discrepancies, staff_specimens, with_owner_status
 
@@ -41,6 +41,7 @@ LIST_FIELDS = {
     "test": "requirement__test_code",
     "status": "status",
     "received": "received_at",
+    "location": "last_location",
 }
 QUERY_FIELDS = {
     "barcode": "specimen__barcode",
@@ -75,6 +76,13 @@ def specimen_list(request):
     return list_response(
         request,
         queryset=staff_specimens(actor)
+        .annotate(
+            last_location=Subquery(
+                CustodyEvent.objects.filter(specimen=OuterRef("pk"))
+                .order_by("-occurred_at", "-pk")
+                .values("location")[:1]
+            )
+        )
         .select_related(*SPECIMEN_RELATED)
         .prefetch_related("requirement__additional_tests"),
         columns=LIST_FIELDS,
@@ -252,7 +260,10 @@ def detail(request, pk):
     actor = reading_account(request)
     require_role(actor, *READ_ROLES)
     specimen = get_object_or_404(
-        staff_specimens(actor).select_related(*SPECIMEN_RELATED).prefetch_related("arrivals"), pk=pk
+        staff_specimens(actor)
+        .select_related(*SPECIMEN_RELATED, "parent__requirement", "placement")
+        .prefetch_related("arrivals"),
+        pk=pk,
     )
     locked = is_locked(specimen.visit.participant.study_id)
     access.note(request, AccessKind.RECORD, target=specimen)
@@ -276,7 +287,7 @@ def detail(request, pk):
                 F("requirement__container_id").asc(nulls_first=True), "requirement_id"
             ).values_list("pk", "requirement__test_code")
         )
-    movements = list(specimen.custody_events.select_related("recorded_by"))
+    movements = list(specimen.custody_events.select_related("recorded_by", "unit"))
     aliquots = list(specimen.aliquots.order_by("pk"))
     toc = [("specimen-record", _("Specimen record"))]
     toc.extend((f"issue-{row.pk}", row.get_kind_display()) for row in issues)
@@ -302,6 +313,7 @@ def detail(request, pk):
             "history": _history(specimen, issues),
             "locked": locked,
             "can_receive": not locked and can_receive(actor),
+            "can_store": can_receive(actor) and specimen.can_store,
             "can_arrive": specimen.status == Specimen.Status.DECLARED
             or (specimen.status == Specimen.Status.MISSING and has_missing),
             "result_requests": result_requests,
@@ -327,6 +339,12 @@ ACTIONS = {
         gettext_lazy("Record aliquot"),
         forms.AliquotForm,
         services.record_aliquot,
+    ),
+    "specimen-store": (gettext_lazy("Store or move"), forms.StoreForm, storage.store),
+    "specimen-take-out": (
+        gettext_lazy("Take out for analysis"),
+        forms.CustodyForm,
+        storage.take_out,
     ),
     "specimen-custody": (
         gettext_lazy("Record custody transfer"),
@@ -363,7 +381,11 @@ def _available(name, visit, specimen, issue):
     if name == "specimen-aliquot":
         return specimen.status == Specimen.Status.ACCEPTED
     if name == "specimen-custody":
-        return specimen.can_move
+        return specimen.can_move and not hasattr(specimen, "placement")
+    if name == "specimen-store":
+        return specimen.can_store
+    if name == "specimen-take-out":
+        return specimen.can_store and hasattr(specimen, "placement")
     return specimen.status == Specimen.Status.DECLARED or (
         specimen.status == Specimen.Status.MISSING
         and specimen.discrepancies.filter(
@@ -407,7 +429,12 @@ def action(request, pk):
             else:
                 specimen = get_object_or_404(
                     staff_specimens(actor)
-                    .select_related(*SPECIMEN_RELATED)
+                    .select_related(
+                        *SPECIMEN_RELATED,
+                        "parent__requirement",
+                        "placement__unit",
+                        "placement__box",
+                    )
                     .prefetch_related("requirement__additional_tests", "arrivals"),
                     pk=pk,
                 )
@@ -432,7 +459,9 @@ def action(request, pk):
             back = reverse("specimen-detail", args=[specimen.pk])
             record = specimen.display_identifier
         form = form_class(data, **kwargs)
-        if is_locked(visit.participant.study_id):
+        if name not in ("specimen-store", "specimen-take-out") and is_locked(
+            visit.participant.study_id
+        ):
             return locked_form(request, form, back, target=issue or specimen or visit)
         access.note(request, AccessKind.RECORD, target=issue or specimen or visit)
         if not _available(name, visit, specimen, issue):
@@ -475,5 +504,7 @@ def action(request, pk):
             "issue": issue,
             "specimen": specimen,
             "timing_hold": timing_hold,
+            "show_storage": name in ("specimen-store", "specimen-take-out")
+            and hasattr(specimen, "placement"),
         },
     )

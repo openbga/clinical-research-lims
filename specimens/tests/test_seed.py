@@ -28,6 +28,14 @@ def test_fresh_seed_includes_scoped_records_and_rerun_is_idempotent(monkeypatch)
     assert held.requirement.storage_condition == "frozen" and held.status == "held"
     assert "Outside the requirement" in held.discrepancies.get().display_question
     assert eligible_specimens().get(barcode="AUR-001-A").arrival.conditions == ["haemolysed"]
+    stored = Specimen.objects.get(barcode="AUR-001-B")
+    assert stored.placement.location == "FZ-01 · BOX-2 · 1,1"
+    assert list(
+        stored.custody_events.filter(unit__isnull=False).values_list("kind", "location")
+    ) == [
+        ("store", "FZ-01 · BOX-1 · 1,1"),
+        ("move", "FZ-01 · BOX-2 · 1,1"),
+    ]
     count = Specimen.objects.count()
     call_command("seed_demo", verbosity=0)
     assert Specimen.objects.count() == count

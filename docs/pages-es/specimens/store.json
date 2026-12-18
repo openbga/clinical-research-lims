@@ -1,0 +1,68 @@
+{
+  "title": "Almacenar o mover",
+  "purpose": "Almacene, mueva o devuelva un recipiente aceptado o una alícuota.",
+  "summary": "Elija la unidad de almacenamiento para este código de barras. Si va en una caja, registre también la posición exacta.",
+  "tasks": [
+    {
+      "title": "Registrar una ubicación",
+      "steps": [
+        "Compruebe el código de barras y la [[Hora del traslado]].",
+        "Elija la [[Unidad de almacenamiento]]. Si su condición difiere de la [[Condición requerida]], indique un [[Motivo]].",
+        "Para una [[Caja]], indique [[Fila]] y [[Columna]]. En otro caso, deje los tres campos vacíos.",
+        "Seleccione [[Almacenar o mover]]."
+      ]
+    },
+    {
+      "title": "Verificar un traslado",
+      "steps": [
+        "Vuelva a la muestra y compruebe la [[Última ubicación registrada]].",
+        "Compare la nueva ubicación con la entrada anterior en [[Custodia]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una alícuota hereda la condición requerida de la muestra de origen y se traslada por separado.",
+    "Cada posición de una caja admite un solo recipiente entre todos los estudios.",
+    "Puede registrar movimientos de almacenamiento tras el cierre del estudio."
+  ],
+  "sections": [
+    {
+      "title": "Destino y hora",
+      "items": [
+        {
+          "label": "Hora del traslado",
+          "description": "Introduzca la hora local del laboratorio. El valor inicial es la hora actual. Debe coincidir con la del último evento del recipiente o ser posterior, sin estar en el futuro. En una caja, la hora debe coincidir con la salida del recipiente anterior de esa posición o ser posterior, aunque la posición esté vacía ahora."
+        },
+        {
+          "label": "Unidad de almacenamiento",
+          "description": "Obligatoria. Busque unidades activas por código o nombre y compruebe la condición. Si no hay ninguna, pida a un supervisor que añada una."
+        },
+        {
+          "label": "Caja",
+          "description": "Opcional. Busque cajas activas por código de unidad o caja. Compruebe que la caja pertenece a la unidad seleccionada. Ambos menús muestran los resultados por código, de 20 en 20."
+        },
+        {
+          "label": "Fila y Columna",
+          "description": "Obligatorias con caja y vacías en otro caso. Indique enteros desde 1 hasta las dimensiones de la caja. Si otro recipiente ocupa la posición, busque una libre en la cuadrícula."
+        },
+        {
+          "label": "Motivo",
+          "description": "Hasta 500 caracteres. Obligatorio si la condición de la unidad difiere del protocolo. Opcional si coincide o un protocolo anterior no indica condición. El motivo se conserva en el historial de custodia."
+        }
+      ]
+    },
+    {
+      "title": "Almacenar o mover",
+      "paragraphs": [
+        "Solo se admiten recipientes aceptados y alícuotas. La condición procede del protocolo de la visita y, en las alícuotas, de la muestra de origen. Si se muestra una ubicación, elija otra. Al guardar se libera la posición anterior, se actualiza el inventario y se añade una entrada de custodia."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "Los movimientos de almacenamiento siguen disponibles con el estudio bloqueado."
+      ]
+    }
+  ]
+}

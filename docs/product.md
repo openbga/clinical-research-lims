@@ -38,6 +38,11 @@ must explicitly accept or reject an item received on timing hold. A rejected ite
 enter the results worklist. At dispatch, each expected container has one manifest
 line. Its barcode, when supplied, and custody history are shared by all its tests.
 
+The laboratory can track an accepted container or aliquot in a **storage unit** or a
+specific position in one of its boxes. Moving a container into a unit with a different
+condition from the protocol requires a reason. The [study inventory](workflows.md#find-a-retained-specimen)
+shows the containers currently in storage.
+
 A **test request** is the work for one published test on an expected container. Eligible
 requests have independent entry, review and release histories. An authorized independent
 reviewer can close an eligible request without a result and reopen it later. Both
@@ -68,8 +73,9 @@ current release. A correction or reissue links to the earlier delivery of the sa
 test request. One barcode can appear on several rows with distinct mapped test codes.
 
 A **study lock** makes the laboratory study records read-only under their existing access
-rules. Closeout checks that visit and specimen work is settled, each eligible test request
-is released or closed without a result, transfers and acknowledgement reviews are complete,
+rules. Staff can still record storage movements and restrict access. Closeout checks
+that visit and specimen work is settled, each eligible test request is released or closed
+without a result, transfers and acknowledgement reviews are complete,
 and the sponsor has accepted each current release. Decisions record who locked or
 reopened the study and why. See the [closeout workflow](workflows.md#close-a-study).
 

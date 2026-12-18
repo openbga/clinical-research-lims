@@ -1,0 +1,56 @@
+{
+  "title": "Posiciones de la caja",
+  "purpose": "Consulte el contenido actual de una caja.",
+  "summary": "Localice un recipiente por fila y columna o busque una posición vacía. Abra un código de barras visible para consultar la custodia.",
+  "tasks": [
+    {
+      "title": "Comprobar una posición",
+      "steps": [
+        "Compruebe los códigos de unidad y caja sobre la cuadrícula.",
+        "Busque la fila y sígala hasta la columna. Desplácese en horizontal en pantallas estrechas."
+      ]
+    },
+    {
+      "title": "Rastrear un recipiente",
+      "steps": [
+        "Seleccione el código de barras.",
+        "En la muestra, revise [[Custodia]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Puede ver si una posición está ocupada aunque no tenga acceso al código de barras.",
+    "Abrir la cuadrícula no reserva las posiciones vacías.",
+    "Registre los depósitos y movimientos desde la ficha de la muestra."
+  ],
+  "sections": [
+    {
+      "title": "Leer la cuadrícula",
+      "items": [
+        {
+          "label": "Fila y Columna",
+          "description": "Las filas se numeran hacia abajo y las columnas hacia la derecha desde 1. La cabecera muestra nombre de la unidad, condición asignada, dimensiones, estado y ocupación de todos los estudios."
+        },
+        {
+          "label": "Ocupado",
+          "description": "Un recipiente de un estudio sin acceso para usted ocupa esta posición. Si tiene acceso, el código de barras enlaza a la muestra."
+        },
+        {
+          "label": "Vacío",
+          "description": "No hay ningún recipiente registrado aquí. Solo las cajas activas admiten depósitos. Si alguien ocupa la posición antes, actualice la cuadrícula."
+        },
+        {
+          "label": "Retirar caja",
+          "description": "Solo se muestra a supervisores y administradores cuando la caja está activa y vacía. Confirme con un motivo para retirarla definitivamente."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal.",
+        "Abrir la cuadrícula registra un acceso. Vuelva a las unidades desde Almacenamiento."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Zur Analyse entnehmen",
+  "purpose": "Erfassen Sie Zeitpunkt und Ziel einer Entnahme aus dem Lager.",
+  "summary": "Erfassen Sie den neuen Standort eines zur Analyse entnommenen Behälters oder Aliquots. Beim Speichern wird der Lagerplatz frei.",
+  "tasks": [
+    {
+      "title": "Den Zielort erfassen",
+      "steps": [
+        "Prüfen Sie Barcode und [[Zuletzt erfasster Standort]].",
+        "Prüfen Sie die [[Transferzeit]] und geben Sie unter [[Neuer Standort]] den Zielort ein.",
+        "Wählen Sie [[Zur Analyse entnehmen]]."
+      ]
+    },
+    {
+      "title": "Später wieder einlagern",
+      "steps": [
+        "Öffnen Sie die Probe und wählen Sie [[Einlagern oder umlagern]].",
+        "Prüfen Sie, ob der Platz noch frei ist."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Nur dieser Barcode wird aus dem aktuellen Bestand genommen.",
+    "Der frühere Standort bleibt im Aufbewahrungsverlauf sichtbar.",
+    "Lagerbewegungen bleiben bei gesperrter Studie möglich."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtfelder",
+      "items": [
+        {
+          "label": "Transferzeit",
+          "description": "Geben Sie die Ortszeit des Labors ein. Vorgabe ist die aktuelle Uhrzeit. Der Zeitpunkt muss bei oder nach dem letzten Ereignis für diesen Behälter liegen und darf nicht in der Zukunft liegen."
+        },
+        {
+          "label": "Neuer Standort",
+          "description": "Geben Sie für das Ziel außerhalb des Lagers einen anderen Standortcode mit bis zu 120 Zeichen an. Für einen Lagerwechsel wählen Sie bei der Probe Einlagern oder umlagern."
+        }
+      ]
+    },
+    {
+      "title": "Zur Analyse entnehmen",
+      "paragraphs": [
+        "Der aktuelle Standort zeigt die Einheit und ggf. den frei werdenden Boxplatz. Speichern erfordert eine bestehende Einlagerung, entfernt sie aus dem Bestand und ergänzt den Aufbewahrungsverlauf des Behälters."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Lagerbewegungen lassen sich auch bei gesperrter Studie erfassen."
+      ]
+    }
+  ]
+}

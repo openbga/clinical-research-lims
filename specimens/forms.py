@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 from accounts.models import User
 from core.forms import SearchFilter, StyledForm
-from core.lookups import staff_label
+from core.lookups import RemoteSelect, staff_label
 from studies.forms import StudyScopeFilter
 
 from .models import (
@@ -12,6 +12,8 @@ from .models import (
     Condition,
     Discrepancy,
     Specimen,
+    StorageBox,
+    StorageUnit,
     Temperature,
     validate_barcode,
 )
@@ -263,6 +265,44 @@ class CustodyForm(RevisionForm):
         label=_("Transfer time"), initial=timezone.now, widget=DATETIME
     )
     location = forms.CharField(label=_("New location"), max_length=120, help_text=CODES_ONLY)
+
+
+class StoreForm(RevisionForm):
+    occurred_at = forms.DateTimeField(
+        label=_("Transfer time"), initial=timezone.now, widget=DATETIME
+    )
+    unit_id = forms.ModelChoiceField(
+        label=_("Storage unit"),
+        queryset=StorageUnit.objects.filter(retired=False),
+        widget=RemoteSelect("storage-units"),
+    )
+    box_id = forms.ModelChoiceField(
+        label=_("Box"),
+        required=False,
+        widget=RemoteSelect("storage-boxes"),
+        queryset=StorageBox.objects.select_related("unit").filter(
+            retired=False, unit__retired=False
+        ),
+        help_text=_(
+            "Choose a box in this unit and enter a row and column, or leave all three blank."
+        ),
+    )
+    row = forms.IntegerField(label=_("Row"), min_value=1, max_value=100, required=False)
+    column = forms.IntegerField(label=_("Column"), min_value=1, max_value=100, required=False)
+    reason = forms.CharField(
+        label=_("Reason"),
+        max_length=500,
+        required=False,
+        widget=SHORT_NOTE,
+        help_text=_("Required if the condition differs. Use codes only."),
+    )
+
+    def clean_unit_id(self):
+        return self.cleaned_data["unit_id"].pk
+
+    def clean_box_id(self):
+        box = self.cleaned_data["box_id"]
+        return box.pk if box else None
 
 
 class AliquotForm(RevisionForm):

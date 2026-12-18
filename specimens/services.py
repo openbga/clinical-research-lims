@@ -158,13 +158,14 @@ def _transition(actor, specimen, status, *, action):
     )
 
 
-def _movement(actor, specimen, kind, when, location):
+def _movement(actor, specimen, kind, when, location, **storage):
     event = CustodyEvent.objects.create(
         specimen=specimen,
         kind=kind,
         occurred_at=when,
         recorded_by=actor,
         location=_text(location, "location", 120),
+        **storage,
     )
     record_event(
         actor=actor,
@@ -549,6 +550,8 @@ def resolve_query(*, actor, discrepancy_id, expected_revision, reason, decision=
 def record_custody(*, actor, specimen_id, expected_revision, occurred_at, location):
     actor = hold_actor(actor)
     specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
+    if hasattr(specimen, "placement"):
+        raise ValidationError(_("Move the container in storage or take it out for analysis."))
     if not specimen.can_move:
         raise ValidationError(_("Only a container held by the laboratory can be transferred."))
     latest = specimen.custody_events.last()

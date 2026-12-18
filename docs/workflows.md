@@ -37,6 +37,23 @@ Compare `AUR-001-A`, accepted with **Haemolysed** recorded. As a data manager, o
 includes the optional `SPECIMEN_CONDITION` heading. The file carries `haemolysed` for this
 container.
 
+## Find a retained specimen
+
+1. As **Laboratory supervisor**, search **Specimens** for `AUR-001-B`. Check **Last recorded
+   location** and open the barcode. **Custody** shows the move from `BOX-1` to `BOX-2`
+   in freezer `FZ-01`.
+2. In **Custody**, open **Storage** and choose `BOX-2`. Check row 1, column 1. A box can hold specimens
+   from several studies. Positions outside your study access show **Occupied** without
+   a barcode.
+3. Open the barcode and choose **Store or move** in **Specimen record**. Try the
+   refrigerator `RF-01`. The protocol requires **Frozen**, so saving there requires a
+   reason. Choose **Cancel** to leave the container in the freezer.
+4. Choose **Take out for analysis** and enter the time and a coded destination.
+   The position is now free. Use **Store or move** again to return the container.
+   Each movement adds a separate custody entry. An aliquot has its own location.
+5. In **Custody**, open **Study inventory** and check the returned barcode. The CSV covers all
+   containers currently in storage for that study. The application records each download.
+
 ## One visit from site to sponsor
 
 Use the follow-up visit for participant `O-001` on `ORBIT-02`. It is scheduled for the reset
@@ -307,9 +324,10 @@ When the study is **Ready to lock**, check the releases and any draft against yo
 Select **Lock study**, enter a **Reason** and confirm. If the study changes before confirmation,
 select **Review current checklist** and check it again before starting a new decision. Once
 locked, authorized laboratory and site users can still read the records their access covers.
-Authorized staff can still download archived sponsor files. Study managers and supervisors
-can suspend staff assignments and site links within their study scope, and administrators
-can do so across studies. Adding or restoring an assignment or link requires an open study.
+Receiving staff can still record [storage movements](#find-a-retained-specimen) for
+accepted containers and aliquots. Authorized staff can still download archived sponsor files.
+Study managers and supervisors can suspend staff assignments and site links within their
+study scope, and administrators can do so across studies. Adding or restoring an assignment or link requires an open study.
 
 The checklist includes protected results and sponsor batches even when a manager cannot
 open their details. Ask staff with the appropriate role and named grant to resolve that work.

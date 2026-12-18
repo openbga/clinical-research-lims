@@ -1,0 +1,81 @@
+{
+  "title": "Almacenamiento",
+  "purpose": "Consulte la ocupación y abra el inventario de un estudio.",
+  "summary": "Consulte las cajas de cada unidad y cuántos recipientes contienen. Abra el inventario de un estudio para localizar sus muestras almacenadas.",
+  "tasks": [
+    {
+      "title": "Comprobar una caja",
+      "steps": [
+        "Busque la unidad por código y nombre.",
+        "Seleccione el código de una caja para ver sus posiciones."
+      ]
+    },
+    {
+      "title": "Buscar muestras almacenadas",
+      "steps": [
+        "En [[Inventarios de estudios]], elija el código de estudio.",
+        "Busque el código de barras en el inventario."
+      ]
+    },
+    {
+      "title": "Configurar una unidad de almacenamiento",
+      "steps": [
+        "Como supervisor o administrador, seleccione [[Nueva unidad de almacenamiento]].",
+        "Después de guardar, seleccione [[Añadir caja]] si necesita posiciones numeradas."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Los recuentos de unidades y cajas incluyen todos los estudios del laboratorio.",
+    "Puede ver si una posición está ocupada aunque no tenga acceso al código de barras.",
+    "La unidad puede contener recipientes fuera de las cajas. Su total puede superar la suma de las cajas."
+  ],
+  "sections": [
+    {
+      "title": "Unidades y cajas",
+      "items": [
+        {
+          "label": "Unidad de almacenamiento",
+          "description": "La cabecera indica código, nombre y condición asignada. Las unidades y cajas activas preceden a las retiradas, por código. Las retiradas siguen visibles para consulta."
+        },
+        {
+          "label": "Ocupado",
+          "description": "El total de la unidad incluye los recipientes de todas sus cajas y los guardados directamente en ella. En cada caja se cuentan las posiciones ocupadas."
+        },
+        {
+          "label": "Caja",
+          "description": "Seleccione el código para abrir la cuadrícula. Estado indica si admite recipientes. Filas y Columnas indican las dimensiones. Una unidad activa sin cajas admite recipientes directamente."
+        },
+        {
+          "label": "Inventarios de estudios",
+          "description": "El recuento y los códigos corresponden a estudios que puede consultar. Seleccione un código para ver el inventario actual o descargar el CSV. Sin acceso a estudios no hay enlaces."
+        }
+      ]
+    },
+    {
+      "title": "Configuración",
+      "items": [
+        {
+          "label": "Nueva unidad de almacenamiento",
+          "description": "Registre una unidad, incluida la primera si la lista está vacía."
+        },
+        {
+          "label": "Añadir caja",
+          "description": "Añada una cuadrícula a una unidad activa. Para retirar una caja vacía, abra su cuadrícula."
+        },
+        {
+          "label": "Retirar unidad",
+          "description": "Solo para una unidad activa vacía. Confirme con un motivo para retirar definitivamente la unidad y sus cajas."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Solo los supervisores del laboratorio y los administradores pueden añadir o retirar unidades y cajas.",
+        "Los recuentos de unidades y cajas incluyen todos los estudios del laboratorio.",
+        "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal."
+      ]
+    }
+  ]
+}

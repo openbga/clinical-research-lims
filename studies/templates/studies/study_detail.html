@@ -22,7 +22,7 @@
 {% endblock %}
 {% block content %}
 {% if study.locked %}
-  {% notice tone="hold" label=_("Study locked") %}{% translate "Study records are read-only. Managers can suspend access. An assigned supervisor or an administrator can reopen the study for an approved correction." %}{% endnotice %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "Study records are read-only. Managers can suspend access. An assigned supervisor or an administrator can reopen the study for an approved correction." %} {% translate "Receiving staff can still record storage movements." %}{% endnotice %}
 {% elif not current %}
   {% notice tone="info" label=_("Setup") %}{% translate "Publish a protocol and link an active investigator site before registering participants." %}{% endnotice %}
 {% elif not has_site %}

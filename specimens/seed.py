@@ -6,7 +6,7 @@ from django.utils import timezone
 
 from accounts.models import User
 
-from . import services
+from . import services, storage
 from .models import Specimen
 
 
@@ -124,4 +124,26 @@ def seed_records(ctx):
         occurred_at=parent.received_at + timedelta(minutes=30),
         location="Archive 1",
     )
+    freezer = storage.create_unit(
+        actor=supervisor, code="FZ-01", name="Archive", condition="frozen"
+    )
+    storage.create_unit(
+        actor=supervisor, code="RF-01", name="Refrigerator", condition="refrigerated"
+    )
+    retained = accepted[1]
+    for index in (1, 2):
+        box = storage.create_box(
+            actor=supervisor, unit_id=freezer.pk, code=f"BOX-{index}", rows=4, columns=5
+        )
+        storage.store(
+            actor=receiver,
+            specimen_id=retained.pk,
+            expected_revision=retained.revision,
+            occurred_at=retained.received_at + timedelta(hours=index),
+            unit_id=freezer.pk,
+            box_id=box.pk,
+            row=1,
+            column=1,
+        )
+        retained.refresh_from_db()
     ctx.created["specimens"] = accepted

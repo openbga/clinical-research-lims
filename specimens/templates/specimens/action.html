@@ -9,8 +9,11 @@
   {% if request.resolver_match.url_name == "specimen-dispatch" %}
     <p>{% blocktranslate with start=visit.window_from|date:"Y-m-d" end=visit.window_to|date:"Y-m-d" %}Visit window in laboratory local time, {{ start }} through {{ end }}.{% endblocktranslate %}</p>
   {% endif %}
-  {% if form.temperature and specimen.requirement_id %}
-    <p><strong>{% translate "Required condition" %}</strong> · {{ specimen.requirement.get_storage_condition_display|default:_("Not specified") }}</p>
+  {% if form.unit_id or form.temperature and specimen.requirement_id %}
+    <p><strong>{% translate "Required condition" %}</strong> · {{ specimen.storage_requirement.get_storage_condition_display|default:_("Not specified") }}</p>
+  {% endif %}
+  {% if show_storage %}
+    <p class="vr-break-anywhere"><strong>{% translate "Last recorded location" %}</strong> · {{ specimen.placement.location }}</p>
   {% endif %}
   {% if request.resolver_match.url_name == "specimen-correct-arrival" %}
     {% notice tone="neutral" label=_("Condition on arrival") %}{% translate "The original stays in the history. A correction leaves the suitability decision unchanged." %}{% endnotice %}

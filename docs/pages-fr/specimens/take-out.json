@@ -1,0 +1,55 @@
+{
+  "title": "Sortir pour analyse",
+  "purpose": "Consignez l’heure de sortie d’un contenant et sa destination.",
+  "summary": "Indiquez le nouvel emplacement d’un contenant ou d’une aliquote sortis pour analyse. L’enregistrement libère la place.",
+  "tasks": [
+    {
+      "title": "Enregistrer la destination",
+      "steps": [
+        "Vérifiez le code-barres et le [[Dernier emplacement enregistré]].",
+        "Vérifiez l’[[Heure du transfert]] et indiquez le [[Nouvel emplacement]].",
+        "Sélectionnez [[Sortir pour analyse]]."
+      ]
+    },
+    {
+      "title": "Remettre le contenant en stock",
+      "steps": [
+        "Ouvrez l’échantillon et choisissez [[Stocker ou déplacer]].",
+        "Vérifiez que la destination est toujours disponible."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seul ce code-barres est retiré de l’inventaire actuel.",
+    "L’ancien emplacement reste dans l’historique de garde.",
+    "Le verrouillage de l’étude permet les mouvements de stockage."
+  ],
+  "sections": [
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Heure du transfert",
+          "description": "Saisissez l’heure locale du laboratoire. L’heure actuelle est proposée par défaut. L’heure saisie doit être égale ou postérieure à celle du dernier événement du contenant, sans dépasser le moment présent."
+        },
+        {
+          "label": "Nouvel emplacement",
+          "description": "Utilisez un autre code d’emplacement de 120 caractères maximum pour la destination hors stock. Pour un déplacement en stock, choisissez Stocker ou déplacer sur la fiche de l’échantillon."
+        }
+      ]
+    },
+    {
+      "title": "Sortir pour analyse",
+      "paragraphs": [
+        "L’emplacement actuel indique l’unité et, le cas échéant, la case libérée. L’enregistrement exige un placement existant, le retire de l’inventaire et ajoute un événement de garde pour ce contenant."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Réception des échantillons et service aux clients » ou « Responsable de la supervision du laboratoire » peuvent agir dans les études auxquelles elles sont affectées. Les administrateurs peuvent agir dans toutes les études. Vérifiez l’étude, le centre, le code du participant et la visite avant d’enregistrer. Utilisez uniquement des codes et omettez les données personnelles. Pour quitter sans enregistrer, choisissez Annuler, puis Ignorer les modifications si vous y êtes invité. Si une autre modification vous a devancé, rouvrez la fiche et vérifiez-la avant de réessayer.",
+        "Les mouvements de stockage restent possibles quand l’étude est verrouillée."
+      ]
+    }
+  ]
+}

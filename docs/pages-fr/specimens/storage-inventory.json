@@ -1,0 +1,69 @@
+{
+  "title": "Inventaire de l’étude",
+  "purpose": "Recherchez et téléchargez les emplacements de stockage actuels d’une étude.",
+  "summary": "Localisez un contenant accepté ou une aliquote en stock pour l’étude affichée. Ouvrez son code-barres pour consulter les mouvements antérieurs.",
+  "tasks": [
+    {
+      "title": "Localiser un contenant",
+      "steps": [
+        "Dans [[Rechercher]], indiquez une partie du code-barres ou du code de l’unité ou de la boîte, puis sélectionnez [[Appliquer]].",
+        "Sélectionnez le code de la boîte, le cas échéant, pour vérifier la case."
+      ]
+    },
+    {
+      "title": "Télécharger l’inventaire",
+      "steps": [
+        "Vérifiez le code de l’étude en haut de la page.",
+        "Sélectionnez [[Télécharger le CSV complet]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le CSV inclut tous les contenants en stock de cette étude, même après une recherche.",
+    "Chaque téléchargement est consigné comme un accès à l’étude.",
+    "Les contenants sortis pour analyse disparaissent de la liste jusqu’à leur retour."
+  ],
+  "sections": [
+    {
+      "title": "Colonnes de l’inventaire",
+      "items": [
+        {
+          "label": "Code-barres",
+          "description": "Une ligne par contenant en stock, même pour plusieurs analyses. Le code-barres ouvre l’échantillon."
+        },
+        {
+          "label": "Unité et Boîte",
+          "description": "Le code de l’unité identifie l’unité de stockage. Le lien de la boîte ouvre sa grille."
+        },
+        {
+          "label": "Ligne et Colonne",
+          "description": "Toutes deux commencent à 1. Si le contenant est placé directement dans l’unité, la boîte, la ligne et la colonne sont vides dans le fichier et indiquées par des tirets à l’écran."
+        },
+        {
+          "label": "Condition de stockage",
+          "description": "Condition attribuée à l’unité. Elle peut différer du protocole. Consultez le motif dans l’historique de garde de l’échantillon."
+        }
+      ]
+    },
+    {
+      "title": "Recherche et téléchargement",
+      "items": [
+        {
+          "label": "Rechercher",
+          "description": "Cherche une partie du code-barres, du code de l’unité ou de la boîte sans tenir compte de la casse. Sans correspondance, utilisez Tout effacer. Un inventaire vide indique qu’aucun contenant de l’étude n’est en stock."
+        },
+        {
+          "label": "Télécharger le CSV complet",
+          "description": "Le téléchargement est consigné et inclut le code de l’étude et toutes les colonnes par ordre de code-barres, sans filtre ni pagination. Importez les codes comme texte pour conserver les zéros initiaux."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail.",
+        "Sélectionnez un en-tête pour trier les lignes, puis sélectionnez-le à nouveau pour inverser l’ordre. Choisissez 25, 50 ou 100 lignes par page. Par défaut, 25 lignes s’affichent, sauf préférence enregistrée. Colonnes permet de modifier les champs affichés. Toute nouvelle recherche repart de la première page. Tout effacer retire les filtres. Les filtres non valides ne renvoient aucune ligne."
+      ]
+    }
+  ]
+}

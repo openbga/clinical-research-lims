@@ -1,0 +1,55 @@
+{
+  "title": "Retirar para análisis",
+  "purpose": "Registre cuándo sale del almacén un recipiente y a dónde va.",
+  "summary": "Registre la nueva ubicación de un recipiente o alícuota que retira para análisis. Al guardar, la posición queda libre.",
+  "tasks": [
+    {
+      "title": "Registrar el destino",
+      "steps": [
+        "Compruebe el código de barras y la [[Última ubicación registrada]].",
+        "Compruebe la [[Hora del traslado]] e introduzca la [[Nueva ubicación]].",
+        "Seleccione [[Retirar para análisis]]."
+      ]
+    },
+    {
+      "title": "Devolver el recipiente después",
+      "steps": [
+        "Abra la muestra y seleccione [[Almacenar o mover]].",
+        "Compruebe que el destino sigue disponible."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo se retira este código de barras del inventario actual.",
+    "La ubicación anterior se conserva en el historial de custodia.",
+    "El bloqueo del estudio permite movimientos de almacenamiento."
+  ],
+  "sections": [
+    {
+      "title": "Campos obligatorios",
+      "items": [
+        {
+          "label": "Hora del traslado",
+          "description": "Introduzca la hora local del laboratorio. El valor inicial es la hora actual. Debe coincidir con la del último evento del recipiente o ser posterior, sin estar en el futuro."
+        },
+        {
+          "label": "Nueva ubicación",
+          "description": "Use otro código de ubicación de hasta 120 caracteres. Indique el destino fuera del almacén. Para cambiar de posición en el almacén, use Almacenar o mover en la muestra."
+        }
+      ]
+    },
+    {
+      "title": "Retirar para análisis",
+      "paragraphs": [
+        "La ubicación actual identifica la unidad y la posible posición en caja que se libera. Para guardar debe existir un depósito. Se elimina del inventario y se añade un evento de custodia al recipiente."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios que tienen asignados. Los administradores pueden actuar en todos los estudios. Antes de guardar, compruebe el estudio, el centro, el código del participante y la visita. Use solo códigos y omita los datos personales. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios. Si se guarda otro cambio primero, vuelva a abrir el registro y revíselo antes de intentarlo de nuevo.",
+        "Los movimientos de almacenamiento siguen disponibles con el estudio bloqueado."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'storage-list' as list_url %}
+  {% breadcrumbs section=_("Storage") section_url=list_url record=record record_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+  {% if record %}<p class="vr-break-anywhere"><strong>{{ record }}</strong></p>{% endif %}
+  {% if retiring %}
+    {% notice tone="warning" label=page_title %}{% if request.resolver_match.url_name == "storage-unit-retire" %}{% translate "Retiring this unit also retires all its boxes. The unit must be empty. This cannot be undone." %}{% else %}{% translate "The box must be empty. This cannot be undone." %}{% endif %}{% endnotice %}
+  {% endif %}
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title destructive=retiring %}{% endform_page %}
+{% endblock %}

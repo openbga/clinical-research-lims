@@ -1,0 +1,72 @@
+{
+  "id": "specimens-storage-unit-create",
+  "routes": [
+    "storage-unit-create"
+  ],
+  "title": "New storage unit",
+  "purpose": "Register a storage unit for the laboratory.",
+  "summary": "Supervisors and administrators can add a unit and set its storage condition. Add boxes later if the unit has numbered positions.",
+  "tasks": [
+    {
+      "title": "Register a unit",
+      "steps": [
+        "Enter a unique [[Unit code]] and a recognizable [[Name]].",
+        "Choose the [[Storage condition]] and select [[New storage unit]]."
+      ]
+    },
+    {
+      "title": "Set up numbered positions",
+      "steps": [
+        "Find the saved unit in [[Storage]].",
+        "Select [[Add box]] to define a grid."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Keep study details and personal information out of shared codes and names.",
+    "A retired code stays reserved.",
+    "The unit condition applies to every box in it."
+  ],
+  "sections": [
+    {
+      "title": "Required fields",
+      "items": [
+        {
+          "label": "Unit code",
+          "description": "A unique code across the laboratory. It identifies the unit in custody and inventory records."
+        },
+        {
+          "label": "Name",
+          "description": "Up to 80 characters. Choose a name staff will recognize in the unit list."
+        },
+        {
+          "label": "Storage condition",
+          "description": "Choose Ambient, Refrigerated, Frozen or Deep frozen. Placing a container in a unit that differs from its protocol requirement requires a reason. The unit setting does not measure temperature."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Use up to 32 characters. Start with a letter or digit. You can also use periods, hyphens, slashes and underscores. Capitalization alone does not distinguish codes.",
+        "Only laboratory supervisors and administrators can make this change. Choose Cancel to leave without saving. If a record changes, check Storage before trying again.",
+        "Saving makes the unit available for all studies. Containers can be placed directly in it or in a box you add later."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/selectors.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/storage.py",
+    "specimens/storage_urls.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage_pages.py",
+    "specimens/storage_forms.py",
+    "specimens/templates/specimens/storage_form.html",
+    "templates/includes/form_page.html"
+  ]
+}

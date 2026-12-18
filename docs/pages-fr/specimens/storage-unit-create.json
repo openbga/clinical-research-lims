@@ -1,0 +1,53 @@
+{
+  "title": "Nouvelle unité de stockage",
+  "purpose": "Enregistrez une unité de stockage pour le laboratoire.",
+  "summary": "Les responsables de la supervision et les administrateurs peuvent ajouter une unité et définir sa condition de stockage. Ajoutez ensuite des boîtes si les places sont numérotées.",
+  "tasks": [
+    {
+      "title": "Enregistrer une unité",
+      "steps": [
+        "Saisissez un [[Code de l’unité]] unique et un [[Nom]] reconnaissable.",
+        "Choisissez la [[Condition de stockage]] puis [[Nouvelle unité de stockage]]."
+      ]
+    },
+    {
+      "title": "Créer des places numérotées",
+      "steps": [
+        "Repérez l’unité enregistrée dans [[Stockage]].",
+        "Sélectionnez [[Ajouter une boîte]] pour définir une grille."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "N’incluez aucune donnée personnelle ou d’étude dans les codes et noms partagés.",
+    "Un code retiré reste réservé.",
+    "La condition de l’unité s’applique à toutes ses boîtes."
+  ],
+  "sections": [
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Code de l’unité",
+          "description": "Code unique dans tout le laboratoire. Il identifie l’unité dans les fiches de garde et l’inventaire."
+        },
+        {
+          "label": "Nom",
+          "description": "80 caractères maximum. Choisissez un nom reconnaissable dans la liste des unités."
+        },
+        {
+          "label": "Condition de stockage",
+          "description": "Choisissez Température ambiante, Réfrigéré, Congelé ou Surgelé. Tout écart avec la condition requise par le protocole exige un motif lors du placement. Ce réglage ne mesure pas la température."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Utilisez jusqu’à 32 caractères en commençant par une lettre ou un chiffre. Points, traits d’union, barres obliques et traits de soulignement sont aussi admis. La casse ne distingue pas les codes.",
+        "Seuls les responsables de la supervision du laboratoire et les administrateurs peuvent effectuer cette modification. Annuler permet de quitter sans enregistrer. Si une fiche a changé, vérifiez Stockage avant de réessayer.",
+        "L’unité enregistrée est disponible pour toutes les études. Vous pouvez y placer les contenants directement ou dans une boîte ajoutée par la suite."
+      ]
+    }
+  ]
+}

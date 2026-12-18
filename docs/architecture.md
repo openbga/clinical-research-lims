@@ -12,7 +12,7 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 | --- | --- |
 | `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules, result masking and study closeout |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
-| `specimens` | Manifests, reconciliation, custody, aliquot lineage, discrepancies and the eligible-specimen query |
+| `specimens` | Manifests, reconciliation, custody, storage locations, aliquot lineage, discrepancies and the eligible-specimen query |
 | `results` | Test requests, result revisions in the published format, signed CSV previews, instrument attempt receipts, independent review and request decisions |
 | `transfers` | Sponsor layouts, frozen CSV files, EDC packages, handoff and response events, acknowledgement comparisons and reissue references |
 | `config` | Runtime settings, URL configuration, logging and the digests the security settings compare |
@@ -58,6 +58,11 @@ have no scheduled requests. Receipt observations and their corrections are appen
 The portal reads the latest temperature state and condition labels. The manifest remains
 the original dispatch.
 
+A retained container has at most one current storage location, and a box position can
+hold only one container. Each storage movement updates the current inventory and appends
+a custody event in the same transaction. Occupancy spans studies, but the box grid shows
+a barcode only within the reader’s specimen access.
+
 A result revision holds one observation in the published format for its specimen and test.
 A numeric revision keeps its decimal places and unit. A qualitative or coded revision has
 an empty unit. Entry, independent review and closure or reopening affect only that request.
@@ -81,8 +86,8 @@ Closeout and ordinary study changes share the study row lock. A lock or reopenin
 acting account, current study scope and the same checklist state the person reviewed.
 Study changes invalidate a pending confirmation even when the counts are unchanged.
 The latest closeout event determines whether study writes are permitted. Each decision adds
-to protected history and commits with its audit event. Access suspension can still take
-effect during a lock. Closeout uses status and release identifiers to check eligible
+to protected history and commits with its audit event. Access suspension and storage movements
+remain available during a lock. Closeout uses status and release identifiers to check eligible
 requests, including protected ones. It tallies closures without a result separately and
 checks acceptance of each current release. See [Study closeout](workflows.md#close-a-study).
 

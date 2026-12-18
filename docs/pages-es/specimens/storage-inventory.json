@@ -1,0 +1,69 @@
+{
+  "title": "Inventario del estudio",
+  "purpose": "Busque y descargue las ubicaciones de almacenamiento actuales de un estudio.",
+  "summary": "Busque un recipiente aceptado o una alícuota en almacenamiento del estudio indicado. Abra su código de barras para consultar los movimientos anteriores.",
+  "tasks": [
+    {
+      "title": "Localizar un recipiente",
+      "steps": [
+        "Introduzca parte del código de barras, de unidad o de caja en [[Buscar]] y seleccione [[Aplicar]].",
+        "Seleccione el código de caja, si aparece, para verificar la posición."
+      ]
+    },
+    {
+      "title": "Descargar el inventario",
+      "steps": [
+        "Compruebe el código de estudio en la parte superior.",
+        "Seleccione [[Descargar CSV completo]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El CSV incluye todos los recipientes almacenados de este estudio, incluso tras una búsqueda.",
+    "Cada descarga registra un acceso al estudio.",
+    "Los recipientes retirados para análisis desaparecen de la lista hasta que vuelven al almacén."
+  ],
+  "sections": [
+    {
+      "title": "Columnas del inventario",
+      "items": [
+        {
+          "label": "Código de barras",
+          "description": "Una fila por recipiente almacenado, aunque tenga varias pruebas. El código de barras abre la muestra."
+        },
+        {
+          "label": "Unidad y Caja",
+          "description": "El código de unidad identifica la unidad de almacenamiento. El enlace de la caja abre su cuadrícula."
+        },
+        {
+          "label": "Fila y Columna",
+          "description": "Ambas empiezan en 1. Si el recipiente se guarda directamente en una unidad, caja, fila y columna aparecen con guiones en pantalla y vacías en el archivo."
+        },
+        {
+          "label": "Condición de almacenamiento",
+          "description": "Condición asignada a la unidad. Puede diferir del protocolo. Consulte el motivo en la custodia de la muestra."
+        }
+      ]
+    },
+    {
+      "title": "Búsqueda y descarga",
+      "items": [
+        {
+          "label": "Buscar",
+          "description": "Coincide con parte del código de barras, unidad o caja sin distinguir mayúsculas. Si no hay coincidencias, use Borrar todo. Un inventario vacío indica que el estudio no tiene recipientes almacenados."
+        },
+        {
+          "label": "Descargar CSV completo",
+          "description": "La descarga queda registrada e incluye el código de estudio y todas las columnas por orden de código de barras, sin filtros ni paginación. Importe los códigos como texto para conservar los ceros iniciales."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Los responsables del estudio, los supervisores del laboratorio, el personal de recepción de muestras y atención al cliente, los analistas, los revisores y los responsables de datos pueden consultar los estudios que tienen asignados. Los administradores pueden consultar todos los estudios. Las cuentas de los centros usan su propio portal.",
+        "Seleccione el encabezado de una columna para ordenar y vuelva a seleccionarlo para invertir el orden. Elija 25, 50 o 100 filas por página. Se muestran 25 inicialmente, salvo que se aplique una preferencia guardada. Use Columnas para cambiar los campos visibles. Una búsqueda nueva empieza en la primera página. Borrar todo quita los filtros. Si los filtros no son válidos, no se muestran filas."
+      ]
+    }
+  ]
+}

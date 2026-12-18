@@ -342,7 +342,7 @@ def _research_dialog_paths():
     from accounts.models import User
     from accounts.roles import MASKING_CAPABILITY
     from results.services import decide_request
-    from specimens.models import Discrepancy, Specimen
+    from specimens.models import Discrepancy, Specimen, StorageBox, StorageUnit
     from studies import masking
     from studies.models import Study, Visit
     from studies.protocols import save_requirement
@@ -435,6 +435,12 @@ def _research_dialog_paths():
         "specimen-unexpected": [in_transit.visit_id],
         "specimen-aliquot": [accepted.pk],
         "specimen-custody": [accepted.pk],
+        "specimen-store": [accepted.pk],
+        "specimen-take-out": [Specimen.objects.get(barcode="AUR-001-B").pk],
+        "storage-unit-create": [],
+        "storage-unit-retire": [StorageUnit.objects.get(code="RF-01").pk],
+        "storage-box-create": [StorageUnit.objects.get(code="FZ-01").pk],
+        "storage-box-retire": [StorageBox.objects.get(code="BOX-1").pk],
         "discrepancy-assign": [question.pk],
         "discrepancy-resolve": [question.pk],
         "result-entry": [accepted.pk],

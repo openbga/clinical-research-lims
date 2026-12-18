@@ -110,6 +110,22 @@ STAFF_NAV = (
             "specimen-unexpected",
             "specimen-aliquot",
             "specimen-custody",
+            "specimen-store",
+            "specimen-take-out",
+        ),
+    ),
+    NavItem(
+        "storage",
+        gettext_lazy("Storage"),
+        "storage-list",
+        "archive",
+        (
+            "storage-unit-create",
+            "storage-unit-retire",
+            "storage-box-create",
+            "storage-box",
+            "storage-box-retire",
+            "storage-inventory",
         ),
     ),
     NavItem(
@@ -236,7 +252,7 @@ STAFF_SECTIONS = (
     (
         "records",
         gettext_lazy("Research"),
-        ("studies", "visits", "specimens", "discrepancies", "results", "transfers"),
+        ("studies", "visits", "specimens", "storage", "discrepancies", "results", "transfers"),
     ),
     ("clients", gettext_lazy("Clients"), ("clients",)),
     (
@@ -264,6 +280,7 @@ STAFF_MENU_ROLES = {
     "studies": RESEARCH_ROLES,
     "visits": RESEARCH_ROLES,
     "specimens": RESEARCH_ROLES,
+    "storage": RESEARCH_ROLES,
     "discrepancies": RESEARCH_ROLES,
     "results": ("supervisor", "analyst", "reviewer"),
     "transfers": ("supervisor", "data_manager"),

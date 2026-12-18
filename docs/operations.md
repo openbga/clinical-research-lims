@@ -57,8 +57,8 @@ succeeded before taking the dump. Allow time to read every stored file.
   each file. The command writes a count and a combined SHA-256 digest of record IDs
   and file checksums for each group. It omits file names and contents.
 - `trigger_inventory` records the database triggers described below.
-- `specimen_inventory` reads all manifests, specimens, arrival observations, custody events and
-  discrepancies across all studies. It writes only a count and a combined
+- `specimen_inventory` reads all manifests, specimens, arrival observations, custody events,
+  discrepancies, storage units, boxes and current placements across all studies. It writes only a count and a combined
   SHA-256 digest for each table. Barcodes, locations and query text stay
   out of the output.
 - `result_inventory` reads every result revision and review decision across all
@@ -234,6 +234,14 @@ checklist and review it before confirming the lock.
 If a rollback would bring back a version that ignores study locks, pause study writes before
 starting the rollback. Keep writes paused until every instance enforces locks again.
 See the [study closeout workflow](workflows.md#close-a-study).
+
+## Deploying storage locations
+
+Apply the specimens migration and wait for every older worker and request to finish before
+recording the first placement. Older workers can record a custody transfer without freeing
+the storage position. If you roll back to older code, pause custody changes until every
+worker supports storage again. Keep the migrated schema and compare specimen inventories
+with the same application version on both sides of a restore.
 
 ## Deploying result masking
 

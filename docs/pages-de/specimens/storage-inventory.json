@@ -1,0 +1,69 @@
+{
+  "title": "Studienbestand",
+  "purpose": "Finden Sie die aktuellen Lagerorte einer Studie und laden Sie sie herunter.",
+  "summary": "Finden Sie eingelagerte angenommene Behälter oder Aliquote der angezeigten Studie. Öffnen Sie den Barcode für frühere Bewegungen.",
+  "tasks": [
+    {
+      "title": "Einen Behälter finden",
+      "steps": [
+        "Geben Sie unter [[Suchen]] einen Teil des Barcodes, Einheiten- oder Boxcodes ein und wählen Sie [[Anwenden]].",
+        "Öffnen Sie, falls vorhanden, den Boxcode zur Platzprüfung."
+      ]
+    },
+    {
+      "title": "Den Bestand herunterladen",
+      "steps": [
+        "Prüfen Sie den Studiencode oben auf der Seite.",
+        "Wählen Sie [[Vollständige CSV herunterladen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die CSV-Datei enthält auch nach einer Suche alle eingelagerten Behälter der Studie.",
+    "Jeder Download wird als Zugriff auf die Studie protokolliert.",
+    "Zur Analyse entnommene Behälter fehlen bis zur Rückgabe in dieser Liste."
+  ],
+  "sections": [
+    {
+      "title": "Bestandsspalten",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "Eine Zeile je eingelagertem Behälter, auch bei mehreren Tests. Der Barcode öffnet die Probe."
+        },
+        {
+          "label": "Einheit und Box",
+          "description": "Der Einheitscode bezeichnet die Lagereinheit. Der Boxlink öffnet das Raster."
+        },
+        {
+          "label": "Zeile und Spalte",
+          "description": "Beide beginnen bei 1. Bei direkter Einlagerung in der Einheit stehen für Box, Zeile und Spalte Striche in der Anzeige und leere Felder in der Datei."
+        },
+        {
+          "label": "Lagerbedingung",
+          "description": "Lagerbedingung der Einheit. Sie kann von der Protokollvorgabe abweichen. Die Begründung steht im Aufbewahrungsverlauf der Probe."
+        }
+      ]
+    },
+    {
+      "title": "Suche und Download",
+      "items": [
+        {
+          "label": "Suchen",
+          "description": "Sucht nach Teilen eines Barcodes, Einheiten- oder Boxcodes unabhängig von Groß- und Kleinschreibung. Bei fehlenden Treffern wählen Sie Alle zurücksetzen. Ein leerer Bestand bedeutet, dass für die Studie derzeit keine Behälter eingelagert sind."
+        },
+        {
+          "label": "Vollständige CSV herunterladen",
+          "description": "Der protokollierte Download enthält den Studiencode und alle Bestandsspalten in Barcodereihenfolge, unabhängig von Filtern und Seiten. Importieren Sie Codes als Text für führende Nullen."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal.",
+        "Wählen Sie eine Spaltenüberschrift zum Sortieren und erneut zum Umkehren der Reihenfolge. Wählen Sie 25, 50 oder 100 Zeilen pro Seite. Die Vorgabe ist 25, sofern Sie keine andere Einstellung gespeichert haben. Unter „Spalten“ ändern Sie die sichtbaren Felder. Eine neue Suche beginnt auf der ersten Seite. „Alle zurücksetzen“ entfernt die Filter. Bei ungültigen Filtern erscheinen keine Zeilen."
+      ]
+    }
+  ]
+}

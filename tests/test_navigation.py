@@ -57,6 +57,7 @@ ENTRANCE_ROUTES = {
 
 # Not pages: POST-only actions that redirect, and downloads, PDFs, archives and probes.
 NON_PAGE_ROUTES = {
+    "storage-download",
     "result-template",
     "instrument-template",
     "instrument-download",
@@ -212,7 +213,7 @@ def test_every_staff_destination_has_an_explicit_menu_rule_and_one_section():
 
 # Every staff role reads these.
 COMMON_MENU = {"dashboard", "clients", "lab-profile"}
-RESEARCH_MENU = COMMON_MENU | {"studies", "visits", "specimens", "discrepancies"}
+RESEARCH_MENU = COMMON_MENU | {"studies", "visits", "specimens", "storage", "discrepancies"}
 ROLE_MENUS = {
     "supervisor": RESEARCH_MENU | {"results", "transfers"},
     "analyst": RESEARCH_MENU | {"results"},

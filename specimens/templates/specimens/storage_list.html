@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block page_actions %}
+  {% if can_manage %}<a class="btn btn-primary" href="{% url 'storage-unit-create' %}">{% icon name="plus-lg" %}{% translate "New storage unit" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+  {% for unit in units %}
+    {% with key=unit.pk|stringformat:"s" boxes=unit.boxes.all %}
+      {% panel heading_id="unit-"|add:key table=True class="mb-3" %}
+        {% fill title %}<span class="vr-break-anywhere">{{ unit.code }} · {{ unit.name }}</span>{% endfill %}
+        {% fill count %}{{ unit.get_condition_display }} · {% translate "Occupied" %} {{ unit.occupied }}{% if unit.retired %} · {% translate "Retired" %}{% endif %}{% endfill %}
+        {% fill actions %}
+          {% if can_manage and not unit.retired %}
+            {% if not unit.occupied %}<a class="btn btn-sm btn-outline-danger" href="{% url 'storage-unit-retire' unit.pk %}">{% translate "Retire unit" %}</a>{% endif %}
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'storage-box-create' unit.pk %}">{% icon name="plus-lg" %}{% translate "Add box" %}</a>
+          {% endif %}
+        {% endfill %}
+        {% list_results items=boxes empty_title=_("No boxes") %}
+          <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="unit-{{ key }}">
+            <thead><tr>
+              <th scope="col">{% translate "Box" %}</th>
+              <th scope="col">{% translate "Status" %}</th>
+              <th scope="col">{% translate "Rows" %}</th>
+              <th scope="col">{% translate "Columns" %}</th>
+              <th scope="col">{% translate "Occupied" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for box in boxes %}
+              <tr>
+                <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'storage-box' box.pk %}">{{ box.code }}</a></th>
+                <td>{% if box.retired or unit.retired %}{% status label=_("Retired") plain=True %}{% else %}{% status label=_("Active") tone="success" plain=True %}{% endif %}</td>
+                <td>{{ box.rows }}</td><td>{{ box.columns }}</td><td>{{ box.occupied }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table></div>
+        {% endlist_results %}
+      {% endpanel %}
+    {% endwith %}
+  {% empty %}
+    {% empty_state title=_("No storage units yet") body=_("A supervisor can add a storage unit.") %}
+  {% endfor %}
+  {% panel title=_("Study inventories") count=studies|length %}
+    {% list_results items=studies empty_title=_("No studies assigned") %}
+      <ul class="vr-link-list list-unstyled">
+        {% for study in studies %}
+          <li><a href="{% url 'storage-inventory' study.pk %}">{{ study.code }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endlist_results %}
+  {% endpanel %}
+{% endblock %}

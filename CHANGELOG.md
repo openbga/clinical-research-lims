@@ -18,6 +18,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Trace specimens in storage (2026-12-18, Specimens)
+
+  Find retained containers by barcode, record moves between boxes and download a study inventory, even after closeout.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before use. Earlier locations remain in custody history. The specimen backup inventory now includes storage units, boxes and placements.
+
+  </details>
+
 - **Added:** Reference ranges for numeric results (2026-12-17, Results)
 
   Check numeric results against study limits, review releases affected by corrections and include ranges in sponsor files.

@@ -95,7 +95,7 @@
         },
         {
           "label": "Lock study",
-          "description": "Stops changes to study setup, schedules, dispatches, receiving, custody, queries, results and sponsor transfers. Existing permissions still govern access to records and archive downloads. Managers can suspend study assignments and site links. Adding or restoring them requires an open study. Existing named grants stay in force during a lock. Authorized masking managers can still revoke access."
+          "description": "Stops changes to study setup, schedules, dispatches, receiving, queries, results and sponsor transfers. Existing permissions still govern access to records and archive downloads. Managers can suspend study assignments and site links. Adding or restoring them requires an open study. Existing named grants stay in force during a lock. Authorized masking managers can still revoke access. Receiving staff can record storage movements for accepted containers and aliquots. Other custody transfers require an open study."
         },
         {
           "label": "Locked and Reopen study",
@@ -137,6 +137,8 @@
     "studies/tests/test_closeout.py",
     "studies/masking.py",
     "results/services.py",
-    "results/tests/test_request_services.py"
+    "results/tests/test_request_services.py",
+    "specimens/storage.py",
+    "specimens/services.py"
   ]
 }

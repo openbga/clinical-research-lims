@@ -25,6 +25,14 @@
       ]
     },
     {
+      "title": "Einen eingelagerten Behälter bewegen",
+      "steps": [
+        "Prüfen Sie unter [[Probendatensatz]] den Barcode und den Eintrag [[Zuletzt erfasster Standort]].",
+        "Wählen Sie [[Einlagern oder umlagern]] für den Zielort oder [[Zur Analyse entnehmen]], um den Platz freizugeben.",
+        "Öffnen Sie unter [[Aufbewahrung]] die [[Lagerung]] für das Boxraster oder [[Studienbestand]] für die eingelagerten Behälter."
+      ]
+    },
+    {
       "title": "Testauftrag öffnen",
       "steps": [
         "Wählen Sie bei einem Behälter mit einem Test [[Laborergebnis]].",
@@ -73,7 +81,15 @@
         },
         {
           "label": "Aufbewahrungstransfer erfassen",
-          "description": "Fügen Sie eine Bewegung für einen angenommenen oder gesperrten Behälter oder für ein Aliquot hinzu. Das gilt auch für Sperren wegen des Entnahmezeitpunkts."
+          "description": "Fügen Sie eine Bewegung für einen angenommenen oder gesperrten Behälter oder für ein Aliquot hinzu. Das gilt auch für Sperren wegen des Entnahmezeitpunkts. Für eingelagerte Behälter nutzen Sie die Lageraktionen."
+        },
+        {
+          "label": "Einlagern oder umlagern",
+          "description": "Einen angenommenen Behälter oder ein Aliquot in eine Einheit oder auf einen freien Boxplatz legen, umlagern oder zurücklegen. Begründen Sie Abweichungen von der Vorgabe. Für Aliquote gilt die Vorgabe der Ursprungsprobe."
+        },
+        {
+          "label": "Zur Analyse entnehmen",
+          "description": "Nur für eingelagerte Behälter. Den neuen Standort erfassen und den Behälter aus dem Bestand nehmen. Die frühere Einlagerung bleibt unter Aufbewahrung sichtbar."
         },
         {
           "label": "Aliquot erfassen",
@@ -113,7 +129,8 @@
     {
       "title": "Aufbewahrung und Verlauf",
       "paragraphs": [
-        "Unter „Aufbewahrung“ finden Sie die Bewegungen in zeitlicher Reihenfolge mit Ereigniszeit, Standort, erfassendem Konto und Erfassungszeit. Der „Verlauf“ zeigt, welches Konto wann Änderungen vorgenommen hat, darunter Statusänderungen und Zuweisungen zu Rückfragen. Bewegungen und gespeicherte Versandmeldungen können nicht überschrieben werden."
+        "Unter „Aufbewahrung“ finden Sie die Bewegungen in zeitlicher Reihenfolge mit Ereigniszeit, Standort, erfassendem Konto und Erfassungszeit. Der „Verlauf“ zeigt, welches Konto wann Änderungen vorgenommen hat, darunter Statusänderungen und Zuweisungen zu Rückfragen. Bewegungen und gespeicherte Versandmeldungen können nicht überschrieben werden.",
+        "Ein Lagerungseintrag zeigt die Lagerbedingung und ggf. den Grund. Lagerung öffnet die Einheitenliste und Boxraster. Studienbestand zeigt die eingelagerten Behälter der Studie mit CSV-Download."
       ]
     },
     {
@@ -121,7 +138,7 @@
       "paragraphs": [
         "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal.",
         "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien.",
-        "Bei „Studie gesperrt“ können Sie Aufbewahrung, Rückfragen und den Verlauf weiterhin einsehen. Änderungen an Eingang, Aufbewahrung, Aliquoten und Abweichungen sind gesperrt."
+        "Bei gesperrter Studie können Sie den Datensatz einsehen und Lagerbewegungen erfassen. Andere Aufbewahrungstransfers und Änderungen an Eingang, Aliquoten und Abweichungen setzen eine offene Studie voraus."
       ]
     },
     {

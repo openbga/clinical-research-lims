@@ -1,0 +1,68 @@
+{
+  "title": "Einlagern oder umlagern",
+  "purpose": "Lagern Sie einen angenommenen Behälter oder ein Aliquot ein, um oder wieder ein.",
+  "summary": "Wählen Sie die Lagereinheit für diesen Barcode. Erfassen Sie bei einer Box auch den genauen Platz.",
+  "tasks": [
+    {
+      "title": "Einen Lagerort erfassen",
+      "steps": [
+        "Prüfen Sie den Barcode und die [[Transferzeit]].",
+        "Wählen Sie die [[Lagereinheit]]. Bei Abweichung von [[Vorgeschriebene Bedingung]] geben Sie einen [[Grund]] an.",
+        "Geben Sie bei einer [[Box]] die [[Zeile]] und [[Spalte]] an. Lassen Sie sonst alle drei Felder leer.",
+        "Wählen Sie [[Einlagern oder umlagern]]."
+      ]
+    },
+    {
+      "title": "Eine Umlagerung prüfen",
+      "steps": [
+        "Kehren Sie zur Probe zurück und prüfen Sie [[Zuletzt erfasster Standort]].",
+        "Vergleichen Sie unter [[Aufbewahrung]] den neuen Standort mit dem vorherigen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Für ein Aliquot gilt die Vorgabe der Ursprungsprobe. Der Lagerort wird unabhängig erfasst.",
+    "Jeder Boxplatz fasst über alle Studien hinweg nur einen Behälter.",
+    "Sie können Lagerbewegungen auch nach Studienabschluss erfassen."
+  ],
+  "sections": [
+    {
+      "title": "Ziel und Zeitpunkt",
+      "items": [
+        {
+          "label": "Transferzeit",
+          "description": "Geben Sie die Ortszeit des Labors ein. Vorgabe ist die aktuelle Uhrzeit. Der Zeitpunkt muss bei oder nach dem letzten Ereignis für diesen Behälter liegen und darf nicht in der Zukunft liegen. Bei einem Boxplatz darf die Zeit auch nicht vor der Entnahme des vorherigen Behälters liegen, selbst wenn der Platz jetzt frei ist."
+        },
+        {
+          "label": "Lagereinheit",
+          "description": "Erforderlich. Suchen Sie aktive Einheiten nach Code oder Name und prüfen Sie die Bedingung. Fehlt eine Einheit, bitten Sie die Laboraufsicht, eine hinzuzufügen."
+        },
+        {
+          "label": "Box",
+          "description": "Optional. Suchen Sie aktive Boxen nach Einheiten- oder Boxcode. Prüfen Sie die Zugehörigkeit zur gewählten Einheit. Beide Menüs zeigen je 20 Treffer in Codereihenfolge."
+        },
+        {
+          "label": "Zeile und Spalte",
+          "description": "Mit Box erforderlich, sonst leer. Ganze Zahlen von 1 bis zu den angezeigten Boxmaßen. Ist der Platz belegt, suchen Sie im Raster nach einem freien Platz."
+        },
+        {
+          "label": "Grund",
+          "description": "Bis zu 500 Zeichen. Erforderlich bei Abweichung von der Protokollvorgabe. Optional bei Übereinstimmung oder fehlender Vorgabe in einem früheren Protokoll. Der Grund bleibt im Aufbewahrungsverlauf."
+        }
+      ]
+    },
+    {
+      "title": "Einlagern oder umlagern",
+      "paragraphs": [
+        "Nur angenommene Behälter und Aliquote können eingelagert werden. Die Vorgabe stammt aus dem Visitenprotokoll, bei Aliquoten über die Ursprungsprobe. Wird ein Standort angezeigt, wählen Sie einen anderen. Speichern gibt den alten Platz frei, aktualisiert den Bestand und ergänzt den Aufbewahrungsverlauf."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Die Rollen Probenannahme und Kundenbetreuung sowie Laboraufsicht dürfen in den ihnen zugewiesenen Studien Änderungen vornehmen. Die Rolle Administration darf dies in allen Studien. Prüfen Sie vor dem Speichern Studie, Prüfzentrum, Teilnahmecode und Visite. Verwenden Sie nur Codes und lassen Sie personenbezogene Angaben weg. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“. Wurde der Datensatz zwischenzeitlich geändert, öffnen Sie ihn erneut und prüfen Sie den aktuellen Stand.",
+        "Lagerbewegungen lassen sich auch bei gesperrter Studie erfassen."
+      ]
+    }
+  ]
+}

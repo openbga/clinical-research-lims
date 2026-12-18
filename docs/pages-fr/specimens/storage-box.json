@@ -1,0 +1,56 @@
+{
+  "title": "Positions de la boîte",
+  "purpose": "Vérifiez le contenu actuel d’une boîte.",
+  "summary": "Repérez un contenant par ligne et colonne ou trouvez une case vide. Ouvrez un code-barres visible pour consulter la garde.",
+  "tasks": [
+    {
+      "title": "Vérifier une case",
+      "steps": [
+        "Vérifiez les codes de l’unité et de la boîte au-dessus de la grille.",
+        "Repérez la ligne puis suivez-la jusqu’à la colonne. Sur un écran étroit, faites défiler horizontalement."
+      ]
+    },
+    {
+      "title": "Retracer le parcours d’un contenant",
+      "steps": [
+        "Sélectionnez le code-barres.",
+        "Sur la fiche de l’échantillon, consultez [[Garde]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous pouvez voir si une case est occupée même si vous ne pouvez pas voir son code-barres.",
+    "Ouvrir la grille ne réserve aucune case vide.",
+    "Enregistrez les placements et déplacements sur la fiche de l’échantillon."
+  ],
+  "sections": [
+    {
+      "title": "Lire la grille",
+      "items": [
+        {
+          "label": "Ligne et Colonne",
+          "description": "Les lignes sont numérotées de haut en bas et les colonnes de gauche à droite à partir de 1. L’en-tête indique le nom de l’unité, la condition attribuée, les dimensions, le statut et l’occupation toutes études confondues."
+        },
+        {
+          "label": "Occupé",
+          "description": "Cette case contient un contenant d’une étude hors de votre périmètre. Si vous avez accès à l’étude, le code-barres ouvre la fiche de l’échantillon."
+        },
+        {
+          "label": "Vide",
+          "description": "Aucun contenant n’est enregistré ici. Seules les boîtes actives peuvent recevoir des contenants. Si la case est prise entre-temps, actualisez la grille."
+        },
+        {
+          "label": "Retirer la boîte",
+          "description": "Visible pour les responsables de la supervision et les administrateurs si la boîte est active et vide. Confirmez avec un motif pour la retirer définitivement."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les personnes ayant le rôle « Responsable de l’étude », « Responsable de la supervision du laboratoire », « Réception des échantillons et service aux clients », « Analyste », « Responsable de la vérification » ou « Responsable des données » peuvent consulter les études auxquelles elles sont affectées. Les administrateurs ont accès à toutes les études. Les comptes de centre utilisent leur propre portail.",
+        "L’ouverture de la grille est consignée. Stockage permet de revenir aux unités."
+      ]
+    }
+  ]
+}

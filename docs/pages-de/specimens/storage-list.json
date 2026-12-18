@@ -1,0 +1,81 @@
+{
+  "title": "Lagerung",
+  "purpose": "Prüfen Sie die Lagerbelegung und öffnen Sie einen Studienbestand.",
+  "summary": "Prüfen Sie, welche Boxen sich in den Einheiten befinden und wie viele Behälter sie enthalten. Öffnen Sie den Studienbestand, um eingelagerte Proben zu finden.",
+  "tasks": [
+    {
+      "title": "Eine Box prüfen",
+      "steps": [
+        "Suchen Sie die Einheit anhand von Code und Name.",
+        "Wählen Sie einen Boxcode, um die Plätze zu sehen."
+      ]
+    },
+    {
+      "title": "Eingelagerte Proben finden",
+      "steps": [
+        "Wählen Sie unter [[Studienbestände]] den Studiencode.",
+        "Suchen Sie im Bestand nach dem Barcode."
+      ]
+    },
+    {
+      "title": "Eine Lagereinheit einrichten",
+      "steps": [
+        "Wählen Sie mit der Rolle Laboraufsicht oder Administration [[Neue Lagereinheit]].",
+        "Wählen Sie nach dem Speichern bei Bedarf [[Box hinzufügen]] für nummerierte Plätze."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Belegungszahlen für Einheiten und Boxen umfassen alle Studien im Labor.",
+    "Die Belegung ist auch sichtbar, wenn Sie den Barcode nicht sehen dürfen.",
+    "Behälter können direkt in der Einheit liegen. Ihre Gesamtbelegung kann daher die Summe der Boxbelegungen übersteigen."
+  ],
+  "sections": [
+    {
+      "title": "Einheiten und Boxen",
+      "items": [
+        {
+          "label": "Lagereinheit",
+          "description": "Die Überschrift nennt Code, Name und Lagerbedingung. Aktive Einheiten und Boxen erscheinen vor stillgelegten, jeweils nach Code sortiert. Stillgelegte Orte bleiben einsehbar."
+        },
+        {
+          "label": "Belegt",
+          "description": "Die Einheit zählt Behälter in allen ihren Boxen und direkt in der Einheit. Bei der Box zählen nur belegte Plätze."
+        },
+        {
+          "label": "Box",
+          "description": "Der Code öffnet das Raster. Der Status zeigt, ob Einlagerungen möglich sind. Zeilen und Spalten nennen die Maße. Eine aktive Einheit ohne Boxen erlaubt direkte Einlagerung."
+        },
+        {
+          "label": "Studienbestände",
+          "description": "Anzahl und Codes beziehen sich auf die für Sie einsehbaren Studien. Der Code öffnet den Bestand mit CSV-Download. Ohne Studienzugriff gibt es keine Links."
+        }
+      ]
+    },
+    {
+      "title": "Einrichtung",
+      "items": [
+        {
+          "label": "Neue Lagereinheit",
+          "description": "Legen Sie eine Einheit an, auch die erste bei leerer Liste."
+        },
+        {
+          "label": "Box hinzufügen",
+          "description": "Fügen Sie einer aktiven Einheit ein Raster hinzu. Zum Stilllegen einer leeren Box öffnen Sie ihr Raster."
+        },
+        {
+          "label": "Einheit stilllegen",
+          "description": "Nur für eine leere aktive Einheit verfügbar. Die Bestätigung mit Grund legt die Einheit mitsamt ihren Boxen endgültig still."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Nur Laboraufsicht und Administration können Einheiten und Boxen hinzufügen oder stilllegen.",
+        "Die Belegungszahlen für Einheiten und Boxen umfassen alle Studien im Labor.",
+        "Die Rollen Studienleitung, Laboraufsicht, Probenannahme und Kundenbetreuung, Analyse, Prüfung und Datenmanagement können ihre zugewiesenen Studien einsehen. Die Rolle Administration kann alle Studien einsehen. Prüfzentren nutzen das eigene Portal."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "specimens-storage-inventory",
+  "routes": [
+    "storage-inventory"
+  ],
+  "title": "Study inventory",
+  "purpose": "Find and download the current storage locations for one study.",
+  "summary": "Find an accepted container or aliquot in storage for the study shown. Open its barcode to trace earlier movements.",
+  "tasks": [
+    {
+      "title": "Locate a container",
+      "steps": [
+        "Enter part of a barcode, unit code or box code in [[Search]] and select [[Apply]].",
+        "Select the box code, if present, to check the position."
+      ]
+    },
+    {
+      "title": "Download the inventory",
+      "steps": [
+        "Check the study code at the top of the page.",
+        "Select [[Download full CSV]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The CSV includes all stored containers for this study, even after a search.",
+    "Each download records access to this study.",
+    "Containers taken out for analysis disappear from this list until returned."
+  ],
+  "sections": [
+    {
+      "title": "Inventory columns",
+      "items": [
+        {
+          "label": "Barcode",
+          "description": "One row per stored container, even for several tests. Select the barcode to open the specimen."
+        },
+        {
+          "label": "Unit and Box",
+          "description": "The unit code identifies the storage unit. A box link opens its grid."
+        },
+        {
+          "label": "Row and Column",
+          "description": "Both start at 1. The box, row and column are blank in the file and shown as dashes on screen for a container placed directly in a unit."
+        },
+        {
+          "label": "Storage condition",
+          "description": "The unit’s assigned condition. It can differ from the protocol. Check the specimen’s custody record for the reason."
+        }
+      ]
+    },
+    {
+      "title": "Search and download",
+      "items": [
+        {
+          "label": "Search",
+          "description": "Matches part of a barcode, unit or box code regardless of case. Use Clear all if nothing matches. An empty inventory means no container is currently stored for this study."
+        },
+        {
+          "label": "Download full CSV",
+          "description": "The recorded download includes the study code and all inventory columns in barcode order, across all pages and regardless of filters. Import codes as text to keep leading zeros."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
+        "Select a heading to sort and select it again to reverse the order. Choose 25, 50 or 100 rows per page. The initial size is 25 unless a saved preference applies. Columns changes the visible fields. A new search starts on page one. Clear all removes the filters. Invalid filters show no rows."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/urls.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/selectors.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/storage.py",
+    "specimens/storage_urls.py",
+    "specimens/storage_views.py",
+    "specimens/tests/test_storage_pages.py",
+    "specimens/templates/specimens/storage_inventory.html",
+    "core/grids.py",
+    "core/lists.py",
+    "templates/includes/grid_toolbar.html"
+  ]
+}
