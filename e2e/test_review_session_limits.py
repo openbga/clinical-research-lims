@@ -5,7 +5,7 @@ from datetime import timedelta
 import pytest
 from django.db.models.functions import Now
 from django.urls import reverse
-from helpers import sign_in
+from helpers import field, sign_in
 from playwright.sync_api import expect
 
 from accounts.models import AccountSession, User
@@ -28,7 +28,10 @@ def test_open_page_warns_on_the_shortened_schedule(page, demo):
     # Opening a form in the same window is activity under the new limits.
     # The original page and its warning script remain on screen.
     page.get_by_role("link", name="New organization", exact=True).first.click()
-    expect(page.locator("#vr-form-dialog")).to_be_visible()
+    dialog = page.locator("#vr-form-dialog")
+    expect(dialog).to_be_visible()
+    # The dialog shell opens before the request finishes recording activity.
+    expect(field(dialog, "Organization name")).to_be_editable()
     idle_time = timedelta(minutes=3, seconds=20)
     assert (
         AccountSession.objects.filter(
