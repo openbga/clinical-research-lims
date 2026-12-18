@@ -72,6 +72,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check specimen history after a restore (2026-12-17)
+
+  Database operators can detect changes to manifests, aliquot links, custody events and discrepancies even when record counts match.
+
+  <details><summary>Technical notes</summary>
+
+  Before backup, run `python manage.py specimen_inventory > source-specimens.json` while writes are suspended. On the isolated restore, run `python manage.py specimen_inventory --check source-specimens.json`. Protect the inventory with the backup.
+
+  </details>
+
 - **Added:** Check sponsor row links after a restore (2026-12-17)
 
   Database operators can detect changed links to results and earlier deliveries even when the sponsor CSV stays identical.
