@@ -520,6 +520,7 @@ def test_every_form_surface_opens_as_a_dialog_and_cancel_leaves_it(page: Page, s
         "session-limits-edit": reverse("session-limits-edit", args=["portal"]),
         "second-factor-edit": reverse("second-factor-edit"),
         "reveal-confirmation-edit": reverse("reveal-confirmation-edit"),
+        "release-signing-edit": reverse("release-signing-edit"),
     }
     research_paths, portal_paths, prepared = _research_dialog_paths()
     paths = platform_paths | research_paths | portal_paths

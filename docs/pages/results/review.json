@@ -10,7 +10,7 @@
       "steps": [
         "Check the barcode, test code, study and visit.",
         "Check [[Result format]] and compare [[Recorded value]] with your source. For an amendment, check [[Previous release]] too.",
-        "Choose [[Release]] under [[Decision]] and select [[Record decision]]."
+        "Choose [[Release]] under [[Decision]]. If asked, enter [[Your password]] before selecting [[Record decision]]."
       ]
     },
     {
@@ -19,7 +19,7 @@
         "Check every observation and repeat reason in the request history.",
         "Choose [[Release]] and select the [[Reported observation]].",
         "Explain your choice in [[Reason]].",
-        "Select [[Record decision]]."
+        "For release, enter [[Your password]] if asked. Select [[Record decision]]."
       ]
     },
     {
@@ -38,6 +38,15 @@
     "Check both the test code and barcode. Other requests on the same container have their own revisions and review decisions."
   ],
   "sections": [
+    {
+      "title": "Signing a release",
+      "items": [
+        {
+          "label": "Your password",
+          "description": "When the laboratory requires signatures, check the participant code and enter your current password for each release, including corrections. This signs the reported value as Approved. A wrong password records a failed attempt and leaves the result awaiting review. Leave the field empty for a return. If the rule changes, reopen the request."
+        }
+      ]
+    },
     {
       "title": "Recorded range",
       "paragraphs": [
@@ -64,5 +73,5 @@
       ]
     }
   ],
-  "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
+  "sources": ["results/signatures.py", "results/tests/test_signatures.py", "core/signoffs.py", "core/release_signing.py", "results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/selectors.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

@@ -279,6 +279,29 @@ class SecondFactorRuleForm(ConfirmIdentity, GroupedForm, forms.Form):
     )
 
 
+class ReleaseSigningRuleForm(ConfirmIdentity, GroupedForm, forms.Form):
+    enabled = forms.BooleanField(
+        label=gettext_lazy("Require a signature for each result release"),
+        required=False,
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+        help_text=gettext_lazy(
+            "Reviewers enter their password again to approve each release. "
+            "Changing this setting leaves earlier releases and signatures intact."
+        ),
+    )
+    reason = forms.CharField(
+        label=gettext_lazy("Reason"),
+        max_length=2000,
+        help_text=gettext_lazy("Kept with the change in the history on Security settings."),
+        widget=forms.Textarea(attrs={"rows": 2, "class": "form-control"}),
+    )
+    expected_revision = forms.IntegerField(widget=forms.HiddenInput, min_value=0)
+    groups = (
+        (gettext_lazy("Result signatures"), ["enabled"]),
+        (gettext_lazy("Reason for the change"), ["reason"]),
+    )
+
+
 class RevealConfirmationRuleForm(ConfirmIdentity, GroupedForm, forms.Form):
     """Turn on or off the confirmation before the first reveal of patient information in a session
     (core.reveal_confirmation.save_rule), with a reason. `expected_revision` is the rule's revision

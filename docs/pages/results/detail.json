@@ -19,7 +19,7 @@
         "Compare [[Current result]] with [[History]].",
         "Select [[Review result]], choose a decision and give a reason for any return.",
         "To release after a repeat, choose the [[Reported observation]] and explain your choice in [[Reason]].",
-        "Select [[Record decision]]."
+        "For release, enter [[Your password]] if asked. Select [[Record decision]]."
       ]
     },
     {
@@ -56,6 +56,13 @@
     "Several tests can share a barcode. A closure affects just the selected request."
   ],
   "sections": [
+    {
+      "title": "Signature",
+      "paragraphs": [
+        "The current result and history show who signed each release, when, with the time zone, and what Approved means here. The reviewer approved the reported value for that revision. After a repeat this can be an earlier observation. Each correction needs a new review. Earlier signatures remain, even if signing is turned off.",
+        "Signed facts match means the stored signature and its checksum agree with the record. If you see Signature mismatch, check with your administrator before relying on the release. Releases made while signing was off have no signature."
+      ]
+    },
     {
       "title": "Reference range",
       "paragraphs": [
@@ -110,5 +117,5 @@
       ]
     }
   ],
-  "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py", "studies/models.py", "results/tests/test_result_formats.py", "results/templatetags/result_ui.py", "e2e/test_result_formats.py", "studies/masking.py", "results/tests/test_request_history.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
+  "sources": ["results/signatures.py", "results/tests/test_signatures.py", "core/signoffs.py", "core/release_signing.py", "results/templates/results/_signature.html", "results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/detail.html", "results/models.py", "results/selectors.py", "results/services.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/history_panel.html", "templates/includes/history_item.html", "core/access.py", "studies/models.py", "results/tests/test_result_formats.py", "results/templatetags/result_ui.py", "e2e/test_result_formats.py", "studies/masking.py", "results/tests/test_request_history.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

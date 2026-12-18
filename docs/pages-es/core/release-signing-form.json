@@ -1,0 +1,87 @@
+{
+  "title": "Editar firmas de resultados",
+  "purpose": "Elija si los revisores deben firmar cada resultado que liberan.",
+  "summary": "Los administradores pueden exigir una firma por cada resultado liberado. Indique el motivo cada vez que cambie esta regla.",
+  "tasks": [
+    {
+      "title": "Exigir firmas",
+      "steps": [
+        "Marque [[Exigir una firma para cada liberación de resultados]].",
+        "Explique por qué en [[Motivo]].",
+        "Si aparece Confirme su identidad, introduzca [[Su contraseña]], un [[Código de la aplicación de autenticación o de recuperación]] o ambos, según lo que se le pida.",
+        "Seleccione [[Guardar cambios]]. Volverá a Configuración de seguridad."
+      ]
+    },
+    {
+      "title": "Permitir liberaciones sin firma",
+      "steps": [
+        "Desmarque la casilla, indique el [[Motivo]] y seleccione [[Guardar cambios]]."
+      ]
+    },
+    {
+      "title": "Volver sin guardar",
+      "steps": [
+        "Seleccione [[Cancelar]]. No se aplica ningún cambio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Las liberaciones anteriores conservan su estado original. Al desactivar las firmas se mantienen todas las firmas existentes.",
+    "Una confirmación de identidad reciente le permite guardar este ajuste. Para firmar cada resultado hay que volver a escribir la contraseña.",
+    "Si alguien guardó este ajuste desde que abrió el formulario, se rechaza su cambio y se conserva lo que eligió. Recargue la página y compare.",
+    "Al guardar, se le pide que confirme su identidad (con su contraseña, un código o ambos, según la página), salvo si ya lo hizo en este navegador en los últimos 5 minutos."
+  ],
+  "sections": [
+    {
+      "title": "Acceso",
+      "paragraphs": [
+        "Solo el rol Administrador puede abrir este formulario. Se deniega el acceso a los demás roles del personal, a las cuentas del portal de clientes y a los superusuarios sin el rol. Se abre al seleccionar Editar en el panel Firmas de resultados de Configuración de seguridad, como cuadro de diálogo o página completa, y vuelve allí. Al guardar, se comprueba de nuevo el rol que tiene su cuenta en ese momento."
+      ]
+    },
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Exigir una firma para cada liberación de resultados",
+          "description": "Cuando se exigen firmas, los revisores deben volver a introducir su contraseña para liberar cada resultado, incluidas las correcciones. Se aplica a todos los estudios. El ajuste está desactivado en un laboratorio nuevo y activado en la demostración."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 2000 caracteres. Se conserva junto con el cambio en el historial de Configuración de seguridad."
+        },
+        {
+          "label": "Su contraseña",
+          "description": "Cuando se le solicite, escriba su contraseña actual. Si falla el código, vuelva a escribir la contraseña junto con el código siguiente."
+        },
+        {
+          "label": "Código de la aplicación de autenticación o de recuperación",
+          "description": "Si tiene una aplicación de autenticación, escriba un código de la aplicación o un código de recuperación sin usar. Si la contraseña es incorrecta, el código de recuperación no se consume."
+        },
+        {
+          "label": "Guardar cambios",
+          "description": "Guarda los ajustes anterior y nuevo, su nombre y su motivo en el historial de Configuración de seguridad. Si el ajuste no cambia, no se añade ninguna entrada."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Vuelve a Configuración de seguridad sin guardar."
+        }
+      ]
+    },
+    {
+      "title": "Confirme su identidad",
+      "paragraphs": [
+        "Confirme su identidad antes de guardar, salvo si ya lo hizo en este navegador durante los últimos cinco minutos. Un nuevo inicio de sesión borra la confirmación anterior. Una confirmación reciente nunca sustituye la firma de un resultado.",
+        "Si la confirmación falla, el formulario conserva su elección y el motivo. Su historial de inicios de sesión muestra los intentos fallidos. El historial de cambios nunca incluye la contraseña ni el código.",
+        "Una cuenta sin contraseña ni aplicación de autenticación no puede confirmar su identidad. Para guardar este ajuste, debe establecer primero una contraseña."
+      ]
+    },
+    {
+      "title": "Reglas y estados",
+      "paragraphs": [
+        "Las liberaciones anteriores conservan su estado original. Al desactivar las firmas se mantienen todas las firmas existentes.",
+        "Si alguien ha cambiado el ajuste, el formulario conserva lo que eligió y el motivo. Recargue la página y compare el nuevo ajuste antes de volver a intentarlo.",
+        "La regla se aplica solo a nuevas liberaciones. Devolver un resultado para su corrección no requiere firma. Un revisor sin contraseña no puede firmar resultados."
+      ]
+    }
+  ]
+}

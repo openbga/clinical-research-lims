@@ -631,6 +631,7 @@ CORE_ACTION_LABELS = {
     "lab.second_factor_rule_changed": pgettext_lazy(
         "audit action", "Lab second factor rule changed"
     ),
+    "lab.release_signing_changed": pgettext_lazy("audit action", "Result signatures changed"),
     "lab.reveal_confirmation_changed": pgettext_lazy(
         "audit action", "Lab reveal confirmation changed"
     ),

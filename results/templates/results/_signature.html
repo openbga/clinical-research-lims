@@ -1,0 +1,12 @@
+{% load i18n ui %}
+{% if entry.signature %}
+  {% with signature=entry.signature %}
+    <strong>{% translate "Approved" %}</strong> · {{ signature.signer_name }} ·
+    <time datetime="{{ signature.signed_at|date:'c' }}">{{ signature.signed_at|date:"Y-m-d H:i:s T" }}</time>
+    {% if signature.matches %}
+      {% translate "Signed facts match" %}
+    {% else %}
+      {% status label=_("Signature mismatch") tone="danger" %}
+    {% endif %}
+  {% endwith %}
+{% endif %}

@@ -1,6 +1,6 @@
 {
   "title": "Configuración de seguridad",
-  "purpose": "Consulte cómo se protegen el inicio de sesión, las sesiones, los registros y la información de pacientes en este despliegue y quién configura cada protección. El rol Administrador establece aquí los límites de sesión, la regla del segundo factor de inicio de sesión, la confirmación antes de mostrar información de pacientes y los contactos de seguridad y privacidad.",
+  "purpose": "Los administradores pueden consultar la configuración de seguridad y cambiar los contactos, los límites de sesión, las reglas de confirmación y las firmas de resultados.",
   "summary": "Consulte cómo se protegen el inicio de sesión, las sesiones, los registros y la información de pacientes, y dónde se cambia cada ajuste. Solo el rol Administrador puede abrir esta página y modificar sus ajustes.",
   "tasks": [
     {
@@ -40,7 +40,7 @@
   ],
   "good_to_know": [
     "Al abrir la página, se leen los valores de la aplicación en ejecución. Aquí se muestra lo que está en vigor. La página no evalúa el despliegue ni indica si cumple alguna regla.",
-    "Aquí se cambian los límites de sesión, la regla del segundo factor, la confirmación antes de mostrar información y los dos contactos. Para los demás valores, consulte Se define en.",
+    "Use [[Editar]] en [[Firmas de resultados]] para exigir una contraseña en cada liberación. Se aplica a todos los estudios.",
     "Al guardar un límite o una regla, confirme su identidad si no lo ha hecho recientemente en este navegador. Todos los cambios requieren un motivo.",
     "La nueva regla del segundo factor se aplica en el siguiente inicio de sesión de cada cuenta. Las sesiones a las que no se aplicaba la regla pueden continuar.",
     "Información de pacientes explica los controles para datos identificativos. En investigación se usan códigos de participante. El acceso depende de las asignaciones de estudio y centro."
@@ -115,6 +115,19 @@
       ]
     },
     {
+      "title": "Firmas de resultados",
+      "items": [
+        {
+          "label": "Exigir una firma para cada liberación de resultados",
+          "description": "Cuando se exigen firmas, los revisores deben volver a introducir su contraseña para liberar cada resultado, incluidas las correcciones. Se aplica a todos los estudios. El ajuste está desactivado en un laboratorio nuevo y activado en la demostración. Las liberaciones anteriores conservan su estado original. Al desactivar las firmas se mantienen todas las firmas existentes."
+        },
+        {
+          "label": "Editar",
+          "description": "Solo para el rol Administrador. Abre el formulario del ajuste."
+        }
+      ]
+    },
+    {
       "title": "Configuración en vigor",
       "paragraphs": [
         "Cinco paneles muestran los ajustes que se leen del despliegue en ejecución. Inicio de sesión, Sesiones, Registros e historial, Información de pacientes y Conexión. Cada uno tiene una tabla con las columnas Configuración, En vigor, Se define en y Detalles. Se define en indica dónde se cambia el valor. Los valores posibles son Esta versión, Configuración de la aplicación, Configuración del despliegue (con el nombre del ajuste), Cada persona, Cuentas y roles, Aún no disponible o uno de los paneles de esta página, indicados como «Límites de sesión, arriba», «Segundo factor de inicio de sesión, arriba» o «Mostrar información de pacientes, arriba». Si un despliegue cambió un ajuste respecto de la configuración de esta versión, aparece Modificado en la configuración de la aplicación y se indica qué comprobar."
@@ -163,7 +176,7 @@
         },
         {
           "label": "Historial",
-          "description": "Los 20 cambios más recientes de los contactos de seguridad y privacidad, los límites de sesión, la regla del segundo factor y la confirmación antes de mostrar información de pacientes, del más reciente al más antiguo. Cada entrada indica qué cambió, el valor anterior, la persona, la hora y el motivo. Los cambios de la dirección del laboratorio se consultan en el perfil del laboratorio. Si el historial está vacío, aparece No hay cambios registrados."
+          "description": "Los 20 cambios más recientes de los contactos de seguridad y privacidad, los límites de sesión, la regla del segundo factor, las firmas de resultados y la confirmación antes de mostrar información de pacientes, del más reciente al más antiguo. Cada entrada indica qué cambió, el valor anterior, la persona, la hora y el motivo. Los cambios de la dirección del laboratorio se consultan en el perfil del laboratorio. Si el historial está vacío, aparece No hay cambios registrados."
         }
       ]
     }

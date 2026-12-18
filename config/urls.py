@@ -125,6 +125,11 @@ urlpatterns = [
         name="second-factor-edit",
     ),
     path(
+        "lab/security/release-signing/",
+        security_settings_views.release_signing_edit,
+        name="release-signing-edit",
+    ),
+    path(
         "lab/security/reveal-confirmation/",
         security_settings_views.reveal_confirmation_edit,
         name="reveal-confirmation-edit",

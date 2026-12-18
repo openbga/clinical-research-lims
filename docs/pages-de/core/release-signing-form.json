@@ -1,0 +1,87 @@
+{
+  "title": "Ergebnissignaturen bearbeiten",
+  "purpose": "Legen Sie fest, ob Prüfende jede Ergebnisfreigabe signieren müssen.",
+  "summary": "Mit der Rolle „Administration“ können Sie für jede Ergebnisfreigabe eine Signatur verlangen. Geben Sie für jede Änderung dieser Regel einen Grund an.",
+  "tasks": [
+    {
+      "title": "Signaturen verlangen",
+      "steps": [
+        "Aktivieren Sie [[Für jede Ergebnisfreigabe eine Signatur verlangen]].",
+        "Erläutern Sie die Änderung unter [[Grund]].",
+        "Wenn „Identität bestätigen“ erscheint, geben Sie je nach Aufforderung [[Ihr Passwort]], einen [[Code aus der Authenticator-App oder Wiederherstellungscode]] oder beides ein.",
+        "Wählen Sie [[Änderungen speichern]]. Sie kehren zu den Sicherheitseinstellungen zurück."
+      ]
+    },
+    {
+      "title": "Freigaben ohne Signatur erlauben",
+      "steps": [
+        "Entfernen Sie das Häkchen, geben Sie einen [[Grund]] an und wählen Sie [[Änderungen speichern]]."
+      ]
+    },
+    {
+      "title": "Ohne Speichern zurückkehren",
+      "steps": [
+        "Wählen Sie [[Abbrechen]]. Ihre Änderung wird verworfen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Frühere Freigaben behalten ihren ursprünglichen Status. Beim Deaktivieren bleiben vorhandene Signaturen erhalten.",
+    "Eine kürzlich erfolgte Identitätsbestätigung kann zum Speichern der Einstellung ausreichen. Zum Signieren eines Ergebnisses muss das Passwort jedes Mal neu eingegeben werden.",
+    "Wenn die Einstellung zwischenzeitlich gespeichert wurde, wird Ihre Änderung abgelehnt und Ihre Auswahl bleibt erhalten. Laden Sie die Seite neu und vergleichen Sie die Einstellung.",
+    "Zum Speichern bestätigen Sie Ihre Identität wie angefordert per Passwort, Code oder beidem. Eine Bestätigung in diesem Browser aus den letzten fünf Minuten genügt."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff",
+      "paragraphs": [
+        "Nur Konten mit der Rolle „Administration“ können das Formular öffnen. Der Zugriff ist für andere Mitarbeitendenrollen, Kundenportalkonten und Superuser ohne diese Rolle gesperrt. Wählen Sie in den Sicherheitseinstellungen im Abschnitt „Ergebnissignaturen“ die Aktion „Bearbeiten“. Das Formular öffnet sich als Dialog oder eigene Seite und führt anschließend zu den Sicherheitseinstellungen zurück. Beim Speichern prüft die Anwendung Ihre aktuelle Rolle erneut."
+      ]
+    },
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Für jede Ergebnisfreigabe eine Signatur verlangen",
+          "description": "Sind Signaturen erforderlich, müssen Prüfende bei jeder Ergebnisfreigabe ihr Passwort erneut eingeben, auch bei Korrekturen. Dies gilt für alle Studien. In einem neuen Labor ist die Einstellung deaktiviert, in der Demo aktiviert."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit höchstens 2000 Zeichen. Der Grund bleibt mit der Änderung im Verlauf der Sicherheitseinstellungen erhalten."
+        },
+        {
+          "label": "Ihr Passwort",
+          "description": "Geben Sie auf Aufforderung Ihr aktuelles Passwort ein. Bei einem ungültigen Code geben Sie das Passwort zusammen mit dem nächsten Code erneut ein."
+        },
+        {
+          "label": "Code aus der Authenticator-App oder Wiederherstellungscode",
+          "description": "Wenn Sie eine Authenticator-App haben, geben Sie einen Code aus der App oder einen unbenutzten Wiederherstellungscode ein. Bei einem falschen Passwort bleibt der Wiederherstellungscode unbenutzt."
+        },
+        {
+          "label": "Änderungen speichern",
+          "description": "Speichert die bisherige und die neue Einstellung, Ihren Namen und den Grund im Verlauf der Sicherheitseinstellungen. Bleibt die Einstellung unverändert, entsteht kein Eintrag."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Kehrt ohne Speichern zu den Sicherheitseinstellungen zurück."
+        }
+      ]
+    },
+    {
+      "title": "Identität bestätigen",
+      "paragraphs": [
+        "Bestätigen Sie vor dem Speichern Ihre Identität, sofern Sie dies nicht in den letzten fünf Minuten in diesem Browser getan haben. Bei einer neuen Anmeldung verfällt die vorherige Bestätigung. Eine kürzlich erfolgte Bestätigung ersetzt keine Ergebnissignatur.",
+        "Schlägt die Bestätigung fehl, bleiben Ihre Auswahl und der Grund im Formular erhalten. Fehlgeschlagene Versuche sehen Sie im Anmeldeverlauf. Der Änderungsverlauf enthält weder Passwort noch Code.",
+        "Mit einem Konto ohne Passwort und ohne Authenticator-App können Sie Ihre Identität nicht bestätigen. Legen Sie zuerst ein Passwort fest, um die Einstellung speichern zu können."
+      ]
+    },
+    {
+      "title": "Regeln und Status",
+      "paragraphs": [
+        "Frühere Freigaben behalten ihren ursprünglichen Status. Beim Deaktivieren bleiben vorhandene Signaturen erhalten.",
+        "Hat jemand die Einstellung geändert, behält das Formular Ihre Auswahl und den Grund bei. Laden Sie die Seite neu und vergleichen Sie die neue Einstellung vor einem weiteren Versuch.",
+        "Die Regel gilt nur für neue Freigaben. Eine Rückgabe zur Korrektur erfordert keine Signatur. Prüfende ohne Passwort können keine Ergebnisse signieren."
+      ]
+    }
+  ]
+}

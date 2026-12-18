@@ -28,6 +28,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Sign each result release (2026-12-18, Results)
+
+  Administrators can require reviewers to sign each release with their password. The result history keeps every signed revision.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations and retire older workers before enabling Result signatures in Security settings. Signing starts off except in the demo. Reopen pending review forms.
+
+  </details>
+
 - **Added:** Trace specimens in storage (2026-12-18, Specimens)
 
   Find retained containers by barcode, record moves between boxes and download a study inventory, even after closeout.

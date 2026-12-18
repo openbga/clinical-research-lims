@@ -330,15 +330,29 @@ them. Continue to enforce [study locking](#deploying-study-closeout) and
 
 Setup > Security settings shows administrators the values this deployment runs with, among them
 the session limits, the failed sign-in limit, `SECURE_HSTS_SECONDS`, `CONTENT_SECURITY_POLICY` and
-whether email sign-in codes are available. The session limits, the second-factor rule and the
-confirmation before revealing patient information are set on that page; deployment settings are
-changed on the host, not on that page. The Patient information group is reserved for
+whether email sign-in codes are available. Administrators set the session limits, the second-factor
+rule, confirmation before revealing patient information and result signatures on that page.
+Change deployment settings on the host. The Patient information group is reserved for
 direct identifiers. Study access uses assignments and site grants. The page compares
 the configuration files as they were when the application started, so restart the application
 after changing them, and do not replace them while it starts or runs. Bytecode compiled in
 unchecked-hash mode is not compared with its source, so do not ship the configuration that way.
 The [safeguards reference](safeguards.md) separates what the application does from what stays
 with the laboratory and its host.
+
+### Requiring signatures on result releases
+
+Apply the migrations and finish upgrading every application process before enabling
+**Result signatures**. Earlier versions can release results without checking this setting.
+If signatures are required and you roll back to an earlier version, pause releases until
+you have restored a version that enforces the setting.
+
+A new laboratory starts with signatures off. The synthetic demo starts with them on.
+Select **Edit** in **Result signatures**, choose whether to require a signature, enter a
+reason and confirm your identity if prompted. The change appears in **History** and
+applies to new releases in all studies. Reviewers need a password to sign each release,
+including corrections. The setting preserves earlier signatures and leaves previously
+unsigned releases unsigned.
 
 ## Marking a password as compromised
 

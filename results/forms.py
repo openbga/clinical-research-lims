@@ -3,6 +3,7 @@ from django.core.validators import FileExtensionValidator
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.debug import sensitive_variables
 
+from accounts.confirmation import password_field
 from core.forms import StyledForm
 from core.lookups import RemoteSelect
 from studies.forms import StudyScopeFilter
@@ -49,6 +50,8 @@ class RequestForm(StyledForm, forms.Form):
         """Only the visible input, with the original precision and translated choices."""
         submitted = []
         for field in self.visible_fields():
+            if isinstance(field.field.widget, forms.PasswordInput):
+                continue
             text = self.data.get(field.html_name)
             if text:
                 if isinstance(field.field, forms.ChoiceField):
@@ -143,7 +146,7 @@ class ReviewForm(RequestForm):
         help_text=_("Required when returning a result. Leave out identifying details."),
     )
 
-    def __init__(self, *args, observations=(), **kwargs):
+    def __init__(self, *args, observations=(), signing=False, **kwargs):
         super().__init__(*args, **kwargs)
         if observations:
             self.fields["decision"].help_text = _(
@@ -165,6 +168,14 @@ class ReviewForm(RequestForm):
                 "Justify your choice or explain the return. Leave out identifying details."
             )
             self.order_fields(["decision", "reported_id", "reason"])
+        if signing:
+            password = password_field()
+            password.required = False
+            password.help_text = _(
+                "For Release, enter your password again to sign the reported value as Approved. "
+                "Leave it blank for a return."
+            )
+            self.fields["confirm_password"] = password
 
 
 class DispositionForm(RequestForm):

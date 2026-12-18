@@ -15,7 +15,7 @@ def _check_help(page, trigger, doc):
     expect(drawer).to_be_hidden()
 
 
-def test_independent_result_review(page, sign_in_as, view):
+def test_independent_result_review(page, sign_in_as, view, demo):
     sign_in_as("analyst")
     page.goto(reverse("result-list", query={"state": "new"}))
     topbar = page.locator(".vr-topbar")
@@ -48,9 +48,18 @@ def test_independent_result_review(page, sign_in_as, view):
     expect(dialog.get_by_text("5.060 AU", exact=True)).to_be_visible()
     expect(dialog.get_by_text("High · 2.00 – 4.50 AU (version 2)")).to_be_visible()
     pick(field(dialog, "Decision"), "release")
+    password = field(dialog, "Your password")
+    password.fill(demo.password + "x")
+    dialog.get_by_role("button", name="Record decision").press("Enter")
+    expect(dialog.get_by_text("Incorrect password.")).to_be_visible()
+    expect(password).to_have_value("")
+    password.fill(demo.password)
     dialog.get_by_role("button", name="Record decision").click()
     expect(page.get_by_text("Result released.")).to_be_visible()
     expect(page.get_by_text("Released for transfer", exact=True)).to_be_visible()
+    for area in (page.locator("dl.vr-facts").first, page.locator(".vr-timeline").first):
+        expect(area).to_contain_text("Approved · Demo Reviewer")
+        expect(area).to_contain_text("Signed facts match")
     # The demo also has a proposed amendment. Both observations belong in the
     # review dialog so the reviewer can compare them before committing a decision.
     page.goto(reverse("result-list", query={"state": "review"}))
@@ -58,6 +67,10 @@ def test_independent_result_review(page, sign_in_as, view):
     page.get_by_role("link", name="Review result", exact=True).first.click()
     expect(dialog.get_by_text("1.38 AU", exact=True)).to_be_visible()
     expect(dialog.get_by_text("1.83 AU (revision 1)", exact=True)).to_be_visible()
+    pick(field(dialog, "Decision"), "release")
+    field(dialog, "Your password").fill(demo.password)
+    dialog.get_by_role("button", name="Record decision").press("Enter")
+    expect(page.locator(".vr-timeline").first.get_by_text("Approved", exact=True)).to_have_count(2)
     assert page.console_errors == []
 
 
@@ -144,7 +157,7 @@ def test_paste_keeps_entire_result_for_validation(page, sign_in_as):
     assert page.console_errors == []
 
 
-def test_report_original_after_repeat(page, sign_in_as, view):
+def test_report_original_after_repeat(page, sign_in_as, view, demo):
     sign_in_as("analyst")
     page.goto(reverse("result-list", query={"state": "review"}))
     page.get_by_role("link", name="AUR-004-B", exact=True).click()
@@ -178,6 +191,7 @@ def test_report_original_after_repeat(page, sign_in_as, view):
     expect(field(dialog, "Reason")).to_have_value("Original reading confirmed")
     selected = "Observation 1 · Revision 1 · 5.01 AU"
     pick(field(dialog, "Reported observation"), label=selected)
+    field(dialog, "Your password").fill(demo.password)
     dialog.get_by_role("button", name="Record decision").click()
     expect(page.get_by_text("Result released.", exact=True)).to_be_visible()
     facts = page.locator("dl.vr-facts").first

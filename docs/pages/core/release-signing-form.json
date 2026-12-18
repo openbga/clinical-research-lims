@@ -1,0 +1,103 @@
+{
+  "id": "core-release-signing-form",
+  "routes": [
+    "release-signing-edit"
+  ],
+  "title": "Edit result signatures",
+  "purpose": "Choose whether reviewers sign each result they release.",
+  "summary": "Administrators can require a signature for every result release. Give a reason whenever you change this rule.",
+  "tasks": [
+    {
+      "title": "Require signatures",
+      "steps": [
+        "Check [[Require a signature for each result release]].",
+        "Explain why in [[Reason]].",
+        "If prompted, enter [[Your password]], an [[Authenticator or recovery code]], or both.",
+        "Select [[Save changes]]. You return to Security settings."
+      ]
+    },
+    {
+      "title": "Allow unsigned releases",
+      "steps": [
+        "Clear the check box, give a [[Reason]] and select [[Save changes]]."
+      ]
+    },
+    {
+      "title": "Go back without saving",
+      "steps": [
+        "Select [[Cancel]]. Nothing changes."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Earlier releases keep their original status. Turning signatures off preserves every existing signature.",
+    "A recent identity confirmation can let you save this setting. Signing a result always requires a fresh password entry.",
+    "If someone saved this after you opened the form, your change is refused and what you chose stays. Reload and compare.",
+    "Saving asks you to confirm it is you (your password, a code, or both, as the page asks), unless you confirmed in this browser in the last 5 minutes."
+  ],
+  "sections": [
+    {
+      "title": "Access",
+      "paragraphs": [
+        "Only the Administrator role may open this form. Other staff roles, client portal accounts and a superuser without the role are refused. It opens from Edit on the Result signatures panel of Security settings, as a dialog or a full page, and returns there. Your role is checked again as your account stands when you save."
+      ]
+    },
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Require a signature for each result release",
+          "description": "When signatures are required, reviewers must enter their password again to release each result, including corrections. This applies to every study. The setting starts off in a new laboratory and on in the demo."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 2,000 characters. Kept with the change in the history on Security settings."
+        },
+        {
+          "label": "Your password",
+          "description": "When prompted, enter your current password. If a code fails, type your password again with the next code."
+        },
+        {
+          "label": "Authenticator or recovery code",
+          "description": "If you have an authenticator app, enter a code from the app or an unused recovery code. A wrong password stops the check before a recovery code is used."
+        },
+        {
+          "label": "Save changes",
+          "description": "Save the old and new settings, your name and your reason in the history on Security settings. An unchanged setting adds no entry."
+        },
+        {
+          "label": "Cancel",
+          "description": "Returns to Security settings without saving."
+        }
+      ]
+    },
+    {
+      "title": "Confirm it is you",
+      "paragraphs": [
+        "Confirm your identity before saving unless you already did so in this browser in the last five minutes. A new sign-in clears the previous confirmation. A recent confirmation never replaces a signature on a result.",
+        "If confirmation fails, the form keeps your choice and reason. You can see failed attempts in your sign-in history. The change history never includes your password or code.",
+        "An account with neither a password nor an authenticator app cannot confirm, so it cannot save this setting until it sets a password."
+      ]
+    },
+    {
+      "title": "Rules and states",
+      "paragraphs": [
+        "Earlier releases keep their original status. Turning signatures off preserves every existing signature.",
+        "If someone else has changed the setting, the form keeps your choice and reason. Reload the page and compare the new setting before trying again.",
+        "The rule applies to new releases only. Returning a result for correction does not require a signature. A reviewer without a password cannot sign a result."
+      ]
+    }
+  ],
+  "sources": [
+    "config/urls.py",
+    "core/security_settings_views.py",
+    "core/release_signing.py",
+    "core/lab_profile_forms.py",
+    "core/models.py",
+    "templates/core/release_signing_form.html",
+    "accounts/confirmation.py",
+    "templates/core/security_settings.html",
+    "results/services.py",
+    "results/seed.py"
+  ]
+}

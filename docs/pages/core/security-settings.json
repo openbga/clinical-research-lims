@@ -4,7 +4,7 @@
     "security-settings"
   ],
   "title": "Security settings",
-  "purpose": "See what protects sign-in, sessions, records and patient information in this deployment, and who sets each part; the Administrator role sets the session limits, the second sign-in factor rule, the confirmation before revealing patient information and the security and privacy contacts here.",
+  "purpose": "Administrators can check security settings and change contacts, session limits, confirmation rules and result signatures.",
   "summary": "What protects sign-in, sessions, records and patient information in this deployment, and where each setting is changed. Only the Administrator role can open this page and change the settings on it.",
   "tasks": [
     {
@@ -44,8 +44,8 @@
   ],
   "good_to_know": [
     "Each value is read from the running application when the page opens. The page states what is in force; it does not rate the deployment or say whether it meets any rule.",
-    "Only the session limits, the second sign-in factor rule, the confirmation before revealing and the two contacts are changed here. Every other value is changed where Set by says.",
-    "Saving a session limit or either rule asks you to confirm it is you, unless you confirmed recently in this browser. Every change needs a reason.",
+    "Use [[Edit]] under [[Result signatures]] to require a password for every release. This applies to all studies.",
+    "Saving a session limit or a rule asks you to confirm it is you, unless you confirmed recently in this browser. Every change needs a reason.",
     "A new second sign-in factor rule applies at each account's next sign-in. Sessions the rule did not cover are not interrupted.",
     "The Patient information panel describes controls reserved for identifying details. The research workspace uses participant codes. Study and site assignments decide access."
   ],
@@ -119,6 +119,19 @@
       ]
     },
     {
+      "title": "Result signatures",
+      "items": [
+        {
+          "label": "Require a signature for each result release",
+          "description": "When signatures are required, reviewers must enter their password again to release each result, including corrections. This applies to every study. The setting starts off in a new laboratory and on in the demo. Earlier releases keep their original status. Turning signatures off preserves every existing signature."
+        },
+        {
+          "label": "Edit",
+          "description": "Administrators only. Opens the form for this setting."
+        }
+      ]
+    },
+    {
       "title": "What is in force",
       "paragraphs": [
         "Five panels list the settings read from the running deployment: Sign-in, Sessions, Records and history, Patient information, and Connection. Each is a table with the columns Setting, In force, Set by and Details. Set by says where the value is changed: This release, Application configuration, Deployment setting (with the setting's name), Each person, Accounts & roles, Not available yet, or one of the panels above that you change on this page (Session limits, above; Second sign-in factor, above; Revealing patient information, above). A setting a deployment changed from this release's configuration says Changed in the application configuration and names what to check."
@@ -167,7 +180,7 @@
         },
         {
           "label": "History",
-          "description": "The 20 most recent changes to the security and privacy contacts, the session limits, the second sign-in factor rule and the confirmation before revealing patient information, newest first, each with what changed (and what it was before), the person, the time and the reason. Changes to the laboratory director are not listed here; they are on the laboratory profile. No changes recorded is the empty state."
+          "description": "The 20 most recent changes to the security and privacy contacts, the session limits, the second sign-in factor rule, result signatures and the confirmation before revealing patient information, newest first, each with what changed (and what it was before), the person, the time and the reason. Changes to the laboratory director are not listed here; they are on the laboratory profile. No changes recorded is the empty state."
         }
       ]
     }
@@ -186,6 +199,7 @@
     "core/reveal_confirmation.py",
     "core/patient_information.py",
     "templates/core/_reveal_confirmation_panel.html",
-    "core/access.py"
+    "core/access.py",
+    "core/release_signing.py"
   ]
 }

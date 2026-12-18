@@ -1,11 +1,9 @@
 """The Security settings page (the admin role): the laboratory's security and privacy contacts,
 its session limits, who must have a second sign-in factor, what protects sign-in, sessions and
 patient information as read from the running deployment (core.security_settings), and the recent
-changes to the contacts, the limits and the second-factor rule.
+changes to the contacts and security rules.
 
-The contacts are edited through the laboratory profile's contact form, which returns here when
-opened from this page; the session limits and the second-factor rule through their own forms
-below, which return here too.
+Contacts use the laboratory profile's contact form. The other settings have their own forms.
 """
 
 from django.contrib import messages
@@ -19,9 +17,21 @@ from django.utils.translation import gettext as _
 
 from accounts.roles import require_role, role_label
 
-from . import lab_profile, reveal_confirmation, second_factor, security_settings, session_limits
+from . import (
+    lab_profile,
+    release_signing,
+    reveal_confirmation,
+    second_factor,
+    security_settings,
+    session_limits,
+)
 from .concurrency import one_reading, reading_account
-from .lab_profile_forms import RevealConfirmationRuleForm, SecondFactorRuleForm, SessionLimitsForm
+from .lab_profile_forms import (
+    ReleaseSigningRuleForm,
+    RevealConfirmationRuleForm,
+    SecondFactorRuleForm,
+    SessionLimitsForm,
+)
 from .lab_profile_views import (
     CONTACT_ACTION,
     HISTORY_LIMIT,
@@ -56,6 +66,7 @@ def security_settings_page(request):
             "second_factor_missing": missing,
             "can_edit_second_factor": second_factor.can_manage(reader),
             "reveal_rule": reveal_confirmation.rule(),
+            "release_signing": release_signing.rule(),
             "can_edit_reveal_rule": reveal_confirmation.can_manage(reader),
             # The contact form needs the laboratory row; without it there is nothing to edit.
             "can_edit_contacts": lab is not None and lab_profile.can_manage(reader),
@@ -67,6 +78,7 @@ def security_settings_page(request):
                 ("limits-heading", _("Session limits")),
                 ("second-factor-heading", _("Second sign-in factor")),
                 ("reveal-confirmation-heading", _("Revealing patient information")),
+                ("release-signing-heading", _("Result signatures")),
                 *[(f"security-{group.key}-heading", group.title) for group in groups],
                 ("about-heading", _("About this page")),
                 ("history-heading", _("History")),
@@ -155,8 +167,7 @@ def reveal_rule_label(event):
 
 
 def history(limit=HISTORY_LIMIT):
-    """The newest changes to the security and privacy contacts, the session limits, the
-    second-factor rule and the confirmation before revealing patient information, newest first,
+    """The newest changes to security and privacy contacts and security rules,
     each with `detail` naming what changed. Changes to the laboratory director, a contact listed
     on the laboratory profile only, are left out."""
     events = list(
@@ -166,6 +177,7 @@ def history(limit=HISTORY_LIMIT):
                 session_limits.ACTION,
                 second_factor.ACTION,
                 reveal_confirmation.ACTION,
+                release_signing.ACTION,
             )
         )
         .exclude(action=CONTACT_ACTION, after__kind="director")
@@ -177,6 +189,11 @@ def history(limit=HISTORY_LIMIT):
             event.detail = contact_label(event)
         elif event.action == second_factor.ACTION:
             event.detail = rule_label(event)
+        elif event.action == release_signing.ACTION:
+            event.detail = _("%(current)s (was %(previous)s)") % {
+                "current": _("Required") if event.after["enabled"] else _("Not required"),
+                "previous": _("Required") if event.before["enabled"] else _("Not required"),
+            }
         elif event.action == reveal_confirmation.ACTION:
             event.detail = reveal_rule_label(event)
         else:
@@ -266,6 +283,41 @@ def second_factor_edit(request):
         "core/second_factor_form.html",
         {
             "page_title": _("Edit second sign-in factor rule"),
+            "form": form,
+            "cancel_url": reverse("security-settings"),
+        },
+    )
+
+
+@login_required
+def release_signing_edit(request):
+    require_role(request.user, *release_signing.MANAGER_ROLES)
+    rule = release_signing.rule()
+    form = ReleaseSigningRuleForm(
+        request.POST if request.method == "POST" else None,
+        initial={"enabled": rule.enabled, "expected_revision": rule.revision},
+    )
+    if form.is_valid():
+        try:
+            _saved_record, changed = release_signing.save_rule(
+                actor=request.user,
+                enabled=form.cleaned_data["enabled"],
+                expected_revision=form.cleaned_data["expected_revision"],
+                reason=form.cleaned_data["reason"],
+            )
+        except ValidationError as exc:
+            _service_errors(form, exc)
+        else:
+            if changed:
+                messages.success(request, _("Result signatures saved."))
+            else:
+                messages.info(request, _("No changes to save."))
+            return redirect("security-settings")
+    return render(
+        request,
+        "core/release_signing_form.html",
+        {
+            "page_title": _("Edit result signatures"),
             "form": form,
             "cancel_url": reverse("security-settings"),
         },

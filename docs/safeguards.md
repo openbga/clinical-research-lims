@@ -63,7 +63,10 @@ Changes and their associated audit events are committed together. Access records
 sensitive detail pages and downloads that call the access recorder. List rows and searches
 are not individual access events. History protection through PostgreSQL restricts ordinary
 updates and deletes. A database owner with power over the schema can change those protections.
-Independent review here records a decision on a revision. There is no assertion of a validated
+Independent review records a decision on a revision. When the laboratory requires
+[signatures](workflows.md#sign-a-result-release), each release also records the approval
+after a fresh password check. A checksum supports comparison with the signed facts.
+There is no assertion of a validated
 electronic signature or a regulatory certification.
 
 ## Before a pilot

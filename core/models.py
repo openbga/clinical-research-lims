@@ -241,6 +241,20 @@ class SecondFactorRule(models.Model):
         return "Second sign-in factor"
 
 
+class ReleaseSigningRule(models.Model):
+    """One laboratory-wide setting, absent until first enabled."""
+
+    enabled = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=0)
+    changed_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.CheckConstraint(condition=models.Q(id=1), name="release_signing_rule_single"),
+        ]
+
+
 class RevealConfirmationRule(models.Model):
     """Whether staff confirm it is them before the first reveal of patient information in a
     session (core.reveal_confirmation applies it to every reveal). One row, written the first time
