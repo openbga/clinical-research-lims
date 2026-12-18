@@ -64,7 +64,8 @@ def test_actions_are_pinned_and_source_checkout_does_not_persist_credentials():
 def test_only_release_candidates_run_application_checks():
     workflow = load_workflow("checks.yml")
     events = workflow["on"]
-    assert set(events) == {"pull_request", "workflow_dispatch"}
+    assert set(events) == {"push", "pull_request", "workflow_dispatch"}
+    assert events["push"]["branches"] == ["develop"]
     assert events["pull_request"]["branches"] == ["main"]
     assert set(events["pull_request"]["types"]) >= {
         "opened",
@@ -76,6 +77,8 @@ def test_only_release_candidates_run_application_checks():
     }
     assert "pull_request" in workflow["concurrency"]["cancel-in-progress"]
     jobs = workflow["jobs"]
+    # A push to develop skips the candidate, so the jobs that need it are skipped too.
+    assert "github.event_name == 'pull_request' &&" in jobs["candidate"]["if"]
     assert "!github.event.pull_request.draft" in jobs["candidate"]["if"]
     assert "github.event.changes.base" in jobs["candidate"]["if"]
     gate = jobs["full-result"]
@@ -87,7 +90,28 @@ def test_only_release_candidates_run_application_checks():
         assert f"needs.{job}.result == 'success'" in gate["steps"][0]["env"]["SUCCESS"]
     for job in ("application", "browser", "container-smoke"):
         assert jobs[job]["needs"] == "candidate"
+    for job in ("application", "browser"):
         assert "if" not in jobs[job]
+
+
+def test_a_push_to_develop_runs_the_deploy_check_on_the_demonstration_path():
+    """The demonstration deploys develop once the commit's checks pass, so this job gates it."""
+    job = load_workflow("checks.yml")["jobs"]["container-smoke"]
+    assert job["name"] == "deploy check"
+    assert job["if"] == (
+        "always() && (needs.candidate.result == 'success' || github.event_name == 'push')"
+    )
+    runs = "\n".join(step.get("run", "") for step in job["steps"])
+    order = [
+        "docker compose --profile app up --build --wait web",
+        "makemigrations --check --dry-run",
+        "reset_demo --noinput --announce-accounts",
+        "/health/",
+        "/ready/",
+    ]
+    positions = [runs.index(command) for command in order]
+    assert positions == sorted(positions)
+    assert "ALLOW_DEMO_RESET=true" in runs
 
 
 def test_manual_run_refuses_a_stale_candidate():

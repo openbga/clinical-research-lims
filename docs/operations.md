@@ -506,7 +506,9 @@ schedule is 08:00 UTC daily. Change the schedule and the public reset notice tog
 `render.yaml` deploy button creates no reset job.
 
 The project's public demonstration follows `develop` on both Render services. Each commit is
-deployed automatically once its GitHub checks pass (on `develop`, the secret scan). This is set
+deployed automatically once its GitHub checks pass (on `develop`, the secret scan and the
+`deploy check`, which builds the image, migrates a fresh database, runs the reset command and
+checks health and readiness; a failure keeps the demonstration on its last good commit). This is set
 on the Render services, not in the checked-in Blueprints, which stay on `main` with automatic
 deploys off for laboratories. The web service applies migrations before it serves the new
 commit, and the reset job refuses a schema from another commit, so keep both services on the
