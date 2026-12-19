@@ -61,11 +61,13 @@
       <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="codes">
         <thead><tr>
           <th scope="col">{% translate "Kit code" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
           <th scope="col">{% translate "Container codes" %}</th>
         </tr></thead>
         <tbody>{% for kit in kits %}
           <tr>
-            <th scope="row">{{ kit.code }}</th>
+            <th scope="row">{% if kit.shipment_item %}<a class="vr-row-link" href="{% url 'kit-shipment' kit.shipment_item.shipment_id %}">{{ kit.code }}</a>{% else %}{{ kit.code }}{% endif %}</th>
+            <td class="vr-wrap">{{ kit.status }}</td>
             <td class="vr-wrap vr-break-anywhere">{% for item in kit.containers.all %}
               <div>{{ item.code }} · {{ item.line.container.test_code }} · {{ item.line.container.specimen_type }}</div>
             {% endfor %}</td>

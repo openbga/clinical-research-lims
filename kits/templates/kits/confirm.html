@@ -1,0 +1,10 @@
+{% extends "layouts/portal.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'portal-kits' as list_url %}
+  {% breadcrumbs section=_("Incoming kits") section_url=list_url record=shipment.pk record_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+  <p class="vr-break-anywhere"><strong>{% translate "Courier reference" %} · {{ shipment.reference }}</strong><br>{% translate "Explain each missing or damaged kit in the note. You can confirm only once." %}</p>
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title note=note %}{% include "includes/grouped_fields.html" with form=form only %}{% endform_page %}
+{% endblock %}

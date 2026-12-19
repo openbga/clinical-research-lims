@@ -1,0 +1,45 @@
+{
+  "title": "Envoyer des kits",
+  "purpose": "Enregistrez un envoi à un centre de l’étude.",
+  "summary": "Choisissez un centre, vérifiez l’adresse et saisissez les codes des kits expédiés.",
+  "tasks": [
+    {
+      "title": "Enregistrer un envoi",
+      "steps": [
+        "Choisissez le [[Centre de l’étude]], puis [[Continuer]].",
+        "Vérifiez l’adresse et sélectionnez les [[Codes des kits]] correspondants.",
+        "Saisissez la [[Référence du transporteur]] et vérifiez l’[[Heure d’expédition]].",
+        "Sélectionnez [[Envoyer des kits]]."
+      ]
+    },
+    {
+      "title": "Vérifier un kit indisponible",
+      "steps": [
+        "Vérifiez que le kit appartient à cette étude et que son lot a passé le contrôle.",
+        "Vérifiez les lots des composants et si le kit a déjà été expédié."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si l’adresse est incorrecte, corrigez la fiche du centre et rouvrez le formulaire.",
+    "L’enregistrement consigne l’expédition. Organisez le transport séparément.",
+    "Omettez les données personnelles, les codes des participants et les informations sur le traitement dans la référence."
+  ],
+  "sections": [
+    {
+      "title": "Destination",
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs affectés à l’étude, ainsi que les administrateurs pour toutes les études, peuvent envoyer des kits. Recherchez le code d’étude ou de centre, le nom du centre ou l’organisation. L’étude doit être ouverte et le lien, le centre et l’organisation actifs.",
+        "Continuer affiche l’adresse enregistrée. Son absence bloque l’envoi. Si la fiche du centre change, actualisez et vérifiez à nouveau. Les modifications ultérieures de l’annuaire préservent la destination enregistrée."
+      ]
+    },
+    {
+      "title": "Kits et expédition",
+      "paragraphs": [
+        "Choisissez au moins un code du stock vérifié encore disponible. Recherchez le code du kit ou de sa définition. Les choix affichent la version et sont classés par péremption croissante. Un tiret indique l’absence de péremption. La définition doit rester approuvée. Un lot périmé, en quarantaine ou retiré, ou un changement de numéro ou de péremption du lot bloque l’envoi. Par défaut, vous pouvez envoyer jusqu’à 499 kits ensemble. Si le formulaire indique une limite inférieure, divisez l’envoi.",
+        "La référence du transporteur est obligatoire et accepte 120 caractères. L’heure d’expédition proposée est l’heure actuelle du laboratoire. Elle doit se situer entre la minute du dernier contrôle de lot et maintenant.",
+        "L’enregistrement vérifie à nouveau la disponibilité et marque les kits comme expédiés ensemble. Si le stock a changé, revérifiez les codes. Annuler quitte sans envoi. Si les avis sont actifs, un courriel générique invite les comptes du centre à se connecter."
+      ]
+    }
+  ]
+}

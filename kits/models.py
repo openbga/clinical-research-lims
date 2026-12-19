@@ -140,7 +140,14 @@ class KitBatch(models.Model):
     def status(self):
         if not hasattr(self, "review"):
             return _("Assembled")
-        return _("Checked · in stock") if self.review.accepted else _("Rejected · codes void")
+        if not self.review.accepted:
+            return _("Rejected · codes void")
+        dispatched = getattr(self, "dispatched", None)
+        if dispatched is None:
+            dispatched = self.kits.filter(shipment_item__isnull=False).exists()
+        if dispatched:
+            return _("Checked · kits dispatched")
+        return _("Checked · in stock")
 
 
 class BatchLot(models.Model):
@@ -192,6 +199,14 @@ class AssembledKit(models.Model):
     class Meta:
         ordering = ["pk"]
 
+    @property
+    def status(self):
+        if hasattr(self, "shipment_item"):
+            return self.shipment_item.status
+        if hasattr(self.batch, "review") and self.batch.review.accepted:
+            return _("In stock")
+        return self.batch.status
+
 
 class ContainerCode(models.Model):
     kit = models.ForeignKey(AssembledKit, related_name="containers", on_delete=models.PROTECT)
@@ -209,3 +224,69 @@ class CodeReservation(models.Model):
     """Database triggers claim this namespace for specimens and kits alike."""
 
     barcode = models.CharField(max_length=13, primary_key=True)
+
+
+class Shipment(models.Model):
+    """The destination is the site's address at dispatch, independent of directory edits."""
+
+    study_site = models.ForeignKey("studies.StudySite", on_delete=models.PROTECT)
+    reference = models.CharField(max_length=120)
+    dispatched_at = models.DateTimeField(db_index=True)
+    destination = models.TextField()
+    sender = models.ForeignKey("accounts.User", related_name="+", on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+
+class ShipmentItem(models.Model):
+    shipment = models.ForeignKey(Shipment, related_name="items", on_delete=models.PROTECT)
+    kit = models.OneToOneField(AssembledKit, related_name="shipment_item", on_delete=models.PROTECT)
+
+    class Meta:
+        ordering = ["pk"]
+
+    @property
+    def status(self):
+        if not hasattr(self, "outcome"):
+            return _("Sent")
+        if self.outcome.state == ShipmentOutcome.State.RECEIVED:
+            return _("At site")
+        return self.outcome.get_state_display()
+
+
+class ShipmentReceipt(models.Model):
+    shipment = models.OneToOneField(Shipment, related_name="receipt", on_delete=models.PROTECT)
+    received_on = models.DateField()
+    confirmed_by = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    confirmed_at = models.DateTimeField(auto_now_add=True)
+
+
+class ShipmentOutcome(models.Model):
+    class State(models.TextChoices):
+        RECEIVED = "received", pgettext_lazy("kit condition", "Received")
+        MISSING = "missing", pgettext_lazy("kit condition", "Missing")
+        DAMAGED = "damaged", pgettext_lazy("kit condition", "Damaged")
+
+    item = models.OneToOneField(ShipmentItem, related_name="outcome", on_delete=models.PROTECT)
+    state = models.CharField(max_length=10, choices=State)
+    note = models.CharField(max_length=500, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(state="received")
+                | (models.Q(state__in=["missing", "damaged"]) & ~models.Q(note="")),
+                name="kit_shipment_outcome",
+            ),
+        ]
+
+
+class ShipmentResolution(models.Model):
+    item = models.OneToOneField(ShipmentItem, related_name="resolution", on_delete=models.PROTECT)
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    reason = models.CharField(max_length=500)
+    resolved_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=~models.Q(reason=""), name="kit_shipment_resolution"),
+        ]

@@ -64,8 +64,29 @@ approving kits has no effect on stock. Locked studies keep their kits read-only.
    Neither decision changes the quantities already deducted.
 
 A withdrawn lot lists the kits that used it within your study access. The original
-batch keeps its expiry even if a lot is corrected. Shipment and use of reserved
-codes at receipt are [future work](roadmap.md#sending-kits-to-sites).
+batch keeps its expiry even if a lot is corrected. Tracing specimens to reserved
+codes at receipt is [future work](roadmap.md#received-containers-traced-to-their-kit).
+
+## Send kits to study sites
+
+1. As **Accessioning and client services**, open **Kit shipments** and choose **Send kits**.
+   Select `AURORA-01` site `S01` and choose **Continue**. Verify the site address, then
+   select three of the five checked kit codes. Enter `BOX-417` as the courier reference,
+   check the dispatch time and choose **Send kits**. The shipment keeps that address.
+2. As `demo_client`, open **Incoming kits**. Open the shipment and match the reference
+   and kit codes. Choose **Confirm receipt**, check **Date received**, and mark two kits
+   **Received** and one **Damaged**. Enter “Cracked lid” for the damaged kit and confirm.
+   The two intact kits now show **At site**.
+3. As **Laboratory supervisor**, open **Kit shipments**. Filter by **Unresolved problems**,
+   open the shipment and choose **Resolve problem** beside the damaged kit. Record the
+   action taken, for example “Replacement sent in BOX-418”. The shipment leaves this
+   queue and stays **Confirmed with problems**. The resolution is visible only to staff.
+
+Use **Confirmation overdue** for shipments still awaiting a reply after the
+[laboratory’s interval](operations.md#kit-shipment-follow-up). The laboratory can enable
+a generic email with a sign-in link. Booking transport and tracking the courier remain
+outside the application. Check outstanding shipments before locking the study. A locked
+study allows reading only.
 
 ## A missing container
 

@@ -1,0 +1,45 @@
+{
+  "title": "Enviar kits",
+  "purpose": "Registre un envío a un centro del estudio.",
+  "summary": "Elija el centro, compruebe la dirección y registre los códigos de los kits enviados.",
+  "tasks": [
+    {
+      "title": "Registrar un envío",
+      "steps": [
+        "Elija el [[Centro del estudio]] y seleccione [[Continuar]].",
+        "Compruebe la dirección y seleccione los [[Códigos de kits]] correspondientes.",
+        "Indique la [[Referencia del transportista]] y compruebe la [[Hora de envío]].",
+        "Seleccione [[Enviar kits]]."
+      ]
+    },
+    {
+      "title": "Comprobar un kit no disponible",
+      "steps": [
+        "Compruebe que el kit pertenece a este estudio y que su lote pasó la verificación.",
+        "Revise los lotes de los componentes y compruebe si el kit ya se envió."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si la dirección es incorrecta, corrija la ficha del centro y vuelva a abrir el formulario.",
+    "Al guardar se registra el envío. Gestione el transporte por separado.",
+    "Omita datos personales, códigos de participantes e información del tratamiento en la referencia."
+  ],
+  "sections": [
+    {
+      "title": "Destino",
+      "paragraphs": [
+        "El personal de recepción y los supervisores asignados, y los administradores en todos los estudios, pueden enviar kits. Busque por código de estudio o de centro, nombre del centro u organización. El estudio debe estar abierto y el vínculo, el centro y la organización, activos.",
+        "Continuar muestra la dirección registrada. Sin dirección no se puede enviar. Si cambian los datos del centro, vuelva a cargar y compruébelos. Los cambios posteriores en el directorio conservan el destino registrado."
+      ]
+    },
+    {
+      "title": "Kits y envío",
+      "paragraphs": [
+        "Seleccione al menos un código sin enviar de las existencias verificadas. Busque por código de kit o de definición. Las opciones muestran la versión y se ordenan por vencimiento más próximo. Un guion indica que no hay vencimiento. La definición debe seguir aprobada. Los lotes vencidos, en cuarentena o retirados y los cambios de número o vencimiento del lote impiden el envío. El límite inicial es de 499 kits por envío. Si el formulario indica un límite inferior, divida el envío.",
+        "La referencia del transportista es obligatoria y admite 120 caracteres. La hora de envío inicial es la hora actual del laboratorio. Debe estar entre el minuto de la última verificación de lote y el momento actual.",
+        "Al guardar se comprueba de nuevo la disponibilidad y se marcan todos los kits como enviados. Si cambian las existencias, vuelva a verificar los códigos. Cancelar sale sin enviar. Si están activos los avisos, el centro recibe un correo genérico para iniciar sesión."
+      ]
+    }
+  ]
+}

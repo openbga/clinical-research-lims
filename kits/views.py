@@ -150,7 +150,7 @@ def lot_detail(request, pk):
                 batch__definition__study__in=staff_studies(actor), batch__components__lot=lot
             )
             .distinct()
-            .select_related("batch__definition__study", "batch__review")
+            .select_related("batch__definition__study", "batch__review", "shipment_item__outcome")
         )
     return _detail(request, actor, lot, "kits/lot.html", lot=lot, kits=kits)
 

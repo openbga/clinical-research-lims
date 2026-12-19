@@ -1,0 +1,56 @@
+{
+  "id": "kits-portal-kit-confirm",
+  "routes": [
+    "portal-kit-confirm"
+  ],
+  "title": "Confirm receipt",
+  "purpose": "Record what arrived in a kit shipment.",
+  "summary": "Check each kit against its code. Report missing or damaged kits to the laboratory in the same confirmation.",
+  "tasks": [
+    {
+      "title": "Confirm a delivery",
+      "steps": [
+        "Check the courier reference and [[Date received]].",
+        "Choose the condition of each kit by its code.",
+        "Review all entries and select [[Confirm receipt]]."
+      ]
+    },
+    {
+      "title": "Report a problem",
+      "steps": [
+        "Mark the affected kit as missing or damaged.",
+        "Add a short note for that code before confirming."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Choose the date the shipment arrived, even if you confirm later.",
+    "Omit personal details, participant codes and treatment information from notes.",
+    "You cannot edit a confirmation after saving."
+  ],
+  "sections": [
+    {
+      "title": "Receipt and kit condition",
+      "paragraphs": [
+        "Date received defaults to today. Enter a date from the dispatch date through today, using the laboratory’s calendar.",
+        "Each code requires a condition. Choose received for an intact kit, missing for an absent kit or damaged for a kit that arrived damaged. Each note allows up to 500 characters and is required for missing or damaged kits."
+      ]
+    },
+    {
+      "title": "Who can confirm",
+      "paragraphs": [
+        "A current site grant and an active study link are required. A locked study is read-only. Saving records your account, the confirmation time and all outcomes together. Cancel leaves them unsaved. If another account confirmed first, reopen the shipment to read that confirmation."
+      ]
+    }
+  ],
+  "sources": [
+    "clients/portal.py",
+    "portalresearch/urls.py",
+    "kits/models.py",
+    "kits/shipments.py",
+    "kits/shipment_views.py",
+    "kits/shipment_forms.py",
+    "kits/tests/test_shipments.py",
+    "kits/templates/kits/confirm.html"
+  ]
+}

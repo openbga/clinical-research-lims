@@ -94,6 +94,10 @@
         {
           "label": "Result corrected",
           "description": "The laboratory can enable these email notices for site recipients. Each message links to sign-in and contains no study details. This table hides the record and the recipient."
+        },
+        {
+          "label": "Kit shipment sent",
+          "description": "If the laboratory enables shipment notices, site accounts receive a sign-in link. The table hides the shipment and recipient. Retries stop after the site confirms receipt or the account loses access."
         }
       ]
     }
@@ -105,6 +109,7 @@
     "jobs/selectors.py",
     "jobs/models.py",
     "jobs/templates/jobs/overview.html",
-    "results/correction_notices.py"
+    "results/correction_notices.py",
+    "kits/shipment_notices.py"
   ]
 }

@@ -28,6 +28,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
 from accounts.roles import require_staff
+from core.ids import whole_number
 
 MAX_QUERY = 100  # characters of search text considered
 
@@ -287,3 +288,59 @@ class RemoteSelectMultiple(RemoteSelect, forms.SelectMultiple):
     """Multiple choice from a lookup (ModelMultipleChoiceField)."""
 
     allow_multiple_selected = True
+
+
+def _kit_sites(request):
+    from accounts.roles import require_role
+    from kits.permissions import RECEIVERS
+    from studies.permissions import staff_studies
+
+    require_role(request.user, *RECEIVERS)
+    return (
+        model("clients.ClientSite")
+        .objects.filter(studies__in=staff_studies(request.user))
+        .select_related("client")
+        .distinct()
+    )
+
+
+def _kit_destinations(request):
+    from kits.shipments import destinations
+
+    return destinations(request.user)
+
+
+def _ready_kits(request):
+    from kits.shipments import available_kits
+
+    kits = available_kits(request.user)
+    study = whole_number(request.GET.get("study"))
+    if study is None:
+        return kits.none()
+    return kits.filter(batch__definition__study_id=study).select_related("batch__definition")
+
+
+def _kit_label(kit):
+    definition = kit.batch.definition
+    return f"{kit.code} · {definition.code} · v{definition.version} · {kit.batch.expiry or '—'}"
+
+
+register(Lookup("kit-sites", _kit_sites, ("name", "client__name"), ("name", "pk")))
+register(
+    Lookup(
+        "kit-destinations",
+        _kit_destinations,
+        ("study__code", "code", "site__name", "site__client__name"),
+        ("study__code", "code", "pk"),
+        label=lambda link: f"{link.study.code} · {link}",
+    )
+)
+register(
+    Lookup(
+        "ready-kits",
+        _ready_kits,
+        ("code", "batch__definition__code"),
+        ("batch__expiry", "pk"),
+        label=_kit_label,
+    )
+)

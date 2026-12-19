@@ -126,6 +126,13 @@ STAFF_NAV = (
         ),
     ),
     NavItem(
+        "kit-shipments",
+        gettext_lazy("Kit shipments"),
+        "kit-shipments",
+        "inbox",
+        ("kit-send", "kit-shipment", "kit-resolve"),
+    ),
+    NavItem(
         "kit-materials",
         gettext_lazy("Kit materials"),
         "kit-materials",
@@ -278,6 +285,12 @@ PORTAL_NAV = (
             "portal-answer",
         ),
     ),
+    NavItem(
+        "portal-kits",
+        gettext_lazy("Incoming kits"),
+        "portal-kits",
+        routes=("portal-kit-shipment", "portal-kit-confirm"),
+    ),
     NavItem("portal-results", gettext_lazy("Results"), "portal-results", routes=("portal-result",)),
 )
 
@@ -294,6 +307,7 @@ STAFF_SECTIONS = (
             "studies",
             "visits",
             "kit-materials",
+            "kit-shipments",
             "specimens",
             "storage",
             "discrepancies",
@@ -329,6 +343,7 @@ STAFF_MENU_ROLES = {
     "visits": RESEARCH_ROLES,
     "specimens": RESEARCH_ROLES,
     "storage": RESEARCH_ROLES,
+    "kit-shipments": ("supervisor", "client_services"),
     "kit-materials": ("supervisor", "client_services", "study_manager"),
     "discrepancies": RESEARCH_ROLES,
     "results": ("supervisor", "analyst", "reviewer"),

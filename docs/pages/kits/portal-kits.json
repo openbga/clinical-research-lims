@@ -1,0 +1,58 @@
+{
+  "id": "kits-portal-kits",
+  "routes": [
+    "portal-kits"
+  ],
+  "title": "Incoming kits",
+  "purpose": "Find shipments for your sites.",
+  "summary": "Find kits the laboratory sent to your site. Open a shipment to confirm what arrived or review an earlier confirmation.",
+  "tasks": [
+    {
+      "title": "Find kits awaiting confirmation",
+      "steps": [
+        "Choose [[Sent]] under [[Status]] and select [[Apply]].",
+        "Select the shipment number to compare the kit codes with the package."
+      ]
+    },
+    {
+      "title": "Check a previous delivery",
+      "steps": [
+        "Enter the study code in [[Search]] and select [[Apply]].",
+        "Open the shipment to see the date received and each kit’s condition."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only sites you can currently access appear here.",
+    "Look here even if you received no email. The laboratory can turn notices off.",
+    "One confirmation covers all kits in a shipment."
+  ],
+  "sections": [
+    {
+      "title": "Visibility and status",
+      "paragraphs": [
+        "Your organization, site, study link and portal access must be active. If a shipment is missing after you clear filters, contact the laboratory.",
+        "Sent awaits confirmation. Confirmed means all kits arrived intact. Confirmed with problems means the site reported at least one missing or damaged kit, even if the laboratory has since addressed it."
+      ]
+    },
+    {
+      "title": "List controls",
+      "paragraphs": [
+        "Each row gives the shipment number, status, study, site, dispatch time and kit count. Select the number to open the shipment. The initial order is latest dispatch first.",
+        "Search by study code, site code or site name. Invalid filters show no rows. Clear all removes the filters. Sort by a heading, choose visible columns and show 25, 50 or 100 rows per page."
+      ]
+    }
+  ],
+  "sources": [
+    "clients/portal.py",
+    "portalresearch/urls.py",
+    "kits/models.py",
+    "kits/shipments.py",
+    "kits/shipment_views.py",
+    "kits/shipment_forms.py",
+    "kits/tests/test_shipments.py",
+    "core/grids.py",
+    "core/lists.py",
+    "kits/templates/kits/shipments.html"
+  ]
+}

@@ -33,6 +33,10 @@ KIT_EXPIRY_DAYS = int(os.environ.get("KIT_EXPIRY_DAYS", "60"))
 if KIT_EXPIRY_DAYS < 0:
     raise RuntimeError("KIT_EXPIRY_DAYS must be nonnegative.")
 
+KIT_CONFIRMATION_DAYS = int(os.environ.get("KIT_CONFIRMATION_DAYS", "14"))
+if KIT_CONFIRMATION_DAYS < 1:
+    raise RuntimeError("KIT_CONFIRMATION_DAYS must be positive.")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -194,6 +198,7 @@ EMAIL_BACKEND = os.environ.get(
     else "django.core.mail.backends.dummy.EmailBackend",
 )
 STARTUP_EMAIL_BACKEND = EMAIL_BACKEND
+KIT_SHIPMENT_EMAILS = os.environ.get("KIT_SHIPMENT_EMAILS", "false").lower() == "true"
 SITE_CORRECTION_EMAILS = os.environ.get("SITE_CORRECTION_EMAILS", "false").lower() == "true"
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))

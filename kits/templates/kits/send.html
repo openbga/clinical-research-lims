@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("Kit shipments") section_url=cancel_url current=page_title %}{% endblock %}
+{% block content %}
+  {% if link %}
+    <p class="vr-break-anywhere"><strong>{{ link.study.code }} · {{ link }}</strong><br>{{ destination }}</p>
+    {% form_page form=form cancel_url=cancel_url submit_label=page_title times=True note=note %}{% endform_page %}
+  {% else %}
+    {% form_page form=form method="get" cancel_url=cancel_url submit_label=_("Continue") %}{% endform_page %}
+  {% endif %}
+{% endblock %}

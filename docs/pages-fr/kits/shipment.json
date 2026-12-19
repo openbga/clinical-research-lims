@@ -1,0 +1,43 @@
+{
+  "title": "Envoi de kits",
+  "purpose": "Vérifiez l’expédition, la confirmation du centre et les suites données.",
+  "summary": "Vérifiez si le centre a confirmé la livraison. Traitez chaque kit signalé manquant ou endommagé.",
+  "tasks": [
+    {
+      "title": "Résoudre un problème signalé",
+      "steps": [
+        "Vérifiez le code du kit dans la ligne de la note du centre.",
+        "Sélectionnez [[Résoudre le problème]] sur la ligne correspondante."
+      ]
+    },
+    {
+      "title": "Retrouver l’origine d’un kit",
+      "steps": [
+        "Sélectionnez le code du kit pour ouvrir son lot.",
+        "Vérifiez les lots de composants utilisés."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La date de réception peut différer du jour de la confirmation.",
+    "La résolution préserve l’état initial du kit et la note.",
+    "Le verrouillage de l’étude empêche toute nouvelle résolution."
+  ],
+  "sections": [
+    {
+      "title": "Envoi et kits",
+      "paragraphs": [
+        "Vérifiez le numéro d’envoi, l’étude, le code et le nom du centre et le nombre de kits. La destination est l’adresse au moment de l’expédition. Utilisez la référence du transporteur et l’heure d’expédition pour identifier le colis.",
+        "Chaque code individuel correspond à un code et une version de kit approuvé, avec la première date de péremption à l’assemblage. Un tiret indique l’absence de péremption. L’envoi et les kits restent à l’état expédié jusqu’à la confirmation.",
+        "La confirmation ajoute la date de réception, l’heure de confirmation, l’état de chaque kit et les notes éventuelles. Les kits reçus sont indiqués au centre. Un kit manquant ou endommagé fait passer l’envoi à Confirmé avec problèmes. Sinon, le statut est Confirmé."
+      ]
+    },
+    {
+      "title": "Responsabilités et suivi",
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs affectés à l’étude, ainsi que les administrateurs pour toutes les études, peuvent ouvrir l’envoi. Vérifiez qui l’a expédié. L’échéance correspond à l’heure d’expédition plus le délai fixé par le laboratoire. Après confirmation, vérifiez le compte qui a répondu.",
+        "Le code du kit ouvre le lot. Dans une étude ouverte, chaque kit manquant ou endommagé permet une seule résolution. Seul le personnel du laboratoire voit la mesure prise, le compte et l’heure de résolution. Un kit reçu ne nécessite aucune résolution."
+      ]
+    }
+  ]
+}
