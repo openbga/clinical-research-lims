@@ -67,7 +67,7 @@
 {% if form %}
   {% panel heading_id="record" title=_("Record review") class="mb-3" %}
     <p>{% translate "Recording a review does not change access. Once recorded, the review cannot be edited." %}</p>
-    {% form_page form=form action=request.path submit_label=_("Record review") %}
+    {% form_page form=form action=request.path class="vr-form-wide" submit_label=_("Record review") %}
       {{ form.expected }}
       <fieldset class="vr-form-section row g-3">
         <div class="col-12 col-md-6">{% field field=form.period_start %}</div>
