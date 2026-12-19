@@ -20,6 +20,12 @@
         "Check the last date in the heading of the second table.",
         "Select a lot number to check its status and history."
       ]
+    },
+    {
+      "title": "Find a kit batch",
+      "steps": [
+        "Open [[Kit batches]] to assemble kits or review a batch."
+      ]
     }
   ],
   "good_to_know": [
@@ -42,6 +48,12 @@
         "Lots with stock appear by expiry date from tomorrow through the date shown, then by material code and lot number. The laboratory sets the period, initially 60 days. An empty list means no remaining lot expires in that period.",
         "The lot number opens the receipt. Each row shows the material link, status, expiry date, quantity with unit and the most recent status reason, if any."
       ]
+    },
+    {
+      "title": "Kit batches",
+      "paragraphs": [
+        "Receiving staff and supervisors see approved kits and batches for their assigned studies. Administrators see all studies. Assembly deducts the materials used from stock."
+      ]
     }
   ],
   "sources": [
@@ -55,6 +67,10 @@
     "kits/templates/kits/overview.html",
     "kits/templates/kits/lots.html",
     "kits/templates/kits/status.html",
-    "config/settings.py"
+    "config/settings.py",
+    "studies/permissions.py",
+    "kits/assembly.py",
+    "kits/assembly_views.py",
+    "kits/tests/test_assembly.py"
   ]
 }

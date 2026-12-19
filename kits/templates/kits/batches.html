@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'kit-materials' as stock %}
+  {% breadcrumbs section=_("Kit materials") section_url=stock current=page_title %}
+{% endblock %}
+{% block content %}
+  {% panel title=_("Approved kits") heading_id="approved" table=True class="mb-3" %}
+    {% list_results items=plans empty_title=_("No approved kits") empty_body=_("Only open studies with an approved kit appear here.") %}
+      <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="approved">
+        <thead><tr>
+          <th scope="col">{% translate "Kit code" %}</th>
+          <th scope="col">{% translate "Study" %}</th>
+          <th scope="col">{% translate "Protocol version" %}</th>
+          <th scope="col">{% translate "Visit" %}</th>
+          <th scope="col">{% translate "Action" %}</th>
+        </tr></thead>
+        <tbody>{% for kit in plans %}
+          <tr>
+            <th scope="row" class="vr-wrap vr-break-anywhere">{{ kit.code }} · {% translate "Version" %} {{ kit.version }}</th>
+            <td class="vr-wrap vr-break-anywhere">{{ kit.study.code }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ kit.plan.protocol.label }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ kit.plan }}</td>
+            <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'kit-assemble' kit.pk %}">{% translate "Assemble kits" %}<span class="visually-hidden"> {{ kit.study.code }} · {{ kit.code }} · {{ kit.version }}</span></a></td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% panel title=_("Kit batches") heading_id="batches" table=True %}
+    {% list_results items=batches empty_title=_("No batches yet") empty_body=_("Choose an approved kit to assemble the first batch.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="batches">
+        <thead><tr>
+          <th scope="col">{% translate "Batch" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Study" %}</th>
+          <th scope="col">{% translate "Approved kit" %}</th>
+          <th scope="col">{% translate "Number of kits" %}</th>
+          <th scope="col">{% translate "Expiry date" %}</th>
+          <th scope="col">{% translate "Assembled by" %}</th>
+        </tr></thead>
+        <tbody>{% for batch in batches %}
+          <tr>
+            <th scope="row"><a class="vr-row-link" href="{% url 'kit-batch' batch.pk %}">{{ batch.pk }}</a></th>
+            <td class="vr-wrap">{{ batch.status }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ batch.definition.study.code }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ batch.definition.code }} · {% translate "Version" %} {{ batch.definition.version }}</td>
+            <td>{{ batch.count }}</td>
+            <td>{{ batch.expiry|date:"Y-m-d"|default:"—" }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ batch.assembler.get_full_name|default:batch.assembler.username }}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+{% endblock %}

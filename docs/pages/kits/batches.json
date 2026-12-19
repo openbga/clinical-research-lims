@@ -1,0 +1,57 @@
+{
+  "id": "kits-batches",
+  "routes": [
+    "kit-batches"
+  ],
+  "title": "Kit batches",
+  "purpose": "Choose an approved kit or open a batch.",
+  "summary": "Find the kit for a visit or a batch that needs an independent check.",
+  "tasks": [
+    {
+      "title": "Start a batch",
+      "steps": [
+        "Match the study and visit to the protocol and kit versions.",
+        "Select [[Assemble kits]] in that row."
+      ]
+    },
+    {
+      "title": "Find a batch to check",
+      "steps": [
+        "Look for an assembled batch prepared by another person.",
+        "Open the batch number to compare its contents and labels."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Locked studies keep their batches available for reading.",
+    "The earliest dated component determines the expiry of the whole batch.",
+    "Only checked kits enter stock."
+  ],
+  "sections": [
+    {
+      "title": "Approved kits",
+      "paragraphs": [
+        "Receiving staff and supervisors see assigned studies. Administrators see all studies. Kit materials returns to laboratory stock.",
+        "Open studies appear by code, newest protocol first. Each row pairs a kit code and version with a protocol version and visit. Assemble kits opens lot selection. If empty, check study access, approval and lock status."
+      ]
+    },
+    {
+      "title": "Kit batches",
+      "paragraphs": [
+        "The highest batch number comes first. Check the study, approved kit version, kit count, assembler and earliest expiry at assembly. A dash means no dated lots. If no batch appears, start one above.",
+        "Assembled kits await review. Checked kits are in stock. Rejected kits keep their void codes. The batch number opens the lots, codes, label actions and history."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "kits/urls.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/assembly.py",
+    "kits/assembly_views.py",
+    "kits/tests/test_assembly.py",
+    "kits/templates/kits/batches.html"
+  ]
+}

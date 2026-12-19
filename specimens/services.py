@@ -122,7 +122,7 @@ def _create_specimen(actor, **values):
             specimen = Specimen.objects.create(**values)
     except IntegrityError as exc:
         name = getattr(getattr(exc.__cause__, "diag", None), "constraint_name", None)
-        if name == "specimens_barcode_unique":
+        if name in {"specimens_barcode_unique", "kits_codereservation_pkey"}:
             raise ValidationError(DUPLICATE) from exc
         raise
     record_event(

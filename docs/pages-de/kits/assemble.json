@@ -1,0 +1,45 @@
+{
+  "title": "Kits zusammenstellen",
+  "purpose": "Wählen Sie Materialchargen für eine Charge eines freigegebenen Kits.",
+  "summary": "Geben Sie die Kit-Anzahl ein und wählen Sie je Komponente eine Materialcharge. Beim Speichern sinkt der Bestand und die Codes werden reserviert.",
+  "tasks": [
+    {
+      "title": "Charge zusammenstellen",
+      "steps": [
+        "Prüfen Sie Studie, Protokoll, Visite und Kit-Version.",
+        "Tragen Sie die Menge unter [[Anzahl der Kits]] ein.",
+        "Vergleichen Sie jede vorgeschlagene Charge mit dem Material und der Menge pro Kit.",
+        "Wählen Sie [[Kits zusammenstellen]], um die Kit-Charge zu öffnen."
+      ]
+    },
+    {
+      "title": "Engpass beheben",
+      "steps": [
+        "Addieren Sie die Mengen aller Zeilen derselben Materialcharge und multiplizieren Sie die Summe mit der Kit-Anzahl.",
+        "Wählen Sie eine andere Charge oder verringern Sie die Kit-Anzahl."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die früheste Verfallsfrist steht zuerst. Heute ablaufende Chargen sind bereits ausgeschlossen.",
+    "Jede Auswahl gilt für alle Kits dieser Charge.",
+    "Eine andere Person muss die Kit-Charge vor der Einlagerung prüfen."
+  ],
+  "sections": [
+    {
+      "title": "Chargengröße",
+      "paragraphs": [
+        "Zugewiesene Personen aus Probeneingang und Laborleitung sowie die Administration für alle Studien dürfen freigegebene Kits offener Studien zusammenstellen. Oben stehen Kit-Code und Version, Studie, Protokollversion und Visite.",
+        "Geben Sie eine ganze Zahl ab eins ein. Eins ist voreingestellt. Pro Charge sind bis zu 1.000 Etiketten möglich, eines je Kit und eines je Behälter in jedem Kit."
+      ]
+    },
+    {
+      "title": "Materialchargen",
+      "paragraphs": [
+        "Jedes Pflichtfeld nennt den ersten Testcode und die Probenart oder eine Zusatzkomponente, danach Materialcode, Beschreibung, Menge und Einheit. Jede Option zeigt Chargennummer, Verfallsdatum und Bestand. Die erste ist vorausgewählt. Chargen ohne Verfallsdatum stehen zuletzt.",
+        "Nur verfügbare Chargen mit passender Einheit und ausreichendem Bestand für diese Zeile eines Kits stehen zur Wahl. Abgelaufene, zurückgenommene und in Quarantäne befindliche Chargen entfallen. Fehlt die Auswahl, prüfen Sie den Bestand. Laden Sie nach Änderungen neu und wählen Sie erneut.",
+        "Beim Speichern wird der Gesamtbedarf je Materialcharge geprüft, der Bestand reduziert und die Kit-Charge mit dem frühesten Verfallsdatum geöffnet. Bei einem Fehler bleibt der Bestand unverändert. Abbrechen führt ohne Speichern zurück."
+      ]
+    }
+  ]
+}

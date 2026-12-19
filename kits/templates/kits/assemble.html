@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% breadcrumbs section=_("Kit batches") section_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+  <p class="vr-break-anywhere"><strong>{{ definition.code }} · {% translate "Version" %} {{ definition.version }}</strong><br>{{ definition.study.code }} · {{ definition.plan.protocol.label }} · {{ definition.plan }}</p>
+  <p>{% translate "Quantities are per kit. Each lot shows its expiry and stock on hand. The earliest expiry comes first." %}</p>
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title class="vr-break-anywhere" %}{% endform_page %}
+{% endblock %}

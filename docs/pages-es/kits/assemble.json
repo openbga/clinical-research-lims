@@ -1,0 +1,45 @@
+{
+  "title": "Preparar kits",
+  "purpose": "Elija los lotes de material para preparar un lote de kits aprobados.",
+  "summary": "Indique cuántos kits necesita y seleccione un lote por componente. Al guardar se descuentan los materiales y se reservan los códigos.",
+  "tasks": [
+    {
+      "title": "Preparar un lote",
+      "steps": [
+        "Verifique el estudio, el protocolo, la visita y la versión del kit.",
+        "Introduzca la cantidad en [[Número de kits]].",
+        "Compare cada lote propuesto con el material y la cantidad por kit.",
+        "Seleccione [[Preparar kits]] para abrir el registro del lote."
+      ]
+    },
+    {
+      "title": "Resolver una falta de existencias",
+      "steps": [
+        "Sume las cantidades de las filas que usan el mismo lote y multiplique por el número de kits.",
+        "Elija otro lote o reduzca el número de kits."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El vencimiento más próximo aparece primero. Un lote que vence hoy ya no está disponible.",
+    "Cada selección se aplica a todos los kits de este lote.",
+    "Otra persona debe verificar el lote antes de que entre en existencias."
+  ],
+  "sections": [
+    {
+      "title": "Tamaño del lote",
+      "paragraphs": [
+        "El personal de recepción y los supervisores asignados, y los administradores de cualquier estudio, pueden preparar un kit aprobado en un estudio abierto. El encabezado identifica el código y la versión del kit, el estudio, la versión del protocolo y la visita.",
+        "Introduzca un número entero desde uno, el valor inicial. Cada lote admite hasta 1000 etiquetas, una por kit y una por cada recipiente de cada kit."
+      ]
+    },
+    {
+      "title": "Lotes de componentes",
+      "paragraphs": [
+        "Cada selección obligatoria indica el primer código de prueba y tipo de muestra o un componente adicional, seguido del código de material, descripción, cantidad y unidad. Las opciones muestran número de lote, vencimiento y existencias. Se preselecciona el primero. Los lotes sin vencimiento aparecen al final.",
+        "Solo se ofrecen lotes disponibles con la misma unidad y cantidad suficiente para esa fila de un kit. Se excluyen los vencidos, en cuarentena o retirados. Si no hay opciones, revise el inventario. Si hay cambios, vuelva a cargar y elija de nuevo.",
+        "Al guardar se comprueba la demanda total por lote, se descuentan las existencias y se abre el lote preparado con el primer vencimiento. Si falla una comprobación, el inventario no cambia. Cancelar vuelve a los lotes sin guardar."
+      ]
+    }
+  ]
+}

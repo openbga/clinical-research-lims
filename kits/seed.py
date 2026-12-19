@@ -8,6 +8,7 @@ from django.utils import timezone
 from accounts.models import User
 
 from . import services
+from .assembly import assemble, review
 from .definitions import approve_definition, create_definition
 from .models import Lot
 
@@ -23,6 +24,7 @@ def seed_records(ctx):
     receiver = User.objects.get(username="demo_client_services")
     today = ctx.day or timezone.localdate()
     materials = {}
+    lots = {}
     for code, description, unit, number, days, count in (
         ("KM-01", "Collection tube", "tube", "KT-101", 24, "120"),
         ("KM-02", "Secondary container", "container", "KT-202", 180, "40"),
@@ -46,6 +48,7 @@ def seed_records(ctx):
             expiry=today + timedelta(days=days) if days else None,
             quantity=Decimal(count),
         )
+        lots[material.pk] = lot
         materials[code] = lot.material  # The first receipt advances the material revision.
         if code == "KM-02":
             services.change_state(
@@ -71,9 +74,18 @@ def seed_records(ctx):
             },
             extras=[(materials["KM-04"], Decimal(1)), (materials["KM-03"], Decimal(1))],
         )
-        approve_definition(
+        definition = approve_definition(
             actor=supervisor,
             definition=definition,
             expected_revision=definition.revision,
             reason="Checked against the agreed baseline kit list.",
         )
+
+    # Use the latest published baseline. Repeated lines can share the same lot.
+    batch = assemble(
+        receiver,
+        definition,
+        count=5,
+        choices={line.pk: lots[line.material_id] for line in definition.lines.all()},
+    )
+    review(supervisor, batch, accepted=True)

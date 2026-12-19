@@ -638,6 +638,14 @@
     }
   });
 
+  // One label issue opens one print dialog. A new sheet needs another recorded request.
+  window.addEventListener("afterprint", function () {
+    var back = document.querySelector("a[data-vr-print-return]");
+    if (back) {
+      window.location.replace(back.href);
+    }
+  });
+
   // HTMX transport and server errors: keep the page as it is and say what happened, in a notice
   // where Django messages appear (docs/ui-standards.md section 8: no toasts). The notice markup is
   // server-rendered once in <template id="vr-request-error"> (layouts/document.html).

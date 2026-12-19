@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block page_actions %}
+  {% if can_assemble %}<a class="btn btn-outline-secondary" href="{% url 'kit-batches' %}">{% translate "Kit batches" %}</a>{% endif %}
   {% if can_manage %}<a class="btn btn-primary" href="{% url 'kit-material-create' %}">{% icon name="plus-lg" %}{% translate "New material" %}</a>{% endif %}
 {% endblock %}
 {% block content %}

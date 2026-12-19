@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block page_actions %}
+  <a class="btn btn-outline-secondary" data-vr-print-return href="{% url 'kit-batch' batch.pk %}">{% translate "Back to batch" %}</a>
+  <button type="button" class="btn btn-primary" data-vr-print>{% translate "Print" %}</button>
+{% endblock %}
+{% block content %}
+  <div class="vr-kit-sheet">
+    {% for label in labels %}
+      <div class="vr-kit-label vr-break-anywhere">
+        {{ batch.definition.study.code }} · {{ batch.definition.plan }}<br>
+        {{ label.types }}
+        <img src="data:image/png;base64,{{ label.image }}" alt="">
+        <strong>{{ label.code }}</strong>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

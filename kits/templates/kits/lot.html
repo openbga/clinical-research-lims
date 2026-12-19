@@ -32,6 +32,26 @@
         </dl>
       {% endpanel %}
     {% endfill %}
+    {% if kits != None %}
+      {% panel title=_("Kits containing this lot") heading_id="kits" table=True %}
+        {% list_results items=kits empty_title=_("No matching kits") empty_body=_("Only kits for studies you can access appear here.") %}
+          <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="kits">
+            <thead><tr>
+              <th scope="col">{% translate "Kit code" %}</th>
+              <th scope="col">{% translate "Study" %}</th>
+              <th scope="col">{% translate "Status" %}</th>
+            </tr></thead>
+            <tbody>{% for kit in kits %}
+              <tr>
+                <th scope="row"><a class="vr-row-link" href="{% url 'kit-batch' kit.batch_id %}">{{ kit.code }}</a></th>
+                <td class="vr-wrap vr-break-anywhere">{{ kit.batch.definition.study.code }}</td>
+                <td class="vr-wrap">{{ kit.batch.status }}</td>
+              </tr>
+            {% endfor %}</tbody>
+          </table></div>
+        {% endlist_results %}
+      {% endpanel %}
+    {% endif %}
     {% include "kits/history.html" with history=history only %}
   {% endrecord_layout %}
 {% endblock %}

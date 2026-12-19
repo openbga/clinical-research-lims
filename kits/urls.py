@@ -1,8 +1,11 @@
 from django.urls import path
 
-from . import definition_views, views
+from . import assembly_views, definition_views, views
 
 urlpatterns = [
+    path("batches/", assembly_views.overview, name="kit-batches"),
+    path("versions/<int:pk>/assemble/", assembly_views.create, name="kit-assemble"),
+    path("batches/<int:pk>/", assembly_views.detail, name="kit-batch"),
     path("studies/<int:pk>/", definition_views.overview, name="study-kits"),
     path("plans/<int:pk>/new/", definition_views.create, name="kit-definition-create"),
     path("versions/<int:pk>/add/", definition_views.change, name="kit-component-add"),
