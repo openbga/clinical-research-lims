@@ -22,6 +22,9 @@ def test_access_review(page: Page, view: View, sign_in_as):
     expect(accounts).to_contain_text("AURORA-01")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+    if not view.phone:
+        assert accounts.evaluate("el => el.offsetWidth <= el.parentElement.clientWidth")
+
     def download(label):
         with page.expect_download() as event:
             main.get_by_role("link", name=label).click()
@@ -33,6 +36,11 @@ def test_access_review(page: Page, view: View, sign_in_as):
     assert current["demo_client"]["organization"]
     assert current["demo_admin"]["roles"] == "admin"
 
+    field(main, "Days since last sign-in (at least)").fill("1")
+    main.get_by_role("button", name="Apply", exact=True).click()
+    expect(accounts).not_to_contain_text("demo_admin")
+    expect(main.get_by_role("button", name="Record review")).to_have_count(0)
+    main.get_by_role("link", name="Clear filters").first.click()
     field(main, "Period start").fill("2025-01-01")
     field(main, "Changed accounts").fill("demo_analyst")
     field(main, "Review note").fill("Quarterly check")

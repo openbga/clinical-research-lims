@@ -114,6 +114,9 @@ def _csv(request, rows, review=None):
         "active_studies",
         "ended_studies",
         "organization",
+        "organization_id",
+        "organization_active",
+        "all_sites",
         "sites",
         "grant_last_day",
         "grant_ended",
@@ -145,7 +148,13 @@ def _csv(request, rows, review=None):
             "; ".join(item["code"] for item in row["studies"] if item["active"]),
             "; ".join(item["code"] for item in row["studies"] if not item["active"]),
             row["organization"],
-            "all" if portal.get("all") else "; ".join(portal.get("sites", [])),
+            row["organization_id"],
+            row["organization_active"],
+            portal.get("all"),
+            "; ".join(
+                f"{site['label']} #{site['id']}" + ("" if site["active"] else " (inactive)")
+                for site in portal.get("sites", [])
+            ),
             portal.get("last_day"),
             portal.get("ended"),
         ]

@@ -11,7 +11,7 @@ from django.db.models import Prefetch
 from django.utils.crypto import constant_time_compare, salted_hmac
 from django.utils.translation import gettext as _
 
-from clients.models import PortalAccess
+from clients.models import ClientSite, PortalAccess
 from core.audit import record_event
 from core.concurrency import one_reading
 from studies.models import StudyMember
@@ -34,15 +34,18 @@ def _portal(user):
     grant = getattr(user, "portal_access", None)
     if not grant or not grant.applies_to(user):
         return {}
+    sites = user.client.sites if grant.whole_organization else grant.sites
     return {
         "all": grant.whole_organization,
         "sites": [
-            site.name + (f" ({site.code})" if site.code else "")
-            for site in grant.sites.all()
+            {
+                "id": site.pk,
+                "label": site.name + (f" ({site.code})" if site.code else ""),
+                "active": site.is_active,
+            }
+            for site in sites.all()
             if site.client_id == user.client_id
-        ]
-        if not grant.whole_organization
-        else [],
+        ],
         **_end(grant),
     }
 
@@ -52,15 +55,19 @@ def _directory():
     capabilities = Permission.objects.filter(
         content_type__app_label="accounts", codename__in=CAPABILITIES
     ).order_by("codename")
+    sites = ClientSite.objects.only("client_id", "name", "code", "is_active").order_by("name", "pk")
     users = (
-        User.objects.only("username", "is_active", "last_login", "client__name")
+        User.objects.only(
+            "username", "is_active", "last_login", "client__name", "client__is_active"
+        )
         .select_related("client")
         .prefetch_related(
             Prefetch("groups__permissions", capabilities),
             Prefetch("user_permissions", capabilities),
             Prefetch("capability_ends", CapabilityEnd.objects.annotate(ended=has_ended())),
             Prefetch("portal_access", PortalAccess.objects.annotate(ended=has_ended())),
-            "portal_access__sites",
+            Prefetch("portal_access__sites", sites),
+            Prefetch("client__sites", sites),
         )
         .order_by("username")
     )
@@ -93,6 +100,8 @@ def _directory():
                 "capabilities": grants,
                 "studies": assignments[user.pk],
                 "organization": user.client.name if user.client_id else "",
+                "organization_id": user.client_id,
+                "organization_active": user.client.is_active if user.client_id else None,
                 "portal": _portal(user),
             }
         )
@@ -104,7 +113,10 @@ def directory(actor):
     require_role(actor, "admin")
     previous = AccessReview.objects.order_by("-pk").first()
     rows = _directory()
-    state = json.dumps([previous.pk if previous else None, rows], sort_keys=True)
+    # A sign-in changes no access. Capture the latest sign-in when saving without
+    # making every administrator restart the review whenever someone signs in.
+    grants = [{k: v for k, v in row.items() if k != "last_login"} for row in rows]
+    state = json.dumps([previous.pk if previous else None, grants], sort_keys=True)
     token = salted_hmac("accounts.access_review", state, algorithm="sha256").hexdigest()
     return rows, previous, token
 

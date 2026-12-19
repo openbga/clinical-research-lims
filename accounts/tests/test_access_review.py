@@ -83,7 +83,7 @@ def test_directory_and_recorded_downloads(client, admin, people):
     assert current["worker"]["ended_studies"] == "S-2"
     assert "example_capability / analyst" in current["worker"]["capabilities"]
     assert "direct (last day" in current["worker"]["capabilities"]
-    assert current["site"]["sites"] == "East (E1)"
+    assert current["site"]["sites"] == f"East (E1) #{portal.portal_access.sites.get().pk}"
     assert current["site"]["organization"] == "Example office"
     assert current["site"]["grant_last_day"] == str(database_today() + timedelta(days=5))
     assert current["former"]["active"] == "False"
@@ -133,6 +133,41 @@ def test_filters_intersect_and_include_never_signed_in(client, admin, people):
     assert client.get(URL, {"ending": 5}).context["rows"] == []
     invalid = client.get(URL, {"idle": -1, "download": "current"})
     assert invalid.context["rows"] == [] and invalid.context["form"] is None
+
+
+def test_same_name_sites_and_deactivation_invalidate_review(client, admin, people):
+    portal = people[1]
+    grant = portal.portal_access
+    first, second = [ClientSite.objects.create(client=portal.client, name="West") for _ in range(2)]
+    grant.sites.set([first])
+    post = submission(client)
+    grant.sites.set([second])
+    assert b"Reload and compare" in client.post(URL, post).content
+    post = submission(client)
+    second.is_active = False
+    second.save()
+    assert b"Reload and compare" in client.post(URL, post).content
+    assert not AccessReview.objects.exists()
+    grant.whole_organization = True
+    grant.save()
+    assert client.post(URL, submission(client)).status_code == 302
+    review = AccessReview.objects.get()
+    row = download(client, review.pk)["site"]
+    assert row["organization_id"] == str(portal.client_id)
+    assert row["all_sites"] == "True"
+    assert f"West #{first.pk}" in row["sites"]
+    assert f"West #{second.pk} (inactive)" in row["sites"]
+
+
+def test_sign_in_during_review_is_recorded_without_invalidating_access(client, admin, people):
+    post = submission(client)
+    staff = people[0]
+    now = timezone.now()
+    User.objects.filter(pk=staff.pk).update(last_login=now)
+    assert client.post(URL, post).status_code == 302
+    assert (
+        download(client, AccessReview.objects.get().pk)["worker"]["last_sign_in"] == now.isoformat()
+    )
 
 
 def test_invalid_review_and_stale_submission(client, admin, people):
@@ -208,7 +243,7 @@ def test_directory_query_budget(admin, people, django_assert_max_num_queries):
     User.objects.bulk_create(
         [User(username=f"person{i}", email=f"person{i}@example.invalid") for i in range(60)]
     )
-    with django_assert_max_num_queries(11):
+    with django_assert_max_num_queries(12):
         rows, _, _ = access_reviews.directory(admin)
         assert len(rows) == 63
 
