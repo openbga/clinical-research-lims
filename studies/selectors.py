@@ -35,7 +35,12 @@ def visits_to_reconcile(visits):
     pending = Specimen.objects.filter(
         visit_id=OuterRef("pk"),
         parent__isnull=True,
-        status__in=(Specimen.Status.DECLARED, Specimen.Status.HELD, Specimen.Status.TIMING),
+        status__in=(
+            Specimen.Status.DECLARED,
+            Specimen.Status.HELD,
+            Specimen.Status.TIMING,
+            Specimen.Status.KIT,
+        ),
     )
     return visits.filter(
         Q(shipment__isnull=True) | Exists(missing) | Exists(pending),

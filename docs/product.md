@@ -93,7 +93,8 @@ reopened the study and why. See the [closeout workflow](workflows.md#close-a-stu
   [define kits for published visits](workflows.md#define-a-visit-kit). Staff can
   [assemble, label and check kits](workflows.md#assemble-and-check-kits) and
   [send them to sites](workflows.md#send-kits-to-study-sites). Sites confirm receipt in
-  the portal. Container tracing and site stock remain on the [roadmap](roadmap.md#next).
+  the portal. Receiving staff can [trace containers to kits](workflows.md#trace-a-container-to-its-kit).
+  Site stock and resupply remain on the [roadmap](roadmap.md#next).
 - Named recipients can [read released results](workflows.md#share-released-results-with-sites)
   for selected tests at their own study sites. Protected tests stay out of the portal.
   The portal records when recipients [mark corrections as seen](workflows.md#review-corrected-results-at-a-site).

@@ -151,6 +151,10 @@
         {
           "label": "Answer query",
           "description": "Send one reply for this question on behalf of the site. Questions about the same container may need separate replies. This action is available for open, unanswered questions while the study is unlocked. Reload the visit if someone else already responded or the laboratory closed it."
+        },
+        {
+          "label": "Kit hold",
+          "description": "The laboratory may ask about the kit, barcode, collection date or how the kit reached your site. Answer each question separately using codes only. Your reply leaves the hold in place for laboratory review."
         }
       ]
     },
@@ -227,6 +231,7 @@
     "portalresearch/templates/portalresearch/_result_cells.html",
     "kits/models.py",
     "kits/definitions.py",
-    "kits/tests/test_seed.py"
+    "kits/tests/test_seed.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

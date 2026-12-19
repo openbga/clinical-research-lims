@@ -19,6 +19,7 @@ from accounts.acting import hold_actor, hold_actors
 from accounts.roles import has_role
 from clients.models import Client, ClientSite
 from core.audit import record_event
+from kits.models import ContainerCode
 from studies.locking import begin_change
 from studies.models import Study, Visit
 from studies.permissions import lock_study, portal_visits
@@ -26,6 +27,8 @@ from studies.permissions import lock_study, portal_visits
 from .models import (
     ASSIGNMENT_REASONS,
     DISPATCH_LOCATION,
+    KIT_FINDINGS,
+    KIT_KINDS,
     NO_BARCODE_FINDING,
     QUESTIONS,
     WINDOW_FINDING,
@@ -116,21 +119,35 @@ def _specimen(actor, specimen_id, *roles, allow_portal=False, expected_revision=
     return specimen
 
 
+def _kit_containers(visit, codes):
+    # The study lock serializes batch checks, dispatch to a site and specimen use.
+    # Keep all other reserved barcodes indistinguishable from duplicates.
+    candidates = [
+        code.upper() for code in codes if code and code.upper().startswith("C") and len(code) == 13
+    ]
+    return ContainerCode.objects.filter(
+        kit__batch__definition__study_id=visit.participant.study_id,
+        kit__batch__review__accepted=True,
+    ).in_bulk(candidates, field_name="code")
+
+
 def _create_specimen(actor, **values):
     try:
         with transaction.atomic():
             specimen = Specimen.objects.create(**values)
     except IntegrityError as exc:
         name = getattr(getattr(exc.__cause__, "diag", None), "constraint_name", None)
-        if name in {"specimens_barcode_unique", "kits_codereservation_pkey"}:
+        if name in {
+            "specimens_barcode_unique",
+            "kits_codereservation_pkey",
+            "specimens_specimen_kit_container_id_key",
+        }:
             raise ValidationError(DUPLICATE) from exc
         raise
-    record_event(
-        actor=actor,
-        obj=specimen,
-        action="specimen.registered",
-        after={"visit": specimen.visit_id, "status": specimen.status, "parent": specimen.parent_id},
-    )
+    after = {"visit": specimen.visit_id, "status": specimen.status, "parent": specimen.parent_id}
+    if specimen.kit_container_id:
+        after["kit_container"] = specimen.kit_container_id
+    record_event(actor=actor, obj=specimen, action="specimen.registered", after=after)
     return specimen
 
 
@@ -145,10 +162,10 @@ def _transition(actor, specimen, status, *, action):
     specimen.status = status
     specimen.revision += 1
     specimen.save(update_fields=["status", "received_at", "revision"])
-    # A timing decision may now release a received item. Require a fresh review.
-    specimen.discrepancies.filter(kind=Kind.WINDOW, resolved_at__isnull=True).update(
-        revision=F("revision") + 1
-    )
+    # What a pending decision can release has changed. Require a fresh review.
+    specimen.discrepancies.filter(
+        kind__in=(Kind.WINDOW, *KIT_KINDS), resolved_at__isnull=True
+    ).update(revision=F("revision") + 1)
     record_event(
         actor=actor,
         obj=specimen,
@@ -201,7 +218,7 @@ def _resolve(actor, issue, reason, *, decision=None):
     issue.save(update_fields=["resolved_at", "resolved_by", "resolution", "revision"])
     after = {"resolved": True}
     if decision is not None:
-        after["timing_decision"] = decision
+        after["kit_decision" if issue.kit_problem else "timing_decision"] = decision
     record_event(actor=actor, obj=issue, action="discrepancy.resolved", after=after)
 
 
@@ -245,6 +262,7 @@ def dispatch(
         declared_by=actor,
     )
     record_event(actor=actor, obj=shipment, action="shipment.declared", after={"visit": visit_id})
+    containers = _kit_containers(visit, codes.values())
     # A deterministic order for unique barcode reservations across simultaneous studies.
     for req in sorted(requirements, key=lambda row: (codes[row.pk] or "").upper()):
         code = codes[req.pk]
@@ -253,6 +271,7 @@ def dispatch(
             visit=visit,
             requirement=req,
             barcode=code,
+            kit_container=containers.get(code.upper()) if code else None,
             specimen_type=req.specimen_type,
             status=Status.DECLARED if code else Status.NOT_SENT,
         )
@@ -366,6 +385,50 @@ def correct_arrival(
     return specimen
 
 
+def kit_problems(specimen):
+    """Preview at receipt and repeat under lock. Expiry is inclusive of the printed day."""
+    visit = specimen.visit
+    if not specimen.kit_container_id:
+        return [Kind.KIT_UNKNOWN] if visit.participant.study.uses_lab_kits else []
+    container = specimen.kit_container
+    kit = container.kit
+    manifest = visit.shipment
+    day = manifest.collection_date or timezone.localdate(manifest.dispatched_at)
+    problems = []
+    if kit.batch.expiry and kit.batch.expiry < day:
+        problems.append(Kind.KIT_EXPIRED)
+    if (
+        kit.batch.definition.plan_id != visit.plan_id
+        or container.line.container.specimen_type != specimen.specimen_type
+        or (specimen.requirement_id and container.line.container_id != specimen.requirement_id)
+    ):
+        problems.append(Kind.KIT_MISMATCH)
+    item = getattr(kit, "shipment_item", None)
+    if (
+        not item
+        or item.shipment.study_site.site_id != visit.participant.site_id
+        or item.shipment.dispatched_at > manifest.dispatched_at
+    ):
+        problems.append(Kind.KIT_SITE)
+    return problems
+
+
+def _check_kit(actor, specimen):
+    for kind in kit_problems(specimen):
+        _open(actor, specimen, kind, KIT_FINDINGS[kind])
+
+
+def _after_acceptance(specimen):
+    pending = set(
+        specimen.discrepancies.filter(resolved_at__isnull=True).values_list("kind", flat=True)
+    )
+    if pending.intersection(KIT_KINDS):
+        return Status.KIT
+    if Kind.WINDOW in pending:
+        return Status.TIMING
+    return Status.ACCEPTED
+
+
 @transaction.atomic
 def receive(
     *,
@@ -403,11 +466,9 @@ def receive(
         _resolve(actor, issue, reason)
     elif decision == Status.ACCEPTED and reason.strip():
         raise ValidationError({"reason": _("Use a reason only for a hold or late receipt.")})
-    if (
-        decision == Status.ACCEPTED
-        and specimen.discrepancies.filter(kind=Kind.WINDOW, resolved_at__isnull=True).exists()
-    ):
-        decision = Status.TIMING
+    _check_kit(actor, specimen)
+    if decision == Status.ACCEPTED:
+        decision = _after_acceptance(specimen)
     specimen.received_at = received_at
     _transition(actor, specimen, decision, action="specimen.received")
     _movement(actor, specimen, Movement.RECEIPT, received_at, location)
@@ -438,10 +499,12 @@ def record_unexpected(
     if not hasattr(visit, "shipment"):
         raise ValidationError(_("Record the visit manifest before reconciling additional items."))
     _check_time(received_at, "received_at", visit.shipment.dispatched_at)
+    barcode = _barcode(barcode)
     specimen = _create_specimen(
         actor,
         visit=visit,
-        barcode=_barcode(barcode),
+        barcode=barcode,
+        kit_container=_kit_containers(visit, [barcode]).get(barcode.upper()),
         specimen_type=_text(specimen_type, "specimen_type", 120),
         received_at=received_at,
         status=Status.HELD,
@@ -449,6 +512,7 @@ def record_unexpected(
     _movement(actor, specimen, Movement.RECEIPT, received_at, location)
     _record_arrival(actor, specimen, temperature, conditions, logger_reference, note)
     _open(actor, specimen, Kind.UNEXPECTED, reason)
+    _check_kit(actor, specimen)
     return specimen
 
 
@@ -520,16 +584,19 @@ def assign_query(*, actor, discrepancy_id, expected_revision, assignee, reason):
     return issue
 
 
-def needs_timing_decision(issue, specimen):
-    return issue.kind == Kind.WINDOW and specimen.status == Status.TIMING
+def needs_decision(issue, specimen):
+    return (issue.kind == Kind.WINDOW or issue.kit_problem) and specimen.status in (
+        Status.TIMING,
+        Status.KIT,
+    )
 
 
 @transaction.atomic
 def resolve_query(*, actor, discrepancy_id, expected_revision, reason, decision=None):
     actor = hold_actor(actor)
     issue, specimen = _lock_query(actor, discrepancy_id, expected_revision=expected_revision)
-    timing = needs_timing_decision(issue, specimen)
-    if timing:
+    review = needs_decision(issue, specimen)
+    if review:
         if decision not in (Status.ACCEPTED, Status.REJECTED):
             raise ValidationError(
                 {"decision": _("Choose whether to accept or reject this specimen.")}
@@ -537,8 +604,10 @@ def resolve_query(*, actor, discrepancy_id, expected_revision, reason, decision=
     elif decision is not None:
         raise ValidationError(_("Only a received specimen on timing hold needs a timing decision."))
     _resolve(actor, issue, reason, decision=decision)
-    if timing:
-        _transition(actor, specimen, decision, action="specimen.timing_reviewed")
+    if review:
+        status = _after_acceptance(specimen) if decision == Status.ACCEPTED else Status.REJECTED
+        action = "specimen.kit_reviewed" if issue.kit_problem else "specimen.timing_reviewed"
+        _transition(actor, specimen, status, action=action)
     elif issue.kind in (Kind.UNSUITABLE, Kind.UNEXPECTED) and specimen.status == Status.HELD:
         _transition(actor, specimen, Status.REJECTED, action="specimen.rejected")
     else:

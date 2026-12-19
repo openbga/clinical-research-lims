@@ -94,6 +94,7 @@ class Specimen(models.Model):
         NOT_SENT = "not_sent", gettext_lazy("Not sent")
         MISSING = "missing", pgettext_lazy("specimen status", "Missing")
         ACCEPTED = "accepted", pgettext_lazy("specimen status", "Accepted")
+        KIT = "kit", gettext_lazy("Kit hold")
         TIMING = "timing", gettext_lazy("Timing hold")
         HELD = "held", pgettext_lazy("specimen status", "On hold")
         REJECTED = "rejected", pgettext_lazy("specimen status", "Rejected")
@@ -105,6 +106,13 @@ class Specimen(models.Model):
     )
     parent = models.ForeignKey(
         "self", on_delete=models.PROTECT, related_name="aliquots", null=True, blank=True
+    )
+    kit_container = models.OneToOneField(
+        "kits.ContainerCode",
+        related_name="specimen",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
     )
     barcode = models.CharField(max_length=80, null=True, blank=True, validators=[validate_barcode])
     specimen_type = models.CharField(max_length=120)
@@ -140,7 +148,7 @@ class Specimen(models.Model):
                         parent__isnull=True,
                     )
                     | Q(
-                        status__in=("accepted", "timing"),
+                        status__in=("accepted", "timing", "kit"),
                         received_at__isnull=False,
                         requirement__isnull=False,
                         parent__isnull=True,
@@ -177,6 +185,7 @@ class Specimen(models.Model):
             self.Status.NOT_SENT: "warning",
             self.Status.MISSING: "warning",
             self.Status.ACCEPTED: "success",
+            self.Status.KIT: "hold",
             self.Status.TIMING: "hold",
             self.Status.HELD: "hold",
             self.Status.REJECTED: "danger",
@@ -201,6 +210,7 @@ class Specimen(models.Model):
     def can_move(self):
         return self.status in (
             self.Status.ACCEPTED,
+            self.Status.KIT,
             self.Status.TIMING,
             self.Status.HELD,
             self.Status.ALIQUOT,
@@ -275,6 +285,9 @@ ASSIGNMENT_REASONS = {
 }
 
 
+KIT_KINDS = ("kit_expired", "kit_mismatch", "kit_site", "kit_unknown")
+
+
 class Discrepancy(models.Model):
     """One site-facing question with a separate, staff-only finding and resolution."""
 
@@ -283,6 +296,10 @@ class Discrepancy(models.Model):
         MISSING = "missing", gettext_lazy("Missing on arrival")
         UNEXPECTED = "unexpected", gettext_lazy("Unexpected arrival")
         UNSUITABLE = "unsuitable", gettext_lazy("Unsuitable on arrival")
+        KIT_EXPIRED = "kit_expired", gettext_lazy("Expired kit")
+        KIT_MISMATCH = "kit_mismatch", gettext_lazy("Kit for another visit or container")
+        KIT_SITE = "kit_site", gettext_lazy("Kit not sent to this site")
+        KIT_UNKNOWN = "kit_unknown", gettext_lazy("Unrecognized kit barcode")
         WINDOW = "window", gettext_lazy("Collection outside visit window")
 
     specimen = models.ForeignKey(Specimen, on_delete=models.PROTECT, related_name="discrepancies")
@@ -312,8 +329,13 @@ class Discrepancy(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["specimen"],
-                condition=Q(resolved_at__isnull=True) & ~Q(kind="window"),
+                condition=Q(resolved_at__isnull=True) & ~Q(kind__in=("window", *KIT_KINDS)),
                 name="specimens_one_open_receipt_query",
+            ),
+            models.UniqueConstraint(
+                fields=["specimen", "kind"],
+                condition=Q(kind__in=KIT_KINDS),
+                name="specimens_one_query_per_kit_problem",
             ),
             models.UniqueConstraint(
                 fields=["specimen"],
@@ -338,6 +360,10 @@ class Discrepancy(models.Model):
         indexes = [models.Index(fields=["resolved_at", "opened_at"])]
 
     @property
+    def kit_problem(self):
+        return self.kind in KIT_KINDS
+
+    @property
     def display_question(self):
         question = _(self.question) if self.question == QUESTIONS.get(self.kind) else self.question
         if self.kind in (self.Kind.UNSUITABLE, self.Kind.UNEXPECTED, self.Kind.WINDOW):
@@ -350,6 +376,8 @@ class Discrepancy(models.Model):
 
     @property
     def display_finding(self):
+        if self.kit_problem and self.finding == KIT_FINDINGS[self.kind]:
+            return _(self.finding)
         if self.kind == self.Kind.NOT_SENT and self.finding == NO_BARCODE_FINDING:
             return _(NO_BARCODE_FINDING)
         if self.kind == self.Kind.WINDOW and (
@@ -373,7 +401,32 @@ class Discrepancy(models.Model):
         return pgettext("specimen discrepancy state", "Open")
 
 
+KIT_FINDINGS = {
+    Discrepancy.Kind.KIT_EXPIRED: gettext_noop(
+        "The kit expired before collection or, if unknown, dispatch."
+    ),
+    Discrepancy.Kind.KIT_MISMATCH: gettext_noop(
+        "The kit line does not match the visit plan or expected container."
+    ),
+    Discrepancy.Kind.KIT_SITE: gettext_noop(
+        "There is no kit shipment to this site by the time of dispatch."
+    ),
+    Discrepancy.Kind.KIT_UNKNOWN: gettext_noop(
+        "This study uses laboratory kits. The barcode has no matching kit container."
+    ),
+}
+
 QUESTIONS = {
+    Discrepancy.Kind.KIT_EXPIRED: gettext_noop(
+        "The kit appears to have expired. Can you confirm the collection date and kit used?"
+    ),
+    Discrepancy.Kind.KIT_MISMATCH: gettext_noop(
+        "Can you confirm which kit and container you used for this visit?"
+    ),
+    Discrepancy.Kind.KIT_SITE: gettext_noop("Can you confirm how your site received this kit?"),
+    Discrepancy.Kind.KIT_UNKNOWN: gettext_noop(
+        "Can you confirm the container barcode and the source of the kit?"
+    ),
     Discrepancy.Kind.NOT_SENT: gettext_noop(
         "Why was this expected container omitted from the dispatch?"
     ),

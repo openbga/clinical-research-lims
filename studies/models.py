@@ -52,6 +52,25 @@ class Study(models.Model):
     def current_protocol(self):
         return self.protocols.filter(published_at__isnull=False).order_by("-number").first()
 
+    @property
+    def uses_lab_kits(self):
+        return LabKitUse.objects.filter(study_id=self.pk).exists()
+
+
+class LabKitUse(models.Model):
+    """A single activation, separate from the study's immutable identity."""
+
+    study = models.OneToOneField(Study, primary_key=True, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.CheckConstraint(condition=~Q(reason=""), name="study_lab_kit_reason"),
+        ]
+
 
 class StudyActivity(models.Model):
     """Invalidate a closeout confirmation on any study write, even with equal counts."""

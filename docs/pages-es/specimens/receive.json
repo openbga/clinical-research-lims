@@ -53,11 +53,23 @@
         },
         {
           "label": "Decisión sobre la idoneidad",
-          "description": "Obligatoria. Aceptar registra la muestra primaria como aceptada o, si aún está pendiente la revisión de la toma, como Retenida por el momento de la toma. Para resolver esa retención, el personal debe aceptar o rechazar la muestra con un motivo. Retener por falta de idoneidad excluye el recipiente de las pruebas y abre otra consulta."
+          "description": "Obligatoria. Aceptar registra la recepción y mantiene las retenciones por kit y hora de toma. Retener por no apto impide las pruebas y abre otra consulta."
         },
         {
           "label": "Motivo de retención o recepción tardía",
           "description": "Obligatorio si se retiene el recipiente o si estaba marcado como faltante. Admite hasta 500 caracteres. Si es una llegada tardía, el motivo cierra la consulta por el faltante. Si es una retención, el motivo pasa a ser el hallazgo interno. Para una aceptación de rutina, déjelo en blanco."
+        },
+        {
+          "label": "Kit y lotes de componentes",
+          "description": "El personal de recepción y los supervisores pueden abrir el lote de montaje desde el código del kit. Compruebe el vencimiento al montar el kit (un guion indica que no tiene) y los lotes de este recipiente y los componentes compartidos. Seleccione un número de lote para ver su ficha actual."
+        },
+        {
+          "label": "Problemas con los kits",
+          "description": "Cada problema abre una consulta al centro al recibir la muestra. Compruebe si el kit venció antes de la toma (o del despacho si se desconoce), si el plan o recipiente difieren o si el kit no se envió al centro a tiempo. Un código sin coincidencia también abre una consulta si el estudio exige kits del laboratorio en la recepción."
+        },
+        {
+          "label": "Retenida por el kit",
+          "description": "Aceptar en la recepción mantiene la retención por el kit. Registre un motivo y una decisión por problema. Para introducir resultados, resuelva todas las retenciones por el kit y la hora de toma. El rechazo es definitivo. Cerrar una consulta del kit no libera un recipiente no apto o inesperado."
         }
       ]
     },

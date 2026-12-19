@@ -142,6 +142,11 @@ class KitBatch(models.Model):
             return _("Assembled")
         if not self.review.accepted:
             return _("Rejected · codes void")
+        used = getattr(self, "used", None)
+        if used is None:
+            used = self.kits.filter(containers__specimen__isnull=False).exists()
+        if used:
+            return _("Checked · kits used")
         dispatched = getattr(self, "dispatched", None)
         if dispatched is None:
             dispatched = self.kits.filter(shipment_item__isnull=False).exists()
@@ -158,6 +163,11 @@ class BatchLot(models.Model):
     lot = models.ForeignKey(Lot, on_delete=models.PROTECT)
     number = models.CharField(max_length=64)
     expiry = models.DateField(null=True)
+
+    @staticmethod
+    def for_container(line_id):
+        """Within a batch, supporting components apply to every container."""
+        return models.Q(line_id=line_id) | models.Q(line__container_id=None)
 
     @property
     def changed(self):
@@ -201,6 +211,11 @@ class AssembledKit(models.Model):
 
     @property
     def status(self):
+        used = getattr(self, "used", None)
+        if used is None:
+            used = self.containers.filter(specimen__isnull=False).exists()
+        if used:
+            return pgettext_lazy("kit status", "Used")
         if hasattr(self, "shipment_item"):
             return self.shipment_item.status
         if hasattr(self.batch, "review") and self.batch.review.accepted:
@@ -218,6 +233,13 @@ class ContainerCode(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["kit", "line"], name="kit_container_line"),
         ]
+
+
+def kit_used():
+    """A single linked container takes the entire kit out of stock."""
+    return models.Exists(
+        ContainerCode.objects.filter(kit_id=models.OuterRef("pk"), specimen__isnull=False)
+    )
 
 
 class CodeReservation(models.Model):

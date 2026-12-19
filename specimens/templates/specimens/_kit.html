@@ -1,0 +1,8 @@
+{% load i18n %}
+<span class="vr-break-anywhere">
+  <a href="{% url 'kit-batch' kit.batch_id %}">{{ kit.code }}</a>
+  · {% translate "Kit expiry" %} {{ kit.batch.expiry|date:"Y-m-d"|default:"—" }}
+  {% for component in components %}
+    <br>{{ component.line.code }} · <a href="{% url 'kit-lot' component.lot_id %}">{{ component.number }}</a>
+  {% endfor %}
+</span>

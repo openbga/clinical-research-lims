@@ -16,7 +16,7 @@
       "title": "Vérifier un kit indisponible",
       "steps": [
         "Vérifiez que le kit appartient à cette étude et que son lot a passé le contrôle.",
-        "Vérifiez les lots des composants et si le kit a déjà été expédié."
+        "Vérifiez les lots des composants et si le kit a déjà été expédié ou utilisé."
       ]
     }
   ],
@@ -38,7 +38,8 @@
       "paragraphs": [
         "Choisissez au moins un code du stock vérifié encore disponible. Recherchez le code du kit ou de sa définition. Les choix affichent la version et sont classés par péremption croissante. Un tiret indique l’absence de péremption. La définition doit rester approuvée. Un lot périmé, en quarantaine ou retiré, ou un changement de numéro ou de péremption du lot bloque l’envoi. Par défaut, vous pouvez envoyer jusqu’à 499 kits ensemble. Si le formulaire indique une limite inférieure, divisez l’envoi.",
         "La référence du transporteur est obligatoire et accepte 120 caractères. L’heure d’expédition proposée est l’heure actuelle du laboratoire. Elle doit se situer entre la minute du dernier contrôle de lot et maintenant.",
-        "L’enregistrement vérifie à nouveau la disponibilité et marque les kits comme expédiés ensemble. Si le stock a changé, revérifiez les codes. Annuler quitte sans envoi. Si les avis sont actifs, un courriel générique invite les comptes du centre à se connecter."
+        "L’enregistrement vérifie à nouveau la disponibilité et marque les kits comme expédiés ensemble. Si le stock a changé, revérifiez les codes. Annuler quitte sans envoi. Si les avis sont actifs, un courriel générique invite les comptes du centre à se connecter.",
+        "Le kit devient indisponible dès qu’un code de récipient est lié à un échantillon, même sans expédition enregistrée."
       ]
     }
   ]

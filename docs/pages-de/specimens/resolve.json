@@ -50,11 +50,15 @@
         },
         {
           "label": "Entscheidung zum Entnahmezeitpunkt",
-          "description": "Nur für eingegangene Proben mit dem Status „Sperre wegen Entnahmezeitpunkt“ erforderlich. Es ist keine Option vorausgewählt. „Zur Ergebniserfassung annehmen“ macht die Probe für die Ergebnisarbeitsliste verfügbar. „Probe ablehnen“ schließt sie von Tests aus. Die Entscheidung steht im Verlauf."
+          "description": "Bei offener Zeitfrage nach Eingang mit Zeit- oder Kit-Sperre erforderlich. Die Annahme klärt nur die Zeitfrage. Die Ablehnung ist endgültig. Der Verlauf zeigt die Entscheidung."
         },
         {
           "label": "Lösung",
           "description": "Pflichtfeld, maximal 500 Zeichen. Erläutern Sie die abschließende Entscheidung mit Codes. Die Lösung bleibt zusammen mit Konto und Zeitpunkt im Labordatensatz. Eine geschlossene Rückfrage kann nicht wieder geöffnet werden."
+        },
+        {
+          "label": "Entscheidung zum Kit",
+          "description": "Bei Annahme am Eingang bleibt die Kit-Sperre bestehen. Dokumentieren Sie Entscheidung und Grund für jedes Problem. Vor der Ergebniseingabe müssen alle Sperren wegen Kit und Entnahmezeitpunkt aufgehoben sein. Eine Ablehnung ist endgültig. Das Klären einer Kit-Frage gibt ungeeignete oder unerwartete Behälter nicht frei."
         }
       ]
     },

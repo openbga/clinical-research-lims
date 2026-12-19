@@ -24,7 +24,7 @@ from studies.views import study_read
 from . import assembly
 from .assembly_forms import AssemblyForm, Reason
 from .barcodes import barcode_png
-from .models import ContainerCode, KitBatch, KitDefinition, ShipmentItem
+from .models import ContainerCode, KitBatch, KitDefinition, ShipmentItem, kit_used
 from .permissions import RECEIVERS
 
 EVENTS = {
@@ -49,7 +49,12 @@ def overview(request, studies):
     batches = (
         KitBatch.objects.filter(definition__study__in=studies)
         .select_related("definition__study", "definition__plan__protocol", "review", "assembler")
-        .annotate(dispatched=Exists(ShipmentItem.objects.filter(kit__batch_id=OuterRef("pk"))))
+        .annotate(
+            dispatched=Exists(ShipmentItem.objects.filter(kit__batch_id=OuterRef("pk"))),
+            used=Exists(
+                ContainerCode.objects.filter(kit__batch_id=OuterRef("pk"), specimen__isnull=False)
+            ),
+        )
         .order_by("-pk")
     )
     return render(
@@ -135,8 +140,12 @@ def detail(request, studies, data, pk):
         pk=pk,
         definition__study__in=studies,
     )
-    kits = batch.kits.select_related("shipment_item__outcome", "batch__review").prefetch_related(
-        Prefetch("containers", queryset=ContainerCode.objects.select_related("line__container"))
+    kits = (
+        batch.kits.annotate(used=kit_used())
+        .select_related("shipment_item__outcome", "batch__review")
+        .prefetch_related(
+            Prefetch("containers", queryset=ContainerCode.objects.select_related("line__container"))
+        )
     )
     locked = is_locked(batch.definition.study_id)
     action = request.GET.get("action") if data is not None else None
@@ -157,10 +166,10 @@ def detail(request, studies, data, pk):
                 )
                 return redirect(back)
             if action == "labels" or (action == "reprint" and reprint.is_valid()):
-                assembly.issue_labels(
+                ids = assembly.issue_labels(
                     request.user, batch, **(reprint.cleaned_data if action == "reprint" else {})
                 )
-                return _sheet(request, batch, kits)
+                return _sheet(request, batch, kits.filter(pk__in=ids))
             if action not in ("reject", "reprint"):
                 raise Http404
         except StudyLocked:
@@ -168,6 +177,7 @@ def detail(request, studies, data, pk):
         except ValidationError as exc:
             messages.error(request, exc.messages[0])
             return redirect(back)
+    batch.used = any(kit.used for kit in kits)
     events = assembly.history(batch).select_related("actor")
     for event in events:
         event.title = EVENTS[event.action]
@@ -185,6 +195,7 @@ def detail(request, studies, data, pk):
             "batch": batch,
             "locked": locked,
             "kits": kits,
+            "can_label": not locked and any(not kit.used for kit in kits),
             "components": components,
             "history": events,
             "lot_warning": any(item.blocks_check(today) for item in components),

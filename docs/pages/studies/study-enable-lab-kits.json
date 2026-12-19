@@ -1,0 +1,74 @@
+{
+  "id": "studies-study-enable-lab-kits",
+  "routes": [
+    "study-enable-lab-kits"
+  ],
+  "title": "Use laboratory kits",
+  "purpose": "Flag barcodes that do not match a laboratory kit container when recording receipt.",
+  "summary": "Use this setting if the study expects containers from laboratory kits. A barcode without a matching kit container opens a query for the site at receipt.",
+  "tasks": [
+    {
+      "title": "Check the study",
+      "steps": [
+        "Verify the study code above the form.",
+        "Confirm that the study expects kits from the laboratory."
+      ]
+    },
+    {
+      "title": "Record the decision",
+      "steps": [
+        "Enter the reason in [[Reason]].",
+        "Select [[Use laboratory kits]]. Check the entry in [[History]] on the study."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can turn this setting on only once.",
+    "The check includes containers already in transit. Earlier receipts stay unchanged.",
+    "Matching codes from checked kits for this study are traced even with the setting off."
+  ],
+  "sections": [
+    {
+      "title": "Study setting",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. This explanation stays in the change history with your account and the time. Leave out identifying, participant and specimen details."
+        },
+        {
+          "label": "Use laboratory kits",
+          "description": "At receipt, each unrecognized container barcode opens a discrepancy for the site to answer. Receiving staff must give a reason to accept a flagged container. The setting applies across all study sites and protocol versions."
+        }
+      ],
+      "paragraphs": [
+        "This permanent setting covers containers in transit and leaves earlier receipts unchanged. Matching container codes from checked kits for this study are traced even before activation."
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "Assigned study managers and laboratory supervisors can make this change. Administrators can manage all studies. The study must be open.",
+        "Cancel closes the form without saving. Correct highlighted fields before trying again.",
+        "If another person turned it on first, return to the study and review the history.",
+        "If a lock stops your save and you still have access, Submitted text shows what you entered for reference. Choose Cancel and, if asked, Discard changes to leave without saving."
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/actions.py",
+    "studies/forms.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/services.py",
+    "studies/locking.py",
+    "studies/locked_forms.py",
+    "studies/templates/studies/form.html",
+    "studies/templates/studies/locked_form.html",
+    "studies/templates/studies/study_detail.html",
+    "studies/templatetags/study_history.py",
+    "studies/tests/test_lab_kits.py",
+    "specimens/models.py",
+    "specimens/services.py"
+  ]
+}

@@ -8,7 +8,8 @@ from django.utils.html import strip_tags
 from accounts.models import User
 from core import seeding
 from kits.definitions import current_kit
-from kits.models import KitDefinition
+from kits.models import KitDefinition, Lot, Shipment
+from specimens.models import Discrepancy, Specimen
 from studies.models import Visit
 
 
@@ -45,3 +46,31 @@ def test_baseline_kits_follow_the_published_plan(monkeypatch, client):
     follow_up = Visit.objects.get(participant__code="A-001", plan__day=2)
     response = client.get(reverse("portal-visit", args=[follow_up.pk]))
     assert response.status_code == 200 and b"AUR-BASE" not in response.content
+
+
+@pytest.mark.django_db
+def test_kit_receipts_before_and_after_expiry(monkeypatch):
+    monkeypatch.setenv("DEMO_PASSWORD", "example-demo-test-only")
+    monkeypatch.setattr(seeding, "SEED_APPS", ("clients", "studies", "kits"))
+    call_command("seed_demo", verbosity=0)
+    shipment = Shipment.objects.get(reference="AUR-BOX-01")
+    assert shipment.study_site.study.uses_lab_kits
+    assert shipment.receipt.confirmed_by.username == "demo_client"
+    lot = Lot.objects.get(number="KT-100")
+    assert lot.state == Lot.State.WITHDRAWN and lot.quantity == 0
+    first = Visit.objects.get(participant__code="A-007")
+    second = Visit.objects.get(participant__code="A-008")
+    assert first.shipment.collection_date < lot.expiry < second.shipment.collection_date
+    assert first.specimens.filter(status=Specimen.Status.ACCEPTED).count() == 2
+    assert second.specimens.filter(status=Specimen.Status.KIT).count() == 2
+    expired = second.specimens.get(kit_container__isnull=False)
+    assert expired.discrepancies.get().kind == Discrepancy.Kind.KIT_EXPIRED
+    unknown = second.specimens.get(barcode="AUR-008-LOCAL")
+    assert unknown.kit_container_id is None
+    assert unknown.discrepancies.get().kind == Discrepancy.Kind.KIT_UNKNOWN
+    kit = expired.kit_container.kit
+    assert kit.shipment_item.shipment == shipment
+    assert kit.batch.expiry == lot.expiry
+    assert kit.batch.assembled_at < kit.batch.review.reviewed_at < shipment.dispatched_at
+    assert kit.batch.review.accepted and kit.batch.review.reviewer != kit.batch.assembler
+    assert kit.batch.components.get(line=expired.kit_container.line).lot == lot

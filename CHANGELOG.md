@@ -38,6 +38,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Trace containers to collection kits (2026-12-19, Specimens)
+
+  Receiving staff can check kit expiry and component lots, review kit problems with sites and trace specimens from withdrawn lots.
+
+  <details><summary>Technical notes</summary>
+
+  Apply studies migration 0012 and specimens migration 0007. Existing studies start with the laboratory kit requirement off.
+
+  </details>
+
 - **Added:** Track kit materials and lots (2026-12-19, Kit materials)
 
   Check stock and upcoming expiries, record receipts and see why a lot was quarantined or withdrawn.

@@ -47,7 +47,9 @@ class DiscrepancyFilter(StudyScopeFilter):
         ],
     )
     kind = forms.ChoiceField(
-        label=_("Kind"), required=False, choices=[("", _("All kinds")), *Discrepancy.Kind.choices]
+        label=_("Kind"),
+        required=False,
+        choices=[("", _("All kinds")), ("kit", _("Kit problems")), *Discrepancy.Kind.choices],
     )
 
 
@@ -358,16 +360,18 @@ class ResolveForm(RevisionForm):
         ),
     )
 
-    def __init__(self, *args, timing_decision, **kwargs):
+    def __init__(self, *args, needs_decision, kit_problem, **kwargs):
         super().__init__(*args, **kwargs)
-        if not timing_decision:
+        if not needs_decision:
             del self.fields["decision"]
+        elif kit_problem:
+            self.fields["decision"].label = _("Kit decision")
 
     def clean(self):
         data = super().clean()
         if "decision" in self.data:
             if "decision" not in self.fields:
-                raise forms.ValidationError(_("This question does not take a timing decision."))
+                raise forms.ValidationError(_("This question does not require a decision."))
             if hasattr(self.data, "getlist") and len(self.data.getlist("decision")) != 1:
-                self.add_error("decision", _("Choose one timing decision."))
+                self.add_error("decision", _("Choose one decision."))
         return data

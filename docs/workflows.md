@@ -48,7 +48,7 @@ approving kits has no effect on stock. Locked studies keep their kits read-only.
 ## Assemble and check kits
 
 1. As **Accessioning and client services**, open **Kit materials** and **Kit batches**.
-   Open the seeded batch. Five baseline kits have passed a second person’s check.
+   Open the batch of five kits in stock. These baseline kits have passed a second person’s check.
    Open lot `KT-101` to see the deduction of ten tubes, two per kit.
 2. Return to **Kit batches** and choose **Assemble kits** for `AUR-BASE` version 2.
    Enter five kits. Check the suggested lots, starting with the earliest expiry.
@@ -64,8 +64,8 @@ approving kits has no effect on stock. Locked studies keep their kits read-only.
    Neither decision changes the quantities already deducted.
 
 A withdrawn lot lists the kits that used it within your study access. The original
-batch keeps its expiry even if a lot is corrected. Tracing specimens to reserved
-codes at receipt is [future work](roadmap.md#received-containers-traced-to-their-kit).
+batch keeps its expiry even if a lot is corrected. New sheets and reprints omit all
+labels for used kits, including their remaining container codes.
 
 ## Send kits to study sites
 
@@ -73,7 +73,7 @@ codes at receipt is [future work](roadmap.md#received-containers-traced-to-their
    Select `AURORA-01` site `S01` and choose **Continue**. Verify the site address, then
    select three of the five checked kit codes. Enter `BOX-417` as the courier reference,
    check the dispatch time and choose **Send kits**. The shipment keeps that address.
-2. As `demo_client`, open **Incoming kits**. Open the shipment and match the reference
+2. As `demo_client`, open **Incoming kits**. Open the new shipment and match the reference
    and kit codes. Choose **Confirm receipt**, check **Date received**, and mark two kits
    **Received** and one **Damaged**. Enter “Cracked lid” for the damaged kit and confirm.
    The two intact kits now show **At site**.
@@ -87,6 +87,32 @@ Use **Confirmation overdue** for shipments still awaiting a reply after the
 a generic email with a sign-in link. Booking transport and tracking the courier remain
 outside the application. Check outstanding shipments before locking the study. A locked
 study allows reading only.
+
+## Trace a container to its kit
+
+1. As **Laboratory supervisor**, open **Specimens** and find `C000000000701`.
+   Follow the kit code to the checked batch. Open withdrawn lot `KT-100` to see the
+   containers linked to it in your studies.
+2. Open **Discrepancies**, then **More filters**. Choose **Kit problems** under **Kind**.
+   For participant `A-008`, compare the expired kit on `C000000000801` with the unrecognized
+   barcode `AUR-008-LOCAL`. Participant `A-007` used the same batch before expiry.
+3. As `demo_client`, open the visit for participant `A-008`. Answer each question
+   separately. The laboratory still needs to decide whether to accept the containers.
+4. Return as **Laboratory supervisor**. Open the expired kit discrepancy, choose
+   **Resolve discrepancy**, enter the **Kit decision** and explain it in **Resolution**.
+   Accepting clears only this problem. Every kit and timing hold must clear before
+   result entry. Rejecting the container is final.
+
+At dispatch, enter the barcode printed on the container. A checked kit for the
+study becomes used when its first container is linked. A reserved code from another study
+or an unchecked or rejected batch stays unavailable. At receipt, each mismatch with the
+visit plan or container, missing shipment to that site by dispatch, or expiry before the
+collection date opens a site question. If collection time is unknown, the laboratory uses
+the dispatch date.
+
+On the study page, a study manager or supervisor can choose **Use laboratory kits** and
+record a reason. This one-time setting also flags unrecognized barcodes at receipt.
+`AURORA-01` already uses it.
 
 ## A missing container
 
@@ -102,6 +128,7 @@ study allows reading only.
    container query using invented data. The original manifest stays as declared.
 5. Return as a supervisor or accessioning staff and read the reply. If the container arrived
    late, choose **Record receipt** while the question is open and explain the late arrival.
+   The late receipt also opens a kit question because this barcode has no kit link.
    If the site confirms it will never arrive, use **Resolve discrepancy**. Resolving without
    receipt leaves the container missing and permanently closes receipt for that line.
    Only an accepted, expected specimen without open discrepancies can move to result entry.

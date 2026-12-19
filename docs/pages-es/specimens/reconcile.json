@@ -29,7 +29,7 @@
   "good_to_know": [
     "Cada visita tiene un solo manifiesto. Una vez guardado, no se puede editar.",
     "Un recipiente omitido conserva su propia línea aunque llegue un recipiente adicional.",
-    "Los recipientes previstos retenidos o rechazados cuentan como recibidos. Solo la retención por la toma permite aceptar el recipiente. Resolver una llegada no apta o imprevista implica su rechazo.",
+    "Los recipientes retenidos o rechazados cuentan como recibidos. Revise cada retención por momento de toma o kit. Resolver una llegada no apta o inesperada la rechaza.",
     "Una fecha fuera del intervalo de la visita permanece visible después de que el personal termine la revisión.",
     "Un recipiente compartido tiene un solo código de barras y un único estado de recepción para todas sus pruebas programadas."
   ],
@@ -82,6 +82,10 @@
         {
           "label": "Llegadas adicionales",
           "description": "Después de usar Registrar llegada imprevista, aquí aparecen su código de barras, su tipo, la hora de recepción y el estado. Las filas se conservan por separado de los recipientes previstos en el protocolo."
+        },
+        {
+          "label": "Código del kit",
+          "description": "Si la visita tiene recipientes vinculados, el personal de recepción y los supervisores ven el kit en cada fila. Un guion indica que no hay vínculo. Abra la muestra para comprobar el vencimiento y los lotes."
         }
       ]
     },

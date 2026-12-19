@@ -4,6 +4,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
+from django.core.exceptions import ValidationError
 from django.urls import reverse
 from django.utils import timezone
 
@@ -13,7 +14,8 @@ from kits import assembly, definitions, services
 from kits.models import KitBatch
 from kits.tests.test_assembly import ready_kit
 from kits.tests.test_inventory import staff
-from studies.models import StudyCloseout
+from specimens.services import dispatch
+from studies.models import StudyCloseout, Visit
 from studies.tests.factories import make_visit
 
 pytestmark = pytest.mark.django_db
@@ -146,3 +148,66 @@ def test_draft_and_retired_kits_never_expose_lots(client, setup):
         url = reverse("kit-assemble", args=[definition.pk])
         assert client.get(url).status_code == 404
         assert client.post(url, {}).status_code == 404
+
+
+def test_withdrawal_traces_each_container_lot_and_shared_components_in_scope(client, setup):
+    supervisor, receiver, kit, lot = setup
+    other = lot.material.lots.get(number="SECOND")
+    extra = services.receive_lot(
+        actor=receiver,
+        material_id=lot.material_id,
+        number="EXTRA",
+        quantity=Decimal(10),
+        received=lot.received,
+        expiry=lot.expiry,
+        reference="REF",
+    )
+    lines = kit.lines.exclude(container=None)
+    batch = assembly.assemble(
+        receiver,
+        kit,
+        count=1,
+        choices={
+            lines[0].pk: lot,
+            lines[1].pk: other,
+            kit.lines.get(container=None).pk: extra,
+        },
+    )
+    assembly.review(supervisor, batch, accepted=True)
+    item = batch.kits.get()
+    first, second = (item.containers.get(line=line) for line in lines)
+    dispatch(
+        actor=receiver,
+        visit_id=Visit.objects.get().pk,
+        reference="VISIT-1",
+        dispatched_at=timezone.now(),
+        barcodes={lines[0].container_id: first.code, lines[1].container_id: second.code},
+    )
+    detail = reverse("kit-batch", args=[batch.pk])
+    assert b"All kits in this batch have been used." in client.get(detail).content
+    with pytest.raises(ValidationError, match="used"):
+        assembly.issue_labels(receiver, batch)
+    assert not assembly.history(batch).filter(action="kit.labels").exists()
+
+    stock = reverse("kit-lot", args=[lot.pk])
+    assert first.code.encode() not in client.get(stock).content
+    for component in (lot, extra):
+        services.change_state(
+            actor=supervisor, lot_id=component.pk, state="withdrawn", reason="Recall"
+        )
+    page = client.get(stock)
+    assert reverse("specimen-detail", args=[first.specimen.pk]).encode() in page.content
+    assert first.code.encode() in page.content and second.code.encode() not in page.content
+    shared = reverse("kit-lot", args=[extra.pk])
+    page = client.get(shared)
+    assert first.code.encode() in page.content and second.code.encode() in page.content
+
+    manager = staff("study_manager")
+    kit.study.members.create(user=manager)
+    kit.study.members.filter(user=receiver).update(is_active=False)
+    for account in (manager, receiver):
+        client.force_login(account)
+        page = client.get(shared)
+        assert page.status_code == 200
+        assert first.code.encode() not in page.content and second.code.encode() not in page.content
+        assert item.code.encode() not in page.content

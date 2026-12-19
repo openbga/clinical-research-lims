@@ -33,6 +33,26 @@
       {% endpanel %}
     {% endfill %}
     {% if kits != None %}
+      {% panel title=_("Specimens linked to this lot") heading_id="specimens" table=True %}
+        {% list_results items=specimens empty_title=_("No linked specimens in your studies") %}
+          <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="specimens">
+            <thead><tr>
+              <th scope="col">{% translate "Barcode" %}</th>
+              <th scope="col">{% translate "Status" %}</th>
+              <th scope="col">{% translate "Study" %}</th>
+              <th scope="col">{% translate "Kit code" %}</th>
+            </tr></thead>
+            <tbody>{% for specimen in specimens %}
+              <tr>
+                <th scope="row"><a class="vr-row-link" href="{% url 'specimen-detail' specimen.pk %}">{{ specimen.barcode }}</a></th>
+                <td class="vr-wrap">{{ specimen.get_status_display }}</td>
+                <td class="vr-wrap vr-break-anywhere">{{ specimen.visit.participant.study.code }}</td>
+                <td>{{ specimen.kit_container.kit.code }}</td>
+              </tr>
+            {% endfor %}</tbody>
+          </table></div>
+        {% endlist_results %}
+      {% endpanel %}
       {% panel title=_("Kits containing this lot") heading_id="kits" table=True %}
         {% list_results items=kits empty_title=_("No matching kits") empty_body=_("Only kits for studies you can access appear here.") %}
           <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="kits">

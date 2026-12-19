@@ -20,6 +20,7 @@ from core.concurrency import one_reading, reading_account
 from core.lists import list_response, return_list_params
 from core.lookups import staff_label
 from core.models import AccessKind, AuditEvent
+from kits.models import BatchLot
 from results.permissions import READ_ROLES as RESULT_ROLES
 from studies.locked_forms import locked_form
 from studies.locking import StudyLocked, is_locked
@@ -27,7 +28,7 @@ from studies.models import Visit
 from studies.permissions import staff_studies
 
 from . import forms, services, storage
-from .models import ASSIGNMENT_REASONS, CustodyEvent, Discrepancy, Specimen
+from .models import ASSIGNMENT_REASONS, KIT_KINDS, CustodyEvent, Discrepancy, Specimen
 from .permissions import READ_ROLES, RECEIVE_ROLES, can_receive
 from .selectors import current_arrival, staff_discrepancies, staff_specimens, with_owner_status
 
@@ -58,6 +59,7 @@ HISTORY_TITLES = {
     "specimen.registered": gettext_lazy("Specimen registered"),
     "specimen.missing": gettext_lazy("Specimen missing"),
     "specimen.received": gettext_lazy("Specimen received"),
+    "specimen.kit_reviewed": gettext_lazy("Kit problem reviewed"),
     "specimen.timing_reviewed": gettext_lazy("Specimen timing reviewed"),
     "specimen.rejected": gettext_lazy("Specimen rejected"),
     "discrepancy.opened": gettext_lazy("Discrepancy opened"),
@@ -105,6 +107,8 @@ def discrepancy_list(request):
     require_role(actor, *READ_ROLES)
 
     def filter_state(rows, cleaned):
+        if kind := cleaned.get("kind"):
+            rows = rows.filter(kind__in=KIT_KINDS) if kind == "kit" else rows.filter(kind=kind)
         state = cleaned.get("state")
         if not state:
             return rows
@@ -136,7 +140,7 @@ def discrepancy_list(request):
         default_sort="-opened",
         form_class=partial(forms.DiscrepancyFilter, studies=staff_studies(actor)),
         search_fields=("specimen__barcode", "specimen__visit__participant__study__code"),
-        filter_fields={"kind": "kind", "study": "specimen__visit__participant__study"},
+        filter_fields={"study": "specimen__visit__participant__study"},
         refine=filter_state,
         template="specimens/discrepancies.html",
         title=_("Discrepancies"),
@@ -163,9 +167,12 @@ def reconcile(request, pk):
     visit = _visit(actor, pk)
     locked = is_locked(visit.participant.study_id)
     access.note(request, AccessKind.RECORD, target=visit)
+    specimens = visit.specimens.filter(parent__isnull=True)
+    show_kits = can_receive(actor)
+    if show_kits:
+        specimens = specimens.select_related("kit_container__kit")
     lines = list(
-        visit.specimens.filter(parent__isnull=True)
-        .select_related("requirement")
+        specimens.select_related("requirement")
         .prefetch_related(current_arrival())
         .order_by("requirement_id", "pk")
     )
@@ -185,11 +192,13 @@ def reconcile(request, pk):
             "incomplete_manifest": shipment is not None
             and any(line is None for _, line in required),
             "required": required,
+            "show_kits": show_kits and any(line.kit_container_id for line in lines),
             "additional": [line for line in lines if not line.requirement_id],
             "sent": sum(bool(line.barcode) for line in planned.values()),
             "pending": any(line.status == "declared" for line in planned.values()),
             "held": any(
-                line.status in (Specimen.Status.HELD, Specimen.Status.TIMING) for line in lines
+                line.status in (Specimen.Status.HELD, Specimen.Status.TIMING, Specimen.Status.KIT)
+                for line in lines
             ),
             "received": sum(bool(line.received_at) for line in planned.values()),
             "open_queries": Discrepancy.objects.filter(
@@ -232,6 +241,8 @@ def _history(specimen, issues):
             event.detail = str(kinds[event.object_id])
             if owner := staff.get(event.after.get("assigned_to")):
                 event.detail += " · " + _("Assigned to %(owner)s") % {"owner": staff_label(owner)}
+            if decision := statuses.get(event.after.get("kit_decision")):
+                event.detail += " · " + _("Kit decision") + " · " + decision
             if decision := statuses.get(event.after.get("timing_decision")):
                 event.detail += " · " + _("Timing decision · %(decision)s") % {"decision": decision}
         elif entry := arrivals.get(event.after.get("arrival")):
@@ -251,6 +262,20 @@ def _history(specimen, issues):
                 else _("Initial status · %(status)s") % {"status": status}
             )
     return events
+
+
+def _kit_context(specimen):
+    """For receiving staff only. Show the lot on this line and shared components."""
+    if not specimen.kit_container_id:
+        return {}
+    container = specimen.kit_container
+    kit = container.kit
+    components = (
+        kit.batch.components.filter(BatchLot.for_container(container.line_id))
+        .select_related("line")
+        .order_by("line_id")
+    )
+    return {"kit": kit, "components": components}
 
 
 @login_required
@@ -317,6 +342,7 @@ def detail(request, pk):
             "can_arrive": specimen.status == Specimen.Status.DECLARED
             or (specimen.status == Specimen.Status.MISSING and has_missing),
             "result_requests": result_requests,
+            **(_kit_context(specimen) if can_receive(actor) else {}),
         },
     )
 
@@ -455,7 +481,8 @@ def action(request, pk):
             if name == "discrepancy-assign":
                 kwargs["study"] = visit.participant.study
             elif name == "discrepancy-resolve":
-                kwargs["timing_decision"] = services.needs_timing_decision(issue, specimen)
+                kwargs["needs_decision"] = services.needs_decision(issue, specimen)
+                kwargs["kit_problem"] = issue.kit_problem
             back = reverse("specimen-detail", args=[specimen.pk])
             record = specimen.display_identifier
         form = form_class(data, **kwargs)
@@ -467,6 +494,10 @@ def action(request, pk):
         if not _available(name, visit, specimen, issue):
             messages.warning(request, _("Check the current status before continuing."))
             return redirect(back)
+        kit_context = {}
+        if name == "specimen-receive":
+            kit_context = _kit_context(specimen)
+            kit_context["kit_problems"] = services.kit_problems(specimen)
         timing_hold = (
             name == "specimen-receive"
             and specimen.discrepancies.filter(
@@ -504,6 +535,7 @@ def action(request, pk):
             "issue": issue,
             "specimen": specimen,
             "timing_hold": timing_hold,
+            **kit_context,
             "show_storage": name in ("specimen-store", "specimen-take-out")
             and hasattr(specimen, "placement"),
         },

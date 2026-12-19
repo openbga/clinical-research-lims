@@ -1,0 +1,53 @@
+{
+  "title": "Utiliser les kits du laboratoire",
+  "purpose": "Repérez à la réception les codes-barres qui ne correspondent à aucun contenant d’un kit du laboratoire.",
+  "summary": "Activez cette option si l’étude prévoit des contenants issus de kits du laboratoire. À la réception, chaque code-barres sans correspondance avec un contenant de kit entraîne une demande au centre.",
+  "tasks": [
+    {
+      "title": "Vérifier l’étude",
+      "steps": [
+        "Vérifiez le code de l’étude au-dessus du formulaire.",
+        "Confirmez que l’étude prévoit des kits du laboratoire."
+      ]
+    },
+    {
+      "title": "Consigner la décision",
+      "steps": [
+        "Justifiez votre décision dans [[Motif]].",
+        "Sélectionnez [[Utiliser les kits du laboratoire]]. Vérifiez l’entrée dans la section [[Historique]] de l’étude."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous ne pouvez activer cette option qu’une seule fois.",
+    "La vérification concerne aussi les contenants déjà en transit. Les réceptions antérieures restent inchangées.",
+    "Les codes des kits vérifiés de cette étude restent traçables même avant l’activation."
+  ],
+  "sections": [
+    {
+      "title": "Paramètre de l’étude",
+      "items": [
+        {
+          "label": "Motif",
+          "description": "Obligatoire, jusqu’à 500 caractères. L’historique conserve ce motif, votre compte, la date et l’heure. Excluez les informations identifiantes et les détails sur les participants ou les échantillons."
+        },
+        {
+          "label": "Utiliser les kits du laboratoire",
+          "description": "À la réception, chaque code-barres de contenant non reconnu crée un écart que le centre peut expliquer. Le personnel de réception doit justifier l’acceptation du contenant signalé. Cette option s’applique à tous les centres de l’étude et à toutes les versions du protocole."
+        }
+      ],
+      "paragraphs": [
+        "Cette option permanente s’applique aussi aux contenants en transit. Les réceptions antérieures restent inchangées. Les codes de contenants des kits vérifiés de cette étude restent traçables même avant l’activation."
+      ]
+    },
+    {
+      "title": "Accès et enregistrement",
+      "paragraphs": [
+        "Les responsables de l’étude et les responsables de la supervision du laboratoire affectés à l’étude peuvent effectuer cette opération. Les administrateurs peuvent gérer toutes les études. L’étude doit être ouverte.",
+        "Annuler ferme le formulaire sans enregistrer. Corrigez les champs signalés avant de réessayer.",
+        "Si une autre personne a déjà activé l’option, revenez à l’étude et consultez l’historique.",
+        "Si un verrouillage empêche l’enregistrement et que vous avez toujours accès à l’étude, la section Texte soumis affiche votre saisie à titre de référence. Pour quitter sans enregistrer, sélectionnez Annuler puis, si le système vous le demande, Ignorer les modifications."
+      ]
+    }
+  ]
+}

@@ -14,7 +14,16 @@ from core.audit import record_event, snapshot
 from core.models import AuditEvent
 from studies.permissions import lock_study
 
-from .models import AssembledKit, BatchLot, BatchReview, ContainerCode, KitBatch, KitDefinition, Lot
+from .models import (
+    AssembledKit,
+    BatchLot,
+    BatchReview,
+    ContainerCode,
+    KitBatch,
+    KitDefinition,
+    Lot,
+    kit_used,
+)
 from .permissions import RECEIVERS
 from .services import _reason
 
@@ -178,10 +187,16 @@ def issue_labels(actor, batch, *, reason=""):
     actor, batch = _locked(actor, batch)
     if hasattr(batch, "review") and not batch.review.accepted:
         raise ValidationError(_("Rejected kits have void codes."))
+    # Freeze the selection under the same study lock used by specimen dispatch.
+    ids = list(batch.kits.filter(~kit_used()).values_list("pk", flat=True))
+    if not ids:
+        raise ValidationError(_("All kits in this batch have been used."))
     reprint = history(batch).filter(action="kit.labels").exists()
     record_event(
         actor=actor,
         obj=batch,
         action="kit.reprint" if reprint else "kit.labels",
         reason=_reason(reason) if reprint else "",
+        after={"kits": ids},
     )
+    return ids

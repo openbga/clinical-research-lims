@@ -53,11 +53,23 @@
         },
         {
           "label": "Décision sur l’aptitude à l’analyse",
-          "description": "Obligatoire. Accepter enregistre l’échantillon primaire comme accepté ou, si le moment du prélèvement reste à vérifier, comme bloqué pour ce motif. Pour lever ce blocage, le personnel doit accepter ou rejeter l’échantillon et indiquer un motif. Bloquer pour inadéquation exclut le contenant de l’analyse et ouvre une demande distincte."
+          "description": "Obligatoire. Accepter enregistre la réception en maintenant les blocages liés au kit et au moment du prélèvement. Un blocage pour non-conformité empêche les tests et ouvre une autre demande."
         },
         {
           "label": "Motif du blocage ou de la réception tardive",
           "description": "Obligatoire si le contenant est bloqué ou a été signalé comme manquant. Maximum 500 caractères. Pour une arrivée tardive, le motif permet de clore la demande sur le contenant manquant. En cas de blocage, il devient le constat interne. Laissez ce champ vide pour une acceptation ordinaire."
+        },
+        {
+          "label": "Kit et lots des composants",
+          "description": "Le personnel de réception et les superviseurs peuvent ouvrir le lot d’assemblage depuis le code du kit. Vérifiez la péremption à l’assemblage (un tiret indique son absence) et les lots du contenant et des composants communs. Sélectionnez un numéro pour ouvrir le lot actuel."
+        },
+        {
+          "label": "Problèmes de kit",
+          "description": "À réception, chaque problème ouvre une demande au centre. Vérifiez la péremption avant prélèvement (ou avant expédition si la date est inconnue), une différence de plan ou de contenant ou l’absence d’envoi du kit au centre avant l’expédition. Un code inconnu ouvre aussi une demande si l’étude exige des kits du laboratoire à réception."
+        },
+        {
+          "label": "Blocage lié au kit",
+          "description": "L’acceptation à réception maintient le blocage lié au kit. Consignez une décision motivée pour chaque problème. La saisie attend la levée de tous les blocages liés au kit et au moment du prélèvement. Le rejet est définitif. Clore une demande sur le kit ne libère pas un contenant non conforme ou imprévu."
         }
       ]
     },

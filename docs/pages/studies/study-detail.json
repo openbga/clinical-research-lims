@@ -20,6 +20,7 @@
       "steps": [
         "Select [[Add visit]] to start a schedule. Use [[Review draft]] to finish and publish it.",
         "Select [[Add site]] and link the sponsor’s site code to the correct investigator site.",
+        "If the study uses laboratory kits, select [[Use laboratory kits]] and give a reason. This setting is permanent.",
         "Once a version is published and a site is active, select [[Add participant]]."
       ]
     },
@@ -72,6 +73,10 @@
         {
           "label": "Kits",
           "description": "Assigned study managers and laboratory supervisors, and administrators, can check kit contents and history for each published visit. They can prepare and approve kits only while the study is open."
+        },
+        {
+          "label": "This study uses laboratory kits",
+          "description": "Off by default. In an open study, an assigned study manager or laboratory supervisor, or an administrator, can select Use laboratory kits and give a reason. This turns on site queries for unrecognized container barcodes at receipt. It cannot be undone."
         },
         {
           "label": "Study transfers",
@@ -208,6 +213,8 @@
     "studies/site_results.py",
     "studies/site_result_views.py",
     "studies/metric_views.py",
-    "kits/definition_views.py"
+    "kits/definition_views.py",
+    "studies/tests/test_lab_kits.py",
+    "specimens/services.py"
   ]
 }

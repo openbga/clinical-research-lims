@@ -71,7 +71,7 @@
       <div class="vr-table-wrap"><table class="table table-hover vr-table">
         <thead><tr>
           <th scope="col">{% translate "Container" %}</th><th scope="col">{% translate "Type" %}</th><th scope="col">{% translate "Tests" %}</th>
-          <th scope="col">{% translate "Required condition" %}</th><th scope="col">{% translate "Declared" %}</th><th scope="col">{% translate "Received" context "specimen receipt time" %}</th><th scope="col">{% translate "Condition on arrival" %}</th><th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Required condition" %}</th><th scope="col">{% translate "Declared" %}</th><th scope="col">{% translate "Received" context "specimen receipt time" %}</th>{% if show_kits %}<th scope="col">{% translate "Kit code" %}</th>{% endif %}<th scope="col">{% translate "Condition on arrival" %}</th><th scope="col">{% translate "Status" %}</th>
         </tr></thead>
         <tbody>
           {% for req, line in required %}
@@ -82,6 +82,7 @@
               <td>{{ req.get_storage_condition_display|default:_("Not specified") }}</td>
               <td>{% if visit.status != "scheduled" %}—{% elif not shipment %}{% translate "Pending" %}{% elif line.barcode %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</td>
               <td>{% if line.received_at %}<time datetime="{{ line.received_at|date:'c' }}">{{ line.received_at|date:"Y-m-d H:i T" }}</time>{% else %}—{% endif %}</td>
+              {% if show_kits %}<td class="vr-wrap">{{ line.kit_container.kit.code|default:"—" }}</td>{% endif %}
               <td class="vr-wrap">{% if line.received_at %}{{ line.arrival.summary|default:_("Not recorded") }}{% else %}—{% endif %}</td>
               <td>{% if line %}{% status label=line.get_status_display tone=line.tone plain=True %}{% elif visit.status != "scheduled" %}{{ visit.get_status_display }}{% else %}{% translate "Expected" context "planned specimen status" %}{% endif %}</td>
             </tr>
@@ -92,13 +93,14 @@
     {% if additional %}
       {% panel title=_("Additional arrivals") count=additional|length table=True %}
         <div class="vr-table-wrap"><table class="table vr-table">
-          <thead><tr><th scope="col">{% translate "Barcode" %}</th><th scope="col">{% translate "Type" %}</th><th scope="col">{% translate "Received" context "specimen receipt time" %}</th><th scope="col">{% translate "Condition on arrival" %}</th><th scope="col">{% translate "Status" %}</th></tr></thead>
+          <thead><tr><th scope="col">{% translate "Barcode" %}</th><th scope="col">{% translate "Type" %}</th><th scope="col">{% translate "Received" context "specimen receipt time" %}</th>{% if show_kits %}<th scope="col">{% translate "Kit code" %}</th>{% endif %}<th scope="col">{% translate "Condition on arrival" %}</th><th scope="col">{% translate "Status" %}</th></tr></thead>
           <tbody>
           {% for item in additional %}
             <tr>
               <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' item.pk %}">{{ item.display_identifier }}</a></th>
               <td>{{ item.specimen_type }}</td>
               <td><time datetime="{{ item.received_at|date:'c' }}">{{ item.received_at|date:"Y-m-d H:i T" }}</time></td>
+              {% if show_kits %}<td class="vr-wrap">{{ item.kit_container.kit.code|default:"—" }}</td>{% endif %}
               <td class="vr-wrap">{% if item.received_at %}{{ item.arrival.summary|default:_("Not recorded") }}{% else %}—{% endif %}</td>
               <td>{% status label=item.get_status_display tone=item.tone plain=True %}</td>
             </tr>

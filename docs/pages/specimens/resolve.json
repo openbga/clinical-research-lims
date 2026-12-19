@@ -54,11 +54,15 @@
         },
         {
           "label": "Timing decision",
-          "description": "Required only for a received specimen on Timing hold. No choice is selected in advance. Accept for result entry makes the specimen available to the results worklist. Reject specimen excludes it from testing. The decision appears in History."
+          "description": "Required for an open timing question after receipt on timing or kit hold. Accepting clears only the timing issue. Rejection is final. History shows the decision."
         },
         {
           "label": "Resolution",
           "description": "Required, up to 500 characters. Explain the final decision using codes. The resolution stays on the laboratory record with the account and time. Once closed, this question cannot be reopened."
+        },
+        {
+          "label": "Kit decision",
+          "description": "Accepting at receipt leaves a kit hold for review. Record a reason and a decision for each problem. Result entry waits for all kit and timing holds to clear. Rejection is final. Closing a kit question cannot release an unsuitable or unexpected arrival."
         }
       ]
     },
@@ -110,6 +114,7 @@
     "studies/locking.py",
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
-    "specimens/templatetags/specimen_ui.py"
+    "specimens/templatetags/specimen_ui.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

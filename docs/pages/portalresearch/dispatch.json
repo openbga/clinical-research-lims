@@ -91,6 +91,10 @@
         {
           "label": "Cancel",
           "description": "Leave the form without saving and return to the visit. On the full page, the visit name and Study visits links return to the visit and list."
+        },
+        {
+          "label": "Kit code",
+          "description": "Enter the code printed on the container. A matching code from a checked kit for this study links the container and marks the kit used. Unchecked, void, duplicate and other studies’ reserved codes are unavailable."
         }
       ],
       "paragraphs": [
@@ -118,6 +122,7 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "specimens/templatetags/specimen_ui.py",
-    "e2e/test_grouped_dispatch.py"
+    "e2e/test_grouped_dispatch.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

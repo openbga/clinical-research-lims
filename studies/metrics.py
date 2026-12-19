@@ -134,7 +134,7 @@ class Metrics:
             "held": (
                 _("Held"),
                 self.receipts,
-                Q(status__in=[Specimen.Status.HELD, Specimen.Status.TIMING]),
+                Q(status__in=[Specimen.Status.HELD, Specimen.Status.TIMING, Specimen.Status.KIT]),
             ),
             "returned": (
                 pgettext("metric column", "Returned"),

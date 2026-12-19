@@ -11,6 +11,7 @@ FORM_SURFACES = {
     "portal-dispatch": "lg",
     "portal-answer": "lg",
     "study-create": "lg",
+    "study-enable-lab-kits": "lg",
     "study-site-add": "lg",
     "study-site-change": "lg",
     "study-member-add": "lg",

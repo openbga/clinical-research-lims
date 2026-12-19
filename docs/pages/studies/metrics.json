@@ -96,7 +96,7 @@
         },
         {
           "label": "Held",
-          "description": "Containers received in the period that remain on hold, including timing holds."
+          "description": "Containers received in the period that remain on hold, including timing and kit holds."
         },
         {
           "label": "Missing on arrival",
@@ -147,7 +147,7 @@
       "items": [
         {
           "label": "Kind and Opened",
-          "description": "Counts discrepancies by opening date, including those already resolved. The five kinds cover unsent, missing, unexpected and unsuitable containers and collections outside the visit window. One container can have several discrepancies."
+          "description": "Counts each discrepancy by opening date, including resolved ones. A container can have multiple receipt, timing or kit problems. Kit counts distinguish expiry, mismatch, site and barcode problems."
         },
         {
           "label": "Median days to resolution",
@@ -204,6 +204,8 @@
     "core/access.py",
     "templates/includes/section_tabs.html",
     "studies/tests/test_metrics.py",
-    "kits/definition_views.py"
+    "kits/definition_views.py",
+    "specimens/services.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

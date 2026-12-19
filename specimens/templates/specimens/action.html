@@ -18,6 +18,15 @@
   {% if request.resolver_match.url_name == "specimen-correct-arrival" %}
     {% notice tone="neutral" label=_("Condition on arrival") %}{% translate "The original stays in the history. A correction leaves the suitability decision unchanged." %}{% endnotice %}
   {% endif %}
+  {% if kit %}
+    <p><strong>{% translate "Kit and component lots" %}</strong> · {% include "specimens/_kit.html" with kit=kit components=components only %}</p>
+  {% endif %}
+  {% if kit_problems %}
+    {% notice tone="warning" label=_("Kit hold") %}
+      {% for problem in kit_problems %}<p>{{ problem.label }}</p>{% endfor %}
+      {% translate "Choosing Accept records receipt. Review each kit problem and record a decision with a reason before result entry." %}
+    {% endnotice %}
+  {% endif %}
   {% if timing_hold %}
     {% notice tone="warning" label=_("Timing hold") %}{% translate "Choosing Accept records receipt and keeps this specimen on timing hold. Review the collection question to accept or reject the specimen." %}{% endnotice %}
   {% endif %}
@@ -28,9 +37,15 @@
     {% endnotice %}
   {% endif %}
   {% if request.resolver_match.url_name == "discrepancy-resolve" %}
-    {% if issue.kind == "window" %}
+    {% if issue.kit_problem %}
       {% if form.decision %}
-        {% notice tone="warning" label=_("Decide the timing hold") %}{% translate "Accepting allows result entry. Rejecting permanently excludes this specimen from testing. If the review is incomplete, cancel to keep the hold in place." %}{% endnotice %}
+        {% notice tone="warning" label=_("Kit decision") %}{% translate "Acceptance applies to this problem only. Every hold must clear before result entry. Rejection is permanent." %}{% endnotice %}
+      {% else %}
+        {% notice tone="neutral" label=_("Kit problems") %}{% translate "Resolving this question leaves the specimen status unchanged." %}{% endnotice %}
+      {% endif %}
+    {% elif issue.kind == "window" %}
+      {% if form.decision %}
+        {% notice tone="warning" label=_("Decide the timing hold") %}{% if specimen.status == "kit" %}{% translate "Acceptance applies to this problem only. Every hold must clear before result entry. Rejection is permanent." %}{% else %}{% translate "Accepting allows result entry. Rejecting permanently excludes this specimen from testing. If the review is incomplete, cancel to keep the hold in place." %}{% endif %}{% endnotice %}
       {% else %}
         {% notice tone="warning" label=_("Collection timing") %}{% translate "This action clears only the timing question. It does not record a receipt or release an unsuitable container." %}{% endnotice %}
       {% endif %}

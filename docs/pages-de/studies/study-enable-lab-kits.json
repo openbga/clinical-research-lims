@@ -1,0 +1,53 @@
+{
+  "title": "Laborkits verwenden",
+  "purpose": "Erkennen Sie beim Eingang Barcodes, die zu keinem Behälter aus einem Laborkit passen.",
+  "summary": "Aktivieren Sie diese Einstellung, wenn die Studie Behälter aus Laborkits vorsieht. Passt ein Barcode beim Eingang zu keinem Kitbehälter, erhält das Prüfzentrum eine Rückfrage.",
+  "tasks": [
+    {
+      "title": "Studie prüfen",
+      "steps": [
+        "Prüfen Sie den Studiencode über dem Formular.",
+        "Vergewissern Sie sich, dass die Studie Kits des Labors vorsieht."
+      ]
+    },
+    {
+      "title": "Entscheidung dokumentieren",
+      "steps": [
+        "Begründen Sie die Entscheidung unter [[Grund]].",
+        "Wählen Sie [[Laborkits verwenden]]. Prüfen Sie den Eintrag unter [[Verlauf]] auf der Studienseite."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sie können diese Einstellung nur einmal aktivieren.",
+    "Die Prüfung umfasst auch Behälter, die bereits unterwegs sind. Frühere Eingänge bleiben unverändert.",
+    "Passende Codes aus geprüften Kits dieser Studie lassen sich auch vor der Aktivierung zurückverfolgen."
+  ],
+  "sections": [
+    {
+      "title": "Studieneinstellung",
+      "items": [
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Die Begründung bleibt mit Ihrem Konto und dem Zeitpunkt im Änderungsverlauf erhalten. Lassen Sie identifizierende Angaben sowie Angaben zu Teilnehmenden und Proben weg."
+        },
+        {
+          "label": "Laborkits verwenden",
+          "description": "Für jeden unbekannten Behälterbarcode wird beim Eingang eine Abweichung mit Rückfrage an das Prüfzentrum eröffnet. Das Eingangspersonal muss die Annahme eines markierten Behälters begründen. Die Einstellung gilt für alle Prüfzentren und Protokollversionen der Studie."
+        }
+      ],
+      "paragraphs": [
+        "Diese dauerhafte Einstellung gilt auch für Behälter, die bereits unterwegs sind. Frühere Eingänge bleiben unverändert. Passende Behältercodes aus geprüften Kits dieser Studie lassen sich bereits vor der Aktivierung zurückverfolgen."
+      ]
+    },
+    {
+      "title": "Zugriff und Speichern",
+      "paragraphs": [
+        "Zugewiesene Studienleitung und Laboraufsicht können diese Änderung vornehmen. Die Administration kann alle Studien verwalten. Die Studie muss offen sein.",
+        "Abbrechen schließt das Formular ohne zu speichern. Korrigieren Sie markierte Felder vor einem erneuten Versuch.",
+        "Falls jemand die Einstellung bereits aktiviert hat, kehren Sie zur Studie zurück und prüfen Sie den Verlauf.",
+        "Verhindert eine Sperre das Speichern und haben Sie weiterhin Zugriff, zeigt Übermittelter Text Ihre Eingaben zum Nachlesen. Wählen Sie Abbrechen und bei Nachfrage Änderungen verwerfen, um die Seite ohne Speichern zu verlassen."
+      ]
+    }
+  ]
+}

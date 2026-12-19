@@ -12,13 +12,14 @@
   {% if batch.expiry %}<li>{% translate "Expiry date" %} {{ batch.expiry|date:"Y-m-d" }}</li>{% endif %}
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
-  {% if not locked and not void and not issued %}{% post_button action="?action=labels" label=_("Issue labels") %}{% endif %}
+  {% if can_label and not void and not issued %}{% post_button action="?action=labels" label=_("Issue labels") %}{% endif %}
   {% if can_review and not lot_warning %}{% post_button action="?action=check" label=_("Check batch") variant="primary" %}{% endif %}
 {% endblock %}
 {% block content %}
   {% if lot_warning %}{% notice label=_("Component lots") tone="warning" %}{% translate "Check the lot details. A lot changed or is unavailable." %}{% endnotice %}{% endif %}
   {% if locked %}{% include "studies/_locked.html" only %}
   {% elif void %}{% notice label=_("Rejected · codes void") tone="danger" %}{{ batch.review.reason }}{% endnotice %}
+  {% elif batch.used %}{% notice label=_("Label sheet") tone="info" %}{% if can_label %}{% translate "The sheet omits used kits." %}{% else %}{% translate "All kits in this batch have been used." %}{% endif %}{% endnotice %}
   {% elif can_review and not lot_warning %}{% notice label=_("Check batch") tone="info" %}{% translate "Verify the contents and readable labels before putting the kits in stock." %}{% endnotice %}
   {% elif not batch.review and not can_review %}{% notice label=_("Assembled") tone="info" %}{% translate "Another account must check or reject this batch." %}{% endnotice %}{% endif %}
   {% record_layout %}
@@ -31,7 +32,7 @@
           {% fact label=_("Assembled at") value=batch.assembled_at|date:"Y-m-d H:i T" %}
         </dl>
         {% if can_review %}{% form_page form=reject action="?action=reject" local=True submit_label=_("Reject batch") destructive=True note=_("Rejection voids all codes and leaves stock deducted.") %}{% endform_page %}{% endif %}
-        {% if issued and not locked and not void %}{% form_page form=reprint action="?action=reprint" local=True submit_label=_("Reprint labels") %}{% endform_page %}{% endif %}
+        {% if issued and can_label and not void %}{% form_page form=reprint action="?action=reprint" local=True submit_label=_("Reprint labels") %}{% endform_page %}{% endif %}
       {% endpanel %}
     {% endfill %}
     {% panel title=_("Component lots") heading_id="lots" table=True %}

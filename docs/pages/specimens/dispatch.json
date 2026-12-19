@@ -62,6 +62,12 @@
       "paragraphs": [
         "A scheduled visit with a published schedule can receive one manifest from the site or receiving staff. A declared barcode starts a custody record in transit. Omissions remain separate protocol lines. A collection outside the visit window requires a timing review for each sent item before result entry. Review a changed visit again if a dispatch was already saved.",
         "Use Tab to reach the next barcode field. After a field error in the dialog, entries stay in place and focus returns to the first invalid field. If the list of fields is outdated, reload the visit and review the requirements before trying again."
+      ],
+      "items": [
+        {
+          "label": "Kit code",
+          "description": "Enter the code printed on the container. A matching code from a checked kit for this study links the container and marks the kit used. Unchecked, void, duplicate and other studies’ reserved codes are unavailable."
+        }
       ]
     },
     {
@@ -92,6 +98,7 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "specimens/templatetags/specimen_ui.py",
-    "e2e/test_grouped_dispatch.py"
+    "e2e/test_grouped_dispatch.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }
