@@ -21,6 +21,7 @@ from core import access
 from core.concurrency import one_reading, reading_account
 from core.lists import list_response, return_list_params
 from core.models import AccessKind
+from kits.definitions import current_kit
 from results.acknowledgements import mark_seen
 from results.site_results import (
     has_site_results,
@@ -105,6 +106,7 @@ def visit_detail(request, pk):
         context = {
             **_visit_context(visit),
             "page_title": visit.label,
+            "kit": current_kit(visit.plan),
             "list_url": reverse("research-portal", query=return_list_params(request, VisitFilter)),
         }
         if has_site_results(user):

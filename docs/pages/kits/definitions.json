@@ -1,0 +1,108 @@
+{
+  "id": "kits-definitions",
+  "routes": [
+    "study-kits"
+  ],
+  "title": "Kits",
+  "purpose": "Review and approve kit contents by protocol version and visit.",
+  "summary": "Find the kit a site sees for a published visit. Review the materials and history of each version or start a new draft.",
+  "tasks": [
+    {
+      "title": "Find the approved kit",
+      "steps": [
+        "Match the protocol version, visit name and time point.",
+        "Select the matching kit code and version to review its contents.",
+        "Check [[History]] to see who made each decision and why."
+      ]
+    },
+    {
+      "title": "Prepare a kit",
+      "steps": [
+        "Select [[New kit]] beside the visit.",
+        "Save the draft with the agreed material and quantity for each container.",
+        "Use [[Add component]] for each extra item.",
+        "Check the full contents before selecting [[Approve kit]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The newest draft may differ from the version shown to sites.",
+    "An amendment creates separate visit plans. Earlier visits keep the kit approved for their plan.",
+    "Defining a kit leaves stock unchanged."
+  ],
+  "sections": [
+    {
+      "title": "Visits and versions",
+      "items": [
+        {
+          "label": "Study",
+          "description": "Check the study code and lock status. Select Study for the schedule or Metrics to compare activity by site."
+        },
+        {
+          "label": "Published visits",
+          "description": "Each row identifies a published protocol version, visit and time point if set. The approved kit link opens its contents. A dash means no version is approved. If the table is empty, publish a protocol first."
+        },
+        {
+          "label": "Kit versions",
+          "description": "Versions are grouped by protocol version and visit. The newest protocol comes first. Check the status beside the kit code and version number. Select a code to see that version. The most recently created kit opens by default."
+        },
+        {
+          "label": "Kit contents",
+          "description": "Check the study, protocol version, visit, kit version and status against the sponsor agreement. Review each material and amount in its unit. Container lines show the first test code, specimen type and required condition. A dash marks a component without a specimen requirement."
+        },
+        {
+          "label": "History",
+          "description": "Shows who made each change to the selected version, when and why. Opening this tab records access to the study, the selected kit and its history."
+        },
+        {
+          "label": "Transport",
+          "description": "The reminder appears on drafts for refrigerated or frozen specimens. The laboratory decides whether the components meet the stated transport conditions. If no condition was recorded, check the original plan."
+        }
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Access",
+          "description": "Assigned study managers and laboratory supervisors can work on their studies. Administrators can work on all studies. A locked study is read-only."
+        },
+        {
+          "label": "New kit",
+          "description": "Starts a draft. Reuse the code for a new version in the same study. Existing lines cannot be removed or edited."
+        },
+        {
+          "label": "Add component",
+          "description": "Adds a material and quantity to a draft without adding a specimen container."
+        },
+        {
+          "label": "Approve kit",
+          "description": "Makes the draft’s code and version visible on authorized portal visits for this plan. Only one kit can be approved per plan."
+        },
+        {
+          "label": "Retire kit",
+          "description": "Permanently closes a draft or ends approval. Retire the approved version before approving a replacement for the same plan. Every action requires a reason."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/definitions.py",
+    "kits/definition_views.py",
+    "studies/views.py",
+    "kits/templates/kits/definitions.html",
+    "kits/services.py",
+    "kits/templates/kits/_transport.html",
+    "kits/templates/kits/_lines.html",
+    "templates/includes/history_panel.html",
+    "templates/includes/history_item.html",
+    "portalresearch/views.py",
+    "portalresearch/templates/portalresearch/visit.html",
+    "kits/tests/test_seed.py"
+  ]
+}

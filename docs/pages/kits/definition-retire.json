@@ -1,0 +1,83 @@
+{
+  "id": "kits-definition-retire",
+  "routes": [
+    "kit-definition-retire"
+  ],
+  "title": "Retire kit",
+  "purpose": "End the use of a draft or approved kit version.",
+  "summary": "Retire a draft you will not use or withdraw an approved kit for this visit plan. Its contents and history remain available.",
+  "tasks": [
+    {
+      "title": "Retire a version",
+      "steps": [
+        "Check the visit plan, kit code and version.",
+        "Enter the [[Reason]] and select [[Retire kit]]."
+      ]
+    },
+    {
+      "title": "Check a replacement",
+      "steps": [
+        "After retirement, return to the same visit plan on [[Kits]].",
+        "Review the replacement draft before selecting [[Approve kit]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Retirement is final. You cannot approve the same version again.",
+    "Retiring a draft leaves the approved kit in place.",
+    "Other visit plans keep their own approvals."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Kit contents",
+          "description": "Check the study, protocol version, visit, kit version and status against the sponsor agreement. Review each material and amount in its unit. Container lines show the first test code, specimen type and required condition. A dash marks a component without a specimen requirement."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain the change for the history. Omit names, participant and specimen details and treatment assignments."
+        },
+        {
+          "label": "Retire kit",
+          "description": "Records who retired this version, when and why. If the kit was approved, its code and version disappear from the portal for visits on this plan. A replacement needs its own approval."
+        },
+        {
+          "label": "Cancel",
+          "description": "Leave without saving. If the record has changed, reload it and compare your entries with the current version before trying again."
+        },
+        {
+          "label": "Access",
+          "description": "Assigned study managers and laboratory supervisors can work on their studies. Administrators can work on all studies. A locked study is read-only."
+        },
+        {
+          "label": "Transport",
+          "description": "The reminder appears for refrigerated or frozen specimens. The laboratory decides whether the components meet the stated transport conditions. If no condition was recorded, check the original plan."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/definitions.py",
+    "kits/definition_views.py",
+    "kits/definition_forms.py",
+    "kits/templates/kits/definition_form.html",
+    "studies/forms.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "kits/services.py",
+    "kits/templates/kits/_transport.html",
+    "studies/locked_forms.py",
+    "kits/templates/kits/_lines.html",
+    "studies/services.py",
+    "portalresearch/views.py",
+    "portalresearch/templates/portalresearch/visit.html",
+    "kits/tests/test_seed.py"
+  ]
+}

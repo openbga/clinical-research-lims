@@ -1,0 +1,71 @@
+{
+  "title": "Neues Kit",
+  "purpose": "Erfassen Sie den vereinbarten Kit-Inhalt für eine veröffentlichte Visite.",
+  "summary": "Legen Sie einen Kit-Entwurf für eine Visite in einem veröffentlichten Protokoll an. Jeder erwartete Behälter hat eine Pflichtzeile, auch wenn er für mehrere Tests vorgesehen ist.",
+  "tasks": [
+    {
+      "title": "Kit anlegen",
+      "steps": [
+        "Prüfen Sie Protokollversion und Visite, bevor Sie das Feld [[Kit-Code]] ausfüllen.",
+        "Geben Sie die [[Referenz der Vereinbarung mit dem Sponsor]] ein.",
+        "Wählen Sie für jeden Behälter das Material und geben Sie die Menge für ein Kit ein.",
+        "Geben Sie einen [[Grund]] an und wählen Sie [[Entwurf speichern]]."
+      ]
+    },
+    {
+      "title": "Weitere Version vorbereiten",
+      "steps": [
+        "Verwenden Sie denselben Code, um die Reihe fortzusetzen.",
+        "Ergänzen Sie nach dem Speichern den Entwurf über [[Komponente hinzufügen]], etwa um einen Anforderungsschein."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Der Visitenplan legt die Behälter fest. Hier können Sie keine Behälter hinzufügen oder entfernen.",
+    "Prüfen Sie bei gekühlten oder gefrorenen Proben selbst die Transportanforderungen. Der Hinweis bewertet keine Materialien.",
+    "Prüfzentren sehen das Kit erst nach der Freigabe."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Kit-Code",
+          "description": "Pflichtfeld mit bis zu 40 Zeichen. Beginnen Sie mit einem Buchstaben oder einer Ziffer. Punkte, Bindestriche, Schrägstriche und Unterstriche sind ebenfalls erlaubt. Die nächste Versionsnummer wird pro Code in der Studie automatisch vergeben. Groß- und Kleinschreibung spielen dabei keine Rolle."
+        },
+        {
+          "label": "Referenz der Vereinbarung mit dem Sponsor",
+          "description": "Pflichtangabe mit bis zu 120 Zeichen. Verweisen Sie auf die Vereinbarung mit dem Sponsor über den Inhalt."
+        },
+        {
+          "label": "Material",
+          "description": "Pflichtfeld. Suchen Sie Labormaterialien nach Code oder Beschreibung. Die Treffer erscheinen nach Code sortiert in Gruppen zu 20. Wählen Sie geändertes Material erneut aus. Das Kit behält Code, Beschreibung und Einheit vom Zeitpunkt des Speicherns."
+        },
+        {
+          "label": "Menge",
+          "description": "Erforderliche Menge pro Kit in der gewählten Einheit. Geben Sie einen Wert über null mit bis zu 13 Stellen vor und 3 Stellen nach dem Dezimalpunkt ein."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Begründen Sie die Änderung für den Verlauf. Lassen Sie Namen, Angaben zu Teilnehmenden und Proben sowie Behandlungszuweisungen weg."
+        },
+        {
+          "label": "Entwurf speichern",
+          "description": "Erstellt die Version mit einer Zeile je Behälter. Der erste Testcode kennzeichnet den Behälter. Prüfen Sie je Zeile Probenart und vorgeschriebene Bedingung. Frühere Freigaben bleiben bestehen."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Verlassen Sie das Formular ohne zu speichern. Falls sich der Eintrag geändert hat, laden Sie ihn neu und vergleichen Sie vor dem nächsten Versuch Ihre Angaben mit der aktuellen Version."
+        },
+        {
+          "label": "Zugriff",
+          "description": "Studienleitung und Laboraufsicht können zugewiesene Studien bearbeiten, die Administration alle Studien. Gesperrte Studien sind schreibgeschützt."
+        },
+        {
+          "label": "Transport",
+          "description": "Der Hinweis erscheint bei gekühlten oder gefrorenen Proben. Das Labor entscheidet, ob die Komponenten den angegebenen Transportbedingungen entsprechen. Prüfen Sie bei fehlender Angabe den ursprünglichen Plan."
+        }
+      ]
+    }
+  ]
+}

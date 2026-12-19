@@ -2,6 +2,7 @@
 
 import re
 from datetime import datetime, time, timedelta
+from decimal import Decimal
 
 import pytest
 from django.conf import settings
@@ -15,6 +16,8 @@ from django.utils.html import strip_tags
 from accounts.models import User
 from clients.models import Client, ClientContact, ClientSite, PortalAccess
 from core.models import AccessCapacity, AccessRecord, AuditEvent
+from kits.definitions import approve_definition, create_definition, retire_definition
+from kits.models import Material
 from results.models import Disposition, Quality, RequestDisposition, Result
 from results.tests.factories import make_grouped_visit, release_result
 from specimens import services
@@ -99,6 +102,29 @@ def test_an_undispatched_visit_has_the_right_form_and_no_manifest(client, accoun
     assert b"data-vr-form-page" in form.content and b"<!doctype html>" not in form.content
     assert b"csrfmiddlewaretoken" in form.content and b"Manifest reference" in form.content
     assert b"data-vr-keep" not in form.content
+
+
+def test_site_sees_only_the_approved_kit_code_and_version(client, account, visit, staff):
+    tube = Material.objects.create(
+        code="T-42", description="Internal tube", storage="Dry", unit="tube"
+    )
+    kit = create_definition(
+        actor=staff,
+        plan=visit.plan,
+        code="BASE-42",
+        agreement="Private reference",
+        reason="Internal setup",
+        containers={item.pk: (tube, Decimal(1)) for item in visit.requirements()},
+    )
+    url = visit_url(visit)
+    assert b"BASE-42" not in client.get(url).content
+    kit = approve_definition(staff, kit, expected_revision=kit.revision, reason="Private approval")
+    page = strip_tags(client.get(url).content.decode())
+    assert "BASE-42 · Version 1" in page
+    for hidden in ("Private reference", "Internal setup", "Private approval", "Internal tube"):
+        assert hidden not in page
+    retire_definition(staff, kit, expected_revision=kit.revision, reason="Replace the kit")
+    assert b"BASE-42" not in client.get(url).content
 
 
 def test_dispatch_and_query_reply_preserve_the_original_declaration(client, account, visit):

@@ -161,6 +161,26 @@ register(
 )
 
 
+def _kit_components(request):
+    from accounts.roles import require_role
+    from studies.permissions import MANAGERS
+
+    require_role(request.user, *MANAGERS)
+    return model("kits.Material").objects.all()
+
+
+register(
+    Lookup(
+        "kit-components",
+        _kit_components,
+        ("code", "description"),
+        ("code", "pk"),
+        label=lambda item: f"{item} · {item.unit}",
+        value=lambda item: f"{item.pk}:{item.revision}",
+    )
+)
+
+
 def _storage_units(request):
     from accounts.roles import require_role
     from specimens.permissions import RECEIVE_ROLES

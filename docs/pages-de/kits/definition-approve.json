@@ -1,0 +1,58 @@
+{
+  "title": "Kit freigeben",
+  "purpose": "Geben Sie diese Kit-Version für eine veröffentlichte Visite frei.",
+  "summary": "Geben Sie den Entwurf nach Abgleich mit der Vereinbarung mit dem Sponsor frei. Die Prüfzentren sehen dann Code und Version bei den Visiten dieses Plans.",
+  "tasks": [
+    {
+      "title": "Version freigeben",
+      "steps": [
+        "Prüfen Sie Protokollversion, Visite und Kit-Version.",
+        "Vergleichen Sie alle Materialien und Mengen mit der Vereinbarung.",
+        "Geben Sie einen [[Grund]] an und wählen Sie [[Kit freigeben]]."
+      ]
+    },
+    {
+      "title": "Fehlende Komponente ergänzen",
+      "steps": [
+        "Wählen Sie [[Abbrechen]], damit der Entwurf unverändert bleibt.",
+        "Wählen Sie beim Entwurf [[Komponente hinzufügen]] und prüfen Sie ihn erneut."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Prüfen Sie bei gekühlten oder gefrorenen Proben selbst die Transportanforderungen. Der Hinweis bewertet keine Materialien.",
+    "Eine freigegebene Version lässt sich nicht bearbeiten.",
+    "Die Freigabe für eine Protokollversion lässt frühere Visitenpläne unverändert."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Kit-Inhalt",
+          "description": "Prüfen Sie Studie, Protokollversion, Visite, Kit-Version und Status anhand der Vereinbarung mit dem Sponsor. Prüfen Sie jedes Material und die Menge in der zugehörigen Einheit. Behälterzeilen zeigen den ersten Testcode, die Probenart und die vorgeschriebene Bedingung. Ein Strich kennzeichnet Komponenten ohne Probenanforderung."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Begründen Sie die Änderung für den Verlauf. Lassen Sie Namen, Angaben zu Teilnehmenden und Proben sowie Behandlungszuweisungen weg."
+        },
+        {
+          "label": "Kit freigeben",
+          "description": "Erfasst die Entscheidung zu diesem Entwurf. Pro Visitenplan kann nur ein Kit freigegeben sein. Legen Sie vor dem Wechsel die bisherige Version still. Im Portal sehen Prüfzentren zu berechtigten Visiten nur Kit-Code und Version."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Verlassen Sie das Formular ohne zu speichern. Falls sich der Eintrag geändert hat, laden Sie ihn neu und vergleichen Sie vor dem nächsten Versuch Ihre Angaben mit der aktuellen Version."
+        },
+        {
+          "label": "Zugriff",
+          "description": "Studienleitung und Laboraufsicht können zugewiesene Studien bearbeiten, die Administration alle Studien. Gesperrte Studien sind schreibgeschützt."
+        },
+        {
+          "label": "Transport",
+          "description": "Der Hinweis erscheint bei gekühlten oder gefrorenen Proben. Das Labor entscheidet, ob die Komponenten den angegebenen Transportbedingungen entsprechen. Prüfen Sie bei fehlender Angabe den ursprünglichen Plan."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Añadir componente",
+  "purpose": "Añada un elemento complementario a un borrador de kit.",
+  "summary": "Añada materiales como una hoja de solicitud o una caja de transporte. La visita publicada sigue determinando los recipientes de muestras necesarios.",
+  "tasks": [
+    {
+      "title": "Añadir un elemento",
+      "steps": [
+        "Compruebe el código y la versión del kit.",
+        "Elija el [[Material]] e indique la [[Cantidad]] para un kit.",
+        "Indique el [[Motivo]] y seleccione [[Añadir componente]]."
+      ]
+    },
+    {
+      "title": "Comprobar el borrador",
+      "steps": [
+        "Compare la línea guardada con el acuerdo del patrocinador.",
+        "Repita [[Añadir componente]] para cada elemento adicional."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo puede añadir componentes a borradores.",
+    "Añadir elementos no cambia las existencias del laboratorio.",
+    "Para corregir una línea guardada, retire el borrador y cree otra versión."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Contenido del kit",
+          "description": "Compare el estudio, la versión del protocolo, la visita, la versión del kit y el estado con el acuerdo del patrocinador. Revise cada material y cantidad en su unidad. Las líneas de recipientes indican el código de la primera prueba, el tipo de muestra y la condición requerida. Una raya indica un componente sin requisito de muestra."
+        },
+        {
+          "label": "Material",
+          "description": "Obligatorio. Busque materiales del laboratorio por código o descripción. Los resultados aparecen por orden de código, de 20 en 20. Si el material ha cambiado, elíjalo de nuevo. El kit conserva el código, la descripción y la unidad registrados al guardar la línea."
+        },
+        {
+          "label": "Cantidad",
+          "description": "Cantidad obligatoria por kit en la unidad seleccionada. Introduzca un valor mayor que cero, con hasta 13 cifras antes del punto decimal y 3 después."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique el cambio para el historial. Omita nombres, datos de participantes y muestras y asignaciones de tratamiento."
+        },
+        {
+          "label": "Añadir componente",
+          "description": "Añade una línea a la versión seleccionada y registra quién la añadió, cuándo y por qué. No crea ningún requisito de muestra."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Salga sin guardar. Si el registro ha cambiado, vuelva a cargarlo y compare sus datos con la versión actual antes de intentarlo de nuevo."
+        },
+        {
+          "label": "Acceso",
+          "description": "Los responsables de estudio y supervisores de laboratorio pueden trabajar en los estudios asignados. Los administradores tienen acceso a todos. Un estudio bloqueado es de solo lectura."
+        },
+        {
+          "label": "Transporte",
+          "description": "El aviso aparece para las muestras refrigeradas o congeladas. El laboratorio decide si los componentes cumplen las condiciones de transporte indicadas. Si no consta una condición, consulte el plan original."
+        }
+      ]
+    }
+  ]
+}

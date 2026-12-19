@@ -46,6 +46,10 @@
           "description": "Check the study code and lock status. Select Study to return to the schedule. Assigned study managers and laboratory supervisors can open Metrics even after study lock. Administrators can open it for every study."
         },
         {
+          "label": "Kits",
+          "description": "Assigned study managers and laboratory supervisors, and administrators, can check kit contents and history for each published visit. They can prepare and approve kits only while the study is open."
+        },
+        {
           "label": "From and Through",
           "description": "Both dates are required. The period includes both days in the laboratory’s time zone. Opening Metrics from the study shows the last 30 days including today."
         },
@@ -199,6 +203,7 @@
     "core/forms.py",
     "core/access.py",
     "templates/includes/section_tabs.html",
-    "studies/tests/test_metrics.py"
+    "studies/tests/test_metrics.py",
+    "kits/definition_views.py"
   ]
 }

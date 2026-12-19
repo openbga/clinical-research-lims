@@ -1,0 +1,90 @@
+{
+  "id": "kits-component-add",
+  "routes": [
+    "kit-component-add"
+  ],
+  "title": "Add component",
+  "purpose": "Add one supporting item to a draft kit.",
+  "summary": "Add materials such as a requisition sheet or a transport box. The published visit still determines which specimen containers the kit needs.",
+  "tasks": [
+    {
+      "title": "Add an item",
+      "steps": [
+        "Check the kit code and version.",
+        "Choose the [[Material]] and enter the [[Quantity]] for one kit.",
+        "Enter a [[Reason]] and select [[Add component]]."
+      ]
+    },
+    {
+      "title": "Check the draft",
+      "steps": [
+        "Compare the saved line with the sponsor agreement.",
+        "Repeat [[Add component]] for each further item."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can add components only to drafts.",
+    "Added items leave the laboratory’s stock unchanged.",
+    "To correct a saved line, retire the draft and start a new version."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Kit contents",
+          "description": "Check the study, protocol version, visit, kit version and status against the sponsor agreement. Review each material and amount in its unit. Container lines show the first test code, specimen type and required condition. A dash marks a component without a specimen requirement."
+        },
+        {
+          "label": "Material",
+          "description": "Required. Search laboratory materials by code or description. Results appear in code order, 20 at a time. Choose again if the material changed. The kit keeps the code, description and unit recorded when you saved the line."
+        },
+        {
+          "label": "Quantity",
+          "description": "Required amount per kit in the selected unit. Enter more than zero, with up to 13 digits before the decimal point and 3 after it."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain the change for the history. Omit names, participant and specimen details and treatment assignments."
+        },
+        {
+          "label": "Add component",
+          "description": "Adds a line to the selected version and records who added it, when and why. It creates no new specimen requirement."
+        },
+        {
+          "label": "Cancel",
+          "description": "Leave without saving. If the record has changed, reload it and compare your entries with the current version before trying again."
+        },
+        {
+          "label": "Access",
+          "description": "Assigned study managers and laboratory supervisors can work on their studies. Administrators can work on all studies. A locked study is read-only."
+        },
+        {
+          "label": "Transport",
+          "description": "The reminder appears for refrigerated or frozen specimens. The laboratory decides whether the components meet the stated transport conditions. If no condition was recorded, check the original plan."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/definitions.py",
+    "kits/definition_views.py",
+    "kits/definition_forms.py",
+    "kits/templates/kits/definition_form.html",
+    "studies/forms.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "kits/services.py",
+    "kits/templates/kits/_transport.html",
+    "studies/locked_forms.py",
+    "kits/templates/kits/_lines.html",
+    "core/lookups.py",
+    "studies/services.py"
+  ]
+}

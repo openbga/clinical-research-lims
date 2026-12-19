@@ -337,10 +337,13 @@ def test_edc_receipt_dialog_opens_from_transfer_and_returns_keyboard_focus(page:
 
 def _research_dialog_paths():
     """Use the real demo records at the stages where each form is available."""
+    from decimal import Decimal
+
     from django.contrib.auth.models import Permission
 
     from accounts.models import User
     from accounts.roles import MASKING_CAPABILITY
+    from kits.definitions import create_definition
     from kits.models import Lot, Material
     from results.services import decide_request
     from specimens.models import Discrepancy, Specimen, StorageBox, StorageUnit
@@ -402,7 +405,21 @@ def _research_dialog_paths():
         content=f"transfer,release,status\n{sent},{sent.rows.first().cells['release']},rejected\n".encode(),
     )
     portal_user = User.objects.get(username="demo_client")
+    follow_up = aurora.protocols.get(number=1).plans.get(day=2)
+    tube = Material.objects.get(code="KM-01")
+    kit = create_definition(
+        supervisor,
+        follow_up,
+        code="FOLLOW",
+        agreement="EX-1",
+        reason="Review the follow-up kit",
+        containers={item.pk: (tube, Decimal(1)) for item in follow_up.requirements.all()},
+    )
     staff_targets = {
+        "kit-definition-create": [follow_up.pk],
+        "kit-component-add": [kit.pk],
+        "kit-definition-approve": [kit.pk],
+        "kit-definition-retire": [kit.pk],
         "study-site-results-show": [
             orbit.pk,
             orbit.current_protocol().plans.get(day=1).requirements.get(test_code="MX1").pk,

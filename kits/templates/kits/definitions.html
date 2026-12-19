@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if study.locked %}{% status label=_("Locked") tone="hold" %}{% else %}{% status label=_("Open") tone="info" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ study.code }}</li>
+{% endpage_meta %}{% endblock %}
+{% block content %}
+  {% include "includes/section_tabs.html" with tabs=tabs label=study.code only %}
+  {% if study.locked %}{% include "studies/_locked.html" only %}{% endif %}
+  {% page_toc items=toc %}
+  {% panel title=_("Published visits") heading_id="published" table=True class="mb-3" %}
+    {% list_results items=plans empty_title=_("No published visits") empty_body=_("Publish a protocol before defining a kit.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="published">
+        <thead><tr>
+          <th scope="col">{% translate "Visit" %}</th>
+          <th scope="col">{% translate "Protocol version" %}</th>
+          <th scope="col">{% translate "Approved kit" %}</th>
+          {% if not study.locked %}<th scope="col">{% translate "Action" %}</th>{% endif %}
+        </tr></thead>
+        <tbody>{% for plan in plans %}
+          <tr>
+            <th scope="row" class="vr-wrap vr-break-anywhere">{{ plan }}</th>
+            <td class="vr-wrap vr-break-anywhere">{{ plan.protocol.label }}</td>
+            <td class="vr-wrap vr-break-anywhere">{% if plan.approved %}<a href="?kit={{ plan.approved.pk }}#contents">{{ plan.approved.code }} · {% translate "Version" %} {{ plan.approved.version }}</a>{% else %}—{% endif %}</td>
+            {% if not study.locked %}<td><a class="btn btn-sm btn-outline-secondary" href="{% url 'kit-definition-create' plan.pk %}">{% translate "New kit" %}<span class="visually-hidden"> {{ plan.protocol.label }} · {{ plan }}</span></a></td>{% endif %}
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% panel title=_("Kit versions") heading_id="versions" table=True class="mb-3" %}
+    {% list_results items=kits empty_title=_("No kits yet") empty_body=_("Each kit belongs to one visit in one published protocol version.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="versions">
+        <thead><tr>
+          <th scope="col">{% translate "Kit code" %}</th>
+          <th scope="col">{% translate "Version" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Protocol version" %}</th>
+          <th scope="col">{% translate "Visit" %}</th>
+        </tr></thead>
+        <tbody>{% for item in kits %}
+          <tr>
+            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="?kit={{ item.pk }}#contents"{% if item == kit %} aria-current="true"{% endif %}>{{ item.code }}<span class="visually-hidden"> · {% translate "Version" %} {{ item.version }}</span></a></th>
+            <td>{{ item.version }}</td>
+            <td>{{ item.get_state_display }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ item.plan.protocol.label }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ item.plan }}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% if kit %}
+    {% panel title=_("Kit contents") heading_id="contents" focus_heading=True table=True class="mb-3 vr-break-anywhere" %}
+      {% fill title %}{{ kit.code }} · {% translate "Version" %} {{ kit.version }} · {{ kit.get_state_display }}{% endfill %}
+      {% fill actions %}
+        {% if not study.locked and kit.state != "retired" %}
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'kit-definition-retire' kit.pk %}">{% translate "Retire kit" %}</a>
+          {% if kit.state == "draft" %}
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'kit-component-add' kit.pk %}">{% translate "Add component" %}</a>
+            {% if not approved %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'kit-definition-approve' kit.pk %}">{% translate "Approve kit" %}</a>{% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfill %}
+      {% include "kits/_lines.html" with lines=lines only %}
+      {% fill footer %}
+        {{ kit.plan.protocol.label }} · {{ kit.plan }} · {% translate "Sponsor agreement reference" %} · {{ kit.agreement }}
+        {% if not study.locked and kit.state == "draft" and approved %}<div>{% translate "Retire the approved kit for this visit plan first." %}</div>{% endif %}
+      {% endfill %}
+    {% endpanel %}
+    {% if cold and kit.state == "draft" %}{% include "kits/_transport.html" only %}{% endif %}
+    {% history_panel events=history heading_id="history" class="vr-break-anywhere" %}
+      {% for event in history %}
+        {% history_item title=event.title at=event.occurred_at actor=event.actor reason=event.reason detail=event.after.component.code %}
+      {% endfor %}
+    {% endhistory_panel %}
+  {% endif %}
+{% endblock %}

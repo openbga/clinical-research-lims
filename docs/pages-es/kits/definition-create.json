@@ -1,0 +1,71 @@
+{
+  "title": "Nuevo kit",
+  "purpose": "Registre el contenido acordado del kit para una visita publicada.",
+  "summary": "Cree un borrador de kit para una visita de un protocolo publicado. Cada recipiente previsto tiene una línea obligatoria aunque se use en varias pruebas.",
+  "tasks": [
+    {
+      "title": "Definir un kit",
+      "steps": [
+        "Compruebe la versión del protocolo y la visita antes de introducir el [[Código del kit]].",
+        "Indique la [[Referencia del acuerdo con el patrocinador]].",
+        "Para cada recipiente, elija el material e indique la cantidad necesaria para un kit.",
+        "Indique el [[Motivo]] y seleccione [[Guardar borrador]]."
+      ]
+    },
+    {
+      "title": "Preparar otra versión",
+      "steps": [
+        "Reutilice el código para continuar la misma serie.",
+        "Tras guardar, use [[Añadir componente]] en el borrador para incluir otros elementos como una hoja de solicitud."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El plan de la visita determina los recipientes. Aquí no puede añadir ni quitar ninguno.",
+    "Para muestras refrigeradas o congeladas, compruebe los requisitos de transporte. El aviso no evalúa los materiales.",
+    "Los centros solo ven el kit tras su aprobación."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Código del kit",
+          "description": "Obligatorio, hasta 40 caracteres. Empiece con una letra o un dígito. También se admiten puntos, guiones, barras y guiones bajos. El sistema asigna la siguiente versión de cada código del estudio sin distinguir mayúsculas y minúsculas."
+        },
+        {
+          "label": "Referencia del acuerdo con el patrocinador",
+          "description": "Referencia obligatoria al acuerdo con el patrocinador sobre el contenido, hasta 120 caracteres."
+        },
+        {
+          "label": "Material",
+          "description": "Obligatorio. Busque materiales del laboratorio por código o descripción. Los resultados aparecen por orden de código, de 20 en 20. Si el material ha cambiado, elíjalo de nuevo. El kit conserva el código, la descripción y la unidad registrados al guardar la línea."
+        },
+        {
+          "label": "Cantidad",
+          "description": "Cantidad obligatoria por kit en la unidad seleccionada. Introduzca un valor mayor que cero, con hasta 13 cifras antes del punto decimal y 3 después."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique el cambio para el historial. Omita nombres, datos de participantes y muestras y asignaciones de tratamiento."
+        },
+        {
+          "label": "Guardar borrador",
+          "description": "Crea la versión con una línea por recipiente, identificado por el código de la primera prueba. Compruebe el tipo de muestra y la condición requerida en cada línea. Un borrador mantiene las aprobaciones anteriores."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Salga sin guardar. Si el registro ha cambiado, vuelva a cargarlo y compare sus datos con la versión actual antes de intentarlo de nuevo."
+        },
+        {
+          "label": "Acceso",
+          "description": "Los responsables de estudio y supervisores de laboratorio pueden trabajar en los estudios asignados. Los administradores tienen acceso a todos. Un estudio bloqueado es de solo lectura."
+        },
+        {
+          "label": "Transporte",
+          "description": "El aviso aparece para las muestras refrigeradas o congeladas. El laboratorio decide si los componentes cumplen las condiciones de transporte indicadas. Si no consta una condición, consulte el plan original."
+        }
+      ]
+    }
+  ]
+}

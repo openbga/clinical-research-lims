@@ -28,6 +28,9 @@
       <dl class="vr-facts">
         {% fact label=_("Site") %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
         {% fact label=_("Protocol version") value=visit.plan.protocol.label %}
+        {% if kit %}
+          {% fact label=_("Collection kit") %}<span class="vr-id vr-id-wrap">{{ kit.code }}</span> · {% blocktranslate with version=kit.version %}Version {{ version }}{% endblocktranslate %}{% endfact %}
+        {% endif %}
         {% if visit.shipment %}
           {% fact label=_("Manifest reference") value=visit.shipment.reference class="vr-id vr-id-wrap" wide=True %}
         {% endif %}

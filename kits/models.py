@@ -1,4 +1,4 @@
-"""Laboratory stock, independent of any study or site."""
+"""Laboratory inventory and versioned kit contents for published visit plans."""
 
 from decimal import Decimal
 
@@ -7,6 +7,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from studies.models import validate_code
 
@@ -75,3 +76,54 @@ class Lot(models.Model):
         if self.expiry and self.expiry <= today:
             return _("Expired")
         return None
+
+
+class KitDefinition(models.Model):
+    class State(models.TextChoices):
+        DRAFT = "draft", _("Draft")
+        APPROVED = "approved", pgettext_lazy("kit status", "Approved")
+        RETIRED = "retired", pgettext_lazy("kit status", "Retired")
+
+    study = models.ForeignKey("studies.Study", on_delete=models.PROTECT)
+    plan = models.ForeignKey("studies.VisitPlan", on_delete=models.PROTECT, related_name="kits")
+    code = models.CharField(_("Kit code"), max_length=40, validators=[validate_code])
+    version = models.PositiveIntegerField()
+    agreement = models.CharField(_("Sponsor agreement reference"), max_length=120)
+    state = models.CharField(max_length=10, choices=State, default=State.DRAFT)
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                models.F("study"),
+                models.functions.Upper("code"),
+                models.F("version"),
+                name="kit_study_version",
+            ),
+            models.UniqueConstraint(
+                fields=["plan"], condition=models.Q(state="approved"), name="kit_approved_plan"
+            ),
+        ]
+
+
+class KitLine(models.Model):
+    """A null container denotes a supporting component. Lines keep the chosen unit."""
+
+    definition = models.ForeignKey(KitDefinition, related_name="lines", on_delete=models.PROTECT)
+    container = models.ForeignKey("studies.Requirement", null=True, on_delete=models.PROTECT)
+    material = models.ForeignKey(Material, on_delete=models.PROTECT)
+    code = models.CharField(max_length=40)
+    description = models.CharField(max_length=160)
+    unit = models.CharField(max_length=32)
+    quantity = models.DecimalField(_("Quantity"), max_digits=16, decimal_places=3)
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["definition", "container"], name="kit_one_line_per_container"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(quantity__gt=0), name="kit_positive_quantity"
+            ),
+        ]

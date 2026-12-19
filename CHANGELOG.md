@@ -8,6 +8,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### High impact
 
+- **Added:** Define kits for published visits (2026-12-19, Studies)
+
+  Study managers and supervisors can approve kit contents for each visit plan. Sites see the approved kit code and version.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations to add kit definitions and their component lines.
+
+  </details>
+
 - **Added:** Track kit materials and lots (2026-12-19, Kit materials)
 
   Check stock and upcoming expiries, record receipts and see why a lot was quarantined or withdrawn.

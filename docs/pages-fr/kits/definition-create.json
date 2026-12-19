@@ -1,0 +1,71 @@
+{
+  "title": "Nouveau kit",
+  "purpose": "Enregistrez le contenu convenu du kit pour une visite publiée.",
+  "summary": "Créez un brouillon de kit pour une visite d’un protocole publié. Chaque contenant attendu a une ligne obligatoire, même si plusieurs analyses le partagent.",
+  "tasks": [
+    {
+      "title": "Définir un kit",
+      "steps": [
+        "Vérifiez la version du protocole et la visite avant de saisir le [[Code du kit]].",
+        "Saisissez la [[Référence de l’accord avec le promoteur]].",
+        "Pour chaque contenant, choisissez le matériel et saisissez la quantité nécessaire pour un kit.",
+        "Indiquez le [[Motif]] et sélectionnez [[Enregistrer le brouillon]]."
+      ]
+    },
+    {
+      "title": "Préparer une autre version",
+      "steps": [
+        "Réutilisez le code pour poursuivre la même série.",
+        "Après l’enregistrement, utilisez [[Ajouter un composant]] sur le brouillon pour y inclure, par exemple, une fiche de demande."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le plan de visite détermine les contenants. Vous ne pouvez ni en ajouter ni en retirer ici.",
+    "Pour les échantillons réfrigérés ou congelés, vérifiez les exigences de transport. Le rappel ne juge pas le matériel.",
+    "Le kit apparaît pour les centres après approbation."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Code du kit",
+          "description": "Obligatoire, 40 caractères maximum. Commencez par une lettre ou un chiffre. Les points, traits d’union, barres obliques et tirets bas sont aussi admis. La version suivante est attribuée automatiquement par code dans l’étude, sans distinction de casse."
+        },
+        {
+          "label": "Référence de l’accord avec le promoteur",
+          "description": "Référence obligatoire de l’accord avec le promoteur sur le contenu, 120 caractères maximum."
+        },
+        {
+          "label": "Matériel",
+          "description": "Obligatoire. Recherchez le matériel du laboratoire par code ou description. Les résultats apparaissent par ordre de code, par groupes de 20. Si le matériel a changé, sélectionnez-le à nouveau. Le kit conserve le code, la description et l’unité à la date d’enregistrement de la ligne."
+        },
+        {
+          "label": "Quantité",
+          "description": "Quantité requise par kit dans l’unité choisie. Saisissez une valeur supérieure à zéro avec au plus 13 chiffres avant le point décimal et 3 après."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 500 caractères maximum. Expliquez le changement pour l’historique. Omettez les noms, les détails sur les participants et les échantillons et les traitements attribués."
+        },
+        {
+          "label": "Enregistrer le brouillon",
+          "description": "Crée la version avec une ligne par contenant, identifié par le code de la première analyse. Vérifiez le type d’échantillon et la condition requise sur chaque ligne. Le brouillon conserve les approbations antérieures."
+        },
+        {
+          "label": "Annuler",
+          "description": "Quittez sans enregistrer. Si la fiche a changé, rechargez-la et comparez vos saisies avec la version actuelle avant de réessayer."
+        },
+        {
+          "label": "Accès",
+          "description": "Les responsables d’étude et superviseurs de laboratoire peuvent intervenir sur les études qui leur sont affectées. Les administrateurs ont accès à toutes les études. Une étude verrouillée est en lecture seule."
+        },
+        {
+          "label": "Transport",
+          "description": "Le rappel apparaît pour les échantillons réfrigérés ou congelés. Le laboratoire détermine si les composants répondent aux conditions de transport indiquées. Si aucune condition n’a été enregistrée, vérifiez le plan d’origine."
+        }
+      ]
+    }
+  ]
+}

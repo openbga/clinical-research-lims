@@ -1,0 +1,85 @@
+{
+  "title": "Kits",
+  "purpose": "Vérifiez et approuvez le contenu des kits par version du protocole et par visite.",
+  "summary": "Retrouvez le kit que le centre voit pour une visite publiée. Vérifiez le matériel et l’historique de chaque version ou créez un brouillon.",
+  "tasks": [
+    {
+      "title": "Trouver le kit approuvé",
+      "steps": [
+        "Vérifiez la version du protocole, le nom de la visite et le moment prévu.",
+        "Sélectionnez le code de la version correspondante pour vérifier son contenu.",
+        "Consultez l’[[Historique]] pour connaître l’auteur et le motif de chaque décision."
+      ]
+    },
+    {
+      "title": "Préparer un kit",
+      "steps": [
+        "Sélectionnez [[Nouveau kit]] en regard de la visite.",
+        "Enregistrez le brouillon avec le matériel et la quantité convenus pour chaque contenant.",
+        "Utilisez [[Ajouter un composant]] pour chaque élément supplémentaire.",
+        "Vérifiez tout le contenu avant de sélectionner [[Approuver le kit]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le dernier brouillon peut différer de la version présentée aux centres.",
+    "Un amendement crée des plans de visite distincts. Les visites antérieures conservent le kit approuvé pour leur plan.",
+    "La définition d’un kit laisse le stock inchangé."
+  ],
+  "sections": [
+    {
+      "title": "Visites et versions",
+      "items": [
+        {
+          "label": "Étude",
+          "description": "Vérifiez le code et le statut de verrouillage de l’étude. Choisissez Étude pour afficher le calendrier ou Indicateurs pour comparer l’activité des centres."
+        },
+        {
+          "label": "Visites publiées",
+          "description": "Chaque ligne précise une version publiée du protocole, la visite et son moment, si indiqué. Le lien du kit approuvé ouvre son contenu. Un tiret indique qu’aucune version n’est approuvée. Si le tableau est vide, publiez d’abord un protocole."
+        },
+        {
+          "label": "Versions des kits",
+          "description": "Les versions sont regroupées par version du protocole et par visite, le protocole le plus récent en premier. Vérifiez le statut à côté du code et du numéro de version du kit. Sélectionnez un code pour voir cette version. Le dernier kit créé s’affiche par défaut."
+        },
+        {
+          "label": "Contenu du kit",
+          "description": "Vérifiez l’étude, la version du protocole, la visite, la version du kit et le statut à l’aide de l’accord du promoteur. Vérifiez chaque matériel et sa quantité dans l’unité indiquée. Les lignes des contenants précisent le code de la première analyse, le type d’échantillon et la condition requise. Un tiret indique un composant sans exigence d’échantillon."
+        },
+        {
+          "label": "Historique",
+          "description": "Indique qui a modifié la version sélectionnée, quand et pourquoi. L’ouverture de cet onglet enregistre l’accès à l’étude, au kit sélectionné et à son historique."
+        },
+        {
+          "label": "Transport",
+          "description": "Le rappel apparaît sur les brouillons pour les échantillons réfrigérés ou congelés. Le laboratoire détermine si les composants répondent aux conditions de transport indiquées. Si aucune condition n’a été enregistrée, vérifiez le plan d’origine."
+        }
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Accès",
+          "description": "Les responsables d’étude et superviseurs de laboratoire peuvent intervenir sur les études qui leur sont affectées. Les administrateurs ont accès à toutes les études. Une étude verrouillée est en lecture seule."
+        },
+        {
+          "label": "Nouveau kit",
+          "description": "Crée un brouillon. Réutilisez le code pour une nouvelle version dans la même étude. Les lignes enregistrées ne peuvent être ni supprimées ni modifiées."
+        },
+        {
+          "label": "Ajouter un composant",
+          "description": "Ajoute un matériel et une quantité au brouillon sans ajouter de contenant d’échantillon."
+        },
+        {
+          "label": "Approuver le kit",
+          "description": "Rend le code et la version du brouillon visibles sur les visites autorisées du portail pour ce plan. Un seul kit peut être approuvé par plan."
+        },
+        {
+          "label": "Retirer le kit",
+          "description": "Clôt définitivement un brouillon ou met fin à l’approbation. Retirez la version approuvée avant d’en approuver une autre pour le même plan. Chaque action exige un motif."
+        }
+      ]
+    }
+  ]
+}

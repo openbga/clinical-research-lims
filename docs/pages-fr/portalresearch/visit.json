@@ -8,6 +8,7 @@
       "steps": [
         "Vérifiez le code du participant, la date prévue et le [[Centre]] d’après vos dossiers.",
         "Vérifiez la [[Version du protocole]] et comparez les [[Codes d’analyse]] des [[Contenants attendus]] aux contenants à expédier.",
+        "Si le champ [[Kit de prélèvement]] apparaît, comparez le code et la version avec ceux du kit prévu.",
         "Sélectionnez [[Enregistrer l’expédition]] pour saisir la déclaration du centre."
       ]
     },
@@ -60,6 +61,10 @@
         {
           "label": "Version du protocole",
           "description": "Calendrier publié utilisé pour cette visite. Les versions ultérieures ne modifient pas ses exigences."
+        },
+        {
+          "label": "Kit de prélèvement",
+          "description": "Code et version du kit approuvé pour cette visite dans la version du protocole qui lui est associée. Si aucun kit n’est approuvé, le champ est masqué. Il ne confirme pas quel kit le centre a utilisé."
         },
         {
           "label": "Référence du manifeste",

@@ -24,6 +24,27 @@ stock from tomorrow through the displayed date, including those in quarantine or
 The deployment setting `KIT_EXPIRY_DAYS` defaults to 60 days. Set it to zero to leave the
 list empty. Keep study and personal details out of inventory records.
 
+## Define a visit kit
+
+1. As **Study manager** or **Laboratory supervisor**, open **Studies**, then
+   `AURORA-01` and **Kits**. Compare the two approved baseline kits. Version 1 of
+   `AUR-BASE` belongs to protocol 1.0 and version 2 belongs to protocol 2.0. Each
+   includes two expected containers, a requisition sheet and a transport box.
+2. Choose **New kit** for **Follow-up** in protocol 1.0. Enter an invented kit code,
+   sponsor agreement reference and reason. Choose a material and quantity for each
+   container. Tests that share a container have one line, identified by its first test.
+3. Choose **Save draft**, then **Add component** for each additional item. Check the
+   contents against the agreement, including any transport conditions. The laboratory
+   decides whether the kit is suitable. Choose **Approve kit** and give a reason.
+4. As **Site coordinator** for the whole organization, open **Study visits** and
+   the baseline visit for `A-001`. The visit shows `AUR-BASE` version 1 because it
+   still follows protocol 1.0. The site cannot see the agreement or kit history.
+
+To correct a kit, create another draft with the same code. Each study numbers versions
+separately for each code. Retire the previous approval for that plan before approving
+its replacement. Retirement is final and leaves other plans unchanged. Defining and
+approving kits has no effect on stock. Locked studies keep their kits read-only.
+
 ## A missing container
 
 1. Sign in as **Laboratory supervisor**. The dashboard counts work in assigned studies.

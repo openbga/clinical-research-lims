@@ -70,6 +70,10 @@
           "description": "Assigned study managers and laboratory supervisors, and administrators, can compare counts and median times by site and download a CSV, even after study lock. The Study tab returns to the schedule."
         },
         {
+          "label": "Kits",
+          "description": "Assigned study managers and laboratory supervisors, and administrators, can check kit contents and history for each published visit. They can prepare and approve kits only while the study is open."
+        },
+        {
           "label": "Study transfers",
           "description": "Available to assigned data managers and supervisors, and to administrators. Opens this study’s sponsor transfer workspace. When the study has protected tests, this link also requires an effective named grant for the study."
         },
@@ -203,6 +207,7 @@
     "studies/tests/test_storage_conditions.py",
     "studies/site_results.py",
     "studies/site_result_views.py",
-    "studies/metric_views.py"
+    "studies/metric_views.py",
+    "kits/definition_views.py"
   ]
 }
