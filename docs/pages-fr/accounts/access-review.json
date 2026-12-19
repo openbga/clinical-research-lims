@@ -1,0 +1,133 @@
+{
+  "title": "Revue des accès",
+  "purpose": "Vérifiez quels comptes ont encore besoin d’un accès et consignez le résultat pour chacun.",
+  "summary": "Seuls les administrateurs peuvent vérifier ici les comptes du personnel et du portail. Comparez les accès actuels aux conclusions précédentes, consignez vos décisions ou téléchargez une revue.",
+  "tasks": [
+    {
+      "title": "Enregistrer une revue des accès",
+      "steps": [
+        "Vérifiez chaque ligne du tableau [[Accès des comptes]], y compris la colonne [[Résultat précédent]].",
+        "Renseignez le champ [[Début de la période]] et vérifiez le champ [[Fin de la période]].",
+        "Dans [[Comptes modifiés]], saisissez par ligne un nom d’utilisateur, un espace et la référence du changement. Laissez le champ vide si rien n’a changé.",
+        "Ajoutez une [[Note de revue]], confirmez la vérification de tous les comptes et sélectionnez [[Enregistrer la revue]]."
+      ]
+    },
+    {
+      "title": "Repérer les comptes à vérifier en priorité",
+      "steps": [
+        "Dans [[Rechercher des comptes]], indiquez le nombre minimal de jours depuis la dernière connexion ou le délai souhaité pour repérer les autorisations qui arrivent à échéance.",
+        "Sélectionnez [[Appliquer]]. Utilisez [[Effacer les filtres]] pour revenir à la revue complète."
+      ]
+    },
+    {
+      "title": "Conserver une copie",
+      "steps": [
+        "Pour les accès actuels, sélectionnez [[Télécharger le CSV des comptes]] après avoir appliqué les filtres souhaités.",
+        "Pour une revue antérieure, repérez-la dans [[Revues enregistrées]] et sélectionnez [[Télécharger le CSV]] sur cette ligne."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La revue ne modifie aucun accès. Effectuez les changements séparément sur les pages de gestion des comptes, des études ou des accès au portail.",
+    "Les dates définissent la période examinée. La liste enregistrée présente les accès au moment de l’enregistrement de la revue.",
+    "Les revues sont définitives. Évitez toute information personnelle ou donnée d’étude dans les notes et les références."
+  ],
+  "sections": [
+    {
+      "title": "Rechercher des comptes",
+      "items": [
+        {
+          "label": "Jours depuis la dernière connexion (minimum)",
+          "description": "Facultatif, de 1 à 36 500 jours calendaires dans le fuseau horaire du laboratoire. Inclut les comptes sans aucune connexion."
+        },
+        {
+          "label": "Autorisations qui expirent dans les prochains jours",
+          "description": "Facultatif, de 0 à 36 500 jours. Recherche les autorisations directes ou les accès au portail encore valides dont le dernier jour se situe dans cet intervalle, aujourd’hui compris. Entrez 0 pour aujourd’hui uniquement."
+        },
+        {
+          "label": "Appliquer",
+          "description": "Les deux filtres se cumulent. Une valeur incorrecte masque les lignes jusqu’à sa correction. Si aucun compte ne correspond, élargissez la recherche ou effacez les filtres."
+        },
+        {
+          "label": "Effacer les filtres",
+          "description": "Rétablit la liste complète et le formulaire de revue. Appliquer ou effacer les filtres quitte le formulaire sans l’enregistrer."
+        }
+      ]
+    },
+    {
+      "title": "Accès des comptes",
+      "items": [
+        {
+          "label": "Compte",
+          "description": "Les comptes qui correspondent aux filtres apparaissent par nom d’utilisateur, y compris les comptes inactifs. Le total indique le nombre de lignes affichées. Un compte inactif ne permet aucune connexion."
+        },
+        {
+          "label": "Rôles et autorisations",
+          "description": "Rôles attribués et origine de chaque autorisation, directe ou par groupe. Une autorisation directe peut avoir un dernier jour. Après son expiration, un groupe peut toujours accorder la même autorisation."
+        },
+        {
+          "label": "Affectations aux études",
+          "description": "Seuls les codes d’étude apparaissent. Les affectations terminées sont signalées. Les administrateurs peuvent travailler sur toutes les études sans affectation."
+        },
+        {
+          "label": "Organisation et centres",
+          "description": "Pour les comptes du portail, l’organisation cliente et les centres couverts par l’autorisation, tous, certains ou aucun. Le dernier jour ou la fin de validité concerne toute l’autorisation. Seuls les centres actifs sont accessibles avec une autorisation en cours. Les numéros après # distinguent les organisations et les sites de même nom. Les éléments inactifs sont signalés."
+        },
+        {
+          "label": "Dernière connexion",
+          "description": "Date et heure de la dernière connexion à l’heure locale du laboratoire. La mention Jamais indique qu’aucune connexion n’est enregistrée. La revue inclut les connexions effectuées jusqu’à son enregistrement."
+        },
+        {
+          "label": "Résultat précédent",
+          "description": "La dernière revue indique Maintenu ou Modifié avec une référence. Un tiret indique que le compte ne figurait pas dans la revue précédente ou qu’aucune revue n’a encore été enregistrée."
+        }
+      ]
+    },
+    {
+      "title": "Enregistrer la revue",
+      "items": [
+        {
+          "label": "Début de la période",
+          "description": "Premier jour de la période examinée. Obligatoire."
+        },
+        {
+          "label": "Fin de la période",
+          "description": "Obligatoire. Par défaut, la date du jour. Choisissez une date entre le début de la période et aujourd’hui, bornes comprises."
+        },
+        {
+          "label": "Comptes modifiés",
+          "description": "Facultatif. Recopiez chaque nom d’utilisateur concerné une seule fois, suivi d’un espace et d’une référence, par exemple demo_analyst REF-42. Les lignes vides sont ignorées. Pour tous les autres comptes, l’accès est enregistré comme maintenu."
+        },
+        {
+          "label": "Note de revue",
+          "description": "Obligatoire, jusqu’à 1 000 caractères. Résumez les conclusions de la revue dans son ensemble."
+        },
+        {
+          "label": "J’ai vérifié tous les comptes et maintenu les accès de ceux que je n’ai pas indiqués comme modifiés.",
+          "description": "Obligatoire. Confirmez que vous avez vérifié tous les comptes et indiqué tous les changements."
+        },
+        {
+          "label": "Enregistrer la revue",
+          "description": "Disponible uniquement sans filtre. Enregistre tous les comptes et résultats ensemble. Si les données des comptes ou la dernière revue ont changé, rechargez la page et comparez avant de réessayer. Les revues enregistrées ne peuvent être ni modifiées ni supprimées."
+        }
+      ]
+    },
+    {
+      "title": "Revues enregistrées",
+      "items": [
+        {
+          "label": "Date d’enregistrement",
+          "description": "L’historique est vide au départ. La revue la plus récente figure en premier avec la date et l’heure du laboratoire, le nom d’utilisateur de la personne responsable, la période et la note. Les filtres ne modifient pas cet historique."
+        },
+        {
+          "label": "Télécharger le CSV des comptes",
+          "description": "Disponible si des comptes correspondent aux filtres. Exporte les accès actuels selon les filtres appliqués, y compris les affectations actives et terminées. Chaque téléchargement est enregistré."
+        },
+        {
+          "label": "Télécharger le CSV",
+          "description": "Exporte tous les comptes tels qu’ils figuraient dans cette revue, avec les résultats, les références, le responsable, la date et l’heure, la période et la note. Ce téléchargement est également enregistré."
+        }
+      ]
+    }
+  ]
+}

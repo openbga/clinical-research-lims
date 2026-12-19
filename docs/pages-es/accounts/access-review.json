@@ -1,0 +1,133 @@
+{
+  "title": "Revisión de accesos",
+  "purpose": "Compruebe qué cuentas siguen necesitando acceso y registre el resultado para cada una.",
+  "summary": "Solo los administradores pueden revisar aquí las cuentas del personal y del portal. Compare los accesos actuales con los resultados anteriores, registre sus decisiones o descargue una revisión.",
+  "tasks": [
+    {
+      "title": "Registrar una revisión de accesos",
+      "steps": [
+        "Revise cada fila de [[Accesos de las cuentas]], incluido el [[Resultado anterior]].",
+        "Indique el [[Inicio del período]] y compruebe el [[Fin del período]].",
+        "En [[Cuentas modificadas]], escriba en cada línea un nombre de usuario y la referencia del cambio separados por un espacio. Si no hubo cambios, deje el campo vacío.",
+        "Añada una [[Nota de revisión]], confirme que ha comprobado todas las cuentas y seleccione [[Registrar revisión]]."
+      ]
+    },
+    {
+      "title": "Buscar cuentas prioritarias",
+      "steps": [
+        "En [[Buscar cuentas]], indique el mínimo de días desde el último inicio de sesión o los días que desea consultar para detectar próximos vencimientos.",
+        "Seleccione [[Aplicar]]. Use [[Borrar filtros]] para volver a la revisión completa."
+      ]
+    },
+    {
+      "title": "Guardar una copia",
+      "steps": [
+        "Para obtener los accesos actuales, seleccione [[Descargar CSV de cuentas]] tras aplicar los filtros que necesite.",
+        "Para obtener una revisión anterior, búsquela en [[Revisiones registradas]] y seleccione [[Descargar CSV]] en esa fila."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Registrar una revisión no modifica los accesos. Haga los cambios por separado donde gestione las cuentas, los estudios o los permisos del portal.",
+    "Las fechas indican el período revisado. La lista guardada muestra los accesos en el momento de registrar la revisión.",
+    "Las revisiones son permanentes. Evite incluir datos personales o detalles de estudios en notas y referencias."
+  ],
+  "sections": [
+    {
+      "title": "Buscar cuentas",
+      "items": [
+        {
+          "label": "Días desde el último inicio de sesión (mínimo)",
+          "description": "Opcional, de 1 a 36.500 días naturales según la zona horaria del laboratorio. Incluye las cuentas que nunca han iniciado sesión."
+        },
+        {
+          "label": "Permisos que vencen en los próximos días",
+          "description": "Opcional, de 0 a 36.500 días. Busca permisos directos o del portal aún vigentes cuyo último día esté dentro del intervalo, incluido hoy. Indique 0 para limitarlo a hoy."
+        },
+        {
+          "label": "Aplicar",
+          "description": "Los dos filtros se combinan. Si un valor no es válido, se ocultan las filas hasta que lo corrija. Si no hay coincidencias, amplíe la búsqueda o borre los filtros."
+        },
+        {
+          "label": "Borrar filtros",
+          "description": "Vuelve a mostrar todas las cuentas y el formulario de revisión. Al aplicar o borrar filtros, se sale del formulario sin guardarlo."
+        }
+      ]
+    },
+    {
+      "title": "Accesos de las cuentas",
+      "items": [
+        {
+          "label": "Cuenta",
+          "description": "Los nombres de usuario que coinciden aparecen ordenados, incluidas las cuentas inactivas. El total indica cuántas filas se muestran. Las cuentas inactivas no pueden iniciar sesión."
+        },
+        {
+          "label": "Roles y permisos",
+          "description": "Roles asignados y origen de cada permiso, directo o por grupo. Un permiso directo puede tener un último día. Un permiso finalizado ya no da acceso, aunque un grupo puede seguir otorgando el mismo permiso."
+        },
+        {
+          "label": "Asignaciones a estudios",
+          "description": "Solo se muestran los códigos de estudio. Se señalan las asignaciones finalizadas. Los administradores pueden trabajar en todos los estudios sin una asignación."
+        },
+        {
+          "label": "Organización y centros",
+          "description": "En las cuentas del portal se indica la organización cliente y el alcance del permiso, que puede abarcar todos los centros, algunos o ninguno. El último día o el estado finalizado se aplica a todo el permiso. Un permiso vigente solo da acceso a centros activos. Los números tras # distinguen organizaciones y centros con el mismo nombre. Se indican los inactivos."
+        },
+        {
+          "label": "Último inicio de sesión",
+          "description": "Fecha y hora del último inicio de sesión según el horario del laboratorio. Si no consta ninguno, aparece Nunca. La revisión incluye los inicios de sesión hasta el momento de guardarla."
+        },
+        {
+          "label": "Resultado anterior",
+          "description": "La última revisión indica Sin cambios o Modificado con una referencia. Un guion indica que la cuenta no figuraba en la revisión anterior o que aún no hay revisiones."
+        }
+      ]
+    },
+    {
+      "title": "Registrar revisión",
+      "items": [
+        {
+          "label": "Inicio del período",
+          "description": "Primer día del período revisado. Obligatorio."
+        },
+        {
+          "label": "Fin del período",
+          "description": "Obligatorio. Por defecto es hoy. Elija una fecha entre el inicio del período y hoy, ambos incluidos."
+        },
+        {
+          "label": "Cuentas modificadas",
+          "description": "Opcional. Copie cada nombre de usuario modificado una sola vez, seguido de un espacio y una referencia, por ejemplo demo_analyst REF-42. Las líneas vacías se omiten. Las demás cuentas se registran sin cambios."
+        },
+        {
+          "label": "Nota de revisión",
+          "description": "Obligatoria, hasta 1000 caracteres. Resuma las conclusiones de toda la revisión."
+        },
+        {
+          "label": "He revisado todas las cuentas y he mantenido los accesos de las que no indiqué como modificadas.",
+          "description": "Obligatorio. Confirme que ha revisado todas las cuentas e indicado todos los cambios."
+        },
+        {
+          "label": "Registrar revisión",
+          "description": "Solo se puede registrar sin filtros. Guarda todas las cuentas y sus resultados juntos. Si cambian los datos de las cuentas o la última revisión, vuelva a cargar la página y compare antes de enviar de nuevo. Las revisiones guardadas no se pueden editar ni eliminar."
+        }
+      ]
+    },
+    {
+      "title": "Revisiones registradas",
+      "items": [
+        {
+          "label": "Fecha de registro",
+          "description": "El historial comienza vacío. Muestra primero la revisión más reciente, con la fecha y hora del laboratorio, nombre de usuario del revisor, período y nota. Los filtros no afectan al historial."
+        },
+        {
+          "label": "Descargar CSV de cuentas",
+          "description": "Disponible si hay cuentas que coinciden con los filtros. Exporta los accesos actuales según los filtros aplicados, incluidas las asignaciones activas y finalizadas. Cada descarga queda registrada."
+        },
+        {
+          "label": "Descargar CSV",
+          "description": "Exporta todas las cuentas tal como se registraron en esa revisión, con resultados, referencias, revisor, fecha y hora, período y nota. Esta descarga también queda registrada."
+        }
+      ]
+    }
+  ]
+}

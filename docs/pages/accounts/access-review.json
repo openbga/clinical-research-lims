@@ -1,0 +1,151 @@
+{
+  "id": "accounts-access-review",
+  "routes": [
+    "access-review"
+  ],
+  "title": "Access review",
+  "purpose": "Check which accounts still need access and record the outcome for each one.",
+  "summary": "Only administrators can review staff and portal accounts here. Compare current access with the previous findings, record your decisions or download a review.",
+  "tasks": [
+    {
+      "title": "Record an access review",
+      "steps": [
+        "Check every row in [[Account access]], including [[Previous outcome]].",
+        "Enter [[Period start]] and check [[Period end]].",
+        "In [[Changed accounts]], enter one username and change reference per line, separated by a space. Leave it blank if nothing changed.",
+        "Add a [[Review note]], confirm that you checked every account and select [[Record review]]."
+      ]
+    },
+    {
+      "title": "Find accounts to check first",
+      "steps": [
+        "In [[Find accounts]], enter the minimum days since sign-in or the number of days to look ahead for grants ending soon.",
+        "Select [[Apply]]. Use [[Clear filters]] to return to the full review."
+      ]
+    },
+    {
+      "title": "Save a copy",
+      "steps": [
+        "For current access, select [[Download accounts CSV]] after applying any filters.",
+        "For a past review, find it under [[Recorded reviews]] and select [[Download CSV]] in that row."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Recording a review never changes access. Make any changes separately where you manage accounts, studies or portal grants.",
+    "The dates describe the period you reviewed. The saved list shows access when you recorded the review.",
+    "Reviews are permanent. Keep personal information and study details out of notes and references."
+  ],
+  "sections": [
+    {
+      "title": "Find accounts",
+      "items": [
+        {
+          "label": "Days since last sign-in (at least)",
+          "description": "Optional, 1 to 36,500 calendar days in the laboratory’s time zone. Includes accounts that have never signed in."
+        },
+        {
+          "label": "Grants ending within days",
+          "description": "Optional, 0 to 36,500 days. Finds direct capabilities or portal grants still in force whose last day falls within this interval, including today. Enter 0 for today only."
+        },
+        {
+          "label": "Apply",
+          "description": "Both filters apply together. Invalid values hide the rows until corrected. If no accounts match, widen the search or clear the filters."
+        },
+        {
+          "label": "Clear filters",
+          "description": "Restores all accounts and the review form. Applying or clearing filters leaves the form without saving it."
+        }
+      ]
+    },
+    {
+      "title": "Account access",
+      "items": [
+        {
+          "label": "Account",
+          "description": "All matching usernames appear in order, including inactive accounts. The count covers the rows shown. Inactive accounts cannot sign in."
+        },
+        {
+          "label": "Roles and capabilities",
+          "description": "Assigned roles and each capability with its source, direct or through a group. A direct grant can have a last day. An ended grant gives no access, but another group may still grant the same capability."
+        },
+        {
+          "label": "Study assignments",
+          "description": "Study codes only. Ended assignments are marked. Administrators can work across studies without an assignment."
+        },
+        {
+          "label": "Organization and sites",
+          "description": "For portal accounts, the client organization and the grant for all, listed or no sites. A last day or ended status applies to the entire grant. Only active sites are available under a current grant. Numbers after # distinguish organizations and sites with the same name. Inactive ones are marked."
+        },
+        {
+          "label": "Last sign-in",
+          "description": "Laboratory date and time of the last sign-in, or Never if none is recorded. The review includes sign-ins up to the time you save it."
+        },
+        {
+          "label": "Previous outcome",
+          "description": "The latest review shows Kept or Changed with a reference. A dash means the previous review did not include this account or there is no review yet."
+        }
+      ]
+    },
+    {
+      "title": "Record review",
+      "items": [
+        {
+          "label": "Period start",
+          "description": "Required first day of the period covered."
+        },
+        {
+          "label": "Period end",
+          "description": "Required. Defaults to today. Choose a date on or after the start and no later than today."
+        },
+        {
+          "label": "Changed accounts",
+          "description": "Optional. Copy each changed username exactly once, followed by a space and a reference, for example demo_analyst REF-42. Blank lines are ignored. Every other account is recorded as kept."
+        },
+        {
+          "label": "Review note",
+          "description": "Required, up to 1,000 characters. Summarize your findings for the whole review."
+        },
+        {
+          "label": "I reviewed every account and kept access for all others.",
+          "description": "Required. Confirm that you checked every account and listed every change."
+        },
+        {
+          "label": "Record review",
+          "description": "Available only with filters cleared. Saves all accounts and outcomes together. If account details or the latest review changed, reload and compare before submitting again. You cannot edit or delete saved reviews."
+        }
+      ]
+    },
+    {
+      "title": "Recorded reviews",
+      "items": [
+        {
+          "label": "Recorded",
+          "description": "The history starts empty. Newest first, with the date and time at the laboratory, the reviewer’s username, the period and the note. Filters leave this history unchanged."
+        },
+        {
+          "label": "Download accounts CSV",
+          "description": "Available when accounts match. Exports current access for the applied filters, including active and ended assignments. Each download is recorded."
+        },
+        {
+          "label": "Download CSV",
+          "description": "Exports all accounts as recorded in that review, with outcomes, references, reviewer, time, period and note. This download is also recorded."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "config/urls.py",
+    "core/templatetags/navigation.py",
+    "accounts/review_views.py",
+    "accounts/access_reviews.py",
+    "accounts/models.py",
+    "accounts/migrations/0005_access_review.py",
+    "accounts/roles.py",
+    "accounts/grant_ends.py",
+    "clients/portal.py",
+    "studies/permissions.py",
+    "templates/accounts/access_review.html",
+    "e2e/test_access_review.py"
+  ]
+}

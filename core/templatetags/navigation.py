@@ -225,6 +225,7 @@ STAFF_NAV = (
             "release-signing-edit",
         ),
     ),
+    NavItem("access-review", gettext_lazy("Access review"), "access-review", "list-check"),
     NavItem("record-retention", gettext_lazy("Record retention"), "record-retention", "archive"),
     NavItem(
         "scheduled-jobs", gettext_lazy("Scheduled jobs"), "jobs:overview", "arrow-counterclockwise"
@@ -274,6 +275,7 @@ STAFF_SECTIONS = (
         (
             "lab-profile",
             "security-settings",
+            "access-review",
             "record-retention",
             "scheduled-jobs",
             "announcements",
@@ -301,6 +303,7 @@ STAFF_MENU_ROLES = {
     "clients": ROLES,  # every staff role reads client organizations; CLIENT_ROLES change them
     "lab-profile": ROLES,  # every staff role reads it; the admin role changes it
     "security-settings": ("admin",),  # core.security_settings.SECURITY_ROLES
+    "access-review": ("admin",),
     "record-retention": ("admin",),
     "scheduled-jobs": ("admin",),
     "announcements": ("admin",),
