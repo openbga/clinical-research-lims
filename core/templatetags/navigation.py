@@ -77,6 +77,7 @@ STAFF_NAV = (
             "study-masking-grant",
             "study-masking-revoke",
             "study-create",
+            "study-enable-lab-kits",
             "study-site-add",
             "study-site-change",
             "study-member-add",

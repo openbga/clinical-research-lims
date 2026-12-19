@@ -33,7 +33,7 @@
   "good_to_know": [
     "One visit has one recorded manifest. It cannot be edited after it is saved.",
     "An omitted item remains a separate line even when an extra container arrives.",
-    "Expected items on hold or rejected count as received. Timing review can accept only specimens in Timing hold. Resolving an unsuitable or unexpected arrival rejects it.",
+    "Held and rejected containers count as received. Each timing or kit hold needs review. Resolving an unsuitable or unexpected arrival rejects it.",
     "A date outside the visit window remains visible after staff finish the review.",
     "A shared container has one barcode and one receipt status for all its scheduled tests."
   ],
@@ -86,6 +86,10 @@
         {
           "label": "Additional arrivals",
           "description": "An unlisted barcode, type, receipt time and status appear here after Record unexpected arrival. These rows remain separate from protocol expectations."
+        },
+        {
+          "label": "Kit code",
+          "description": "Each row shows the linked kit when receiving staff or supervisors open a visit with linked containers. A dash means no link. Open the specimen to check the expiry and lots."
         }
       ]
     },
@@ -128,6 +132,7 @@
     "studies/locking.py",
     "specimens/templatetags/specimen_ui.py",
     "specimens/tests/test_grouped_containers.py",
-    "specimens/tests/test_arrivals.py"
+    "specimens/tests/test_arrivals.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

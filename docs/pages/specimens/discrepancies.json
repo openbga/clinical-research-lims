@@ -49,7 +49,7 @@
         },
         {
           "label": "Kind",
-          "description": "More filters offers Not sent, Missing on arrival, Unexpected arrival, Unsuitable on arrival and Collection outside visit window. Combine the kind with a state or search."
+          "description": "Filter by all kit problems or just expiry, visit or container mismatch, missing shipment to the site or unrecognized barcode. You can also filter by omission, missing or unexpected arrival, suitability or collection outside the visit window."
         },
         {
           "label": "Study",
@@ -99,6 +99,7 @@
     "templates/includes/grid_toolbar.html",
     "studies/forms.py",
     "specimens/templatetags/specimen_ui.py",
-    "specimens/tests/test_grouped_containers.py"
+    "specimens/tests/test_grouped_containers.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

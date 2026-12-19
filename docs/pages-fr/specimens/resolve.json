@@ -50,11 +50,15 @@
         },
         {
           "label": "Décision sur le moment du prélèvement",
-          "description": "Obligatoire uniquement pour un échantillon reçu au statut Bloqué en raison du moment du prélèvement. Aucun choix n’est présélectionné. Accepter pour la saisie des résultats rend l’échantillon admissible à la liste de travail des résultats si aucun autre écart ne reste ouvert. Rejeter l’échantillon l’exclut des analyses. La décision figure dans l’Historique."
+          "description": "Obligatoire pour une demande sur l’heure après réception avec blocage lié au moment du prélèvement ou au kit. L’acceptation ne règle que la question de l’heure. Le rejet est définitif. L’historique conserve la décision."
         },
         {
           "label": "Résolution",
           "description": "Obligatoire, 500 caractères maximum. Expliquez la décision finale avec des codes. La résolution reste sur la fiche du laboratoire avec le compte et l’heure. Une demande close ne peut plus être rouverte."
+        },
+        {
+          "label": "Décision sur le kit",
+          "description": "L’acceptation à réception maintient le blocage lié au kit. Consignez une décision motivée pour chaque problème. La saisie attend la levée de tous les blocages liés au kit et au moment du prélèvement. Le rejet est définitif. Clore une demande sur le kit ne libère pas un contenant non conforme ou imprévu."
         }
       ]
     },

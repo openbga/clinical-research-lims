@@ -9,6 +9,7 @@ register = template.Library()
 
 EVENT_LABELS = {
     "study.created": _("Study created"),
+    "study.lab_kits_enabled": _("Laboratory kits enabled"),
     "study.member_added": _("Study member added"),
     "study.assignment_restored": _("Study assignment restored"),
     "study.assignment_suspended": _("Study assignment suspended"),

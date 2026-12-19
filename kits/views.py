@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db.models import Q, Sum
+from django.db.models import Exists, F, OuterRef, Q, Sum
 from django.forms.models import model_to_dict
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -20,10 +20,11 @@ from accounts.roles import has_role, require_role
 from core import access
 from core.concurrency import one_reading, protect_form, reading_account
 from core.models import AccessKind, AuditEvent
+from specimens.selectors import staff_specimens
 from studies.permissions import staff_studies
 
 from . import forms, services
-from .models import AssembledKit, Lot, Material
+from .models import AssembledKit, BatchLot, Lot, Material, kit_used
 from .permissions import MANAGERS, READERS, RECEIVERS
 
 
@@ -143,16 +144,31 @@ def lot_detail(request, pk):
     actor = _reader(request)
     lot = get_object_or_404(Lot.objects.select_related("material"), pk=pk)
     lot.stock_flag = lot.stock_status(timezone.localdate())
-    kits = None
+    kits = specimens = None
     if has_role(actor, *RECEIVERS) and lot.state == Lot.State.WITHDRAWN:
         kits = (
             AssembledKit.objects.filter(
                 batch__definition__study__in=staff_studies(actor), batch__components__lot=lot
             )
+            .annotate(used=kit_used())
             .distinct()
             .select_related("batch__definition__study", "batch__review", "shipment_item__outcome")
         )
-    return _detail(request, actor, lot, "kits/lot.html", lot=lot, kits=kits)
+        components = BatchLot.objects.filter(
+            BatchLot.for_container(OuterRef("kit_container__line_id")),
+            batch_id=OuterRef("kit_container__kit__batch_id"),
+            lot=lot,
+        )
+        specimens = (
+            staff_specimens(actor)
+            .filter(
+                Exists(components),
+                kit_container__kit__batch__definition__study_id=F("visit__participant__study_id"),
+            )
+            .select_related("kit_container__kit", "visit__participant__study")
+            .order_by("kit_container__kit_id", "pk")
+        )
+    return _detail(request, actor, lot, "kits/lot.html", lot=lot, kits=kits, specimens=specimens)
 
 
 ACTIONS = {

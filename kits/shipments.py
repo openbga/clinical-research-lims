@@ -29,6 +29,7 @@ from .models import (
     ShipmentOutcome,
     ShipmentReceipt,
     ShipmentResolution,
+    kit_used,
 )
 from .permissions import RECEIVERS
 from .services import _reason
@@ -86,6 +87,7 @@ def _stock():
     )
     return AssembledKit.objects.filter(
         ~Exists(blocked),
+        ~kit_used(),
         batch__definition__state=KitDefinition.State.APPROVED,
         batch__review__accepted=True,
         shipment_item__isnull=True,

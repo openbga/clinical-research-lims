@@ -53,11 +53,23 @@
         },
         {
           "label": "Eignungsentscheidung",
-          "description": "Pflichtfeld. „Annehmen“ erfasst die Primärprobe als angenommen oder setzt eine Sperre, wenn die Prüfung des Entnahmezeitpunkts noch aussteht. Um diese Sperre zu lösen, müssen Mitarbeitende die Probe mit Angabe eines Grundes annehmen oder ablehnen. „Als ungeeignet sperren“ schließt den Behälter von Tests aus und eröffnet eine separate Rückfrage."
+          "description": "Erforderlich. Die Annahme erfasst den Eingang und erhält Kit- und Zeitsperren. Eine Sperre wegen fehlender Eignung verhindert Tests und eröffnet eine eigene Rückfrage."
         },
         {
           "label": "Grund für Sperre oder verspäteten Eingang",
           "description": "Pflichtfeld bei einer Sperre oder bei Eingang eines zuvor fehlenden Behälters, maximal 500 Zeichen. Bei einem verspäteten Eingang wird die Rückfrage zum fehlenden Behälter mit diesem Grund geschlossen. Bei einer Sperre wird der Grund zur internen Feststellung. Lassen Sie das Feld bei einer regulären Annahme leer."
+        },
+        {
+          "label": "Kit und Komponentenchargen",
+          "description": "Probeneingang und Laborleitung können über den Kit-Code die Charge öffnen. Prüfen Sie das Verfallsdatum bei der Zusammenstellung (Strich bei fehlendem Datum) und die Chargen dieses Behälters und der gemeinsamen Komponenten. Die Chargennummer öffnet den aktuellen Eintrag."
+        },
+        {
+          "label": "Kit-Probleme",
+          "description": "Beim Eingang löst jedes Problem eine Rückfrage an das Prüfzentrum aus. Prüfen Sie den Verfall vor der Entnahme (bei unbekanntem Zeitpunkt vor dem Versand), einen abweichenden Visitenplan oder Behälter und einen fehlenden Kit-Versand an dieses Zentrum bis zum Probenversand. Bei Laborkit-Pflicht zum Zeitpunkt des Eingangs löst auch ein unbekannter Barcode eine Rückfrage aus."
+        },
+        {
+          "label": "Sperre wegen Kit",
+          "description": "Bei Annahme am Eingang bleibt die Kit-Sperre bestehen. Dokumentieren Sie Entscheidung und Grund für jedes Problem. Vor der Ergebniseingabe müssen alle Sperren wegen Kit und Entnahmezeitpunkt aufgehoben sein. Eine Ablehnung ist endgültig. Das Klären einer Kit-Frage gibt ungeeignete oder unerwartete Behälter nicht frei."
         }
       ]
     },

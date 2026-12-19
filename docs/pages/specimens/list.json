@@ -83,6 +83,10 @@
         {
           "label": "Accepted and Aliquot",
           "description": "An accepted primary item can enter the results worklist. A linked aliquot has its own custody record and no independent result."
+        },
+        {
+          "label": "Kit hold",
+          "description": "Accepting at receipt leaves a kit hold for review. Record a reason and a decision for each problem. Result entry waits for all kit and timing holds to clear. Rejection is final. Closing a kit question cannot release an unsuitable or unexpected arrival."
         }
       ]
     },
@@ -120,6 +124,7 @@
     "specimens/templatetags/specimen_ui.py",
     "specimens/tests/test_grouped_containers.py",
     "specimens/storage.py",
-    "specimens/tests/test_storage.py"
+    "specimens/tests/test_storage.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

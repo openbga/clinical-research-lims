@@ -16,7 +16,7 @@
       "title": "Comprobar un kit no disponible",
       "steps": [
         "Compruebe que el kit pertenece a este estudio y que su lote pasó la verificación.",
-        "Revise los lotes de los componentes y compruebe si el kit ya se envió."
+        "Revise los lotes de los componentes y compruebe si el kit ya se envió o se usó."
       ]
     }
   ],
@@ -38,7 +38,8 @@
       "paragraphs": [
         "Seleccione al menos un código sin enviar de las existencias verificadas. Busque por código de kit o de definición. Las opciones muestran la versión y se ordenan por vencimiento más próximo. Un guion indica que no hay vencimiento. La definición debe seguir aprobada. Los lotes vencidos, en cuarentena o retirados y los cambios de número o vencimiento del lote impiden el envío. El límite inicial es de 499 kits por envío. Si el formulario indica un límite inferior, divida el envío.",
         "La referencia del transportista es obligatoria y admite 120 caracteres. La hora de envío inicial es la hora actual del laboratorio. Debe estar entre el minuto de la última verificación de lote y el momento actual.",
-        "Al guardar se comprueba de nuevo la disponibilidad y se marcan todos los kits como enviados. Si cambian las existencias, vuelva a verificar los códigos. Cancelar sale sin enviar. Si están activos los avisos, el centro recibe un correo genérico para iniciar sesión."
+        "Al guardar se comprueba de nuevo la disponibilidad y se marcan todos los kits como enviados. Si cambian las existencias, vuelva a verificar los códigos. Cancelar sale sin enviar. Si están activos los avisos, el centro recibe un correo genérico para iniciar sesión.",
+        "El kit deja de estar disponible en cuanto se vincula un código de recipiente a una muestra, incluso sin un envío registrado."
       ]
     }
   ]

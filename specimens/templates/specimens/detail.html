@@ -57,6 +57,9 @@
         {% endfill %}
         <dl class="vr-facts">
           {% fact label=_("Barcode") value=specimen.barcode empty=_("Not declared") %}
+          {% if kit %}
+            {% fact label=_("Kit and component lots") %}{% include "specimens/_kit.html" with kit=kit components=components only %}{% endfact %}
+          {% endif %}
           {% if result_requests|length > 1 %}
             {% fact label=_("Laboratory results") wide=True %}
               <ul class="vr-link-list list-unstyled">

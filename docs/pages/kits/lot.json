@@ -20,6 +20,13 @@
         "Compare the count with [[On hand]].",
         "If you handle receipts, select [[Adjust stock]] to record the new total and reason."
       ]
+    },
+    {
+      "title": "Trace a withdrawn lot",
+      "steps": [
+        "In [[Specimens linked to this lot]], check the kit code and specimen status.",
+        "Select the barcode to review the specimen."
+      ]
     }
   ],
   "good_to_know": [
@@ -34,6 +41,13 @@
         "Receiving staff, study managers, supervisors and administrators can read these laboratory records across studies. You only see actions your roles allow.",
         "Material opens the other lots and the storage rule. The receipt shows the storage condition, date received and supplier reference. Check the quantity, unit, expiry if applicable and latest status reason above it.",
         "Used up means zero on hand. Remaining stock is Expired from the expiry date in the laboratory’s time zone. Quarantine and withdrawal stay visible in either case."
+      ]
+    },
+    {
+      "title": "Specimens linked to this lot",
+      "paragraphs": [
+        "For a withdrawn lot, receiving staff and supervisors see linked specimens in their assigned studies. Administrators see all studies. Each row shows the barcode, specimen status, study and kit code. Open the barcode to check the specimen, including one still awaiting receipt.",
+        "A container lot lists only specimens linked to its container codes. An additional component applies to every linked specimen in those kits. An empty list means no matching specimens within your access."
       ]
     },
     {
@@ -65,6 +79,10 @@
     "studies/permissions.py",
     "kits/assembly.py",
     "kits/assembly_views.py",
-    "kits/tests/test_assembly.py"
+    "kits/tests/test_assembly.py",
+    "specimens/models.py",
+    "specimens/selectors.py",
+    "specimens/urls.py",
+    "kits/tests/test_batch_pages.py"
   ]
 }

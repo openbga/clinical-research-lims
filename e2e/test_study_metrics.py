@@ -28,7 +28,7 @@ def test_study_metrics(page: Page, view: View, sign_in_as):
         return [int(link.text_content().split(" · ")[0]) for link in row.get_by_role("link").all()]
 
     expect(rows("containers").locator("th")).to_have_text(["S01", "S02", "S03", "Total"])
-    assert counts(rows("containers").last) == [14, 1, 1, 1]
+    assert counts(rows("containers").last) == [18, 1, 1, 3]
     assert counts(rows("results").last) == [1, 1, 1, 2]
     expect(rows("times").last.locator("td").first).to_have_text("1.50")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -37,18 +37,18 @@ def test_study_metrics(page: Page, view: View, sign_in_as):
         page.get_by_role("link", name="Download CSV").click()
     with download.value.path().open(encoding="utf-8") as file:
         exported = {(r["site"], r["metric"]): r["value"] for r in csv.DictReader(file)}
-    assert exported["", "received"] == "14"
-    assert exported["S01", "received"] == "12"
+    assert exported["", "received"] == "18"
+    assert exported["S01", "received"] == "16"
     assert exported["S03", "collection_receipt_hours"] == ""
 
     rows("containers").first.get_by_role("link").first.press("Enter")
-    expect(rows("matches")).to_have_count(12)
-    expect(rows("matches").locator("td:nth-child(2)")).to_have_text(["S01"] * 12)
+    expect(rows("matches")).to_have_count(16)
+    expect(rows("matches").locator("td:nth-child(2)")).to_have_text(["S01"] * 16)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     tab.click()
     age_count = counts(rows("ages").last)[0]
     assert age_count > 0
     rows("ages").last.get_by_role("link").click()
     expect(rows("matches")).to_have_count(age_count)
-    rows("matches").first.get_by_role("link").click()
-    expect(page.locator("main")).to_contain_text("AUR-")
+    rows("matches").get_by_role("link", name="C000000000801 · Expired kit").click()
+    expect(page.locator("main")).to_contain_text("C000000000801")

@@ -157,6 +157,10 @@ class StudyForm(StyledForm, forms.ModelForm):
         }
 
 
+class LabKitUseForm(StyledForm, forms.Form):
+    reason = reason_field()
+
+
 class SiteForm(ConfirmIdentity, GroupedForm, StyledForm, forms.Form):
     groups = ((_("Investigator site"), ["site", "code"]),)
     site = forms.ModelChoiceField(

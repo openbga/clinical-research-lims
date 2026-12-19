@@ -73,6 +73,18 @@
         {
           "label": "Parent specimen and Aliquots",
           "description": "Follow the parent link or a child barcode to see its separate history. Each child lists its creation time."
+        },
+        {
+          "label": "Kit and component lots",
+          "description": "Receiving staff and supervisors can open the batch from the kit code. Check the expiry at assembly (a dash means none) and the lot numbers for this container and shared components. Select a lot number for its current record."
+        },
+        {
+          "label": "Kit problems",
+          "description": "Each problem opens a site query at receipt. Check for expiry before collection (or dispatch if unknown), a different visit plan or container, or no shipment to this site by dispatch. An unmatched barcode also opens a query if the study requires laboratory kits at receipt."
+        },
+        {
+          "label": "Kit hold",
+          "description": "Accepting at receipt leaves a kit hold for review. Record a reason and a decision for each problem. Result entry waits for all kit and timing holds to clear. Rejection is final. Closing a kit question cannot release an unsuitable or unexpected arrival."
         }
       ]
     },
@@ -198,6 +210,8 @@
     "specimens/tests/test_arrivals.py",
     "specimens/storage.py",
     "specimens/storage_views.py",
-    "specimens/tests/test_storage.py"
+    "specimens/tests/test_storage.py",
+    "specimens/tests/test_kit_tracing.py",
+    "specimens/templates/specimens/_kit.html"
   ]
 }

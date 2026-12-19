@@ -236,6 +236,18 @@ If a rollback would bring back a version that ignores study locks, pause study w
 starting the rollback. Keep writes paused until every instance enforces locks again.
 See the [study closeout workflow](workflows.md#close-a-study).
 
+## Deploying kit tracing
+
+Pause specimen dispatch, receipt, discrepancy decisions, kit shipments and label printing
+while applying studies migration 0012 and specimens migration 0007. Resume after all older
+requests and workers have finished. Earlier versions cannot enforce kit holds or recognize
+used kits. Existing studies start with the kit requirement off. The laboratory can turn it
+on once per study. The setting takes effect at receipt, including items already in transit.
+
+After the first link or activation, keep the migrated schema and pause affected work if
+you roll back. Reconcile kit usage, receipts and open queries before resuming with a
+version that supports tracing.
+
 ## Deploying storage locations
 
 Apply the specimens migration and wait for every older worker and request to finish before

@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import DatabaseError, connections, transaction
+from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
@@ -26,6 +27,7 @@ from kits.models import (
 )
 from kits.tests.test_assembly import choices, ready_kit
 from kits.tests.test_inventory import staff
+from specimens.services import dispatch as dispatch_specimens
 from studies.locking import StudyLocked
 from studies.models import StudyCloseout, StudySite
 from studies.tests.factories import make_visit
@@ -61,6 +63,7 @@ def shipment_team(*, checked=True, expires=True):
     if checked:
         assembly.review(supervisor, batch, accepted=True)
     return SimpleNamespace(
+        visit=visit,
         receiver=receiver,
         supervisor=supervisor,
         portal=portal,
@@ -150,6 +153,35 @@ def test_dispatch_receipt_and_resolution_keep_the_original_evidence(team):
             # No-op updates must also be refused.
             pk = model.objects.first().pk
             model.objects.filter(pk=pk).update(id=pk)
+
+
+def test_linking_one_container_removes_the_whole_kit_from_stock_and_labels(client, team):
+    used, *remaining = team.kits
+    first, second = used.containers.select_related("line")
+    dispatch_specimens(
+        actor=team.portal,
+        visit_id=team.visit.pk,
+        reference="VISIT-1",
+        dispatched_at=timezone.now(),
+        barcodes={first.line.container_id: first.code, second.line.container_id: ""},
+        confirm_omissions=True,
+    )
+    assert used.status == "Used"
+    assert list(shipments.available_kits(team.receiver)) == remaining
+    with pytest.raises(ValidationError, match="available"):
+        send(team)
+    assert not Shipment.objects.exists()
+
+    client.force_login(team.receiver)
+    detail = reverse("kit-batch", args=[team.batch.pk])
+    assert "Checked · kits used".encode() in client.get(reverse("kit-batches")).content
+    assert b">Used<" in client.get(detail).content
+    sheet = client.post(detail + "?action=labels")
+    for item in (used, first, second):
+        assert item.code.encode() not in sheet.content
+    assert all(kit.code.encode() in sheet.content for kit in remaining)
+    event = assembly.history(team.batch).get(action="kit.labels")
+    assert event.after["kits"] == [kit.pk for kit in remaining]
 
 
 def test_only_checked_kits_may_be_sent():

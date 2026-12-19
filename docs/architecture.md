@@ -65,6 +65,12 @@ lots in key order across studies and deducts the combined quantity for each lot.
 The batch retains the lot numbers and expiry dates at assembly. A later correction
 leaves this record intact. Rejection leaves the codes reserved and the stock deducted.
 
+A specimen can consume a reserved container code once, from a checked kit in its own
+study. The link preserves the kit line and its batch lots. The first link marks the kit
+used, including when the site has declared a dispatch but receipt is pending. A kit
+question and a timing question can coexist. An acceptance clears only the reviewed
+question. Rejection is final.
+
 A checked kit can leave laboratory stock once. The shipment preserves the destination
 at dispatch. The site confirms the whole shipment once, with an outcome for every kit.
 A staff resolution leaves that outcome intact. Sending, confirming and resolving all

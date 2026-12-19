@@ -15,7 +15,7 @@ pytestmark = pytest.mark.django_db(transaction=True)
 
 
 def test_shipment(page, demo, view):
-    batch = KitBatch.objects.get()
+    batch = KitBatch.objects.distinct().get(kits__shipment_item__isnull=True)
     link = StudySite.objects.get(study__code="AURORA-01", code="S01")
     kits = list(batch.kits.all()[:3])
     sign_in(page, "demo_client_services", demo.password)
@@ -33,7 +33,7 @@ def test_shipment(page, demo, view):
     field(dialog, "Courier reference").fill("BOX-417")
     dialog.get_by_role("button", name="Send kits").press("Enter")
     expect(page.locator("main")).to_contain_text("BOX-417")
-    shipment = Shipment.objects.get()
+    shipment = Shipment.objects.get(reference="BOX-417")
     expect(page).to_have_url(reverse("kit-shipment", args=[shipment.pk]))
     page.context.clear_cookies()
     sign_in(page, "demo_client", demo.password)

@@ -110,6 +110,33 @@ def study_create(request, studies, data):
 
 
 @staff_form(MANAGERS)
+def enable_lab_kits(request, studies, data, pk):
+    study = get_object_or_404(studies, pk=pk)
+    back = reverse("study-detail", args=[study.pk])
+    if data is None and study.uses_lab_kits:
+        return redirect(back)
+
+    def save(values):
+        services.enable_lab_kits(actor=request.user, study_id=pk, **values)
+        return back
+
+    note = _(
+        "At receipt, a barcode without a matching kit container code opens a site query. "
+        "You cannot turn this setting off."
+    )
+    return _show(
+        request,
+        forms.LabKitUseForm(data),
+        _("Use laboratory kits"),
+        save,
+        cancel_url=back,
+        record=study.code,
+        editing_study=study.pk,
+        note=f"{study.code} · {note}",
+    )
+
+
+@staff_form(MANAGERS)
 def add_access(request, studies, data, pk):
     study = get_object_or_404(studies, pk=pk)
     back = reverse("study-detail", args=[study.pk])

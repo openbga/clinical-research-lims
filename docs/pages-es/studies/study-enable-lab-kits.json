@@ -1,0 +1,53 @@
+{
+  "title": "Usar kits del laboratorio",
+  "purpose": "Detecte los códigos de barras que no corresponden a un recipiente de un kit del laboratorio al registrar la recepción.",
+  "summary": "Use esta opción si el estudio prevé recipientes de kits del laboratorio. Al recibir un recipiente cuyo código de barras no coincide con el de ningún kit, se abre una consulta al centro.",
+  "tasks": [
+    {
+      "title": "Comprobar el estudio",
+      "steps": [
+        "Verifique el código del estudio encima del formulario.",
+        "Confirme que el estudio prevé usar kits del laboratorio."
+      ]
+    },
+    {
+      "title": "Registrar la decisión",
+      "steps": [
+        "Explique la decisión en [[Motivo]].",
+        "Seleccione [[Usar kits del laboratorio]]. Compruebe la entrada en el [[Historial]] del estudio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo puede activar esta opción una vez.",
+    "La comprobación incluye los recipientes en tránsito. Las recepciones anteriores se mantienen sin cambios.",
+    "Los códigos de los kits verificados de este estudio se rastrean incluso antes de la activación."
+  ],
+  "sections": [
+    {
+      "title": "Configuración del estudio",
+      "items": [
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. La explicación queda en el historial de cambios junto con su cuenta y la fecha y hora. Omita datos identificativos, de participantes o de muestras."
+        },
+        {
+          "label": "Usar kits del laboratorio",
+          "description": "Al recibir un recipiente, cada código de barras no reconocido abre una discrepancia que el centro puede responder. El personal de recepción debe justificar la aceptación de un recipiente señalado. La opción se aplica a todos los centros del estudio y a todas las versiones del protocolo."
+        }
+      ],
+      "paragraphs": [
+        "Esta opción permanente se aplica también a los recipientes en tránsito. Las recepciones anteriores se mantienen sin cambios. Los códigos de recipiente de kits verificados de este estudio se rastrean incluso antes de la activación."
+      ]
+    },
+    {
+      "title": "Acceso y guardado",
+      "paragraphs": [
+        "Pueden realizar el cambio los responsables del estudio y los supervisores del laboratorio asignados. Los administradores pueden gestionar todos los estudios. El estudio debe estar abierto.",
+        "Cancelar cierra el formulario sin guardar. Corrija los campos resaltados antes de volver a intentarlo.",
+        "Si otra persona ya activó la opción, vuelva al estudio y consulte el historial.",
+        "Si el bloqueo impide guardar y usted conserva el acceso, Texto enviado muestra lo que introdujo como referencia. Seleccione Cancelar y, si se le solicita, Descartar cambios para salir sin guardar."
+      ]
+    }
+  ]
+}

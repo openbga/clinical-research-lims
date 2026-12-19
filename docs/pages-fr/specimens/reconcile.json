@@ -29,7 +29,7 @@
   "good_to_know": [
     "Il n’y a qu’un manifeste par visite. Une fois enregistré, il ne peut plus être modifié.",
     "Un contenant omis reste sur une ligne distincte même si un contenant supplémentaire arrive.",
-    "Les contenants attendus bloqués ou rejetés comptent comme reçus. Seul un blocage lié à l’heure de prélèvement permet l’acceptation. Clore un écart d’arrivée imprévue ou non conforme entraîne un rejet.",
+    "Les contenants bloqués et rejetés comptent comme reçus. Examinez chaque blocage lié au moment du prélèvement ou au kit. La résolution d’une arrivée non conforme ou imprévue entraîne son rejet.",
     "Une date hors de la période de visite reste visible après la vérification du laboratoire.",
     "Un contenant partagé a un seul code-barres et un statut de réception commun à toutes ses analyses prévues."
   ],
@@ -82,6 +82,10 @@
         {
           "label": "Arrivées supplémentaires",
           "description": "Le code-barres absent du manifeste, le type, l’heure de réception et le statut s’affichent ici après l’action Enregistrer une arrivée imprévue. Ces lignes restent séparées des contenants prévus par le protocole."
+        },
+        {
+          "label": "Code du kit",
+          "description": "Si la visite a des contenants associés, le personnel de réception et les superviseurs voient le kit sur chaque ligne. Un tiret indique l’absence de lien. Ouvrez l’échantillon pour vérifier la péremption et les lots."
         }
       ]
     },

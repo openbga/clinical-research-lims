@@ -194,7 +194,7 @@ def record_kit_shipment():
     from kits.models import KitBatch
     from studies.models import StudySite
 
-    batch = KitBatch.objects.get()
+    batch = KitBatch.objects.distinct().get(kits__shipment_item__isnull=True)
     link = StudySite.objects.get(study__code="AURORA-01", code="S01")
     shipments.dispatch(
         batch.assembler,

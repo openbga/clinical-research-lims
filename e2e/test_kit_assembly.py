@@ -11,7 +11,7 @@ pytestmark = pytest.mark.django_db(transaction=True)
 
 
 def test_assemble_and_check(page, demo, view):
-    seeded = KitBatch.objects.get()
+    seeded = KitBatch.objects.distinct().get(kits__shipment_item__isnull=True)
     assert seeded.review.accepted and seeded.review.reviewer != seeded.assembler
     assert seeded.kits.count() == 5
     assert Lot.objects.get(number="KT-101").quantity == 110

@@ -31,8 +31,8 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
     assert {q["label"]: (q["count"], q["unit"]) for q in queues if q["area"] == "records"} == {
         "Protocol drafts": (1, "study"),
         "Awaiting receipt": (3, "specimen"),
-        "Open discrepancies": (3, "discrepancy"),
-        "Awaiting result entry": (2, "test_request"),
+        "Open discrepancies": (5, "discrepancy"),
+        "Awaiting result entry": (4, "test_request"),
         "Returned for correction": (1, "test_request"),
         "Awaiting repeat": (0, "test_request"),
         "Quality holds": (1, "test_request"),
@@ -44,7 +44,7 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
         "Awaiting sponsor response": (1, "study"),
         "Acknowledgements to review": (0, "study"),
     }
-    for label in ("1 test request", "2 test requests", "3 specimens", "3 discrepancies"):
+    for label in ("1 test request", "2 test requests", "3 specimens", "5 discrepancies"):
         assert f'<span class="visually-hidden">{label}</span>' in response.content.decode()
     for queue in queues:
         page = client.get(queue["url"])
@@ -168,7 +168,7 @@ def test_masking_keeps_result_counts_and_limits_transfer_queues_to_readers(clien
         dashboard = client.get(reverse("dashboard"))
         queues = {item["label"]: item for item in dashboard.context["queues"]}
         for name, expected in (
-            ("Awaiting result entry", 2),
+            ("Awaiting result entry", 4),
             ("Returned for correction", 1),
             ("Quality holds", 1),
             ("Awaiting independent review", 2),

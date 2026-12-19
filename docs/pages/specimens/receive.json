@@ -57,11 +57,23 @@
         },
         {
           "label": "Suitability decision",
-          "description": "Required. Accept records an accepted primary specimen, or a timing hold if collection review is still outstanding. To resolve that hold, staff must accept or reject the specimen with a reason. Hold as unsuitable keeps the item out of testing and opens a separate question."
+          "description": "Required. Accept records receipt while keeping any kit and timing holds. Hold as unsuitable keeps the item out of testing and opens a separate question."
         },
         {
           "label": "Reason for hold or late receipt",
           "description": "Required for a hold or a previously missing item, up to 500 characters. For a late arrival this closes the missing question. For a hold it becomes the internal finding. Leave it blank for a routine acceptance."
+        },
+        {
+          "label": "Kit and component lots",
+          "description": "Receiving staff and supervisors can open the batch from the kit code. Check the expiry at assembly (a dash means none) and the lot numbers for this container and shared components. Select a lot number for its current record."
+        },
+        {
+          "label": "Kit problems",
+          "description": "Each problem opens a site query at receipt. Check for expiry before collection (or dispatch if unknown), a different visit plan or container, or no shipment to this site by dispatch. An unmatched barcode also opens a query if the study requires laboratory kits at receipt."
+        },
+        {
+          "label": "Kit hold",
+          "description": "Accepting at receipt leaves a kit hold for review. Record a reason and a decision for each problem. Result entry waits for all kit and timing holds to clear. Rejection is final. Closing a kit question cannot release an unsuitable or unexpected arrival."
         }
       ]
     },
@@ -127,6 +139,8 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "specimens/templatetags/specimen_ui.py",
-    "specimens/tests/test_arrivals.py"
+    "specimens/tests/test_arrivals.py",
+    "specimens/tests/test_kit_tracing.py",
+    "specimens/templates/specimens/_kit.html"
   ]
 }

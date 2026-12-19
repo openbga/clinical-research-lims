@@ -29,7 +29,7 @@
   "good_to_know": [
     "Pro Visite gibt es ein gespeichertes Versandmanifest. Nach dem Speichern kann es nicht mehr bearbeitet werden.",
     "Ein nicht versandter Behälter bleibt als eigene Zeile erhalten, auch wenn ein zusätzlicher Behälter eingeht.",
-    "Erwartete Behälter zählen auch gesperrt oder abgelehnt als eingegangen. Nur bei Sperre wegen der Entnahmezeit ist Annahme möglich. Ungeeignete oder unerwartete Eingänge werden bei Klärung abgelehnt.",
+    "Gesperrte und abgelehnte Behälter zählen als eingegangen. Prüfen Sie jede Zeit- oder Kit-Sperre. Das Klären eines ungeeigneten oder unerwarteten Eingangs führt zur Ablehnung.",
     "Ein Entnahmedatum außerhalb des Visitenfensters bleibt nach abgeschlossener Prüfung sichtbar.",
     "Für einen gemeinsam genutzten Behälter gibt es einen Barcode und einen Eingangsstatus für alle geplanten Tests."
   ],
@@ -82,6 +82,10 @@
         {
           "label": "Zusätzliche Eingänge",
           "description": "Über „Unerwarteten Eingang erfassen“ hinzugefügte Behälter erscheinen hier mit Barcode, Typ, Eingangszeit und Status. Diese Zeilen bleiben von den Protokollanforderungen getrennt."
+        },
+        {
+          "label": "Kit-Code",
+          "description": "Bei Visiten mit verknüpften Behältern sehen Probeneingang und Laborleitung das Kit in der jeweiligen Zeile. Ein Strich bedeutet keine Verknüpfung. Öffnen Sie die Probe, um Verfall und Chargen zu prüfen."
         }
       ]
     },

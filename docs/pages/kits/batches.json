@@ -39,7 +39,7 @@
       "title": "Kit batches",
       "paragraphs": [
         "The highest batch number comes first. Check the study, approved kit version, kit count, assembler and earliest expiry at assembly. A dash means no dated lots. If no batch appears, start one above.",
-        "Assembled kits await review. A checked batch shows when one or more kits have been dispatched. Open it for the status of each kit. Rejected kits keep their void codes. The batch number opens the lots, codes, label actions and history."
+        "Assembled kits await review. A checked batch shows when any kit has been used. Otherwise it shows whether any kit has been sent. Open it for the status of each kit. Rejected kits keep their void codes. The batch number opens the lots, codes, label actions and history."
       ]
     }
   ],
@@ -52,6 +52,8 @@
     "kits/assembly.py",
     "kits/assembly_views.py",
     "kits/tests/test_assembly.py",
-    "kits/templates/kits/batches.html"
+    "kits/templates/kits/batches.html",
+    "specimens/models.py",
+    "kits/tests/test_shipments.py"
   ]
 }

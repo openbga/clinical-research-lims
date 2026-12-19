@@ -58,6 +58,12 @@
       "title": "Additional arrivals",
       "paragraphs": [
         "Saving opens the new specimen record. It appears under Additional arrivals on the visit and does not change required, declared or received totals for expected containers. Its separate barcode cannot be used to receive another line."
+      ],
+      "items": [
+        {
+          "label": "Kit problems",
+          "description": "A matching checked container code marks its kit used. Each kit problem opens a separate query. The unexpected arrival still has no scheduled tests."
+        }
       ]
     },
     {
@@ -108,6 +114,7 @@
     "studies/locking.py",
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
-    "specimens/tests/test_arrivals.py"
+    "specimens/tests/test_arrivals.py",
+    "specimens/tests/test_kit_tracing.py"
   ]
 }

@@ -15,7 +15,7 @@ from clients.models import Client, ClientSite
 from core.audit import record_event, snapshot
 
 from .locking import advance_activity, begin_change, require_open
-from .models import Protocol, Study, StudyMember, StudySite
+from .models import LabKitUse, Protocol, Study, StudyMember, StudySite
 from .permissions import MANAGERS, READERS, lock_study, lock_study_scope
 
 
@@ -63,6 +63,26 @@ def create_study(*, actor, code, title, sponsor, label):
     draft.full_clean()
     draft.save()
     record_event(actor=actor, action="protocol.drafted", obj=draft, after=snapshot(draft))
+    return study
+
+
+@transaction.atomic
+def enable_lab_kits(*, actor, study_id, reason):
+    actor = _held_manager(actor)
+    study = lock_study(actor, study_id, *MANAGERS)
+    if study.uses_lab_kits:
+        raise ValidationError(_("This study already uses laboratory kits."))
+    if not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 500 or "\x00" in reason:
+        raise ValidationError({"reason": _("Enter a reason of 1 to 500 characters.")})
+    use = LabKitUse.objects.create(study=study, actor=actor, reason=reason.strip())
+    record_event(
+        actor=actor,
+        action="study.lab_kits_enabled",
+        obj=study,
+        before={"uses_lab_kits": False},
+        after={"uses_lab_kits": True},
+        reason=use.reason,
+    )
     return study
 
 

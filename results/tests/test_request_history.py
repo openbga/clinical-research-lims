@@ -324,7 +324,7 @@ def test_demo_seed_preserves_singletons_and_reset_regenerates_only_the_seed(monk
     def pairs():
         expected = Specimen.objects.filter(requirement__isnull=False)
         requests = Request.objects.order_by("specimen_id")
-        assert requests.count() == expected.count() == 20
+        assert requests.count() == expected.count() == 24
         assert list(requests.values_list("specimen_id", "requirement_id")) == list(
             expected.order_by("pk").values_list("pk", "requirement_id")
         )
