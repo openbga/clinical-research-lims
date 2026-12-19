@@ -28,7 +28,8 @@ a sponsor file?
 
 Use participant codes only. Keep names, re-identification keys and treatment allocations outside
 this system. The [scope](docs/product.md) explains the limits, including direct electronic data
-capture (EDC) connections. Collection kits are on the [roadmap](docs/roadmap.md). Evaluate the
+capture (EDC) connections. Staff can [define kits for visits](docs/workflows.md#define-a-visit-kit).
+Kit assembly and shipment remain on the [roadmap](docs/roadmap.md). Evaluate the
 [safeguards](docs/safeguards.md) and validate the intended use before relying on it for a study.
 
 ## Interface languages

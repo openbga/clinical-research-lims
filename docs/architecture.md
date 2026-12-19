@@ -12,7 +12,7 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 | --- | --- |
 | `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules, result masking and study closeout |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
-| `kits` | Laboratory-wide collection materials, stock and lot history |
+| `kits` | Laboratory-wide collection materials, stock and lot history, plus study-specific kit definitions |
 | `specimens` | Manifests, reconciliation, custody, storage locations, aliquot lineage, discrepancies and the eligible-specimen query |
 | `results` | Test requests, result revisions in the published format, signed CSV previews, instrument attempt receipts, independent review and request decisions |
 | `transfers` | Sponsor layouts, frozen CSV files, EDC packages, handoff and response events, acknowledgement comparisons and reissue references |

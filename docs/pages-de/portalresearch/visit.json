@@ -8,6 +8,7 @@
       "steps": [
         "Gleichen Sie Teilnahmecode, geplantes Datum und [[Prüfzentrum]] mit Ihren Unterlagen ab.",
         "Prüfen Sie die [[Protokollversion]] und gleichen Sie die [[Testcodes]] unter [[Erwartete Behälter]] mit den Behältern ab, die Sie versenden wollen.",
+        "Wenn [[Entnahmekit]] angezeigt wird, vergleichen Sie Code und Version mit dem vorgesehenen Kit.",
         "Wählen Sie [[Versand erfassen]], um die Versandmeldung des Prüfzentrums einzugeben."
       ]
     },
@@ -60,6 +61,10 @@
         {
           "label": "Protokollversion",
           "description": "Der veröffentlichte Zeitplan, der für diese Visite gilt. Spätere Versionen ändern die Anforderungen dieser Visite nicht."
+        },
+        {
+          "label": "Entnahmekit",
+          "description": "Code und Version des Kits, das für diese Visite in der zugehörigen Protokollversion freigegeben ist. Ohne Freigabe bleibt das Feld ausgeblendet. Es gibt keine Auskunft darüber, welches Kit das Prüfzentrum verwendet hat."
         },
         {
           "label": "Versandmanifest-Referenz",

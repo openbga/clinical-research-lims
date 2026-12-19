@@ -1,0 +1,85 @@
+{
+  "title": "Kits",
+  "purpose": "Prüfen Sie den Kit-Inhalt je Protokollversion und Visite und geben Sie ihn frei.",
+  "summary": "Sehen Sie nach, welches Kit das Prüfzentrum bei einer veröffentlichten Visite sieht. Prüfen Sie Materialien und Verlauf jeder Version oder legen Sie einen Entwurf an.",
+  "tasks": [
+    {
+      "title": "Freigegebenes Kit finden",
+      "steps": [
+        "Vergleichen Sie Protokollversion, Visitenname und Zeitpunkt.",
+        "Wählen Sie den passenden Kit-Code für die gewünschte Version und prüfen Sie den Inhalt.",
+        "Prüfen Sie im [[Verlauf]], wer welche Entscheidung getroffen hat und warum."
+      ]
+    },
+    {
+      "title": "Kit vorbereiten",
+      "steps": [
+        "Wählen Sie neben der Visite [[Neues Kit]].",
+        "Speichern Sie den Entwurf mit dem vereinbarten Material und der Menge je Behälter.",
+        "Wählen Sie für jeden weiteren Artikel [[Komponente hinzufügen]].",
+        "Prüfen Sie den gesamten Inhalt, bevor Sie [[Kit freigeben]] wählen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Der neueste Entwurf kann von der Version im Prüfzentrum abweichen.",
+    "Eine Protokolländerung erzeugt eigene Visitenpläne. Für frühere Visiten gilt weiterhin das für ihren Plan freigegebene Kit.",
+    "Das Festlegen des Kit-Inhalts ändert den Bestand nicht."
+  ],
+  "sections": [
+    {
+      "title": "Visiten und Versionen",
+      "items": [
+        {
+          "label": "Studie",
+          "description": "Prüfen Sie Studiencode und Sperrstatus. Wählen Sie Studie für den Visitenplan oder Kennzahlen für den Vergleich der Prüfzentren."
+        },
+        {
+          "label": "Veröffentlichte Visiten",
+          "description": "Jede Zeile zeigt eine veröffentlichte Protokollversion, die Visite und gegebenenfalls den Zeitpunkt. Der Link des freigegebenen Kits öffnet dessen Inhalt. Ein Strich bedeutet, dass keine Version freigegeben ist. Veröffentlichen Sie bei leerer Tabelle zuerst ein Protokoll."
+        },
+        {
+          "label": "Kit-Versionen",
+          "description": "Die Kits sind nach Protokollversion und Visite gruppiert, mit dem neuesten Protokoll zuerst. Prüfen Sie den Status neben Kit-Code und Versionsnummer. Wählen Sie den Code, um diese Version zu öffnen. Zunächst sehen Sie das zuletzt angelegte Kit."
+        },
+        {
+          "label": "Kit-Inhalt",
+          "description": "Prüfen Sie Studie, Protokollversion, Visite, Kit-Version und Status anhand der Vereinbarung mit dem Sponsor. Prüfen Sie jedes Material und die Menge in der zugehörigen Einheit. Behälterzeilen zeigen den ersten Testcode, die Probenart und die vorgeschriebene Bedingung. Ein Strich kennzeichnet Komponenten ohne Probenanforderung."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Zeigt, wer die gewählte Version wann und warum geändert hat. Beim Öffnen dieser Registerkarte wird der Zugriff auf die Studie, das gewählte Kit und dessen Verlauf protokolliert."
+        },
+        {
+          "label": "Transport",
+          "description": "Der Hinweis erscheint bei Entwürfen für gekühlte oder gefrorene Proben. Das Labor entscheidet, ob die Komponenten den angegebenen Transportbedingungen entsprechen. Prüfen Sie bei fehlender Angabe den ursprünglichen Plan."
+        }
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "items": [
+        {
+          "label": "Zugriff",
+          "description": "Studienleitung und Laboraufsicht können zugewiesene Studien bearbeiten, die Administration alle Studien. Gesperrte Studien sind schreibgeschützt."
+        },
+        {
+          "label": "Neues Kit",
+          "description": "Legt einen Entwurf an. Verwenden Sie für eine neue Version in derselben Studie den bisherigen Code. Gespeicherte Zeilen lassen sich weder entfernen noch ändern."
+        },
+        {
+          "label": "Komponente hinzufügen",
+          "description": "Ergänzt einen Entwurf um Material und Menge, ohne einen Probenbehälter hinzuzufügen."
+        },
+        {
+          "label": "Kit freigeben",
+          "description": "Macht Code und Version des Entwurfs im Portal für berechtigte Visiten dieses Plans sichtbar. Pro Plan ist nur ein freigegebenes Kit möglich."
+        },
+        {
+          "label": "Kit stilllegen",
+          "description": "Schließt einen Entwurf endgültig oder beendet eine Freigabe. Legen Sie die bisherige Version still, bevor Sie einen Ersatz für denselben Plan freigeben. Jede Aktion erfordert einen Grund."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "kits-definition-approve",
+  "routes": [
+    "kit-definition-approve"
+  ],
+  "title": "Approve kit",
+  "purpose": "Approve this kit version for one published visit plan.",
+  "summary": "Approve a draft after checking its contents against the sponsor agreement. Sites can then see its code and version on visits that follow this plan.",
+  "tasks": [
+    {
+      "title": "Approve a version",
+      "steps": [
+        "Check the protocol version, visit and kit version.",
+        "Compare all materials and quantities with the agreement.",
+        "Enter a [[Reason]] and select [[Approve kit]]."
+      ]
+    },
+    {
+      "title": "Resolve a missing component",
+      "steps": [
+        "Select [[Cancel]] to leave the draft unchanged.",
+        "Use [[Add component]] on the draft before reviewing it again."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "For refrigerated or frozen specimens, check the transport requirements yourself. The reminder does not assess the materials.",
+    "An approved version cannot be edited.",
+    "Approval for one protocol version leaves earlier visit plans unchanged."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Kit contents",
+          "description": "Check the study, protocol version, visit, kit version and status against the sponsor agreement. Review each material and amount in its unit. Container lines show the first test code, specimen type and required condition. A dash marks a component without a specimen requirement."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain the change for the history. Omit names, participant and specimen details and treatment assignments."
+        },
+        {
+          "label": "Approve kit",
+          "description": "Records the decision for this draft. Only one kit can be approved for a visit plan. To replace it, retire the approved version first. The site portal shows only the kit code and version for authorized visits."
+        },
+        {
+          "label": "Cancel",
+          "description": "Leave without saving. If the record has changed, reload it and compare your entries with the current version before trying again."
+        },
+        {
+          "label": "Access",
+          "description": "Assigned study managers and laboratory supervisors can work on their studies. Administrators can work on all studies. A locked study is read-only."
+        },
+        {
+          "label": "Transport",
+          "description": "The reminder appears for refrigerated or frozen specimens. The laboratory decides whether the components meet the stated transport conditions. If no condition was recorded, check the original plan."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/definitions.py",
+    "kits/definition_views.py",
+    "kits/definition_forms.py",
+    "kits/templates/kits/definition_form.html",
+    "studies/forms.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "kits/services.py",
+    "kits/templates/kits/_transport.html",
+    "studies/locked_forms.py",
+    "kits/templates/kits/_lines.html",
+    "studies/services.py",
+    "portalresearch/views.py",
+    "portalresearch/templates/portalresearch/visit.html",
+    "kits/tests/test_seed.py"
+  ]
+}

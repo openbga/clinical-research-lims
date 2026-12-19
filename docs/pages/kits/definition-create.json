@@ -1,0 +1,94 @@
+{
+  "id": "kits-definition-create",
+  "routes": [
+    "kit-definition-create"
+  ],
+  "title": "New kit",
+  "purpose": "Record the agreed kit contents for one published visit.",
+  "summary": "Create a draft kit for one visit in a published protocol. Each expected container has a required line, even when several tests share it.",
+  "tasks": [
+    {
+      "title": "Define a kit",
+      "steps": [
+        "Check the protocol version and visit before entering the [[Kit code]].",
+        "Enter the [[Sponsor agreement reference]].",
+        "For each container, choose the material and enter the amount needed for one kit.",
+        "Enter a [[Reason]] and select [[Save draft]]."
+      ]
+    },
+    {
+      "title": "Prepare another version",
+      "steps": [
+        "Reuse the code to continue the same series.",
+        "After saving, use [[Add component]] on the draft for extras such as a requisition sheet."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The visit plan fixes which containers appear. You cannot add or remove one here.",
+    "For refrigerated or frozen specimens, check the transport requirements yourself. The reminder does not assess the materials.",
+    "Sites see a kit only after approval."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Kit code",
+          "description": "Required, up to 40 characters. Start with a letter or digit. You can also use periods, hyphens, slashes and underscores. The next version number is automatic for each code within the study, ignoring case."
+        },
+        {
+          "label": "Sponsor agreement reference",
+          "description": "Required reference to the sponsor’s agreement on the contents, up to 120 characters."
+        },
+        {
+          "label": "Material",
+          "description": "Required. Search laboratory materials by code or description. Results appear in code order, 20 at a time. Choose again if the material changed. The kit keeps the code, description and unit recorded when you saved the line."
+        },
+        {
+          "label": "Quantity",
+          "description": "Required amount per kit in the selected unit. Enter more than zero, with up to 13 digits before the decimal point and 3 after it."
+        },
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Explain the change for the history. Omit names, participant and specimen details and treatment assignments."
+        },
+        {
+          "label": "Save draft",
+          "description": "Creates the version with one line per container, identified by the first test code. Check the specimen type and required condition for each line. A draft leaves earlier approvals in place."
+        },
+        {
+          "label": "Cancel",
+          "description": "Leave without saving. If the record has changed, reload it and compare your entries with the current version before trying again."
+        },
+        {
+          "label": "Access",
+          "description": "Assigned study managers and laboratory supervisors can work on their studies. Administrators can work on all studies. A locked study is read-only."
+        },
+        {
+          "label": "Transport",
+          "description": "The reminder appears for refrigerated or frozen specimens. The laboratory decides whether the components meet the stated transport conditions. If no condition was recorded, check the original plan."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "studies/models.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/definitions.py",
+    "kits/definition_views.py",
+    "kits/definition_forms.py",
+    "kits/templates/kits/definition_form.html",
+    "studies/forms.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "kits/services.py",
+    "kits/templates/kits/_transport.html",
+    "studies/locked_forms.py",
+    "templates/includes/grouped_fields.html",
+    "core/lookups.py"
+  ]
+}

@@ -58,6 +58,11 @@ STAFF_NAV = (
         (
             "study-detail",
             "study-metrics",
+            "study-kits",
+            "kit-definition-create",
+            "kit-component-add",
+            "kit-definition-approve",
+            "kit-definition-retire",
             "study-closeout",
             "study-ranges",
             "study-range-record",

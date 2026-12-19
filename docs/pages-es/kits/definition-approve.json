@@ -1,0 +1,58 @@
+{
+  "title": "Aprobar kit",
+  "purpose": "Apruebe esta versión del kit para un plan de visita publicado.",
+  "summary": "Apruebe el borrador tras cotejar su contenido con el acuerdo del patrocinador. Los centros verán el código y la versión en las visitas que siguen ese plan.",
+  "tasks": [
+    {
+      "title": "Aprobar una versión",
+      "steps": [
+        "Compruebe la versión del protocolo, la visita y la versión del kit.",
+        "Compare los materiales y las cantidades con el acuerdo.",
+        "Indique el [[Motivo]] y seleccione [[Aprobar kit]]."
+      ]
+    },
+    {
+      "title": "Incluir un componente que falta",
+      "steps": [
+        "Seleccione [[Cancelar]] para dejar el borrador sin cambios.",
+        "Use [[Añadir componente]] en el borrador antes de volver a revisarlo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Para muestras refrigeradas o congeladas, compruebe los requisitos de transporte. El aviso no evalúa los materiales.",
+    "Una versión aprobada no admite cambios.",
+    "La aprobación para una versión del protocolo deja intactos los planes de visita anteriores."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Contenido del kit",
+          "description": "Compare el estudio, la versión del protocolo, la visita, la versión del kit y el estado con el acuerdo del patrocinador. Revise cada material y cantidad en su unidad. Las líneas de recipientes indican el código de la primera prueba, el tipo de muestra y la condición requerida. Una raya indica un componente sin requisito de muestra."
+        },
+        {
+          "label": "Motivo",
+          "description": "Obligatorio, hasta 500 caracteres. Explique el cambio para el historial. Omita nombres, datos de participantes y muestras y asignaciones de tratamiento."
+        },
+        {
+          "label": "Aprobar kit",
+          "description": "Registra la decisión sobre este borrador. Solo puede haber un kit aprobado por plan de visita. Para sustituirlo, retire antes la versión aprobada. El portal del centro solo muestra el código y la versión del kit en las visitas autorizadas."
+        },
+        {
+          "label": "Cancelar",
+          "description": "Salga sin guardar. Si el registro ha cambiado, vuelva a cargarlo y compare sus datos con la versión actual antes de intentarlo de nuevo."
+        },
+        {
+          "label": "Acceso",
+          "description": "Los responsables de estudio y supervisores de laboratorio pueden trabajar en los estudios asignados. Los administradores tienen acceso a todos. Un estudio bloqueado es de solo lectura."
+        },
+        {
+          "label": "Transporte",
+          "description": "El aviso aparece para las muestras refrigeradas o congeladas. El laboratorio decide si los componentes cumplen las condiciones de transporte indicadas. Si no consta una condición, consulte el plan original."
+        }
+      ]
+    }
+  ]
+}

@@ -89,9 +89,9 @@ reopened the study and why. See the [closeout workflow](workflows.md#close-a-stu
   remain the responsibility of the study team outside the application.
 - Study operations such as consent, randomization, enrollment decisions and adverse event
   reporting stay in the study's other systems.
-- The laboratory can [track kit materials and lots](workflows.md#check-kit-materials).
-  Kit contents, assembly, shipment, site stock and container tracing remain on the
-  [roadmap](roadmap.md#kit-contents-for-a-protocol-visit).
+- The laboratory can [track kit materials and lots](workflows.md#check-kit-materials) and
+  [define kits for published visits](workflows.md#define-a-visit-kit). Assembly, shipment,
+  site stock and container tracing remain on the [roadmap](roadmap.md#kit-assembly-with-container-codes-and-label-sheets).
 - Named recipients can [read released results](workflows.md#share-released-results-with-sites)
   for selected tests at their own study sites. Protected tests stay out of the portal.
   The portal records when recipients [mark corrections as seen](workflows.md#review-corrected-results-at-a-site).

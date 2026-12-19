@@ -12,6 +12,7 @@
       "steps": [
         "Check the participant code, scheduled date and [[Site]] against your records.",
         "Check the [[Protocol version]] and match the [[Test codes]] under [[Expected containers]] to the containers you plan to send.",
+        "If [[Collection kit]] appears, match its code and version to the kit you plan to use.",
         "Select [[Record dispatch]] to enter the site's declaration."
       ]
     },
@@ -64,6 +65,10 @@
         {
           "label": "Protocol version",
           "description": "The published schedule used for this visit. Later versions leave its requirements in place."
+        },
+        {
+          "label": "Collection kit",
+          "description": "The code and version approved for this visit under its protocol version. This field is hidden if no kit is approved. It does not confirm which kit the site used."
         },
         {
           "label": "Manifest reference",
@@ -219,6 +224,9 @@
     "portalresearch/templates/portalresearch/_signature.html",
     "portalresearch/tests/test_results.py",
     "core/access.py",
-    "portalresearch/templates/portalresearch/_result_cells.html"
+    "portalresearch/templates/portalresearch/_result_cells.html",
+    "kits/models.py",
+    "kits/definitions.py",
+    "kits/tests/test_seed.py"
   ]
 }

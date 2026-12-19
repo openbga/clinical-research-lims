@@ -1,0 +1,17 @@
+{% load i18n %}
+<div class="vr-table-wrap"><table class="table vr-table" aria-label="{% translate 'Kit contents' %}">
+  <thead><tr>
+    <th scope="col">{% translate "Container" %}</th>
+    <th scope="col">{% translate "Required condition" %}</th>
+    <th scope="col">{% translate "Material" %}</th>
+    <th scope="col">{% translate "Quantity" %}</th>
+  </tr></thead>
+  <tbody>{% for line in lines %}
+    <tr>
+      <th scope="row" class="vr-wrap vr-break-anywhere">{% if line.container_id %}{{ line.container.test_code }} · {{ line.container.specimen_type }}{% else %}{% translate "Additional component" %}{% endif %}</th>
+      <td>{% if line.container_id %}{{ line.container.get_storage_condition_display|default:_("Not specified") }}{% else %}—{% endif %}</td>
+      <td class="vr-wrap vr-break-anywhere">{{ line.code }} · {{ line.description }}</td>
+      <td class="vr-wrap vr-break-anywhere">{{ line.quantity|floatformat:"3u" }} {{ line.unit }}</td>
+    </tr>
+  {% endfor %}</tbody>
+</table></div>

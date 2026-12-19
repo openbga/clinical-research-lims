@@ -5,6 +5,7 @@ The first release follows a coded participant's visit from the study schedule to
 ## Built
 
 - **Collection materials and lots.** Supervisors maintain the laboratory’s kit materials and decide which lots to quarantine or withdraw. Receiving staff and supervisors can [check stock and expiry dates](workflows.md#check-kit-materials), record receipts and correct counts with a reason.
+- **Kit contents for a protocol visit.** Study managers and supervisors [define kits](workflows.md#define-a-visit-kit) for published visit plans and record the sponsor agreement. Sites see the approved kit code and version for their visit.
 - **Study setup.** Assign staff and investigator sites, publish a protocol schedule and amend it. Each scheduled visit keeps its original version, visit window and specimen requirements. Authorized laboratory staff can cancel a visit before specimen activity or mark it missed once its window opens.
 - **Site portal.** A coordinator can see visits at authorized sites, declare what was sent and answer a laboratory query. A site grant can end on a specified day.
 - **Released results in the site portal.** Study managers and supervisors [select tests and recipients](workflows.md#share-released-results-with-sites). Named recipients see current releases for their own study sites, including ranges and signatures. Protected tests stay hidden.
@@ -31,23 +32,9 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Next
 
-Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Kits come first, in the order their records depend on each other: kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
+Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Kit assembly with container codes and label sheets comes next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
 
 Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
-
-### Kit contents for a protocol visit
-
-The kit a site uses for a visit holds what that visit's published specimen requirements ask for, and the sponsor agrees its contents.
-
-- **Records:** a study manager or supervisor (`study_manager`, `supervisor`) defines a kit for a visit plan of a published protocol version. A kit line is generated for each expected container in the plan and cannot be removed. Each line names the collection material and quantity, and the definition adds other components such as a requisition sheet, absorbent material, a secondary container and a transport box. A definition has a code, a version, the sponsor's agreement reference and a reason.
-- **States:** draft, approved and retired. An approved definition is never edited. A change creates a new version, and the earlier one stays valid for the visits it was approved for. A protocol amendment that changes a plan's containers needs a new kit version for the new protocol version.
-- **Rules:** a kit cannot include a container the plan does not expect. The components of a kit for refrigerated or frozen specimens should cover transport under that condition, and the page reminds the manager of this; the software does not judge it. Changes are audit events. A locked study cannot gain or change kits.
-- **Pages:** a **Kits** tab on the study page lists definitions by protocol version and visit, with each definition's lines and history. In the site portal, the visit page names the kit version to use.
-- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (a documented agreement on what each kit holds); [WHO GCLP, §11.3.2–11.3.3](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18) (kit logistics documented in a plan the sponsor approves); [WHO, Guidance on regulations for the transport of infectious substances 2023–2024, §6.2](https://www.who.int/publications/b/71576) (triple packaging for clinical specimens, which a kit's transport components provide).
-- **Depends on:** [Collection materials and lots](workflows.md#check-kit-materials).
-- **Leaves out:** kits for unscheduled visits and kits that serve several visits.
-- **Done means:** in the demo, the seeded study has an approved kit for its baseline visit with a line for each expected container, a requisition sheet and a transport box. The amended protocol's kit is a new version, and the earlier kit stays listed for version 1 visits. The site sees the kit to use on a baseline visit.
-- **Size:** small.
 
 ### Kit assembly with container codes and label sheets
 
@@ -58,7 +45,7 @@ Staff assemble kits in batches, give each container a code before it leaves the 
 - **Label sheet:** a printable page for each batch. Each label carries a kit code or container code as text and as a Code 128 barcode drawn by the application, with the study code, visit name and specimen type. Labels carry no participant code, which the site adds at collection. A reprint needs a reason and is recorded.
 - **Rules:** a lot that is expired, quarantined, withdrawn or short cannot be chosen. A withdrawn lot lists the kits that contain it. Assembly is refused for a locked study.
 - **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (quality control that each kit has the right components and readable labelling) and [§6.9](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=10) (labels that identify each sample unequivocally); [WHO GCLP, §11.3.1 and §11.3.4](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18).
-- **Depends on:** [Kit contents for a protocol visit](#kit-contents-for-a-protocol-visit).
+- **Depends on:** [Kit contents for a protocol visit](workflows.md#define-a-visit-kit).
 - **Leaves out:** printing directly to label printers ([Exploring](#exploring)) and assembly by scanning component barcodes.
 - **Done means:** in the demo, a batch of five baseline kits is assembled and checked by another account. The label sheet shows five kit codes and their container codes, and the lots on hand have fallen. A lot past its expiry cannot be chosen, and the assembler cannot check their own batch.
 - **Size:** medium.

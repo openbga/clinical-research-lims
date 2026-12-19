@@ -1,0 +1,66 @@
+{
+  "title": "Komponente hinzufügen",
+  "purpose": "Ergänzen Sie einen Kit-Entwurf um eine weitere Komponente.",
+  "summary": "Ergänzen Sie das Kit etwa um einen Anforderungsschein oder eine Transportbox. Welche Probenbehälter erforderlich sind, legt die veröffentlichte Visite fest.",
+  "tasks": [
+    {
+      "title": "Komponente aufnehmen",
+      "steps": [
+        "Prüfen Sie den Kit-Code und die Version.",
+        "Wählen Sie das [[Material]] und geben Sie die [[Menge]] für ein Kit ein.",
+        "Geben Sie einen [[Grund]] an und wählen Sie [[Komponente hinzufügen]]."
+      ]
+    },
+    {
+      "title": "Entwurf prüfen",
+      "steps": [
+        "Vergleichen Sie die gespeicherte Zeile mit der Vereinbarung mit dem Sponsor.",
+        "Wählen Sie für jeden weiteren Artikel erneut [[Komponente hinzufügen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sie können nur Entwürfe um Komponenten ergänzen.",
+    "Das Hinzufügen ändert den Laborbestand nicht.",
+    "Um eine gespeicherte Zeile zu korrigieren, legen Sie den Entwurf still und erstellen Sie eine neue Version."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Kit-Inhalt",
+          "description": "Prüfen Sie Studie, Protokollversion, Visite, Kit-Version und Status anhand der Vereinbarung mit dem Sponsor. Prüfen Sie jedes Material und die Menge in der zugehörigen Einheit. Behälterzeilen zeigen den ersten Testcode, die Probenart und die vorgeschriebene Bedingung. Ein Strich kennzeichnet Komponenten ohne Probenanforderung."
+        },
+        {
+          "label": "Material",
+          "description": "Pflichtfeld. Suchen Sie Labormaterialien nach Code oder Beschreibung. Die Treffer erscheinen nach Code sortiert in Gruppen zu 20. Wählen Sie geändertes Material erneut aus. Das Kit behält Code, Beschreibung und Einheit vom Zeitpunkt des Speicherns."
+        },
+        {
+          "label": "Menge",
+          "description": "Erforderliche Menge pro Kit in der gewählten Einheit. Geben Sie einen Wert über null mit bis zu 13 Stellen vor und 3 Stellen nach dem Dezimalpunkt ein."
+        },
+        {
+          "label": "Grund",
+          "description": "Pflichtfeld mit bis zu 500 Zeichen. Begründen Sie die Änderung für den Verlauf. Lassen Sie Namen, Angaben zu Teilnehmenden und Proben sowie Behandlungszuweisungen weg."
+        },
+        {
+          "label": "Komponente hinzufügen",
+          "description": "Ergänzt die gewählte Version um eine Zeile und dokumentiert, wer sie wann und warum hinzugefügt hat. Es entsteht keine neue Probenanforderung."
+        },
+        {
+          "label": "Abbrechen",
+          "description": "Verlassen Sie das Formular ohne zu speichern. Falls sich der Eintrag geändert hat, laden Sie ihn neu und vergleichen Sie vor dem nächsten Versuch Ihre Angaben mit der aktuellen Version."
+        },
+        {
+          "label": "Zugriff",
+          "description": "Studienleitung und Laboraufsicht können zugewiesene Studien bearbeiten, die Administration alle Studien. Gesperrte Studien sind schreibgeschützt."
+        },
+        {
+          "label": "Transport",
+          "description": "Der Hinweis erscheint bei gekühlten oder gefrorenen Proben. Das Labor entscheidet, ob die Komponenten den angegebenen Transportbedingungen entsprechen. Prüfen Sie bei fehlender Angabe den ursprünglichen Plan."
+        }
+      ]
+    }
+  ]
+}

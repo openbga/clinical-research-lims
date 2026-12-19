@@ -1,8 +1,13 @@
 from django.urls import path
 
-from . import views
+from . import definition_views, views
 
 urlpatterns = [
+    path("studies/<int:pk>/", definition_views.overview, name="study-kits"),
+    path("plans/<int:pk>/new/", definition_views.create, name="kit-definition-create"),
+    path("versions/<int:pk>/add/", definition_views.change, name="kit-component-add"),
+    path("versions/<int:pk>/approve/", definition_views.change, name="kit-definition-approve"),
+    path("versions/<int:pk>/retire/", definition_views.change, name="kit-definition-retire"),
     path("", views.overview, name="kit-materials"),
     path("materials/new/", views.action, name="kit-material-create"),
     path("materials/<int:pk>/", views.material_detail, name="kit-material"),

@@ -1,0 +1,66 @@
+{
+  "title": "Ajouter un composant",
+  "purpose": "Ajoutez un élément complémentaire au brouillon du kit.",
+  "summary": "Ajoutez du matériel tel qu’une fiche de demande ou une boîte de transport. La visite publiée détermine les contenants requis pour les échantillons.",
+  "tasks": [
+    {
+      "title": "Ajouter un élément",
+      "steps": [
+        "Vérifiez le code et la version du kit.",
+        "Choisissez le [[Matériel]] et saisissez la [[Quantité]] pour un kit.",
+        "Indiquez le [[Motif]] et sélectionnez [[Ajouter un composant]]."
+      ]
+    },
+    {
+      "title": "Vérifier le brouillon",
+      "steps": [
+        "Comparez la ligne enregistrée avec l’accord du promoteur.",
+        "Répétez [[Ajouter un composant]] pour chaque élément supplémentaire."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Seuls les brouillons acceptent de nouveaux composants.",
+    "L’ajout laisse le stock du laboratoire inchangé.",
+    "Pour corriger une ligne enregistrée, retirez le brouillon et créez une autre version."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Contenu du kit",
+          "description": "Vérifiez l’étude, la version du protocole, la visite, la version du kit et le statut à l’aide de l’accord du promoteur. Vérifiez chaque matériel et sa quantité dans l’unité indiquée. Les lignes des contenants précisent le code de la première analyse, le type d’échantillon et la condition requise. Un tiret indique un composant sans exigence d’échantillon."
+        },
+        {
+          "label": "Matériel",
+          "description": "Obligatoire. Recherchez le matériel du laboratoire par code ou description. Les résultats apparaissent par ordre de code, par groupes de 20. Si le matériel a changé, sélectionnez-le à nouveau. Le kit conserve le code, la description et l’unité à la date d’enregistrement de la ligne."
+        },
+        {
+          "label": "Quantité",
+          "description": "Quantité requise par kit dans l’unité choisie. Saisissez une valeur supérieure à zéro avec au plus 13 chiffres avant le point décimal et 3 après."
+        },
+        {
+          "label": "Motif",
+          "description": "Obligatoire, 500 caractères maximum. Expliquez le changement pour l’historique. Omettez les noms, les détails sur les participants et les échantillons et les traitements attribués."
+        },
+        {
+          "label": "Ajouter un composant",
+          "description": "Ajoute une ligne à la version choisie et enregistre l’auteur, le moment et le motif de l’ajout. Aucune nouvelle exigence d’échantillon n’est créée."
+        },
+        {
+          "label": "Annuler",
+          "description": "Quittez sans enregistrer. Si la fiche a changé, rechargez-la et comparez vos saisies avec la version actuelle avant de réessayer."
+        },
+        {
+          "label": "Accès",
+          "description": "Les responsables d’étude et superviseurs de laboratoire peuvent intervenir sur les études qui leur sont affectées. Les administrateurs ont accès à toutes les études. Une étude verrouillée est en lecture seule."
+        },
+        {
+          "label": "Transport",
+          "description": "Le rappel apparaît pour les échantillons réfrigérés ou congelés. Le laboratoire détermine si les composants répondent aux conditions de transport indiquées. Si aucune condition n’a été enregistrée, vérifiez le plan d’origine."
+        }
+      ]
+    }
+  ]
+}

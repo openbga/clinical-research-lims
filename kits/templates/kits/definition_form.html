@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=plan.protocol.study.code record_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+  <p class="vr-break-anywhere">{{ plan.protocol.study.code }} · {{ plan.protocol.label }} · {{ plan }}</p>
+  {% if kit %}
+    <p class="vr-break-anywhere"><strong>{{ kit.code }} · {% translate "Version" %} {{ kit.version }} · {{ kit.get_state_display }}</strong><br>{% translate "Sponsor agreement reference" %} · {{ kit.agreement }}</p>
+    {% include "kits/_lines.html" with lines=lines only %}
+  {% else %}
+    <p>{% translate "Choose a material for each container. The first test code identifies it. Add other components after saving the draft." %}</p>
+  {% endif %}
+  {% if cold %}{% include "kits/_transport.html" only %}{% endif %}
+  {% if destructive %}{% notice tone="warning" label=_("Retire kit") %}{% translate "Retirement is permanent. Sites will no longer see this kit on visits." %}{% endnotice %}{% endif %}
+  {% form_page form=form cancel_url=cancel_url submit_label=submit destructive=destructive class="vr-break-anywhere" %}{% if not kit %}{% include "includes/grouped_fields.html" with form=form only %}{% endif %}{% endform_page %}
+{% endblock %}
