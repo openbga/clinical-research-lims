@@ -22,7 +22,12 @@ def test_access_review(page: Page, view: View, sign_in_as):
     expect(accounts).to_contain_text("AURORA-01")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
-    if not view.phone:
+    if view.phone:
+        # Each phone cell is a flex row. Keep the site names one below the other.
+        main_site = accounts.get_by_text("Main office (MAIN)", exact=False).bounding_box()
+        north_site = accounts.get_by_text("Northside office (NORTH)", exact=False).bounding_box()
+        assert north_site["y"] >= main_site["y"] + main_site["height"]
+    else:
         assert accounts.evaluate("el => el.offsetWidth <= el.parentElement.clientWidth")
 
     def download(label):

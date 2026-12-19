@@ -29,10 +29,10 @@
       </tr></thead>
       <tbody>{% for row in rows %}
         <tr>
-          <th scope="row" class="text-wrap vr-break-anywhere">{{ row.username }}
+          <th scope="row" class="vr-wrap vr-break-anywhere">{{ row.username }}
             {% if not row.active %}{% status label=_("Inactive") tone="hold" %}{% endif %}
           </th>
-          <td class="text-wrap vr-break-anywhere">
+          <td class="text-wrap vr-break-anywhere"><div>
             {{ row.roles|join:", " }}
             {% for grant in row.capabilities %}
               <div>{{ grant.label }} · {% if grant.group %}{{ grant.group }}{% else %}{% translate "Direct" %}{% endif %}
@@ -40,11 +40,11 @@
               </div>
             {% endfor %}
             {% if not row.roles and not row.capabilities %}—{% endif %}
-          </td>
-          <td class="text-wrap vr-break-anywhere">
+          </div></td>
+          <td class="text-wrap vr-break-anywhere"><div>
             {% for assignment in row.studies %}<div>{{ assignment.code }} {% if not assignment.active %}{% status label=_("Ended") tone="hold" %}{% endif %}</div>{% empty %}—{% endfor %}
-          </td>
-          <td class="text-wrap vr-break-anywhere">
+          </div></td>
+          <td class="text-wrap vr-break-anywhere"><div>
             {% if row.organization_id %}{{ row.organization }} #{{ row.organization_id|unlocalize }}
               {% if not row.organization_active %}{% status label=_("Inactive") tone="hold" %}{% endif %}
               {% if row.portal.all %}<div>{% translate "All sites" %}</div>{% elif not row.portal.sites %}{% translate "No site access" %}{% endif %}
@@ -53,7 +53,7 @@
               {% endfor %}
               {% if row.portal.last_day %}{% if row.portal.ended %}{% status label=_("Ended") tone="hold" %}{% else %}{% translate "Last day" %}{% endif %} {{ row.portal.last_day }}{% endif %}
             {% else %}—{% endif %}
-          </td>
+          </div></td>
           <td class="text-wrap">{% if row.login %}{{ row.login|date:"Y-m-d H:i" }}{% else %}{% translate "Never" %}{% endif %}</td>
           <td class="text-wrap vr-break-anywhere">
             {% if row.previous.reference %}{% translate "Changed" %} · {{ row.previous.reference }}{% elif row.previous %}{% translate "Kept" %}{% else %}—{% endif %}
