@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block page_actions %}
+  {% if can_manage %}<a class="btn btn-primary" href="{% url 'kit-material-create' %}">{% icon name="plus-lg" %}{% translate "New material" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+  {% panel title=_("Stock by material") heading_id="stock" count=materials|length table=True class="mb-3" %}
+    {% list_results items=materials empty_title=_("No materials yet") empty_body=_("A supervisor can add a material.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="stock">
+        <thead><tr>
+          <th scope="col">{% translate "Material code" %}</th>
+          <th scope="col">{% translate "Description" %}</th>
+          <th scope="col">{% translate "Storage condition" %}</th>
+          <th scope="col">{% translate "On hand" %}</th>
+          <th scope="col">{% translate "Available" %}</th>
+          <th scope="col">{% translate "Unit" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for material in materials %}
+          <tr>
+            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'kit-material' material.pk %}">{{ material.code }}</a></th>
+            <td class="vr-break-anywhere">{{ material.description }}</td>
+            <td class="vr-break-anywhere">{{ material.storage }}</td>
+            <td>{{ material.on_hand|floatformat:"-3u" }}</td>
+            <td>{{ material.available|floatformat:"-3u" }}</td>
+            <td class="vr-break-anywhere">{{ material.unit }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% blocktranslate with date=through|date:"Y-m-d" asvar expiry_title %}Lots expiring through {{ date }}{% endblocktranslate %}
+  {% panel title=expiry_title count=expiring|length table=True heading_id="expiring" %}
+    {% include "kits/lots.html" with lots=expiring heading="expiring" empty_title=_("No lots expiring in this period") only %}
+  {% endpanel %}
+{% endblock %}

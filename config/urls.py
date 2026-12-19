@@ -150,6 +150,7 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),
     path("admin/", admin.site.urls),
     path("studies/", include("studies.urls")),
+    path("kits/", include("kits.urls")),
     path("specimens/", include("specimens.urls")),
     path("results/", include("results.urls")),
     path("transfers/", include("transfers.urls")),

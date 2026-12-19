@@ -1,0 +1,61 @@
+{
+  "id": "kits-material",
+  "routes": [
+    "kit-material"
+  ],
+  "title": "Material",
+  "purpose": "Check storage requirements and all lots of one material.",
+  "summary": "Check the code and description in the heading before recording a delivery or opening a lot.",
+  "tasks": [
+    {
+      "title": "Find a lot",
+      "steps": [
+        "Check [[Lots]] for its number, expiry and status.",
+        "Select the number to open its receipt and history."
+      ]
+    },
+    {
+      "title": "Record a delivery",
+      "steps": [
+        "Check [[Requires an expiry date]].",
+        "Select [[Receive lot]] if you handle receipts."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A zero balance leaves the lot in the table.",
+    "The first lot locks the unit and expiry rule.",
+    "Open a lot for its changes. The history here covers the material itself."
+  ],
+  "sections": [
+    {
+      "title": "Material",
+      "paragraphs": [
+        "Receiving staff, study managers, supervisors and administrators can read these laboratory records across studies. You only see actions your roles allow.",
+        "On hand includes all remaining stock. Available excludes quarantined, withdrawn and expired lots. Both use the material’s unit.",
+        "Storage condition and Requires an expiry date apply to all lots here. Supervisors and administrators can use Correct material with a reason."
+      ]
+    },
+    {
+      "title": "Lots",
+      "paragraphs": [
+        "Receiving staff, supervisors and administrators can choose Receive lot even when the table is empty. Each lot number opens its record. Rows show status, expiry, quantity with unit and any status reason, by expiry then number.",
+        "Used up means zero on hand. Remaining stock is Expired from the expiry date in the laboratory’s time zone. Quarantine and withdrawal stay visible in either case.",
+        "History lists changes from oldest to newest, with the account, time, previous and new values for corrections and any reason given. Earlier entries stay unchanged."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "kits/urls.py",
+    "kits/views.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/services.py",
+    "kits/tests/test_inventory.py",
+    "kits/templates/kits/material.html",
+    "kits/templates/kits/lots.html",
+    "kits/templates/kits/status.html",
+    "kits/templates/kits/history.html"
+  ]
+}

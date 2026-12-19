@@ -1,0 +1,43 @@
+{
+  "title": "Lote",
+  "purpose": "Consulte la recepción, el estado y las variaciones de existencias del lote.",
+  "summary": "Compruebe el número de lote junto al código del material y revise la cantidad restante, el vencimiento y los motivos de los cambios.",
+  "tasks": [
+    {
+      "title": "Rastrear una entrega",
+      "steps": [
+        "Compare [[Fecha de recepción]] y [[Referencia del proveedor]] con el registro de entrega.",
+        "Busque correcciones en [[Historial]]."
+      ]
+    },
+    {
+      "title": "Revisar una diferencia",
+      "steps": [
+        "Compare el recuento con [[En existencias]].",
+        "Si gestiona recepciones, elija [[Ajustar existencias]] para registrar el nuevo total y el motivo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El vencimiento y la falta de existencias se indican automáticamente.",
+    "La cuarentena mantiene la cantidad en existencias.",
+    "Un ajuste de existencias conserva la decisión del supervisor."
+  ],
+  "sections": [
+    {
+      "title": "Recepción",
+      "paragraphs": [
+        "El personal de recepción, los gestores de estudios, los supervisores y los administradores pueden consultar estos registros de todo el laboratorio. Solo se muestran las acciones permitidas por sus funciones.",
+        "Material abre los demás lotes y la regla de almacenamiento. La recepción muestra la condición de almacenamiento, la fecha de recepción y la referencia del proveedor. Arriba aparecen la cantidad, la unidad y, si procede, el vencimiento y el último motivo del estado.",
+        "Agotado indica que no quedan existencias. Las unidades restantes figuran como Vencido desde la fecha de vencimiento según la hora local del laboratorio. La cuarentena y la retirada siguen visibles en ambos casos."
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción, los supervisores y administradores pueden usar Corregir lote para la recepción y Ajustar existencias para el nuevo total. Solo los supervisores y administradores pueden usar Cambiar estado del lote. Cada acción requiere un motivo.",
+        "Historial muestra los cambios del más antiguo al más reciente, con la cuenta, la hora, los valores anteriores y nuevos de las correcciones y el motivo indicado. Se conservan las entradas previas."
+      ]
+    }
+  ]
+}

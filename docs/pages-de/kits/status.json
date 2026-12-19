@@ -1,0 +1,38 @@
+{
+  "title": "Chargenstatus ändern",
+  "purpose": "Erfassen Sie eine Entscheidung für eine Charge.",
+  "summary": "Laborleitung und Administration können eine Charge mit Begründung in Quarantäne stellen, zurücknehmen oder wieder freigeben.",
+  "tasks": [
+    {
+      "title": "Charge sperren",
+      "steps": [
+        "Wählen Sie unter [[Chargenstatus]] entweder [[In Quarantäne]] oder [[Zurückgenommen]].",
+        "Füllen Sie [[Grund]] aus und wählen Sie [[Chargenstatus ändern]]."
+      ]
+    },
+    {
+      "title": "Sperre aufheben",
+      "steps": [
+        "Prüfen Sie den vorigen Grund, das Verfallsdatum und die Restmenge.",
+        "Wählen Sie [[Verfügbar]], begründen Sie die Entscheidung und wählen Sie [[Chargenstatus ändern]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Menge bleibt gleich.",
+    "Eine Freigabe macht abgelaufene oder leere Bestände nicht verfügbar.",
+    "Die Charge zeigt den letzten Grund. Frühere Gründe bleiben im Verlauf."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "paragraphs": [
+        "Prüfen Sie über dem Formular Materialcode, Chargennummer, aktuellen Status, Menge und Einheit. Falls erfasst, erscheinen auch das Verfallsdatum und der letzte Grund für den Status.",
+        "Wählen Sie einen anderen Wert für Chargenstatus. In Quarantäne und Zurückgenommen schließen die Charge vom verfügbaren Bestand aus. Verfügbar zählt nur nicht abgelaufene Restmengen. Chargenstatus ändern speichert die Entscheidung und öffnet die Charge.",
+        "Aufgebraucht bedeutet Bestand null. Ab dem Verfallsdatum in der Zeitzone des Labors gilt der Restbestand als Abgelaufen. Quarantäne und Rücknahme bleiben in beiden Fällen sichtbar.",
+        "Grund ist für jede Änderung eines bestehenden Eintrags erforderlich. Verwenden Sie bis zu 500 Zeichen ohne persönliche Daten oder Angaben zu Teilnehmenden oder Proben. Der Grund bleibt im Verlauf erhalten.",
+        "Mit Abbrechen verlassen Sie das Formular ohne zu speichern. Laden Sie geänderte Einträge neu und vergleichen Sie Ihre Eingaben vor dem nächsten Versuch mit den aktuellen Werten."
+      ]
+    }
+  ]
+}

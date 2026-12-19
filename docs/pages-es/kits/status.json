@@ -1,0 +1,38 @@
+{
+  "title": "Cambiar estado del lote",
+  "purpose": "Registre una decisión sobre un lote.",
+  "summary": "Los supervisores y administradores pueden poner un lote en cuarentena, retirarlo o volver a marcarlo como disponible indicando el motivo.",
+  "tasks": [
+    {
+      "title": "Restringir un lote",
+      "steps": [
+        "En [[Estado del lote]], elija [[En cuarentena]] o [[Retirado]].",
+        "Indique el [[Motivo]] y elija [[Cambiar estado del lote]]."
+      ]
+    },
+    {
+      "title": "Levantar una restricción",
+      "steps": [
+        "Revise el motivo anterior, el vencimiento y la cantidad restante.",
+        "Elija [[Disponible]], explique la decisión y seleccione [[Cambiar estado del lote]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La cantidad permanece igual.",
+    "Levantar la restricción no recupera existencias vencidas o agotadas.",
+    "El lote muestra el último motivo. Los anteriores se conservan en su historial."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "paragraphs": [
+        "Compruebe el código del material, el número de lote, el estado actual, la cantidad y la unidad encima del formulario. La fecha de vencimiento y el último motivo del estado aparecen si se registraron.",
+        "Elija otro valor en Estado del lote. En cuarentena y Retirado excluyen el lote del saldo disponible. Disponible solo cuenta las existencias restantes sin vencer. Cambiar estado del lote guarda la decisión y vuelve al lote.",
+        "Agotado indica que no quedan existencias. Las unidades restantes figuran como Vencido desde la fecha de vencimiento según la hora local del laboratorio. La cuarentena y la retirada siguen visibles en ambos casos.",
+        "Motivo es obligatorio para cada cambio de un registro existente. Use hasta 500 caracteres y omita datos personales, de participantes y de muestras. El motivo se conserva en el historial.",
+        "Cancelar permite salir sin guardar. Si el registro ha cambiado, vuelva a cargarlo y compare sus datos con los actuales antes de volver a intentarlo."
+      ]
+    }
+  ]
+}

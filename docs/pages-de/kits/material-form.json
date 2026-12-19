@@ -1,0 +1,62 @@
+{
+  "title": "Neues Material / Material korrigieren",
+  "purpose": "Legen Sie ein Material für alle zugehörigen Chargen fest.",
+  "summary": "Laborleitung und Administration legen Einheit, Lagerbedingung und Verfallsregel des Materials fest.",
+  "tasks": [
+    {
+      "title": "Material anlegen",
+      "steps": [
+        "Geben Sie Code, Beschreibung, Einheit und Lagerbedingung ein.",
+        "Entfernen Sie bei unbegrenzt haltbaren Materialien den Haken bei [[Verfallsdatum erforderlich]].",
+        "Wählen Sie [[Neues Material]]."
+      ]
+    },
+    {
+      "title": "Angabe korrigieren",
+      "steps": [
+        "Ändern Sie den Wert und füllen Sie [[Grund]] aus.",
+        "Wählen Sie [[Material korrigieren]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Neues Material beginnt ohne Bestand.",
+    "Die erste Charge legt Einheit und Verfallsregel fest.",
+    "Korrekturen betreffen alle Chargen dieses Materials."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Materialcode",
+          "description": "Erforderlich und eindeutig, bis zu 40 Zeichen. Beginnen Sie mit Buchstabe oder Ziffer. Erlaubt sind Buchstaben, Ziffern, Punkte, Bindestriche, Schrägstriche und Unterstriche."
+        },
+        {
+          "label": "Beschreibung",
+          "description": "Pflichtangabe für Name oder Beschreibung, bis zu 160 Zeichen."
+        },
+        {
+          "label": "Einheit",
+          "description": "Erforderliche Zähleinheit, bis zu 32 Zeichen. Der erste Eingang sperrt das Feld und macht zuvor geöffnete Korrekturformulare ungültig."
+        },
+        {
+          "label": "Lagerbedingung",
+          "description": "Erforderliche Lagervorgabe, bis zu 100 Zeichen."
+        },
+        {
+          "label": "Verfallsdatum erforderlich",
+          "description": "Anfangs ausgewählt. Ohne Haken sind Verfallsdaten bei allen Chargen ausgeschlossen. Nach dem ersten Eingang ist das Feld gesperrt."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Nur Laborleitung und Administration können speichern. Neues Material öffnet den neuen Eintrag. Material korrigieren erfordert mindestens eine Änderung.",
+        "Grund ist für jede Änderung eines bestehenden Eintrags erforderlich. Verwenden Sie bis zu 500 Zeichen ohne persönliche Daten oder Angaben zu Teilnehmenden oder Proben. Der Grund bleibt im Verlauf erhalten.",
+        "Mit Abbrechen verlassen Sie das Formular ohne zu speichern. Laden Sie geänderte Einträge neu und vergleichen Sie Ihre Eingaben vor dem nächsten Versuch mit den aktuellen Werten."
+      ]
+    }
+  ]
+}

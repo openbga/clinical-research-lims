@@ -1,0 +1,43 @@
+{
+  "title": "Matériel des kits",
+  "purpose": "Comparez les stocks et repérez les lots proches de la péremption.",
+  "summary": "Vérifiez le stock de matériel pour kits dans tout le laboratoire et repérez les lots qui périment bientôt.",
+  "tasks": [
+    {
+      "title": "Vérifier un matériel",
+      "steps": [
+        "Comparez [[En stock]] et [[Disponible]] sur la même ligne.",
+        "Sélectionnez le code du matériel pour voir tous ses lots."
+      ]
+    },
+    {
+      "title": "Vérifier les prochaines péremptions",
+      "steps": [
+        "Vérifiez la date limite dans le titre du second tableau.",
+        "Sélectionnez un numéro de lot pour vérifier son statut et son historique."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les études partagent le même stock.",
+    "La liste des péremptions peut inclure des lots en quarantaine ou retirés.",
+    "Un lot qui périme aujourd’hui a déjà quitté cette liste."
+  ],
+  "sections": [
+    {
+      "title": "Stock par matériel",
+      "paragraphs": [
+        "Le personnel de réception, les responsables d’étude, les superviseurs et les administrateurs peuvent consulter les stocks de tout le laboratoire. Seules les actions autorisées pour vos rôles sont visibles.",
+        "En stock indique le stock restant. Disponible exclut les lots en quarantaine, retirés et périmés. Les deux valeurs utilisent l’unité du matériel.",
+        "Tous les matériels figurent par code, même sans stock. Vérifiez la description, la condition de stockage et l’unité. Le code ouvre la fiche. Les superviseurs et administrateurs peuvent démarrer l’inventaire avec Nouveau matériel."
+      ]
+    },
+    {
+      "title": "Prochaines péremptions",
+      "paragraphs": [
+        "Les lots en stock figurent par date de péremption de demain à la date indiquée incluse, puis par code du matériel et numéro de lot. Le laboratoire fixe la période, initialement de 60 jours. Si la liste est vide, aucun lot en stock ne périme durant cette période.",
+        "Le numéro de lot ouvre la réception. Chaque ligne indique le lien vers le matériel, le statut, la date de péremption, la quantité avec son unité et le dernier motif du statut, le cas échéant."
+      ]
+    }
+  ]
+}

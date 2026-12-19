@@ -1,0 +1,43 @@
+{
+  "title": "Materiales de kits",
+  "purpose": "Compare las existencias y localice los lotes próximos a vencer.",
+  "summary": "Consulte cuánto material para kits queda en todo el laboratorio y qué lotes vencen pronto.",
+  "tasks": [
+    {
+      "title": "Consultar un material",
+      "steps": [
+        "Compare [[En existencias]] y [[Disponible]] en la misma fila.",
+        "Seleccione el código del material para ver todos sus lotes."
+      ]
+    },
+    {
+      "title": "Revisar los próximos vencimientos",
+      "steps": [
+        "Compruebe la fecha límite en el título de la segunda tabla.",
+        "Seleccione un número de lote para revisar el estado y el historial."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Las existencias son comunes a todos los estudios.",
+    "La lista de vencimientos puede incluir lotes en cuarentena o retirados.",
+    "Un lote que vence hoy ya no figura en esta lista."
+  ],
+  "sections": [
+    {
+      "title": "Existencias por material",
+      "paragraphs": [
+        "El personal de recepción, los gestores de estudios, los supervisores y los administradores pueden consultar estos registros de todo el laboratorio. Solo se muestran las acciones permitidas por sus funciones.",
+        "En existencias incluye todas las existencias restantes. Disponible excluye los lotes en cuarentena, retirados y vencidos. Ambas cifras usan la unidad del material.",
+        "Todos los materiales aparecen por código, incluso sin existencias. Revise la descripción, la condición de almacenamiento y la unidad. El código abre el material. Los supervisores y administradores pueden iniciar el inventario con Nuevo material."
+      ]
+    },
+    {
+      "title": "Próximos vencimientos",
+      "paragraphs": [
+        "Los lotes con existencias aparecen por fecha de vencimiento, desde mañana hasta la fecha indicada inclusive, y después por código de material y número de lote. El laboratorio fija el plazo, inicialmente de 60 días. Una lista vacía indica que ningún lote con existencias vence en ese plazo.",
+        "El número de lote abre la recepción. Cada fila muestra el enlace al material, el estado, la fecha de vencimiento, la cantidad con su unidad y el último motivo del estado, si lo hay."
+      ]
+    }
+  ]
+}

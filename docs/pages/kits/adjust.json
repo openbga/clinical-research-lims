@@ -1,0 +1,58 @@
+{
+  "id": "kits-adjust",
+  "routes": [
+    "kit-stock-adjust"
+  ],
+  "title": "Adjust stock",
+  "purpose": "Record the revised quantity of one lot.",
+  "summary": "Receiving staff, supervisors and administrators can record the new total after a count or damage.",
+  "tasks": [
+    {
+      "title": "Record a count",
+      "steps": [
+        "Check the lot and unit, then enter the complete count in [[New quantity on hand]].",
+        "Enter a [[Reason]] and select [[Adjust stock]]."
+      ]
+    },
+    {
+      "title": "Record an empty lot",
+      "steps": [
+        "Enter 0 and explain why nothing remains.",
+        "After saving, check for [[Used up]] on the lot."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "If two of ten units were damaged and removed, enter 8.",
+    "A recount keeps quarantine or withdrawal in effect.",
+    "Earlier counts stay in the lot history."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "paragraphs": [
+        "Check the material code, lot number, current status, quantity and unit above the form. The expiry date and latest status reason appear when recorded.",
+        "New quantity on hand must differ from the current total. Zero is allowed. Negative quantities are refused. Adjust stock updates the lot and material totals and records the old and new quantities.",
+        "Enter up to 13 digits before the decimal point and up to 3 after it. Use the unit shown.",
+        "Reason is required for each change to an existing record. Use up to 500 characters and omit personal, participant and specimen details. The reason stays in the history.",
+        "Cancel leaves without saving. If the record has changed, reload it and compare your entries with the latest values before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "kits/urls.py",
+    "kits/views.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/services.py",
+    "kits/tests/test_inventory.py",
+    "kits/templates/kits/form.html",
+    "kits/templates/kits/status.html",
+    "kits/forms.py",
+    "studies/forms.py",
+    "core/concurrency.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html"
+  ]
+}

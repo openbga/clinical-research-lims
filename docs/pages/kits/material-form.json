@@ -1,0 +1,83 @@
+{
+  "id": "kits-material-form",
+  "routes": [
+    "kit-material-create",
+    "kit-material-correct"
+  ],
+  "title": "New material / Correct material",
+  "purpose": "Define a material for all its lots.",
+  "summary": "Supervisors and administrators set the material’s unit, storage condition and expiry rule.",
+  "tasks": [
+    {
+      "title": "Add a material",
+      "steps": [
+        "Enter the code, description, unit and storage condition.",
+        "Clear [[Requires an expiry date]] for materials that do not expire.",
+        "Select [[New material]]."
+      ]
+    },
+    {
+      "title": "Correct a detail",
+      "steps": [
+        "Change the value and enter a [[Reason]].",
+        "Select [[Correct material]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A new material starts with no stock.",
+    "The first lot locks the unit and expiry rule.",
+    "Corrections affect every lot of this material."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Material code",
+          "description": "Required and unique, up to 40 characters. Start with a letter or digit. Letters, digits, periods, hyphens, slashes and underscores are allowed."
+        },
+        {
+          "label": "Description",
+          "description": "Required name or description, up to 160 characters."
+        },
+        {
+          "label": "Unit",
+          "description": "Required counting unit, up to 32 characters. Disabled after the first receipt, which also invalidates earlier open corrections."
+        },
+        {
+          "label": "Storage condition",
+          "description": "Required storage instructions, up to 100 characters."
+        },
+        {
+          "label": "Requires an expiry date",
+          "description": "Selected initially. Clearing it rules out dates for all lots. The field is disabled after the first receipt."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Only supervisors and administrators can save. New material opens the new record. Correct material requires at least one change.",
+        "Reason is required for each change to an existing record. Use up to 500 characters and omit personal, participant and specimen details. The reason stays in the history.",
+        "Cancel leaves without saving. If the record has changed, reload it and compare your entries with the latest values before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "kits/urls.py",
+    "kits/views.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/services.py",
+    "kits/tests/test_inventory.py",
+    "kits/templates/kits/form.html",
+    "kits/forms.py",
+    "studies/forms.py",
+    "core/concurrency.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "studies/models.py"
+  ]
+}

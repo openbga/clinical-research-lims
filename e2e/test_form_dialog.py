@@ -341,6 +341,7 @@ def _research_dialog_paths():
 
     from accounts.models import User
     from accounts.roles import MASKING_CAPABILITY
+    from kits.models import Lot, Material
     from results.services import decide_request
     from specimens.models import Discrepancy, Specimen, StorageBox, StorageUnit
     from studies import masking
@@ -449,6 +450,12 @@ def _research_dialog_paths():
         "specimen-custody": [accepted.pk],
         "specimen-store": [accepted.pk],
         "specimen-take-out": [Specimen.objects.get(barcode="AUR-001-B").pk],
+        "kit-material-create": [],
+        "kit-material-correct": [Material.objects.get(code="KM-01").pk],
+        "kit-lot-receive": [Material.objects.get(code="KM-01").pk],
+        "kit-lot-correct": [Lot.objects.get(number="KT-101").pk],
+        "kit-stock-adjust": [Lot.objects.get(number="KT-101").pk],
+        "kit-status-change": [Lot.objects.get(number="KT-101").pk],
         "storage-unit-create": [],
         "storage-unit-retire": [StorageUnit.objects.get(code="RF-01").pk],
         "storage-box-create": [StorageUnit.objects.get(code="FZ-01").pk],

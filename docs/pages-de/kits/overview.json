@@ -1,0 +1,43 @@
+{
+  "title": "Kit-Materialien",
+  "purpose": "Vergleichen Sie Bestände und finden Sie bald ablaufende Chargen.",
+  "summary": "Prüfen Sie die Bestände an Kitmaterial im gesamten Labor und welche Chargen bald ablaufen.",
+  "tasks": [
+    {
+      "title": "Material prüfen",
+      "steps": [
+        "Vergleichen Sie [[Bestand]] und [[Verfügbar]] in derselben Zeile.",
+        "Wählen Sie den Materialcode für eine Liste aller Chargen."
+      ]
+    },
+    {
+      "title": "Anstehende Verfallsdaten prüfen",
+      "steps": [
+        "Prüfen Sie den Stichtag in der Überschrift der zweiten Tabelle.",
+        "Wählen Sie eine Chargennummer, um Status und Verlauf zu prüfen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Der Bestand gilt studienübergreifend.",
+    "Auch Chargen in Quarantäne oder zurückgenommene Chargen können in der Verfallsliste stehen.",
+    "Heute ablaufende Chargen fehlen bereits in dieser Liste."
+  ],
+  "sections": [
+    {
+      "title": "Bestand nach Material",
+      "paragraphs": [
+        "Probeneingang, Studienleitung, Laborleitung und Administration können die Bestände des gesamten Labors einsehen. Sie sehen nur die für Ihre Rollen erlaubten Aktionen.",
+        "Bestand umfasst alle Restmengen. Verfügbar schließt in Quarantäne befindliche, zurückgenommene und abgelaufene Chargen aus. Beide Angaben verwenden die Materialeinheit.",
+        "Alle Materialien erscheinen nach Code, auch ohne Bestand. Prüfen Sie Beschreibung, Lagerbedingung und Einheit. Der Code öffnet das Material. Laborleitung und Administration können mit Neues Material den ersten Eintrag anlegen."
+      ]
+    },
+    {
+      "title": "Anstehende Verfallsdaten",
+      "paragraphs": [
+        "Chargen mit Restbestand erscheinen ab morgen bis einschließlich des Stichtags nach Verfallsdatum, dann nach Materialcode und Chargennummer. Das Labor legt den Zeitraum fest, anfangs 60 Tage. Eine leere Liste bedeutet, dass in diesem Zeitraum keine Charge mit Restbestand abläuft.",
+        "Die Chargennummer öffnet den Wareneingang. Jede Zeile zeigt den Materiallink, Status, Verfallsdatum, Menge mit Einheit und gegebenenfalls den letzten Statusgrund."
+      ]
+    }
+  ]
+}

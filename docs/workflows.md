@@ -5,6 +5,25 @@ Choose a role at sign-in. Sign out from the account menu before switching roles.
 Other visitors can change the same records. The daily reset at 08:00 UTC restores the
 examples below. Use a [local copy](../README.md#try-it-with-docker) for a private exercise.
 
+## Check kit materials
+
+1. As **Laboratory supervisor**, open **Kit materials**. The stock belongs to the laboratory
+   across all studies. The expiry list includes lot `KT-101`, due in 24 days at reset.
+2. Open material `KM-02`. Its 40 containers are on hand, with none available. Open lot
+   `KT-202` to see why it is in quarantine. Only supervisors can change lot status.
+3. Choose **Adjust stock** and enter a new total of 37. Try saving without a reason.
+   Enter an invented reason and save again. **History** keeps the original count, the
+   new count, who made the change and why. The lot remains in quarantine.
+4. As **Accessioning and client services**, open `KM-03` and choose **Receive lot**.
+   Record a new lot number, receipt date, supplier reference and quantity. This material
+   has no expiry date. Study managers can read the inventory and history.
+
+**Available** excludes quarantined, withdrawn and expired lots. A lot expires at the start
+of its expiry date in the laboratory’s time zone. The expiry list includes all lots with
+stock from tomorrow through the displayed date, including those in quarantine or withdrawn.
+The deployment setting `KIT_EXPIRY_DAYS` defaults to 60 days. Set it to zero to leave the
+list empty. Keep study and personal details out of inventory records.
+
 ## A missing container
 
 1. Sign in as **Laboratory supervisor**. The dashboard counts work in assigned studies.

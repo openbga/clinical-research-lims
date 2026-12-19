@@ -1,0 +1,38 @@
+{
+  "title": "Ajuster le stock",
+  "purpose": "Enregistrez la quantité révisée d’un lot.",
+  "summary": "Le personnel de réception, les superviseurs et administrateurs peuvent enregistrer le nouveau total après un comptage ou des dommages.",
+  "tasks": [
+    {
+      "title": "Enregistrer un décompte",
+      "steps": [
+        "Vérifiez le lot et l’unité puis saisissez le total dans [[Nouvelle quantité en stock]].",
+        "Renseignez [[Motif]] et choisissez [[Ajuster le stock]]."
+      ]
+    },
+    {
+      "title": "Enregistrer un lot épuisé",
+      "steps": [
+        "Saisissez 0 et expliquez pourquoi le stock est épuisé.",
+        "Après enregistrement, vérifiez la mention [[Épuisé]] sur le lot."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si deux unités sur dix ont été retirées pour dommages, saisissez 8.",
+    "Un recomptage maintient la quarantaine ou le retrait.",
+    "Les décomptes antérieurs restent dans l’historique du lot."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "paragraphs": [
+        "Vérifiez le code du matériel, le numéro de lot, le statut actuel, la quantité et l’unité au-dessus du formulaire. La date de péremption et le dernier motif du statut apparaissent si renseignés.",
+        "Nouvelle quantité en stock doit différer du total actuel. Zéro est permis, les quantités négatives sont refusées. Ajuster le stock actualise les totaux du lot et du matériel et conserve les deux quantités.",
+        "Saisissez au maximum 13 chiffres avant le point décimal et 3 après. Utilisez l’unité indiquée.",
+        "Motif est obligatoire pour chaque modification d’une fiche existante. Utilisez au plus 500 caractères sans données personnelles ni détails sur les participants ou les échantillons. L’historique conserve ce motif.",
+        "Annuler ferme le formulaire sans enregistrer. Si la fiche a changé, rechargez-la et comparez vos saisies aux valeurs actuelles avant de réessayer."
+      ]
+    }
+  ]
+}

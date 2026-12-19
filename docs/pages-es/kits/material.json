@@ -1,0 +1,44 @@
+{
+  "title": "Material",
+  "purpose": "Revise el almacenamiento y todos los lotes de un material.",
+  "summary": "Compruebe el código y la descripción del encabezado antes de registrar una entrega o abrir un lote.",
+  "tasks": [
+    {
+      "title": "Buscar un lote",
+      "steps": [
+        "Busque el número, el vencimiento y el estado en [[Lotes]].",
+        "Seleccione el número para ver la recepción y el historial."
+      ]
+    },
+    {
+      "title": "Registrar una entrega",
+      "steps": [
+        "Compruebe [[Requiere fecha de vencimiento]].",
+        "Si gestiona recepciones, seleccione [[Recibir lote]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un lote sin existencias permanece en la tabla.",
+    "El primer lote fija la unidad y la regla de vencimiento.",
+    "Abra un lote para ver sus cambios. Este historial corresponde al material."
+  ],
+  "sections": [
+    {
+      "title": "Material",
+      "paragraphs": [
+        "El personal de recepción, los gestores de estudios, los supervisores y los administradores pueden consultar estos registros de todo el laboratorio. Solo se muestran las acciones permitidas por sus funciones.",
+        "En existencias incluye todas las existencias restantes. Disponible excluye los lotes en cuarentena, retirados y vencidos. Ambas cifras usan la unidad del material.",
+        "Condición de almacenamiento y Requiere fecha de vencimiento se aplican a todos estos lotes. Los supervisores y administradores pueden usar Corregir material indicando un motivo."
+      ]
+    },
+    {
+      "title": "Lotes",
+      "paragraphs": [
+        "El personal de recepción, los supervisores y administradores pueden elegir Recibir lote incluso con la tabla vacía. Cada número abre el lote. Las filas muestran estado, vencimiento, cantidad con unidad y motivo del estado si existe, por vencimiento y después por número.",
+        "Agotado indica que no quedan existencias. Las unidades restantes figuran como Vencido desde la fecha de vencimiento según la hora local del laboratorio. La cuarentena y la retirada siguen visibles en ambos casos.",
+        "Historial muestra los cambios del más antiguo al más reciente, con la cuenta, la hora, los valores anteriores y nuevos de las correcciones y el motivo indicado. Se conservan las entradas previas."
+      ]
+    }
+  ]
+}

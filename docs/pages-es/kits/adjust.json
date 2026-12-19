@@ -1,0 +1,38 @@
+{
+  "title": "Ajustar existencias",
+  "purpose": "Registre la cantidad revisada de un lote.",
+  "summary": "El personal de recepción, los supervisores y administradores pueden registrar el nuevo total tras un recuento o daños.",
+  "tasks": [
+    {
+      "title": "Registrar un recuento",
+      "steps": [
+        "Compruebe el lote y la unidad e introduzca el total en [[Nueva cantidad en existencias]].",
+        "Indique el [[Motivo]] y elija [[Ajustar existencias]]."
+      ]
+    },
+    {
+      "title": "Registrar un lote agotado",
+      "steps": [
+        "Introduzca 0 y explique por qué no quedan existencias.",
+        "Tras guardar, compruebe que el lote indique [[Agotado]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si se retiraron dos de diez unidades por daños, introduzca 8.",
+    "El recuento mantiene la cuarentena o la retirada.",
+    "Los recuentos previos se conservan en el historial del lote."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "paragraphs": [
+        "Compruebe el código del material, el número de lote, el estado actual, la cantidad y la unidad encima del formulario. La fecha de vencimiento y el último motivo del estado aparecen si se registraron.",
+        "Nueva cantidad en existencias debe diferir del total actual. Se admite cero y se rechazan valores negativos. Ajustar existencias actualiza los totales del lote y del material y registra las cantidades anterior y nueva.",
+        "Introduzca hasta 13 cifras antes del punto decimal y hasta 3 después. Utilice la unidad indicada.",
+        "Motivo es obligatorio para cada cambio de un registro existente. Use hasta 500 caracteres y omita datos personales, de participantes y de muestras. El motivo se conserva en el historial.",
+        "Cancelar permite salir sin guardar. Si el registro ha cambiado, vuelva a cargarlo y compare sus datos con los actuales antes de volver a intentarlo."
+      ]
+    }
+  ]
+}

@@ -4,9 +4,19 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-18)
+## December 2026 (2026-12-14 to 2026-12-19)
 
 ### High impact
+
+- **Added:** Track kit materials and lots (2026-12-19, Kit materials)
+
+  Check stock and upcoming expiries, record receipts and see why a lot was quarantined or withdrawn.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrate to create the inventory tables. KIT_EXPIRY_DAYS sets the warning period and defaults to 60.
+
+  </details>
 
 - **Added:** Choose the reported result after repeat analysis (2026-12-18, Results)
 

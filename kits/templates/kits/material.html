@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'kit-materials' as list_url %}
+  {% breadcrumbs section=_("Kit materials") section_url=list_url current=material.code %}
+{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li class="vr-break-anywhere">{% translate "Available" %} {{ material.available|floatformat:"-3u" }} {{ material.unit }}</li>
+    <li class="vr-break-anywhere">{% translate "On hand" %} {{ material.on_hand|floatformat:"-3u" }} {{ material.unit }}</li>
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if can_manage %}<a class="btn btn-outline-secondary" href="{% url 'kit-material-correct' material.pk %}">{% translate "Correct material" %}</a>{% endif %}
+  {% if can_receive %}<a class="btn btn-primary" href="{% url 'kit-lot-receive' material.pk %}">{% icon name="plus-lg" %}{% translate "Receive lot" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+  {% record_layout %}
+    {% fill lead %}
+      {% panel title=_("Material") %}
+        <dl class="vr-facts">
+          {% fact label=_("Storage condition") value=material.storage %}
+          {% fact label=_("Requires an expiry date") %}{% if material.expires %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}{% endfact %}
+        </dl>
+      {% endpanel %}
+    {% endfill %}
+    {% panel title=_("Lots") count=lots|length table=True heading_id="lots" class="mb-3" %}
+      {% include "kits/lots.html" with lots=lots material=material heading="lots" empty_title=_("No lots received") only %}
+    {% endpanel %}
+    {% include "kits/history.html" with history=history only %}
+  {% endrecord_layout %}
+{% endblock %}

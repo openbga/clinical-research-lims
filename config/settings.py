@@ -28,6 +28,11 @@ render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
 if render_hostname:
     ALLOWED_HOSTS.append(render_hostname)
     CSRF_TRUSTED_ORIGINS.append(f"https://{render_hostname}")
+
+KIT_EXPIRY_DAYS = int(os.environ.get("KIT_EXPIRY_DAYS", "60"))
+if KIT_EXPIRY_DAYS < 0:
+    raise RuntimeError("KIT_EXPIRY_DAYS must be nonnegative.")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -46,6 +51,7 @@ INSTALLED_APPS = [
     "jobs",
     "studies",
     "specimens",
+    "kits",
     "results",
     "transfers",
     "portalresearch",
