@@ -491,3 +491,10 @@ class RangeForm(StyledForm, forms.Form):
         for name in ("lower", "upper"):
             self.fields[name].widget.attrs["unit"] = unit
         self.fields["reason"].widget.attrs["autocomplete"] = "off"
+
+
+class MetricsPeriod(SearchFilter):
+    q = None
+    date_ranges = ("date",)
+    date_from = forms.DateField(label=_("From"), widget=DATE)
+    date_to = forms.DateField(label=_("Through"), widget=DATE)

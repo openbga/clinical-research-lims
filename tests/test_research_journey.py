@@ -109,6 +109,7 @@ def test_assignment_change_affects_counts_detail_and_frozen_download_in_one_sess
     assert Result.objects.filter(specimen=sample).exists()
     resources = [
         ("study-detail", study.pk),
+        ("study-metrics", study.pk),
         ("visit-detail", sample.visit_id),
         ("specimen-detail", sample.pk),
         ("result-detail", sample.pk),
@@ -117,6 +118,10 @@ def test_assignment_change_affects_counts_detail_and_frozen_download_in_one_sess
     ]
     urls = [reverse(name, args=[pk]) for name, pk in resources]
     client.force_login(supervisor)
+    report = client.get(reverse("study-metrics", args=[study.pk]))
+    urls.extend(
+        [report.context["download"], report.context["tables"][0]["rows"][0]["cells"][0]["url"]]
+    )
     for url in urls:
         assert client.get(url).status_code == 200, url
     change_member(

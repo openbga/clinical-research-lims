@@ -27,7 +27,8 @@
       "title": "Find a participant or visit",
       "steps": [
         "Open [[Participants]] to search within this study.",
-        "Open [[Study visits]] to filter participant visits by date or status."
+        "Open [[Study visits]] to filter participant visits by date or status.",
+        "If you manage the study, open [[Metrics]] to follow a count to the visits or specimens it covers."
       ]
     },
     {
@@ -63,6 +64,10 @@
         {
           "label": "Study",
           "description": "The study title, sponsor and participant count. Participants opens registrations for this study. Study visits opens the visits queue with the study selected."
+        },
+        {
+          "label": "Metrics",
+          "description": "Assigned study managers and laboratory supervisors, and administrators, can compare counts and median times by site and download a CSV, even after study lock. The Study tab returns to the schedule."
         },
         {
           "label": "Study transfers",
@@ -197,6 +202,7 @@
     "studies/ranges.py",
     "studies/tests/test_storage_conditions.py",
     "studies/site_results.py",
-    "studies/site_result_views.py"
+    "studies/site_result_views.py",
+    "studies/metric_views.py"
   ]
 }

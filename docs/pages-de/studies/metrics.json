@@ -1,0 +1,180 @@
+{
+  "title": "Kennzahlen",
+  "purpose": "Vergleichen Sie Visiten, Behälter, Abweichungen, Ergebnisse und Bearbeitungszeiten je Prüfzentrum im gewählten Zeitraum.",
+  "summary": "Die zugewiesene Studienleitung und Laboraufsicht sowie die Administration können Aufkommen und Bearbeitungszeiten der Prüfzentren vergleichen. Wählen Sie eine Zahl, um die zugehörigen Datensätze zu prüfen.",
+  "tasks": [
+    {
+      "title": "Prüfzentren vergleichen",
+      "steps": [
+        "Geben Sie unter [[Von]] und [[Bis einschließlich]] den ersten und letzten Tag des Zeitraums ein.",
+        "Wählen Sie [[Anwenden]].",
+        "Vergleichen Sie dieselbe Spalte für alle Prüfzentren und prüfen Sie den Gesamtwert."
+      ]
+    },
+    {
+      "title": "Eine Zahl prüfen",
+      "steps": [
+        "Wählen Sie die Zahl für ein Prüfzentrum oder die gesamte Studie.",
+        "Öffnen Sie eine Visite oder Probe aus der Liste zur Prüfung.",
+        "Über [[Kennzahlen]] gelangen Sie von der Liste zurück zu den Tabellen."
+      ]
+    },
+    {
+      "title": "Kennzahlen speichern",
+      "steps": [
+        "Wenn Sie den Zeitraum geändert haben, wählen Sie zuerst [[Anwenden]].",
+        "Wählen Sie [[CSV herunterladen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bei jedem Aufruf werden die Zahlen neu berechnet. Ein Behälter, der letzte Woche fehlte, kann inzwischen eingegangen sein.",
+    "Für Visiten gilt der geplante Termin. Der Probeneingang für dieselbe Visite kann in einen anderen Zeitraum fallen.",
+    "Ein Strich bedeutet, dass keine Zeitspanne vorliegt. Der Median gemessener Zeiten kann null sein.",
+    "Geschützte Tests zählen mit. Tabellen, Listen und CSV enthalten weder Ergebniswerte noch Angaben zur Lage im Referenzbereich."
+  ],
+  "sections": [
+    {
+      "title": "Berichtszeitraum",
+      "items": [
+        {
+          "label": "Studie",
+          "description": "Prüfen Sie Studiencode und Sperrstatus. Studie führt zurück zum Visitenplan. Die zugewiesene Studienleitung und Laboraufsicht können die Kennzahlen auch nach der Studiensperre einsehen. Die Administration hat Zugriff auf alle Studien."
+        },
+        {
+          "label": "Von und Bis einschließlich",
+          "description": "Beide Datumsangaben sind erforderlich. Der Zeitraum umfasst beide Tage in der Zeitzone des Labors. Beim ersten Öffnen sehen Sie die letzten 30 Tage einschließlich heute."
+        },
+        {
+          "label": "Anwenden",
+          "description": "Aktualisieren Sie die Zahlen für den gewählten Zeitraum. Bei fehlendem oder ungültigem Datum oder bei einem Ende vor dem Beginn entfallen Tabellen und Download. Korrigieren Sie die Angaben und wenden Sie den Filter erneut an. Über die Abschnittslinks gelangen Sie zu den Tabellen."
+        },
+        {
+          "label": "Zentrumscode in der Studie",
+          "description": "Alle verknüpften Prüfzentren erscheinen nach ihrem Zentrumscode in der Studie sortiert, auch bei ausgesetzter Verknüpfung oder ohne Aktivität."
+        },
+        {
+          "label": "Gesamt",
+          "description": "Die Summe erfasst alle Prüfzentren der Studie. Jeder Gesamtmedian beruht auf den einzelnen Zeitspannen aller Zentren. Mediane sind auf zwei Dezimalstellen gerundet. Ein Strich bedeutet, dass keine Zeitspanne vorliegt."
+        },
+        {
+          "label": "CSV herunterladen",
+          "description": "Speichern Sie die aktuellen Kennzahlen für den angewendeten Zeitraum. Jede Zeile enthält Studie, Anfangs- und Enddatum, Berechnungsdatum, Prüfzentrum, Kennzahl und Wert. Ein leeres Zentrumsfeld steht für die gesamte Studie. Bei fehlendem Median bleibt das Wertfeld leer. Das System protokolliert jeden Download."
+        }
+      ]
+    },
+    {
+      "title": "Visiten und Behälter",
+      "items": [
+        {
+          "label": "Fällig",
+          "description": "Jede Visite mit geplantem Termin im Zeitraum, auch versäumte und abgesagte Visiten."
+        },
+        {
+          "label": "Mit Versand",
+          "description": "Im Zeitraum fällige Visiten mit erfasstem Versand, unabhängig vom Meldedatum."
+        },
+        {
+          "label": "Versäumt und Abgesagt",
+          "description": "Im Zeitraum fällige Visiten mit dem jeweiligen Status. Eine überfällige Visite zählt erst nach entsprechender Kennzeichnung als versäumt."
+        },
+        {
+          "label": "Eingegangen",
+          "description": "Jeder im Zeitraum eingegangene Behälter zählt einmal, auch bei mehreren Tests. Unerwartete Eingänge zählen mit, abgetrennte Aliquote bleiben unberücksichtigt."
+        },
+        {
+          "label": "Unerwartet",
+          "description": "Eingegangene Behälter, die der Plan nicht vorsah."
+        },
+        {
+          "label": "Gesperrt",
+          "description": "Im Zeitraum eingegangene Behälter, die noch gesperrt sind, auch wegen des Entnahmezeitpunkts."
+        },
+        {
+          "label": "Bei Eingang fehlend",
+          "description": "Weiterhin fehlende Behälter, für die im Zeitraum eine Abweichung wegen fehlenden Eingangs eröffnet wurde. Als nicht versandt gemeldete Behälter sind ausgenommen."
+        }
+      ]
+    },
+    {
+      "title": "Ergebnisse",
+      "items": [
+        {
+          "label": "Zurückgegeben",
+          "description": "Jede Prüfentscheidung im Zeitraum, mit der eine Version zur Korrektur zurückgegeben wurde."
+        },
+        {
+          "label": "QK-Sperren",
+          "description": "Jede im Zeitraum mit QK-Sperre erfasste Version, auch wenn der Auftrag inzwischen weiterbearbeitet wurde."
+        },
+        {
+          "label": "Wiederholt",
+          "description": "Jede im Zeitraum nach einer Anforderung zur Wiederholung neu erfasste Beobachtung. Eine ausstehende Anforderung allein zählt nicht."
+        },
+        {
+          "label": "Korrigiert",
+          "description": "Jede im Zeitraum erfasste Folgeversion mit Ausnahme neuer Wiederholungsmessungen. Eine korrigierte oder wiederholte Version kann auch als gesperrt oder zurückgegeben zählen."
+        }
+      ]
+    },
+    {
+      "title": "Median in Stunden",
+      "items": [
+        {
+          "label": "Entnahme bis Eingang",
+          "description": "Für jeden im Zeitraum eingegangenen Behälter mit bekannter Entnahmezeit."
+        },
+        {
+          "label": "Eingang bis Freigabe",
+          "description": "Für jede Freigabe im Zeitraum, vom Eingang des Behälters bis zur unabhängigen Freigabeentscheidung."
+        },
+        {
+          "label": "Freigabe bis Übergabe",
+          "description": "Für jede im Zeitraum an den Sponsor übergebene Ergebniszeile, einschließlich erneuter Ausgaben. Bei nachträglich erfassten Übergaben zählt der tatsächliche Übergabezeitpunkt."
+        }
+      ]
+    },
+    {
+      "title": "Abweichungen",
+      "items": [
+        {
+          "label": "Art und Eröffnet",
+          "description": "Anzahl der Abweichungen nach Eröffnungsdatum, einschließlich bereits gelöster Fälle. Die fünf Arten betreffen nicht versandte, fehlende, unerwartete und ungeeignete Behälter sowie Entnahmen außerhalb des Visitenfensters. Für einen Behälter können mehrere Abweichungen vorliegen."
+        },
+        {
+          "label": "Median bis zur Lösung in Tagen",
+          "description": "Zeitspanne in Tagen von der Eröffnung bis zur Lösung je Art. Es zählen alle im Zeitraum eröffneten und inzwischen gelösten Abweichungen."
+        },
+        {
+          "label": "Offene Abweichungen",
+          "description": "Im Zeitraum eröffnete, noch ungelöste Abweichungen. Eine Antwort des Prüfzentrums allein schließt eine Abweichung nicht."
+        },
+        {
+          "label": "Alter in Tagen und Alle Altersstufen",
+          "description": "Die ersten Zeilen umfassen alle offenen Abweichungen des Zeitraums. Danach folgen Gruppen nach Kalendertagen seit der Eröffnung, älteste zuerst. Null bedeutet heute eröffnet. Nur Gruppen mit offenen Abweichungen erscheinen."
+        }
+      ]
+    },
+    {
+      "title": "Passende Datensätze",
+      "items": [
+        {
+          "label": "Kennzahlen",
+          "description": "Wählen Sie eine Zahl, auch eine Null, um die passenden Einträge des Prüfzentrums oder der gesamten Studie zu sehen. Bei leerer Liste prüfen Sie den Zeitraum oder wählen Sie eine andere Zahl. Über Kennzahlen kehren Sie zu den Tabellen für diesen Zeitraum zurück."
+        },
+        {
+          "label": "Visite oder Probe",
+          "description": "Die Liste zeigt 25 Ereignisse pro Seite, die neuesten zuerst. Öffnen Sie die Visite über ihren Namen und prüfen Sie den Zeitpunkt, falls angegeben. Öffnen Sie die Probe über den Barcode oder bei fehlendem Barcode über die Zeilennummer. Dieselbe Probe kann mehrfach erscheinen. Bei Abweichungen zeigt die Zeile die Art an und führt direkt zur jeweiligen Abweichung auf der Probenseite."
+        },
+        {
+          "label": "Prüfzentrum, Teilnehmende Person und Datum",
+          "description": "Prüfen Sie Zentrumscode, Teilnehmendencode und geplantes Visitendatum oder Ortszeit des Ereignisses im Labor. Der Zeitraum steht unter der Liste."
+        },
+        {
+          "label": "Zugriff",
+          "description": "Beim Öffnen der Tabellen oder einer Liste wird der Zugriff auf die Studie protokolliert. Geschützte Tests zählen mit. Tabellen, Trefferliste und CSV enthalten weder Ergebniswerte noch Angaben zur Lage im Referenzbereich."
+        }
+      ]
+    }
+  ]
+}

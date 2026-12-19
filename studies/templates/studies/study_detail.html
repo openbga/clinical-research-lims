@@ -21,6 +21,7 @@
   {% endif %}
 {% endblock %}
 {% block content %}
+{% if tabs %}{% include "includes/section_tabs.html" with tabs=tabs label=study.code only %}{% endif %}
 {% if study.locked %}
   {% notice tone="hold" label=_("Study locked") %}{% translate "Study records are read-only. Managers can suspend access. An assigned supervisor or an administrator can reopen the study for an approved correction." %} {% translate "Receiving staff can still record storage movements." %}{% endnotice %}
 {% elif not current %}

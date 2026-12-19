@@ -18,6 +18,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Compare study metrics by site (2026-12-18, Studies)
+
+  Study managers and supervisors can compare counts and median times across sites, open the records behind each count and download a CSV.
+
 - **Added:** Record specimen condition on arrival (2026-12-18, Specimens)
 
   Check arrivals against the protocol, share conditions with the site and optionally include condition codes in sponsor files.

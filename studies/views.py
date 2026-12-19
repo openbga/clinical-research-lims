@@ -184,6 +184,21 @@ def _schedule(request, protocol):
     }
 
 
+def study_tabs(study, *, period=None):
+    return [
+        {
+            "label": _("Study"),
+            "url": reverse("study-detail", args=[study.pk]),
+            "current": period is None,
+        },
+        {
+            "label": _("Metrics"),
+            "url": reverse("study-metrics", args=[study.pk], query=period),
+            "current": period is not None,
+        },
+    ]
+
+
 @study_read
 def study_detail(request, studies, pk):
     study = get_object_or_404(studies, pk=pk)
@@ -208,6 +223,7 @@ def study_detail(request, studies, pk):
         schedule=schedule,
         **_schedule(request, schedule),
         page_title=study.code,
+        tabs=study_tabs(study) if can_manage else [],
         list_url=reverse("study-list", query=return_list_params(request, StudyFilter)),
         can_manage=can_manage,
         can_edit=can_edit,

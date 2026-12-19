@@ -1,11 +1,12 @@
 from django.urls import path
 
-from . import actions, closeout_views, masking_views, site_result_views, views
+from . import actions, closeout_views, masking_views, metric_views, site_result_views, views
 
 urlpatterns = [
     path("", views.study_list, name="study-list"),
     path("new/", actions.study_create, name="study-create"),
     path("<int:pk>/", views.study_detail, name="study-detail"),
+    path("<int:pk>/metrics/", metric_views.overview, name="study-metrics"),
     path("<int:pk>/ranges/", views.reference_ranges, name="study-ranges"),
     path("<int:pk>/ranges/record/<int:target>/", actions.range_action, name="study-range-record"),
     path("<int:pk>/ranges/correct/<int:target>/", actions.range_action, name="study-range-correct"),

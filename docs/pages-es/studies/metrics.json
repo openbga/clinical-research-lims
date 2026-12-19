@@ -1,0 +1,180 @@
+{
+  "title": "Métricas",
+  "purpose": "Compare visitas, recipientes, discrepancias, resultados y tiempos por centro durante el período elegido.",
+  "summary": "Los responsables y supervisores asignados al estudio y los administradores pueden comparar la actividad y los plazos de los centros. Seleccione un recuento para ver qué registros necesitan seguimiento.",
+  "tasks": [
+    {
+      "title": "Comparar centros",
+      "steps": [
+        "Indique el primer y el último día del período en [[Desde]] y [[Hasta]].",
+        "Seleccione [[Aplicar]].",
+        "Compare la misma columna entre centros y revise el total del estudio."
+      ]
+    },
+    {
+      "title": "Comprobar un recuento",
+      "steps": [
+        "Seleccione la cifra de un centro o del conjunto del estudio.",
+        "Abra una visita o muestra de la lista para investigarla.",
+        "Use [[Métricas]] en la lista para volver a las tablas."
+      ]
+    },
+    {
+      "title": "Guardar las cifras",
+      "steps": [
+        "Si ha cambiado las fechas, seleccione primero [[Aplicar]].",
+        "Seleccione [[Descargar CSV]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Las cifras se actualizan cada vez que abre la página. Un recipiente que faltaba la semana pasada ya puede haber llegado.",
+    "La fecha prevista determina en qué período cuenta una visita. La recepción de un recipiente de esa visita puede corresponder a otro período.",
+    "Una raya indica que no hay intervalos para calcular la mediana. La mediana de los tiempos registrados puede ser cero.",
+    "Los recuentos incluyen las pruebas protegidas. Las tablas, las listas y el CSV omiten los valores de los resultados y los indicadores del intervalo de referencia."
+  ],
+  "sections": [
+    {
+      "title": "Período del informe",
+      "items": [
+        {
+          "label": "Estudio",
+          "description": "Compruebe el código y el estado de bloqueo. Vuelva al calendario con Estudio. Los responsables del estudio y supervisores del laboratorio con una asignación activa pueden consultar las métricas incluso tras el bloqueo. Los administradores pueden hacerlo en todos los estudios."
+        },
+        {
+          "label": "Desde y Hasta",
+          "description": "Ambas fechas son obligatorias. El período incluye ambos días según la zona horaria del laboratorio. Al abrir la pestaña se muestran los últimos 30 días, incluido hoy."
+        },
+        {
+          "label": "Aplicar",
+          "description": "Actualice las cifras de las fechas elegidas. Si falta una fecha, no es válida o la fecha final es anterior a la inicial, las tablas y la descarga se ocultan. Corrija las fechas y vuelva a aplicar el filtro. Los enlaces de sección llevan a cada tabla."
+        },
+        {
+          "label": "Código del centro en el estudio",
+          "description": "Los centros figuran por orden de código en el estudio, incluidos aquellos con vínculo suspendido o sin actividad."
+        },
+        {
+          "label": "Total",
+          "description": "Los recuentos abarcan todos los centros del estudio. Cada mediana global se calcula con los intervalos individuales de todos los centros. Las medianas se redondean a dos decimales. Una raya indica que no hay intervalos disponibles."
+        },
+        {
+          "label": "Descargar CSV",
+          "description": "Guarde las cifras actuales del período aplicado. Cada fila indica el estudio, las fechas de inicio y fin, la fecha de cálculo, el centro, la métrica y su valor. Un centro en blanco corresponde al total del estudio. Si no hay mediana, el valor queda en blanco. Cada descarga queda registrada."
+        }
+      ]
+    },
+    {
+      "title": "Visitas y recipientes",
+      "items": [
+        {
+          "label": "Previstas",
+          "description": "Cada visita cuya fecha prevista cae en el período, incluidas las visitas no realizadas y las canceladas."
+        },
+        {
+          "label": "Con envío",
+          "description": "Visitas previstas en el período con un envío declarado, sea cual sea la fecha de la declaración."
+        },
+        {
+          "label": "No realizadas y Canceladas",
+          "description": "Visitas previstas en el período con ese estado registrado. Aunque haya pasado la fecha, una visita solo cuenta como no realizada cuando alguien la marca como tal."
+        },
+        {
+          "label": "Recibidos",
+          "description": "Cada recipiente recibido en el período cuenta una vez, aunque corresponda a varias pruebas. Incluye las llegadas inesperadas y excluye las alícuotas derivadas."
+        },
+        {
+          "label": "Inesperados",
+          "description": "Recipientes recibidos que el plan no exigía."
+        },
+        {
+          "label": "Retenidos",
+          "description": "Recipientes recibidos en el período que siguen retenidos, incluidos los retenidos por el momento de la toma."
+        },
+        {
+          "label": "Faltante en la recepción",
+          "description": "Cuenta cada recipiente que sigue faltando si el personal abrió una discrepancia por su ausencia durante el período. Se excluyen los que el centro marcó como no enviados."
+        }
+      ]
+    },
+    {
+      "title": "Resultados",
+      "items": [
+        {
+          "label": "Devueltos",
+          "description": "Cada revisión que dio lugar a una devolución para corregir el resultado en el período."
+        },
+        {
+          "label": "Retenidos por control de calidad",
+          "description": "Cada versión registrada con retención por control de calidad en el período, aunque la solicitud ya haya avanzado."
+        },
+        {
+          "label": "Repetidos",
+          "description": "Cada nueva observación registrada en el período tras una solicitud de repetición. Una solicitud pendiente por sí sola no cuenta."
+        },
+        {
+          "label": "Corregidos",
+          "description": "Cada versión posterior a la primera registrada en el período, salvo las nuevas observaciones de una repetición. Una versión corregida o repetida también puede contar como retenida o devuelta."
+        }
+      ]
+    },
+    {
+      "title": "Mediana en horas",
+      "items": [
+        {
+          "label": "De la toma a la recepción",
+          "description": "Por cada recipiente recibido durante el período si se conoce la hora de la toma."
+        },
+        {
+          "label": "De la recepción a la liberación",
+          "description": "Por cada liberación del período, desde la recepción del recipiente hasta la decisión independiente de liberación."
+        },
+        {
+          "label": "De la liberación a la entrega",
+          "description": "Por cada fila de resultados entregada al patrocinador en el período, incluidas las reemisiones. Si una entrega anterior se registra más tarde, se usa la hora real de la entrega."
+        }
+      ]
+    },
+    {
+      "title": "Discrepancias",
+      "items": [
+        {
+          "label": "Tipo y Abiertas",
+          "description": "Cuenta las discrepancias por fecha de apertura, incluidas las ya resueltas. Los cinco tipos corresponden a recipientes no enviados, faltantes, inesperados o no aptos y a tomas fuera del intervalo de visita. Un mismo recipiente puede tener varias discrepancias."
+        },
+        {
+          "label": "Mediana de días hasta la resolución",
+          "description": "Días transcurridos desde la apertura hasta la resolución por tipo. Solo se incluyen las discrepancias abiertas en el período que ya se han resuelto."
+        },
+        {
+          "label": "Discrepancias abiertas",
+          "description": "Discrepancias sin resolver abiertas en el período. La respuesta del centro por sí sola deja abierta la discrepancia."
+        },
+        {
+          "label": "Antigüedad en días y Todas las antigüedades",
+          "description": "Las primeras filas incluyen todas las discrepancias abiertas del período. Las siguientes las agrupan por días naturales desde la apertura, de mayor a menor antigüedad. Cero indica que se abrió hoy. Solo aparecen las antigüedades con discrepancias abiertas."
+        }
+      ]
+    },
+    {
+      "title": "Registros coincidentes",
+      "items": [
+        {
+          "label": "Métricas",
+          "description": "Seleccione un recuento, incluso un cero, para ver los registros de ese centro o del conjunto del estudio. Si la lista está vacía, revise las fechas o elija otro recuento. La pestaña Métricas vuelve a las tablas del período."
+        },
+        {
+          "label": "Visita o Muestra",
+          "description": "La lista muestra 25 eventos por página, del más reciente al más antiguo. Abra una visita por su nombre y compruebe el momento de la visita si se indica. Abra una muestra por su código de barras o, si falta, por el número de línea. La misma muestra puede aparecer varias veces. Las filas de discrepancias indican el tipo y llevan a esa discrepancia en la página de la muestra."
+        },
+        {
+          "label": "Centro, Participante y Fecha",
+          "description": "Compruebe el código del centro en el estudio, el código del participante y la fecha prevista de la visita o la fecha y hora local del evento. El período aparece bajo la lista."
+        },
+        {
+          "label": "Acceso",
+          "description": "Al abrir las tablas o una lista se registra el acceso al estudio. Se incluyen las pruebas protegidas. Las tablas, los registros coincidentes y el CSV omiten los valores de los resultados y los indicadores del intervalo de referencia."
+        }
+      ]
+    }
+  ]
+}

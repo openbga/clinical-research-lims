@@ -1,0 +1,180 @@
+{
+  "title": "Indicateurs",
+  "purpose": "Comparez les visites, les contenants, les écarts, les résultats et les délais par centre sur la période choisie.",
+  "summary": "Les responsables et superviseurs affectés à l’étude ainsi que les administrateurs peuvent comparer l’activité et les délais des centres. Sélectionnez un nombre pour voir les dossiers à suivre.",
+  "tasks": [
+    {
+      "title": "Comparer les centres",
+      "steps": [
+        "Indiquez le premier et le dernier jour de la période dans [[Du]] et [[Au]].",
+        "Sélectionnez [[Appliquer]].",
+        "Comparez la même colonne entre les centres et vérifiez le total de l’étude."
+      ]
+    },
+    {
+      "title": "Vérifier un décompte",
+      "steps": [
+        "Sélectionnez le nombre pour un centre ou pour l’ensemble de l’étude.",
+        "Ouvrez une visite ou un échantillon de la liste pour l’examiner.",
+        "Dans la liste, sélectionnez [[Indicateurs]] pour revenir aux tableaux."
+      ]
+    },
+    {
+      "title": "Enregistrer les chiffres",
+      "steps": [
+        "Si vous avez changé les dates, sélectionnez d’abord [[Appliquer]].",
+        "Sélectionnez [[Télécharger le CSV]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les chiffres s’actualisent à chaque ouverture de la page. Un contenant manquant la semaine dernière peut être arrivé entre-temps.",
+    "La date prévue détermine la période de la visite. La réception d’un échantillon de cette visite peut relever d’une autre période.",
+    "Un tiret indique qu’aucune durée n’est disponible. La médiane des durées enregistrées peut être nulle.",
+    "Les décomptes incluent les analyses protégées. Les tableaux, les listes et le CSV omettent les valeurs des résultats et les indicateurs d’intervalle de référence."
+  ],
+  "sections": [
+    {
+      "title": "Période du rapport",
+      "items": [
+        {
+          "label": "Étude",
+          "description": "Vérifiez le code et le statut de verrouillage. Sélectionnez Étude pour revenir au calendrier. Les responsables et superviseurs affectés à l’étude ont accès aux indicateurs même après le verrouillage. Les administrateurs y ont accès pour toutes les études."
+        },
+        {
+          "label": "Du et Au",
+          "description": "Les deux dates sont obligatoires et incluses dans la période, selon le fuseau horaire du laboratoire. À l’ouverture, l’onglet présente les 30 derniers jours, aujourd’hui compris."
+        },
+        {
+          "label": "Appliquer",
+          "description": "Actualisez les chiffres pour la période choisie. Si une date manque, est invalide ou si la fin précède le début, les tableaux et le téléchargement disparaissent. Corrigez les dates et appliquez à nouveau le filtre. Les liens de section mènent aux tableaux."
+        },
+        {
+          "label": "Code du centre dans l’étude",
+          "description": "Les centres apparaissent dans l’ordre des codes de l’étude, même si leur rattachement est suspendu ou s’ils n’ont aucune activité."
+        },
+        {
+          "label": "Total",
+          "description": "Les décomptes couvrent tous les centres de l’étude. Chaque médiane globale tient compte des durées individuelles de tous les centres. Les médianes sont arrondies à deux décimales. Un tiret signale l’absence de durée disponible."
+        },
+        {
+          "label": "Télécharger le CSV",
+          "description": "Enregistrez les chiffres actuels pour la période appliquée. Chaque ligne indique l’étude, les dates de début et de fin, la date de calcul, le centre, l’indicateur et sa valeur. Un centre vide correspond au total de l’étude. La valeur reste vide si la médiane est indisponible. Chaque téléchargement est consigné."
+        }
+      ]
+    },
+    {
+      "title": "Visites et contenants",
+      "items": [
+        {
+          "label": "Prévues",
+          "description": "Chaque visite dont la date prévue se situe dans la période, y compris les visites manquées et annulées."
+        },
+        {
+          "label": "Avec expédition",
+          "description": "Visites prévues pendant la période pour lesquelles une expédition a été déclarée, quelle que soit la date de la déclaration."
+        },
+        {
+          "label": "Manquées et Annulées",
+          "description": "Visites prévues pendant la période qui ont le statut correspondant. Une visite en retard ne compte comme manquée que lorsque quelqu’un l’a marquée comme telle."
+        },
+        {
+          "label": "Reçus",
+          "description": "Chaque contenant reçu pendant la période compte une fois, même pour plusieurs analyses. Les arrivées imprévues sont incluses et les aliquotes dérivées sont exclues."
+        },
+        {
+          "label": "Imprévus",
+          "description": "Contenants reçus que le calendrier ne prévoyait pas."
+        },
+        {
+          "label": "Bloqués",
+          "description": "Contenants reçus pendant la période et toujours bloqués, y compris en raison du moment du prélèvement."
+        },
+        {
+          "label": "Manquant à la réception",
+          "description": "Contenants toujours manquants pour lesquels un écart signalant cette absence a été ouvert pendant la période. Ceux que le centre a marqués comme non expédiés sont exclus."
+        }
+      ]
+    },
+    {
+      "title": "Résultats",
+      "items": [
+        {
+          "label": "Renvoyés",
+          "description": "Chaque décision de renvoi d’une version pour correction pendant la période."
+        },
+        {
+          "label": "Blocages pour contrôle qualité",
+          "description": "Chaque version saisie avec un blocage pour contrôle qualité pendant la période, même si le traitement de la demande a progressé depuis."
+        },
+        {
+          "label": "Répétés",
+          "description": "Chaque nouvelle observation saisie pendant la période à la suite d’une demande de répétition. Une demande encore en attente ne suffit pas."
+        },
+        {
+          "label": "Corrigés",
+          "description": "Chaque version saisie pendant la période après la première, sauf les nouvelles observations issues de répétitions. Une version corrigée ou répétée peut aussi compter comme bloquée ou renvoyée."
+        }
+      ]
+    },
+    {
+      "title": "Durées médianes en heures",
+      "items": [
+        {
+          "label": "Du prélèvement à la réception",
+          "description": "Pour chaque contenant reçu pendant la période dont l’heure de prélèvement est connue."
+        },
+        {
+          "label": "De la réception à la libération",
+          "description": "Pour chaque libération de la période, de la réception du contenant à la décision de libération prise par un réviseur indépendant."
+        },
+        {
+          "label": "De la libération à la remise",
+          "description": "Pour chaque ligne de résultat remise au promoteur pendant la période, y compris les rééditions. En cas de saisie a posteriori, le calcul utilise la date et l’heure réelles de la remise."
+        }
+      ]
+    },
+    {
+      "title": "Écarts",
+      "items": [
+        {
+          "label": "Type et Ouverts",
+          "description": "Nombre d’écarts par date d’ouverture, y compris ceux qui sont déjà résolus. Les cinq types concernent les contenants non expédiés, manquants, imprévus et non conformes ainsi que les prélèvements hors de la période de visite. Un même contenant peut faire l’objet de plusieurs écarts."
+        },
+        {
+          "label": "Délai médian de résolution en jours",
+          "description": "Nombre de jours écoulés entre l’ouverture et la résolution, par type. Seuls les écarts ouverts pendant la période et résolus à ce jour entrent dans le calcul."
+        },
+        {
+          "label": "Écarts ouverts",
+          "description": "Écarts ouverts pendant la période et toujours en attente de résolution. Une réponse du centre seule ne clôt pas l’écart."
+        },
+        {
+          "label": "Ancienneté en jours et Toutes anciennetés",
+          "description": "Les premières lignes regroupent tous les écarts ouverts de la période. Les suivantes les regroupent par nombre de jours calendaires depuis l’ouverture, les plus anciens en premier. Zéro indique une ouverture aujourd’hui. Seules les anciennetés avec des écarts ouverts apparaissent."
+        }
+      ]
+    },
+    {
+      "title": "Dossiers correspondants",
+      "items": [
+        {
+          "label": "Indicateurs",
+          "description": "Sélectionnez un nombre, même zéro, pour voir les dossiers du centre ou de l’ensemble de l’étude. Si la liste est vide, vérifiez les dates ou choisissez un autre nombre. L’onglet Indicateurs ramène aux tableaux de la période."
+        },
+        {
+          "label": "Visite ou Échantillon",
+          "description": "La liste affiche 25 événements par page, les plus récents en premier. Ouvrez une visite par son nom et vérifiez le moment prévu s’il est indiqué. Ouvrez un échantillon par son code-barres ou, à défaut, par son numéro de ligne. Un même échantillon peut apparaître plusieurs fois. Chaque ligne d’écart indique son type et mène à cet écart sur la page de l’échantillon."
+        },
+        {
+          "label": "Centre, Participant et Date",
+          "description": "Vérifiez le code du centre dans l’étude, le code du participant et la date prévue de la visite ou la date et l’heure locales de l’événement. La période figure sous la liste."
+        },
+        {
+          "label": "Accès",
+          "description": "L’ouverture des tableaux ou d’une liste consigne l’accès à l’étude. Les décomptes incluent les analyses protégées. Les tableaux, les listes et le CSV excluent les valeurs des résultats et les indicateurs d’intervalle de référence."
+        }
+      ]
+    }
+  ]
+}
