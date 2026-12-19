@@ -57,6 +57,7 @@ STAFF_NAV = (
         "journal-text",
         (
             "study-detail",
+            "study-metrics",
             "study-closeout",
             "study-ranges",
             "study-range-record",

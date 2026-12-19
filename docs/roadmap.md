@@ -22,28 +22,16 @@ The first release follows a coded participant's visit from the study schedule to
 - **Sponsor reconciliation.** Compare an incoming acknowledgement CSV with releases in the delivered batch. Follow up on missing, duplicate, unknown and rejected rows and record a review of the findings separately from the batch response.
 - **Local file exchanges.** Check instrument results and retry rejected attempts. Package frozen sponsor files and compare EDC receipts. A local receiver exercises [the synthetic INS1 and EDC1 agreements](exchanges.md).
 - **Offline sponsor mapping example.** Check one bundled synthetic batch against an invented guide and reproduce the report and optional JSON locally. See [the worked example](exchanges.md#run-the-offline-sponsor-mapping-example).
+- **Study metrics by site.** Study managers and supervisors can compare visits, containers, discrepancies, results and median times by site and in total. Select a count to see matching records or download the figures as a CSV.
 - **Study closeout.** Review unresolved visits, specimen discrepancies, results and sponsor transfers before locking a study. Record an approved reopening for corrections and check the study again before relocking. See the [closeout workflow](workflows.md#close-a-study).
 - **Laboratory operations.** Manage accounts and client organizations, keep an attributed history and open page-specific help. Try the workflow with synthetic data in a daily-reset demo.
 - **Multiple languages.** Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site portal. See [interface languages](../README.md#interface-languages).
 
 ## Next
 
-Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Study metrics and the access review give the study manager and the administrator the oversight a sponsor expects of a service provider. Kits follow, in the order their records depend on each other: collection materials and lots, then kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
+Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. The access review follows study metrics so administrators can check who still needs access. Kits follow, in the order their records depend on each other: collection materials and lots, then kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
 
 Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
-
-### Study metrics by site
-
-Study managers report to the sponsor how samples and results are flowing and which sites need follow-up.
-
-- **Records:** nothing new is stored. The figures are counted from existing visits, specimens, discrepancies, results and transfers each time the page opens.
-- **Pages:** a **Metrics** tab on the study page for study managers and supervisors (`study_manager`, `supervisor`) with study scope. For a chosen period, by site and in total: visits due, with a dispatch, missed or cancelled; containers received, missing, unexpected and held; discrepancies opened by kind and their median days to resolution, and open ones by age; median hours from collection to receipt, receipt to release and release to handoff; results returned, held, repeated and corrected. Each count opens the matching filtered list. The table downloads as a CSV and the download is recorded.
-- **Rules:** counts only. No result value or indicator appears, so masking needs no exception. A period with nothing to count shows no median, not zero.
-- **Basis:** [ICH E6(R3), Annex 1 §3.9.5](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=28) (sponsor oversight of service providers) and [§3.10](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=28) (quality management); [EMA reflection paper, §6.9](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=10) (quality control of sample receipt); [WHO GCLP, §12.4.1](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=20) (analysis and reporting within the protocol's time frame).
-- **Depends on:** nothing unbuilt.
-- **Leaves out:** targets and thresholds, charts beyond tables, and comparisons across studies.
-- **Done means:** in the demo, the seeded study's metrics show both sites with counts that match the specimen and discrepancy lists they open. The CSV matches the table. A reviewer cannot open the tab.
-- **Size:** medium.
 
 ### Access review
 

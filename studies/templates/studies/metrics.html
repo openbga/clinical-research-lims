@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if study.locked %}{% status label=_("Locked") tone="hold" %}{% else %}{% status label=_("Open") tone="info" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ study.code }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if download %}<a class="btn btn-outline-secondary" href="{{ download }}">{% icon name="download" %}{% translate "Download CSV" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% include "includes/section_tabs.html" with tabs=tabs label=study.code only %}
+{% if heading %}
+  {% panel title=heading heading_id="matches" count=records.paginator.count table=True %}
+    {% list_results items=records paginate=False empty_title=_("No matching records") empty_body=_("Open Metrics to choose another period.") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="matches">
+        <thead><tr>
+          <th scope="col">{% if visits %}{% translate "Visit" %}{% else %}{% translate "Specimen" %}{% endif %}</th>
+          <th scope="col">{% translate "Site" %}</th>
+          <th scope="col">{% translate "Participant" %}</th>
+          <th scope="col">{% translate "Date" %}</th>
+        </tr></thead>
+        <tbody>{% for record in records %}
+          <tr>
+            <th scope="row">{% if visits %}
+              <a class="vr-row-link vr-break-anywhere" href="{% url 'visit-detail' record.target %}">{{ record.identifier }}{% if record.timepoint %} · {{ record.timepoint }}{% endif %}<span class="visually-hidden"> · {{ record.participant_code }}</span></a>
+            {% else %}
+              <a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' record.target %}{% if record.issue_id %}#issue-{{ record.issue_id }}{% endif %}">{% if record.identifier %}{{ record.identifier }}{% else %}{% blocktranslate with number=record.target %}Line {{ number }}{% endblocktranslate %}{% endif %}{% if record.issue %} · {{ record.issue }}{% endif %}</a>
+            {% endif %}</th>
+            <td class="vr-wrap vr-break-anywhere">{{ record.site }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ record.participant_code }}</td>
+            <td>{% if visits %}{{ record.happened|date:"Y-m-d" }}{% else %}{{ record.happened|date:"Y-m-d H:i:s" }}{% endif %}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+      {% pagination page_obj=records fixed_size=True %}
+    {% endlist_results %}
+    {% fill footer %}{{ form.cleaned_data.date_from|date:"Y-m-d" }} – {{ form.cleaned_data.date_to|date:"Y-m-d" }}{% endfill %}
+  {% endpanel %}
+{% else %}
+  {% panel title=_("Reporting period") class="mb-3" %}
+    <form method="get" class="row g-3 align-items-end" autocomplete="off" novalidate>
+      <div class="col-12 col-sm-auto">{% field field=form.date_from %}</div>
+      <div class="col-12 col-sm-auto">{% field field=form.date_to %}</div>
+      <div class="col-auto"><button class="btn btn-primary" type="submit">{% translate "Apply" %}</button></div>
+    </form>
+    <p class="vr-muted">{% translate "Select a count to see the records. A dash means there are no complete intervals." %}</p>
+  {% endpanel %}
+  {% page_toc items=toc %}
+  {% for table in tables %}
+    {% panel title=table.title heading_id=table.key focus_heading=True table=True class="mb-3" %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="{{ table.key }}">
+        <thead><tr>
+          <th scope="col">{% translate "Study site code" %}</th>
+          {% if table.dimension %}<th scope="col">{{ table.dimension }}</th>{% endif %}
+          {% for header in table.headers %}<th scope="col" class="text-end vr-wrap">{{ header }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>{% for row in table.rows %}
+          <tr{% if row.total %} class="fw-semibold"{% endif %}>
+            <th scope="row" class="vr-wrap vr-break-anywhere">{{ row.site }}</th>
+            {% if table.dimension %}<td class="vr-wrap">{{ row.dimension }}</td>{% endif %}
+            {% for cell in row.cells %}
+              <td class="text-end">{% if cell.url %}<a href="{{ cell.url }}">{{ cell.value }}<span class="visually-hidden"> · {{ row.site }}{% if table.dimension %} · {{ row.dimension }}{% endif %} · {{ cell.label }}</span></a>{% else %}{{ cell.value|default_if_none:"—" }}{% endif %}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endpanel %}
+  {% endfor %}
+{% endif %}
+{% endblock %}

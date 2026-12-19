@@ -1,0 +1,204 @@
+{
+  "id": "studies-metrics",
+  "routes": [
+    "study-metrics"
+  ],
+  "title": "Metrics",
+  "purpose": "Compare visits, containers, discrepancies, results and turnaround times by site for a chosen period.",
+  "summary": "Assigned study managers, laboratory supervisors and administrators can compare activity and turnaround times across study sites. Select a count to see which records need follow-up.",
+  "tasks": [
+    {
+      "title": "Compare sites",
+      "steps": [
+        "Set [[From]] and [[Through]] to the first and last days of the period.",
+        "Select [[Apply]].",
+        "Compare the same column across sites and check the study total."
+      ]
+    },
+    {
+      "title": "Check a count",
+      "steps": [
+        "Select the number for one site or the whole study.",
+        "Open a matching visit or specimen to investigate.",
+        "Use [[Metrics]] on the list to return to the tables."
+      ]
+    },
+    {
+      "title": "Save the figures",
+      "steps": [
+        "If you changed the dates, select [[Apply]] first.",
+        "Select [[Download CSV]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Figures update each time you open the page. A container missing last week may have arrived since then.",
+    "A visit falls in the period by its scheduled date. A receipt for that visit can fall in another period.",
+    "A dash means there was no interval to measure. A recorded median of zero is possible.",
+    "Protected tests count. The tables, lists and CSV omit result values and range indicators."
+  ],
+  "sections": [
+    {
+      "title": "Reporting period",
+      "items": [
+        {
+          "label": "Study",
+          "description": "Check the study code and lock status. Select Study to return to the schedule. Assigned study managers and laboratory supervisors can open Metrics even after study lock. Administrators can open it for every study."
+        },
+        {
+          "label": "From and Through",
+          "description": "Both dates are required. The period includes both days in the laboratory’s time zone. Opening Metrics from the study shows the last 30 days including today."
+        },
+        {
+          "label": "Apply",
+          "description": "Refresh the figures for the chosen dates. A missing or invalid date or an end before the start hides the tables and download. Correct the dates and apply again. Use the section links to jump to a table."
+        },
+        {
+          "label": "Study site code",
+          "description": "Study site codes appear in order, including sites with suspended links or no activity."
+        },
+        {
+          "label": "Total",
+          "description": "Counts cover all sites in this study. Each overall median uses individual intervals across sites. Medians are rounded to two decimal places. A dash means no interval is available."
+        },
+        {
+          "label": "Download CSV",
+          "description": "Save the current figures for the applied dates. Each row gives the study, start and end dates, calculation date, site, metric and value. A blank site means the study total. A blank value means the median is unavailable. Each download is recorded."
+        }
+      ]
+    },
+    {
+      "title": "Visits and containers",
+      "items": [
+        {
+          "label": "Due",
+          "description": "Each visit whose scheduled date falls in the period, including missed and cancelled visits."
+        },
+        {
+          "label": "With dispatch",
+          "description": "Visits due in the period that have a dispatch, regardless of when it was declared."
+        },
+        {
+          "label": "Missed and Cancelled",
+          "description": "Visits due in the period with that recorded status. An overdue visit does not count as missed until someone marks it missed."
+        },
+        {
+          "label": "Received",
+          "description": "Count each container received in the period once, even if it holds several tests. Includes unexpected arrivals and excludes child aliquots."
+        },
+        {
+          "label": "Unexpected",
+          "description": "Received containers that the plan did not require."
+        },
+        {
+          "label": "Held",
+          "description": "Containers received in the period that remain on hold, including timing holds."
+        },
+        {
+          "label": "Missing on arrival",
+          "description": "A container counts if staff opened a discrepancy for its absence in the period and it is still missing. Containers marked as unsent are excluded."
+        }
+      ]
+    },
+    {
+      "title": "Results",
+      "items": [
+        {
+          "label": "Returned",
+          "description": "Each review that returned a revision for correction in the period."
+        },
+        {
+          "label": "QC holds",
+          "description": "Each revision entered on quality hold in the period, even if a later revision passed."
+        },
+        {
+          "label": "Repeated",
+          "description": "Each new observation entered in the period after a repeat request. An outstanding repeat request alone does not count."
+        },
+        {
+          "label": "Corrected",
+          "description": "A revision entered during the period counts as a correction if it follows an earlier entry and is not a new repeat observation. A correction or repeat can also count as a hold or return."
+        }
+      ]
+    },
+    {
+      "title": "Median hours",
+      "items": [
+        {
+          "label": "Collection to receipt",
+          "description": "For each container received during the period with a known collection time."
+        },
+        {
+          "label": "Receipt to release",
+          "description": "For each release during the period, from receipt of the container to the independent release decision."
+        },
+        {
+          "label": "Release to handoff",
+          "description": "For each result row handed to the sponsor during the period, including reissues. An earlier handoff recorded later uses the actual handoff time."
+        }
+      ]
+    },
+    {
+      "title": "Discrepancies",
+      "items": [
+        {
+          "label": "Kind and Opened",
+          "description": "Counts discrepancies by opening date, including those already resolved. The five kinds cover unsent, missing, unexpected and unsuitable containers and collections outside the visit window. One container can have several discrepancies."
+        },
+        {
+          "label": "Median days to resolution",
+          "description": "Elapsed days from opening to resolution for each kind. Only discrepancies opened during the period and resolved by now contribute."
+        },
+        {
+          "label": "Open discrepancies",
+          "description": "Unresolved discrepancies opened in the period. A site reply alone leaves a discrepancy open."
+        },
+        {
+          "label": "Age in days and All ages",
+          "description": "The All ages rows include every open discrepancy in the period. The next rows group them by calendar days since opening, oldest first. Zero means opened today. Only ages with open discrepancies appear."
+        }
+      ]
+    },
+    {
+      "title": "Matching records",
+      "items": [
+        {
+          "label": "Metrics",
+          "description": "Select a count, including zero, to see matching records for that site or the study total. If the list is empty, check the dates or choose another count. The Metrics tab restores the tables for this period."
+        },
+        {
+          "label": "Visit or Specimen",
+          "description": "The list shows 25 events per page, most recent first. Open a visit by name and check its time point if shown. Open a specimen by barcode or, if absent, line number. A specimen can appear several times. Discrepancy rows show the kind and link to that discrepancy on the specimen page."
+        },
+        {
+          "label": "Site, Participant and Date",
+          "description": "Check the study site code, participant code and scheduled visit date or local event time. The period appears below the list."
+        },
+        {
+          "label": "Access",
+          "description": "Opening the tables or a list records access to the study. Counts include protected tests. The tables, matching records and CSV omit result values and range indicators."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "studies/views.py",
+    "studies/forms.py",
+    "studies/metric_views.py",
+    "studies/metrics.py",
+    "studies/models.py",
+    "studies/permissions.py",
+    "specimens/models.py",
+    "results/models.py",
+    "results/services.py",
+    "transfers/models.py",
+    "studies/templates/studies/metrics.html",
+    "templates/includes/pagination.html",
+    "accounts/roles.py",
+    "core/forms.py",
+    "core/access.py",
+    "templates/includes/section_tabs.html",
+    "studies/tests/test_metrics.py"
+  ]
+}
