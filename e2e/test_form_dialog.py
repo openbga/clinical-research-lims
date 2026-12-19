@@ -340,9 +340,11 @@ def _research_dialog_paths():
     from decimal import Decimal
 
     from django.contrib.auth.models import Permission
+    from django.utils import timezone
 
     from accounts.models import User
     from accounts.roles import MASKING_CAPABILITY
+    from kits import shipments
     from kits.definitions import create_definition
     from kits.models import KitDefinition, Lot, Material
     from results.services import decide_request
@@ -415,7 +417,29 @@ def _research_dialog_paths():
         reason="Review the follow-up kit",
         containers={item.pk: (tube, Decimal(1)) for item in follow_up.requirements.all()},
     )
+    link = aurora.study_sites.get(code="S01")
+    ready = shipments.available_kits(supervisor).filter(batch__definition__study=aurora)
+    pending_box, damaged_box = [
+        shipments.dispatch(
+            supervisor,
+            link,
+            kits=[item],
+            reference=item.code,
+            dispatched_at=timezone.now(),
+            expected_address=shipments.address(link.site),
+        )
+        for item in ready[:2]
+    ]
+    damaged = damaged_box.items.get()
+    shipments.confirm(
+        portal_user,
+        damaged_box,
+        received_on=timezone.localdate(),
+        outcomes={damaged.pk: ("damaged", "Broken seal")},
+    )
     staff_targets = {
+        "kit-send": [],
+        "kit-resolve": [damaged.pk],
         "kit-assemble": [KitDefinition.objects.get(code="AUR-BASE", version=2).pk],
         "kit-definition-create": [follow_up.pk],
         "kit-component-add": [kit.pk],
@@ -499,6 +523,7 @@ def _research_dialog_paths():
         "transfer-prior-delivery": [prepared.pk],
     }
     portal_paths = {
+        "portal-kit-confirm": reverse("portal-kit-confirm", args=[pending_box.pk]),
         "portal-dispatch": reverse("portal-dispatch", args=[pending.pk]),
         "portal-answer": reverse("portal-answer", args=[question.pk]),
     }
