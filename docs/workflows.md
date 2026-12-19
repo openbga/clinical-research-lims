@@ -45,6 +45,28 @@ separately for each code. Retire the previous approval for that plan before appr
 its replacement. Retirement is final and leaves other plans unchanged. Defining and
 approving kits has no effect on stock. Locked studies keep their kits read-only.
 
+## Assemble and check kits
+
+1. As **Accessioning and client services**, open **Kit materials** and **Kit batches**.
+   Open the seeded batch. Five baseline kits have passed a second person’s check.
+   Open lot `KT-101` to see the deduction of ten tubes, two per kit.
+2. Return to **Kit batches** and choose **Assemble kits** for `AUR-BASE` version 2.
+   Enter five kits. Check the suggested lots, starting with the earliest expiry.
+   Both tubes use the same lot, so it must have enough stock for ten tubes.
+3. Choose **Assemble kits**, then **Issue labels**. Check the five kit labels and
+   ten container labels. The site adds the participant code at collection.
+   Closing the print dialog returns you to the batch. A new sheet needs a reason,
+   even if you cancelled printing. History tracks sheets issued by the application.
+   The browser and printer control physical copies.
+4. As **Laboratory supervisor**, open the new batch. Compare the components,
+   lots and legibility of the labels. Choose **Check batch** to put the kits in
+   stock or **Reject batch** with a reason to void their codes permanently.
+   Neither decision changes the quantities already deducted.
+
+A withdrawn lot lists the kits that used it within your study access. The original
+batch keeps its expiry even if a lot is corrected. Shipment and use of reserved
+codes at receipt are [future work](roadmap.md#sending-kits-to-sites).
+
 ## A missing container
 
 1. Sign in as **Laboratory supervisor**. The dashboard counts work in assigned studies.

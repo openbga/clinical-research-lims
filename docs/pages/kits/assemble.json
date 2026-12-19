@@ -1,0 +1,61 @@
+{
+  "id": "kits-assemble",
+  "routes": [
+    "kit-assemble"
+  ],
+  "title": "Assemble kits",
+  "purpose": "Choose lots for one batch of an approved kit.",
+  "summary": "Enter how many kits you need and select one lot per component. Saving deducts the materials and reserves the codes.",
+  "tasks": [
+    {
+      "title": "Assemble a batch",
+      "steps": [
+        "Verify the study, protocol, visit and kit version.",
+        "Enter the count in [[Number of kits]].",
+        "Check each proposed lot against the material and quantity per kit.",
+        "Select [[Assemble kits]] to open the batch record."
+      ]
+    },
+    {
+      "title": "Resolve a shortage",
+      "steps": [
+        "Add the quantities for all lines using the same lot and multiply by the number of kits.",
+        "Choose another lot or reduce the batch size."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The earliest expiry comes first. A lot expiring today is already unavailable.",
+    "One selection applies to every kit in this batch.",
+    "Another person must check the batch before it enters stock."
+  ],
+  "sections": [
+    {
+      "title": "Batch size",
+      "paragraphs": [
+        "Assigned receiving staff and supervisors, and administrators across studies, can assemble an approved kit in an open study. The heading identifies the kit code and version, study, protocol version and visit.",
+        "Enter a whole number starting at one, the default. One batch allows up to 1,000 labels, counting one per kit and one per container in each kit."
+      ]
+    },
+    {
+      "title": "Component lots",
+      "paragraphs": [
+        "Each required choice shows the first test code and specimen type or an additional component, then material code, description, quantity and unit. Options show lot number, expiry and remaining stock. The first lot is preselected. Undated lots come last.",
+        "Only available lots in the same unit with enough for that line in one kit qualify. Expired, quarantined and withdrawn lots are excluded. If none qualify, check stock. Reload after a change and choose again.",
+        "Saving checks combined demand for each lot, deducts stock and opens the assembled batch with its earliest expiry. If any check fails, no stock changes. Cancel returns to the batches without saving."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "kits/urls.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/assembly.py",
+    "kits/assembly_views.py",
+    "kits/tests/test_assembly.py",
+    "kits/templates/kits/assemble.html",
+    "kits/assembly_forms.py"
+  ]
+}

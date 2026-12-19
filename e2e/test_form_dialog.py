@@ -344,7 +344,7 @@ def _research_dialog_paths():
     from accounts.models import User
     from accounts.roles import MASKING_CAPABILITY
     from kits.definitions import create_definition
-    from kits.models import Lot, Material
+    from kits.models import KitDefinition, Lot, Material
     from results.services import decide_request
     from specimens.models import Discrepancy, Specimen, StorageBox, StorageUnit
     from studies import masking
@@ -416,6 +416,7 @@ def _research_dialog_paths():
         containers={item.pk: (tube, Decimal(1)) for item in follow_up.requirements.all()},
     )
     staff_targets = {
+        "kit-assemble": [KitDefinition.objects.get(code="AUR-BASE", version=2).pk],
         "kit-definition-create": [follow_up.pk],
         "kit-component-add": [kit.pk],
         "kit-definition-approve": [kit.pk],

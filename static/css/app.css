@@ -5901,3 +5901,25 @@ details.card:not([open]) > summary.card-header {
     width: 100%;
   }
 }
+
+/* Printable kit labels. The barcode image includes both quiet zones. */
+.vr-kit-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 65mm), 1fr));
+  gap: var(--vr-space-3);
+}
+
+.vr-kit-label {
+  break-inside: avoid;
+  background: var(--vr-surface);
+  padding: var(--vr-space-3);
+  text-align: center;
+  font-size: var(--vr-font-size-2);
+}
+
+.vr-kit-label img {
+  display: block;
+  width: min(100%, 55mm);
+  margin: var(--vr-space-1) auto;
+  image-rendering: pixelated;
+}

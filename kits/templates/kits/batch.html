@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'kit-batches' as batches %}
+  {% breadcrumbs section=_("Kit batches") section_url=batches current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if void %}{% status label=batch.status tone="danger" %}{% elif batch.review %}{% status label=batch.status tone="success" %}{% else %}{% status label=batch.status tone="hold" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ batch.definition.study.code }}</li>
+  <li class="vr-break-anywhere">{{ batch.definition.code }} · {% translate "Version" %} {{ batch.definition.version }}</li>
+  <li>{% translate "Number of kits" %} {{ batch.count }}</li>
+  {% if batch.expiry %}<li>{% translate "Expiry date" %} {{ batch.expiry|date:"Y-m-d" }}</li>{% endif %}
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if not locked and not void and not issued %}{% post_button action="?action=labels" label=_("Issue labels") %}{% endif %}
+  {% if can_review and not lot_warning %}{% post_button action="?action=check" label=_("Check batch") variant="primary" %}{% endif %}
+{% endblock %}
+{% block content %}
+  {% if lot_warning %}{% notice label=_("Component lots") tone="warning" %}{% translate "Check the lot details. A lot changed or is unavailable." %}{% endnotice %}{% endif %}
+  {% if locked %}{% include "studies/_locked.html" only %}
+  {% elif void %}{% notice label=_("Rejected · codes void") tone="danger" %}{{ batch.review.reason }}{% endnotice %}
+  {% elif can_review and not lot_warning %}{% notice label=_("Check batch") tone="info" %}{% translate "Verify the contents and readable labels before putting the kits in stock." %}{% endnotice %}
+  {% elif not batch.review and not can_review %}{% notice label=_("Assembled") tone="info" %}{% translate "Another account must check or reject this batch." %}{% endnotice %}{% endif %}
+  {% record_layout %}
+    {% fill lead %}
+      {% panel title=_("Assembly") %}
+        <dl class="vr-facts">
+          {% fact label=_("Visit") value=batch.definition.plan %}
+          {% fact label=_("Protocol version") value=batch.definition.plan.protocol.label %}
+          {% fact label=_("Assembled by") value=batch.assembler.get_full_name|default:batch.assembler.username %}
+          {% fact label=_("Assembled at") value=batch.assembled_at|date:"Y-m-d H:i T" %}
+        </dl>
+        {% if can_review %}{% form_page form=reject action="?action=reject" local=True submit_label=_("Reject batch") destructive=True note=_("Rejection voids all codes and leaves stock deducted.") %}{% endform_page %}{% endif %}
+        {% if issued and not locked and not void %}{% form_page form=reprint action="?action=reprint" local=True submit_label=_("Reprint labels") %}{% endform_page %}{% endif %}
+      {% endpanel %}
+    {% endfill %}
+    {% panel title=_("Component lots") heading_id="lots" table=True %}
+      <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="lots">
+        <thead><tr>
+          <th scope="col">{% translate "Material" %}</th>
+          <th scope="col">{% translate "Container" %}</th>
+          <th scope="col">{% translate "Quantity per kit" %}</th>
+          <th scope="col">{% translate "Lot at assembly" %}</th>
+          <th scope="col">{% translate "Lot status" %}</th>
+        </tr></thead>
+        <tbody>{% for item in components %}
+          <tr>
+            <th scope="row" class="vr-wrap vr-break-anywhere">{{ item.line.code }} · {{ item.line.description }}</th>
+            <td class="vr-wrap vr-break-anywhere">{% if item.line.container %}{{ item.line.container.test_code }} · {{ item.line.container.specimen_type }}{% else %}{% translate "Additional component" %}{% endif %}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ item.line.quantity|floatformat:"3u" }} {{ item.line.unit }}</td>
+            <td class="vr-wrap vr-break-anywhere"><a href="{% url 'kit-lot' item.lot_id %}">{{ item.number }}</a><br>{{ item.expiry|date:"Y-m-d"|default:"—" }}</td>
+            <td class="vr-wrap">{{ item.lot.get_state_display }}
+              {% if item.changed %}{% status label=_("Lot corrected") tone="warning" %}{% endif %}
+              {% if item.expired %}{% status label=_("Expired") tone="danger" %}{% endif %}
+            </td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endpanel %}
+    {% panel title=_("Reserved codes") heading_id="codes" table=True %}
+      <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="codes">
+        <thead><tr>
+          <th scope="col">{% translate "Kit code" %}</th>
+          <th scope="col">{% translate "Container codes" %}</th>
+        </tr></thead>
+        <tbody>{% for kit in kits %}
+          <tr>
+            <th scope="row">{{ kit.code }}</th>
+            <td class="vr-wrap vr-break-anywhere">{% for item in kit.containers.all %}
+              <div>{{ item.code }} · {{ item.line.container.test_code }} · {{ item.line.container.specimen_type }}</div>
+            {% endfor %}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endpanel %}
+    {% include "kits/history.html" with history=history only %}
+  {% endrecord_layout %}
+{% endblock %}

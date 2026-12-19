@@ -127,3 +127,85 @@ class KitLine(models.Model):
                 condition=models.Q(quantity__gt=0), name="kit_positive_quantity"
             ),
         ]
+
+
+class KitBatch(models.Model):
+    definition = models.ForeignKey(KitDefinition, on_delete=models.PROTECT)
+    assembler = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    assembled_at = models.DateTimeField(auto_now_add=True)
+    count = models.PositiveIntegerField()
+    expiry = models.DateField(null=True)
+
+    @property
+    def status(self):
+        if not hasattr(self, "review"):
+            return _("Assembled")
+        return _("Checked · in stock") if self.review.accepted else _("Rejected · codes void")
+
+
+class BatchLot(models.Model):
+    """Every kit in the batch uses the same lot for this line."""
+
+    batch = models.ForeignKey(KitBatch, related_name="components", on_delete=models.PROTECT)
+    line = models.ForeignKey(KitLine, on_delete=models.PROTECT)
+    lot = models.ForeignKey(Lot, on_delete=models.PROTECT)
+    number = models.CharField(max_length=64)
+    expiry = models.DateField(null=True)
+
+    @property
+    def changed(self):
+        return self.lot.number != self.number or self.lot.expiry != self.expiry
+
+    def blocks_check(self, today):
+        return (
+            self.changed
+            or self.lot.state != Lot.State.AVAILABLE
+            or (self.lot.expiry is not None and self.lot.expiry <= today)
+        )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["batch", "line"], name="kit_batch_line"),
+        ]
+
+
+class BatchReview(models.Model):
+    batch = models.OneToOneField(KitBatch, related_name="review", on_delete=models.PROTECT)
+    reviewer = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    reviewed_at = models.DateTimeField(auto_now_add=True)
+    accepted = models.BooleanField()
+    reason = models.CharField(max_length=500, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(accepted=True) | ~models.Q(reason=""),
+                name="kit_rejection_reason",
+            ),
+        ]
+
+
+class AssembledKit(models.Model):
+    batch = models.ForeignKey(KitBatch, related_name="kits", on_delete=models.PROTECT)
+    code = models.CharField(max_length=13, unique=True)
+
+    class Meta:
+        ordering = ["pk"]
+
+
+class ContainerCode(models.Model):
+    kit = models.ForeignKey(AssembledKit, related_name="containers", on_delete=models.PROTECT)
+    line = models.ForeignKey(KitLine, on_delete=models.PROTECT)
+    code = models.CharField(max_length=13, unique=True)
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["kit", "line"], name="kit_container_line"),
+        ]
+
+
+class CodeReservation(models.Model):
+    """Database triggers claim this namespace for specimens and kits alike."""
+
+    barcode = models.CharField(max_length=13, primary_key=True)

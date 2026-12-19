@@ -1,0 +1,57 @@
+{
+  "title": "Kit-Charge",
+  "purpose": "Prüfen Sie Inhalt und Etiketten der Kit-Charge.",
+  "summary": "Verfolgen Sie Materialchargen und Codes jedes Kits. Sie können Etiketten ausgeben und die Arbeit einer anderen Person prüfen.",
+  "tasks": [
+    {
+      "title": "Bogen drucken",
+      "steps": [
+        "Wählen Sie für den ersten Bogen [[Etiketten ausgeben]].",
+        "Für einen weiteren Bogen wählen Sie [[Etiketten nachdrucken]] und geben einen Grund an.",
+        "Gleichen Sie Kit- und Behältercodes auf dem Bogen ab und wählen Sie [[Drucken]]."
+      ]
+    },
+    {
+      "title": "Charge prüfen",
+      "steps": [
+        "Prüfen Sie Materialien, Chargennummern, Mengen und Lesbarkeit der Etiketten.",
+        "Wählen Sie [[Charge prüfen]], um alle Kits in den Bestand aufzunehmen."
+      ]
+    },
+    {
+      "title": "Charge ablehnen",
+      "steps": [
+        "Wählen Sie [[Charge ablehnen]] und begründen Sie die Ablehnung.",
+        "Bestätigen Sie die Ablehnung, um alle Codes der Charge ungültig zu machen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Wer die Charge zusammengestellt hat, kann sie weder prüfen noch ablehnen.",
+    "Auch bei Ablehnung bleibt der Materialverbrauch verbucht. Ungültige Codes bleiben reserviert.",
+    "Auch bei Druckabbruch gilt der erste Bogen als ausgegeben."
+  ],
+  "sections": [
+    {
+      "title": "Zusammenstellung",
+      "paragraphs": [
+        "Zugewiesene Personen aus Probeneingang und Laborleitung können die Charge öffnen. Die Administration hat Zugriff auf alle Studien. Gesperrte Studien erlauben nur Lesezugriff. Nummer, Status, Studie, Kit-Version, Anzahl und frühestes Verfallsdatum bei der Zusammenstellung kennzeichnen die Charge. Prüfen Sie Visite, Protokollversion, ausführende Person und Zeitpunkt.",
+        "Jede Zeile zeigt Material, Test und Probenart des Behälters oder Zusatzkomponente, Menge und Einheit je Kit sowie ursprüngliche Chargennummer und Verfallsdatum. Ein Strich bedeutet kein Verfallsdatum. Die Nummer öffnet die aktuelle Materialcharge. Daneben stehen Status und Hinweise auf geänderte Nummern oder Daten und auf Verfall."
+      ]
+    },
+    {
+      "title": "Reservierte Codes und Etiketten",
+      "paragraphs": [
+        "Jeder Kit-Code fasst die Behältercodes mit Test und Probenart zusammen. Der Bogen zeigt jeden Code als Text und Strichcode im Format Code 128 mit Studie, Visite und Probenart. Das Prüfzentrum ergänzt bei der Entnahme den Teilnehmendencode.",
+        "Etiketten ausgeben öffnet den ersten Bogen für zusammengestellte oder geprüfte Kits. Etiketten nachdrucken verlangt für jede weitere Ausgabe einen Grund. Drucken öffnet den Druckdialog. Nach dem Schließen des Druckdialogs gelangen Sie auch bei Abbruch zurück zur Charge. Zurück zur Charge öffnet ebenfalls den Eintrag. Der Verlauf erfasst jede Bogenausgabe. Der Browser steuert die Anzahl der Kopien."
+      ]
+    },
+    {
+      "title": "Unabhängige Prüfung und Verlauf",
+      "paragraphs": [
+        "Nur ein anderes berechtigtes Konto kann einmalig über die gesamte Charge entscheiden. Charge prüfen nimmt die Kits sofort in den Bestand auf. Geänderte Chargennummern oder Verfallsdaten, Verfall, Quarantäne oder Rücknahme verhindern dies. Liegt bereits eine Entscheidung vor, laden Sie die Charge neu.",
+        "Charge ablehnen erfordert einen Grund und sperrt Etikettenausgabe und Wiederverwendung der Codes dauerhaft. Geben Sie für Ablehnung und Nachdruck höchstens 500 Zeichen ohne Teilnehmer- oder Probendetails ein. Der Verlauf bewahrt Aktionen, Konten, Zeiten und Gründe in zeitlicher Reihenfolge auf."
+      ]
+    }
+  ]
+}

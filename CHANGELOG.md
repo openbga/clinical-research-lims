@@ -8,6 +8,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### High impact
 
+- **Added:** Assemble and check kit batches (2026-12-19, Kit materials)
+
+  Receiving staff and supervisors can assemble kits from stock, print barcode labels and check another person’s batch.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations to add batch history and reserve codes shared with specimen registration.
+
+  </details>
+
 - **Added:** Define kits for published visits (2026-12-19, Studies)
 
   Study managers and supervisors can approve kit contents for each visit plan. Sites see the approved kit code and version.

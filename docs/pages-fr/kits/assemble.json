@@ -1,0 +1,45 @@
+{
+  "title": "Assembler les kits",
+  "purpose": "Choisissez les lots de matériel pour un lot de kits approuvés.",
+  "summary": "Indiquez le nombre de kits et choisissez un lot par composant. L’enregistrement déduit les quantités du stock et réserve les codes.",
+  "tasks": [
+    {
+      "title": "Assembler un lot",
+      "steps": [
+        "Vérifiez l’étude, le protocole, la visite et la version du kit.",
+        "Saisissez la quantité dans [[Nombre de kits]].",
+        "Comparez chaque lot proposé avec le matériel et la quantité par kit.",
+        "Sélectionnez [[Assembler les kits]] pour ouvrir la fiche du lot."
+      ]
+    },
+    {
+      "title": "Résoudre un manque de stock",
+      "steps": [
+        "Additionnez les quantités des lignes utilisant le même lot et multipliez le total par le nombre de kits.",
+        "Choisissez un autre lot ou réduisez le nombre de kits."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La péremption la plus proche apparaît en premier. Un lot qui périme aujourd’hui est déjà indisponible.",
+    "Chaque choix vaut pour tous les kits de ce lot.",
+    "Une autre personne doit vérifier le lot avant son entrée en stock."
+  ],
+  "sections": [
+    {
+      "title": "Taille du lot",
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs affectés à l’étude, ainsi que les administrateurs pour toutes les études, peuvent assembler un kit approuvé dans une étude ouverte. L’en-tête indique le code et la version du kit, l’étude, la version du protocole et la visite.",
+        "Entrez un nombre entier à partir de un, la valeur par défaut. Chaque lot accepte jusqu’à 1 000 étiquettes, une par kit et une par contenant de chaque kit."
+      ]
+    },
+    {
+      "title": "Lots des composants",
+      "paragraphs": [
+        "Chaque choix obligatoire indique le premier code d’analyse et le type d’échantillon ou un composant supplémentaire, puis le code du matériel, la description, la quantité et l’unité. Les options indiquent le numéro de lot, la péremption et le stock restant. La première est présélectionnée. Les lots sans péremption arrivent en dernier.",
+        "Seuls les lots disponibles avec la même unité et assez de stock pour cette ligne d’un kit sont proposés. Les lots périmés, en quarantaine ou retirés sont exclus. Sans option, vérifiez les stocks. Après une modification, actualisez la page et choisissez à nouveau.",
+        "L’enregistrement vérifie le total par lot, déduit les quantités du stock et ouvre le lot assemblé avec la première péremption. En cas d’échec, le stock reste inchangé. Annuler ramène aux lots sans enregistrer."
+      ]
+    }
+  ]
+}

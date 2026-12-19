@@ -1,0 +1,57 @@
+{
+  "title": "Lot de kits",
+  "purpose": "Vérifiez le contenu et les étiquettes du lot.",
+  "summary": "Retrouvez les lots et les codes de chaque kit. Vous pouvez émettre des étiquettes et vérifier un lot assemblé par une autre personne.",
+  "tasks": [
+    {
+      "title": "Imprimer une feuille",
+      "steps": [
+        "Sélectionnez [[Émettre les étiquettes]] pour la première feuille.",
+        "Pour une autre feuille, sélectionnez [[Réimprimer les étiquettes]] et indiquez un motif.",
+        "Comparez les codes du kit et des contenants sur la feuille, puis sélectionnez [[Imprimer]]."
+      ]
+    },
+    {
+      "title": "Vérifier un lot",
+      "steps": [
+        "Vérifiez les matériels, numéros de lot, quantités et la lisibilité des étiquettes.",
+        "Sélectionnez [[Vérifier le lot]] pour mettre tous les kits en stock."
+      ]
+    },
+    {
+      "title": "Rejeter un lot",
+      "steps": [
+        "Sélectionnez [[Rejeter le lot]] et consignez le motif du rejet.",
+        "Confirmez le rejet pour annuler tous les codes du lot."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La personne qui a assemblé le lot ne peut ni le vérifier ni le rejeter.",
+    "Les quantités restent déduites après un rejet. Les codes annulés restent réservés.",
+    "La première feuille compte comme émise même si vous annulez l’impression."
+  ],
+  "sections": [
+    {
+      "title": "Assemblage",
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs affectés à l’étude peuvent ouvrir le lot. Les administrateurs accèdent à toutes les études. Une étude verrouillée reste en lecture seule. Le numéro, le statut, l’étude, la version du kit, la quantité et la première péremption à l’assemblage identifient le lot. Vérifiez la visite, la version du protocole, la personne et la date d’assemblage.",
+        "Chaque ligne indique le matériel, l’analyse et le type d’échantillon du contenant ou le composant supplémentaire, la quantité et l’unité par kit, le numéro de lot et la péremption d’origine. Un tiret indique une absence de péremption. Le numéro ouvre la fiche actuelle. Le statut et les alertes de correction du numéro ou de la date et de péremption figurent à côté."
+      ]
+    },
+    {
+      "title": "Codes réservés et étiquettes",
+      "paragraphs": [
+        "Chaque code de kit regroupe les codes des contenants avec analyse et type d’échantillon. La feuille affiche chaque code en texte et sous forme de code-barres Code 128 avec étude, visite et type d’échantillon. Le centre ajoute le code du participant lors du prélèvement.",
+        "Émettre les étiquettes ouvre la première feuille des kits assemblés ou vérifiés. Réimprimer les étiquettes exige un motif pour chaque nouvelle émission. Imprimer ouvre la boîte de dialogue d’impression. La fermeture de la boîte de dialogue vous ramène au lot, même si vous annulez l’impression. Retour au lot ouvre aussi la fiche. L’historique conserve chaque émission de feuille. Le navigateur gère le nombre de copies."
+      ]
+    },
+    {
+      "title": "Vérification indépendante et historique",
+      "paragraphs": [
+        "Seul un autre compte habilité peut décider une fois pour tout le lot assemblé. Vérifier le lot met immédiatement les kits en stock. Tout changement de numéro ou de date de péremption, péremption, mise en quarantaine ou retrait empêche cette action. Si une autre personne a déjà décidé, actualisez la fiche.",
+        "Rejeter le lot exige un motif et interdit définitivement l’émission d’étiquettes et la réutilisation des codes. Les motifs de rejet et de réimpression acceptent 500 caractères maximum. Omettez les détails sur le participant et l’échantillon. L’historique conserve les actions, comptes, dates et motifs par ordre chronologique."
+      ]
+    }
+  ]
+}

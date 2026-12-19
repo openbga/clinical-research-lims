@@ -37,10 +37,17 @@
       ]
     },
     {
+      "title": "Kits containing this lot",
+      "paragraphs": [
+        "For a withdrawn lot, receiving staff and supervisors see the kit code, study and batch status for their assigned studies. Administrators see all studies. Select a kit code to open its batch. An empty list means no matches within your access."
+      ]
+    },
+    {
       "title": "Access and changes",
       "paragraphs": [
         "Receiving staff, supervisors and administrators can use Correct lot for receipt details and Adjust stock for a new total. Only supervisors and administrators can use Change lot status. Each action requires a reason.",
-        "History lists changes from oldest to newest, with the account, time, previous and new values for corrections and any reason given. Earlier entries stay unchanged."
+        "History lists changes from oldest to newest, with the account, time, previous and new values for corrections and any reason given. Earlier entries stay unchanged.",
+        "History shows stock used for kits even if the batch was later rejected."
       ]
     }
   ],
@@ -54,6 +61,10 @@
     "kits/tests/test_inventory.py",
     "kits/templates/kits/lot.html",
     "kits/templates/kits/status.html",
-    "kits/templates/kits/history.html"
+    "kits/templates/kits/history.html",
+    "studies/permissions.py",
+    "kits/assembly.py",
+    "kits/assembly_views.py",
+    "kits/tests/test_assembly.py"
   ]
 }

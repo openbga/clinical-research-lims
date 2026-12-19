@@ -51,6 +51,7 @@ FORM_SURFACES = {
     "kit-component-add": "lg",
     "kit-definition-approve": "lg",
     "kit-definition-retire": "lg",
+    "kit-assemble": "lg",
     "kit-material-create": "lg",
     "kit-material-correct": "lg",
     "kit-lot-receive": "lg",

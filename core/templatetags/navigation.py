@@ -131,6 +131,9 @@ STAFF_NAV = (
         "kit-materials",
         "tag",
         (
+            "kit-batches",
+            "kit-assemble",
+            "kit-batch",
             "kit-material",
             "kit-lot",
             "kit-material-create",

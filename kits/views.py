@@ -20,9 +20,10 @@ from accounts.roles import has_role, require_role
 from core import access
 from core.concurrency import one_reading, protect_form, reading_account
 from core.models import AccessKind, AuditEvent
+from studies.permissions import staff_studies
 
 from . import forms, services
-from .models import Lot, Material
+from .models import AssembledKit, Lot, Material
 from .permissions import MANAGERS, READERS, RECEIVERS
 
 
@@ -60,6 +61,7 @@ def overview(request):
         {
             "page_title": _("Kit materials"),
             "can_manage": has_role(actor, *MANAGERS),
+            "can_assemble": has_role(actor, *RECEIVERS),
             "materials": _stock(today).order_by("code"),
             "expiring": expiring,
             "through": through,
@@ -72,6 +74,7 @@ TITLES = {
     "kit.material_corrected": gettext_lazy("Material corrected"),
     "kit.lot_received": gettext_lazy("Lot received"),
     "kit.lot_corrected": gettext_lazy("Lot corrected"),
+    "kit.stock_used": gettext_lazy("Stock used for kits"),
     "kit.stock_adjusted": gettext_lazy("Stock adjusted"),
     "kit.status_changed": gettext_lazy("Lot status changed"),
 }
@@ -140,7 +143,16 @@ def lot_detail(request, pk):
     actor = _reader(request)
     lot = get_object_or_404(Lot.objects.select_related("material"), pk=pk)
     lot.stock_flag = lot.stock_status(timezone.localdate())
-    return _detail(request, actor, lot, "kits/lot.html", lot=lot)
+    kits = None
+    if has_role(actor, *RECEIVERS) and lot.state == Lot.State.WITHDRAWN:
+        kits = (
+            AssembledKit.objects.filter(
+                batch__definition__study__in=staff_studies(actor), batch__components__lot=lot
+            )
+            .distinct()
+            .select_related("batch__definition__study", "batch__review")
+        )
+    return _detail(request, actor, lot, "kits/lot.html", lot=lot, kits=kits)
 
 
 ACTIONS = {

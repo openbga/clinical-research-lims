@@ -1,0 +1,79 @@
+{
+  "id": "kits-batch",
+  "routes": [
+    "kit-batch"
+  ],
+  "title": "Kit batch",
+  "purpose": "Verify the contents and labels of a batch.",
+  "summary": "Trace the lots and codes of each kit. You can issue labels and review a batch assembled by someone else.",
+  "tasks": [
+    {
+      "title": "Print a sheet",
+      "steps": [
+        "Select [[Issue labels]] for the first sheet.",
+        "For another sheet, select [[Reprint labels]] and give a reason.",
+        "Match the kit and container codes on the sheet, then select [[Print]]."
+      ]
+    },
+    {
+      "title": "Review a batch",
+      "steps": [
+        "Verify the materials, lot numbers, quantities and readable labels.",
+        "Select [[Check batch]] to put all kits in stock."
+      ]
+    },
+    {
+      "title": "Reject a batch",
+      "steps": [
+        "Select [[Reject batch]] and record why the batch failed.",
+        "Confirm the rejection to void every code in the batch."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The assembler cannot check or reject this batch.",
+    "Rejection leaves the materials deducted. Voided codes stay reserved.",
+    "The first sheet counts as issued even if you cancel printing."
+  ],
+  "sections": [
+    {
+      "title": "Assembly",
+      "paragraphs": [
+        "Assigned receiving staff and supervisors can open the batch. Administrators can open all studies. A locked study allows reading only. The batch number, status, study, kit version, count and earliest expiry at assembly identify the batch. Check the visit, protocol version, assembler and time below.",
+        "Each row shows the material, container test and specimen type or additional component, quantity and unit per kit, and original lot number and expiry. A dash means no expiry. Open the number for the current lot. Its status, changed number or expiry, and expiration warnings appear alongside."
+      ]
+    },
+    {
+      "title": "Reserved codes and labels",
+      "paragraphs": [
+        "Each kit code groups its container codes by test and specimen type. The sheet shows each code as text and a Code 128 barcode with study, visit and specimen type. The site adds the participant code at collection.",
+        "Issue labels opens the first sheet for assembled or checked kits. Reprint labels requires a reason for each later issue. Print opens the browser print dialog. Closing the print dialog returns you to the batch, even if you cancel. Back to batch also opens the record. History records each sheet issued. The browser controls the number of copies."
+      ]
+    },
+    {
+      "title": "Independent review and history",
+      "paragraphs": [
+        "Only another eligible account can decide once for the whole assembled batch. Check batch immediately records the kits in stock. A changed lot number or expiry, expiration, quarantine or withdrawal blocks this action. If another person already decided, reload the batch.",
+        "Reject batch requires a reason and permanently blocks labels and code reuse. Rejection and reprint reasons allow up to 500 characters. Omit participant and specimen details. History keeps actions, accounts, times and reasons, oldest first."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "kits/urls.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/assembly.py",
+    "kits/assembly_views.py",
+    "kits/tests/test_assembly.py",
+    "kits/templates/kits/batch.html",
+    "kits/assembly_forms.py",
+    "kits/services.py",
+    "studies/forms.py",
+    "kits/templates/kits/labels.html",
+    "kits/templates/kits/history.html",
+    "kits/barcodes.py",
+    "static/js/app.js"
+  ]
+}
