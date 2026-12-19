@@ -42,6 +42,7 @@
   {% endpanel %}
 {% else %}
   {% panel title=_("Reporting period") class="mb-3" %}
+    {# form: filter #}
     <form method="get" class="row g-3 align-items-end" autocomplete="off" novalidate>
       <div class="col-12 col-sm-auto">{% field field=form.date_from %}</div>
       <div class="col-12 col-sm-auto">{% field field=form.date_to %}</div>

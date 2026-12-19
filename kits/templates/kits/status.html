@@ -1,0 +1,5 @@
+{% load ui %}
+{% if lot.stock_flag %}{% status label=lot.stock_flag tone="warning" %}{% endif %}
+{% if lot.state == "withdrawn" %}{% status label=lot.get_state_display tone="danger" %}
+{% elif lot.state == "quarantined" %}{% status label=lot.get_state_display tone="hold" %}
+{% elif not lot.stock_flag %}{% status label=lot.get_state_display tone="success" %}{% endif %}

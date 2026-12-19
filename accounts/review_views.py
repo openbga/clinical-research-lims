@@ -60,7 +60,7 @@ class Filters(StyledForm, forms.Form):
         )
 
 
-DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
+DATE = forms.DateInput(attrs={"type": "date", "autocomplete": "off"}, format="%Y-%m-%d")
 
 
 class ReviewForm(StyledForm, forms.Form):
@@ -70,7 +70,7 @@ class ReviewForm(StyledForm, forms.Form):
     changes = forms.CharField(
         label=gettext_lazy("Changed accounts"),
         required=False,
-        widget=forms.Textarea(attrs={"rows": 3}),
+        widget=forms.Textarea(attrs={"rows": 3, "autocomplete": "off"}),
         help_text=gettext_lazy(
             "One per line. Enter the username, a space and the change reference. "
             "Leave blank if all access was kept."
@@ -79,11 +79,12 @@ class ReviewForm(StyledForm, forms.Form):
     note = forms.CharField(
         label=gettext_lazy("Review note"),
         max_length=1000,
-        widget=forms.Textarea(attrs={"rows": 3}),
+        widget=forms.Textarea(attrs={"rows": 3, "autocomplete": "off"}),
         help_text=gettext_lazy("Keep study details and personal information out of this review."),
     )
     confirmed = forms.BooleanField(
-        label=gettext_lazy("I reviewed every account and kept access for all others.")
+        label=gettext_lazy("I reviewed every account and kept access for all others."),
+        widget=forms.CheckboxInput(attrs={"autocomplete": "off"}),
     )
 
 

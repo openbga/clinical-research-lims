@@ -1,0 +1,83 @@
+{
+  "id": "kits-receipt",
+  "routes": [
+    "kit-lot-receive",
+    "kit-lot-correct"
+  ],
+  "title": "Receive lot / Correct lot",
+  "purpose": "Record a receipt or correct its details.",
+  "summary": "Receiving staff, supervisors and administrators can add a lot to the material shown or correct a receipt.",
+  "tasks": [
+    {
+      "title": "Record a lot",
+      "steps": [
+        "Check the material and enter the lot number, dates and supplier reference.",
+        "Enter [[Quantity received]] and select [[Receive lot]]."
+      ]
+    },
+    {
+      "title": "Correct a receipt",
+      "steps": [
+        "Check the lot, change the incorrect details and enter a [[Reason]].",
+        "Select [[Correct lot]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Each material can use a given lot number only once.",
+    "Leave [[Expiry date]] blank for a material that does not expire.",
+    "To correct a quantity, open the lot and select [[Adjust stock]]."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "items": [
+        {
+          "label": "Lot number",
+          "description": "Required, up to 64 characters. Another material may have the same number. Corrections keep the same material."
+        },
+        {
+          "label": "Date received",
+          "description": "Required. Defaults to today at the laboratory. Future dates are refused."
+        },
+        {
+          "label": "Expiry date",
+          "description": "Required only for materials that expire. From that date, remaining stock is excluded from the available total."
+        },
+        {
+          "label": "Supplier reference",
+          "description": "Required delivery reference, up to 100 characters."
+        },
+        {
+          "label": "Quantity received",
+          "description": "Required for new lots only. Enter a positive starting balance in the material’s unit."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Enter up to 13 digits before the decimal point and up to 3 after it. Use the unit shown.",
+        "Receive lot opens the new lot. On an existing lot, Correct lot requires a change to the receipt and leaves the quantity and supervisor’s decision intact.",
+        "Reason is required for each change to an existing record. Use up to 500 characters and omit personal, participant and specimen details. The reason stays in the history.",
+        "Cancel leaves without saving. If the record has changed, reload it and compare your entries with the latest values before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "kits/urls.py",
+    "kits/views.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/services.py",
+    "kits/tests/test_inventory.py",
+    "kits/templates/kits/form.html",
+    "kits/templates/kits/status.html",
+    "kits/forms.py",
+    "studies/forms.py",
+    "core/concurrency.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html"
+  ]
+}

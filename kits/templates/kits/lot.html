@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'kit-materials' as list_url %}
+  {% url 'kit-material' lot.material_id as material_url %}
+  {% breadcrumbs section=_("Kit materials") section_url=list_url record=lot.material.code record_url=material_url current=lot.number %}
+{% endblock %}
+{% block page_meta %}
+  {% page_meta %}
+    <li>{% include "kits/status.html" with lot=lot only %}</li>
+    <li class="vr-break-anywhere">{% translate "On hand" %} {{ lot.quantity|floatformat:"-3u" }} {{ lot.material.unit }}</li>
+    {% if lot.expiry %}<li>{% translate "Expiry date" %} {{ lot.expiry|date:"Y-m-d" }}</li>{% endif %}
+  {% endpage_meta %}
+{% endblock %}
+{% block page_actions %}
+  {% if can_manage %}<a class="btn btn-outline-secondary" href="{% url 'kit-status-change' lot.pk %}">{% translate "Change lot status" %}</a>{% endif %}
+  {% if can_receive %}
+    <a class="btn btn-outline-secondary" href="{% url 'kit-lot-correct' lot.pk %}">{% translate "Correct lot" %}</a>
+    <a class="btn btn-primary" href="{% url 'kit-stock-adjust' lot.pk %}">{% translate "Adjust stock" %}</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if lot.state_reason %}{% notice label=_("Status reason") tone="info" %}{{ lot.state_reason }}{% endnotice %}{% endif %}
+  {% record_layout %}
+    {% fill lead %}
+      {% panel title=_("Receipt") %}
+        <dl class="vr-facts">
+          {% fact label=_("Material") %}<a href="{% url 'kit-material' lot.material_id %}">{{ lot.material }}</a>{% endfact %}
+          {% fact label=_("Storage condition") value=lot.material.storage %}
+          {% fact label=_("Date received") value=lot.received|date:"Y-m-d" %}
+          {% fact label=_("Supplier reference") value=lot.reference %}
+        </dl>
+      {% endpanel %}
+    {% endfill %}
+    {% include "kits/history.html" with history=history only %}
+  {% endrecord_layout %}
+{% endblock %}

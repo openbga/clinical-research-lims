@@ -1,0 +1,44 @@
+{
+  "title": "Matériel",
+  "purpose": "Vérifiez les conditions de stockage et tous les lots d’un matériel.",
+  "summary": "Vérifiez le code et la description dans le titre avant d’enregistrer une livraison ou d’ouvrir un lot.",
+  "tasks": [
+    {
+      "title": "Trouver un lot",
+      "steps": [
+        "Vérifiez le numéro, la péremption et le statut sous [[Lots]].",
+        "Sélectionnez le numéro pour voir la réception et l’historique."
+      ]
+    },
+    {
+      "title": "Enregistrer une livraison",
+      "steps": [
+        "Vérifiez [[Date de péremption obligatoire]].",
+        "Si vous gérez les réceptions, sélectionnez [[Réceptionner un lot]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les lots sans stock restent dans le tableau.",
+    "Le premier lot fixe l’unité et la règle de péremption.",
+    "Ouvrez un lot pour voir ses modifications. Cet historique concerne le matériel."
+  ],
+  "sections": [
+    {
+      "title": "Matériel",
+      "paragraphs": [
+        "Le personnel de réception, les responsables d’étude, les superviseurs et les administrateurs peuvent consulter les stocks de tout le laboratoire. Seules les actions autorisées pour vos rôles sont visibles.",
+        "En stock indique le stock restant. Disponible exclut les lots en quarantaine, retirés et périmés. Les deux valeurs utilisent l’unité du matériel.",
+        "Condition de stockage et Date de péremption obligatoire concernent tous ces lots. Les superviseurs et administrateurs peuvent utiliser Corriger le matériel en indiquant un motif."
+      ]
+    },
+    {
+      "title": "Lots",
+      "paragraphs": [
+        "Le personnel de réception, les superviseurs et administrateurs peuvent choisir Réceptionner un lot même si le tableau est vide. Chaque numéro ouvre le lot. Les lignes présentent statut, péremption, quantité avec unité et motif éventuel, par péremption puis par numéro.",
+        "Épuisé indique un stock nul. Le stock restant porte la mention Expiré dès la date de péremption dans le fuseau du laboratoire. La quarantaine et le retrait restent visibles dans les deux cas.",
+        "Historique présente les changements du plus ancien au plus récent avec le compte, l’heure, les anciennes et nouvelles valeurs corrigées et le motif éventuel. Les entrées antérieures restent intactes."
+      ]
+    }
+  ]
+}

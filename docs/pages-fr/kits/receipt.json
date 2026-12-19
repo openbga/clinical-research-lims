@@ -1,0 +1,62 @@
+{
+  "title": "Réceptionner un lot / Corriger le lot",
+  "purpose": "Enregistrez une réception ou corrigez ses données.",
+  "summary": "Le personnel de réception, les superviseurs et administrateurs peuvent ajouter un lot au matériel indiqué ou corriger une réception.",
+  "tasks": [
+    {
+      "title": "Enregistrer un lot",
+      "steps": [
+        "Vérifiez le matériel et saisissez le numéro du lot, les dates et la référence du fournisseur.",
+        "Renseignez [[Quantité reçue]] et choisissez [[Réceptionner un lot]]."
+      ]
+    },
+    {
+      "title": "Corriger une réception",
+      "steps": [
+        "Vérifiez le lot, corrigez les données et renseignez [[Motif]].",
+        "Sélectionnez [[Corriger le lot]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un numéro de lot est unique pour un même matériel.",
+    "Laissez [[Date de péremption]] vide si le matériel ne périme pas.",
+    "Pour corriger la quantité, ouvrez le lot et choisissez [[Ajuster le stock]]."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Numéro de lot",
+          "description": "Obligatoire, 64 caractères maximum. Un autre matériel peut porter le même numéro. Une correction conserve le matériel."
+        },
+        {
+          "label": "Date de réception",
+          "description": "Obligatoire. Par défaut, la date du jour au laboratoire. Les dates futures sont refusées."
+        },
+        {
+          "label": "Date de péremption",
+          "description": "Obligatoire uniquement pour le matériel qui périme. Dès cette date, le stock restant est exclu du total disponible."
+        },
+        {
+          "label": "Référence du fournisseur",
+          "description": "Référence de livraison obligatoire, 100 caractères maximum."
+        },
+        {
+          "label": "Quantité reçue",
+          "description": "Obligatoire uniquement pour les nouveaux lots. Saisissez un stock initial positif dans l’unité du matériel."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Saisissez au maximum 13 chiffres avant le point décimal et 3 après. Utilisez l’unité indiquée.",
+        "Réceptionner un lot ouvre le nouveau lot. Sur un lot existant, Corriger le lot exige une modification de la réception et conserve la quantité et la décision du superviseur.",
+        "Motif est obligatoire pour chaque modification d’une fiche existante. Utilisez au plus 500 caractères sans données personnelles ni détails sur les participants ou les échantillons. L’historique conserve ce motif.",
+        "Annuler ferme le formulaire sans enregistrer. Si la fiche a changé, rechargez-la et comparez vos saisies aux valeurs actuelles avant de réessayer."
+      ]
+    }
+  ]
+}

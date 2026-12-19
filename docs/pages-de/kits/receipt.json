@@ -1,0 +1,62 @@
+{
+  "title": "Charge erfassen / Charge korrigieren",
+  "purpose": "Erfassen oder korrigieren Sie einen Wareneingang.",
+  "summary": "Probeneingang, Laborleitung und Administration können dem angezeigten Material eine Charge hinzufügen oder den Eingang korrigieren.",
+  "tasks": [
+    {
+      "title": "Charge erfassen",
+      "steps": [
+        "Prüfen Sie das Material und geben Sie Chargennummer, Daten und Lieferantenreferenz ein.",
+        "Geben Sie [[Eingangsmenge]] ein und wählen Sie [[Charge erfassen]]."
+      ]
+    },
+    {
+      "title": "Eingang korrigieren",
+      "steps": [
+        "Prüfen Sie die Charge, berichtigen Sie die Angaben und füllen Sie [[Grund]] aus.",
+        "Wählen Sie [[Charge korrigieren]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Jede Chargennummer ist pro Material nur einmal zulässig.",
+    "Lassen Sie [[Verfallsdatum]] bei Materialien ohne Verfallsdatum leer.",
+    "Öffnen Sie für eine Mengenänderung die Charge und wählen Sie [[Bestand anpassen]]."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "items": [
+        {
+          "label": "Chargennummer",
+          "description": "Erforderlich, bis zu 64 Zeichen. Andere Materialien dürfen dieselbe Nummer verwenden. Die Materialzuordnung bleibt erhalten."
+        },
+        {
+          "label": "Eingangsdatum",
+          "description": "Pflichtfeld. Vorgabe ist das heutige Datum im Labor. Künftige Daten sind unzulässig."
+        },
+        {
+          "label": "Verfallsdatum",
+          "description": "Nur für Materialien mit Verfallsdatum erforderlich. Ab diesem Tag zählt der Restbestand nicht mehr zur verfügbaren Menge."
+        },
+        {
+          "label": "Lieferantenreferenz",
+          "description": "Erforderliche Lieferreferenz, bis zu 100 Zeichen."
+        },
+        {
+          "label": "Eingangsmenge",
+          "description": "Nur bei neuen Chargen erforderlich. Geben Sie einen positiven Anfangsbestand in der Materialeinheit ein."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Geben Sie bis zu 13 Stellen vor und bis zu 3 Stellen nach dem Dezimalpunkt ein. Verwenden Sie die angezeigte Einheit.",
+        "Charge erfassen öffnet die neue Charge. Charge korrigieren erfordert eine Änderung der Eingangsdaten und erhält Menge und Entscheidung der Laborleitung.",
+        "Grund ist für jede Änderung eines bestehenden Eintrags erforderlich. Verwenden Sie bis zu 500 Zeichen ohne persönliche Daten oder Angaben zu Teilnehmenden oder Proben. Der Grund bleibt im Verlauf erhalten.",
+        "Mit Abbrechen verlassen Sie das Formular ohne zu speichern. Laden Sie geänderte Einträge neu und vergleichen Sie Ihre Eingaben vor dem nächsten Versuch mit den aktuellen Werten."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{% load i18n ui %}
+{% list_results items=lots empty_title=empty_title %}
+  <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="{{ heading }}">
+    <thead><tr>
+      <th scope="col">{% translate "Lot number" %}</th>
+      {% if not material %}<th scope="col">{% translate "Material code" %}</th>{% endif %}
+      <th scope="col">{% translate "Lot status" %}</th>
+      <th scope="col">{% translate "Expiry date" %}</th>
+      <th scope="col">{% translate "On hand" %}</th>
+      <th scope="col">{% translate "Status reason" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for lot in lots %}
+      <tr>
+        <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'kit-lot' lot.pk %}">{{ lot.number }}</a></th>
+        {% if not material %}<td><a class="vr-break-anywhere" href="{% url 'kit-material' lot.material_id %}">{{ lot.material.code }}</a></td>{% endif %}
+        <td>{% include "kits/status.html" with lot=lot only %}</td>
+        <td>{{ lot.expiry|date:"Y-m-d"|default:"—" }}</td>
+        <td class="vr-break-anywhere">{{ lot.quantity|floatformat:"-3u" }} {{ lot.material.unit }}</td>
+        <td class="vr-break-anywhere">{{ lot.state_reason|default:"—" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+{% endlist_results %}

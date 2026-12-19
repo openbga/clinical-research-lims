@@ -1,0 +1,62 @@
+{
+  "title": "Nouveau matériel / Corriger le matériel",
+  "purpose": "Définissez un matériel pour tous ses lots.",
+  "summary": "Les superviseurs et administrateurs définissent l’unité, la condition de stockage et la règle de péremption du matériel.",
+  "tasks": [
+    {
+      "title": "Ajouter un matériel",
+      "steps": [
+        "Saisissez le code, la description, l’unité et la condition de stockage.",
+        "Décochez [[Date de péremption obligatoire]] pour le matériel sans péremption.",
+        "Sélectionnez [[Nouveau matériel]]."
+      ]
+    },
+    {
+      "title": "Corriger une information",
+      "steps": [
+        "Modifiez la valeur et renseignez [[Motif]].",
+        "Sélectionnez [[Corriger le matériel]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un nouveau matériel commence sans stock.",
+    "Le premier lot fixe l’unité et la règle de péremption.",
+    "Les corrections concernent tous les lots de ce matériel."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "items": [
+        {
+          "label": "Code du matériel",
+          "description": "Obligatoire et unique, 40 caractères maximum. Commencez par une lettre ou un chiffre. Lettres, chiffres, points, tirets, barres obliques et traits de soulignement sont admis."
+        },
+        {
+          "label": "Description",
+          "description": "Nom ou description obligatoire, 160 caractères maximum."
+        },
+        {
+          "label": "Unité",
+          "description": "Unité de comptage obligatoire, 32 caractères maximum. La première réception désactive ce champ et invalide les formulaires de correction déjà ouverts."
+        },
+        {
+          "label": "Condition de stockage",
+          "description": "Consigne de stockage obligatoire, 100 caractères maximum."
+        },
+        {
+          "label": "Date de péremption obligatoire",
+          "description": "Cochée par défaut. Si vous la décochez, aucun lot ne peut avoir de date de péremption. Le champ est désactivé après la première réception."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Seuls les superviseurs et administrateurs peuvent enregistrer. Nouveau matériel ouvre la nouvelle fiche. Corriger le matériel exige au moins une modification.",
+        "Motif est obligatoire pour chaque modification d’une fiche existante. Utilisez au plus 500 caractères sans données personnelles ni détails sur les participants ou les échantillons. L’historique conserve ce motif.",
+        "Annuler ferme le formulaire sans enregistrer. Si la fiche a changé, rechargez-la et comparez vos saisies aux valeurs actuelles avant de réessayer."
+      ]
+    }
+  ]
+}

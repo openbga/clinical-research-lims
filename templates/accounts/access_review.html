@@ -4,9 +4,9 @@
   {% if download %}<a class="btn btn-outline-secondary" href="{{ download }}">{% icon name="download" %}{% translate "Download accounts CSV" %}</a>{% endif %}
 {% endblock %}
 {% block content %}
-{% if form.errors %}{% form_errors form=form %}{% endif %}
 {% page_toc items=toc %}
 {% panel heading_id="filters" title=_("Find accounts") class="mb-3" %}
+  {# form: filter #}
   <form method="get" class="row g-3 align-items-end" autocomplete="off" novalidate>
     <div class="col-12 col-md-auto">{% field field=filters.idle %}</div>
     <div class="col-12 col-md-auto">{% field field=filters.ending %}</div>
@@ -67,18 +67,16 @@
 {% if form %}
   {% panel heading_id="record" title=_("Record review") class="mb-3" %}
     <p>{% translate "Recording a review does not change access. Once recorded, the review cannot be edited." %}</p>
-    <form method="post" action="{{ request.path }}" autocomplete="off" novalidate>
-      {% csrf_token %}{{ form.expected }}
-      {% required_note %}
-      <div class="row g-3">
+    {% form_page form=form action=request.path class="vr-form-wide" submit_label=_("Record review") %}
+      {{ form.expected }}
+      <fieldset class="vr-form-section row g-3">
         <div class="col-12 col-md-6">{% field field=form.period_start %}</div>
         <div class="col-12 col-md-6">{% field field=form.period_end %}</div>
         <div class="col-12 col-md-6">{% field field=form.changes %}</div>
         <div class="col-12 col-md-6">{% field field=form.note %}</div>
         <div class="col-12">{% field field=form.confirmed %}</div>
-      </div>
-      {% form_actions submit_label=_("Record review") %}{% endform_actions %}
-    </form>
+      </fieldset>
+    {% endform_page %}
   {% endpanel %}
 {% endif %}
 

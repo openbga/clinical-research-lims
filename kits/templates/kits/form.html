@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'kit-materials' as list_url %}
+  {% breadcrumbs section=_("Kit materials") section_url=list_url record=record record_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+  {% if record %}<p class="vr-break-anywhere"><strong>{{ record }}</strong></p>{% endif %}
+  {% if record.material_id %}
+    <p class="vr-break-anywhere">{% include "kits/status.html" with lot=record only %} {% translate "On hand" %} {{ record.quantity|floatformat:"-3u" }} {{ record.material.unit }}{% if record.expiry %} · {% translate "Expiry date" %} {{ record.expiry|date:"Y-m-d" }}{% endif %}</p>
+    {% if record.state_reason %}{% notice label=_("Status reason") tone="info" %}{{ record.state_reason }}{% endnotice %}{% endif %}
+  {% endif %}
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title %}{% endform_page %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{
+  "title": "Lot",
+  "purpose": "Consultez la réception, le statut et les variations de stock d’un lot.",
+  "summary": "Vérifiez le numéro de lot à côté du code du matériel, puis la quantité restante, la péremption et les motifs de modification.",
+  "tasks": [
+    {
+      "title": "Retrouver une livraison",
+      "steps": [
+        "Comparez [[Date de réception]] et [[Référence du fournisseur]] avec le bon de livraison.",
+        "Recherchez les corrections dans [[Historique]]."
+      ]
+    },
+    {
+      "title": "Vérifier un écart",
+      "steps": [
+        "Comparez le décompte avec [[En stock]].",
+        "Si vous gérez les réceptions, choisissez [[Ajuster le stock]] pour saisir le nouveau total et le motif."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La péremption et le stock nul sont signalés automatiquement.",
+    "La quarantaine conserve la quantité en stock.",
+    "Un ajustement conserve la décision du superviseur."
+  ],
+  "sections": [
+    {
+      "title": "Réception",
+      "paragraphs": [
+        "Le personnel de réception, les responsables d’étude, les superviseurs et les administrateurs peuvent consulter les stocks de tout le laboratoire. Seules les actions autorisées pour vos rôles sont visibles.",
+        "Matériel ouvre les autres lots et la règle de stockage. La réception indique la condition de stockage, la date de réception et la référence du fournisseur. Vérifiez au-dessus la quantité, l’unité et, le cas échéant, la péremption et le dernier motif du statut.",
+        "Épuisé indique un stock nul. Le stock restant porte la mention Expiré dès la date de péremption dans le fuseau du laboratoire. La quarantaine et le retrait restent visibles dans les deux cas."
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Le personnel de réception, les superviseurs et administrateurs utilisent Corriger le lot pour la réception et Ajuster le stock pour le nouveau total. Seuls les superviseurs et administrateurs peuvent choisir Modifier le statut du lot. Chaque action exige un motif.",
+        "Historique présente les changements du plus ancien au plus récent avec le compte, l’heure, les anciennes et nouvelles valeurs corrigées et le motif éventuel. Les entrées antérieures restent intactes."
+      ]
+    }
+  ]
+}

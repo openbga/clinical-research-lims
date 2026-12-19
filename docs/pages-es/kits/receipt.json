@@ -1,0 +1,62 @@
+{
+  "title": "Recibir lote / Corregir lote",
+  "purpose": "Registre una recepción o corrija sus datos.",
+  "summary": "El personal de recepción, los supervisores y administradores pueden añadir un lote al material indicado o corregir la recepción.",
+  "tasks": [
+    {
+      "title": "Registrar un lote",
+      "steps": [
+        "Compruebe el material e introduzca el número de lote, las fechas y la referencia del proveedor.",
+        "Indique [[Cantidad recibida]] y elija [[Recibir lote]]."
+      ]
+    },
+    {
+      "title": "Corregir una recepción",
+      "steps": [
+        "Compruebe el lote, corrija los datos e indique el [[Motivo]].",
+        "Seleccione [[Corregir lote]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cada material admite un número de lote una sola vez.",
+    "Deje [[Fecha de vencimiento]] en blanco si el material no vence.",
+    "Para corregir la cantidad, abra el lote y seleccione [[Ajustar existencias]]."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Número de lote",
+          "description": "Obligatorio, hasta 64 caracteres. Otro material puede usar el mismo número. Las correcciones mantienen el material."
+        },
+        {
+          "label": "Fecha de recepción",
+          "description": "Obligatoria. El valor inicial es hoy en el laboratorio. No se admiten fechas futuras."
+        },
+        {
+          "label": "Fecha de vencimiento",
+          "description": "Obligatoria solo para materiales con vencimiento. Desde esa fecha, el saldo se excluye del total disponible."
+        },
+        {
+          "label": "Referencia del proveedor",
+          "description": "Referencia de entrega obligatoria, hasta 100 caracteres."
+        },
+        {
+          "label": "Cantidad recibida",
+          "description": "Obligatoria solo para lotes nuevos. Introduzca un saldo inicial positivo en la unidad del material."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Introduzca hasta 13 cifras antes del punto decimal y hasta 3 después. Utilice la unidad indicada.",
+        "Recibir lote abre el lote nuevo. En un lote existente, Corregir lote exige modificar la recepción y conserva la cantidad y la decisión del supervisor.",
+        "Motivo es obligatorio para cada cambio de un registro existente. Use hasta 500 caracteres y omita datos personales, de participantes y de muestras. El motivo se conserva en el historial.",
+        "Cancelar permite salir sin guardar. Si el registro ha cambiado, vuelva a cargarlo y compare sus datos con los actuales antes de volver a intentarlo."
+      ]
+    }
+  ]
+}

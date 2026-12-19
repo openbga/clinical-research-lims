@@ -1,0 +1,60 @@
+{
+  "id": "kits-overview",
+  "routes": [
+    "kit-materials"
+  ],
+  "title": "Kit materials",
+  "purpose": "Compare stock and find lots nearing expiry.",
+  "summary": "Check how much kit material remains across the laboratory and which lots expire soon.",
+  "tasks": [
+    {
+      "title": "Check a material",
+      "steps": [
+        "Compare [[On hand]] with [[Available]] in the same row.",
+        "Select the material code to see all its lots."
+      ]
+    },
+    {
+      "title": "Review upcoming expiries",
+      "steps": [
+        "Check the last date in the heading of the second table.",
+        "Select a lot number to check its status and history."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Stock is shared across studies.",
+    "Quarantined or withdrawn lots can appear in the expiry list.",
+    "A lot that expires today has already left this list."
+  ],
+  "sections": [
+    {
+      "title": "Stock by material",
+      "paragraphs": [
+        "Receiving staff, study managers, supervisors and administrators can read these laboratory records across studies. You only see actions your roles allow.",
+        "On hand includes all remaining stock. Available excludes quarantined, withdrawn and expired lots. Both use the material’s unit.",
+        "All materials appear by code, including those with no stock. Check the description, storage condition and unit. The code opens the material. Supervisors and administrators can start an empty inventory with New material."
+      ]
+    },
+    {
+      "title": "Upcoming expiries",
+      "paragraphs": [
+        "Lots with stock appear by expiry date from tomorrow through the date shown, then by material code and lot number. The laboratory sets the period, initially 60 days. An empty list means no remaining lot expires in that period.",
+        "The lot number opens the receipt. Each row shows the material link, status, expiry date, quantity with unit and the most recent status reason, if any."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "kits/urls.py",
+    "kits/views.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/services.py",
+    "kits/tests/test_inventory.py",
+    "kits/templates/kits/overview.html",
+    "kits/templates/kits/lots.html",
+    "kits/templates/kits/status.html",
+    "config/settings.py"
+  ]
+}

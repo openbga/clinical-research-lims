@@ -1,0 +1,62 @@
+{
+  "title": "Nuevo material / Corregir material",
+  "purpose": "Defina un material para todos sus lotes.",
+  "summary": "Los supervisores y administradores definen la unidad, el almacenamiento y el vencimiento del material.",
+  "tasks": [
+    {
+      "title": "Añadir un material",
+      "steps": [
+        "Introduzca el código, la descripción, la unidad y la condición de almacenamiento.",
+        "Desmarque [[Requiere fecha de vencimiento]] para materiales sin vencimiento.",
+        "Seleccione [[Nuevo material]]."
+      ]
+    },
+    {
+      "title": "Corregir un dato",
+      "steps": [
+        "Cambie el valor e indique el [[Motivo]].",
+        "Seleccione [[Corregir material]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un material nuevo empieza sin existencias.",
+    "El primer lote fija la unidad y la regla de vencimiento.",
+    "Las correcciones afectan a todos los lotes del material."
+  ],
+  "sections": [
+    {
+      "title": "Campos y acciones",
+      "items": [
+        {
+          "label": "Código de material",
+          "description": "Obligatorio y único, hasta 40 caracteres. Empiece con una letra o cifra. Se admiten letras, cifras, puntos, guiones, barras y guiones bajos."
+        },
+        {
+          "label": "Descripción",
+          "description": "Nombre o descripción obligatorios de hasta 160 caracteres."
+        },
+        {
+          "label": "Unidad",
+          "description": "Unidad de recuento obligatoria, hasta 32 caracteres. La primera recepción desactiva este campo e invalida las correcciones abiertas anteriormente."
+        },
+        {
+          "label": "Condición de almacenamiento",
+          "description": "Instrucciones de almacenamiento obligatorias, hasta 100 caracteres."
+        },
+        {
+          "label": "Requiere fecha de vencimiento",
+          "description": "Marcada inicialmente. Si la desmarca, ningún lote admite fecha de vencimiento. El campo se desactiva tras la primera recepción."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "Solo los supervisores y administradores pueden guardar. Nuevo material abre el nuevo registro. Corregir material exige al menos un cambio.",
+        "Motivo es obligatorio para cada cambio de un registro existente. Use hasta 500 caracteres y omita datos personales, de participantes y de muestras. El motivo se conserva en el historial.",
+        "Cancelar permite salir sin guardar. Si el registro ha cambiado, vuelva a cargarlo y compare sus datos con los actuales antes de volver a intentarlo."
+      ]
+    }
+  ]
+}

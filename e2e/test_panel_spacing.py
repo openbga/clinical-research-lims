@@ -15,7 +15,7 @@ from playwright.sync_api import Page
 pytestmark = pytest.mark.django_db(transaction=True)
 
 CHECK = (Path(__file__).parent / "panel_spacing.js").read_text()
-LISTS = ["/clients/", "/lab/announcements/"]
+LISTS = ["/kits/", "/clients/", "/lab/announcements/"]
 FIXED = ["/", "/lab/profile/", "/lab/access-review/", "/lab/record-retention/", "/whats-new/"]
 
 

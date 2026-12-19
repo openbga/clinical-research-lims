@@ -1,0 +1,38 @@
+{
+  "title": "Bestand anpassen",
+  "purpose": "Erfassen Sie die korrigierte Menge einer Charge.",
+  "summary": "Probeneingang, Laborleitung und Administration können nach einer Zählung oder einem Schaden den neuen Bestand erfassen.",
+  "tasks": [
+    {
+      "title": "Zählung erfassen",
+      "steps": [
+        "Prüfen Sie Charge und Einheit und tragen Sie die Gesamtmenge unter [[Neuer Bestand]] ein.",
+        "Füllen Sie [[Grund]] aus und wählen Sie [[Bestand anpassen]]."
+      ]
+    },
+    {
+      "title": "Leere Charge erfassen",
+      "steps": [
+        "Geben Sie 0 ein und begründen Sie den leeren Bestand.",
+        "Prüfen Sie nach dem Speichern die Anzeige [[Aufgebraucht]] auf der Charge."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Wenn zwei von zehn Einheiten wegen Schäden entfernt wurden, geben Sie 8 ein.",
+    "Eine Zählung lässt Quarantäne oder Rücknahme bestehen.",
+    "Frühere Zählungen bleiben im Chargenverlauf."
+  ],
+  "sections": [
+    {
+      "title": "Felder und Aktionen",
+      "paragraphs": [
+        "Prüfen Sie über dem Formular Materialcode, Chargennummer, aktuellen Status, Menge und Einheit. Falls erfasst, erscheinen auch das Verfallsdatum und der letzte Grund für den Status.",
+        "Neuer Bestand muss vom bisherigen Bestand abweichen. Null ist erlaubt, negative Werte sind unzulässig. Bestand anpassen aktualisiert Chargen- und Materialbestand und dokumentiert alte und neue Menge.",
+        "Geben Sie bis zu 13 Stellen vor und bis zu 3 Stellen nach dem Dezimalpunkt ein. Verwenden Sie die angezeigte Einheit.",
+        "Grund ist für jede Änderung eines bestehenden Eintrags erforderlich. Verwenden Sie bis zu 500 Zeichen ohne persönliche Daten oder Angaben zu Teilnehmenden oder Proben. Der Grund bleibt im Verlauf erhalten.",
+        "Mit Abbrechen verlassen Sie das Formular ohne zu speichern. Laden Sie geänderte Einträge neu und vergleichen Sie Ihre Eingaben vor dem nächsten Versuch mit den aktuellen Werten."
+      ]
+    }
+  ]
+}

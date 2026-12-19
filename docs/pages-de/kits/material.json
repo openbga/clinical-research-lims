@@ -1,0 +1,44 @@
+{
+  "title": "Material",
+  "purpose": "Prüfen Sie Lagerbedingungen und alle Chargen eines Materials.",
+  "summary": "Prüfen Sie Code und Beschreibung in der Überschrift, bevor Sie eine Lieferung erfassen oder eine Charge öffnen.",
+  "tasks": [
+    {
+      "title": "Charge finden",
+      "steps": [
+        "Prüfen Sie unter [[Chargen]] Nummer, Verfallsdatum und Status.",
+        "Wählen Sie die Nummer für Eingang und Verlauf."
+      ]
+    },
+    {
+      "title": "Lieferung erfassen",
+      "steps": [
+        "Prüfen Sie [[Verfallsdatum erforderlich]].",
+        "Wählen Sie im Wareneingang [[Charge erfassen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Chargen mit Bestand null bleiben in der Tabelle.",
+    "Die erste Charge legt Einheit und Verfallsregel fest.",
+    "Änderungen an einer Charge finden Sie dort. Dieser Verlauf gilt für das Material."
+  ],
+  "sections": [
+    {
+      "title": "Material",
+      "paragraphs": [
+        "Probeneingang, Studienleitung, Laborleitung und Administration können die Bestände des gesamten Labors einsehen. Sie sehen nur die für Ihre Rollen erlaubten Aktionen.",
+        "Bestand umfasst alle Restmengen. Verfügbar schließt in Quarantäne befindliche, zurückgenommene und abgelaufene Chargen aus. Beide Angaben verwenden die Materialeinheit.",
+        "Lagerbedingung und Verfallsdatum erforderlich gelten für alle Chargen hier. Laborleitung und Administration können mit Begründung Material korrigieren wählen."
+      ]
+    },
+    {
+      "title": "Chargen",
+      "paragraphs": [
+        "Probeneingang, Laborleitung und Administration können auch bei leerer Tabelle Charge erfassen wählen. Jede Nummer öffnet die Charge. Die Zeilen zeigen Status, Verfallsdatum, Menge mit Einheit und ggf. Statusgrund, sortiert nach Verfallsdatum und Nummer.",
+        "Aufgebraucht bedeutet Bestand null. Ab dem Verfallsdatum in der Zeitzone des Labors gilt der Restbestand als Abgelaufen. Quarantäne und Rücknahme bleiben in beiden Fällen sichtbar.",
+        "Verlauf zeigt Änderungen mit Konto, Zeitpunkt, alten und neuen Werten bei Korrekturen und gegebenenfalls dem Grund. Der älteste Eintrag steht zuerst. Frühere Einträge bleiben erhalten."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "kits-status",
+  "routes": [
+    "kit-status-change"
+  ],
+  "title": "Change lot status",
+  "purpose": "Record a decision about one lot.",
+  "summary": "Supervisors and administrators can quarantine, withdraw or return a lot to available status with a reason.",
+  "tasks": [
+    {
+      "title": "Restrict a lot",
+      "steps": [
+        "Under [[Lot status]], choose [[Quarantined]] or [[Withdrawn]].",
+        "Enter a [[Reason]] and select [[Change lot status]]."
+      ]
+    },
+    {
+      "title": "Lift a restriction",
+      "steps": [
+        "Review the earlier reason, expiry and remaining quantity.",
+        "Choose [[Available]], explain the decision and select [[Change lot status]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The count stays the same.",
+    "Lifting a restriction cannot restore expired or empty stock.",
+    "The latest reason appears on the lot. Earlier reasons stay in its history."
+  ],
+  "sections": [
+    {
+      "title": "Fields and actions",
+      "paragraphs": [
+        "Check the material code, lot number, current status, quantity and unit above the form. The expiry date and latest status reason appear when recorded.",
+        "Choose a different Lot status. Quarantined and Withdrawn exclude the lot from available stock. Available counts only unexpired stock remaining. Change lot status saves your decision and returns to the lot.",
+        "Used up means zero on hand. Remaining stock is Expired from the expiry date in the laboratory’s time zone. Quarantine and withdrawal stay visible in either case.",
+        "Reason is required for each change to an existing record. Use up to 500 characters and omit personal, participant and specimen details. The reason stays in the history.",
+        "Cancel leaves without saving. If the record has changed, reload it and compare your entries with the latest values before trying again."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "kits/urls.py",
+    "kits/views.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/services.py",
+    "kits/tests/test_inventory.py",
+    "kits/templates/kits/form.html",
+    "kits/templates/kits/status.html",
+    "kits/forms.py",
+    "studies/forms.py",
+    "core/concurrency.py",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html"
+  ]
+}

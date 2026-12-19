@@ -1,0 +1,38 @@
+{
+  "title": "Modifier le statut du lot",
+  "purpose": "Enregistrez une décision sur un lot.",
+  "summary": "Les superviseurs et administrateurs peuvent mettre un lot en quarantaine, le retirer ou le rendre à nouveau disponible en indiquant un motif.",
+  "tasks": [
+    {
+      "title": "Restreindre un lot",
+      "steps": [
+        "Sous [[Statut du lot]], choisissez [[En quarantaine]] ou [[Retiré]].",
+        "Renseignez [[Motif]] et choisissez [[Modifier le statut du lot]]."
+      ]
+    },
+    {
+      "title": "Lever une restriction",
+      "steps": [
+        "Vérifiez le motif précédent, la péremption et la quantité restante.",
+        "Choisissez [[Disponible]], justifiez la décision et sélectionnez [[Modifier le statut du lot]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La quantité reste identique.",
+    "La levée d’une restriction ne rétablit pas un stock périmé ou épuisé.",
+    "Le dernier motif apparaît sur le lot. L’historique conserve les précédents."
+  ],
+  "sections": [
+    {
+      "title": "Champs et actions",
+      "paragraphs": [
+        "Vérifiez le code du matériel, le numéro de lot, le statut actuel, la quantité et l’unité au-dessus du formulaire. La date de péremption et le dernier motif du statut apparaissent si renseignés.",
+        "Choisissez une autre valeur pour Statut du lot. En quarantaine et Retiré excluent le lot du stock disponible. Disponible compte uniquement le stock restant non périmé. Modifier le statut du lot enregistre la décision et rouvre le lot.",
+        "Épuisé indique un stock nul. Le stock restant porte la mention Expiré dès la date de péremption dans le fuseau du laboratoire. La quarantaine et le retrait restent visibles dans les deux cas.",
+        "Motif est obligatoire pour chaque modification d’une fiche existante. Utilisez au plus 500 caractères sans données personnelles ni détails sur les participants ou les échantillons. L’historique conserve ce motif.",
+        "Annuler ferme le formulaire sans enregistrer. Si la fiche a changé, rechargez-la et comparez vos saisies aux valeurs actuelles avant de réessayer."
+      ]
+    }
+  ]
+}

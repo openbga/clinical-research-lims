@@ -1,0 +1,59 @@
+{
+  "id": "kits-lot",
+  "routes": [
+    "kit-lot"
+  ],
+  "title": "Lot",
+  "purpose": "Check a lot’s receipt, status and stock movements.",
+  "summary": "Check the lot number beside the material code, then review the remaining quantity, expiry and reasons for changes.",
+  "tasks": [
+    {
+      "title": "Trace a delivery",
+      "steps": [
+        "Compare [[Date received]] and [[Supplier reference]] with the delivery record.",
+        "Check [[History]] for corrections."
+      ]
+    },
+    {
+      "title": "Check a discrepancy",
+      "steps": [
+        "Compare the count with [[On hand]].",
+        "If you handle receipts, select [[Adjust stock]] to record the new total and reason."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Expiry and zero stock are automatic.",
+    "Quarantine keeps the quantity on hand.",
+    "Changing the count leaves the supervisor’s decision in place."
+  ],
+  "sections": [
+    {
+      "title": "Receipt",
+      "paragraphs": [
+        "Receiving staff, study managers, supervisors and administrators can read these laboratory records across studies. You only see actions your roles allow.",
+        "Material opens the other lots and the storage rule. The receipt shows the storage condition, date received and supplier reference. Check the quantity, unit, expiry if applicable and latest status reason above it.",
+        "Used up means zero on hand. Remaining stock is Expired from the expiry date in the laboratory’s time zone. Quarantine and withdrawal stay visible in either case."
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Receiving staff, supervisors and administrators can use Correct lot for receipt details and Adjust stock for a new total. Only supervisors and administrators can use Change lot status. Each action requires a reason.",
+        "History lists changes from oldest to newest, with the account, time, previous and new values for corrections and any reason given. Earlier entries stay unchanged."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "kits/urls.py",
+    "kits/views.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/services.py",
+    "kits/tests/test_inventory.py",
+    "kits/templates/kits/lot.html",
+    "kits/templates/kits/status.html",
+    "kits/templates/kits/history.html"
+  ]
+}

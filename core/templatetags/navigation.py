@@ -121,6 +121,22 @@ STAFF_NAV = (
         ),
     ),
     NavItem(
+        "kit-materials",
+        gettext_lazy("Kit materials"),
+        "kit-materials",
+        "tag",
+        (
+            "kit-material",
+            "kit-lot",
+            "kit-material-create",
+            "kit-material-correct",
+            "kit-lot-receive",
+            "kit-lot-correct",
+            "kit-stock-adjust",
+            "kit-status-change",
+        ),
+    ),
+    NavItem(
         "storage",
         gettext_lazy("Storage"),
         "storage-list",
@@ -266,7 +282,16 @@ STAFF_SECTIONS = (
     (
         "records",
         gettext_lazy("Research"),
-        ("studies", "visits", "specimens", "storage", "discrepancies", "results", "transfers"),
+        (
+            "studies",
+            "visits",
+            "kit-materials",
+            "specimens",
+            "storage",
+            "discrepancies",
+            "results",
+            "transfers",
+        ),
     ),
     ("clients", gettext_lazy("Clients"), ("clients",)),
     (
@@ -296,6 +321,7 @@ STAFF_MENU_ROLES = {
     "visits": RESEARCH_ROLES,
     "specimens": RESEARCH_ROLES,
     "storage": RESEARCH_ROLES,
+    "kit-materials": ("supervisor", "client_services", "study_manager"),
     "discrepancies": RESEARCH_ROLES,
     "results": ("supervisor", "analyst", "reviewer"),
     "transfers": ("supervisor", "data_manager"),

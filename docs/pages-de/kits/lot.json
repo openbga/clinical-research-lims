@@ -1,0 +1,43 @@
+{
+  "title": "Charge",
+  "purpose": "Prüfen Sie Eingang, Status und Bestandsänderungen einer Charge.",
+  "summary": "Prüfen Sie die Chargennummer neben dem Materialcode, dann Restmenge, Verfallsdatum und Änderungsgründe.",
+  "tasks": [
+    {
+      "title": "Lieferung nachverfolgen",
+      "steps": [
+        "Vergleichen Sie [[Eingangsdatum]] und [[Lieferantenreferenz]] mit dem Lieferbeleg.",
+        "Prüfen Sie [[Verlauf]] auf Korrekturen."
+      ]
+    },
+    {
+      "title": "Abweichung prüfen",
+      "steps": [
+        "Vergleichen Sie die gezählte Menge mit [[Bestand]].",
+        "Wählen Sie im Wareneingang [[Bestand anpassen]], um Gesamtmenge und Grund zu erfassen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Verfall und Bestand null erscheinen automatisch.",
+    "Quarantäne ändert die Bestandsmenge nicht.",
+    "Eine Bestandskorrektur erhält die Entscheidung der Laborleitung."
+  ],
+  "sections": [
+    {
+      "title": "Eingang",
+      "paragraphs": [
+        "Probeneingang, Studienleitung, Laborleitung und Administration können die Bestände des gesamten Labors einsehen. Sie sehen nur die für Ihre Rollen erlaubten Aktionen.",
+        "Material öffnet die weiteren Chargen und die Lagervorgabe. Der Eingang zeigt Lagerbedingung, Eingangsdatum und Lieferantenreferenz. Darüber stehen Menge, Einheit und ggf. Verfallsdatum und letzter Statusgrund.",
+        "Aufgebraucht bedeutet Bestand null. Ab dem Verfallsdatum in der Zeitzone des Labors gilt der Restbestand als Abgelaufen. Quarantäne und Rücknahme bleiben in beiden Fällen sichtbar."
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Probeneingang, Laborleitung und Administration können mit Charge korrigieren Eingangsdaten und mit Bestand anpassen die Gesamtmenge ändern. Nur Laborleitung und Administration können Chargenstatus ändern wählen. Jede Änderung braucht einen Grund.",
+        "Verlauf zeigt Änderungen mit Konto, Zeitpunkt, alten und neuen Werten bei Korrekturen und gegebenenfalls dem Grund. Der älteste Eintrag steht zuerst. Frühere Einträge bleiben erhalten."
+      ]
+    }
+  ]
+}
