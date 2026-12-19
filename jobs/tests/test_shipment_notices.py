@@ -96,3 +96,42 @@ def test_attempt_rechecks_access_and_confirmation(team, settings, change):
     notice.refresh_from_db()
     assert notice.not_sent_reason == NotSentReason.NO_LONGER_APPLIES
     assert mail.outbox == []
+
+
+@pytest.mark.django_db(transaction=True)
+def test_dispatch_and_site_grant_can_commit_together(team):
+    """A notice references the account while its grant starts referencing the site."""
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    from django.db import connections
+
+    from clients.services import set_portal_access
+
+    team.grant.sites.clear()
+    team.grant.whole_organization = True
+    team.grant.save()
+    ready = Barrier(2, timeout=10)
+
+    def narrow_grant():
+        set_portal_access(
+            actor=team.supervisor,
+            user_id=team.portal.pk,
+            expected_client_id=team.portal.client_id,
+            expected_revision=team.grant.revision,
+            sites=[team.link.site],
+            reason="Limit to receiving site",
+        )
+
+    def commit(action):
+        try:
+            with transaction.atomic():
+                action()
+                ready.wait()
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(commit, (narrow_grant, lambda: send(team)), timeout=30))
+    assert list(team.grant.sites.all()) == [team.link.site]
+    assert Notice.objects.get().status == NoticeStatus.SENT

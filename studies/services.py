@@ -112,12 +112,16 @@ def change_member(*, actor, study_id, user_id, expected_revision, reason):
     return _change_access(actor, member, "study.assignment", expected_revision, reason)
 
 
-def active_site(site_id):
+def active_site(site_id, *, no_key=False):
     """Hold the directory organization then its site, matching the directory's lock order."""
     client_id = ClientSite.objects.filter(pk=site_id).values_list("client_id", flat=True).first()
-    if Client.objects.select_for_update().filter(pk=client_id, is_active=True).exists():
+    if (
+        Client.objects.select_for_update(no_key=no_key)
+        .filter(pk=client_id, is_active=True)
+        .exists()
+    ):
         site = (
-            ClientSite.objects.select_for_update()
+            ClientSite.objects.select_for_update(no_key=no_key)
             .filter(pk=site_id, client_id=client_id, is_active=True)
             .first()
         )

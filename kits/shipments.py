@@ -135,7 +135,9 @@ def dispatch(actor, study_site, *, kits, reference, dispatched_at, expected_addr
     link = study.study_sites.filter(pk=study_site.pk, is_active=True).first()
     if not link:
         raise ValidationError(_("Choose an active study site."))
-    link.site = active_site(link.site_id)
+    # Block address and status edits, but allow a concurrent portal grant to
+    # reference this site while our notice references the grant's account.
+    link.site = active_site(link.site_id, no_key=True)
     destination = address(link.site)
     if not destination or destination != expected_address:
         raise ValidationError(_("Check the site address and reload the form."))
