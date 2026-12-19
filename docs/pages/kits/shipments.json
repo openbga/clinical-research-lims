@@ -1,0 +1,69 @@
+{
+  "id": "kits-shipments",
+  "routes": [
+    "kit-shipments"
+  ],
+  "title": "Kit shipments",
+  "purpose": "Track kits sent to study sites.",
+  "summary": "Send checked kits to a site or find shipments that need a confirmation or a resolution.",
+  "tasks": [
+    {
+      "title": "Send kits to a site",
+      "steps": [
+        "Select [[Send kits]].",
+        "Choose the study site and check its address before selecting kits."
+      ]
+    },
+    {
+      "title": "Follow up with a site",
+      "steps": [
+        "Select [[Confirmation overdue]] to find shipments still awaiting a reply.",
+        "Open the shipment number to check the courier reference."
+      ]
+    },
+    {
+      "title": "Find a problem to resolve",
+      "steps": [
+        "Choose [[Unresolved problems]] and select [[Apply]].",
+        "Open the shipment to read the site’s notes."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "An overdue confirmation does not tell you whether the kits arrived.",
+    "Resolving a problem preserves the site’s original report.",
+    "You can still read shipments for a locked study."
+  ],
+  "sections": [
+    {
+      "title": "Access and status",
+      "paragraphs": [
+        "Receiving staff and supervisors see their assigned studies. Administrators see all studies. Filter by study and site, including past destinations. Send kits starts a shipment for an active site in an open study.",
+        "Sent awaits confirmation. Confirmed means all kits arrived intact. Confirmed with problems includes every shipment with missing or damaged kits. Unresolved problems narrows this to shipments with at least one problem still open.",
+        "Confirmation is overdue once the laboratory’s interval has elapsed since dispatch. The default is 14 days. The shortcut counts all overdue shipments you can see, regardless of filters."
+      ]
+    },
+    {
+      "title": "Find a shipment",
+      "paragraphs": [
+        "Each row gives the shipment number, status, study, site, dispatch time and kit count. Select the number to open the shipment. The initial order is latest dispatch first.",
+        "Search by study code, site code or site name. Invalid filters show no rows. Clear all removes the filters. Sort by a heading, choose visible columns and show 25, 50 or 100 rows per page."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/shipments.py",
+    "kits/shipment_views.py",
+    "kits/shipment_forms.py",
+    "kits/tests/test_shipments.py",
+    "core/grids.py",
+    "core/lists.py",
+    "config/settings.py",
+    "kits/templates/kits/shipments.html"
+  ]
+}

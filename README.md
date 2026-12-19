@@ -29,8 +29,9 @@ a sponsor file?
 Use participant codes only. Keep names, re-identification keys and treatment allocations outside
 this system. The [scope](docs/product.md) explains the limits, including direct electronic data
 capture (EDC) connections. Staff can [define kits for visits](docs/workflows.md#define-a-visit-kit).
-They can also [assemble and check batches](docs/workflows.md#assemble-and-check-kits).
-Kit shipment remains on the [roadmap](docs/roadmap.md). Evaluate the
+They can also [assemble and check batches](docs/workflows.md#assemble-and-check-kits) and
+[send kits to sites](docs/workflows.md#send-kits-to-study-sites). Sites confirm receipt
+in the portal. Evaluate the
 [safeguards](docs/safeguards.md) and validate the intended use before relying on it for a study.
 
 ## Interface languages

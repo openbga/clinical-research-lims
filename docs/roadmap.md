@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Sending kits to sites.** Receiving staff and supervisors [send checked kits](workflows.md#send-kits-to-study-sites) and follow up on overdue confirmations. Site accounts report each kit as received, missing or damaged. Staff record a resolution for each problem.
 - **Kit assembly with container codes and label sheets.** Receiving staff and supervisors [assemble kits](workflows.md#assemble-and-check-kits) from component lots, issue Code 128 labels and check another person’s batch. Rejection voids the codes.
 - **Collection materials and lots.** Supervisors maintain the laboratory’s kit materials and decide which lots to quarantine or withdraw. Receiving staff and supervisors can [check stock and expiry dates](workflows.md#check-kit-materials), record receipts and correct counts with a reason.
 - **Kit contents for a protocol visit.** Study managers and supervisors [define kits](workflows.md#define-a-visit-kit) for published visit plans and record the sponsor agreement. Sites see the approved kit code and version for their visit.
@@ -33,27 +34,9 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Next
 
-Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Sending kits to sites comes next. Tracing received containers to kits precedes site stock and resupply because tracing marks kits as used.
+Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Tracing received containers to kits precedes site stock and resupply because tracing marks kits as used.
 
 Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
-
-### Sending kits to sites
-
-Staff send checked kits to a study site, and the site confirms in the portal what arrived.
-
-- **Records:** staff with `client_services` or `supervisor` record a kit shipment to an active study site: the kits in stock, courier reference and dispatch time. The site's address on file is the destination. A site coordinator with a current grant for the site confirms receipt in the portal: date received, and each kit as received, missing or damaged with a note.
-- **States:** kits move from in stock to sent, then to at site, missing or damaged. A shipment is sent, confirmed or confirmed with problems. Staff close a problem with a resolution, such as a replacement shipment.
-- **Rules:** a kit can be on one open shipment. Kits for a locked study or an inactive site link cannot be sent. A shipment with no confirmation after a number of days the laboratory sets (14 to start with) appears in a staff queue. An optional email notice tells site accounts that a kit shipment is on its way. It carries only a sign-in link, no study details.
-- **Pages:** a **Kit shipments** list for staff with filters by study, site and state, and the shipment detail with its kits. In the portal, an **Incoming kits** list and the confirmation form.
-- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (shipment details and destinations agreed); [WHO GCLP, §11.3.3](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18) (timing and means of distribution to the site, and the checks made).
-- **Depends on:** [Kit assembly with container codes and label sheets](workflows.md#assemble-and-check-kits).
-- **Leaves out:** courier bookings and tracking ([Exploring](#exploring)).
-- **Done means:** in the demo, staff send three kits to a seeded site. The site account confirms two received and one damaged, and staff see the problem and resolve it.
-- **Size:** medium.
-
-## Later
-
-- **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
 
 ### Received containers traced to their kit
 
@@ -63,10 +46,14 @@ When a container arrives, receiving shows which kit it came from and warns if th
 - **Rules:** at receipt, staff with `client_services` or `supervisor` see the kit code, kit expiry and component lots. These cases are flagged: the kit expired before the collection date (or the dispatch date when collection time is unknown); the kit or kit line belongs to another visit plan or specimen type; the kit was never sent to that site; or the study uses kits and the barcode is not a kit code. Each flag opens a discrepancy that the site sees as a query. The container can be accepted only with a reason, as with a timing hold. A withdrawn lot lists the specimens collected with it.
 - **Pages:** the specimen detail and visit reconciliation page show the kit, and the discrepancy list can be filtered by kit problems.
 - **Basis:** [EMA reflection paper, §6.9](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=10) (each sample's movement tracked, with problems raised with the site) and [§6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (expiry dates); [WHO GCLP, §11.1.1–11.1.2](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18).
-- **Depends on:** [Sending kits to sites](#sending-kits-to-sites).
+- **Depends on:** [Sending kits to sites](workflows.md#send-kits-to-study-sites).
 - **Leaves out:** any decision on whether the specimen is suitable, which stays with the laboratory.
 - **Done means:** in the demo, a container from a seeded kit is received and shows its kit and lots. A container from an expired kit opens a query and needs a reason to accept. A barcode that is not a kit code is flagged in the kit study.
 - **Size:** medium.
+
+## Later
+
+- **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
 
 ### Site kit stock and resupply requests
 

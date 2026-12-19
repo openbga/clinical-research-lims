@@ -1,0 +1,43 @@
+{% extends layout %}
+{% load i18n ui %}
+{% block page_actions %}
+  {% if not portal %}
+    <a class="btn btn-outline-secondary" href="?status=overdue">{% translate "Confirmation overdue" %} ({{ overdue }})</a>
+    <a class="btn btn-primary" href="{% url 'kit-send' %}">{% translate "Send kits" %}</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% panel title=page_title heading_id="shipments" table=True hidden_title=True %}
+  {% grid_toolbar label=_("Filter kit shipments") grid="kits.shipments" %}
+  {% list_results items=page_obj noun=_("shipments") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No shipments to show") empty_body=_("Shipments appear here once kits have been sent.") %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" data-vr-grid="kits.shipments" data-vr-grid-version="1" aria-labelledby="shipments">
+        <thead><tr>
+          {% sort_header label=_("Shipment") asc="shipment" desc="-shipment" col="shipment" locked=True %}
+          {% sort_header label=_("Status") asc="status" desc="-status" col="status" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Site") asc="site" desc="-site" col="site" %}
+          {% sort_header label=_("Dispatch time") asc="sent" desc="-sent" col="sent" %}
+          {% sort_header label=_("Number of kits") asc="count" desc="-count" col="count" priority="low" %}
+        </tr></thead>
+        {% chosen_query_string as list_query %}
+        <tbody>{% for shipment in page_obj %}
+          <tr>
+            <th scope="row"><a class="vr-row-link" href="{% url detail_route shipment.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ shipment.pk }}</a></th>
+            <td class="vr-wrap">{{ shipment.status }}
+              {% if not portal %}
+                {% if shipment.unresolved %}{% status label=_("Unresolved problems") tone="warning" %}
+                {% elif shipment.due %}{% due_pill due=shipment.due plain=True %}{% endif %}
+              {% endif %}
+            </td>
+            <td class="vr-wrap vr-break-anywhere">{{ shipment.study_site.study.code }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ shipment.study_site.code }} · {{ shipment.study_site.site.name }}</td>
+            <td><time datetime="{{ shipment.dispatched_at|date:'c' }}">{{ shipment.dispatched_at|date:"Y-m-d H:i" }}</time></td>
+            <td>{{ shipment.kit_count }}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table>
+    </div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

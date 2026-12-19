@@ -1,0 +1,58 @@
+{
+  "id": "kits-portal-kit-shipment",
+  "routes": [
+    "portal-kit-shipment"
+  ],
+  "title": "Kit shipment",
+  "purpose": "Check a delivery against the laboratory’s shipment.",
+  "summary": "Check the destination and kit codes before confirming what arrived. You can also review a confirmation made by another site account.",
+  "tasks": [
+    {
+      "title": "Check an incoming package",
+      "steps": [
+        "Compare the [[Courier reference]] with the package.",
+        "Match each kit to its listed code.",
+        "Select [[Confirm receipt]] to report what arrived."
+      ]
+    },
+    {
+      "title": "Review a confirmation",
+      "steps": [
+        "Check the [[Date received]].",
+        "Read the note beside each missing or damaged kit."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Only one site account can confirm the shipment.",
+    "The laboratory’s follow-up does not change your original confirmation.",
+    "You can read a locked study but cannot confirm a delivery."
+  ],
+  "sections": [
+    {
+      "title": "Shipment and kits",
+      "paragraphs": [
+        "Check the shipment number, study, site code and name, and number of kits. The destination is the address at dispatch. Use the courier reference and dispatch time to identify the package.",
+        "Each kit code has an approved kit code and version, plus the earliest expiry at assembly. A dash means no expiry. Until confirmation, the shipment and all kits show Sent.",
+        "Confirmation adds the date received, confirmation time, kit outcomes and any notes. Received kits show At site. A missing or damaged kit changes the shipment to Confirmed with problems. Otherwise it shows Confirmed."
+      ]
+    },
+    {
+      "title": "Site access",
+      "paragraphs": [
+        "Your organization, site, study link and portal access must remain active. Confirm receipt opens the form for all kits while the shipment is awaiting confirmation and the study is open. Contact the laboratory about an incorrect confirmation."
+      ]
+    }
+  ],
+  "sources": [
+    "clients/portal.py",
+    "portalresearch/urls.py",
+    "kits/models.py",
+    "kits/shipments.py",
+    "kits/shipment_views.py",
+    "kits/shipment_forms.py",
+    "kits/tests/test_shipments.py",
+    "studies/locking.py",
+    "kits/templates/kits/shipment.html"
+  ]
+}

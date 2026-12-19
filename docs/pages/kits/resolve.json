@@ -1,0 +1,53 @@
+{
+  "id": "kits-resolve",
+  "routes": [
+    "kit-resolve"
+  ],
+  "title": "Resolve problem",
+  "purpose": "Record how you handled one missing or damaged kit.",
+  "summary": "Close one problem and keep the site’s original account of what arrived.",
+  "tasks": [
+    {
+      "title": "Close a problem",
+      "steps": [
+        "Check the kit code against the site’s report.",
+        "Describe what you did in [[Resolution]].",
+        "Select [[Resolve problem]]."
+      ]
+    },
+    {
+      "title": "Refer to a replacement",
+      "steps": [
+        "Record the replacement shipment separately.",
+        "Include its shipment number in the resolution."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Closing this problem leaves any other problems open.",
+    "This action does not send another kit or return this kit to stock.",
+    "Leave out personal details, participant codes and treatment information."
+  ],
+  "sections": [
+    {
+      "title": "Resolution",
+      "paragraphs": [
+        "Assigned receiving staff and supervisors, and administrators across studies, can resolve an open problem in an unlocked study. Only kits reported missing or damaged qualify. If someone else resolved it first, return to the shipment to read the decision.",
+        "Enter up to 500 characters. Saving permanently records the required resolution, your account and the time for laboratory staff. Cancel returns to the shipment without closing the problem."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/shipments.py",
+    "kits/shipment_views.py",
+    "kits/shipment_forms.py",
+    "kits/tests/test_shipments.py",
+    "kits/services.py",
+    "kits/templates/kits/resolve.html"
+  ]
+}

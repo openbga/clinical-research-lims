@@ -16,6 +16,7 @@ ANONYMOUS = ["/accounts/login/", "/accounts/password/reset/"]
 STAFF = [
     "/",
     "/studies/",
+    "/kits/shipments/",
     "/studies/new/",
     "/studies/visits/",
     "/specimens/",
@@ -59,7 +60,12 @@ STAFF = [
 # The client portal's pages: the portal account's home, and the home of an account narrowed to
 # the sites of its organization.
 PORTAL = {
-    "demo_client": ["/portal/", "/portal/research/", "/portal/research/results/"],
+    "demo_client": [
+        "/portal/",
+        "/portal/research/",
+        "/portal/research/kits/",
+        "/portal/research/results/",
+    ],
     "demo_client_site": ["/portal/", "/portal/research/"],
 }
 
@@ -153,6 +159,7 @@ LISTS = [
     "/clients/",
     "/lab/announcements/",
     "/studies/",
+    "/kits/shipments/",
     "/studies/visits/",
     "/specimens/",
     "/specimens/discrepancies/",
@@ -160,6 +167,7 @@ LISTS = [
     "/results/",
     "/results/instruments/",
     "/transfers/",
+    "/portal/research/kits/",
     "/portal/research/results/",
 ]
 THUMBBAR = 64  # the phone bottom bar, --vr-thumbbar-height
@@ -177,6 +185,25 @@ def open_filter_sheet(page: Page):
     expect(sheet).not_to_have_class(re.compile(r"\bshowing\b"))  # opened; focus has moved in
     expect(sheet).to_be_focused()
     return sheet
+
+
+def record_kit_shipment():
+    from django.utils import timezone
+
+    from kits import shipments
+    from kits.models import KitBatch
+    from studies.models import StudySite
+
+    batch = KitBatch.objects.get()
+    link = StudySite.objects.get(study__code="AURORA-01", code="S01")
+    shipments.dispatch(
+        batch.assembler,
+        link,
+        kits=[batch.kits.first()],
+        reference="BOX-17",
+        dispatched_at=timezone.now(),
+        expected_address=shipments.address(link.site),
+    )
 
 
 def post_announcement():
@@ -220,6 +247,7 @@ def test_list_rows_come_first_behind_one_filter_and_sort_button(page: Page, demo
     the sort links."""
     post_announcement()
     record_instrument_rejection()
+    record_kit_shipment()
     page.set_viewport_size(phone)
     signed_in = None
     problems = []

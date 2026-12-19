@@ -1,0 +1,61 @@
+{
+  "id": "kits-shipment",
+  "routes": [
+    "kit-shipment"
+  ],
+  "title": "Kit shipment",
+  "purpose": "Review a dispatch, the site’s confirmation and any follow-up.",
+  "summary": "Check whether the site confirmed delivery. Follow up on each kit the site reported missing or damaged.",
+  "tasks": [
+    {
+      "title": "Resolve a reported problem",
+      "steps": [
+        "Match the kit code to the site’s note.",
+        "Select [[Resolve problem]] on that row."
+      ]
+    },
+    {
+      "title": "Trace a kit",
+      "steps": [
+        "Select the kit code to open its batch.",
+        "Check which component lots the batch used."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The site’s receipt date can differ from the day it confirmed.",
+    "A resolution keeps the original kit status and note.",
+    "A locked study prevents further resolutions."
+  ],
+  "sections": [
+    {
+      "title": "Shipment and kits",
+      "paragraphs": [
+        "Check the shipment number, study, site code and name, and number of kits. The destination is the address at dispatch. Use the courier reference and dispatch time to identify the package.",
+        "Each kit code has an approved kit code and version, plus the earliest expiry at assembly. A dash means no expiry. Until confirmation, the shipment and all kits show Sent.",
+        "Confirmation adds the date received, confirmation time, kit outcomes and any notes. Received kits show At site. A missing or damaged kit changes the shipment to Confirmed with problems. Otherwise it shows Confirmed."
+      ]
+    },
+    {
+      "title": "Responsibility and follow-up",
+      "paragraphs": [
+        "Assigned receiving staff and supervisors, and administrators across studies, can open the shipment. Check who sent it. Until the site confirms, the deadline is the dispatch time plus the laboratory’s confirmation interval. After confirmation, check which account responded.",
+        "The kit code opens the batch. Each missing or damaged kit allows one resolution in an open study. The resolution shows the action, account and time to staff only. A received kit needs no resolution."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/shipments.py",
+    "kits/shipment_views.py",
+    "kits/shipment_forms.py",
+    "kits/tests/test_shipments.py",
+    "studies/locking.py",
+    "config/settings.py",
+    "kits/templates/kits/shipment.html"
+  ]
+}

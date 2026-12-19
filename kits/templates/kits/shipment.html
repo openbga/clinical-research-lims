@@ -1,0 +1,76 @@
+{% extends layout %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% if portal %}{% breadcrumbs section=_("Incoming kits") section_url=back current=page_title %}
+  {% else %}{% breadcrumbs section=_("Kit shipments") section_url=back current=page_title %}{% endif %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if shipment.state == "problems" %}{% status label=shipment.status tone="warning" %}{% elif shipment.receipt %}{% status label=shipment.status tone="success" %}{% else %}{% status label=shipment.status tone="hold" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ shipment.study_site.study.code }}</li>
+  <li class="vr-break-anywhere">{{ shipment.study_site.code }} · {{ shipment.study_site.site.name }}</li>
+  <li>{% translate "Number of kits" %} {{ items|length }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if portal and not locked and not shipment.receipt %}
+    <a class="btn btn-primary" href="{% url 'portal-kit-confirm' shipment.pk %}">{% translate "Confirm receipt" %}</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
+  {% record_layout %}
+    {% fill lead %}
+      {% panel title=_("Shipment") %}
+        <dl class="vr-facts">
+          {% fact label=_("Destination") value=shipment.destination wide=True %}
+          {% fact label=_("Courier reference") value=shipment.reference %}
+          {% fact label=_("Dispatch time") value=shipment.dispatched_at|date:"Y-m-d H:i T" %}
+          {% if not portal %}
+            {% fact label=_("Sent by") value=shipment.sender.get_full_name|default:shipment.sender.username %}
+            {% if shipment.due %}
+              {% fact label=_("Confirmation due") %}{{ shipment.due|date:"Y-m-d H:i T" }} {% due_pill due=shipment.due %}{% endfact %}
+            {% endif %}
+          {% endif %}
+          {% if shipment.receipt %}
+            {% fact label=_("Date received") value=shipment.receipt.received_on|date:"Y-m-d" %}
+            {% fact label=_("Confirmation time") value=shipment.receipt.confirmed_at|date:"Y-m-d H:i T" %}
+            {% if not portal %}{% fact label=_("Confirmed by") value=shipment.receipt.confirmed_by.get_full_name|default:shipment.receipt.confirmed_by.username %}{% endif %}
+          {% endif %}
+        </dl>
+      {% endpanel %}
+    {% endfill %}
+    {% panel title=_("Kits") heading_id="kits" table=True %}
+      <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="kits">
+        <thead><tr>
+          <th scope="col">{% translate "Kit code" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Approved kit" %}</th>
+          <th scope="col">{% translate "Expiry date" %}</th>
+          {% if shipment.receipt %}
+            <th scope="col">{% translate "Note" %}</th>
+            {% if not portal %}<th scope="col">{% translate "Resolution" %}</th>{% endif %}
+          {% endif %}
+        </tr></thead>
+        <tbody>{% for item in items %}
+          <tr>
+            <th scope="row">{% if portal %}{{ item.kit.code }}{% else %}<a class="vr-row-link" href="{% url 'kit-batch' item.kit.batch_id %}">{{ item.kit.code }}</a>{% endif %}</th>
+            <td class="vr-wrap">{{ item.status }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ item.kit.batch.definition.code }} · {% translate "Version" %} {{ item.kit.batch.definition.version }}</td>
+            <td>{{ item.kit.batch.expiry|date:"Y-m-d"|default:"—" }}</td>
+            {% if shipment.receipt %}
+              <td class="vr-wrap vr-break-anywhere">{{ item.outcome.note|default:"—" }}</td>
+              {% if not portal %}
+                <td class="vr-wrap vr-break-anywhere">
+                  {% if item.resolution %}
+                    {{ item.resolution.reason }}<br>{{ item.resolution.actor.get_full_name|default:item.resolution.actor.username }} · {{ item.resolution.resolved_at|date:"Y-m-d H:i T" }}
+                  {% elif item.outcome.state == "received" %}—
+                  {% elif locked %}{% translate "Unresolved" %}
+                  {% else %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'kit-resolve' item.pk %}">{% translate "Resolve problem" %}<span class="visually-hidden"> {{ item.kit.code }}</span></a>{% endif %}
+                </td>
+              {% endif %}
+            {% endif %}
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endpanel %}
+  {% endrecord_layout %}
+{% endblock %}

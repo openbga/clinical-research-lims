@@ -45,7 +45,7 @@
               <tr>
                 <th scope="row"><a class="vr-row-link" href="{% url 'kit-batch' kit.batch_id %}">{{ kit.code }}</a></th>
                 <td class="vr-wrap vr-break-anywhere">{{ kit.batch.definition.study.code }}</td>
-                <td class="vr-wrap">{{ kit.batch.status }}</td>
+                <td class="vr-wrap">{{ kit.status }}</td>
               </tr>
             {% endfor %}</tbody>
           </table></div>

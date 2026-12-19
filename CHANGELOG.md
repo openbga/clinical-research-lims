@@ -28,6 +28,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Send kits to study sites (2026-12-19, Kit shipments)
+
+  Sites can confirm each kit in the portal. Staff can find overdue confirmations and resolve missing or damaged kits.
+
+  <details><summary>Technical notes</summary>
+
+  Apply kits migration 0004. KIT_CONFIRMATION_DAYS defaults to 14. Set KIT_SHIPMENT_EMAILS=true to enable sign-in notices.
+
+  </details>
+
 - **Added:** Track kit materials and lots (2026-12-19, Kit materials)
 
   Check stock and upcoming expiries, record receipts and see why a lot was quarantined or withdrawn.

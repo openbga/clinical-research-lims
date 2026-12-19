@@ -11,6 +11,7 @@ from django.utils.translation import override
 from core.page_docs import CONTENT_ROOT, LABEL, read_translation
 from jobs.models import JobState, NoticeStatus
 from jobs.registry import JOBS
+from kits import shipment_notices
 from results.correction_notices import EVENT
 
 from .test_pages import OVERVIEW, main, notice, page_text, state
@@ -116,7 +117,20 @@ def test_overview_translates_each_state(
         status=NoticeStatus.FAILED,
         events=[EVENT],
     )
+    notice(
+        clinic,
+        clinic_portal,
+        topic=shipment_notices.TOPIC,
+        status=NoticeStatus.FAILED,
+        events=[shipment_notices.EVENT],
+    )
     response = client.get(url)
+    assert {
+        "en": "Kit shipment sent",
+        "es": "Kits enviados",
+        "de": "Kits versandt",
+        "fr": "Kits expédiés",
+    }[language] in main(response)
     assert {
         "en": "Result corrected",
         "es": "Resultado corregido",

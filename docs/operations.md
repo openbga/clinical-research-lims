@@ -446,6 +446,12 @@ With `DEBUG=false`, HTTP redirects to HTTPS and cookies are secure. The default
 `SECURE_HSTS_SECONDS` is one hour. Increase it once every applicable host works over HTTPS.
 Enable `SECURE_HSTS_INCLUDE_SUBDOMAINS` only if all subdomains support HTTPS.
 
+## Kit shipment follow-up
+
+Set `KIT_CONFIRMATION_DAYS` to a positive whole number of days. By default, the
+**Confirmation overdue** filter on **Kit shipments** lists unconfirmed shipments once
+14 days have passed since dispatch. This queue works without email or scheduled jobs.
+
 ## Email
 
 Production mail is disabled until configured, and the configuration is provider-neutral: set
@@ -461,11 +467,17 @@ links to sign-in. Each attempt checks that the account can still see the correct
 yet to mark it as seen. Turning this setting off stops pending reminders at their next attempt.
 Recipients can review corrections in the portal with or without email.
 
+To notify site accounts when staff send kits, set `KIT_SHIPMENT_EMAILS=true` on the web
+service and scheduled jobs. The default is off. Accounts with current access to the site
+receive a message that a kit shipment is on its way and a sign-in link. Each attempt checks
+the setting, the account's current access and whether the site has already confirmed receipt.
+The message excludes shipment references, addresses and study details.
+
 Account security notices cover changes to sign-in factors (an authenticator added
 or removed, new recovery codes, a password marked as compromised). Each names the laboratory, the
 username, what changed and when, never a code or secret.
 
-The outbox records both kinds of notice with the change and sends them after it commits.
+The outbox records each notice with the change and sends it after the change commits.
 An SMTP failure leaves the change in place. The scheduled jobs retry the notice.
 The `research_lims.notifications` logger records each failed attempt
 with the notice id, the recipient's account id and the error's class, never an address or the

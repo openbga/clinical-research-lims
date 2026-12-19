@@ -4,7 +4,7 @@ from base64 import b64encode
 
 from django.contrib import messages
 from django.core.exceptions import ValidationError
-from django.db.models import Prefetch
+from django.db.models import Exists, OuterRef, Prefetch
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -24,7 +24,7 @@ from studies.views import study_read
 from . import assembly
 from .assembly_forms import AssemblyForm, Reason
 from .barcodes import barcode_png
-from .models import ContainerCode, KitBatch, KitDefinition
+from .models import ContainerCode, KitBatch, KitDefinition, ShipmentItem
 from .permissions import RECEIVERS
 
 EVENTS = {
@@ -49,6 +49,7 @@ def overview(request, studies):
     batches = (
         KitBatch.objects.filter(definition__study__in=studies)
         .select_related("definition__study", "definition__plan__protocol", "review", "assembler")
+        .annotate(dispatched=Exists(ShipmentItem.objects.filter(kit__batch_id=OuterRef("pk"))))
         .order_by("-pk")
     )
     return render(
@@ -134,7 +135,7 @@ def detail(request, studies, data, pk):
         pk=pk,
         definition__study__in=studies,
     )
-    kits = batch.kits.prefetch_related(
+    kits = batch.kits.select_related("shipment_item__outcome", "batch__review").prefetch_related(
         Prefetch("containers", queryset=ContainerCode.objects.select_related("line__container"))
     )
     locked = is_locked(batch.definition.study_id)

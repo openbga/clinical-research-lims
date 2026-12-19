@@ -303,7 +303,17 @@ def _seed_clients(actor):
         by_code = {}
         for code, name, kind, phone in sites:
             by_code[code] = create_site(
-                actor=actor, client_id=client.pk, code=code, name=name, kind=kind, phone=phone
+                actor=actor,
+                client_id=client.pk,
+                code=code,
+                name=name,
+                kind=kind,
+                phone=phone,
+                address_line1=fields.get("address_line1", ""),
+                address_line2=name,
+                city=fields.get("city", ""),
+                region=fields.get("region", ""),
+                postal_code=fields.get("postal_code", ""),
             )
         for name, role, email, phone, responsibilities, site_codes in contacts:
             add_contact(

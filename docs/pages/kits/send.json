@@ -1,0 +1,64 @@
+{
+  "id": "kits-send",
+  "routes": [
+    "kit-send"
+  ],
+  "title": "Send kits",
+  "purpose": "Record a shipment to a study site.",
+  "summary": "Choose a site, check the address and record the codes of the kits you sent.",
+  "tasks": [
+    {
+      "title": "Record a shipment",
+      "steps": [
+        "Choose [[Study site]] and select [[Continue]].",
+        "Check the address and select the matching [[Kit codes]].",
+        "Enter the [[Courier reference]] and check the [[Dispatch time]].",
+        "Select [[Send kits]]."
+      ]
+    },
+    {
+      "title": "Check an unavailable kit",
+      "steps": [
+        "Check that the kit belongs to this study and has passed its batch check.",
+        "Check the component lots and whether the kit was already sent."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "If the address is wrong, correct the site record and reopen this form.",
+    "Saving records the dispatch. Arrange transport separately.",
+    "Leave personal details, participant codes and treatment information out of the reference."
+  ],
+  "sections": [
+    {
+      "title": "Destination",
+      "paragraphs": [
+        "Assigned receiving staff and supervisors, and administrators across studies, can send kits. Search by study or site code, site name or organization. Only open studies with active links, sites and organizations qualify.",
+        "Continue displays the address on file. A missing address blocks dispatch. If site details change, reload and check again. Later directory changes leave the recorded destination intact."
+      ]
+    },
+    {
+      "title": "Kits and dispatch",
+      "paragraphs": [
+        "Select at least one unused code from checked stock. Search by kit code or definition code. Options show the version and expiry, earliest expiry first. A dash means no expiry. The definition must still be approved. Expired, quarantined or withdrawn lots and changes to lot numbers or expiry dates block shipment. By default, send up to 499 kits together. If the form reports a lower limit, split the shipment.",
+        "The courier reference is required and allows 120 characters. Dispatch time defaults to the current laboratory time. It must be at or after the last batch check, to the minute, and no later than now.",
+        "Saving rechecks availability and marks the kits sent together. If stock changed, check the codes again. Cancel exits without sending. If enabled, a generic email directs site accounts to sign in."
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/roles.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/urls.py",
+    "kits/models.py",
+    "kits/shipments.py",
+    "kits/shipment_views.py",
+    "kits/shipment_forms.py",
+    "kits/tests/test_shipments.py",
+    "core/lookups.py",
+    "core/concurrency.py",
+    "kits/shipment_notices.py",
+    "kits/templates/kits/send.html"
+  ]
+}

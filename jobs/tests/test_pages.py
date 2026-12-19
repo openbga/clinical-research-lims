@@ -162,9 +162,10 @@ def notice(clinic, recipient, **extra):
 
 def test_event_labels_cover_every_notice_event():
     from accounts.security_notices import PRECEDENCE
+    from kits.shipment_notices import EVENT as SHIPMENT_EVENT
     from results.correction_notices import EVENT
 
-    assert set(views.EVENT_LABELS) == {*PRECEDENCE, EVENT}
+    assert set(views.EVENT_LABELS) == {*PRECEDENCE, EVENT, SHIPMENT_EVENT}
 
 
 def test_nothing_needs_attention_is_an_empty_state(signed_in):
