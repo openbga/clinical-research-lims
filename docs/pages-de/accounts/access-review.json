@@ -1,0 +1,133 @@
+{
+  "title": "Zugriffsprüfung",
+  "purpose": "Prüfen Sie, welche Konten weiterhin Zugriff benötigen, und erfassen Sie das Ergebnis für jedes Konto.",
+  "summary": "Nur Administratoren können hier die Konten von Mitarbeitenden und Portalkonten prüfen. Vergleichen Sie Zugriffsrechte mit der letzten Prüfung, halten Sie Ihre Entscheidungen fest oder laden Sie eine Prüfung herunter.",
+  "tasks": [
+    {
+      "title": "Eine Zugriffsprüfung erfassen",
+      "steps": [
+        "Prüfen Sie unter [[Zugriffsrechte der Konten]] jede Zeile einschließlich der Spalte [[Vorheriges Ergebnis]].",
+        "Geben Sie den ersten Tag unter [[Beginn des Zeitraums]] ein und prüfen Sie das Datum unter [[Ende des Zeitraums]].",
+        "Geben Sie unter [[Geänderte Konten]] pro Zeile einen Benutzernamen, ein Leerzeichen und die Änderungsreferenz ein. Lassen Sie das Feld leer, wenn sich nichts geändert hat.",
+        "Ergänzen Sie den [[Prüfvermerk]], bestätigen Sie die Prüfung aller Konten und wählen Sie [[Prüfung erfassen]]."
+      ]
+    },
+    {
+      "title": "Konten für die vorrangige Prüfung finden",
+      "steps": [
+        "Geben Sie unter [[Konten suchen]] die Mindestzahl der Tage seit der Anmeldung oder die Zahl der Tage bis zum Ablauf von Berechtigungen ein.",
+        "Wählen Sie [[Anwenden]]. Mit [[Filter zurücksetzen]] kehren Sie zur vollständigen Prüfung zurück."
+      ]
+    },
+    {
+      "title": "Eine Kopie speichern",
+      "steps": [
+        "Für aktuelle Zugriffsrechte wenden Sie bei Bedarf Filter an und wählen [[Konten als CSV herunterladen]].",
+        "Suchen Sie eine frühere Prüfung unter [[Erfasste Prüfungen]] und wählen Sie in der Zeile [[CSV herunterladen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Prüfung selbst ändert keine Zugriffsrechte. Nehmen Sie Änderungen separat in der Verwaltung der Konten, Studien oder Portalberechtigungen vor.",
+    "Die Datumsangaben beschreiben den geprüften Zeitraum. Die gespeicherte Liste zeigt die Zugriffsrechte zum Zeitpunkt der Erfassung.",
+    "Die Prüfung bleibt dauerhaft gespeichert. Lassen Sie persönliche Angaben und Studiendetails in Vermerken und Referenzen weg."
+  ],
+  "sections": [
+    {
+      "title": "Konten suchen",
+      "items": [
+        {
+          "label": "Tage seit der letzten Anmeldung (mindestens)",
+          "description": "Optional, 1 bis 36.500 Kalendertage in der Zeitzone des Labors. Auch Konten ohne bisherige Anmeldung erscheinen."
+        },
+        {
+          "label": "Berechtigungen, die in den nächsten Tagen enden",
+          "description": "Optional, 0 bis 36.500 Tage. Findet noch gültige direkte Berechtigungen oder Portalzugriffe mit letztem Tag innerhalb des Zeitraums einschließlich heute. Geben Sie für heute allein 0 ein."
+        },
+        {
+          "label": "Anwenden",
+          "description": "Beide Filter gelten gemeinsam. Ungültige Werte blenden die Zeilen bis zur Korrektur aus. Bei fehlenden Treffern erweitern Sie die Suche oder setzen Sie die Filter zurück."
+        },
+        {
+          "label": "Filter zurücksetzen",
+          "description": "Zeigt wieder alle Konten und das Prüfungsformular an. Beim Anwenden oder Zurücksetzen der Filter verlassen Sie das Formular, ohne es zu speichern."
+        }
+      ]
+    },
+    {
+      "title": "Zugriffsrechte der Konten",
+      "items": [
+        {
+          "label": "Konto",
+          "description": "Alle passenden Konten erscheinen nach Benutzername sortiert, auch inaktive. Die Anzahl entspricht den angezeigten Zeilen. Eine Anmeldung mit inaktiven Konten ist ausgeschlossen."
+        },
+        {
+          "label": "Rollen und Berechtigungen",
+          "description": "Zugewiesene Rollen und Berechtigungen mit ihrer Herkunft, direkt oder über eine Gruppe. Eine direkte Berechtigung kann einen letzten Tag haben. Nach Ablauf kann eine Gruppe dieselbe Berechtigung weiterhin gewähren."
+        },
+        {
+          "label": "Studienzuweisungen",
+          "description": "Nur Studiencodes. Beendete Zuweisungen sind gekennzeichnet. Administratoren können auch ohne Zuweisung studienübergreifend arbeiten."
+        },
+        {
+          "label": "Organisation und Prüfzentren",
+          "description": "Bei Portalkonten stehen hier die Kundenorganisation und die Berechtigung für alle, einzelne oder keine Prüfzentren. Der letzte Tag oder der Status Beendet gilt für die gesamte Berechtigung. Eine gültige Berechtigung umfasst nur aktive Prüfzentren."
+        },
+        {
+          "label": "Letzte Anmeldung",
+          "description": "Datum und Uhrzeit der letzten Anmeldung in der Ortszeit des Labors. Liegt keine Anmeldung vor, sehen Sie Nie."
+        },
+        {
+          "label": "Vorheriges Ergebnis",
+          "description": "Die letzte Prüfung zeigt Beibehalten oder Geändert mit Referenz. Ein Strich bedeutet, dass das Konto in der letzten Prüfung fehlte oder noch keine Prüfung vorliegt."
+        }
+      ]
+    },
+    {
+      "title": "Prüfung erfassen",
+      "items": [
+        {
+          "label": "Beginn des Zeitraums",
+          "description": "Erster Tag des geprüften Zeitraums. Pflichtfeld."
+        },
+        {
+          "label": "Ende des Zeitraums",
+          "description": "Pflichtfeld. Vorgabe ist heute. Wählen Sie ein Datum ab dem ersten Tag des Zeitraums bis einschließlich heute."
+        },
+        {
+          "label": "Geänderte Konten",
+          "description": "Optional. Übernehmen Sie jeden betroffenen Benutzernamen genau einmal, gefolgt von Leerzeichen und Referenz, zum Beispiel demo_analyst REF-42. Leerzeilen werden ignoriert. Bei allen anderen Konten wird der Zugriff als beibehalten erfasst."
+        },
+        {
+          "label": "Prüfvermerk",
+          "description": "Pflichtfeld mit bis zu 1.000 Zeichen. Fassen Sie die Ergebnisse der gesamten Prüfung zusammen."
+        },
+        {
+          "label": "Ich habe alle Konten geprüft und die Zugriffsrechte aller nicht aufgeführten Konten beibehalten.",
+          "description": "Pflichtfeld. Bestätigen Sie, dass Sie alle Konten geprüft und alle Änderungen aufgeführt haben."
+        },
+        {
+          "label": "Prüfung erfassen",
+          "description": "Nur ohne aktive Filter verfügbar. Speichert alle Konten und Ergebnisse zusammen. Bei geänderten Kontodaten oder einer neuen Prüfung laden Sie die Seite neu und vergleichen die Angaben vor dem erneuten Absenden. Gespeicherte Prüfungen lassen sich weder bearbeiten noch löschen."
+        }
+      ]
+    },
+    {
+      "title": "Erfasste Prüfungen",
+      "items": [
+        {
+          "label": "Erfasst am",
+          "description": "Der Verlauf ist anfangs leer. Die neueste Prüfung steht oben. Angezeigt werden Datum und Uhrzeit am Laborstandort, Benutzername der prüfenden Person, Zeitraum und Prüfvermerk. Die Filter ändern den Verlauf nicht."
+        },
+        {
+          "label": "Konten als CSV herunterladen",
+          "description": "Verfügbar bei passenden Konten. Exportiert aktuelle Zugriffsrechte für die angewendeten Filter einschließlich aktiver und beendeter Studienzuweisungen. Jeder Download wird protokolliert."
+        },
+        {
+          "label": "CSV herunterladen",
+          "description": "Exportiert alle Konten zum Zeitpunkt der Prüfung mit Ergebnissen, Referenzen, prüfender Person, Zeitpunkt, Zeitraum und Vermerk. Auch dieser Download wird protokolliert."
+        }
+      ]
+    }
+  ]
+}

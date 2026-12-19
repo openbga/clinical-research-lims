@@ -16,7 +16,7 @@ pytestmark = pytest.mark.django_db(transaction=True)
 
 CHECK = (Path(__file__).parent / "panel_spacing.js").read_text()
 LISTS = ["/clients/", "/lab/announcements/"]
-FIXED = ["/", "/lab/profile/", "/lab/record-retention/", "/whats-new/"]
+FIXED = ["/", "/lab/profile/", "/lab/access-review/", "/lab/record-retention/", "/whats-new/"]
 
 
 def first_record(page: Page, list_path: str):

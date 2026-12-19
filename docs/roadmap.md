@@ -23,28 +23,16 @@ The first release follows a coded participant's visit from the study schedule to
 - **Local file exchanges.** Check instrument results and retry rejected attempts. Package frozen sponsor files and compare EDC receipts. A local receiver exercises [the synthetic INS1 and EDC1 agreements](exchanges.md).
 - **Offline sponsor mapping example.** Check one bundled synthetic batch against an invented guide and reproduce the report and optional JSON locally. See [the worked example](exchanges.md#run-the-offline-sponsor-mapping-example).
 - **Study metrics by site.** Study managers and supervisors can compare visits, containers, discrepancies, results and median times by site and in total. Select a count to see matching records or download the figures as a CSV.
+- **Access review.** Administrators can check staff and portal access, record an outcome for each account and download the current list or a past review as CSV. Recording a review leaves access unchanged.
 - **Study closeout.** Review unresolved visits, specimen discrepancies, results and sponsor transfers before locking a study. Record an approved reopening for corrections and check the study again before relocking. See the [closeout workflow](workflows.md#close-a-study).
 - **Laboratory operations.** Manage accounts and client organizations, keep an attributed history and open page-specific help. Try the workflow with synthetic data in a daily-reset demo.
 - **Multiple languages.** Choose English, Spanish, German or French at sign-in, in the staff workspace or in the site portal. See [interface languages](../README.md#interface-languages).
 
 ## Next
 
-Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. The access review follows study metrics so administrators can check who still needs access. Kits follow, in the order their records depend on each other: collection materials and lots, then kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
+Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope. Kits come first, in the order their records depend on each other: collection materials and lots, then kit contents for a visit, then assembly with container codes and label sheets in Next. Sending kits to sites, tracing a received container to its kit, and site stock with resupply come first in Later, because tracing marks kits as used and stock counts them. Later items build on these.
 
 Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
-
-### Access review
-
-The administrator checks at set intervals that each account still needs its roles, study assignments, capabilities and site grants, and keeps a record of the check.
-
-- **Records:** a review records who did it, the date, the period covered, the outcome for each account (kept, or changed with a reference) and a note. A review is never edited. A later review starts with what the previous one found.
-- **Pages:** an **Access review** page for administrators (`admin`) lists every staff account with its roles, capabilities and their end dates, active and ended study assignments, and last sign-in. Portal accounts appear with their organization, sites and grant end dates. Filters show accounts with no sign-in for a chosen number of days and grants ending soon. The list and each recorded review download as CSV, and downloads are recorded.
-- **Rules:** recording a review changes no access. Changes are made where they are made today. The page shows no study data beyond study codes.
-- **Basis:** [ICH E6(R3), Annex 1 §4.3.8](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=48) (access assigned by duties and blinding, revoked when no longer needed, and reviewed periodically); [EMA guideline on computerised systems, Annex 3 §A3.2](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-and-electronic-data-clinical-trials_en.pdf#page=34) (an overview of current and past access, verified at intervals); [EMA reflection paper, §6.16](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=14).
-- **Depends on:** nothing unbuilt.
-- **Leaves out:** automatic removal of access and reminders by email.
-- **Done means:** in the demo, the administrator sees every seeded account with its roles and studies, records a review with one account marked changed, and downloads both CSVs. A supervisor cannot open the page.
-- **Size:** small.
 
 ### Collection materials and lots
 

@@ -32,6 +32,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Review account access (2026-12-18, Access review)
+
+  Administrators can check staff and portal access, record findings for each account and download current or past reviews as CSV.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations to add the append-only access review table.
+
+  </details>
+
 - **Added:** Review corrected results with sites (2026-12-18, Studies)
 
   Site recipients can compare released values and mark corrections as seen. Study managers and supervisors can see who still needs to respond.
@@ -182,6 +192,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   Set the sponsor's CSV headings and test codes. Preview released results and prepare a fixed copy of the file. After delivery through the agreed channel, record the handoff reference and the sponsor's reply. Check for delivered results that differ from the current release. A supervisor can document a verified earlier handoff if a change blocked the file before staff recorded it. Trace a reissue to the file and revision it replaces.
 
 ### Medium impact
+
+- **Fixed:** Restore Security settings details (2026-12-18)
+
+  Security settings shows sign-in and session rules again for deployments using the supplied configuration.
 
 - **Added:** Check frozen sponsor files after a restore (2026-12-17)
 

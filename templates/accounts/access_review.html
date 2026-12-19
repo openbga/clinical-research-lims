@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load ui i18n l10n %}
+{% block page_actions %}
+  {% if download %}<a class="btn btn-outline-secondary" href="{{ download }}">{% icon name="download" %}{% translate "Download accounts CSV" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% if form.errors %}{% form_errors form=form %}{% endif %}
+{% page_toc items=toc %}
+{% panel heading_id="filters" title=_("Find accounts") class="mb-3" %}
+  <form method="get" class="row g-3 align-items-end" autocomplete="off" novalidate>
+    <div class="col-12 col-md-auto">{% field field=filters.idle %}</div>
+    <div class="col-12 col-md-auto">{% field field=filters.ending %}</div>
+    <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">{% translate "Apply" %}</button></div>
+    {% if filtered or filters.errors %}<div class="col-auto"><a href="{{ request.path }}">{% translate "Clear filters" %}</a></div>{% endif %}
+  </form>
+  {% if not form %}<p>{% translate "Clear filters to record a review of all accounts." %}</p>{% endif %}
+{% endpanel %}
+
+{% panel title=_("Account access") heading_id="accounts" count=rows|length table=True class="mb-3" %}
+  {% list_results items=rows filtered=filtered invalid=filters.errors clear_url=request.path noun=_("accounts") empty_title=_("No accounts") %}
+    <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="accounts">
+      <thead><tr>
+        <th scope="col">{% translate "Account" %}</th>
+        <th scope="col" class="vr-wrap">{% translate "Roles and capabilities" %}</th>
+        <th scope="col" class="vr-wrap">{% translate "Study assignments" %}</th>
+        <th scope="col" class="vr-wrap">{% translate "Organization and sites" %}</th>
+        <th scope="col" class="vr-wrap">{% translate "Last sign-in" %}</th>
+        <th scope="col" class="vr-wrap">{% translate "Previous outcome" %}</th>
+      </tr></thead>
+      <tbody>{% for row in rows %}
+        <tr>
+          <th scope="row" class="vr-wrap vr-break-anywhere">{{ row.username }}
+            {% if not row.active %}{% status label=_("Inactive") tone="hold" %}{% endif %}
+          </th>
+          <td class="vr-wrap vr-break-anywhere">
+            {{ row.roles|join:", " }}
+            {% for grant in row.capabilities %}
+              <div>{{ grant.label }} · {% if grant.group %}{{ grant.group }}{% else %}{% translate "Direct" %}{% endif %}
+                {% if grant.last_day %}{% if grant.ended %}{% status label=_("Ended") tone="hold" %}{% else %}{% translate "Last day" %}{% endif %} {{ grant.last_day }}{% endif %}
+              </div>
+            {% endfor %}
+            {% if not row.roles and not row.capabilities %}—{% endif %}
+          </td>
+          <td class="vr-wrap vr-break-anywhere">
+            {% for assignment in row.studies %}<div>{{ assignment.code }} {% if not assignment.active %}{% status label=_("Ended") tone="hold" %}{% endif %}</div>{% empty %}—{% endfor %}
+          </td>
+          <td class="vr-wrap vr-break-anywhere">
+            {% if row.organization %}{{ row.organization }}
+              <div>{% if row.portal.all %}{% translate "All sites" %}{% elif row.portal.sites %}{{ row.portal.sites|join:", " }}{% else %}{% translate "No site access" %}{% endif %}</div>
+              {% if row.portal.last_day %}{% if row.portal.ended %}{% status label=_("Ended") tone="hold" %}{% else %}{% translate "Last day" %}{% endif %} {{ row.portal.last_day }}{% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td class="vr-wrap">{% if row.login %}{{ row.login|date:"Y-m-d H:i" }}{% else %}{% translate "Never" %}{% endif %}</td>
+          <td class="vr-wrap vr-break-anywhere">
+            {% if row.previous.reference %}{% translate "Changed" %} · {{ row.previous.reference }}{% elif row.previous %}{% translate "Kept" %}{% else %}—{% endif %}
+          </td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+  {% endlist_results %}
+{% endpanel %}
+
+{% if form %}
+  {% panel heading_id="record" title=_("Record review") class="mb-3" %}
+    <p>{% translate "Recording a review does not change access. Once recorded, the review cannot be edited." %}</p>
+    <form method="post" action="{{ request.path }}" autocomplete="off" novalidate>
+      {% csrf_token %}{{ form.expected }}
+      {% required_note %}
+      <div class="row g-3">
+        <div class="col-12 col-md-6">{% field field=form.period_start %}</div>
+        <div class="col-12 col-md-6">{% field field=form.period_end %}</div>
+        <div class="col-12 col-md-6">{% field field=form.changes %}</div>
+        <div class="col-12 col-md-6">{% field field=form.note %}</div>
+        <div class="col-12">{% field field=form.confirmed %}</div>
+      </div>
+      {% form_actions submit_label=_("Record review") %}{% endform_actions %}
+    </form>
+  {% endpanel %}
+{% endif %}
+
+{% panel title=_("Recorded reviews") heading_id="reviews" count=history|length table=True %}
+  {% list_results items=history empty_title=_("No reviews recorded yet") %}
+    <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="reviews">
+      <thead><tr>
+        <th scope="col">{% translate "Recorded" %}</th>
+        <th scope="col">{% translate "Reviewer" %}</th>
+        <th scope="col">{% translate "Period" %}</th>
+        <th scope="col">{% translate "Review note" %}</th>
+        <th scope="col">{% translate "Download" %}</th>
+      </tr></thead>
+      <tbody>{% for review in history %}
+        <tr>
+          <th scope="row">{{ review.recorded_at|date:"Y-m-d H:i:s" }}</th>
+          <td class="vr-wrap vr-break-anywhere">{{ review.reviewer_username }}</td>
+          <td class="vr-wrap">{{ review.period_start|date:"Y-m-d" }} – {{ review.period_end|date:"Y-m-d" }}</td>
+          <td class="vr-wrap vr-break-anywhere">{{ review.note }}</td>
+          <td><a href="?download={{ review.pk|unlocalize }}">{% translate "Download CSV" %}<span class="visually-hidden"> · {{ review.recorded_at|date:"Y-m-d H:i:s" }}</span></a></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

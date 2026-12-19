@@ -485,3 +485,30 @@ class Deactivation(models.Model):
 
     def __str__(self):
         return f"account {self.user_id} deactivated {self.deactivated_at:%Y-%m-%d %H:%M}"
+
+
+class AccessReview(models.Model):
+    """One administrator's findings for the whole directory at a point in time."""
+
+    previous = models.ForeignKey("self", null=True, on_delete=models.PROTECT, related_name="+")
+    reviewer = models.ForeignKey(User, on_delete=models.PROTECT, related_name="+")
+    reviewer_username = models.CharField(max_length=150)
+    recorded_at = models.DateTimeField(db_default=Now())
+    period_start = models.DateField()
+    period_end = models.DateField()
+    note = models.TextField(max_length=1000)
+    accounts = models.JSONField()
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(period_start__lte=models.F("period_end")),
+                name="access_review_period",
+            ),
+            # Two reviewers working from the same previous findings (including the
+            # first review) cannot both succeed, even from concurrent snapshots.
+            models.UniqueConstraint(
+                fields=["previous"], nulls_distinct=False, name="access_review_successor"
+            ),
+        ]

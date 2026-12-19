@@ -6,7 +6,7 @@ from django.shortcuts import redirect, resolve_url
 from django.urls import include, path
 from django.views.decorators.cache import never_cache
 
-from accounts import compromised, enrolment, session_views
+from accounts import compromised, enrolment, review_views, session_views
 from core import (
     announcement_views,
     lab_profile_views,
@@ -114,6 +114,7 @@ urlpatterns = [
         lab_profile_views.lab_contact_edit,
         name="lab-contact-edit",
     ),
+    path("lab/access-review/", review_views.access_review, name="access-review"),
     path(
         "lab/security/",
         security_settings_views.security_settings_page,
