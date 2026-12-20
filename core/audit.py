@@ -14,7 +14,10 @@ def record_event(*, actor, action, obj, before=None, after=None, reason=""):
     that they changed, not what they held."""
     if not connection.in_atomic_block:
         raise RuntimeError("Audit events must share the domain transaction.")
+    from studies.history_events import event_study_id
+
     return AuditEvent.objects.create(
+        study_id=event_study_id(obj),
         actor=actor,
         action=action,
         object_type=obj._meta.label_lower,

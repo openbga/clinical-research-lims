@@ -18,6 +18,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Review changes to a study (2026-12-20, Studies)
+
+  Study managers and supervisors can filter change history, download a CSV and record findings or confirm none.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before restarting the application. New events link to the study. Earlier events remain unchanged.
+
+  </details>
+
 - **Added:** Track retention and disposition of specimens (2026-12-20, Studies)
 
   Sites can report consent withdrawal. Laboratory teams can record retention rules and track each container against an independently approved instruction.

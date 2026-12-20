@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if study.locked %}{% status label=_("Locked") tone="hold" %}{% else %}{% status label=_("Open") tone="info" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ study.code }}</li><li>{{ zone }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if download %}<a class="btn btn-outline-secondary" href="{{ download }}">{% icon name="download" %}{% translate "Download CSV" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% include "includes/section_tabs.html" with tabs=tabs label=study.code only %}
+{% if unsaved %}
+  {% notice tone="warning" label=_("Decision not saved") blocking=True %}
+    {% translate "The study or confirmation changed. Your submitted text is shown below for reference." %}
+    <dl class="vr-facts">
+      {% if unsaved.reference.value %}{% fact label=_("Follow-up reference") class="vr-verbatim" wide=True value=unsaved.reference.value %}{% endif %}
+      {% fact label=_("Review note") class="vr-verbatim" wide=True value=unsaved.note.value %}
+    </dl>
+  {% endnotice %}
+{% endif %}
+{% if stale %}
+  {% notice tone="warning" label=_("Change history") blocking=True %}
+    {% translate "Changes or filters differ. Reload and review the list again." %}
+    <a href="{{ review_url }}">{% translate "Change history" %}</a>
+  {% endnotice %}
+{% endif %}
+{% if study.locked %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "You can read changes and past reviews. Reopen the study before recording a review." %}{% endnotice %}
+{% endif %}
+{% panel title=_("Review period") class="mb-3" %}
+  {# form: filter #}
+  <form method="get" class="row g-3 align-items-end" autocomplete="off" novalidate>
+    {% for field in filters %}<div class="col-12 col-sm-6 col-xl-3">{% field field=field %}</div>{% endfor %}
+    <div class="col-auto"><button type="submit" class="btn btn-primary">{% translate "Apply" %}</button>
+      <a class="btn btn-link" href="{{ request.path }}">{% translate "Clear all" %}</a></div>
+  </form>
+  <p class="vr-muted">{% translate "Only changes you can access are listed. To check activity outside a shift, enter its daily start and end times." %}</p>
+{% endpanel %}
+{% panel title=_("Changes") heading_id="changes" count=changes.paginator.count table=True class="mb-3" %}
+  {% list_results items=changes invalid=filters.errors clear_url=request.path paginate=False empty_title=_("No matching changes") empty_body=_("Try a different period or clear the filters.") %}
+    <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="changes">
+      <thead><tr>
+        <th scope="col">{% translate "Action" %}</th><th scope="col">{% translate "Recorded" %}</th>
+        <th scope="col">{% translate "Account" %}</th><th scope="col">{% translate "Before" %}</th>
+        <th scope="col">{% translate "After" %}</th><th scope="col">{% translate "Reason" %}</th>
+      </tr></thead>
+      <tbody>{% for event in changes %}
+        <tr>
+          <th scope="row" class="vr-wrap"><a class="vr-row-link vr-break-anywhere" href="{{ event.url }}">{{ event.label }}{% if event.code %} · {{ event.code }}{% endif %}</a>
+            <div class="vr-muted">{{ event.category }} #{{ event.object_id }}</div></th>
+          <td><time class="vr-verbatim" datetime="{{ event.occurred_at|date:'c' }}">{{ event.occurred_at|date:"Y-m-d H:i:s O" }}</time></td>
+          <td><span class="vr-verbatim"><a href="{% querystring account=event.actor_id page=None snapshot=None %}">{{ event.actor.username }} #{{ event.actor_id }}</a></span></td>
+          <td><span class="vr-verbatim">{{ event.old|default:"—" }}</span></td>
+          <td><span class="vr-verbatim">{{ event.new|default:"—" }}</span></td>
+          <td><span class="vr-verbatim">{{ event.reason|default:"—" }}</span></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% pagination page_obj=changes fixed_size=True fragment="changes" %}
+  {% endlist_results %}
+{% endpanel %}
+{% if review %}
+  {% panel title=_("Record review") class="mb-3" %}
+    <p class="vr-break-anywhere">{{ study.code }} · {{ filters.cleaned_data.date_from|date:"Y-m-d" }} – {{ filters.cleaned_data.date_to|date:"Y-m-d" }}{% if summary %} · {{ summary }}{% endif %}</p>
+    {% form_page form=review action=review_url local=True submit_label=_("Record review") note=_("Review all matching changes across every page. You cannot edit a recorded review.") %}{% endform_page %}
+  {% endpanel %}
+{% endif %}
+{% panel title=_("Past reviews") heading_id="reviews" count=reviews.paginator.count table=True %}
+  {% list_results items=reviews paginate=False empty_title=_("No reviews yet") %}
+    <div class="vr-table-wrap"><table class="table table-hover vr-table" aria-labelledby="reviews">
+      <thead><tr>
+        <th scope="col">{% translate "Outcome" %}</th><th scope="col">{% translate "Recorded" %}</th>
+        <th scope="col">{% translate "Review period" %}</th><th scope="col">{% translate "Changes" %}</th>
+        <th scope="col">{% translate "Review note" %}</th>
+      </tr></thead>
+      <tbody>{% for entry in reviews %}
+        <tr>
+          <th scope="row" class="vr-wrap vr-break-anywhere">{{ entry.get_outcome_display }}{% if entry.reference %} · {{ entry.reference }}{% endif %}</th>
+          <td class="vr-wrap vr-break-anywhere">{{ entry.actor.username }} · {{ entry.recorded_at|date:"Y-m-d H:i:s O" }}</td>
+          <td class="vr-wrap vr-break-anywhere">{{ entry.date_from|date:"Y-m-d" }} – {{ entry.date_to|date:"Y-m-d" }} · {{ entry.timezone }}{% if entry.summary %} · {{ entry.summary }}{% endif %}</td>
+          <td>{{ entry.event_count }}</td>
+          <td><span class="vr-verbatim">{{ entry.note }}</span></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% pagination page_obj=reviews page_parameter="reviews" fixed_size=True fragment="reviews" %}
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

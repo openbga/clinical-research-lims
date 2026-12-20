@@ -1,0 +1,68 @@
+{
+  "id": "studies-history",
+  "routes": ["study-history"],
+  "title": "Change history",
+  "purpose": "Check changes to a study and record the outcome of a review.",
+  "summary": "Assigned study managers, supervisors and administrators can review changes they have permission to read. Filter the list, open the records and save your findings.",
+  "tasks": [
+    {
+      "title": "Check corrections",
+      "steps": [
+        "Set [[From]] and [[Through]] to cover the review period.",
+        "Choose [[Corrections]] under [[Shortcut]] and select [[Apply]].",
+        "Compare [[Before]] and [[After]]. Select the action to open the related record.",
+        "Select [[Download CSV]] to save all matches."
+      ]
+    },
+    {
+      "title": "Record the outcome",
+      "steps": [
+        "Check the applied filters and review every page of changes.",
+        "Select [[Record review]] and choose an [[Outcome]].",
+        "For findings, enter a [[Follow-up reference]]. Add a [[Review note]] for either outcome.",
+        "Select [[Record review]] and check [[Past reviews]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The page and each CSV download leave an access record.",
+    "Two people can see different changes. Result access, masking grants and transfer permissions still apply.",
+    "Everyone who can open this tab can read your review. Leave results and identifying details out of notes and references.",
+    "A recorded review cannot be edited. A locked study allows reading and downloads only."
+  ],
+  "sections": [
+    {
+      "title": "Review period",
+      "items": [
+        {"label": "Study, Metrics and Kits", "description": "Check the study code, lock status and time zone above the tabs. Return to the schedule, compare site counts or check visit kits."},
+        {"label": "From and Through", "description": "Both dates are required. The period covers the day each change was recorded, including both dates in the displayed time zone. The default is the last 30 days including today."},
+        {"label": "Record kind and Action", "description": "Choose a category or one action visible to you in this study. You can combine filters. Leave optional filters blank to include all changes you can read."},
+        {"label": "Account ID", "description": "Enter the number next to a username or select the account in the table to see its changes."},
+        {"label": "Shortcut", "description": "Corrections include revised results except the first entry after a repeat request, and corrections to limits, ranges, notifications and arrivals. Returns show returned results. Holds cover specimens and quality control. Reopenings include studies, test requests and restored visits."},
+        {"label": "Outside working hours", "description": "Enter the daily shift as HH:MM-HH:MM. For 22:00-06:00 the list shows changes from 06:00 up to but excluding 22:00 every day. Leave blank for all hours."},
+        {"label": "Apply and Clear all", "description": "Apply combines the filters. Correct invalid fields before continuing. If nothing matches, broaden the period or clear all filters to restore the defaults."}
+      ]
+    },
+    {
+      "title": "Changes",
+      "items": [
+        {"label": "Action, Recorded and Account", "description": "The list shows 25 changes per page, newest first. Each row identifies the action, record number, recording time and account. Follow the action link to the related record or workspace."},
+        {"label": "Before, After and Reason", "description": "Compare recorded facts or references. A dash means no detail is shown. A submitted result shows the preceding and new entries. Release shows the observation selected for reporting. Protected results need a current grant."},
+        {"label": "Download CSV", "description": "Save all matching rows across pages with study code, time, account, record and action codes, test if applicable, values and reason. Protect the file as study data. A leading apostrophe guards against spreadsheet formulas."}
+      ]
+    },
+    {
+      "title": "Record review",
+      "items": [
+        {"label": "Outcome and Follow-up reference", "description": "Choose No findings and leave the reference blank, or choose Findings and supply a reference of up to 120 characters."},
+        {"label": "Review note", "description": "Describe the check in 1 to 500 characters. Keep results and identifying details out of this shared note."},
+        {"label": "Record review", "description": "An open study and at least one matching change are required. If the list changes before saving, reload and review the current matches before submitting again."},
+        {"label": "Past reviews", "description": "All reviews for this study appear independently of the filters, newest first, ten per page. Each keeps the outcome, reference, reviewer, time, period, time zone, applied filters, change count and note."}
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py", "studies/views.py", "studies/history_views.py", "studies/history_forms.py",
+    "studies/history_events.py", "studies/history_details.py", "studies/history.py", "studies/models.py", "studies/templates/studies/history.html"
+  ]
+}

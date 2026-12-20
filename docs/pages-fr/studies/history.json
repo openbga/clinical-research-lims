@@ -1,0 +1,62 @@
+{
+  "title": "Historique des modifications",
+  "purpose": "Vérifiez les modifications d’une étude et consignez le résultat de la revue.",
+  "summary": "Les responsables et superviseurs affectés à l’étude et les administrateurs peuvent examiner les modifications auxquelles ils ont accès. Filtrez la liste, ouvrez les enregistrements et consignez vos conclusions.",
+  "tasks": [
+    {
+      "title": "Vérifier les corrections",
+      "steps": [
+        "Définissez la période de revue dans les champs [[Du]] et [[Au]].",
+        "Choisissez [[Corrections]] dans [[Raccourci]], puis sélectionnez [[Appliquer]].",
+        "Comparez [[Avant]] et [[Après]]. Sélectionnez l’action pour ouvrir l’enregistrement correspondant.",
+        "Sélectionnez [[Télécharger le CSV]] pour enregistrer toutes les lignes correspondantes."
+      ]
+    },
+    {
+      "title": "Consigner le résultat",
+      "steps": [
+        "Vérifiez les filtres appliqués et examinez toutes les pages de modifications.",
+        "Sélectionnez [[Enregistrer la revue]], puis choisissez un [[Résultat]].",
+        "En cas d’écart, indiquez une [[Référence de suivi]]. Ajoutez une [[Note de revue]] dans les deux cas.",
+        "Sélectionnez [[Enregistrer la revue]], puis vérifiez l’entrée dans [[Revues précédentes]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "L’ouverture de la page et chaque téléchargement du CSV sont consignés dans le registre des accès.",
+    "Deux personnes peuvent voir des modifications différentes. Les droits d’accès aux résultats, aux données masquées et aux transferts restent applicables.",
+    "Toute personne qui peut ouvrir cet onglet peut lire votre revue. N’incluez ni résultats ni données d’identification dans les notes et références.",
+    "Une revue enregistrée ne peut plus être modifiée. Si l’étude est verrouillée, seuls la consultation et le téléchargement sont possibles."
+  ],
+  "sections": [
+    {
+      "title": "Période de revue",
+      "items": [
+        {"label": "Étude, Indicateurs et Kits", "description": "Vérifiez le code de l’étude, son état de verrouillage et le fuseau horaire au-dessus des onglets. Revenez au calendrier, comparez les totaux des centres ou consultez les kits des visites."},
+        {"label": "Du et Au", "description": "Les deux dates sont obligatoires. La période tient compte du jour d’enregistrement de chaque modification et inclut les deux dates dans le fuseau horaire affiché. Elle couvre par défaut les 30 derniers jours, aujourd’hui compris."},
+        {"label": "Type d’enregistrement et Action", "description": "Choisissez une catégorie ou une action visible pour vous dans cette étude. Vous pouvez combiner les filtres. Laissez les filtres facultatifs vides pour inclure toutes les modifications auxquelles vous avez accès."},
+        {"label": "Identifiant du compte", "description": "Saisissez le numéro à côté du nom d’utilisateur ou sélectionnez le compte dans le tableau pour voir ses modifications."},
+        {"label": "Raccourci", "description": "Le filtre Corrections couvre les résultats révisés, sauf la première saisie après une demande de répétition, et les corrections des seuils, intervalles, notifications et arrivées. Renvois affiche les résultats renvoyés. Blocages couvre les échantillons et le contrôle qualité. Réouvertures inclut les études, les demandes d’analyse et les visites rétablies."},
+        {"label": "En dehors des heures de travail", "description": "Indiquez les horaires quotidiens de travail au format HH:MM-HH:MM. Pour 22:00-06:00, la liste affiche chaque jour les modifications à partir de 06:00 et avant 22:00. Laissez ce champ vide pour inclure toutes les heures."},
+        {"label": "Appliquer et Tout effacer", "description": "Appliquer combine les filtres. Corrigez les champs non valides avant de continuer. Si la liste est vide, élargissez la période ou effacez tous les filtres pour rétablir les valeurs par défaut."}
+      ]
+    },
+    {
+      "title": "Modifications",
+      "items": [
+        {"label": "Action, Date d’enregistrement et Compte", "description": "La liste affiche 25 modifications par page, de la plus récente à la plus ancienne. Chaque ligne indique l’action, le numéro d’enregistrement, la date et l’heure de saisie ainsi que le compte. Suivez le lien de l’action pour ouvrir l’enregistrement ou l’espace de travail correspondant."},
+        {"label": "Avant, Après et Motif", "description": "Comparez les données ou références enregistrées. Un tiret indique qu’aucun détail n’est affiché. Pour un résultat soumis, la liste montre la saisie précédente et la nouvelle. Pour une libération, elle indique l’observation retenue pour le rapport. Les résultats protégés nécessitent une autorisation en cours de validité."},
+        {"label": "Télécharger le CSV", "description": "Enregistrez toutes les lignes correspondantes de toutes les pages avec le code de l’étude, la date et l’heure, le compte, les codes d’enregistrement et d’action, l’analyse le cas échéant, les valeurs et le motif. Protégez ce fichier comme les autres données de l’étude. Une apostrophe initiale empêche le tableur d’interpréter le texte comme une formule."}
+      ]
+    },
+    {
+      "title": "Enregistrer la revue",
+      "items": [
+        {"label": "Résultat et Référence de suivi", "description": "Choisissez Aucun écart et laissez la référence vide, ou choisissez Écarts et indiquez une référence de 120 caractères au maximum."},
+        {"label": "Note de revue", "description": "Décrivez la vérification en 1 à 500 caractères. N’incluez ni résultats ni données d’identification dans cette note partagée."},
+        {"label": "Enregistrer la revue", "description": "L’étude doit être ouverte et au moins une modification doit correspondre aux filtres. Si la liste change avant l’enregistrement, rechargez-la et vérifiez les lignes actuelles avant de soumettre la revue à nouveau."},
+        {"label": "Revues précédentes", "description": "Toutes les revues de cette étude s’affichent indépendamment des filtres, de la plus récente à la plus ancienne, dix par page. Chacune conserve le résultat, la référence, l’auteur de la revue, la date et l’heure, la période, le fuseau horaire, les filtres appliqués, le nombre de modifications et la note."}
+      ]
+    }
+  ]
+}

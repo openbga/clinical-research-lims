@@ -2,7 +2,15 @@ from django.urls import path
 
 from portalresearch import report_views
 
-from . import actions, closeout_views, masking_views, metric_views, site_result_views, views
+from . import (
+    actions,
+    closeout_views,
+    history_views,
+    masking_views,
+    metric_views,
+    site_result_views,
+    views,
+)
 
 urlpatterns = [
     path("<int:study_id>/reports/", report_views.staff, name="study-reports"),
@@ -17,6 +25,7 @@ urlpatterns = [
     path("new/", actions.study_create, name="study-create"),
     path("<int:pk>/", views.study_detail, name="study-detail"),
     path("<int:pk>/laboratory-kits/", actions.enable_lab_kits, name="study-enable-lab-kits"),
+    path("<int:pk>/history/", history_views.overview, name="study-history"),
     path("<int:pk>/metrics/", metric_views.overview, name="study-metrics"),
     path("<int:pk>/ranges/", views.numeric_limits, name="study-ranges"),
     path("<int:pk>/ranges/record/<int:target>/", actions.range_action, name="study-range-record"),

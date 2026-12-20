@@ -71,6 +71,7 @@ STAFF_NAV = (
             "retained-shipment",
             "disposition-detail",
             "study-metrics",
+            "study-history",
             "study-kits",
             "kit-definition-create",
             "kit-component-add",

@@ -279,6 +279,10 @@ class RevealConfirmationRule(models.Model):
 
 
 class AuditEvent(models.Model):
+    # Null for unrelated changes and events recorded before study indexing.
+    study = models.ForeignKey(
+        "studies.Study", null=True, db_index=False, on_delete=models.PROTECT, related_name="+"
+    )
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     occurred_at = models.DateTimeField(auto_now_add=True)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
@@ -300,6 +304,11 @@ class AuditEvent(models.Model):
         ordering = ["occurred_at", "id"]
         indexes = [
             models.Index(fields=["object_type", "object_id", "occurred_at"]),
+            models.Index(
+                fields=["study", "-occurred_at", "-id"],
+                name="audit_study_recent",
+                condition=models.Q(study__isnull=False),
+            ),
             # Every change, newest first.
             models.Index(fields=["-occurred_at"], name="audit_event_recent"),
         ]
