@@ -313,6 +313,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Medium impact
 
+- **Fixed:** Restore the Security settings summary (2026-12-20)
+
+  Security settings shows the active rules again for installations using the standard configuration with kit shipments.
+
 - **Fixed:** Restore Security settings details (2026-12-18)
 
   Security settings shows sign-in and session rules again for deployments using the supplied configuration.
