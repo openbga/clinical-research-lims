@@ -1,0 +1,49 @@
+{
+  "title": "Enregistrer ou corriger les seuils d’alerte",
+  "purpose": "Enregistrez des seuils d’alerte datés pour l’étude, le code d’analyse et l’unité affichés.",
+  "summary": "Utilisez les limites fournies par le laboratoire ou le promoteur. Vérifiez l’étude, le code et l’unité avant d’enregistrer.",
+  "tasks": [
+    {
+      "title": "Ajouter une version",
+      "steps": [
+        "Dans [[En vigueur à partir du]], indiquez la première date de prélèvement couverte.",
+        "Saisissez les limites, choisissez la source et donnez un motif. Sélectionnez [[Enregistrer les seuils d’alerte]]."
+      ]
+    },
+    {
+      "title": "Corriger une version",
+      "steps": [
+        "Vérifiez le numéro de version et rectifiez les champs préremplis.",
+        "Expliquez la modification dans [[Motif]] et sélectionnez [[Corriger les seuils d’alerte]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Saisissez au moins un seuil. Une valeur égale au seuil ne déclenche aucune alerte.",
+    "Utilisez la date de réception si l’heure du prélèvement est inconnue.",
+    "Chaque correction ajoute une version. Les résultats soumis conservent la comparaison initiale."
+  ],
+  "sections": [
+    {
+      "title": "Limites et justification",
+      "items": [
+        {
+          "label": "En vigueur à partir du",
+          "description": "Date obligatoire au format AAAA-MM-JJ. Une seule version non remplacée par code et unité peut commencer à cette date. Une correction peut modifier la date."
+        },
+        {
+          "label": "Limite inférieure et Limite supérieure",
+          "description": "Utilisez l’unité affichée et un point décimal, avec au plus 12 chiffres de chaque côté. Laissez une limite vide si une seule s’applique. La limite inférieure ne peut dépasser la limite supérieure."
+        },
+        {
+          "label": "Source et Motif",
+          "description": "Choisissez Laboratoire ou Promoteur. Justifiez la saisie ou la correction en 1 à 500 caractères. Omettez les données des participants, les résultats et les affectations de traitement."
+        },
+        {
+          "label": "Enregistrer les seuils d’alerte et Corriger les seuils d’alerte",
+          "description": "Les responsables et superviseurs affectés à l’étude et les administrateurs peuvent enregistrer si l’étude est ouverte. Si les versions changent, consultez à nouveau l’historique avant de réessayer. Annuler permet de revenir sans enregistrer."
+        }
+      ]
+    }
+  ]
+}

@@ -485,16 +485,17 @@ def visit_status(request, studies, data, pk):
 
 
 @staff_form(MANAGERS)
-def range_action(request, studies, data, pk, target):
+def range_action(request, studies, data, pk, target, *, alerts=False, correct=False):
     study = get_object_or_404(studies, pk=pk)
-    back = reverse("study-ranges", args=[study.pk])
+    back = reverse("study-alert-limits" if alerts else "study-ranges", args=[study.pk])
     initial = {}
-    if request.resolver_match.url_name == "study-range-correct":
-        item = get_object_or_404(study.reference_ranges, pk=target)
+    if correct:
+        versions = study.alert_limits if alerts else study.reference_ranges
+        item = get_object_or_404(versions, pk=target)
         if data is None and hasattr(item, "replacement"):
             raise Http404
         replaces_id = item.pk
-        title = _("Correct range")
+        title = _("Correct alert limits") if alerts else _("Correct range")
         initial.update(
             lower=item.lower_text,
             upper=item.upper_text,
@@ -507,13 +508,16 @@ def range_action(request, studies, data, pk, target):
     else:
         item = get_object_or_404(ranges.published_numeric(study.pk), pk=target)
         replaces_id = None
-        title = _("Record range")
+        title = _("Record alert limits") if alerts else _("Record range")
         note = _("Enter one or both limits. Submitted results keep their original limits.")
-    initial["expected_version"] = ranges.latest_version(study.pk, item.test_code, item.unit)
+    initial["expected_version"] = ranges.latest_version(
+        study.pk, item.test_code, item.unit, alerts=alerts
+    )
     form = forms.RangeForm(data, initial=initial, unit=item.unit)
 
     def save(values):
-        ranges.record_range(
+        record = ranges.record_alert_limit if alerts else ranges.record_range
+        record(
             actor=request.user,
             study_id=study.pk,
             test_code=item.test_code,
@@ -530,7 +534,7 @@ def range_action(request, studies, data, pk, target):
         title,
         save,
         cancel_url=back,
-        record=_("Reference ranges"),
+        record=_("Alert limits") if alerts else _("Reference ranges"),
         editing_study=study.pk,
         note=f"{study.code} · {item.test_code} · {item.unit}. {note}",
     )

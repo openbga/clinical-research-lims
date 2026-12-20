@@ -14,7 +14,7 @@ from accounts.acting import hold_actor
 from accounts.roles import require_role
 from core.audit import record_event
 from core.concurrency import one_reading
-from results.models import TestRequest
+from results.models import Result, TestRequest
 from results.selectors import State as ResultState
 from results.selectors import current_release_ids, with_result_state
 from specimens.models import Discrepancy
@@ -23,6 +23,7 @@ from transfers.models import State, TransferRow
 from transfers.selectors import batches_for, open_acknowledgements
 
 from .locking import advance_activity, is_locked
+from .masking import with_masking
 from .models import Study, StudyActivity, StudyCloseout, Visit
 from .permissions import MANAGERS, REOPEN_ROLES, lock_study_scope, staff_studies
 from .selectors import visits_to_reconcile
@@ -46,7 +47,7 @@ class Checklist:
         return not self.locked and not any(self.counts.values())
 
 
-def _counts(study):
+def _counts(actor, study):
     """The caller has authorized this study. Never select a value, barcode or participant code."""
     visits = Visit.objects.filter(participant__study=study)
     queries = Discrepancy.objects.filter(specimen__visit__in=visits, resolved_at=None)
@@ -67,7 +68,14 @@ def _counts(study):
         transfer__specification__study=study,
         transfer__events__action=State.ACCEPTED,
     )
+    pending = Result.objects.filter(
+        specimen__visit__in=visits, is_alert=True, alert_notifications__isnull=True
+    )
+    alerts = with_masking(
+        actor, pending, study_field="specimen__visit__participant__study_id", test_field="test_code"
+    )
     counts = {
+        "alerts": alerts.filter(is_masked=False).count(),
         "visits": visits_to_reconcile(visits).count(),
         "queries": queries.count(),
         **{
@@ -82,6 +90,10 @@ def _counts(study):
         "comparisons": open_acknowledgements().filter(transfer__specification__study=study).count(),
         "unaccepted": current_release_ids(eligible).exclude(Exists(accepted)).count(),
     }
+    # Do not signal a masked decision while ordinary work still blocks closeout.
+    # Once all visible checks clear, request a review without revealing a category or total.
+    if not any(counts.values()) and alerts.filter(is_masked=True).exists():
+        counts["restricted"] = 1
     return counts, states.get(ResultState.RELEASED, 0), states.get(ResultState.CLOSED, 0)
 
 
@@ -90,7 +102,7 @@ def _checklist(actor, study):
     revision = StudyActivity.objects.filter(study=study).values_list("revision", flat=True).first()
     revision = revision or 0
     draft = study.protocols.filter(published_at=None).values_list("pk", flat=True).first()
-    counts, released, closed = _counts(study)
+    counts, released, closed = _counts(actor, study)
     payload = json.dumps(
         [actor.pk, study.pk, locked, revision, counts, released, closed, draft], sort_keys=True
     )

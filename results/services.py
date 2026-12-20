@@ -40,6 +40,7 @@ from .models import (
     Disposition,
     InstrumentReason,
     Quality,
+    RangeIndicator,
     RepeatReason,
     RepeatRequest,
     RequestDisposition,
@@ -166,8 +167,8 @@ def _proof(actor, request, study_id, intent, latest, sequence):
         masking_state(actor, study_id),
     ]
     if intent == "entry":
-        day, version = request.entry_range
-        payload.extend([str(day), version.pk if version else None])
+        day, version, alert = request.entry_range
+        payload.extend([str(day), version.pk if version else None, alert.pk if alert else None])
     if intent == "review":
         payload.append(request.signing_rule.revision)
     return salted_hmac("results.request", json.dumps(payload), algorithm="sha256").hexdigest()
@@ -291,17 +292,25 @@ def _observation(request, value, qc, reason, previous=None):
         result.repeat_count = previous.repeat_count + int(repeating)
         result.observation = result.repeat_count + 1 if repeating else previous.reported.observation
     if result.number is not None:
-        result.range_on, result.reference_range = request.entry_range
+        result.range_on, result.reference_range, result.alert_limit = request.entry_range
+        result.is_alert = ranges.compare(result.number, result.alert_limit) in (
+            RangeIndicator.LOW,
+            RangeIndicator.HIGH,
+        )
         result.range_indicator = ranges.compare(result.number, result.reference_range)
     if (
         previous
         and not repeating
         and previous.released_at
+        and result.alert_limit_id == previous.reported.alert_limit_id
         and (result.value, qc, result.reference_range_id)
         == (previous.reported.value, previous.reported.qc, previous.reported.reference_range_id)
     ):
         raise ValidationError(
-            _("An amendment must change the value, precision, reference range or QC disposition.")
+            _(
+                "An amendment must change the value, precision, reference range, "
+                "alert limits or QC disposition."
+            )
         )
     return result
 
@@ -498,6 +507,7 @@ def _first_entries(actor, study_id, rows, *, lock=False, expected=None):
                         request.deactivation_id,
                         observation.reference_range_id,
                         observation.range_on.isoformat() if observation.range_on else "",
+                        observation.alert_limit_id,
                     )
                 )
         seen.add(pair)

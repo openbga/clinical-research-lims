@@ -1,0 +1,49 @@
+{
+  "title": "Alarmgrenzen erfassen oder korrigieren",
+  "purpose": "Speichern Sie datierte Alarmgrenzen für die angezeigte Studie, den Testcode und die Einheit.",
+  "summary": "Übernehmen Sie die Grenzen des Labors oder Sponsors. Prüfen Sie vor dem Speichern Studie, Code und Einheit.",
+  "tasks": [
+    {
+      "title": "Version hinzufügen",
+      "steps": [
+        "Geben Sie unter [[Gültig ab]] den ersten gültigen Entnahmetag ein.",
+        "Geben Sie die Grenzen ein, wählen Sie die Quelle und nennen Sie einen Grund. Wählen Sie [[Alarmgrenzen erfassen]]."
+      ]
+    },
+    {
+      "title": "Version korrigieren",
+      "steps": [
+        "Prüfen Sie die Versionsnummer und passen Sie die vorbelegten Felder an.",
+        "Erläutern Sie die Änderung unter [[Grund]] und wählen Sie [[Alarmgrenzen korrigieren]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Geben Sie mindestens eine Grenze ein. Ein Wert genau auf der Grenze löst keinen Alarm aus.",
+    "Bei unbekanntem Entnahmezeitpunkt gilt das Eingangsdatum.",
+    "Jede Korrektur fügt eine Version hinzu. Eingereichte Ergebnisse behalten den ursprünglichen Vergleich."
+  ],
+  "sections": [
+    {
+      "title": "Grenzen und Begründung",
+      "items": [
+        {
+          "label": "Gültig ab",
+          "description": "Pflichtdatum im Format JJJJ-MM-TT. Pro Code und Einheit darf nur eine nicht ersetzte Version am selben Tag beginnen. Eine Korrektur kann dieses Datum ändern."
+        },
+        {
+          "label": "Untergrenze und Obergrenze",
+          "description": "Nutzen Sie die angezeigte Einheit und einen Dezimalpunkt mit jeweils bis zu 12 Stellen davor und danach. Gilt nur eine Grenze, lassen Sie die andere leer. Die Untergrenze darf die Obergrenze nicht überschreiten."
+        },
+        {
+          "label": "Quelle und Grund",
+          "description": "Wählen Sie Labor oder Sponsor. Begründen Sie den Eintrag oder die Korrektur mit 1 bis 500 Zeichen. Lassen Sie Teilnehmerdaten, Ergebnisse und Behandlungszuweisungen weg."
+        },
+        {
+          "label": "Alarmgrenzen erfassen und Alarmgrenzen korrigieren",
+          "description": "Zugewiesene Studienleitungen und Laboraufsichten sowie Administratoren können bei offener Studie speichern. Prüfen Sie bei geänderten Versionen den Verlauf erneut. Abbrechen kehrt ohne Speichern zurück."
+        }
+      ]
+    }
+  ]
+}

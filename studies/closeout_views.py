@@ -17,7 +17,7 @@ from accounts.roles import has_role, require_role
 from core import access
 from core.concurrency import one_reading, reading_account
 from core.models import AccessKind
-from results.permissions import READ_ROLES
+from results.permissions import READ_ROLES, REVIEW_ROLES
 
 from . import closeout
 from .forms import CloseoutForm
@@ -76,6 +76,18 @@ def _checks(actor, sheet):
         url = reverse("result-list", query={"study": pk, "state": state}) if results else ""
         yield Check(title, counts[state], task, url)
 
+    yield Check(
+        _("Alert values without a notification record"),
+        counts["alerts"],
+        _("Reviewers record the notification or explain why the site was not notified."),
+        reverse("alert-list", query={"study": pk}) if has_role(actor, *REVIEW_ROLES) else "",
+    )
+    if counts.get("restricted"):
+        yield Check(
+            _("Other outstanding reviews"),
+            counts["restricted"],
+            _("Ask an authorized reviewer to check outstanding work."),
+        )
     transfers = can_view_transfers(actor, pk)
     for key, title, task, filters in (
         (

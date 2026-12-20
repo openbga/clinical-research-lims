@@ -3,6 +3,7 @@
 {% block breadcrumbs %}{% breadcrumbs section=_("Results") section_url=list_url %}{% endblock %}
 {% block page_meta %}{% page_meta %}
   <li>{% if row.previous_id %}{% status label=_("Corrected") tone="info" %}{% elif row.release %}{% status label=_("Released") tone="success" %}{% else %}{% status label=_("No result reported") tone="neutral" %}{% endif %}</li>
+  {% if row.release.reported.is_alert %}<li>{% status label=_("Alert value") tone="warning" %}</li>{% endif %}
   <li>{% translate "Participant" %} <span class="vr-id vr-id-wrap">{{ participant.code }}</span></li>
   <li>{% translate "Study" %} <span class="vr-id vr-id-wrap">{{ participant.study.code }}</span></li>
   <li>{% translate "Site" %} {{ participant.site.name }}</li>

@@ -214,7 +214,12 @@ def test_old_writers_backfill_singleton_reversal_and_reapplication(restore_schem
     # Exercise an old writer after the additive range and repeat upgrades.
     migrate(("results", "0009_repeat_analysis"))
     overlap = old_entry(old, old_line(old, "RANGES"))
+    migrate(("results", "0011_alert_notifications"))
+    after = old_entry(old, old_line(old, "ALERTS"))
     entry = Result.objects.get(pk=overlap.pk)
+    assert not entry.is_alert and entry.alert_limit_id is None
+    legacy = Result.objects.get(pk=after.pk)
+    assert not legacy.is_alert and legacy.alert_limit_id is None
     assert entry.range_on is None
     assert (entry.observation, entry.repeat_count) == (1, 0)
     assert Result.objects.get(pk=original.pk).value == "0.012300"
@@ -353,4 +358,17 @@ def test_repeat_blocks_reverse_even_before_measurement(restore_schema, team):
     with pytest.raises(DatabaseError, match="Cannot discard repeat requests"):
         migrate(("results", "0008_result_range"))
     assert RepeatRequest.objects.get() == repeat
-    assert Result.objects.get() == first
+    # The failed reverse stops at 0009, after removal of alert columns.
+    assert Result.objects.values_list("pk", flat=True).get() == first.pk
+
+
+@pytest.mark.django_db(transaction=True)
+def test_alert_snapshot_prevents_loss_of_history_on_reverse(restore_schema, team):
+    from results.tests.test_alerts import limits
+
+    version = limits(team)
+    first = release_result(team.specimen, team.analyst, team.reviewer, value="4.10")
+    with pytest.raises(DatabaseError, match="Cannot discard alert history"):
+        migrate(("results", "0010_correction_acknowledgement"))
+    first.refresh_from_db()
+    assert first.is_alert and first.alert_limit == version

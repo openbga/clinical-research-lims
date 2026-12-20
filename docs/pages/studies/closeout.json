@@ -69,6 +69,10 @@
           "description": "Counts each eligible test request by its current state. Analysts or supervisors enter first results and corrections. A hold or correction needs a reason. An authorized independent reviewer can close a request before entry, on hold or after a return if it has never had a release. A passed result awaiting review must receive a decision first."
         },
         {
+          "label": "Alert values without a notification record",
+          "description": "Each alert needs a notification record or a reason for not notifying. Reviewers and supervisors can open the queue. If only protected work remains, Other outstanding reviews blocks the lock without showing the alert count. Ask a reviewer with a current grant."
+        },
+        {
           "label": "Awaiting review",
           "description": "A reviewer or supervisor who has never entered a revision for that test request can release or return its result. A correction goes through the same checks."
         },
@@ -125,6 +129,7 @@
     }
   ],
   "sources": [
+    "results/alerts.py",
     "studies/urls.py",
     "studies/closeout_views.py",
     "studies/closeout.py",

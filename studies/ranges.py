@@ -1,7 +1,8 @@
-"""Record reference limits under the same study lock as result submission and closeout."""
+"""Record limits under the same study lock as result submission and closeout."""
 
 from datetime import date
 from decimal import Decimal
+from functools import partial
 
 from django.core.exceptions import ValidationError
 from django.core.validators import DecimalValidator
@@ -14,7 +15,7 @@ from django.views.decorators.debug import sensitive_variables
 from accounts.acting import hold_actor
 from core.audit import record_event
 
-from .models import ReferenceRange, Requirement, ResultFormat
+from .models import AlertLimit, ReferenceRange, Requirement, ResultFormat
 from .permissions import MANAGERS, lock_study
 from .services import require_reason
 from .validators import MAX_DECIMALS, MAX_DIGITS
@@ -36,8 +37,13 @@ def current_ranges(study_id):
     return ReferenceRange.objects.filter(study_id=study_id, replacement__isnull=True)
 
 
-def latest_version(study_id, test_code, unit):
-    records = ReferenceRange.objects.filter(study_id=study_id, test_code=test_code, unit=unit)
+def current_alert_limits(study_id):
+    return AlertLimit.objects.filter(study_id=study_id, replacement__isnull=True)
+
+
+def latest_version(study_id, test_code, unit, *, alerts=False):
+    model = AlertLimit if alerts else ReferenceRange
+    records = model.objects.filter(study_id=study_id, test_code=test_code, unit=unit)
     return records.aggregate(version=Max("version", default=0))["version"]
 
 
@@ -55,7 +61,8 @@ def _places(field, limit):
 
 @sensitive_variables()
 @transaction.atomic
-def record_range(
+def _record_limits(
+    alerts,
     *,
     actor,
     study_id,
@@ -73,23 +80,28 @@ def record_range(
     study = lock_study(actor, study_id, *MANAGERS)
     if not published_numeric(study.pk).filter(test_code=test_code, unit=unit).exists():
         raise ValidationError(_("Choose a published numeric test with its original unit."))
-    version = latest_version(study.pk, test_code, unit)
+    stale = (
+        _("The alert limits changed. Open Alert limits again and check the versions.")
+        if alerts
+        else STALE
+    )
+    version = latest_version(study.pk, test_code, unit, alerts=alerts)
     if version != expected_version:
-        raise ValidationError(STALE)
-    current = current_ranges(study.pk).filter(test_code=test_code, unit=unit)
+        raise ValidationError(stale)
+    versions = current_alert_limits(study.pk) if alerts else current_ranges(study.pk)
+    current = versions.filter(test_code=test_code, unit=unit)
     if replaces_id is not None and not current.filter(pk=replaces_id).exists():
-        raise ValidationError(STALE)
+        raise ValidationError(stale)
     if type(effective_on) is not date:
         raise ValidationError({"effective_on": _("Enter a date.")})
     if current.filter(effective_on=effective_on).exclude(pk=replaces_id).exists():
-        raise ValidationError(
-            {
-                "effective_on": _(
-                    "A range already starts on this date. Correct that version instead."
-                )
-            }
+        message = (
+            _("Alert limits already start on this date. Correct that version instead.")
+            if alerts
+            else _("A range already starts on this date. Correct that version instead.")
         )
-    entry = ReferenceRange(
+        raise ValidationError({"effective_on": message})
+    entry = versions.model(
         study=study,
         actor=actor,
         test_code=test_code,
@@ -111,10 +123,15 @@ def record_range(
     entry.full_clean()
     entry.save(force_insert=True)
     # Keep the limits and reason on the manager-only history, off the wider study timeline.
+    kind = "alert_limit" if alerts else "range"
     record_event(
         actor=actor,
-        action="study.range_corrected" if replaces_id else "study.range_recorded",
+        action=f"study.{kind}_corrected" if replaces_id else f"study.{kind}_recorded",
         obj=study,
-        after={"range": entry.pk},
+        after={kind: entry.pk},
     )
     return entry
+
+
+record_range = partial(_record_limits, False)
+record_alert_limit = partial(_record_limits, True)

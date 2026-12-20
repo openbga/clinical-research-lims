@@ -3,6 +3,15 @@
   {% with value=row.release.reported %}
     <td class="vr-wrap"><div>
       <span class="vr-verbatim vr-break-anywhere">{{ value.display_value }}</span>
+      {% if value.is_alert %}
+        {% status label=_("Alert value") tone="warning" plain=True %}
+        {% if row.notification %}
+          <div class="small vr-break-anywhere">
+            {% translate "Site notified" %} · {{ row.notification.channel }} ·
+            <time datetime="{{ row.notification.notified_at|date:'c' }}">{{ row.notification.notified_at|date:"Y-m-d H:i T" }}</time>
+          </div>
+        {% endif %}
+      {% endif %}
       {% if row.previous %}<div class="small vr-break-anywhere">{% translate "Previous release" %} · {% translate "Revision" %} {{ row.previous.revision }} · <span class="vr-verbatim">{{ row.previous.reported.display_value }}</span></div>{% endif %}
       {% if row.correction_pending %}{% status label=_("Correction in progress") tone="warning" plain=True %}{% endif %}
     </div></td>

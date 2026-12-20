@@ -36,6 +36,7 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
         "Returned for correction": (1, "test_request"),
         "Awaiting repeat": (0, "test_request"),
         "Quality holds": (1, "test_request"),
+        "Alert values to notify": (1, "alert"),
         "Awaiting independent review": (2, "test_request"),
         "Transfer setup": (0, "study"),
         "Affected deliveries": (0, "study"),
@@ -71,7 +72,7 @@ def test_each_staff_role_gets_its_own_actions_and_worklist(client, team):
             "Returned for correction",
             "Quality holds",
         },
-        "reviewer": {"Awaiting independent review"},
+        "reviewer": {"Awaiting independent review", "Alert values to notify"},
         "data_manager": {
             "Transfer setup",
             "Affected deliveries",
@@ -172,6 +173,7 @@ def test_masking_keeps_result_counts_and_limits_transfer_queues_to_readers(clien
             ("Returned for correction", 1),
             ("Quality holds", 1),
             ("Awaiting independent review", 2),
+            ("Alert values to notify", ready),
             ("Results to prepare", ready),
             ("Awaiting sponsor response", sent),
         ):
@@ -313,4 +315,4 @@ def test_supervisor_dashboard_bounded_in_a_real_page_read(
     client.get("/")
     with django_assert_max_num_queries(25):
         response = client.get("/")
-    assert response.status_code == 200 and len(response.context["queues"]) == 15
+    assert response.status_code == 200 and len(response.context["queues"]) == 16

@@ -30,6 +30,13 @@
         "Select the test code for a result marked [[Corrected]].",
         "Compare the two released values and check the revision numbers."
       ]
+    },
+    {
+      "title": "Check an alert",
+      "steps": [
+        "Look for [[Alert value]] beside the released measurement.",
+        "Check [[Site notified]] for the channel and time, if recorded."
+      ]
     }
   ],
   "good_to_know": [
@@ -178,6 +185,14 @@
         {
           "label": "Value, No result reported",
           "description": "The reported measurement and unit, text or code exactly as recorded. A closed request shows no value or reason."
+        },
+        {
+          "label": "Alert value",
+          "description": "The latest released measurement was below the lower alert limit or above the upper one for this test."
+        },
+        {
+          "label": "Site notified",
+          "description": "The latest notification record for this measurement shows how and when the laboratory notified the site, in laboratory time. If the record is missing or says the site was not notified, only the alert mark appears."
         },
         {
           "label": "Reference range",

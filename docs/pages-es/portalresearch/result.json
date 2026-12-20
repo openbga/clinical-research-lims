@@ -28,7 +28,8 @@
     "Si ve [[Corrección en curso]], el valor que se muestra sigue siendo el último que liberó el laboratorio.",
     "[[Sin resultado comunicado]] indica que el laboratorio cerró la solicitud sin resultado. El motivo es privado.",
     "Si un resultado desaparece, pida al laboratorio que compruebe su acceso y si el estudio aún comparte la prueba.",
-    "Cada destinatario confirma por separado. Cuando confirma la lectura, la revisión desaparece de su lista y de la lista de seguimiento del laboratorio para su cuenta."
+    "Cada destinatario confirma por separado. Cuando confirma la lectura, la revisión desaparece de su lista y de la lista de seguimiento del laboratorio para su cuenta.",
+    "La marca [[Valor de alerta]] por sí sola no confirma el aviso. Abra la visita para comprobar cómo y cuándo avisó el laboratorio al centro."
   ],
   "sections": [
     {
@@ -49,6 +50,10 @@
         {
           "label": "Valor, Sin resultado comunicado",
           "description": "Medición y unidad, texto o código tal como se registraron. Las solicitudes cerradas no muestran valor ni motivo."
+        },
+        {
+          "label": "Valor de alerta",
+          "description": "El último valor liberado estaba por debajo del límite de alerta inferior o por encima del superior para esta prueba."
         },
         {
           "label": "Intervalo de referencia",

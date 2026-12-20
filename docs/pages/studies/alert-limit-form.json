@@ -1,0 +1,65 @@
+{
+  "id": "studies-alert-limit-form",
+  "routes": [
+    "study-alert-limit-record",
+    "study-alert-limit-correct"
+  ],
+  "title": "Record or correct alert limits",
+  "purpose": "Save dated alert limits for the displayed study, test code and unit.",
+  "summary": "Use the limits supplied by the laboratory or sponsor. Check the study, code and unit before saving.",
+  "tasks": [
+    {
+      "title": "Add a version",
+      "steps": [
+        "Set [[Effective from]] to the first collection date covered.",
+        "Enter the limits, choose the source and give a reason. Select [[Record alert limits]]."
+      ]
+    },
+    {
+      "title": "Correct a version",
+      "steps": [
+        "Check the version number and change the prefilled fields as needed.",
+        "Explain the change in [[Reason]] and select [[Correct alert limits]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Enter at least one limit. A value equal to a limit does not trigger an alert.",
+    "Use the receipt date when the collection time is unknown.",
+    "Each correction adds a version. Submitted results retain the original comparison."
+  ],
+  "sections": [
+    {
+      "title": "Limits and evidence",
+      "items": [
+        {
+          "label": "Effective from",
+          "description": "Required date in YYYY-MM-DD format. Each start date can belong to only one unreplaced version per code and unit. A correction can change this date."
+        },
+        {
+          "label": "Lower limit and Upper limit",
+          "description": "Use the displayed unit and a decimal point, with up to 12 digits on each side. Leave one limit blank if only the other applies. The lower limit cannot exceed the upper limit."
+        },
+        {
+          "label": "Source and Reason",
+          "description": "Choose Laboratory or Sponsor. Explain the entry or correction in 1 to 500 characters. Omit participant details, results and treatment assignments."
+        },
+        {
+          "label": "Record alert limits and Correct alert limits",
+          "description": "Assigned study managers and supervisors, and administrators, can save while the study is open. If the versions change, reopen the history and compare before trying again. Cancel returns without saving."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/ranges.py",
+    "studies/urls.py",
+    "studies/locking.py",
+    "studies/tests/test_ranges.py",
+    "studies/actions.py",
+    "studies/forms.py",
+    "studies/templates/studies/form.html"
+  ]
+}

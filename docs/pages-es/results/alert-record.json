@@ -1,0 +1,57 @@
+{
+  "title": "Registrar notificación",
+  "purpose": "Registre o corrija la decisión sobre una alerta.",
+  "summary": "Registre a quién se avisó y cómo, o por qué no se notificó al centro. La aplicación no envía mensajes.",
+  "tasks": [
+    {
+      "title": "Registrar una llamada",
+      "steps": [
+        "Compruebe el centro y la revisión. Indique en [[Estado]] que se notificó al centro.",
+        "Indique contacto o función, canal telefónico, hora y respuesta a [[Relectura]]. Seleccione [[Registrar notificación]]."
+      ]
+    },
+    {
+      "title": "Registrar por qué no se notificó",
+      "steps": [
+        "Indique en [[Estado]] que no se notificó al centro y deje en blanco contacto, función, canal, hora y relectura.",
+        "Indique el motivo y seleccione [[Registrar notificación]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "No escriba valores de resultados, datos identificativos ni asignaciones de tratamiento en los campos de texto.",
+    "Ambas decisiones retiran la revisión de la lista de pendientes.",
+    "[[Corregir notificación]] conserva el registro anterior y requiere un motivo."
+  ],
+  "sections": [
+    {
+      "title": "Notificación",
+      "items": [
+        {
+          "label": "Estado",
+          "description": "Indique si se notificó al centro. Compruebe código de barras, prueba, estudio, centro, código del participante, visita, revisión, hora de registro y valor de alerta. Son de solo lectura. El valor permanece en el resultado y el centro procede de la visita."
+        },
+        {
+          "label": "Contacto",
+          "description": "Si se notificó, busque por nombre o función un contacto activo del centro o de toda su organización. También puede escribir solo la función del contacto, hasta 80 caracteres. Deje vacío el otro campo. Si el contacto cambia antes de guardar, compruébelo y selecciónelo de nuevo. Si cambió el nombre, el campo estará vacío al corregir. El historial conserva el nombre original."
+        },
+        {
+          "label": "Canal",
+          "description": "Si se notificó, elija teléfono, fax, mensaje seguro o en persona. Indique fecha y hora local del laboratorio, desde el minuto de registro del resultado hasta ahora. Indique si el destinatario repitió el valor."
+        },
+        {
+          "label": "Motivo para no notificar",
+          "description": "Obligatorio si no se notificó al centro. En los demás casos, déjelo vacío. Cada motivo y la nota opcional admiten hasta 500 caracteres."
+        },
+        {
+          "label": "Corregir notificación",
+          "description": "Compruebe los datos precargados, actualícelos y añada el motivo de corrección por separado. Al guardar quedan registrados su cuenta y la hora. Cancelar vuelve sin guardar. Si alguien guardó antes, abra el registro y compare los datos antes de reintentarlo."
+        },
+        {
+          "label": "Registrar notificación",
+          "description": "Solo revisores y supervisores asignados a un estudio abierto o administradores pueden guardar. Los resultados protegidos requieren autorización individual vigente. El bloqueo del estudio impide guardar incluso con el formulario abierto."
+        }
+      ]
+    }
+  ]
+}

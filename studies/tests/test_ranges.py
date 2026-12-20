@@ -13,7 +13,7 @@ from django.urls import reverse
 from core.models import AccessKind, AccessRecord, AuditEvent
 from studies import ranges
 from studies.locking import StudyLocked
-from studies.models import ReferenceRange, Visit
+from studies.models import AlertLimit, ReferenceRange, Visit
 from studies.tests.factories import make_visit
 
 from .closeout_helpers import lock, sheet
@@ -113,7 +113,10 @@ def test_refuse_invalid_or_mismatched_limits(closeout_team, invalid):
     assert not ReferenceRange.objects.exists()
 
 
-def test_lock_and_audit_failure_leave_no_partial_change(closeout_team, monkeypatch):
+@pytest.mark.parametrize(
+    "record,model", [(ranges.record_range, ReferenceRange), (ranges.record_alert_limit, AlertLimit)]
+)
+def test_lock_and_audit_failure_leave_no_partial_change(closeout_team, monkeypatch, record, model):
     team = closeout_team
     change(team.manager, team.visit, Visit.Status.CANCELLED)
     token = sheet(team.manager, team.study).token
@@ -124,23 +127,30 @@ def test_lock_and_audit_failure_leave_no_partial_change(closeout_team, monkeypat
     with monkeypatch.context() as patch:
         patch.setattr(ranges, "record_event", fail)
         with pytest.raises(RuntimeError, match="Audit unavailable"):
-            ranges.record_range(**limits(team))
-        assert not ReferenceRange.objects.exists()
+            record(**limits(team))
+        assert not model.objects.exists()
         assert sheet(team.manager, team.study).token == token
-    ranges.record_range(**limits(team))
+    record(**limits(team))
     assert sheet(team.manager, team.study).token != token
     lock(team.manager, team.study)
     with pytest.raises(StudyLocked):
-        ranges.record_range(**limits(team, test_code="MX2"))
+        record(**limits(team, test_code="MX2"))
 
 
+@pytest.mark.parametrize(
+    "page,route,record,model",
+    [
+        ("study-ranges", "study-range-record", ranges.record_range, ReferenceRange),
+        ("study-alert-limits", "study-alert-limit-record", ranges.record_alert_limit, AlertLimit),
+    ],
+)
 def test_pages_and_changes_require_current_assignment_and_manager_role(
-    closeout_team, client, staff
+    closeout_team, client, staff, page, route, record, model
 ):
     team = closeout_team
-    overview = reverse("study-ranges", args=[team.study.pk])
+    overview = reverse(page, args=[team.study.pk])
     requirement = team.visit.requirements().get(test_code="MX1")
-    action = reverse("study-range-record", args=[team.study.pk, requirement.pk])
+    action = reverse(route, args=[team.study.pk, requirement.pk])
     for actor, status in (
         (team.analyst, 403),
         (team.portal, 403),
@@ -150,12 +160,12 @@ def test_pages_and_changes_require_current_assignment_and_manager_role(
         assert client.get(overview).status_code == client.get(action).status_code == status
         assert client.post(action).status_code == status
         with pytest.raises(PermissionDenied):
-            ranges.record_range(**limits(team, actor=actor))
+            record(**limits(team, actor=actor))
     client.force_login(team.manager)
     foreign = make_visit(team.manager, code="OTHER").requirements().first()
-    path = reverse("study-range-record", args=[team.study.pk, foreign.pk])
+    path = reverse(route, args=[team.study.pk, foreign.pk])
     assert client.post(path).status_code == 404
-    assert not ReferenceRange.objects.exists()
+    assert not model.objects.exists()
 
 
 def test_forms_keep_input_and_show_append_only_history(closeout_team, client):
@@ -207,34 +217,45 @@ def test_forms_keep_input_and_show_append_only_history(closeout_team, client):
     assert ReferenceRange.objects.count() == 2
 
 
+@pytest.mark.parametrize(
+    "record,route",
+    [(ranges.record_range, "study-ranges"), (ranges.record_alert_limit, "study-alert-limits")],
+)
 def test_version_history_pages_have_bounded_queries(
-    closeout_team, client, django_assert_max_num_queries
+    closeout_team, client, django_assert_max_num_queries, record, route
 ):
     team = closeout_team
     client.force_login(team.manager)
     for index in range(11):
-        ranges.record_range(
+        record(
             **limits(
                 team, expected_version=index, effective_on=date(2026, 1, 1) + timedelta(days=index)
             )
         )
     with django_assert_max_num_queries(36):
-        page = client.get(reverse("study-ranges", args=[team.study.pk]))
+        page = client.get(reverse(route, args=[team.study.pk]))
     assert page.context["history"].has_next()
 
 
 @pytest.mark.django_db(transaction=True)
-def test_only_one_concurrent_first_version_is_accepted(closeout_team):
+@pytest.mark.parametrize(
+    "record,model,stale",
+    [
+        (ranges.record_range, ReferenceRange, "ranges changed"),
+        (ranges.record_alert_limit, AlertLimit, "alert limits changed"),
+    ],
+)
+def test_only_one_concurrent_first_version_is_accepted(closeout_team, record, model, stale):
     team = closeout_team
     gate = Barrier(2)
 
     def write():
         try:
             gate.wait(timeout=10)
-            ranges.record_range(**limits(team))
+            record(**limits(team))
             return True
         except ValidationError as exc:
-            assert "ranges changed" in str(exc)
+            assert stale in str(exc)
             return False
         finally:
             connections.close_all()
@@ -242,4 +263,48 @@ def test_only_one_concurrent_first_version_is_accepted(closeout_team):
     with ThreadPoolExecutor(2) as pool:
         outcomes = [pool.submit(write) for _ in range(2)]
         assert sorted(f.result(timeout=15) for f in outcomes) == [False, True]
-    assert ReferenceRange.objects.count() == 1
+    assert model.objects.count() == 1
+
+
+def test_alert_limits_have_separate_versions_and_immutable_history(closeout_team, client):
+    team = closeout_team
+    reference = ranges.record_range(**limits(team))
+    first = ranges.record_alert_limit(**limits(team, lower=None, upper=Decimal("1.250")))
+    assert first.version == reference.version == 1
+    assert first.effective_on == reference.effective_on
+    assert first.upper_text == "1.250"
+    client.force_login(team.supervisor)
+    path = reverse("study-alert-limits", args=[team.study.pk])
+    correct = reverse("study-alert-limit-correct", args=[team.study.pk, first.pk])
+    page = client.get(path)
+    assert correct in page.content.decode()
+    assert reference.upper_text not in page.content.decode()
+    assert AccessRecord.objects.filter(
+        request_ref=page["X-Request-ID"], kind=AccessKind.HISTORY, object_id=str(team.study.pk)
+    ).exists()
+    data = dict(
+        expected_version=1,
+        lower="",
+        upper="2.500",
+        source="sponsor",
+        effective_on=first.effective_on.isoformat(),
+        reason="Correct alert limit",
+    )
+    assert "reason" in client.post(correct, {**data, "reason": ""}).context["form"].errors
+    assert client.post(correct, data).url == path
+    assert b"The alert limits changed" in client.post(correct, data).content
+    current = ranges.current_alert_limits(team.study.pk).get()
+    assert current.version == 2 and current.replaces == first and current.upper_text == "2.500"
+    assert ranges.current_ranges(team.study.pk).get() == reference
+    assert list(
+        AuditEvent.objects.filter(action__startswith="study.alert_limit_").values_list(
+            "action", "actor_id", "after"
+        )
+    ) == [
+        ("study.alert_limit_recorded", team.manager.pk, {"alert_limit": first.pk}),
+        ("study.alert_limit_corrected", team.supervisor.pk, {"alert_limit": current.pk}),
+    ]
+    with pytest.raises(DatabaseError), transaction.atomic():
+        AlertLimit.objects.filter(pk=first.pk).update(reason="Change")
+    with pytest.raises(DatabaseError), transaction.atomic():
+        current.delete()

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block content %}
+{% panel title=page_title heading_id="alerts-heading" hidden_title=True table=True %}
+  {% grid_toolbar label=_("Filter alerts") grid="results.alerts" %}
+  {% list_results items=page_obj noun=_("alerts") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No alerts to notify") %}
+    {% chosen_query_string as list_query %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" data-vr-grid="results.alerts" data-vr-grid-version="1" aria-labelledby="alerts-heading">
+        <thead><tr>
+          {% sort_header label=_("Specimen") asc="specimen" desc="-specimen" col="specimen" locked=True %}
+          {% sort_header label=_("Status") asc="status" desc="-status" col="status" %}
+          {% sort_header label=_("Test") asc="test" desc="-test" col="test" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Site") asc="site" desc="-site" col="site" %}
+          {% sort_header label=_("Entered") asc="entered" desc="-entered" col="entered" %}
+        </tr></thead>
+        <tbody>
+        {% for result in page_obj %}
+          <tr>
+            <th scope="row" class="text-wrap vr-break-anywhere">
+              <a class="vr-row-link vr-break-anywhere" href="{% url 'alert-detail' result.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ result.specimen.barcode }} · {% blocktranslate with revision=result.revision %}Revision {{ revision }}{% endblocktranslate %}</a>
+            </th>
+            <td>{% include "results/_alert_status.html" with state=result.notification_status only %}</td>
+            <td class="text-wrap vr-break-anywhere">{{ result.test_code }}</td>
+            <td class="vr-id">{{ result.specimen.visit.participant.study.code }}</td>
+            <td class="text-wrap vr-break-anywhere">{{ result.specimen.visit.participant.site.name }}</td>
+            <td><time datetime="{{ result.entered_at|date:'c' }}">{{ result.entered_at|date:"Y-m-d H:i T" }}</time></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

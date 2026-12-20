@@ -1,0 +1,53 @@
+{
+  "title": "Zu meldende Alarmwerte",
+  "purpose": "Finden Sie erfasste Ergebnisse außerhalb der Alarmgrenzen und prüfen Sie den Benachrichtigungsstatus.",
+  "summary": "Prüfende und Laboraufsicht sehen eine Zeile je Revision mit Alarmwert. Anfangs erscheinen nur Revisionen ohne Benachrichtigungseintrag.",
+  "tasks": [
+    {
+      "title": "Einen Alarmwert finden",
+      "steps": [
+        "Geben Sie unter [[Suchen]] einen Barcode, Studiencode oder Testcode ein und wählen Sie [[Anwenden]].",
+        "Prüfen Sie Prüfstelle und Test und wählen Sie den Barcode mit Revision."
+      ]
+    },
+    {
+      "title": "Eine frühere Benachrichtigung prüfen",
+      "steps": [
+        "Wählen Sie unter [[Status]] die Option [[Alle Status]] und dann [[Anwenden]].",
+        "Öffnen Sie die Revision für den Benachrichtigungsverlauf."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sperren, Wiederholungen oder spätere Korrekturen entfernen den ursprünglichen Alarmwert erst dann aus der Liste, wenn Sie eine Entscheidung erfassen.",
+    "Auch die Angabe, warum die Prüfstelle nicht benachrichtigt wurde, entfernt den Eintrag aus der Standardansicht.",
+    "Die Anwendung versendet keine Nachrichten an die Prüfstelle."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff, Spalten und Filter",
+      "items": [
+        {
+          "label": "Studie",
+          "description": "Prüfende und Laboraufsicht grenzen ihre zugewiesenen Studien per Studiencode ein. Die Administration hat studienübergreifenden Zugriff. Geschützte Tests erfordern eine aktuelle persönliche Freigabe. Nur zugängliche Einträge werden angezeigt und gezählt."
+        },
+        {
+          "label": "Probe",
+          "description": "Barcode und Revision öffnen den erfassten Messwert. Test zeigt den lokalen Code, Prüfstelle den Standort der teilnehmenden Person. Erfasst zeigt die Eingabezeit in Laborzeit, standardmäßig die älteste zuerst. Der Zugriff auf die angezeigten Revisionen wird protokolliert."
+        },
+        {
+          "label": "Status",
+          "description": "Zu benachrichtigen bedeutet, dass der Eintrag fehlt. Eine leere Liste bedeutet keine offenen Meldungen im eigenen Bereich. Der letzte Eintrag der Revision bestimmt, ob die Prüfstelle benachrichtigt wurde. Alle Status zeigt auch erledigte Meldungen."
+        },
+        {
+          "label": "Suchen",
+          "description": "Suchen findet Teile des Barcodes, Studiencodes oder Testcodes unabhängig von der Schreibweise. Anwenden kombiniert Filter. Ungültige Filter zeigen keine Zeilen. Alle zurücksetzen zeigt offene Meldungen. Am Telefon nutzen Sie Filtern und sortieren."
+        },
+        {
+          "label": "Spalten",
+          "description": "Wählen Sie eine Überschrift, um die gefilterte Liste zu sortieren oder die Reihenfolge umzukehren. Spalten, Reihenfolge und 25, 50 oder 100 Zeilen pro Seite bleiben gespeichert."
+        }
+      ]
+    }
+  ]
+}

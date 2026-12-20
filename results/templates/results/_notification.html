@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if entry.notified_at %}
+  <div>{{ entry.contact_name|default:entry.contact_role }} · {{ entry.get_channel_display }} · <time datetime="{{ entry.notified_at|date:'c' }}">{{ entry.notified_at|date:"Y-m-d H:i T" }}</time></div>
+  <div>{% translate "Read back" %} · {% if entry.read_back %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</div>
+{% else %}
+  <div>{% translate "Reason for not notifying" %} · {{ entry.reason }}</div>
+{% endif %}
+{% if entry.note %}<div>{% translate "Note" %} · {{ entry.note }}</div>{% endif %}

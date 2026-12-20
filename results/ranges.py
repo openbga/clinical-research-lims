@@ -8,34 +8,42 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from studies.models import ResultFormat
-from studies.ranges import current_ranges
+from studies.ranges import current_alert_limits, current_ranges
 
 from .models import Decision, RangeIndicator, Result
 
 
 def index_ranges(study_id, requests):
-    """One read per study, including when an import repeats a test on many specimens."""
+    """Read each schedule once, even for repeated tests in an import."""
     codes = {
         row.requirement.test_code
         for row in requests
         if row.requirement.result_format == ResultFormat.NUMERIC
     }
-    by_test = defaultdict(list)
-    versions = current_ranges(study_id).filter(test_code__in=codes).order_by("-effective_on")
-    for version in versions:
-        by_test[version.test_code, version.unit].append(version)
-    return by_test
+
+    def index(schedule):
+        by_test = defaultdict(list)
+        for version in schedule.filter(test_code__in=codes).order_by("-effective_on"):
+            by_test[version.test_code, version.unit].append(version)
+        return by_test
+
+    return index(current_ranges(study_id)), index(current_alert_limits(study_id))
 
 
 def applicable(request, versions):
     requirement = request.requirement
     if requirement.result_format != ResultFormat.NUMERIC:
-        return None, None
+        return None, None, None
     specimen = request.specimen
     shipment = getattr(specimen.visit, "shipment", None)
     day = (shipment and shipment.collection_date) or timezone.localdate(specimen.received_at)
-    candidates = versions[requirement.test_code, requirement.unit]
-    return day, next((r for r in candidates if r.effective_on <= day), None)
+
+    def select(schedule):
+        candidates = schedule[requirement.test_code, requirement.unit]
+        return next((r for r in candidates if r.effective_on <= day), None)
+
+    references, alerts = versions
+    return day, select(references), select(alerts)
 
 
 def for_entry(request, study_id):

@@ -1,0 +1,8 @@
+{% load i18n ui %}
+{% if state == "yes" %}
+  {% status label=_("Notified") tone="success" plain=True %}
+{% elif state == "no" %}
+  {% status label=_("Not notified") tone="neutral" plain=True %}
+{% else %}
+  {% status label=_("To notify") tone="warning" plain=True %}
+{% endif %}

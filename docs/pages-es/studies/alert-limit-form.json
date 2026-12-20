@@ -1,0 +1,49 @@
+{
+  "title": "Registrar o corregir límites de alerta",
+  "purpose": "Guarde límites de alerta con fecha para el estudio, código de prueba y unidad indicados.",
+  "summary": "Use los límites del laboratorio o del patrocinador. Compruebe el estudio, el código y la unidad antes de guardar.",
+  "tasks": [
+    {
+      "title": "Añadir una versión",
+      "steps": [
+        "En [[Vigente desde]], indique la primera fecha de recogida incluida.",
+        "Introduzca los límites, elija el origen e indique un motivo. Seleccione [[Registrar límites de alerta]]."
+      ]
+    },
+    {
+      "title": "Corregir una versión",
+      "steps": [
+        "Compruebe el número de versión y ajuste los datos precargados.",
+        "Explique el cambio en [[Motivo]] y seleccione [[Corregir límites de alerta]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Introduzca al menos un límite. Un valor igual al límite no genera una alerta.",
+    "Use la fecha de recepción si se desconoce la hora de recogida.",
+    "Cada corrección añade una versión. Los resultados enviados conservan la comparación original."
+  ],
+  "sections": [
+    {
+      "title": "Límites y justificación",
+      "items": [
+        {
+          "label": "Vigente desde",
+          "description": "Fecha obligatoria en formato AAAA-MM-DD. Solo una versión sin sustituir puede empezar el mismo día para el código y la unidad. Una corrección puede cambiar la fecha."
+        },
+        {
+          "label": "Límite inferior y Límite superior",
+          "description": "Use la unidad indicada y punto decimal, con hasta 12 cifras a cada lado. Deje un límite en blanco si solo hay uno. El inferior no puede superar al superior."
+        },
+        {
+          "label": "Origen y Motivo",
+          "description": "Elija Laboratorio o Patrocinador. Justifique el registro o la corrección en 1 a 500 caracteres. Omita datos de participantes, resultados y tratamientos asignados."
+        },
+        {
+          "label": "Registrar límites de alerta y Corregir límites de alerta",
+          "description": "Los gestores y supervisores asignados al estudio y los administradores pueden guardar si el estudio está abierto. Si cambian las versiones, vuelva al historial y compárelas antes de reintentar. Cancelar vuelve sin guardar."
+        }
+      ]
+    }
+  ]
+}

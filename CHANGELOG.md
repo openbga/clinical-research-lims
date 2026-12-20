@@ -38,6 +38,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Record site notifications for alert values (2026-12-19, Results)
+
+  Reviewers and supervisors can record who received an alert, when and how, or why the site was not notified.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations for alert limits and notification history. Only new result revisions are checked against alert limits.
+
+  </details>
+
 - **Added:** Send kits to study sites (2026-12-19, Kit shipments)
 
   Sites can confirm each kit in the portal. Staff can find overdue confirmations and resolve missing or damaged kits.

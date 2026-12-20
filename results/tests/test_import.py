@@ -230,7 +230,8 @@ def test_full_batch_uses_bounded_reads_and_preserves_decimal_precision(
     for _ in range(csv_entry.MAX_ROWS):
         specimen = make_specimen(make_visit(study=team.study, site=team.visit.participant.site))
         rows.append(f"{specimen.barcode},MX1,AU,-123456789012.300000000001,pass,\n")
-    with django_assert_max_num_queries(6):
+    # One additional schedule read for all alert limits in the batch.
+    with django_assert_max_num_queries(7):
         _, token = preview(team, "".join(rows).encode())
     # Two inserts per row (observation and audit). Access and locks are shared across all rows.
     with django_assert_max_num_queries(2 * csv_entry.MAX_ROWS + 22):

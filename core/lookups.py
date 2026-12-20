@@ -347,3 +347,33 @@ register(
         label=_kit_label,
     )
 )
+
+
+def _alert_contacts(request):
+    from core import access
+    from core.models import AccessKind
+    from results.alerts import alerts_for, contacts_for
+
+    result = (
+        alerts_for(request.user)
+        .filter(pk=whole_number(request.GET.get("result")), locked=False)
+        .first()
+    )
+    if not result:
+        return model("clients.ClientContact").objects.none()
+    access.note(request, AccessKind.RECORD, target=result)
+    return contacts_for(result)
+
+
+register(
+    Lookup(
+        "alert-contacts",
+        _alert_contacts,
+        ("name", "role"),
+        ("name", "pk"),
+        label=lambda person: (
+            f"{person.name} · {person.get_role_display()}" if person.role else person.name
+        ),
+        value=lambda person: f"{person.pk}:{person.revision}",
+    )
+)

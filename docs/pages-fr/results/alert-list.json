@@ -1,0 +1,53 @@
+{
+  "title": "Valeurs d’alerte à signaler",
+  "purpose": "Repérez les résultats saisis au-delà d’une limite d’alerte et vérifiez le statut de la notification.",
+  "summary": "Les réviseurs et superviseurs voient une ligne par révision en alerte. Par défaut, seules les révisions sans notification consignée s’affichent.",
+  "tasks": [
+    {
+      "title": "Trouver une alerte",
+      "steps": [
+        "Saisissez un code-barres, un code d’étude ou un code d’analyse dans [[Rechercher]] et sélectionnez [[Appliquer]].",
+        "Vérifiez le site et l’analyse, puis sélectionnez le code-barres avec sa révision."
+      ]
+    },
+    {
+      "title": "Vérifier une notification antérieure",
+      "steps": [
+        "Choisissez [[Tous les statuts]] sous [[Statut]] et sélectionnez [[Appliquer]].",
+        "Ouvrez la révision pour consulter l’historique des notifications."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un blocage, une répétition ou une correction ultérieure laisse l’alerte initiale dans la liste jusqu’à l’enregistrement d’une décision.",
+    "Consigner pourquoi le site n’a pas été averti retire aussi l’alerte de la liste initiale.",
+    "L’application n’envoie aucun message au site."
+  ],
+  "sections": [
+    {
+      "title": "Accès, colonnes et filtres",
+      "items": [
+        {
+          "label": "Étude",
+          "description": "Les réviseurs et superviseurs filtrent leurs études par code. Les administrateurs ont accès à toutes les études. Une autorisation nominative en cours est requise pour les analyses protégées. Seules les alertes accessibles sont affichées et comptées."
+        },
+        {
+          "label": "Échantillon",
+          "description": "Le code-barres et la révision ouvrent la mesure saisie. Analyse indique le code local et Site le site du participant. Saisi indique l’heure de saisie au laboratoire, la plus ancienne en premier par défaut. L’accès aux révisions affichées est consigné."
+        },
+        {
+          "label": "Statut",
+          "description": "À signaler indique une absence d’enregistrement. Une liste vide signifie qu’aucune alerte accessible n’est en attente. Le dernier enregistrement de la révision indique si le site a été averti. Tous les statuts inclut les décisions enregistrées."
+        },
+        {
+          "label": "Rechercher",
+          "description": "La recherche porte sur une partie du code-barres, du code d’étude ou d’analyse sans tenir compte de la casse. Appliquer combine les filtres. Un filtre incorrect masque les lignes. Effacez les filtres pour retrouver les alertes en attente. Sur téléphone, utilisez Filtrer et trier."
+        },
+        {
+          "label": "Colonnes",
+          "description": "Sélectionnez un en-tête pour trier la liste filtrée ou inverser le tri. Choisissez les colonnes, leur ordre et 25, 50 ou 100 lignes par page. Ces réglages sont mémorisés."
+        }
+      ]
+    }
+  ]
+}

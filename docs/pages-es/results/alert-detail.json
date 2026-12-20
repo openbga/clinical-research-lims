@@ -1,0 +1,49 @@
+{
+  "title": "Valor de alerta",
+  "purpose": "Consulte una revisión y el historial de notificaciones al centro.",
+  "summary": "Compruebe la prueba, el centro y la medición antes de registrar si se notificó al centro. Cada revisión conserva su historial.",
+  "tasks": [
+    {
+      "title": "Registrar la decisión",
+      "steps": [
+        "Compruebe estudio, centro, código del participante, visita y revisión.",
+        "Seleccione [[Registrar notificación]] e indique lo ocurrido."
+      ]
+    },
+    {
+      "title": "Corregir una notificación",
+      "steps": [
+        "Consulte la última entrada al final del historial.",
+        "Seleccione [[Corregir notificación]] e indique el motivo del cambio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Otra revisión puede tener un valor distinto. La alerta sigue asociada a la medición original.",
+    "Registrar una notificación no avisa al centro ni libera el resultado.",
+    "Un estudio bloqueado solo permite la consulta."
+  ],
+  "sections": [
+    {
+      "title": "Revisión y seguimiento",
+      "items": [
+        {
+          "label": "Valor de alerta",
+          "description": "El valor con su unidad superó el límite superior o quedó por debajo del inferior de la versión guardada. Compruebe el control de calidad y la hora de registro. El enlace de la solicitud abre el historial de la prueba."
+        },
+        {
+          "label": "Visita del estudio",
+          "description": "El estudio, el centro, el código del participante y la visita identifican el destino. Revisores y supervisores necesitan acceso al estudio. Los administradores acceden a todos. Las pruebas protegidas requieren además autorización individual."
+        },
+        {
+          "label": "Registrar notificación",
+          "description": "Un historial vacío indica que falta el registro, lo que impide el cierre. La acción abre el formulario de la revisión. Después, Corregir notificación añade una entrada con motivo. Ambas acciones requieren un estudio abierto."
+        },
+        {
+          "label": "Historial",
+          "description": "La última entrada determina el estado. Cada entrada muestra autor, hora, nota y motivo de corrección, así como contacto o función, canal, hora de notificación y relectura, o por qué no se notificó. Se usa la hora del laboratorio. Se registra la consulta."
+        }
+      ]
+    }
+  ]
+}

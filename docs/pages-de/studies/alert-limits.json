@@ -1,0 +1,54 @@
+{
+  "title": "Alarmgrenzen",
+  "purpose": "Legen Sie fest, bei welchen neuen numerischen Ergebnissen die Benachrichtigung des Prüfzentrums dokumentiert werden muss.",
+  "summary": "Prüfen Sie, welche Alarmgrenzen an einem Entnahmetag gelten. Ergänzen oder korrigieren Sie die Grenzen unabhängig von den Referenzbereichen.",
+  "tasks": [
+    {
+      "title": "Grenzen festlegen",
+      "steps": [
+        "Suchen Sie Code und Einheit unter [[Veröffentlichte numerische Tests]].",
+        "Wählen Sie [[Alarmgrenzen erfassen]] und geben Sie Datum, Grenzen, Quelle und Grund an."
+      ]
+    },
+    {
+      "title": "Eintrag korrigieren",
+      "steps": [
+        "Prüfen Sie Test, Einheit, Version und Startdatum im [[Versionsverlauf]].",
+        "Wählen Sie bei dieser Version [[Alarmgrenzen korrigieren]]. Prüfen Sie den Ersatz und erklären Sie die Korrektur."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bei Ergebnissen unter der Untergrenze oder über der Obergrenze ist zu dokumentieren, ob das Prüfzentrum benachrichtigt wurde. Ein Wert genau auf der Grenze löst keinen Alarm aus.",
+    "Das letzte zutreffende Startdatum hat Vorrang. Bei unbekanntem Entnahmezeitpunkt gilt das Eingangsdatum.",
+    "Die ursprüngliche Version und alle eingereichten Ergebnisse bleiben bei einer Korrektur erhalten.",
+    "Bei einer gesperrten Studie ist nur die Ansicht möglich."
+  ],
+  "sections": [
+    {
+      "title": "Tests und Versionen",
+      "items": [
+        {
+          "label": "Veröffentlichte numerische Tests",
+          "description": "Eine Zeile pro genauem Code und Einheit, auch für ältere Protokolle. Nach Code und Einheit sortiert. Fehlen Zeilen, veröffentlichen Sie zuerst einen numerischen Test."
+        },
+        {
+          "label": "Alarmgrenzen erfassen",
+          "description": "Beginnen Sie an einem eigenen Datum. Die Versionszählung beginnt für jeden Code und jede Einheit bei 1. Ohne gültige Alarmgrenzen löst ein eingereichtes Ergebnis keinen Alarm aus."
+        },
+        {
+          "label": "Versionsverlauf",
+          "description": "Jeder Eintrag zeigt Test, Einheit, Version, Startdatum, Grenzen, Quelle, Autor, Zeitpunkt, Grund und mögliche Ersetzungen. Ein Strich bedeutet keine Grenze auf dieser Seite. Beide Bereiche zeigen zehn Einträge pro Seite. Die neueste Änderung steht am Ende der ersten Verlaufsseite."
+        },
+        {
+          "label": "Alarmgrenzen korrigieren",
+          "description": "Ersetzen Sie eine noch nicht ersetzte Version. Bisherige Alarme bleiben erhalten. Die Korrektur gilt nur für später eingereichte Ergebnisse."
+        },
+        {
+          "label": "Zugriff",
+          "description": "Zugewiesene Studienleitungen und Laboraufsichten sowie Administratoren können Alarmgrenzen prüfen. Sie können sie nur bei offener Studie erfassen oder korrigieren."
+        }
+      ]
+    }
+  ]
+}

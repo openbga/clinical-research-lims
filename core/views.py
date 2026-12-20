@@ -16,6 +16,7 @@ from django.views.decorators.http import require_safe
 from accounts.roles import effective_roles, has_role, require_staff
 from clients.models import Client
 from clients.permissions import MANAGE_ROLES as CLIENT_ROLES
+from results.alerts import alerts_for
 from results.permissions import ENTRY_ROLES, READ_ROLES, REVIEW_ROLES
 from results.selectors import State as ResultState
 from results.selectors import result_worklist
@@ -67,6 +68,7 @@ def _queue_count(count, unit):
     formats = {
         "study": ngettext("%(count)s study", "%(count)s studies", count),
         "specimen": ngettext("%(count)s specimen", "%(count)s specimens", count),
+        "alert": ngettext("%(count)s alert", "%(count)s alerts", count),
         "test_request": ngettext("%(count)s test request", "%(count)s test requests", count),
         "discrepancy": ngettext("%(count)s discrepancy", "%(count)s discrepancies", count),
         "organization": ngettext("%(count)s organization", "%(count)s organizations", count),
@@ -170,6 +172,17 @@ def _research_queues(user, roles, studies):
                     note=note,
                 )
         if roles.intersection(REVIEW_ROLES):
+            yield _queue(
+                _("Alert values to notify"),
+                alerts_for(user).filter(notified=False).count(),
+                "alert-list",
+                {},
+                area="records",
+                icon="exclamation-triangle",
+                unit="alert",
+                tone="warning",
+                note=_("Record site notification or explain why the site was not notified."),
+            )
             yield _queue(
                 _("Awaiting independent review"),
                 result_counts.get(ResultState.REVIEW, 0),

@@ -26,6 +26,13 @@
         "Wählen Sie bei einem Ergebnis mit dem Hinweis [[Korrigiert]] den Testcode.",
         "Vergleichen Sie die beiden freigegebenen Werte und prüfen Sie die Revisionsnummern."
       ]
+    },
+    {
+      "title": "Alarmwert prüfen",
+      "steps": [
+        "Achten Sie auf [[Alarmwert]] neben dem freigegebenen Messwert.",
+        "Unter [[Prüfzentrum benachrichtigt]] finden Sie den Kommunikationsweg und die Uhrzeit, sofern erfasst."
+      ]
     }
   ],
   "good_to_know": [
@@ -174,6 +181,14 @@
         {
           "label": "Wert, Kein Ergebnis berichtet",
           "description": "Messwert und Einheit, Text oder Code wie erfasst. Bei einem geschlossenen Auftrag bleiben Wert und Grund leer."
+        },
+        {
+          "label": "Alarmwert",
+          "description": "Der aktuell freigegebene Messwert lag unter der unteren oder über der oberen Alarmgrenze für diesen Test."
+        },
+        {
+          "label": "Prüfzentrum benachrichtigt",
+          "description": "Der letzte Eintrag für diesen Messwert zeigt, wie und wann das Labor das Prüfzentrum benachrichtigt hat. Es gilt die Zeitzone des Labors. Fehlt der Eintrag oder wurde laut Eintrag niemand benachrichtigt, erscheint nur die Kennzeichnung als Alarmwert."
         },
         {
           "label": "Referenzbereich",

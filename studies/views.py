@@ -451,7 +451,7 @@ def visit_detail(request, studies, pk):
 
 
 @study_read
-def reference_ranges(request, studies, pk):
+def numeric_limits(request, studies, pk, *, alerts=False):
     require_role(request.user, *MANAGERS)
     study = get_object_or_404(studies, pk=pk)
     # A code may recur across visits or protocol versions with a different unit.
@@ -461,15 +461,25 @@ def reference_ranges(request, studies, pk):
         .annotate(requirement_id=Min("pk"))
         .order_by("test_code", "unit")
     )
-    history = study.reference_ranges.select_related("actor", "replaces", "replacement").order_by(
-        "-pk"
-    )
+    versions = study.alert_limits if alerts else study.reference_ranges
+    history = versions.select_related("actor", "replaces", "replacement").order_by("-pk")
     access.note(request, AccessKind.HISTORY, target=study)
     return _read_record(
         request,
         "ranges",
         study,
-        page_title=_("Reference ranges"),
+        page_title=_("Alert limits") if alerts else _("Reference ranges"),
+        alerts=alerts,
+        record_route="study-alert-limit-record" if alerts else "study-range-record",
+        record_label=_("Record alert limits") if alerts else _("Record range"),
+        correct_route="study-alert-limit-correct" if alerts else "study-range-correct",
+        correct_label=_("Correct alert limits") if alerts else _("Correct range"),
+        empty_tests=(
+            _("Publish a protocol with a numeric test before recording alert limits.")
+            if alerts
+            else _("Publish a protocol with a numeric test before recording a range.")
+        ),
+        empty_history=_("No alert limits recorded") if alerts else _("No ranges recorded"),
         study=study,
         tests=Paginator(tests, 10).get_page(request.GET.get("tests")),
         history=Paginator(history, 10).get_page(request.GET.get("history")),

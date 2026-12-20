@@ -1,0 +1,71 @@
+{
+  "id": "studies-alert-limits",
+  "routes": [
+    "study-alert-limits"
+  ],
+  "title": "Alert limits",
+  "purpose": "Set the limits that flag new numeric results for site notification.",
+  "summary": "Check which alert limits apply on a collection date. Add limits or correct an earlier version without changing reference ranges.",
+  "tasks": [
+    {
+      "title": "Set limits",
+      "steps": [
+        "Find the code and unit under [[Published numeric tests]].",
+        "Select [[Record alert limits]] and enter the date, limits, source and reason."
+      ]
+    },
+    {
+      "title": "Fix an entry",
+      "steps": [
+        "Check the test, unit, version and start date in [[Version history]].",
+        "Select [[Correct alert limits]] on that version. Check the replacement and explain the correction."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A submitted result below the lower limit or above the upper limit needs a notification record. A value equal to a limit does not trigger an alert.",
+    "The latest applicable start date takes precedence. If collection time is unknown, the receipt date applies.",
+    "A correction keeps the original version and all submitted results unchanged.",
+    "A locked study allows review only."
+  ],
+  "sections": [
+    {
+      "title": "Tests and versions",
+      "items": [
+        {
+          "label": "Published numeric tests",
+          "description": "One row per exact code and unit, including earlier protocols, sorted by code then unit. If empty, publish a numeric test first."
+        },
+        {
+          "label": "Record alert limits",
+          "description": "Start on a distinct date. Version numbers start at 1 for each test code and unit. Without applicable alert limits, a submitted result does not trigger an alert."
+        },
+        {
+          "label": "Version history",
+          "description": "Each entry shows the test, unit, version, effective date, limits, source, author, recording time, reason and any replacement. A dash means no limit on that side. Both panels show ten entries per page. The newest change ends the first history page."
+        },
+        {
+          "label": "Correct alert limits",
+          "description": "Replace a version that has not already been replaced. Earlier submissions keep their alert status. Only later submissions use the correction."
+        },
+        {
+          "label": "Access",
+          "description": "Assigned study managers and supervisors, and administrators, can review alert limits. They can record or correct them only while the study is open."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/models.py",
+    "studies/permissions.py",
+    "studies/ranges.py",
+    "studies/urls.py",
+    "studies/locking.py",
+    "studies/tests/test_ranges.py",
+    "studies/views.py",
+    "studies/templates/studies/ranges.html",
+    "studies/templates/studies/_range_action.html",
+    "results/ranges.py",
+    "results/services.py"
+  ]
+}
