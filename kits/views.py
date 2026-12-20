@@ -152,7 +152,12 @@ def lot_detail(request, pk):
             )
             .annotate(used=kit_used())
             .distinct()
-            .select_related("batch__definition__study", "batch__review", "shipment_item__outcome")
+            .select_related(
+                "batch__definition__study",
+                "batch__review",
+                "shipment_item__outcome",
+                "shipment_item__discard",
+            )
         )
         components = BatchLot.objects.filter(
             BatchLot.for_container(OuterRef("kit_container__line_id")),

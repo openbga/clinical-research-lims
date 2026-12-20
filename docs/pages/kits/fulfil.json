@@ -1,0 +1,66 @@
+{
+  "id": "kits-fulfil",
+  "routes": [
+    "kit-fulfil"
+  ],
+  "title": "Send kits",
+  "purpose": "Fulfill an accepted request with one shipment.",
+  "summary": "Match the requested quantity and kit version to the kits you sent. Saving links the shipment to the request.",
+  "tasks": [
+    {
+      "title": "Record a shipment",
+      "steps": [
+        "Check the site and its address.",
+        "Select the exact number of [[Kit codes]] requested.",
+        "Enter the [[Courier reference]] and check the [[Dispatch time]].",
+        "Select [[Send kits]]."
+      ]
+    },
+    {
+      "title": "Check an unavailable kit",
+      "steps": [
+        "Verify the version and the batch check.",
+        "Check lot status and whether the kit was already used or sent."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Acceptance does not reserve kits.",
+    "Arrange transport separately. The site still needs to confirm receipt.",
+    "Leave personal details, participant codes and treatment information out of the reference."
+  ],
+  "sections": [
+    {
+      "title": "Request and destination",
+      "paragraphs": [
+        "Assigned receiving staff and supervisors, and administrators across studies, can send while the request remains accepted and the study open. The organization, site and study link must be active.",
+        "The request fixes the site, kit version and quantity. If the address is missing or incorrect, correct the site record and reopen the form."
+      ]
+    },
+    {
+      "title": "Kits and dispatch",
+      "paragraphs": [
+        "Choose distinct codes from checked, unused stock of this approved version. Search by kit or definition code. Options show expiry, earliest first. A dash means no expiry. Expired, quarantined or withdrawn lots and changes to lot numbers or expiry dates block dispatch.",
+        "Enter a courier reference of up to 120 characters. Dispatch time defaults to laboratory time now. It must be at or after both acceptance and the last batch check, to the minute, and no later than now.",
+        "Saving rechecks the request, address and codes. If anything changed, reload and verify before retrying. If enabled, a generic email directs site accounts to sign in. Cancel exits without dispatch."
+      ]
+    }
+  ],
+  "sources": [
+    "kits/urls.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/resupply_form.html",
+    "kits/shipment_forms.py",
+    "kits/shipments.py",
+    "kits/shipment_notices.py",
+    "core/concurrency.py",
+    "core/lookups.py",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py"
+  ]
+}

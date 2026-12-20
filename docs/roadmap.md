@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Site kit stock and resupply requests.** Sites can [check stock and request kits](workflows.md#check-site-stock-and-request-kits) or record discarded kits. Staff see shortages against minimums and upcoming visits and can send a shipment against an accepted request.
 - **Received containers traced to their kit.** Receiving staff and supervisors [check kits and component lots](workflows.md#trace-a-container-to-its-kit), review kit problems with sites and find specimens from withdrawn lots.
 - **Sending kits to sites.** Receiving staff and supervisors [send checked kits](workflows.md#send-kits-to-study-sites) and follow up on overdue confirmations. Site accounts report each kit as received, missing or damaged. Staff record a resolution for each problem.
 - **Kit assembly with container codes and label sheets.** Receiving staff and supervisors [assemble kits](workflows.md#assemble-and-check-kits) from component lots, issue Code 128 labels and check another person’s batch. Rejection voids the codes.
@@ -38,19 +39,6 @@ The first release follows a coded participant's visit from the study schedule to
 Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope.
 
 Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
-
-### Site kit stock and resupply requests
-
-Sites need enough unexpired kits for their coming visits, and the laboratory needs to see which sites will run short.
-
-- **Records:** a study manager or supervisor can set a minimum number of usable kits for each study site and kit definition. A site coordinator records kits discarded at the site (expired, damaged or other, with a reason) and requests kits: kit definition, quantity, needed-by date and a note. A request is requested, accepted, sent (linked to a kit shipment), declined with a reason, or cancelled by the site.
-- **Pages:** a **Kit resupply** list for staff shows, by site and kit: usable kits, kits expiring within 30 days, used and discarded kits, and scheduled visits in the next 30 days that need the kit. It lists sites below their minimum or with fewer usable kits than coming visits, and open requests. In the portal, the coordinator sees the same counts for their sites and their own requests.
-- **Rules:** counts come from kit and visit records and are not stored. A site sees only its own sites. A request from an account without a current grant is refused.
-- **Basis:** [EMA reflection paper, §6.22](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=18) (provision for resupplying kits at short notice); [WHO GCLP, §11.3.2](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18).
-- **Depends on:** [Received containers traced to their kit](workflows.md#trace-a-container-to-its-kit) for used kits.
-- **Leaves out:** automatic shipments and forecasting beyond scheduled visits.
-- **Done means:** in the demo, a seeded site has two usable kits, a minimum of three and three visits due, and appears on the resupply list. Its coordinator requests five kits, staff accept the request and send them, and the counts update.
-- **Size:** medium.
 
 ## Later
 

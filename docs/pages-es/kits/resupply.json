@@ -1,0 +1,51 @@
+{
+  "title": "Reposición de kits",
+  "purpose": "Compare las existencias del centro con las próximas visitas.",
+  "summary": "Localice los centros con falta de kits y compruebe qué versiones han solicitado.",
+  "tasks": [
+    {
+      "title": "Localizar un faltante",
+      "steps": [
+        "Elija [[Faltantes]] y seleccione [[Aplicar]].",
+        "Compare las existencias utilizables con el mínimo y las próximas visitas.",
+        "Seleccione el código del kit para el estudio y centro correctos."
+      ]
+    },
+    {
+      "title": "Revisar solicitudes",
+      "steps": [
+        "Elija [[Solicitudes abiertas]] y seleccione [[Aplicar]].",
+        "Abra una versión del kit para comprobar cantidades y fechas."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Los kits en tránsito no cuentan como existencias utilizables.",
+    "Revise los vencimientos. Algunos kits pueden vencer antes de la visita.",
+    "Cada solicitud abierta cuenta una vez, sea cual sea la cantidad de kits."
+  ],
+  "sections": [
+    {
+      "title": "Acceso y versiones",
+      "paragraphs": [
+        "El personal de recepción, los gestores y los supervisores ven sus estudios asignados. Los administradores ven todos los estudios. La organización, el centro y el vínculo al estudio deben estar activos.",
+        "Cada fila combina un centro del estudio con una versión aprobada, incluso sin existencias. Las versiones retiradas siguen visibles si hay un envío o solicitud visible. No cuentan kits utilizables, visitas ni faltantes. El código abre las existencias del centro."
+      ]
+    },
+    {
+      "title": "Existencias y visitas",
+      "paragraphs": [
+        "Son utilizables los kits verificados de la versión aprobada que el centro confirmó como recibidos, conserva y no ha usado. Un lote de componentes vencido, en cuarentena, retirado o con cambios de número o vencimiento excluye el kit.",
+        "Los vencimientos en 30 días cuentan kits utilizables cuyo primer vencimiento llega en ese plazo. El kit deja de ser utilizable el día del vencimiento. Se cuentan como usados los kits enviados al centro con al menos un recipiente vinculado a una muestra, incluso antes de recibirla. Los descartados corresponden a descartes registrados por el centro.",
+        "El mínimo es el último objetivo del centro para esta versión. Un guion indica que no se ha fijado. Se cuentan las visitas correspondientes previstas desde hoy hasta 29 días después, sin manifiesto ni muestra. Hay un faltante si hay menos kits utilizables que el mínimo o que las visitas."
+      ]
+    },
+    {
+      "title": "Búsqueda y filtros",
+      "paragraphs": [
+        "Busque por código del estudio, código o nombre del centro o código del kit. Puede ver todas las coincidencias o limitar la lista a faltantes o solicitudes abiertas. Estas últimas incluyen las pendientes y aceptadas. Por defecto aparece primero el mayor número de solicitudes abiertas.",
+        "Los filtros no válidos no muestran filas. Borre los filtros para restablecer la lista. Si sigue vacía, compruebe el acceso y la aprobación del kit. Ordene por encabezado, elija columnas y muestre 25, 50 o 100 filas por página."
+      ]
+    }
+  ]
+}

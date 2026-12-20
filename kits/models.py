@@ -268,6 +268,8 @@ class ShipmentItem(models.Model):
 
     @property
     def status(self):
+        if hasattr(self, "discard"):
+            return pgettext_lazy("kit status", "Discarded")
         if not hasattr(self, "outcome"):
             return _("Sent")
         if self.outcome.state == ShipmentOutcome.State.RECEIVED:
@@ -311,4 +313,99 @@ class ShipmentResolution(models.Model):
     class Meta:
         constraints = [
             models.CheckConstraint(condition=~models.Q(reason=""), name="kit_shipment_resolution"),
+        ]
+
+
+class KitMinimum(models.Model):
+    """The last entry for a site and version supersedes earlier entries."""
+
+    study_site = models.ForeignKey("studies.StudySite", on_delete=models.PROTECT)
+    definition = models.ForeignKey(KitDefinition, on_delete=models.PROTECT)
+    quantity = models.PositiveIntegerField()
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=~models.Q(reason=""), name="kit_minimum_reason")
+        ]
+        indexes = [
+            models.Index(fields=["study_site", "definition", "-id"], name="kit_minimum_latest")
+        ]
+
+
+class KitDiscard(models.Model):
+    class Kind(models.TextChoices):
+        EXPIRED = "expired", _("Expired")
+        DAMAGED = "damaged", pgettext_lazy("kit condition", "Damaged")
+        OTHER = "other", _("Other")
+
+    item = models.OneToOneField(ShipmentItem, related_name="discard", on_delete=models.PROTECT)
+    kind = models.CharField(max_length=10, choices=Kind)
+    reason = models.CharField(max_length=500)
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(kind__in=["expired", "damaged", "other"]) & ~models.Q(reason=""),
+                name="kit_discard_reason",
+            ),
+        ]
+
+
+class ResupplyRequest(models.Model):
+    study_site = models.ForeignKey("studies.StudySite", on_delete=models.PROTECT)
+    definition = models.ForeignKey(KitDefinition, on_delete=models.PROTECT)
+    quantity = models.PositiveIntegerField()
+    needed_by = models.DateField()
+    note = models.CharField(max_length=500, blank=True)
+    requested_by = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    requested_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(quantity__gt=0), name="kit_resupply_quantity"
+            ),
+        ]
+
+
+class ResupplyEvent(models.Model):
+    class State(models.TextChoices):
+        REQUESTED = "requested", pgettext_lazy("kit request status", "Requested")
+        ACCEPTED = "accepted", pgettext_lazy("kit request status", "Accepted")
+        SENT = "sent", pgettext_lazy("kit request status", "Sent")
+        DECLINED = "declined", pgettext_lazy("kit request status", "Declined")
+        CANCELLED = "cancelled", pgettext_lazy("kit request status", "Cancelled")
+
+    order = models.ForeignKey(ResupplyRequest, related_name="events", on_delete=models.PROTECT)
+    state = models.CharField(max_length=10, choices=State)
+    actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reason = models.CharField(max_length=500, blank=True)
+    shipment = models.OneToOneField(Shipment, null=True, on_delete=models.PROTECT)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["order", "state"], name="kit_resupply_transition"),
+            models.UniqueConstraint(
+                fields=["order"],
+                condition=models.Q(state__in=["declined", "cancelled", "sent"]),
+                name="kit_resupply_final",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(state="sent", shipment__isnull=False, reason="")
+                    | (models.Q(state="declined", shipment__isnull=True) & ~models.Q(reason=""))
+                    | models.Q(
+                        state__in=["requested", "accepted", "cancelled"],
+                        shipment__isnull=True,
+                        reason="",
+                    )
+                ),
+                name="kit_resupply_evidence",
+            ),
         ]

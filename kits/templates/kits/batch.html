@@ -19,6 +19,7 @@
   {% if lot_warning %}{% notice label=_("Component lots") tone="warning" %}{% translate "Check the lot details. A lot changed or is unavailable." %}{% endnotice %}{% endif %}
   {% if locked %}{% include "studies/_locked.html" only %}
   {% elif void %}{% notice label=_("Rejected · codes void") tone="danger" %}{{ batch.review.reason }}{% endnotice %}
+  {% elif batch.discarded %}{% notice label=_("Label sheet") tone="info" %}{% translate "Used and discarded kits are omitted from label sheets." %}{% endnotice %}
   {% elif batch.used %}{% notice label=_("Label sheet") tone="info" %}{% if can_label %}{% translate "The sheet omits used kits." %}{% else %}{% translate "All kits in this batch have been used." %}{% endif %}{% endnotice %}
   {% elif can_review and not lot_warning %}{% notice label=_("Check batch") tone="info" %}{% translate "Verify the contents and readable labels before putting the kits in stock." %}{% endnotice %}
   {% elif not batch.review and not can_review %}{% notice label=_("Assembled") tone="info" %}{% translate "Another account must check or reject this batch." %}{% endnotice %}{% endif %}

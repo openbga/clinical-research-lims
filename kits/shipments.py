@@ -76,7 +76,7 @@ def address(site):
     )
 
 
-def _stock():
+def usable_kits():
     # Assembly has already consumed the material. Its remaining quantity is irrelevant.
     # A changed lot number or expiry would make the issued labels unreliable.
     blocked = BatchLot.objects.filter(batch_id=OuterRef("batch_id")).exclude(
@@ -90,8 +90,11 @@ def _stock():
         ~kit_used(),
         batch__definition__state=KitDefinition.State.APPROVED,
         batch__review__accepted=True,
-        shipment_item__isnull=True,
     )
+
+
+def _stock():
+    return usable_kits().filter(shipment_item__isnull=True)
 
 
 def available_kits(user):

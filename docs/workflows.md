@@ -49,7 +49,7 @@ approving kits has no effect on stock. Locked studies keep their kits read-only.
 
 1. As **Accessioning and client services**, open **Kit materials** and **Kit batches**.
    Open the batch of five kits in stock. These baseline kits have passed a second person’s check.
-   Open lot `KT-101` to see the deduction of ten tubes, two per kit.
+   Open lot `KT-101` to see the deductions for two kits at the site and five in stock, two tubes per kit.
 2. Return to **Kit batches** and choose **Assemble kits** for `AUR-BASE` version 2.
    Enter five kits. Check the suggested lots, starting with the earliest expiry.
    Both tubes use the same lot, so it must have enough stock for ten tubes.
@@ -65,7 +65,7 @@ approving kits has no effect on stock. Locked studies keep their kits read-only.
 
 A withdrawn lot lists the kits that used it within your study access. The original
 batch keeps its expiry even if a lot is corrected. New sheets and reprints omit all
-labels for used kits, including their remaining container codes.
+labels for used or discarded kits, including their remaining container codes.
 
 ## Send kits to study sites
 
@@ -87,6 +87,33 @@ Use **Confirmation overdue** for shipments still awaiting a reply after the
 a generic email with a sign-in link. Booking transport and tracking the courier remain
 outside the application. Check outstanding shipments before locking the study. A locked
 study allows reading only.
+
+## Check site stock and request kits
+
+Start with a fresh demo so the five checked kits are still available.
+
+1. As `demo_client`, open **Kit resupply**. Choose **Shortages** and **Apply**.
+   Open `AUR-BASE` version 2 at `AURORA-01` site `S01`. The site has two usable kits
+   against a minimum of three and three scheduled visits in the next 30 days.
+2. Choose **Request kits**, enter five and the date needed, and submit. The site
+   account can cancel its own request until dispatch. Other accounts at the site
+   see the same stock but only their own requests.
+3. As **Accessioning and client services**, filter **Kit resupply** to **Open requests**.
+   Open the same version and choose **Accept request**. Acceptance leaves stock
+   available for other shipments. To decline instead, give a reason the site can see.
+4. On the accepted row choose **Send kits**, select the five checked codes, enter
+   `BOX-420` and check the dispatch time and address. Save the shipment.
+5. Return as `demo_client`. Follow the shipment link from the request and
+   confirm all five as **Received**. The site now has seven usable kits.
+   Choose **Record discard** on the stock page to record a discarded kit by its
+   kit code, category and reason. Its container codes can no longer be used.
+
+Study managers and supervisors can **Set minimum** for each site and approved kit
+version with a reason. A shortage means usable stock falls below that minimum or
+the number of scheduled visits from today through the following 29 days without
+a manifest or specimen. Check **Expiring in 30 days** separately. A kit may expire
+before the visit. Kits leave usable stock on their expiry date, when a component
+lot is quarantined, withdrawn or relabelled, on discard or on the first specimen link.
 
 ## Trace a container to its kit
 

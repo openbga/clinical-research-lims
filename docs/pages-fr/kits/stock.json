@@ -1,0 +1,53 @@
+{
+  "title": "Stock de kits du centre",
+  "purpose": "Consultez le stock et les demandes d’une version de kit dans un centre.",
+  "summary": "Consultez le stock et les demandes d’un centre. Les responsables d’étude et les superviseurs fixent le minimum, le personnel de réception et les superviseurs traitent les demandes.",
+  "tasks": [
+    {
+      "title": "Honorer une demande",
+      "steps": [
+        "Vérifiez l’étude, le centre, la version du kit, la quantité et la date souhaitée.",
+        "Sélectionnez [[Accepter la demande]] sur la bonne ligne.",
+        "Lors de l’expédition, sélectionnez [[Envoyer des kits]] sur cette ligne."
+      ]
+    },
+    {
+      "title": "Vérifier le minimum",
+      "steps": [
+        "Comparez les kits utilisables au nombre de visites à venir.",
+        "Sélectionnez [[Définir le minimum]] pour enregistrer une nouvelle cible."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "L’acceptation ne réserve aucun kit et ne déclenche aucun envoi.",
+    "L’auteur peut annuler même après acceptation, jusqu’à l’enregistrement de l’envoi.",
+    "L’auteur voit le motif indiqué dans [[Refuser la demande]]."
+  ],
+  "sections": [
+    {
+      "title": "Accès et demandes",
+      "paragraphs": [
+        "Le personnel de réception, les responsables d’étude et les superviseurs voient les études qui leur sont attribuées. Les administrateurs voient toutes les études. L’organisation, le centre et le lien avec l’étude doivent être actifs.",
+        "Les demandes apparaissent de la plus récente à la plus ancienne avec leur numéro, date et heure, statut, quantité, date souhaitée et remarque éventuelle. Une alerte apparaît dans les 30 jours précédant la date des demandes en cours. Le retard commence le lendemain selon l’heure du laboratoire.",
+        "Une étude verrouillée est en lecture seule. Si une demande change, vérifiez son statut actuel. L’expédition, le refus ou l’annulation clôt la demande. Le motif du refus s’affiche."
+      ]
+    },
+    {
+      "title": "Actions",
+      "paragraphs": [
+        "Les responsables d’étude et les superviseurs peuvent définir le minimum d’une version approuvée. Le personnel de réception et les superviseurs peuvent accepter immédiatement une demande en attente, expédier les kits après acceptation et ouvrir l’envoi. Les administrateurs peuvent effectuer toutes ces actions.",
+        "Seules les versions approuvées permettent l’acceptation et l’expédition. Le personnel de réception et les superviseurs peuvent refuser une demande en attente ou acceptée pour une version retirée. Le stock reste visible même sans demande."
+      ]
+    },
+    {
+      "title": "Stock et visites",
+      "paragraphs": [
+        "Les kits utilisables sont les kits contrôlés de la version approuvée dont le centre a confirmé la réception et qu’il conserve sans les avoir utilisés. Un lot de composant périmé, en quarantaine, retiré ou dont le numéro ou la date de péremption a changé exclut le kit.",
+        "Les péremptions à 30 jours comptent les kits utilisables dont la première date de péremption tombe dans ce délai. Le kit cesse d’être utilisable à cette date. Les kits envoyés au centre comptent comme utilisés dès qu’un récipient est lié à un échantillon, même avant sa réception. Les mises au rebut correspondent aux déclarations du centre.",
+        "Le minimum est la dernière cible définie pour ce centre et cette version. Un tiret indique l’absence de cible. Les visites comprennent celles prévues pour ce kit entre aujourd’hui et le 29ᵉ jour suivant inclus, sans manifeste ni échantillon. Il y a pénurie si le nombre de kits utilisables est inférieur au minimum ou au nombre de visites.",
+        "Les versions retirées n’ont ni stock utilisable ni visites à venir. Elles ne déclenchent pas d’alerte de pénurie."
+      ]
+    }
+  ]
+}

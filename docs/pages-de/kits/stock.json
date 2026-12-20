@@ -1,0 +1,53 @@
+{
+  "title": "Kit-Bestand im Zentrum",
+  "purpose": "Prüfen Sie Bestand und Anfragen für eine Kit-Version in einem Zentrum.",
+  "summary": "Prüfen Sie Bestand und Anfragen eines Zentrums. Studienmanagement und Laborleitung legen den Mindestbestand fest, Probeneingang und Laborleitung bearbeiten Anfragen.",
+  "tasks": [
+    {
+      "title": "Anfrage erfüllen",
+      "steps": [
+        "Prüfen Sie Studie, Zentrum, Kit-Version, Menge und Bedarfstermin.",
+        "Wählen Sie in der richtigen Zeile [[Anfrage annehmen]].",
+        "Wählen Sie beim Versand in dieser Zeile [[Kits versenden]]."
+      ]
+    },
+    {
+      "title": "Mindestbestand prüfen",
+      "steps": [
+        "Vergleichen Sie die verwendbaren Kits mit den anstehenden Visiten.",
+        "Wählen Sie [[Mindestbestand festlegen]], um den Zielwert zu ändern."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Annahme reserviert keine Kits und löst keinen Versand aus.",
+    "Bis Sie den Versand erfassen, kann die anfragende Person auch nach der Annahme stornieren.",
+    "Die anfragende Person sieht den Grund, den Sie unter [[Anfrage ablehnen]] angeben."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff und Anfragen",
+      "paragraphs": [
+        "Probeneingang, Studienmanagement und Laborleitung sehen die ihnen zugewiesenen Studien. Die Administration sieht alle Studien. Organisation, Zentrum und Studienzuordnung müssen aktiv sein.",
+        "Die neueste Anfrage steht zuerst. Jede Zeile zeigt Nummer und Zeitpunkt, Status, Menge, Bedarfstermin und optionalen Hinweis. Ab 30 Tagen vor dem Termin erscheint für offene Anfragen eine Warnung. Ab dem Folgetag nach Laborzeit sind sie überfällig.",
+        "Gesperrte Studien erlauben nur Lesezugriff. Prüfen Sie bei Änderungen den aktuellen Status. Versand, Ablehnung oder Stornierung schließen die Anfrage ab. Bei Ablehnung sehen Sie den Grund."
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "paragraphs": [
+        "Studienmanagement und Laborleitung können den Mindestbestand einer freigegebenen Version festlegen. Probeneingang und Laborleitung können eine ausstehende Anfrage sofort annehmen, eine angenommene Anfrage beliefern und die Sendung öffnen. Die Administration darf beides.",
+        "Nur freigegebene Versionen können angenommen und versendet werden. Probeneingang und Laborleitung können eine ausstehende oder angenommene Anfrage auch bei zurückgezogener Version ablehnen. Der Bestand ist auch ohne Anfragen sichtbar."
+      ]
+    },
+    {
+      "title": "Bestand und Visiten",
+      "paragraphs": [
+        "Verwendbar sind geprüfte Kits der freigegebenen Version, deren Empfang das Zentrum bestätigt hat und die dort noch unbenutzt vorliegen. Verfall, Quarantäne, Rücknahme oder Änderungen an Nummer oder Verfallsdatum einer Materialcharge schließen das Kit aus.",
+        "Der Verfall in 30 Tagen zählt verwendbare Kits, deren frühestes Verfallsdatum in diese Frist fällt. Ab dem Verfallsdatum zählt das Kit nicht mehr zum verwendbaren Bestand. Als verwendet zählen an das Zentrum versandte Kits, sobald ein Behälter mit einer Probe verknüpft ist, auch schon vor Probeneingang. Entsorgt zählt die im Zentrum erfassten Entsorgungen.",
+        "Der Mindestbestand ist der zuletzt festgelegte Zielwert für Zentrum und Version. Ein Strich bedeutet, dass kein Wert festgelegt wurde. Es zählen passende geplante Visiten von heute bis einschließlich 29 Tage nach heute ohne Manifest oder Probe. Es besteht ein Engpass, wenn die Zahl verwendbarer Kits unter dem Mindestbestand oder der Zahl der Visiten liegt.",
+        "Zurückgezogene Versionen haben weder verwendbaren Bestand noch anstehende Visiten. Sie lösen keine Engpasswarnungen aus."
+      ]
+    }
+  ]
+}

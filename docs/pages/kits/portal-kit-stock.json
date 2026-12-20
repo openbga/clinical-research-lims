@@ -1,0 +1,75 @@
+{
+  "id": "kits-portal-kit-stock",
+  "routes": [
+    "portal-kit-stock"
+  ],
+  "title": "Site kit stock",
+  "purpose": "Check one kit version and your requests at this site.",
+  "summary": "Compare usable kits with upcoming visits. Request more kits or record a kit your site discarded.",
+  "tasks": [
+    {
+      "title": "Request more kits",
+      "steps": [
+        "Check the site, kit version and upcoming visits.",
+        "Review your open requests.",
+        "Select [[Request kits]]."
+      ]
+    },
+    {
+      "title": "Report a discarded kit",
+      "steps": [
+        "Match the code on the kit to the shipment.",
+        "Select [[Record discard]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You see only requests made from your account.",
+    "[[Cancel request]] closes the request immediately, even after acceptance.",
+    "Sent kits count as usable only after the site confirms receipt and the kits meet stock requirements."
+  ],
+  "sections": [
+    {
+      "title": "Access and requests",
+      "paragraphs": [
+        "Your organization, site, study link and portal grant must be active. Stock counts cover the site. Requests include only those submitted from your account.",
+        "Each row shows the request number and time, status, quantity, date needed and optional note, newest request first. Open requests show a warning within 30 days of the date and are overdue the following day in laboratory time.",
+        "A locked study is read-only. If a request changes before you act, check its latest status. Sent, declined and cancelled requests are closed. A declined request shows the reason."
+      ]
+    },
+    {
+      "title": "Actions",
+      "paragraphs": [
+        "Request kits opens a form for this approved version, even if no shortage appears. Record discard is for an unused kit confirmed as received, including a retired version.",
+        "You can cancel your own pending or accepted requests until dispatch or refusal. For sent kits, open the shipment to check delivery. An empty list means your account has no requests for this site and version."
+      ]
+    },
+    {
+      "title": "Stock and visits",
+      "paragraphs": [
+        "Usable kits must have passed the batch check, still be approved and have a confirmed receipt at the site. Use or discard removes a kit from stock. A component lot also blocks a kit if it expires, is quarantined or withdrawn, or its number or expiry changes.",
+        "Expiring in 30 days counts usable kits whose earliest expiry falls within 30 days. Kits leave usable stock on the expiry date. A kit sent to this site counts as used once any container links to a specimen, even before receipt. The discarded count comes from site records.",
+        "The minimum is the latest target for this site and version. A dash means none set. Visits count scheduled visits for this version without a manifest or specimen, including today and the next 29 days. A shortage appears if usable stock is below the minimum or the number of visits.",
+        "Retired versions have no usable stock and no upcoming visits. They do not trigger shortage warnings."
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "clients/portal.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/stock.html",
+    "kits/stock.py",
+    "kits/shipments.py",
+    "studies/models.py",
+    "specimens/models.py",
+    "core/due.py",
+    "templates/includes/due_pill.html",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py"
+  ]
+}

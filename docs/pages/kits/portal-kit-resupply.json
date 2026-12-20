@@ -1,0 +1,73 @@
+{
+  "id": "kits-portal-kit-resupply",
+  "routes": [
+    "portal-kit-resupply"
+  ],
+  "title": "Kit resupply",
+  "purpose": "Compare site stock with upcoming visits.",
+  "summary": "Check whether your sites have enough usable kits. Open a kit version to request more or review your requests.",
+  "tasks": [
+    {
+      "title": "Find a shortage",
+      "steps": [
+        "Choose [[Shortages]] and select [[Apply]].",
+        "Compare usable stock with the minimum and the number of upcoming visits.",
+        "Select the kit code for the correct study and site."
+      ]
+    },
+    {
+      "title": "Follow up on requests",
+      "steps": [
+        "Choose [[Open requests]] and select [[Apply]].",
+        "Open a kit version to check quantities and dates."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Kits in transit do not count as usable stock.",
+    "Check the expiry count. Some kits may expire before a visit.",
+    "You see only your own requests, even when several accounts share a site."
+  ],
+  "sections": [
+    {
+      "title": "Access and versions",
+      "paragraphs": [
+        "Your organization, site, study link and portal grant must be active. Stock counts cover the site. Requests include only those submitted from your account.",
+        "Each row pairs a study site with an approved kit version, even with zero stock. Retired versions remain if a shipment or visible request exists. They count no usable kits, visits or shortages. Select the code to open site stock."
+      ]
+    },
+    {
+      "title": "Stock and visits",
+      "paragraphs": [
+        "Usable kits must have passed the batch check, still be approved and have a confirmed receipt at the site. Use or discard removes a kit from stock. A component lot also blocks a kit if it expires, is quarantined or withdrawn, or its number or expiry changes.",
+        "Expiring in 30 days counts usable kits whose earliest expiry falls within 30 days. Kits leave usable stock on the expiry date. A kit sent to this site counts as used once any container links to a specimen, even before receipt. The discarded count comes from site records.",
+        "The minimum is the latest target for this site and version. A dash means none set. Visits count scheduled visits for this version without a manifest or specimen, including today and the next 29 days. A shortage appears if usable stock is below the minimum or the number of visits."
+      ]
+    },
+    {
+      "title": "Search and filters",
+      "paragraphs": [
+        "Search by study code, site code or name, or kit code. All stock shows every match. Shortages and Open requests narrow the list. Open requests count pending and accepted requests. The largest count comes first by default.",
+        "Invalid filters show no rows. Clear filters to restore the list. If still empty, check access and kit approval. Sort by a heading, choose columns and display 25, 50 or 100 rows per page."
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "clients/portal.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/resupply.html",
+    "kits/stock.py",
+    "kits/shipments.py",
+    "studies/models.py",
+    "specimens/models.py",
+    "core/grids.py",
+    "core/lists.py",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py"
+  ]
+}

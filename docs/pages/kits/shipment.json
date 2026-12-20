@@ -33,7 +33,8 @@
       "paragraphs": [
         "Check the shipment number, study, site code and name, and number of kits. The destination is the address at dispatch. Use the courier reference and dispatch time to identify the package.",
         "Each kit code has an approved kit code and version, plus the earliest expiry at assembly. A dash means no expiry. Until confirmation, the shipment and all kits show Sent.",
-        "Confirmation adds the date received, confirmation time, kit outcomes and any notes. Received kits show At site. A missing or damaged kit changes the shipment to Confirmed with problems. Otherwise it shows Confirmed."
+        "Confirmation adds the date received, confirmation time, kit outcomes and any notes. Received kits show At site. A missing or damaged kit changes the shipment to Confirmed with problems. Otherwise it shows Confirmed.",
+        "If the site later records a discard, the kit shows Discarded. The original confirmation and shipment status stay unchanged."
       ]
     },
     {
@@ -56,6 +57,7 @@
     "kits/tests/test_shipments.py",
     "studies/locking.py",
     "config/settings.py",
-    "kits/templates/kits/shipment.html"
+    "kits/templates/kits/shipment.html",
+    "kits/resupply.py"
   ]
 }

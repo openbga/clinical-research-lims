@@ -12,7 +12,7 @@ from specimens.models import Specimen
 from studies.scheduling import register_participant
 from studies.services import enable_lab_kits
 
-from . import services, shipments
+from . import resupply, services, shipments
 from .assembly import assemble, review
 from .definitions import approve_definition, create_definition
 from .models import (
@@ -101,14 +101,57 @@ def seed_records(ctx):
     )
     _trace_examples(today, definition, lots, materials["KM-01"], manager, receiver, supervisor)
 
-    # Use the latest published baseline. Repeated lines can share the same lot.
-    batch = assemble(
+    def checked_batch(count):
+        # The preceding batch advanced the revision of each lot it used.
+        for lot in lots.values():
+            lot.refresh_from_db()
+        batch = assemble(
+            receiver,
+            definition,
+            count=count,
+            choices={line.pk: lots[line.material_id] for line in definition.lines.all()},
+        )
+        review(supervisor, batch, accepted=True)
+        return batch
+
+    _site_stock(today, definition, checked_batch(2), manager, receiver)
+    checked_batch(5)  # Ready to send when the site requests more.
+
+
+def _site_stock(today, definition, batch, manager, receiver):
+    """Two kits on hand for three upcoming baseline visits."""
+    link = definition.study.study_sites.get(code="S01")
+    shipment = shipments.dispatch(
         receiver,
-        definition,
-        count=5,
-        choices={line.pk: lots[line.material_id] for line in definition.lines.all()},
+        link,
+        kits=list(batch.kits.all()),
+        reference="AUR-BOX-02",
+        dispatched_at=timezone.now(),
+        expected_address=shipments.address(link.site),
     )
-    review(supervisor, batch, accepted=True)
+    shipments.confirm(
+        User.objects.get(username="demo_client"),
+        shipment,
+        received_on=timezone.localdate(shipment.dispatched_at),
+        outcomes={item.pk: (ShipmentOutcome.State.RECEIVED, "") for item in shipment.items.all()},
+    )
+    resupply.set_minimum(
+        manager,
+        link,
+        definition,
+        quantity=3,
+        expected_id=None,
+        reason="Keep three baseline kits at the site.",
+    )
+    for code, days in [("A-009", 7), ("A-010", 14), ("A-011", 21)]:
+        register_participant(
+            actor=manager,
+            study_id=link.study_id,
+            protocol_id=definition.plan.protocol_id,
+            site_id=link.site_id,
+            code=code,
+            reference_on=today + timedelta(days=days),
+        )
 
 
 def _previous_shipment(today, definition, link, lots, receiver, supervisor):
@@ -197,8 +240,6 @@ def _trace_examples(today, definition, lots, tubes, manager, receiver, superviso
     shipment = _previous_shipment(
         today, definition, link, {**lots, tubes.pk: previous}, receiver, supervisor
     )
-    for lot in lots.values():
-        lot.refresh_from_db()
     shipments.confirm(
         site,
         shipment,

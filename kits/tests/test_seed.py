@@ -7,6 +7,7 @@ from django.utils.html import strip_tags
 
 from accounts.models import User
 from core import seeding
+from kits import shipments, stock
 from kits.definitions import current_kit
 from kits.models import KitDefinition, Lot, Shipment
 from specimens.models import Discrepancy, Specimen
@@ -74,3 +75,20 @@ def test_kit_receipts_before_and_after_expiry(monkeypatch):
     assert kit.batch.assembled_at < kit.batch.review.reviewed_at < shipment.dispatched_at
     assert kit.batch.review.accepted and kit.batch.review.reviewer != kit.batch.assembler
     assert kit.batch.components.get(line=expired.kit_container.line).lot == lot
+
+
+@pytest.mark.django_db
+def test_site_shortage_and_five_kits_ready_for_resupply(monkeypatch):
+    monkeypatch.setenv("DEMO_PASSWORD", "example-demo-test-only")
+    monkeypatch.setattr(seeding, "SEED_APPS", ("clients", "studies", "kits"))
+    call_command("seed_demo", verbosity=0)
+    call_command("seed_demo", verbosity=0)
+    definition = KitDefinition.objects.get(code="AUR-BASE", version=2)
+    staff = User.objects.get(username="demo_client_services")
+    site = User.objects.get(username="demo_client")
+    for rows in (stock.rows(staff), stock.rows(site, portal=True)):
+        row = rows.get(code="S01", definition_id=definition.pk)
+        assert row.shortage
+        assert (row.usable, row.minimum, row.coming) == (2, 3, 3)
+        assert (row.expiring, row.used, row.discarded) == (2, 2, 0)
+    assert shipments.available_kits(staff).filter(batch__definition=definition).count() == 5

@@ -1,0 +1,44 @@
+{% extends layout %}
+{% load i18n ui %}
+{% block content %}
+{% panel title=page_title heading_id="stock" table=True hidden_title=True %}
+  {% grid_toolbar label=_("Filter site stock") grid="kits.resupply" %}
+  {% list_results items=page_obj noun=_("stock records") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No site stock to show") empty_body=_("Approved kits appear here for active study sites.") %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" data-vr-grid="kits.resupply" data-vr-grid-version="1" aria-labelledby="stock">
+        <thead><tr>
+          {% sort_header label=_("Kit code") asc="kit" desc="-kit" col="kit" locked=True %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% sort_header label=_("Site") asc="site" desc="-site" col="site" %}
+          {% sort_header label=_("Usable") asc="usable" desc="-usable" col="usable" %}
+          {% sort_header label=_("Minimum") asc="minimum" desc="-minimum" col="minimum" %}
+          {% sort_header label=_("Visits in 30 days") asc="visits" desc="-visits" col="visits" %}
+          {% sort_header label=_("Open requests") asc="requests" desc="-requests" col="requests" %}
+          {% sort_header label=_("Expiring in 30 days") asc="expiring" desc="-expiring" col="expiring" priority="low" %}
+          {% sort_header label=_("Used") asc="used" desc="-used" col="used" priority="low" %}
+          {% sort_header label=_("Discarded") asc="discarded" desc="-discarded" col="discarded" priority="low" %}
+        </tr></thead>
+        {% chosen_query_string as list_query %}
+        <tbody>{% for row in page_obj %}
+          <tr>
+            <th scope="row" class="vr-wrap vr-break-anywhere">
+              <a class="vr-row-link" href="{% url detail_route row.pk row.definition_id %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ row.kit_code }} · {% translate "Version" %} {{ row.version }}</a>
+              {% if row.shortage %}{% status label=_("Shortage") tone="warning" %}
+              {% elif row.kit_state == "retired" %}{% translate "Retired" context "kit status" %}{% endif %}
+            </th>
+            <td class="vr-wrap vr-break-anywhere">{{ row.study.code }}</td>
+            <td class="vr-wrap vr-break-anywhere">{{ row.code }} · {{ row.site.name }}</td>
+            <td>{{ row.usable }}</td>
+            <td>{% if row.minimum_id %}{{ row.minimum }}{% else %}—{% endif %}</td>
+            <td>{{ row.coming }}</td>
+            <td>{{ row.open_requests }}</td>
+            <td>{{ row.expiring }}</td>
+            <td>{{ row.used }}</td>
+            <td>{{ row.discarded }}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table>
+    </div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

@@ -437,7 +437,17 @@ def _research_dialog_paths():
         received_on=timezone.localdate(),
         outcomes={damaged.pk: ("damaged", "Broken seal")},
     )
+    from kits import resupply
+
+    baseline = KitDefinition.objects.get(code="AUR-BASE", version=2)
+    order = resupply.request_kits(
+        portal_user, link, baseline, quantity=1, needed_by=timezone.localdate(), note=""
+    )
+    resupply.accept(supervisor, order)
     staff_targets = {
+        "kit-minimum": [link.pk, baseline.pk],
+        "kit-fulfil": [order.pk],
+        "kit-decline": [order.pk],
         "kit-send": [],
         "kit-resolve": [damaged.pk],
         "kit-assemble": [KitDefinition.objects.get(code="AUR-BASE", version=2).pk],
@@ -523,6 +533,8 @@ def _research_dialog_paths():
         "transfer-prior-delivery": [prepared.pk],
     }
     portal_paths = {
+        "portal-kit-request": reverse("portal-kit-request", args=[link.pk, baseline.pk]),
+        "portal-kit-discard": reverse("portal-kit-discard", args=[link.pk, baseline.pk]),
         "portal-kit-confirm": reverse("portal-kit-confirm", args=[pending_box.pk]),
         "portal-dispatch": reverse("portal-dispatch", args=[pending.pk]),
         "portal-answer": reverse("portal-answer", args=[question.pk]),

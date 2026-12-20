@@ -128,6 +128,7 @@ def _kit_containers(visit, codes):
     return ContainerCode.objects.filter(
         kit__batch__definition__study_id=visit.participant.study_id,
         kit__batch__review__accepted=True,
+        kit__shipment_item__discard__isnull=True,
     ).in_bulk(candidates, field_name="code")
 
 

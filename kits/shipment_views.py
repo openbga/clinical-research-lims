@@ -142,7 +142,7 @@ def incoming(request):
 
 def _detail(request, records, pk, *, portal):
     rows = _records(records)
-    items = ShipmentItem.objects.select_related("kit__batch__definition", "outcome")
+    items = ShipmentItem.objects.select_related("kit__batch__definition", "outcome", "discard")
     if not portal:
         rows = rows.select_related("sender", "receipt__confirmed_by")
         items = items.select_related("resolution__actor")

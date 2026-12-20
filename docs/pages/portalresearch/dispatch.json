@@ -94,7 +94,7 @@
         },
         {
           "label": "Kit code",
-          "description": "Enter the code printed on the container. A matching code from a checked kit for this study links the container and marks the kit used. Unchecked, void, duplicate and other studies’ reserved codes are unavailable."
+          "description": "Enter the code printed on the container. A matching code from a checked kit for this study links the container and marks the kit used. Unchecked, void, duplicate and other studies’ reserved codes are unavailable. Container codes from discarded kits stay reserved and cannot be used."
         }
       ],
       "paragraphs": [
@@ -123,6 +123,8 @@
     "studies/templates/studies/locked_form.html",
     "specimens/templatetags/specimen_ui.py",
     "e2e/test_grouped_dispatch.py",
-    "specimens/tests/test_kit_tracing.py"
+    "specimens/tests/test_kit_tracing.py",
+    "kits/models.py",
+    "kits/resupply.py"
   ]
 }

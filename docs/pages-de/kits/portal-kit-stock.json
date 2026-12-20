@@ -1,0 +1,53 @@
+{
+  "title": "Kit-Bestand im Zentrum",
+  "purpose": "Prüfen Sie eine Kit-Version und Ihre Anfragen für dieses Zentrum.",
+  "summary": "Vergleichen Sie den verwendbaren Bestand mit den anstehenden Visiten. Fordern Sie weitere Kits an oder erfassen Sie ein entsorgtes Kit.",
+  "tasks": [
+    {
+      "title": "Weitere Kits anfordern",
+      "steps": [
+        "Prüfen Sie Zentrum, Kit-Version und anstehende Visiten.",
+        "Prüfen Sie Ihre offenen Anfragen.",
+        "Wählen Sie [[Kits anfordern]]."
+      ]
+    },
+    {
+      "title": "Entsorgung melden",
+      "steps": [
+        "Gleichen Sie den Kit-Code mit der Sendung ab.",
+        "Wählen Sie [[Entsorgung erfassen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sie sehen nur Anfragen Ihres Kontos.",
+    "[[Anfrage stornieren]] schließt die Anfrage sofort, auch nach der Annahme.",
+    "Versandte Kits zählen erst nach Empfangsbestätigung und bei erfüllten Bestandskriterien als verwendbar."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff und Anfragen",
+      "paragraphs": [
+        "Organisation, Zentrum, Studienzuordnung und Portalzugriff müssen aktiv sein. Der Bestand gilt für das ganze Zentrum. Sie sehen nur Anfragen Ihres eigenen Kontos.",
+        "Die neueste Anfrage steht zuerst. Jede Zeile zeigt Nummer und Zeitpunkt, Status, Menge, Bedarfstermin und optionalen Hinweis. Ab 30 Tagen vor dem Termin erscheint für offene Anfragen eine Warnung. Ab dem Folgetag nach Laborzeit sind sie überfällig.",
+        "Gesperrte Studien erlauben nur Lesezugriff. Prüfen Sie bei Änderungen den aktuellen Status. Versand, Ablehnung oder Stornierung schließen die Anfrage ab. Bei Ablehnung sehen Sie den Grund."
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "paragraphs": [
+        "Kits anfordern öffnet das Formular für diese freigegebene Version auch ohne Engpass. Entsorgung erfassen gilt für ein unbenutztes, als erhalten bestätigtes Kit, auch bei zurückgezogener Version.",
+        "Sie können Ihre ausstehenden oder angenommenen Anfragen bis zum Versand oder zur Ablehnung stornieren. Öffnen Sie die Sendung, um die Lieferung zu prüfen. Bei leerer Liste liegen für dieses Zentrum und diese Version keine Anfragen Ihres Kontos vor."
+      ]
+    },
+    {
+      "title": "Bestand und Visiten",
+      "paragraphs": [
+        "Verwendbar sind geprüfte Kits der freigegebenen Version, deren Empfang das Zentrum bestätigt hat und die dort noch unbenutzt vorliegen. Verfall, Quarantäne, Rücknahme oder Änderungen an Nummer oder Verfallsdatum einer Materialcharge schließen das Kit aus.",
+        "Der Verfall in 30 Tagen zählt verwendbare Kits, deren frühestes Verfallsdatum in diese Frist fällt. Ab dem Verfallsdatum zählt das Kit nicht mehr zum verwendbaren Bestand. Als verwendet zählen an das Zentrum versandte Kits, sobald ein Behälter mit einer Probe verknüpft ist, auch schon vor Probeneingang. Entsorgt zählt die im Zentrum erfassten Entsorgungen.",
+        "Der Mindestbestand ist der zuletzt festgelegte Zielwert für Zentrum und Version. Ein Strich bedeutet, dass kein Wert festgelegt wurde. Es zählen passende geplante Visiten von heute bis einschließlich 29 Tage nach heute ohne Manifest oder Probe. Es besteht ein Engpass, wenn die Zahl verwendbarer Kits unter dem Mindestbestand oder der Zahl der Visiten liegt.",
+        "Zurückgezogene Versionen haben weder verwendbaren Bestand noch anstehende Visiten. Sie lösen keine Engpasswarnungen aus."
+      ]
+    }
+  ]
+}

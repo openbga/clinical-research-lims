@@ -63,9 +63,13 @@ class DestinationForm(StyledForm, forms.Form):
 
 
 class KitSelect(RemoteSelectMultiple):
+    definition_id = None
+
     def build_attrs(self, base_attrs, extra_attrs=None):
         attrs = super().build_attrs(base_attrs, extra_attrs)
         attrs["data-vr-lookup"] += f"?study={self.study_id}"
+        if self.definition_id:
+            attrs["data-vr-lookup"] += f"&definition={self.definition_id}"
         return attrs
 
 
@@ -88,7 +92,7 @@ class SendForm(StyledForm, forms.Form):
         widget=forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
     )
 
-    def __init__(self, data, user, link):
+    def __init__(self, data, user, link, *, definition_id=None):
         super().__init__(data)
         protect_form(self, link.site)
         field = self.fields["kits"]
@@ -98,6 +102,9 @@ class SendForm(StyledForm, forms.Form):
             .filter(batch__definition__study=link.study)
             .select_related("batch__definition")
         )
+        if definition_id:
+            field.widget.definition_id = definition_id
+            field.queryset = field.queryset.filter(batch__definition_id=definition_id)
         field.label_from_instance = LOOKUPS["ready-kits"].label
 
 

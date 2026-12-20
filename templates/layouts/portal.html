@@ -19,6 +19,7 @@ core/templatetags/navigation.py (PORTAL_NAV); Home is current on the landing pag
       {% portal_nav_item "portal-home" %}
       {% portal_nav_item "research-portal" %}
       {% portal_nav_item "portal-kits" %}
+      {% portal_nav_item "portal-kit-resupply" %}
       {% portal_results_available user as has_results %}
       {% if has_results %}{% portal_nav_item "portal-results" %}{% endif %}
     </ul>

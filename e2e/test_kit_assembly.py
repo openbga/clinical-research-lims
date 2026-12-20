@@ -14,7 +14,7 @@ def test_assemble_and_check(page, demo, view):
     seeded = KitBatch.objects.distinct().get(kits__shipment_item__isnull=True)
     assert seeded.review.accepted and seeded.review.reviewer != seeded.assembler
     assert seeded.kits.count() == 5
-    assert Lot.objects.get(number="KT-101").quantity == 110
+    assert Lot.objects.get(number="KT-101").quantity == 106
     sign_in(page, "demo_client_services", demo.password)
     page.goto(reverse("kit-materials"))
     page.get_by_role("link", name="Kit batches").press("Enter")
@@ -28,7 +28,7 @@ def test_assemble_and_check(page, demo, view):
     dialog.get_by_role("button", name="Assemble kits").press("Enter")
     expect(page.get_by_text("Another account must", exact=False)).to_be_visible()
     expect(page.get_by_role("button", name="Check batch")).to_have_count(0)
-    assert Lot.objects.get(number="KT-101").quantity == 100
+    assert Lot.objects.get(number="KT-101").quantity == 96
     url = page.url
     page.get_by_role("button", name="Issue labels").press("Enter")
     labels = page.locator(".vr-kit-label")

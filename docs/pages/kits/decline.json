@@ -1,0 +1,53 @@
+{
+  "id": "kits-decline",
+  "routes": [
+    "kit-decline"
+  ],
+  "title": "Decline request",
+  "purpose": "Explain why the laboratory cannot fill a request.",
+  "summary": "Receiving staff and supervisors can close an open kit request and tell the requester why.",
+  "tasks": [
+    {
+      "title": "Decline an open request",
+      "steps": [
+        "Verify the site, kit version and quantity.",
+        "Enter a [[Reason]] the requester can read.",
+        "Select [[Decline request]]."
+      ]
+    },
+    {
+      "title": "Keep the request open",
+      "steps": [
+        "Select [[Cancel]].",
+        "Check the available kits before deciding."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can decline an accepted request until it is sent or cancelled.",
+    "Declining leaves stock unchanged.",
+    "Omit internal comments, participant codes and personal details."
+  ],
+  "sections": [
+    {
+      "title": "Reason and decision",
+      "paragraphs": [
+        "A reason of up to 500 characters is required. It stays with the request and appears in the requester’s portal. Declining closes this request permanently.",
+        "Assigned receiving staff and supervisors, and administrators across studies, can decline while the study is open and the site active. If the request has closed, reload the site stock to see its status."
+      ]
+    }
+  ],
+  "sources": [
+    "kits/urls.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/resupply_form.html",
+    "kits/services.py",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py"
+  ]
+}

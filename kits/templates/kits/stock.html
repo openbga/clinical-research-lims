@@ -1,0 +1,79 @@
+{% extends layout %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("Kit resupply") section_url=back current=page_title %}{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if row.shortage %}{% status label=_("Shortage") tone="warning" %}
+    {% elif row.kit_state == "retired" %}{% translate "Retired" context "kit status" %}
+    {% else %}{% translate "Approved" context "kit status" %}{% endif %}</li>
+  <li class="vr-break-anywhere">{{ row.study.code }}</li>
+  <li class="vr-break-anywhere">{{ row.code }} · {{ row.site.name }}</li>
+  <li class="vr-break-anywhere">{{ row.kit_code }} · {% translate "Version" %} {{ row.version }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if not locked %}
+    {% if portal %}
+      <a class="btn btn-outline-secondary" href="{% url 'portal-kit-discard' row.pk row.definition_id %}">{% translate "Record discard" %}</a>
+      {% if row.kit_state == "approved" %}<a class="btn btn-primary" href="{% url 'portal-kit-request' row.pk row.definition_id %}">{% translate "Request kits" %}</a>{% endif %}
+    {% elif manage and row.kit_state == "approved" %}
+      <a class="btn btn-primary" href="{% url 'kit-minimum' row.pk row.definition_id %}">{% translate "Set minimum" %}</a>
+    {% endif %}
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
+  {% record_layout %}
+    {% fill lead %}
+      {% panel title=_("Stock") %}
+        <dl class="vr-facts">
+          {% fact label=_("Usable") value=row.usable %}
+          {% fact label=_("Minimum") %}{% if row.minimum_id %}{{ row.minimum }}{% else %}—{% endif %}{% endfact %}
+          {% fact label=_("Visits in 30 days") value=row.coming %}
+          {% fact label=_("Expiring in 30 days") value=row.expiring %}
+          {% fact label=_("Used") value=row.used %}
+          {% fact label=_("Discarded") value=row.discarded %}
+        </dl>
+      {% endpanel %}
+    {% endfill %}
+    {% if portal %}{% translate "My requests" as heading %}{% else %}{% translate "Resupply requests" as heading %}{% endif %}
+    {% panel title=heading heading_id="requests" table=True %}
+      {% if orders %}
+        <div class="vr-table-wrap"><table class="table vr-table" aria-labelledby="requests">
+          <thead><tr>
+            <th scope="col">{% translate "Request" %}</th>
+            <th scope="col">{% translate "Status" %}</th>
+            <th scope="col">{% translate "Quantity" %}</th>
+            <th scope="col">{% translate "Needed by" %}</th>
+            <th scope="col">{% translate "Note" %}</th>
+            <th scope="col">{% translate "Actions" %}</th>
+          </tr></thead>
+          <tbody>{% for order in orders %}
+            <tr>
+              <th scope="row">{{ order.pk }} · {{ order.requested_at|date:"Y-m-d H:i T" }}</th>
+              <td class="vr-wrap vr-break-anywhere">{{ order.status }}{% if order.reason %}<br>{{ order.reason }}{% endif %}</td>
+              <td>{{ order.quantity }}</td>
+              <td class="vr-wrap">{{ order.needed_by|date:"Y-m-d" }}{% if order.is_open %}<br>{% due_pill due=order.needed_by plain=True %}{% endif %}</td>
+              <td class="vr-wrap vr-break-anywhere">{{ order.note|default:"—" }}</td>
+              <td class="vr-wrap">
+                {% if order.shipment_id %}
+                  {% if portal or receive %}<a href="{% url shipment_route order.shipment_id %}">{% translate "Shipment" %} {{ order.shipment_id }}</a>
+                  {% else %}{% translate "Shipment" %} {{ order.shipment_id }}{% endif %}
+                {% elif order.is_open and not locked and portal %}
+                  {% post_button action=request.path name="order" value=order.pk label=_("Cancel request") small=True variant="danger" %}
+                {% elif order.is_open and not locked and receive %}
+                  {% if row.kit_state == "approved" %}
+                    {% if order.state == "requested" %}
+                      {% post_button action=request.path name="order" value=order.pk label=_("Accept request") small=True %}
+                    {% else %}
+                      <a class="btn btn-sm btn-outline-secondary" href="{% url 'kit-fulfil' order.pk %}">{% translate "Send kits" %}</a>
+                    {% endif %}
+                  {% endif %}
+                  <a class="btn btn-sm btn-outline-danger" href="{% url 'kit-decline' order.pk %}">{% translate "Decline request" %}</a>
+                {% else %}—{% endif %}
+              </td>
+            </tr>
+          {% endfor %}</tbody>
+        </table></div>
+      {% else %}{% empty_state title=_("No requests yet") %}{% endif %}
+    {% endpanel %}
+  {% endrecord_layout %}
+{% endblock %}

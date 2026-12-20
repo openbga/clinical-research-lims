@@ -44,12 +44,14 @@ def list_response(
     extra=None,
     refine=None,
     prepare_page=None,
+    row_key=("pk",),
 ):
     """Render `template` with one page of `queryset`, filtered by `form_class` from the query
     string. `filter_fields` maps a filter field to the ORM path it must equal; `date_fields` holds
     (prefix, path) pairs for `<prefix>_from` / `<prefix>_to`; `refine(queryset, cleaned_data)`
     applies any filter that is not a plain match. An invalid filter shows no rows, never all.
-    `prepare_page(rows)` returns the current page rows after bulk loading related details."""
+    `prepare_page(rows)` returns the current page rows after bulk loading related details.
+    Use a composite row_key for joins that return several rows per primary key."""
     try:
         grid = GridRequest.parse(request.GET, columns, default_sort)
     except ValueError as exc:
@@ -79,7 +81,7 @@ def list_response(
     else:
         queryset = queryset.none()
     chips = active_filters(request, form)
-    page = grid.page(queryset, columns)
+    page = grid.page(queryset, columns, row_key=row_key)
     if prepare_page:
         page.object_list = prepare_page(page.object_list)
     return render(
