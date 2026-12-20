@@ -64,6 +64,7 @@ NON_PAGE_ROUTES = {
     "portal-report-download",
     "study-report-download",
     "portal-correction-seen",
+    "retained-manifest",
     "storage-download",
     "result-template",
     "instrument-template",

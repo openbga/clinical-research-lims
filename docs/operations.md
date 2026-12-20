@@ -269,6 +269,11 @@ analysis or move a container without checking its disposition history. If you ro
 keep the migrated schema and pause specimen changes, result entry and imports until
 every worker supports disposition again.
 
+Apply specimens migration 0009 before packing retained shipments. Replace older
+workers first. They can record individual disposition for a container that a
+shipment reserves. Pause disposition if rolling back to an earlier version, keep
+the shipment tables and generate a fresh specimen inventory after upgrading.
+
 ## Deploying alert limits
 
 Apply studies migration 0013 and results migration 0011. Finish replacing older workers

@@ -64,7 +64,7 @@ def detail(request, study_id, pk):
 def download(request, study_id, pk):
     actor, study = _study(request, study_id, RECEIVE_ROLES)
     sent = get_object_or_404(RetainedDispatch, shipment__instruction__study=study, shipment_id=pk)
-    data = bytes(sent.manifest)
+    data = outbound.verified_manifest(sent)
     access.note(request, AccessKind.FILE, target=sent)
     return file_response(
         data, content_type="text/csv; charset=utf-8", size=len(data), filename="manifest.csv"

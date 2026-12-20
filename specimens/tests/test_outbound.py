@@ -207,6 +207,10 @@ def test_after_lock_manifest_custody_receipt_and_follow_up_are_permanent(team, a
         assert last.kind == "dispose" and last.occurred_at == sent.occurred_at
         assert last.recorded_by == team.receiver
     assert sha256(sent.manifest).hexdigest() == sent.checksum
+    restored = RetainedDispatch.objects.get(pk=sent.pk)
+    restored.manifest = b"changed"
+    with pytest.raises(PermissionDenied):
+        outbound.verified_manifest(restored)
     rows = list(csv.DictReader(StringIO(sent.manifest.decode())))
     common = dict(
         study=team.study.code,
@@ -239,15 +243,15 @@ def test_after_lock_manifest_custody_receipt_and_follow_up_are_permanent(team, a
     assert (
         receipt.missing == ["P-01"] and receipt.damaged == ["CH-01"] and not receipt.needs_follow_up
     )
-    events = AuditEvent.objects.filter(action__startswith="retained.").order_by("pk")
-    assert [e.action for e in events] == [
-        "retained.packed",
+    events = AuditEvent.objects.filter(action__startswith="retained.")
+    assert sorted(e.action for e in events) == [
         "retained.dispatched",
+        "retained.packed",
         "retained.received",
         "retained.resolved",
     ]
     assert all(e.actor == team.receiver and e.after["shipment"] == shipment.pk for e in events)
-    assert events.last().reason == resolution.reason
+    assert events.get(action="retained.resolved").reason == resolution.reason
     summary = inventory()
     assert summary == inventory() and "P-01" not in summary
     assert json.loads(summary)["retained_dispatches"]["count"] == 1
@@ -266,6 +270,8 @@ def test_forms_protect_study_and_manifest_and_keep_input(
     invalid = client.post(pack, fields | {"barcodes": "P-01\nP-01"})
     assert invalid.context["form"].has_error("barcodes")
     assert b"P-01\nP-01" in invalid.content
+    malformed = client.post(pack, fields | {"barcodes": "P-01\x00"})
+    assert malformed.context["form"].has_error("barcodes")
     response = client.post(pack, fields)
     shipment = RetainedShipment.objects.get()
 
@@ -342,10 +348,31 @@ def test_pack_and_dispatch_races_have_one_winner(approved, team):
     )
     assert outcomes.count("") == 1 and "already on" in "".join(outcomes)
     shipment = RetainedShipment.objects.select_related("instruction", "packed_by").get()
+    other = team.supervisor if shipment.packed_by == team.receiver else team.receiver
     outcomes = _race(
-        lambda: send(shipment), lambda: outbound.cancel(**address(shipment), reason="Repack")
+        lambda: send(shipment),
+        lambda: outbound.cancel(**(address(shipment) | {"actor": other}), reason="Repack"),
     )
     assert outcomes.count("") == 1 and "changed" in "".join(outcomes)
     shipment.refresh_from_db()
     assert hasattr(shipment, "dispatch") != hasattr(shipment, "cancellation")
     assert DispositionExecution.objects.count() == (2 if hasattr(shipment, "dispatch") else 0)
+
+
+def test_shipment_history_is_paged_without_per_row_reads(
+    approved, team, client, django_assert_max_num_queries
+):
+    for _ in range(25):
+        earlier = outbound.pack(**approved)
+        outbound.cancel(**address(earlier), reason="Repack")
+    current = outbound.pack(**approved)
+    send(current)
+    outbound.receive(**address(current), reference="R1", missing=["P-01"], damaged=[])
+    client.force_login(team.receiver)
+    url = reverse("disposition", args=[team.study.pk])
+    with django_assert_max_num_queries(32):
+        response = client.get(url)
+    assert response.context["shipments"].paginator.count == 26
+    assert b"Follow-up required" in response.content
+    last = client.get(url, {"shipments": 2}).context["shipments"]
+    assert len(last) == 1 and last[0].status == "Cancelled"

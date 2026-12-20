@@ -7,6 +7,7 @@ from io import StringIO
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils.translation import gettext as _
+from django.views.decorators.debug import sensitive_variables
 
 from accounts.acting import hold_actor
 from core.audit import record_event
@@ -24,6 +25,7 @@ from .models import (
     RetainedResolution,
     RetainedShipment,
     Specimen,
+    validate_barcode,
 )
 from .permissions import RECEIVE_ROLES
 from .services import STALE, _check_time, _text
@@ -66,6 +68,9 @@ def pack(*, actor, study_id, instruction_id, barcodes, condition, site_code=""):
         raise ValidationError(
             {"barcodes": _("Enter at least one barcode and list each only once.")}
         )
+
+    for barcode in barcodes:
+        validate_barcode(barcode)
 
     specimens = Specimen.objects.filter(
         visit__participant__study=study,
@@ -135,6 +140,16 @@ def cancel(*, actor, study_id, shipment_id, reason):
     return cancellation
 
 
+@sensitive_variables()
+def verified_manifest(sent):
+    """Read only after authorization, in the same snapshot as the access decision."""
+    data = bytes(sent.manifest)
+    if sha256(data).hexdigest() != sent.checksum:
+        raise PermissionDenied
+    return data
+
+
+@sensitive_variables()
 def _manifest(study, shipment, specimens):
     sites = dict(study.study_sites.values_list("site_id", "code"))
     output = StringIO()
@@ -177,6 +192,7 @@ def _manifest(study, shipment, specimens):
 
 
 @transaction.atomic
+@sensitive_variables()
 def dispatch(*, actor, study_id, shipment_id, courier_reference, occurred_at):
     actor, study, shipment = _change(actor, study_id, shipment_id)
     if not shipment.packing:

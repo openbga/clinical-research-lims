@@ -11,10 +11,9 @@ ONE_PER_LINE = _("Enter one barcode per line, exactly as shown.")
 
 
 class BarcodesField(forms.CharField):
-    widget = forms.Textarea
-
-    def to_python(self, value):
-        return [line.strip() for line in super().to_python(value).splitlines() if line.strip()]
+    def clean(self, value):
+        text = super().clean(value)
+        return [line.strip() for line in text.splitlines() if line.strip()]
 
 
 class PackForm(SpecimenForm):
