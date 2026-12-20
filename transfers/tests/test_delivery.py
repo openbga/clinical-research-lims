@@ -293,12 +293,13 @@ def test_postgres_preserves_spec_rows_and_decisions(prepared):
         Event.objects.all().delete()
 
 
-def test_fresh_seed_shows_two_studies_and_no_duplicate_issues(monkeypatch):
+def test_fresh_seed_shows_three_studies_and_no_duplicate_issues(monkeypatch):
     monkeypatch.setenv("DEMO_PASSWORD", "synthetic-laboratory-example")
     monkeypatch.delenv("DEMO_ADMIN_PASSWORD", raising=False)
     call_command("seed_demo", verbosity=0)
     manager = User.objects.get(username="demo_data_manager")
-    aurora, orbit = study_queue(manager)
+    aurora, orbit, zenith = study_queue(manager)
+    assert zenith.code == "ZENITH-03" and not zenith.has_results
     assert aurora.code == "AURORA-01" and aurora.has_results
     assert orbit.code == "ORBIT-02" and orbit.awaiting_response
     plan = preview(manager, aurora)

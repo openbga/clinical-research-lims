@@ -150,5 +150,8 @@ def seed_records(ctx):
         label="1.1",
         reason="Demonstration draft for reviewing visit windows.",
     )
-    ctx.created["studies"] = {s.code: s for s in [aurora, orbit]}
+    # Enrollment ended before the first participant. All closeout checks are clear.
+    zenith = _create(manager, "ZENITH-03", "Zenith feasibility study", "Example University", [main])
+    _initial_schedule(manager, zenith)
+    ctx.created["studies"] = {s.code: s for s in [aurora, orbit, zenith]}
     ctx.created["visits"] = visits

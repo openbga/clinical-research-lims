@@ -8,6 +8,7 @@
       "steps": [
         "Gleichen Sie Dateiname, Studie und Sponsor oberhalb des Formulars mit Ihrem Liefernachweis ab.",
         "Geben Sie unter [[Lieferreferenz]] den Code ein, der auf den externen Liefernachweis verweist.",
+        "Geben Sie zum Signieren auf Aufforderung [[Ihr Passwort]] erneut ein.",
         "Wählen Sie [[Übergabe dokumentieren]]. Der Transfer erhält den Status „Antwort ausstehend“."
       ]
     },
@@ -39,6 +40,10 @@
         {
           "label": "Lieferreferenz",
           "description": "Pflichtfeld. Geben Sie den externen Liefercode mit bis zu 120 Zeichen ein. Der Code soll den Nachweis für die genaue versandte Datei, ihr Format und ihre SHA-256-Prüfsumme auffindbar machen. Lassen Sie Namen und Angaben zu teilnehmenden Personen weg."
+        },
+        {
+          "label": "Ihr Passwort",
+          "description": "Bei Signaturpflicht geben Sie zur Genehmigung dieser Übergabe Ihr aktuelles Passwort ein. Prüfen Sie vor dem Signieren die Transfernummer, die Anzahl der Freigaben und die SHA-256-Prüfsumme der CSV-Datei. Das EDC-Paket hat eine eigene Prüfsumme. Öffnen Sie bei geänderter Signaturregel das Formular erneut. Bei falschem Passwort wird die Entscheidung nicht gespeichert. Geben Sie das Passwort erneut ein."
         },
         {
           "label": "Übergabe dokumentieren",

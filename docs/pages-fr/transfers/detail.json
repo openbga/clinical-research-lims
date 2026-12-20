@@ -9,7 +9,7 @@
         "Vérifiez le numéro du transfert, l’étude et le promoteur. Contrôlez les [[Résultats figés]] et la [[Spécification du fichier]].",
         "Dans [[Fichier de transfert]], choisissez [[Télécharger le CSV]] ou [[Télécharger le paquet EDC]] selon l’accord. Vérifiez la somme SHA-256 du fichier.",
         "Livrez la copie exacte par le canal convenu.",
-        "Sélectionnez [[Consigner la remise]] et saisissez la référence de livraison."
+        "Sélectionnez [[Consigner la remise]] et saisissez la référence de livraison. Si le formulaire le demande, signez avec votre mot de passe."
       ]
     },
     {
@@ -124,7 +124,7 @@
         },
         {
           "label": "Fichier indisponible",
-          "description": "Si le CSV reconstitué échoue au contrôle de sécurité ou de somme de contrôle, les téléchargements et la remise ordinaire sont refusés. Le personnel autorisé peut consulter les lignes enregistrées et l’historique."
+          "description": "Si le CSV reconstitué échoue au contrôle de sécurité ou de somme de contrôle, les téléchargements et la remise ordinaire sont refusés. Si la signature est obligatoire, il est aussi impossible de consigner une livraison antérieure. Le personnel autorisé peut consulter les lignes enregistrées et l’historique."
         },
         {
           "label": "Résultats historiques",
@@ -254,7 +254,9 @@
       "title": "Historique",
       "paragraphs": [
         "Consultez le compte, la date et l’heure de la préparation et de chaque action ultérieure. La remise et la réponse du promoteur comportent leur référence externe. Un rejet ou une annulation comporte son motif.",
-        "Livraison antérieure consignée identifie une livraison externe consignée après coup. L’historique indique l’heure de consignation et, à la ligne Livraison le, l’heure réelle du justificatif externe."
+        "Livraison antérieure consignée identifie une livraison externe consignée après coup. L’historique indique l’heure de consignation et, à la ligne Livraison le, l’heure réelle du justificatif externe.",
+        "Si la signature est obligatoire, vous approuvez l’enregistrement de la remise de ce lot avec la somme de contrôle du CSV et le nombre de libérations. La réponse du promoteur reste distincte. Pour une livraison antérieure, l’heure de signature est celle de la saisie. L’heure de livraison reste celle du justificatif externe.",
+        "« Approuvée » indique qui a signé et quand. Le nom reste celui enregistré au moment de la signature. « Les données signées concordent » signifie que la signature et sa somme de contrôle correspondent à l’enregistrement. Si « Signature non concordante » apparaît, consultez l’administration avant de vous fier à la décision. Les signatures antérieures restent visibles après désactivation."
       ]
     }
   ]

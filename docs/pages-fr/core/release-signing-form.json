@@ -1,7 +1,7 @@
 {
   "title": "Modifier les signatures des résultats",
-  "purpose": "Choisissez si les réviseurs doivent signer chaque résultat qu’ils libèrent.",
-  "summary": "Le rôle Administration permet d’exiger une signature à chaque libération de résultat. Indiquez un motif à chaque modification de la règle.",
+  "purpose": "Choisissez si le personnel doit signer les libérations de résultats, les verrouillages et réouvertures d’études et les remises au promoteur.",
+  "summary": "L’administration peut exiger une signature pour libérer un résultat, verrouiller ou rouvrir une étude et consigner une remise au promoteur dans toutes les études. Indiquez le motif de chaque changement.",
   "tasks": [
     {
       "title": "Exiger les signatures",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "title": "Autoriser les libérations sans signature",
+      "title": "Désactiver l’obligation de signature",
       "steps": [
         "Décochez la case, indiquez un [[Motif]] et sélectionnez [[Enregistrer les modifications]]."
       ]
@@ -26,8 +26,8 @@
     }
   ],
   "good_to_know": [
-    "Les libérations antérieures gardent leur statut initial. Désactiver les signatures préserve les signatures existantes.",
-    "Une confirmation d’identité récente peut suffire pour enregistrer ce paramètre. La signature de chaque résultat exige une nouvelle saisie du mot de passe.",
+    "Les décisions antérieures gardent leur statut initial. Désactiver les signatures préserve les signatures existantes.",
+    "Une confirmation d’identité récente peut suffire pour enregistrer ce réglage. Chaque signature exige une nouvelle saisie du mot de passe.",
     "Si ce paramètre a été enregistré depuis l’ouverture du formulaire, votre modification est refusée et votre choix est conservé. Rechargez la page et comparez les valeurs.",
     "Pour enregistrer, confirmez votre identité avec le mot de passe, un code ou les deux, selon le formulaire. Une confirmation dans ce navigateur au cours des 5 dernières minutes suffit."
   ],
@@ -43,7 +43,7 @@
       "items": [
         {
           "label": "Exiger une signature à chaque libération de résultat",
-          "description": "Lorsque les signatures sont obligatoires, les réviseurs saisissent à nouveau leur mot de passe pour libérer chaque résultat, corrections comprises. Ce réglage vaut pour toutes les études. Il est désactivé dans un nouveau laboratoire et activé dans la démonstration."
+          "description": "Si la règle est activée, le personnel ressaisit son mot de passe pour libérer un résultat, corrections comprises, verrouiller ou rouvrir une étude et consigner une remise au promoteur, même pour une livraison antérieure. Ce réglage vaut pour toutes les études. Il est désactivé dans un nouveau laboratoire et activé dans la démonstration."
         },
         {
           "label": "Motif",
@@ -70,7 +70,7 @@
     {
       "title": "Confirmer votre identité",
       "paragraphs": [
-        "Confirmez votre identité avant d’enregistrer, sauf si vous l’avez déjà fait dans ce navigateur au cours des cinq dernières minutes. Toute nouvelle connexion efface la confirmation précédente. Une confirmation récente ne remplace jamais la signature d’un résultat.",
+        "Confirmez votre identité avant d’enregistrer, sauf si vous l’avez déjà fait dans ce navigateur au cours des cinq dernières minutes. Toute nouvelle connexion efface la confirmation précédente. Une confirmation récente ne remplace jamais une signature.",
         "Si la confirmation échoue, le formulaire conserve votre choix et le motif. Votre historique des connexions affiche les tentatives infructueuses. L’historique des modifications ne contient jamais votre mot de passe ni votre code.",
         "Un compte sans mot de passe ni application d’authentification doit définir un mot de passe avant de pouvoir confirmer son identité et enregistrer le paramètre."
       ]
@@ -78,7 +78,7 @@
     {
       "title": "Règles et états",
       "paragraphs": [
-        "Les libérations antérieures gardent leur statut initial. Désactiver les signatures préserve les signatures existantes.",
+        "Les décisions antérieures gardent leur statut initial. Désactiver les signatures préserve les signatures existantes.",
         "Si quelqu’un a modifié le réglage, le formulaire conserve votre choix et le motif. Rechargez la page et comparez le nouveau réglage avant de réessayer.",
         "Si les signatures sont obligatoires, le portail du centre masque toutes les libérations non signées, même antérieures. Elles peuvent redevenir visibles si la règle est désactivée. Le renvoi d’un résultat pour correction ne demande aucune signature. Un réviseur sans mot de passe ne peut pas signer de résultat."
       ]

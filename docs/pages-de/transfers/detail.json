@@ -9,7 +9,7 @@
         "Prüfen Sie Transfernummer, Studie und Sponsor. Sehen Sie unter [[Fixierte Ergebnisse]] und [[Dateispezifikation]] nach.",
         "Wählen Sie unter [[Transferdatei]] je nach Vereinbarung [[CSV herunterladen]] oder [[EDC-Paket herunterladen]]. Prüfen Sie die SHA-256-Prüfsumme.",
         "Liefern Sie exakt diese Kopie über den vereinbarten Kanal.",
-        "Wählen Sie [[Übergabe dokumentieren]] und geben Sie die Lieferreferenz ein."
+        "Wählen Sie [[Übergabe dokumentieren]] und geben Sie die Lieferreferenz ein. Signieren Sie auf Aufforderung mit Ihrem Passwort."
       ]
     },
     {
@@ -124,7 +124,7 @@
         },
         {
           "label": "Datei nicht verfügbar",
-          "description": "Falls die erneut erzeugte CSV-Datei die Sicherheits- oder Prüfsummenkontrolle nicht besteht, sind Download und reguläre Übergabe gesperrt. Berechtigte Mitarbeitende können die gespeicherten Zeilen und den Verlauf weiterhin einsehen."
+          "description": "Falls die erneut erzeugte CSV-Datei die Sicherheits- oder Prüfsummenkontrolle nicht besteht, sind Download und reguläre Übergabe gesperrt. Bei Signaturpflicht ist auch das Erfassen einer früheren Lieferung gesperrt. Berechtigte Mitarbeitende können die gespeicherten Zeilen und den Verlauf weiterhin einsehen."
         },
         {
           "label": "Historische Ergebnisse",
@@ -254,7 +254,9 @@
       "title": "Verlauf",
       "paragraphs": [
         "Prüfen Sie Konto und Zeitpunkt der Vorbereitung und aller späteren Aktionen. Übergabe und Antworten des Sponsors enthalten die externen Referenzen. Bei Ablehnung oder Annullierung erscheint der Grund.",
-        "„Frühere Lieferung dokumentiert“ kennzeichnet eine externe Lieferung, die die Laboraufsicht nachträglich erfasst hat. Im Verlauf stehen der Zeitpunkt der Dokumentation und separat unter „Geliefert am“ der tatsächliche Lieferzeitpunkt aus dem externen Nachweis."
+        "„Frühere Lieferung dokumentiert“ kennzeichnet eine externe Lieferung, die die Laboraufsicht nachträglich erfasst hat. Im Verlauf stehen der Zeitpunkt der Dokumentation und separat unter „Geliefert am“ der tatsächliche Lieferzeitpunkt aus dem externen Nachweis.",
+        "Bei Signaturpflicht genehmigen Sie die Dokumentation der Übergabe mit der CSV-Prüfsumme und der Anzahl der Freigaben. Die Antwort des Sponsors ist eine separate Entscheidung. Bei einer früheren Lieferung bleibt der tatsächliche Lieferzeitpunkt neben dem Zeitpunkt der Signatur erhalten.",
+        "„Genehmigt“ zeigt, wer wann signiert hat. Der damalige Name bleibt erhalten. „Signierte Angaben stimmen überein“ bedeutet, dass Signatur und Prüfsumme zum Datensatz passen. Bei „Signatur stimmt nicht überein“ fragen Sie die Administration, bevor Sie sich auf die Entscheidung verlassen. Frühere Signaturen bleiben auch bei deaktivierter Signaturpflicht sichtbar."
       ]
     }
   ]

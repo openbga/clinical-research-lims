@@ -592,7 +592,7 @@ def review_result(
     """Decide only on the current QC-passed observation. A return never overwrites the entry."""
     checked = None
     if decision == Decision.RELEASE and confirm_password:
-        checked = signatures.verify_password(actor, confirm_password)
+        checked = release_signing.verify_password(actor, confirm_password)
     with transaction.atomic():
         actor, request, result = _lock(
             actor, request_id, specimen_id, "review", expected_revision, expected_sequence, token

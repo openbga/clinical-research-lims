@@ -1,16 +1,17 @@
 """Prepare under the study lock and record each externally confirmed step once."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
-from django.utils.crypto import constant_time_compare
+from django.utils.crypto import constant_time_compare, salted_hmac
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.debug import sensitive_variables
 
 from accounts.roles import require_role
+from core import release_signing, signoffs
 from core.audit import record_event
 from studies.locking import advance_activity
 
@@ -122,8 +123,49 @@ def _held_transfer(actor, study_id, transfer_id, *, comparing=False):
     return actor, transfer
 
 
-def _append_event(actor, transfer, action, reference, reason, *, occurred_at=None):
+def handoff_token(actor, transfer, rule, prior):
+    """Bind a signed browser confirmation to this file and signing rule."""
+    if not rule.enabled:
+        return ""
+    payload = f"{actor.pk}:{transfer.pk}:{transfer.checksum}:{rule.revision}:{prior}"
+    return salted_hmac("transfers.handoff", payload, algorithm="sha256").hexdigest()
+
+
+def approval_facts(event, count):
+    transfer = event.transfer
+    return {
+        "study": transfer.specification.study.code,
+        "batch": str(transfer),
+        "sha256": transfer.checksum,
+        "releases": count,
+        "action": event.action,
+        "reference": event.reference,
+        "reason": event.reason,
+        "occurred_at": event.occurred_at.astimezone(UTC).isoformat() if event.occurred_at else None,
+        "recorded_at": event.recorded_at.isoformat(),
+    }
+
+
+@sensitive_variables()
+def _append_event(
+    actor, transfer, action, reference, reason, *, occurred_at=None, checked=None, token=None
+):
     prior = occurred_at is not None
+    signing = False
+    if action == State.SENT:
+        rule = release_signing.locked_rule()
+        if token is not None and not constant_time_compare(
+            token, handoff_token(actor, transfer, rule, prior)
+        ):
+            raise ValidationError(
+                _("The file or signature setting changed. Reopen the handoff form.")
+            )
+        signing = rule.enabled
+        if signing:
+            release_signing.require_password(actor, checked)
+        if not prior or signing:
+            rows = list(transfer.rows.all())
+            verified_csv(transfer, rows)
     event = Event.objects.create(
         actor=actor,
         transfer=transfer,
@@ -136,6 +178,8 @@ def _append_event(actor, transfer, action, reference, reason, *, occurred_at=Non
     )
     # References and explanations stay on the scoped history record.
     after = {"state": action, "event": event.pk}
+    if signing:
+        after["signature"] = signoffs.approve_event(event, approval_facts(event, len(rows))).pk
     if prior:
         after["prior_delivery_confirmed"] = True
     record_event(
@@ -148,9 +192,30 @@ def _append_event(actor, transfer, action, reference, reason, *, occurred_at=Non
     return event
 
 
-@transaction.atomic
-def record_step(*, actor, study_id, transfer_id, action, reference="", reason=""):
-    actor, transfer = _held_transfer(actor, study_id, transfer_id)
+@sensitive_variables()
+def record_step(
+    *,
+    actor,
+    study_id,
+    transfer_id,
+    action,
+    reference="",
+    reason="",
+    confirm_password=None,
+    token=None,
+):
+    checked = None
+    if action == State.SENT and confirm_password:
+        checked = release_signing.verify_password(actor, confirm_password)
+    with transaction.atomic():
+        actor, transfer = _held_transfer(actor, study_id, transfer_id)
+        _check_step(actor, transfer, action)
+        return _append_event(
+            actor, transfer, action, reference, reason, checked=checked, token=token
+        )
+
+
+def _check_step(actor, transfer, action):
     if action in (State.VOID, State.SENT):
         required = State.PREPARED
     elif action in (State.ACCEPTED, State.REJECTED):
@@ -159,19 +224,41 @@ def record_step(*, actor, study_id, transfer_id, action, reference="", reason=""
         raise ValidationError(_("Choose a handoff, response or void."))
     if transfer.state != required:
         raise ValidationError(_("The transfer is no longer at this step. Check its history."))
-    if action == State.SENT:
-        if stale(actor, transfer):
-            raise ValidationError(STALE_BATCH)
-        verified_csv(transfer, transfer.rows.all())
-    return _append_event(actor, transfer, action, reference, reason)
+    if action == State.SENT and stale(actor, transfer):
+        raise ValidationError(STALE_BATCH)
 
 
-@transaction.atomic
+@sensitive_variables()
 def record_prior_delivery(
-    *, actor, study_id, transfer_id, confirmed, occurred_at, reference, reason
+    *,
+    actor,
+    study_id,
+    transfer_id,
+    confirmed,
+    occurred_at,
+    reference,
+    reason,
+    confirm_password=None,
+    token=None,
 ):
     """Document an external delivery of a blocked file. Never send a file."""
-    actor, transfer = _held_transfer(actor, study_id, transfer_id)
+    checked = release_signing.verify_password(actor, confirm_password) if confirm_password else None
+    with transaction.atomic():
+        actor, transfer = _held_transfer(actor, study_id, transfer_id)
+        _check_prior(actor, transfer, confirmed, occurred_at)
+        return _append_event(
+            actor,
+            transfer,
+            State.SENT,
+            reference,
+            reason,
+            occurred_at=occurred_at,
+            checked=checked,
+            token=token,
+        )
+
+
+def _check_prior(actor, transfer, confirmed, occurred_at):
     require_role(actor, PRIOR_DELIVERY_ROLE)
     if transfer.state != State.PREPARED or not stale(actor, transfer):
         raise ValidationError(_("Only a blocked preparation can have a prior delivery recorded."))
@@ -185,7 +272,6 @@ def record_prior_delivery(
         raise ValidationError({"occurred_at": _("Delivery must be after the file was prepared.")})
     if occurred_at > timezone.now():
         raise ValidationError({"occurred_at": _("Delivery cannot be in the future.")})
-    return _append_event(actor, transfer, State.SENT, reference, reason, occurred_at=occurred_at)
 
 
 @sensitive_variables()

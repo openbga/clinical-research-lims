@@ -19,9 +19,10 @@ def test_research_queues_and_assigned_studies(page: Page, demo, view: View):
     expect(queues).to_have_count(16)
     expect(queues.filter(has_text="Awaiting repeat")).to_have_count(1)
     expect(panel.get_by_role("link", name=re.compile("Acknowledgements to review"))).to_be_visible()
-    expect(recent.locator("tbody tr")).to_have_count(2)
+    expect(recent.locator("tbody tr")).to_have_count(3)
     expect(recent).to_contain_text("AURORA-01")
     expect(recent).to_contain_text("ORBIT-02")
+    expect(recent).to_contain_text("ZENITH-03")
     expect(page.get_by_role("region", name="Visits awaiting dispatch")).to_be_visible()
 
     def box(locator):

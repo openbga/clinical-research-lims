@@ -20,14 +20,15 @@
       "steps": [
         "Check the current releases, requests closed without a result and any [[Unused draft]].",
         "When the status is [[Ready to lock]], find [[Lock study]] under Laboratory decision. If you see only the button, select it to open the form.",
-        "Enter a [[Reason]], then submit with [[Lock study]]. Check the recorded decision in [[History]]."
+        "Enter a [[Reason]]. If prompted, enter [[Your password]] again to sign.",
+        "Select [[Lock study]] and check the decision in [[History]]."
       ]
     },
     {
       "title": "Reopen for an approved correction",
       "steps": [
         "As an assigned supervisor or administrator, find [[Reopen study]] under Laboratory decision. If you see only the button, select it to open the form.",
-        "Enter the [[Approval reference]] and explain the correction in [[Reason]].",
+        "Enter the [[Approval reference]] and explain the correction in [[Reason]]. If prompted, enter [[Your password]] again to sign.",
         "Submit with [[Reopen study]]. Have the assigned team record the correction and any required review or replacement transfer.",
         "After the work is complete, review the checklist and follow the steps for [[Lock study]] again."
       ]
@@ -118,12 +119,20 @@
           "description": "Give a reason of up to 500 characters for each decision. Reopening also requires a reference of up to 120 characters identifying the approval for the correction. Leave out identifying details, results and treatment assignments."
         },
         {
+          "label": "Your password",
+          "description": "When signatures are required, enter your current password for each lock and reopening. You approve the checklist outcome and reason, including the approval reference when reopening. If the signing rule changes, review the current checklist again. An incorrect password leaves the decision unsaved. Enter it again to retry."
+        },
+        {
           "label": "Decision not saved",
           "description": "The server checks your access and the current study again. A study change can invalidate a confirmation even if the counts look the same. If you still have access, check the submitted text shown for reference. Select Review current checklist before starting a new decision."
         },
         {
           "label": "History",
           "description": "Each decision shows the original release count, time, author and reason, any unused draft and the approval reference for a reopening. New decisions also show the number closed without a result, including zero. Earlier entries keep the totals recorded at the time. Empty history means no decision has been recorded."
+        },
+        {
+          "label": "Approved",
+          "description": "“Approved” shows the signer’s name as recorded at signing, along with the date and time. “Signed facts match” means the signature and its checksum agree with the record. If you see “Signature mismatch,” ask an administrator before relying on the decision. Earlier signatures remain visible after signing is turned off."
         }
       ]
     },
@@ -166,6 +175,11 @@
     "specimens/disposition.py",
     "studies/templates/studies/study_detail.html",
     "results/forms.py",
-    "results/views.py"
+    "results/views.py",
+    "core/release_signing.py",
+    "core/signoffs.py",
+    "accounts/confirmation.py",
+    "templates/core/_signature.html",
+    "tests/test_decision_signatures.py"
   ]
 }

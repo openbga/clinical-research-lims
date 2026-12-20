@@ -13,7 +13,7 @@
         "Confirm the transfer number, study and sponsor. Check [[Frozen results]] and [[File specification]].",
         "In [[Transfer file]], choose [[Download CSV]] or [[Download EDC package]] according to your agreement. Check the file against its SHA-256.",
         "Deliver the exact copy through the agreed channel.",
-        "Choose [[Record handoff]] and enter the delivery reference."
+        "Choose [[Record handoff]] and enter the delivery reference. If prompted, sign with your password."
       ]
     },
     {
@@ -128,7 +128,7 @@
         },
         {
           "label": "File unavailable",
-          "description": "If the recreated CSV fails its safety or checksum check, downloads and ordinary handoff are refused. Saved rows and history remain visible to authorized staff."
+          "description": "If the recreated CSV fails its safety or checksum check, downloads and ordinary handoff are refused. When signatures are required, this also prevents recording prior delivery. Saved rows and history remain visible to authorized staff."
         },
         {
           "label": "Historical results",
@@ -258,7 +258,9 @@
       "title": "History",
       "paragraphs": [
         "Review the account and time for preparation and each subsequent action. Handoff and sponsor responses include their external references. Rejection or voiding includes the reason.",
-        "Prior delivery recorded identifies an external delivery documented by a supervisor. The history shows when it was recorded and the separate Delivered at time from the external record."
+        "Prior delivery recorded identifies an external delivery documented by a supervisor. The history shows when it was recorded and the separate Delivered at time from the external record.",
+        "When required, your signature approves the handoff record for the batch, including its CSV checksum and release count. The sponsor’s response is a separate decision. For a prior delivery, the signature records when you signed. The original delivery time stays on file.",
+        "“Approved” shows the signer’s name as recorded at signing, along with the date and time. “Signed facts match” means the signature and its checksum agree with the record. If you see “Signature mismatch,” ask an administrator before relying on the decision. Earlier signatures remain visible after signing is turned off."
       ]
     }
   ],
@@ -289,6 +291,11 @@
     "studies/masking.py",
     "transfers/tests/test_request_deliveries.py",
     "results/models.py",
-    "transfers/tests/test_reference_ranges.py"
+    "transfers/tests/test_reference_ranges.py",
+    "core/release_signing.py",
+    "core/signoffs.py",
+    "accounts/confirmation.py",
+    "templates/core/_signature.html",
+    "tests/test_decision_signatures.py"
   ]
 }

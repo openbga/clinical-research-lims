@@ -127,3 +127,27 @@ def test_closeout_correction_and_relock(page, view):
     expect(page.get_by_text("Confirmed after review", exact=True)).to_be_visible()
     assert list(study.closeouts.values_list("locked", flat=True)) == [True, False, True]
     assert page.console_errors == []
+
+
+def test_sign_demo_lock_and_reopening(page, sign_in_as, demo, view):
+    from studies.models import Study
+
+    sign_in_as("supervisor")
+    study = Study.objects.get(code="ZENITH-03")
+    page.goto(reverse("study-closeout", args=[study.pk]))
+    expect(page.get_by_text("Ready to lock", exact=True)).to_be_visible()
+    dialog = page.locator("#vr-form-dialog")
+    for count, label in enumerate(("Lock study", "Reopen study"), 1):
+        page.get_by_role("button", name=label, exact=True).press("Enter")
+        if count == 2:
+            field(dialog, "Approval reference").fill("EX-APPROVED-12")
+        field(dialog, "Reason").fill("Synthetic decision")
+        password = field(dialog, "Your password")
+        expect(password).to_be_empty()
+        password.fill(demo.password)
+        dialog.get_by_role("button", name=label, exact=True).press("Enter")
+        expect(
+            page.locator(".vr-history-item").filter(has_text="Signed facts match")
+        ).to_have_count(count)
+        check_widths(page, view)
+    assert page.console_errors == []

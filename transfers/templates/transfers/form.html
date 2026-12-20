@@ -17,6 +17,10 @@
       {% endif %}{{ study.code }} · {{ study.sponsor }}
     </span>
     {% if not batch %}{% translate "Each local test code has one sponsor code across all protocol versions. Use a different local code in an amendment when the sponsor needs a distinct code." %}{% endif %}
+    {% if form.confirm_password %}
+      <span class="d-block text-break">{% translate "CSV SHA-256" %} · {{ batch.checksum }}</span>
+      {% blocktranslate count count=form.release_count %}{{ count }} release{% plural %}{{ count }} releases{% endblocktranslate %}
+    {% endif %}
     {% if destructive %}{% translate "Void only an unsent file. Discard any downloaded copies." %}{% endif %}
     {% if form.edc_header %}
       {% blocktranslate with header=form.edc_header %}Use the header <strong class="text-break">{{ header }}</strong>. Keep the original receipt under your transfer agreement. A corrected receipt needs a new number.{% endblocktranslate %}

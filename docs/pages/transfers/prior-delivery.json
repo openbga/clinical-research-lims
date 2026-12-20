@@ -20,7 +20,7 @@
         "Enter the actual [[Delivery time]] in laboratory local time and the [[Delivery reference]].",
         "Explain why the delivery was recorded late in [[Reason]].",
         "Select [[I confirm this exact file was already delivered to the sponsor]] after checking the evidence.",
-        "Choose [[Record prior delivery]]. Review the history and coordinate any follow-up with the sponsor."
+        "If prompted, enter [[Your password]] again to sign. Select [[Record prior delivery]] and check the history."
       ]
     }
   ],
@@ -58,6 +58,10 @@
           "description": "Check this only with evidence that this particular file was already delivered."
         },
         {
+          "label": "Your password",
+          "description": "When signatures are required, enter your current password to approve this handoff. Check the transfer number, release count and CSV SHA-256 before signing. The EDC package has a separate checksum. If the signing rule changes, reopen the form. An incorrect password leaves the decision unsaved. Enter it again to retry."
+        },
+        {
           "label": "Record prior delivery",
           "description": "Rechecks study access and the state of the transfer. A concurrent handoff or void prevents saving. The transfer moves to Awaiting response. Its history preserves the account, delivery time, recording time, reference and reason. The saved results remain unchanged. The study must still be open when you record a prior delivery."
         },
@@ -92,6 +96,11 @@
     "studies/templates/studies/locked_form.html",
     "studies/masking.py",
     "specimens/models.py",
-    "transfers/tests/test_request_deliveries.py"
+    "transfers/tests/test_request_deliveries.py",
+    "core/release_signing.py",
+    "core/signoffs.py",
+    "accounts/confirmation.py",
+    "transfers/layout.py",
+    "tests/test_decision_signatures.py"
   ]
 }

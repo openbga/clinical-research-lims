@@ -175,7 +175,7 @@ def test_service_rechecks_password_permissions_and_atomicity(team, signing, monk
     with pytest.raises(RuntimeError, match="Audit unavailable"):
         review(team, confirm_password=signing)
     assert not ResultReview.objects.exists() and not SignOff.objects.exists()
-    verify = signatures.verify_password
+    verify = release_signing.verify_password
 
     def change_password(actor, password):
         checked = verify(actor, password)
@@ -183,7 +183,7 @@ def test_service_rechecks_password_permissions_and_atomicity(team, signing, monk
         actor.save()
         return checked
 
-    monkeypatch.setattr(signatures, "verify_password", change_password)
+    monkeypatch.setattr(release_signing, "verify_password", change_password)
     with pytest.raises(ValidationError, match="password"):
         review(team, confirm_password=signing)
     assert not ResultReview.objects.exists() and not SignOff.objects.exists()

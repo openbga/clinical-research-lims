@@ -27,7 +27,7 @@ def check_help(page, topic, *, dialog=False):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
-def test_reissue_and_accept_sponsor_file(page, sign_in_as, view):
+def test_reissue_and_accept_sponsor_file(page, sign_in_as, demo, view):
     sign_in_as("data_manager")
     page.goto(reverse("transfer-list", query={"queue": "ready"}))
     check_help(page, "list")
@@ -62,6 +62,8 @@ def test_reissue_and_accept_sponsor_file(page, sign_in_as, view):
     check_help(page, "handoff", dialog=True)
     expect(dialog.get_by_text(file.suggested_filename, exact=True)).to_be_visible()
     field(dialog, "Delivery reference").fill("EX-SENT-01")
+    expect(dialog).to_contain_text(sha256(content).hexdigest())
+    field(dialog, "Your password").fill(demo.password)
     dialog.get_by_role("button", name="Record handoff").click()
     page.get_by_role("link", name="Record response", exact=True).first.click()
     check_help(page, "response", dialog=True)
@@ -69,6 +71,7 @@ def test_reissue_and_accept_sponsor_file(page, sign_in_as, view):
     field(dialog, "Response reference").fill("EX-ACCEPTED-01")
     dialog.get_by_role("button", name="Record response").click()
     expect(page.get_by_text("This file is the accepted archive.", exact=False)).to_be_visible()
+    expect(page.get_by_text("Signed facts match", exact=False)).to_be_visible()
     expect(page.get_by_text("EX-ACCEPTED-01")).to_be_visible()
     with page.expect_download() as historical:
         page.get_by_role("link", name="Download archive CSV", exact=True).first.click()
@@ -107,7 +110,9 @@ def test_revise_layout_and_void_unsent_file(page, sign_in_as):
     assert page.console_errors == []
 
 
-def test_supervisor_reconciles_prior_delivery_and_finds_changed_file(page, sign_in_as, monkeypatch):
+def test_supervisor_reconciles_prior_delivery_and_finds_changed_file(
+    page, sign_in_as, demo, monkeypatch
+):
     sign_in_as("supervisor")
     page.goto(reverse("transfer-list"))
     page.get_by_role("link", name="AURORA-01", exact=True).click()
@@ -146,6 +151,7 @@ def test_supervisor_reconciles_prior_delivery_and_finds_changed_file(page, sign_
     dialog.get_by_role(
         "checkbox", name="I confirm this exact file was already delivered to the sponsor"
     ).check()
+    field(dialog, "Your password").fill(demo.password)
     dialog.get_by_role("button", name="Record prior delivery").click()
     expect(page.get_by_text("Prior delivery recorded", exact=True)).to_be_visible()
     expect(page.get_by_text("Delivered at", exact=False)).to_be_visible()

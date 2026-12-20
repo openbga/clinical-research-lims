@@ -16,7 +16,7 @@
         "Introduzca la [[Fecha y hora de entrega]] reales en la hora local del laboratorio y la [[Referencia de entrega]].",
         "Explique en [[Motivo]] por qué registra la entrega con retraso.",
         "Marque [[Confirmo que se entregó al patrocinador este mismo archivo]] después de comprobar el justificante.",
-        "Seleccione [[Registrar entrega anterior]]. Consulte el historial y coordine el seguimiento con el patrocinador."
+        "Si se solicita, vuelva a introducir [[Su contraseña]] para firmar. Seleccione [[Registrar entrega anterior]] y revise el historial."
       ]
     }
   ],
@@ -52,6 +52,10 @@
         {
           "label": "Confirmo que se entregó al patrocinador este mismo archivo",
           "description": "Marque esta casilla solo si dispone de un justificante de que este archivo concreto ya se entregó."
+        },
+        {
+          "label": "Su contraseña",
+          "description": "Si se exigen firmas, introduzca su contraseña actual para aprobar esta entrega. Compruebe el número de transferencia, el total de liberaciones y el SHA-256 del CSV antes de firmar. El paquete EDC tiene su propia suma de comprobación. Si cambia la regla de firma, vuelva a abrir el formulario. Si la contraseña es incorrecta, la decisión no se guarda. Vuelva a introducirla para intentarlo de nuevo."
         },
         {
           "label": "Registrar entrega anterior",

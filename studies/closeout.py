@@ -12,6 +12,7 @@ from django.views.decorators.debug import sensitive_variables
 
 from accounts.acting import hold_actor
 from accounts.roles import require_role
+from core import release_signing, signoffs
 from core.audit import record_event
 from core.concurrency import one_reading
 from results.models import Result, TestRequest
@@ -41,6 +42,7 @@ class Checklist:
     closed: int
     draft_id: int | None
     token: str
+    signing: bool
 
     @property
     def ready(self):
@@ -97,23 +99,24 @@ def _counts(actor, study):
     return counts, states.get(ResultState.RELEASED, 0), states.get(ResultState.CLOSED, 0)
 
 
-def _checklist(actor, study):
+def _checklist(actor, study, rule):
     locked = is_locked(study.pk)
     revision = StudyActivity.objects.filter(study=study).values_list("revision", flat=True).first()
     revision = revision or 0
     draft = study.protocols.filter(published_at=None).values_list("pk", flat=True).first()
     counts, released, closed = _counts(actor, study)
     payload = json.dumps(
-        [actor.pk, study.pk, locked, revision, counts, released, closed, draft], sort_keys=True
+        [actor.pk, study.pk, locked, revision, counts, released, closed, draft, rule.revision],
+        sort_keys=True,
     )
     token = salted_hmac("studies.closeout", payload, algorithm="sha256").hexdigest()
-    return Checklist(study, locked, revision, counts, released, closed, draft, token)
+    return Checklist(study, locked, revision, counts, released, closed, draft, token, rule.enabled)
 
 
 @one_reading()
 def checklist(*, actor, study_id):
     require_role(actor, *MANAGERS)
-    return _checklist(actor, staff_studies(actor).get(pk=study_id))
+    return _checklist(actor, staff_studies(actor).get(pk=study_id), release_signing.rule())
 
 
 def _evidence(value, field, limit):
@@ -127,15 +130,33 @@ def _evidence(value, field, limit):
     return value.strip()
 
 
+def approval_facts(event):
+    return {
+        "study": event.study.code,
+        "revision": event.revision,
+        "locked": event.locked,
+        "checklist": event.checklist,
+        "reason": event.reason,
+        "approval_reference": event.approval_reference,
+        "recorded_at": event.recorded_at.isoformat(),
+    }
+
+
+@sensitive_variables()
+def decide(*, actor, study_id, intent, token, reason, approval_reference="", confirm_password=None):
+    checked = release_signing.verify_password(actor, confirm_password) if confirm_password else None
+    return _decide(actor, study_id, intent, token, reason, approval_reference, checked)
+
+
 @sensitive_variables()
 @transaction.atomic
-def decide(*, actor, study_id, intent, token, reason, approval_reference=""):
+def _decide(actor, study_id, intent, token, reason, approval_reference, checked):
     """Check the same snapshot the person reviewed, under the lock shared by all writers."""
     actor = hold_actor(actor)
     reopening = intent == "reopen"
     roles = REOPEN_ROLES if reopening else MANAGERS
     study = lock_study_scope(actor, study_id, *roles)
-    sheet = _checklist(actor, study)
+    sheet = _checklist(actor, study, release_signing.locked_rule())
     if (
         intent not in ("lock", "reopen")
         or reopening != sheet.locked
@@ -150,6 +171,8 @@ def decide(*, actor, study_id, intent, token, reason, approval_reference=""):
     elif approval_reference != "":
         raise ValidationError(_("An approval reference belongs to a reopening."))
 
+    if sheet.signing:
+        release_signing.require_password(actor, checked)
     advance_activity(study.pk)
     event = StudyCloseout.objects.create(
         study=study,
@@ -165,12 +188,15 @@ def decide(*, actor, study_id, intent, token, reason, approval_reference=""):
         reason=_evidence(reason, "reason", 500),
         approval_reference=approval_reference,
     )
+    after = {"locked": event.locked, "closeout": event.pk, "revision": event.revision}
+    if sheet.signing:
+        after["signature"] = signoffs.approve_event(event, approval_facts(event)).pk
     # Private reasons and approval references belong only to the manager's history.
     record_event(
         actor=actor,
         action="study.reopened" if reopening else "study.locked",
         obj=study,
         before={"locked": sheet.locked},
-        after={"locked": event.locked, "closeout": event.pk, "revision": event.revision},
+        after=after,
     )
     return event

@@ -16,14 +16,15 @@
       "steps": [
         "Compruebe las liberaciones vigentes, las solicitudes cerradas sin resultado y si hay un [[Borrador sin usar]].",
         "Cuando el estado sea [[Listo para bloquear]], busque [[Bloquear estudio]] en Decisión del laboratorio. Si solo ve el botón, selecciónelo para abrir el formulario.",
-        "Introduzca un [[Motivo]] y envíe el formulario con [[Bloquear estudio]]. Verifique la decisión registrada en [[Historial]]."
+        "Introduzca un [[Motivo]]. Si se solicita, vuelva a introducir [[Su contraseña]] para firmar.",
+        "Envíe el formulario con [[Bloquear estudio]] y verifique la decisión en [[Historial]]."
       ]
     },
     {
       "title": "Reabrir el estudio para una corrección aprobada",
       "steps": [
         "Si es supervisor asignado o administrador, busque [[Reabrir estudio]] en Decisión del laboratorio. Si solo ve el botón, selecciónelo para abrir el formulario.",
-        "Introduzca la [[Referencia de aprobación]] y explique la corrección en [[Motivo]].",
+        "Introduzca la [[Referencia de aprobación]] y explique la corrección en [[Motivo]]. Si se solicita, vuelva a introducir [[Su contraseña]] para firmar.",
         "Envíe el formulario con [[Reabrir estudio]]. Pida al equipo asignado que registre la corrección y toda revisión o transferencia de reemplazo necesaria.",
         "Cuando termine el trabajo, revise la lista y siga de nuevo los pasos de [[Bloquear estudio]]."
       ]
@@ -114,12 +115,20 @@
           "description": "Indique un motivo de hasta 500 caracteres para cada decisión. Para reabrir el estudio, indique también una referencia de hasta 120 caracteres que identifique la aprobación de la corrección. Omita datos identificativos, resultados y asignaciones de tratamiento."
         },
         {
+          "label": "Su contraseña",
+          "description": "Si se exigen firmas, introduzca su contraseña actual en cada bloqueo y reapertura. Aprueba el resultado de la lista de comprobación y el motivo, incluida la referencia de aprobación al reabrir. Si cambia la regla de firma, vuelva a revisar la lista actual. Si la contraseña es incorrecta, la decisión no se guarda. Vuelva a introducirla para intentarlo de nuevo."
+        },
+        {
           "label": "Decisión sin guardar",
           "description": "El servidor vuelve a comprobar su acceso y el estado actual del estudio. Un cambio puede invalidar la confirmación aunque los recuentos sean iguales. Si conserva el acceso, consulte el texto enviado que se muestra como referencia. Seleccione «Revise la lista de comprobación actual» antes de tomar otra decisión."
         },
         {
           "label": "Historial",
           "description": "Cada decisión muestra el total de liberaciones original, la hora, la cuenta, el motivo, el borrador sin usar si existe y la referencia de aprobación al reabrir. Las decisiones nuevas también muestran cuántas solicitudes se cerraron sin resultado, incluso si son cero. Las entradas anteriores conservan sus totales de entonces. Un historial vacío indica que aún no hay decisiones."
+        },
+        {
+          "label": "Aprobado",
+          "description": "«Aprobado» muestra quién firmó y cuándo. Se conserva el nombre registrado al firmar. «Los datos firmados coinciden» indica que la firma y su suma de comprobación concuerdan con el registro. Si aparece «La firma no coincide», consulte al administrador antes de basarse en la decisión. Las firmas anteriores siguen visibles aunque se desactive la regla."
         }
       ]
     },

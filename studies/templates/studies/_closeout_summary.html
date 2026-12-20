@@ -4,3 +4,4 @@
 {% if "closed" in event.checklist %}
   <div>{% blocktranslate count count=event.checklist.closed %}{{ count }} request closed without a result{% plural %}{{ count }} requests closed without a result{% endblocktranslate %}</div>
 {% endif %}
+{% include "core/_signature.html" with entry=event only %}

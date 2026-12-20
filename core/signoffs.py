@@ -24,7 +24,8 @@ from django.utils import timezone
 
 from accounts.roles import ROLE_LABELS, ROLES, effective_roles
 
-from .models import SignOff, SignOffMeaning
+from .models import AuditEvent, SignOff, SignOffMeaning
+from .request_logging import current_request_id
 
 
 def roles_label(account):
@@ -134,3 +135,55 @@ def for_record(record_type, record_id):
     return SignOff.objects.filter(record_type=record_type, record_id=record_id).order_by(
         "signed_at", "id"
     )
+
+
+def approve_event(event, facts):
+    """One approval for an attributed closeout or handoff event."""
+    return sign(
+        signer=event.actor,
+        meaning=SignOffMeaning.APPROVED,
+        record_type=event._meta.label_lower,
+        record_id=event.pk,
+        facts=facts,
+        request_ref=current_request_id(),
+    )
+
+
+def attach_approvals(parent, events, *, actions, event_key, facts):
+    """Check an authorized history against the approvals named by its audit events.
+
+    Earlier unsigned decisions stay unsigned. A missing approval after a partial
+    restore must not look like an unsigned decision.
+    """
+    if not events:
+        return
+    expected = dict(
+        AuditEvent.objects.filter(
+            object_type=parent._meta.label_lower,
+            object_id=str(parent.pk),
+            action__in=actions,
+            after__has_key="signature",
+        ).values_list(f"after__{event_key}", "after__signature")
+    )
+    approvals = {
+        item.pk: item
+        for item in SignOff.objects.filter(
+            record_type=events[0]._meta.label_lower,
+            record_id__in=[e.pk for e in events],
+        )
+    }
+    for event in events:
+        if event.pk not in expected:
+            continue
+        approval = approvals.get(expected[event.pk])
+        if not approval or approval.record_id != event.pk:
+            event.signature_missing = True
+            continue
+        approval.matches = (
+            intact(approval)
+            and approval.meaning == SignOffMeaning.APPROVED
+            and approval.signed_by_id == event.actor_id
+            and json.dumps(signed(approval).get("record"), sort_keys=True)
+            == json.dumps(facts(event), sort_keys=True)
+        )
+        event.signature = approval

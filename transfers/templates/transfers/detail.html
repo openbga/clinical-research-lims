@@ -129,7 +129,7 @@
       {% if event.occurred_at %}
         {% history_item title=event.label at=event.recorded_at actor=event.actor by=_("Recorded by") reason=event.reason detail=event.reference extra="transfers/_delivery_time.html" %}
       {% else %}
-        {% history_item title=event.label at=event.recorded_at actor=event.actor reason=event.reason detail=event.reference %}
+        {% history_item title=event.label at=event.recorded_at actor=event.actor reason=event.reason detail=event.reference extra="transfers/_delivery_time.html" %}
       {% endif %}
     {% endfor %}
   {% endhistory_panel %}

@@ -9,4 +9,6 @@
       {% status label=_("Signature mismatch") tone="danger" %}
     {% endif %}
   {% endwith %}
+{% elif entry.signature_missing %}
+  {% status label=_("Signature mismatch") tone="danger" %}
 {% endif %}

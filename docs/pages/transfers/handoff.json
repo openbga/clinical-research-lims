@@ -12,6 +12,7 @@
       "steps": [
         "Match the file name, study and sponsor above the form to your delivery record.",
         "Enter the code that points to your external evidence in [[Delivery reference]].",
+        "If prompted, enter [[Your password]] again to sign.",
         "Choose [[Record handoff]]. The transfer will show Awaiting response."
       ]
     },
@@ -43,6 +44,10 @@
         {
           "label": "Delivery reference",
           "description": "Required. Enter the external delivery code, up to 120 characters. Use a code that identifies evidence of the exact file sent, its format and its SHA-256 digest. Exclude names and participant details."
+        },
+        {
+          "label": "Your password",
+          "description": "When signatures are required, enter your current password to approve this handoff. Check the transfer number, release count and CSV SHA-256 before signing. The EDC package has a separate checksum. If the signing rule changes, reopen the form. An incorrect password leaves the decision unsaved. Enter it again to retry."
         },
         {
           "label": "Record handoff",
@@ -78,6 +83,10 @@
     "transfers/layout.py",
     "studies/masking.py",
     "specimens/models.py",
-    "transfers/tests/test_request_deliveries.py"
+    "transfers/tests/test_request_deliveries.py",
+    "core/release_signing.py",
+    "core/signoffs.py",
+    "accounts/confirmation.py",
+    "tests/test_decision_signatures.py"
   ]
 }
