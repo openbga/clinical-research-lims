@@ -29,7 +29,8 @@
       "steps": [
         "Open [[Participants]] to search within this study.",
         "Open [[Study visits]] to filter participant visits by date or status.",
-        "If you manage the study, open [[Metrics]] to follow a count to the visits or specimens it covers."
+        "If you manage the study, open [[Metrics]] to follow a count to the visits or specimens it covers.",
+        "Open [[Reports]] to check which copies a site account issued for a participant."
       ]
     },
     {
@@ -93,6 +94,10 @@
         {
           "label": "Site results",
           "description": "Assigned study managers and supervisors, and administrators, choose visible tests and recipients at each site. They can review the decision history and restrict access even after study lock."
+        },
+        {
+          "label": "Reports",
+          "description": "Staff with study access can open reports issued to site recipients, including reports superseded by a correction. A report containing a protected test requires a current named grant."
         },
         {
           "label": "Study closeout",
@@ -219,6 +224,9 @@
     "studies/metric_views.py",
     "kits/definition_views.py",
     "studies/tests/test_lab_kits.py",
-    "specimens/services.py"
+    "specimens/services.py",
+    "portalresearch/report_views.py",
+    "results/site_reports.py",
+    "results/models.py"
   ]
 }

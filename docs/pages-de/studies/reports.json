@@ -1,0 +1,71 @@
+{
+  "title": "Berichte",
+  "purpose": "Finden Sie die für Prüfzentren dieser Studie ausgestellten Berichte.",
+  "summary": "Prüfen Sie, welche Berichte ein Konto des Prüfzentrums erhalten hat und welche davon ein später korrigiertes Ergebnis enthalten.",
+  "tasks": [
+    {
+      "title": "Einen Bericht finden",
+      "steps": [
+        "Geben Sie unter [[Suchen]] einen Studiencode oder den Namen des Prüfzentrums ein und wählen Sie [[Anwenden]].",
+        "Prüfen Sie Teilnehmendencode und Ausstellungszeit und wählen Sie die Berichtsnummer."
+      ]
+    },
+    {
+      "title": "Die richtige Ausgabe prüfen",
+      "steps": [
+        "Prüfen Sie unter [[Status]], ob der Bericht als [[Ersetzt]] markiert ist.",
+        "Prüfen Sie den Empfänger unter [[Konto]] und vergleichen Sie die Revisionen in späteren Berichten für dieselbe Person."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine laufende Korrektur ändert den Berichtsstatus noch nicht.",
+    "Ein geschützter Test kann den Zugriff auf den gesamten Bericht einschränken.",
+    "Eine leere Liste kann bedeuten, dass das Prüfzentrum noch keinen Bericht erstellt hat."
+  ],
+  "sections": [
+    {
+      "title": "Eine Ausgabe finden",
+      "paragraphs": [
+        "Das Studienpersonal benötigt eine aktive Studienzuordnung. Administratoren können alle Studien öffnen. Enthält ein Bericht einen inzwischen geschützten Test, benötigt jeder Leser zusätzlich eine gültige persönliche Berechtigung für geschützte Ergebnisse.",
+        "Das Labor protokolliert den Zugriff auf die Liste.",
+        "Über den Studiencode oberhalb der Liste gelangen Sie zurück zur Studie."
+      ],
+      "items": [
+        {
+          "label": "Suchen, Anwenden, Alle zurücksetzen",
+          "description": "Die Suche findet Teile des Studiencodes oder des Namens des Prüfzentrums unabhängig von der Großschreibung. Maximal 200 Zeichen. Die Suche erscheint in der Adresse. Lassen Sie Angaben zu Teilnehmenden weg. Anwenden führt zu Seite eins. Alle zurücksetzen löscht die Suche. Kürzen Sie ungültige Eingaben, damit wieder Zeilen erscheinen."
+        },
+        {
+          "label": "Filtern und sortieren, Spalten, Zeilen pro Seite",
+          "description": "Anfangs neueste zuerst. Wählen Sie eine sortierbare Überschrift erneut, um die Reihenfolge umzukehren. Auf dem Smartphone nutzen Sie Filtern und sortieren. Die Berichtsspalte bleibt fest. Ihr Konto speichert Spaltenlayout, Sortierung und Seitengröße mit 25, 50 oder 100 Zeilen. Beim Blättern bleibt die Suche erhalten."
+        }
+      ]
+    },
+    {
+      "title": "Die Liste lesen",
+      "items": [
+        {
+          "label": "Bericht",
+          "description": "Die Nummer öffnet den gespeicherten Bericht. Ein Visitenbericht umfasst eine Visite. Ein kumulativer Bericht umfasst die Visiten dieser Person in der Studie zum Zeitpunkt der Ausstellung."
+        },
+        {
+          "label": "Status",
+          "description": "Ausgestellt bedeutet, dass kein Ergebnis im Bericht eine neuere Freigabe hat. Ersetzt bedeutet, dass das Labor für mindestens ein Ergebnis eine Korrektur freigegeben hat. Die ursprüngliche Datei bleibt unverändert."
+        },
+        {
+          "label": "Teilnehmende Person, Studie",
+          "description": "Teilnehmendencode, Studiencode und Name des Prüfzentrums. Prüfen Sie beim Vergleich alle drei Angaben."
+        },
+        {
+          "label": "Konto",
+          "description": "Das Portalkonto, das diese Ausgabe erstellt hat."
+        },
+        {
+          "label": "Ausgestellt",
+          "description": "Zeitpunkt, zu dem das Labor den Bericht für das Konto des Prüfzentrums gespeichert hat. Jede Ausgabe erhält eine eigene Nummer."
+        }
+      ]
+    }
+  ]
+}

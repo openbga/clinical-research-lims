@@ -1,0 +1,92 @@
+{
+  "title": "Informe",
+  "purpose": "Consulte los resultados emitidos para su cuenta e imprima o descargue una copia.",
+  "summary": "Consulte las liberaciones que su cuenta podía ver al emitirse el informe. Compruebe el estado antes de archivar una copia.",
+  "tasks": [
+    {
+      "title": "Comprobar un informe",
+      "steps": [
+        "Coteje el estudio, el centro y el código del participante con sus registros.",
+        "Si el informe figura como [[Sustituido]], abra el resultado corregido en [[Resultados]] antes de solicitar otra copia desde la visita."
+      ]
+    },
+    {
+      "title": "Conservar una copia",
+      "steps": [
+        "Seleccione [[Imprimir]] para obtener una copia en papel.",
+        "Seleccione [[Descargar CSV]] para obtener el archivo original."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Al volver a abrir o guardar el informe se mantienen la hora de emisión y los valores originales.",
+    "La firma confirma la liberación de ese resultado. El informe en sí carece de firma.",
+    "Los detalles de la liberación conservan el idioma de emisión aunque cambie el idioma de la página.",
+    "El bloqueo del estudio mantiene disponibles los informes ya emitidos para los lectores autorizados."
+  ],
+  "sections": [
+    {
+      "title": "Detalles del informe",
+      "items": [
+        {
+          "label": "Informe",
+          "description": "El número identifica una emisión. El informe de visita abarca una visita. El acumulativo incluye las liberaciones de las visitas de un participante. Se omiten los valores pendientes y las solicitudes cerradas sin resultado."
+        },
+        {
+          "label": "Emitido, Sustituido",
+          "description": "Emitido indica que ningún resultado del informe tiene una liberación posterior. Sustituido indica que el laboratorio liberó una corrección de al menos un resultado. El archivo original se conserva intacto."
+        },
+        {
+          "label": "Participante, Estudio, Centro, Emitido",
+          "description": "Laboratorio, código del participante, código del estudio y centro al emitir el informe. Distinga la hora de emisión de la de cada liberación. Las horas de emisión, liberación y firma incluyen la diferencia respecto de UTC."
+        }
+      ]
+    },
+    {
+      "title": "Resultados liberados",
+      "items": [
+        {
+          "label": "Prueba, Visita, Código de barras o línea",
+          "description": "Coteje el código de la prueba con la visita, el momento si consta y el recipiente. Un recipiente puede tener varias pruebas. Los resultados siguen las fechas programadas de las visitas."
+        },
+        {
+          "label": "Valor, Valor de alerta",
+          "description": "Medición y unidad, texto o código comunicados. Si hay repeticiones, el revisor elige la observación. Valor de alerta indica una medición fuera de los límites de alerta."
+        },
+        {
+          "label": "Intervalo de referencia",
+          "description": "La comparación y, si constan, los límites y la versión registrados con el valor. Sin intervalo indica que no se aplicaron límites."
+        },
+        {
+          "label": "Liberado, Revisión, Firma",
+          "description": "Hora de liberación y revisión de la prueba. Si se firmó, también se indica quién aprobó la liberación y cuándo. La liberación puede comunicar una observación anterior."
+        }
+      ]
+    },
+    {
+      "title": "Copias y acceso",
+      "paragraphs": [
+        "Solo puede volver a abrir el informe en el portal la cuenta que lo emitió. Necesita acceso vigente al centro, ser destinatario de ese centro en el estudio y conservar el acceso a todas las pruebas del informe. Si un enlace deja de funcionar, pida al laboratorio que compruebe su acceso.",
+        "El portal también comprueba las firmas de las liberaciones originales y actuales."
+      ],
+      "items": [
+        {
+          "label": "Imprimir",
+          "description": "Abre el diálogo de impresión del navegador para este informe."
+        },
+        {
+          "label": "Descargar CSV",
+          "description": "Recupera el archivo UTF-8 guardado. El laboratorio registra cada descarga y consulta del informe. Importe los códigos y valores como texto para preservar los ceros. Algunas celdas de texto empiezan con un apóstrofo adicional como protección en hojas de cálculo. El archivo guardado omite el estado actual del informe."
+        },
+        {
+          "label": "SHA-256",
+          "description": "Compare esta suma de comprobación con el SHA-256 del CSV sin modificar. Si falla la verificación del archivo, se bloquean el informe y la descarga. Consulte al laboratorio si no se puede verificar el archivo o una firma."
+        },
+        {
+          "label": "Informes",
+          "description": "Vuelve a la lista de informes disponibles para usted. Se conservan la búsqueda y el número de página del enlace de la lista."
+        }
+      ]
+    }
+  ]
+}

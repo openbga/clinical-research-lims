@@ -37,6 +37,13 @@
         "Look for [[Alert value]] beside the released measurement.",
         "Check [[Site notified]] for the channel and time, if recorded."
       ]
+    },
+    {
+      "title": "Get a result report",
+      "steps": [
+        "Select [[Visit report]] for this visit or [[Cumulative report]] for all visits of this participant in the study.",
+        "Open [[Reports]] to find an earlier copy."
+      ]
     }
   ],
   "good_to_know": [
@@ -215,6 +222,27 @@
           "description": "The value and revision released just before the correction. If the earlier signature is invalid or a required signature is missing, the result still shows Corrected. You cannot see the earlier value or acknowledge that correction."
         }
       ]
+    },
+    {
+      "title": "Reports",
+      "paragraphs": [
+        "Each action issues a new report and opens it. You must be a named recipient with a visible release on this visit. A locked study allows you to reopen existing reports only. If your access or the study changes, reopen the visit to check which actions remain available.",
+        "If the laboratory name is missing, ask the laboratory to set it before trying again."
+      ],
+      "items": [
+        {
+          "label": "Visit report",
+          "description": "Includes the latest released results you can see for this visit when you select the action. A request closed without a result has no entry."
+        },
+        {
+          "label": "Cumulative report",
+          "description": "Includes the visible releases across this participant’s visits in this study. Check the visit for each test."
+        },
+        {
+          "label": "Reports",
+          "description": "Find earlier copies issued to your account. Each keeps its original values even if the laboratory later releases a correction."
+        }
+      ]
     }
   ],
   "sources": [
@@ -247,6 +275,9 @@
     "kits/models.py",
     "kits/definitions.py",
     "kits/tests/test_seed.py",
-    "specimens/tests/test_kit_tracing.py"
+    "specimens/tests/test_kit_tracing.py",
+    "portalresearch/report_views.py",
+    "results/site_reports.py",
+    "templates/layouts/portal.html"
   ]
 }

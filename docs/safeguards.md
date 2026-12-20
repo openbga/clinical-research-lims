@@ -35,6 +35,12 @@ history, and operational counts remain visible within their usual access rules. 
 whether this control suits a study. Keep protected values and explanations out of general
 notes, study or custody identifiers and messages.
 
+Access to an [issued site report](workflows.md#issue-a-site-result-report) applies to the
+whole file. In the portal, only the account that issued it can reopen it, and only while
+the account retains access to every included test at that study site. Laboratory staff
+need study access and a current masking grant if the report includes a test protected
+after issue.
+
 Masking cannot undo earlier disclosures. Review prior downloads, screenshots and sponsor
 deliveries before protecting a test. Handle copies outside the application under the
 laboratory's access and retention policy. Masking also cannot detect a copied value in

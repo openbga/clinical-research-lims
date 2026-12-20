@@ -394,6 +394,22 @@ Check **Site portal** on the staff result to see which revision recipients can r
 Use **Hide from sites** or **Remove recipient** to restrict access immediately, even
 after closeout. These actions preserve history and cannot recall copies already made.
 
+## Issue a site result report
+
+1. In the demo, sign in as `demo_client`. Open **Results**, select the follow-up `MX1`
+   result for `A-001` and follow the visit link.
+2. Choose **Visit report** for this visit or **Cumulative report** for all visits for this
+   participant in the study. Each report includes only released results visible to your
+   account at the time of issue. Check the participant code and the issue time before
+   printing the page or downloading the matching CSV.
+3. Open **Reports** to find a copy you issued. Each download records access. To see
+   reports across the study, sign in as `demo_study_manager` and open **Reports** on
+   `AURORA-01`.
+
+When the laboratory releases a correction, check the corrected result for the affected
+report numbers. **Superseded** reports keep the original values. Issue a new report to
+include the correction. After study lock you can still open existing reports.
+
 ## Review corrected results at a site
 
 1. In the demo, sign in as `demo_client`. On the portal home page, find **Corrections to

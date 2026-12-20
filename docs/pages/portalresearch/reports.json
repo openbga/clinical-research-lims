@@ -1,0 +1,87 @@
+{
+  "id": "portalresearch-reports",
+  "routes": [
+    "portal-reports"
+  ],
+  "title": "Reports",
+  "purpose": "Find reports issued to your account.",
+  "summary": "Open a visit or cumulative report issued to your account. Check whether any result in it has since been corrected.",
+  "tasks": [
+    {
+      "title": "Find a report",
+      "steps": [
+        "Enter a study code or site name in [[Search]] and select [[Apply]].",
+        "Match the participant code and issue time, then select the report number."
+      ]
+    },
+    {
+      "title": "Check which copy to use",
+      "steps": [
+        "Check [[Status]] for [[Superseded]].",
+        "Compare the revision in that report with the latest release for the same visit and test."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A correction in progress leaves the report’s status unchanged.",
+    "You may lose access to an entire report if the laboratory stops sharing even one test in it.",
+    "An empty list can mean you have no accessible copies. Open a visit with released results to issue a report."
+  ],
+  "sections": [
+    {
+      "title": "Find a copy",
+      "paragraphs": [
+        "Only the account that issued the report can reopen it in the portal. You need current access to the site, a recipient assignment for this study site and access to every test in the report. If a link stops working, ask the laboratory to check your access.",
+        "The laboratory records access to the list."
+      ],
+      "items": [
+        {
+          "label": "Search, Apply, Clear all",
+          "description": "Search matches part of the study code or site name, ignoring case. Use up to 200 characters. Search text appears in the address. Leave participant details out. Apply returns to page one. Clear all removes the search. Shorten an invalid search to see rows again."
+        },
+        {
+          "label": "Filter and sort, Columns, Rows per page",
+          "description": "Newest first by default. Select a sortable heading again to reverse it. On a phone, use Filter and sort. The report column stays fixed. Your account remembers the column layout, sort and page size of 25, 50 or 100. Paging keeps the search."
+        }
+      ]
+    },
+    {
+      "title": "Read the list",
+      "items": [
+        {
+          "label": "Report",
+          "description": "The number opens the saved report. A visit report covers one visit. A cumulative report covers the participant’s visits in that study at issue."
+        },
+        {
+          "label": "Status",
+          "description": "Issued means no result in the report has a later release. Superseded means the laboratory released a correction to at least one result. The original file stays unchanged."
+        },
+        {
+          "label": "Participant, Study",
+          "description": "Participant code, study code and site name. Check all three when comparing reports."
+        },
+        {
+          "label": "Issued",
+          "description": "When the laboratory saved the report for the site account. Each issue gets its own number."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "portalresearch/report_views.py",
+    "results/site_reports.py",
+    "results/models.py",
+    "results/site_results.py",
+    "studies/permissions.py",
+    "studies/site_results.py",
+    "clients/portal.py",
+    "core/access.py",
+    "portalresearch/templates/portalresearch/report_list.html",
+    "core/forms.py",
+    "core/lists.py",
+    "core/grids.py",
+    "core/preferences.py",
+    "templates/includes/grid_toolbar.html"
+  ]
+}

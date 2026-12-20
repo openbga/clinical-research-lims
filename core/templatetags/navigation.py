@@ -70,6 +70,8 @@ STAFF_NAV = (
             "study-alert-limit-correct",
             "study-range-record",
             "study-range-correct",
+            "study-reports",
+            "study-report",
             "study-site-results",
             "study-site-results-show",
             "study-site-results-hide",
@@ -311,6 +313,7 @@ PORTAL_NAV = (
         "portal-kit-resupply",
         routes=("portal-kit-stock", "portal-kit-request", "portal-kit-discard"),
     ),
+    NavItem("portal-reports", gettext_lazy("Reports"), "portal-reports", routes=("portal-report",)),
     NavItem("portal-results", gettext_lazy("Results"), "portal-results", routes=("portal-result",)),
 )
 

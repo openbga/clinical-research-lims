@@ -33,6 +33,13 @@
         "Busque [[Valor de alerta]] junto a la medición liberada.",
         "Consulte [[Centro avisado]] para ver el medio y la hora, si constan."
       ]
+    },
+    {
+      "title": "Obtener un informe de resultados",
+      "steps": [
+        "Seleccione [[Informe de visita]] para esta visita o [[Informe acumulativo]] para todas las visitas de este participante en el estudio.",
+        "Abra [[Informes]] para buscar una copia anterior."
+      ]
     }
   ],
   "good_to_know": [
@@ -209,6 +216,27 @@
         {
           "label": "Liberación anterior",
           "description": "El valor y la revisión de la liberación anterior. Si la firma anterior no es válida o falta una firma obligatoria, el resultado sigue marcado como corregido, pero no puede ver el valor anterior ni confirmar la corrección."
+        }
+      ]
+    },
+    {
+      "title": "Informes",
+      "paragraphs": [
+        "Cada acción emite y abre un informe nuevo. Debe ser destinatario designado y ver al menos un resultado liberado de esta visita. Si el estudio está bloqueado, solo puede abrir informes ya emitidos. Si cambian su acceso o el estudio, vuelva a abrir la visita para comprobar qué acciones siguen disponibles.",
+        "Si falta el nombre del laboratorio, pídale que lo registre antes de volver a intentarlo."
+      ],
+      "items": [
+        {
+          "label": "Informe de visita",
+          "description": "Incluye los últimos resultados liberados de esta visita que puede ver en el momento de la emisión. Se omiten las solicitudes cerradas sin resultado."
+        },
+        {
+          "label": "Informe acumulativo",
+          "description": "Incluye los resultados liberados visibles de todas las visitas de este participante en el estudio. Compruebe la visita de cada prueba."
+        },
+        {
+          "label": "Informes",
+          "description": "Aquí encontrará las copias anteriores emitidas para su cuenta. Los valores originales se conservan aunque el laboratorio libere una corrección."
         }
       ]
     }

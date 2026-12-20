@@ -4,9 +4,19 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-19)
+## December 2026 (2026-12-14 to 2026-12-20)
 
 ### High impact
+
+- **Added:** Download site result reports (2026-12-20, Studies)
+
+  Site recipients can print or download results for one visit or all visits for a participant. Corrections flag superseded reports.
+
+  <details><summary>Technical notes</summary>
+
+  Apply results migration 0012 to store issued reports, checksums and result revisions.
+
+  </details>
 
 - **Added:** Assemble and check kit batches (2026-12-19, Kit materials)
 

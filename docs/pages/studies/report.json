@@ -1,0 +1,110 @@
+{
+  "id": "studies-report",
+  "routes": [
+    "study-report"
+  ],
+  "title": "Report",
+  "purpose": "Check the results issued to a site recipient and retrieve the original file.",
+  "summary": "Review the results a site recipient could see at the time of issue. Check the report number and status before comparing copies.",
+  "tasks": [
+    {
+      "title": "Check a report",
+      "steps": [
+        "Match the study, site and participant code to your records.",
+        "If the report is [[Superseded]], open [[Reports]] to look for a later issue."
+      ]
+    },
+    {
+      "title": "Keep a copy",
+      "steps": [
+        "Select [[Print]] for a paper copy.",
+        "Select [[Download CSV]] for the original file."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Opening or saving the report again keeps the same issue time and original values.",
+    "A signature confirms the release of that result. The report itself has no signature.",
+    "Release details keep the language used at issue, even if you change the page language.",
+    "Locking a study keeps existing reports available to authorized readers."
+  ],
+  "sections": [
+    {
+      "title": "Report details",
+      "items": [
+        {
+          "label": "Report",
+          "description": "The number identifies one issue. A visit report covers one visit. A cumulative report includes releases across visits for one participant. Both exclude pending values and requests closed without results."
+        },
+        {
+          "label": "Issued, Superseded",
+          "description": "Issued means no result in the report has a later release. Superseded means the laboratory released a correction to at least one result. The original file stays unchanged."
+        },
+        {
+          "label": "Participant, Study, Site, Issued",
+          "description": "The laboratory, participant code, study code and site at issue. Check the issue time separately from each release time. Issue, release and signing times include the offset from UTC."
+        }
+      ]
+    },
+    {
+      "title": "Released results",
+      "items": [
+        {
+          "label": "Test, Visit, Barcode or line",
+          "description": "Match the test code to its visit, time point if present and container. A container can have several tests. Results follow the scheduled visit dates."
+        },
+        {
+          "label": "Value, Alert value",
+          "description": "The reported number and unit, text or code. For repeated tests the reviewer selects the observation. Alert value flags a measurement outside its alert limits."
+        },
+        {
+          "label": "Reference range",
+          "description": "The comparison and any limits and version recorded with the value. No range means no limits applied."
+        },
+        {
+          "label": "Released, Revision, Signature",
+          "description": "Release time and revision for the test. A signed release also shows who approved it and when. A release can report an earlier observation."
+        }
+      ]
+    },
+    {
+      "title": "Copies and access",
+      "paragraphs": [
+        "Study staff need a current study assignment. Administrators can open all studies. If a test in the report is now protected, each reader also needs a current named grant for protected results."
+      ],
+      "items": [
+        {
+          "label": "Print",
+          "description": "Opens the browser’s print dialog for this report."
+        },
+        {
+          "label": "Download CSV",
+          "description": "Retrieves the stored UTF-8 file. The laboratory records each download and report view. Import codes and values as text to preserve zeros. Some text cells begin with an extra apostrophe to protect spreadsheet users. The saved file omits the current report status."
+        },
+        {
+          "label": "SHA-256",
+          "description": "Compare this checksum with the SHA-256 of the unmodified CSV. A failed file check blocks the report and its download. Contact the laboratory if the file or a signature cannot be verified."
+        },
+        {
+          "label": "Reports",
+          "description": "Return to the list of reports available to you. The page keeps the search and page number from the list link."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "studies/urls.py",
+    "portalresearch/report_views.py",
+    "results/site_reports.py",
+    "results/models.py",
+    "results/site_results.py",
+    "studies/permissions.py",
+    "studies/views.py",
+    "studies/masking.py",
+    "core/access.py",
+    "portalresearch/templates/portalresearch/report.html",
+    "results/ranges.py",
+    "core/lists.py",
+    "static/js/app.js"
+  ]
+}

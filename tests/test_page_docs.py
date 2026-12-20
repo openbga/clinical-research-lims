@@ -23,6 +23,10 @@ from core.page_docs import (
 # Each exclusion is deliberately named: a newly mounted page must acquire help.
 # Actions/downloads are explained on their invoking page, not a second endpoint.
 NON_PAGE_ROUTES = {
+    "portal-visit-report": "Issue a visit report (POST)",
+    "portal-cumulative-report": "Issue a cumulative report (POST)",
+    "portal-report-download": "Site report CSV",
+    "study-report-download": "Staff report CSV",
     "portal-correction-seen": "Mark one correction as seen from the result (POST)",
     "storage-download": "Download the study inventory in CSV format",
     "result-template": "Header for the first-result import",

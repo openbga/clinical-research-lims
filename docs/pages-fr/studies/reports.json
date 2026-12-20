@@ -1,0 +1,71 @@
+{
+  "title": "Rapports",
+  "purpose": "Retrouvez les rapports émis pour les destinataires des centres de cette étude.",
+  "summary": "Vérifiez quels rapports un compte du centre a reçus et lesquels contiennent un résultat corrigé par la suite.",
+  "tasks": [
+    {
+      "title": "Retrouver un rapport",
+      "steps": [
+        "Saisissez un code d’étude ou un nom de centre dans [[Rechercher]] et sélectionnez [[Appliquer]].",
+        "Vérifiez le code du participant et l’heure d’émission, puis sélectionnez le numéro du rapport."
+      ]
+    },
+    {
+      "title": "Vérifier quelle copie utiliser",
+      "steps": [
+        "Sous [[Statut]], vérifiez si la mention [[Remplacé]] apparaît.",
+        "Vérifiez le destinataire sous [[Compte]] et comparez les révisions dans les rapports ultérieurs du même participant."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Une correction en cours ne change pas le statut du rapport.",
+    "Une analyse protégée peut restreindre l’accès au rapport entier.",
+    "Si la liste est vide, le centre n’a peut-être pas encore émis de rapport."
+  ],
+  "sections": [
+    {
+      "title": "Retrouver une copie",
+      "paragraphs": [
+        "Le personnel doit disposer d’une affectation active à l’étude. Les administrateurs ont accès à toutes les études. Si une analyse du rapport est désormais protégée, chaque lecteur doit aussi disposer d’une autorisation nominative valide pour les résultats protégés.",
+        "Le laboratoire consigne l’accès à la liste.",
+        "Le code de l’étude au-dessus de la liste permet de revenir à la page de l’étude."
+      ],
+      "items": [
+        {
+          "label": "Rechercher, Appliquer, Tout effacer",
+          "description": "La recherche porte sur une partie du code d’étude ou du nom du centre, sans distinction de casse. Utilisez au maximum 200 caractères. Le texte apparaît dans l’adresse. Omettez les données du participant. Appliquer ramène à la première page. Tout effacer supprime la recherche. Raccourcissez une recherche invalide pour revoir les lignes."
+        },
+        {
+          "label": "Filtrer et trier, Colonnes, Lignes par page",
+          "description": "Les plus récents s’affichent d’abord par défaut. Sélectionnez à nouveau un en-tête de tri pour inverser l’ordre. Sur téléphone, utilisez Filtrer et trier. La colonne du rapport reste fixe. Votre compte mémorise la disposition, le tri et la taille de page de 25, 50 ou 100 lignes. La recherche reste active au changement de page."
+        }
+      ]
+    },
+    {
+      "title": "Lire la liste",
+      "items": [
+        {
+          "label": "Rapport",
+          "description": "Le numéro ouvre le rapport enregistré. Un rapport de visite couvre une visite. Un rapport cumulatif couvre les visites du participant dans l’étude au moment de l’émission."
+        },
+        {
+          "label": "Statut",
+          "description": "Émis indique qu’aucun résultat du rapport n’a fait l’objet d’une nouvelle libération. Remplacé indique que le laboratoire a libéré une correction pour au moins un résultat. Le fichier d’origine reste intact."
+        },
+        {
+          "label": "Participant, Étude",
+          "description": "Code du participant, code d’étude et nom du centre. Vérifiez les trois lors de la comparaison de rapports."
+        },
+        {
+          "label": "Compte",
+          "description": "Le compte du portail qui a émis cette copie."
+        },
+        {
+          "label": "Émis",
+          "description": "Moment où le laboratoire a enregistré le rapport pour le compte du centre. Chaque émission reçoit un numéro distinct."
+        }
+      ]
+    }
+  ]
+}

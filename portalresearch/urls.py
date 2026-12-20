@@ -2,9 +2,29 @@ from django.urls import path
 
 from kits import resupply_views, shipment_views
 
-from . import views
+from . import report_views, views
 
 urlpatterns = [
+    path("reports/", report_views.portal, name="portal-reports"),
+    path("reports/<int:pk>/", report_views.portal, name="portal-report"),
+    path(
+        "reports/<int:pk>/download/",
+        report_views.portal,
+        {"download": True},
+        name="portal-report-download",
+    ),
+    path(
+        "visits/<int:pk>/report/",
+        report_views.issue,
+        {"cumulative": False},
+        name="portal-visit-report",
+    ),
+    path(
+        "visits/<int:pk>/cumulative/",
+        report_views.issue,
+        {"cumulative": True},
+        name="portal-cumulative-report",
+    ),
     path("resupply/", resupply_views.portal_overview, name="portal-kit-resupply"),
     path(
         "resupply/<int:site>/<int:version>/", resupply_views.portal_detail, name="portal-kit-stock"

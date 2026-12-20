@@ -1,0 +1,92 @@
+{
+  "title": "Rapport",
+  "purpose": "Consultez les résultats émis pour votre compte et imprimez ou téléchargez une copie.",
+  "summary": "Consultez les libérations auxquelles votre compte avait accès au moment de l’émission. Vérifiez le statut avant de classer une copie.",
+  "tasks": [
+    {
+      "title": "Vérifier un rapport",
+      "steps": [
+        "Comparez l’étude, le centre et le code du participant avec vos dossiers.",
+        "Si le rapport porte la mention [[Remplacé]], ouvrez le résultat corrigé sous [[Résultats]] avant de demander une nouvelle copie depuis la visite."
+      ]
+    },
+    {
+      "title": "Conserver une copie",
+      "steps": [
+        "Sélectionnez [[Imprimer]] pour obtenir une copie papier.",
+        "Sélectionnez [[Télécharger le CSV]] pour obtenir le fichier d’origine."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "À chaque consultation ou enregistrement, le rapport conserve son heure d’émission et les valeurs d’origine.",
+    "La signature confirme la libération du résultat concerné. Le rapport lui-même ne porte pas de signature.",
+    "Les détails de libération gardent la langue utilisée lors de l’émission, même si vous changez la langue de la page.",
+    "Après le verrouillage de l’étude, les lecteurs autorisés peuvent toujours consulter les rapports émis."
+  ],
+  "sections": [
+    {
+      "title": "Détails du rapport",
+      "items": [
+        {
+          "label": "Rapport",
+          "description": "Le numéro identifie une émission. Le rapport de visite couvre une visite. Le rapport cumulatif inclut les libérations des visites d’un même participant. Les valeurs en attente et les demandes closes sans résultat sont exclues."
+        },
+        {
+          "label": "Émis, Remplacé",
+          "description": "Émis indique qu’aucun résultat du rapport n’a fait l’objet d’une nouvelle libération. Remplacé indique que le laboratoire a libéré une correction pour au moins un résultat. Le fichier d’origine reste intact."
+        },
+        {
+          "label": "Participant, Étude, Centre, Émis",
+          "description": "Laboratoire, code du participant, code d’étude et centre au moment de l’émission. Distinguez l’heure d’émission de celle de chaque libération. Les heures d’émission, de libération et de signature indiquent le décalage par rapport à UTC."
+        }
+      ]
+    },
+    {
+      "title": "Résultats libérés",
+      "items": [
+        {
+          "label": "Analyse, Visite, Code-barres ou ligne",
+          "description": "Vérifiez le code de l’analyse, la visite, le moment prévu le cas échéant et le contenant. Un contenant peut avoir plusieurs analyses. Les résultats suivent les dates prévues des visites."
+        },
+        {
+          "label": "Valeur, Valeur d’alerte",
+          "description": "Mesure et unité, texte ou code communiqués. En cas de répétition, le réviseur sélectionne l’observation. Valeur d’alerte signale une mesure hors des seuils d’alerte."
+        },
+        {
+          "label": "Intervalle de référence",
+          "description": "Comparaison et, le cas échéant, limites et version enregistrées avec la valeur. Sans intervalle, aucune limite ne s’appliquait."
+        },
+        {
+          "label": "Libéré, Révision, Signature",
+          "description": "Heure de libération et révision de l’analyse. En cas de signature, l’auteur et l’heure de l’approbation sont également indiqués. La libération peut communiquer une observation antérieure."
+        }
+      ]
+    },
+    {
+      "title": "Copies et accès",
+      "paragraphs": [
+        "Seul le compte qui a émis le rapport peut le rouvrir sur le portail. Vous devez garder l’accès au centre et à toutes les analyses du rapport et rester destinataire pour ce centre de l’étude. Si un lien ne fonctionne plus, demandez au laboratoire de vérifier vos droits.",
+        "Le portail vérifie également les signatures des libérations d’origine et actuelles."
+      ],
+      "items": [
+        {
+          "label": "Imprimer",
+          "description": "Ouvre la boîte de dialogue d’impression du navigateur pour ce rapport."
+        },
+        {
+          "label": "Télécharger le CSV",
+          "description": "Récupère le fichier UTF-8 enregistré. Le laboratoire consigne chaque téléchargement et consultation du rapport. Importez les codes et valeurs comme texte pour conserver les zéros. Certaines cellules de texte commencent par une apostrophe supplémentaire par mesure de protection dans les tableurs. Le fichier enregistré ne contient pas le statut actuel du rapport."
+        },
+        {
+          "label": "SHA-256",
+          "description": "Comparez cette somme de contrôle avec le SHA-256 du CSV intact. En cas d’échec du contrôle du fichier, le rapport et le téléchargement sont bloqués. Contactez le laboratoire si la vérification du fichier ou d’une signature échoue."
+        },
+        {
+          "label": "Rapports",
+          "description": "Revient à la liste des rapports auxquels vous avez accès. La recherche et le numéro de page du lien de la liste sont conservés."
+        }
+      ]
+    }
+  ]
+}
