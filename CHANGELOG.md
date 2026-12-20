@@ -28,6 +28,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Track shipments of retained specimens (2026-12-20, Studies)
+
+  Receiving staff and supervisors can pack approved containers, download the dispatch manifest and follow up on missing or damaged containers.
+
+  <details><summary>Technical notes</summary>
+
+  Apply specimens migration 0009 and replace older workers before packing shipments. Include stored manifests in backup and access reviews.
+
+  </details>
+
 - **Added:** Assemble and check kit batches (2026-12-19, Kit materials)
 
   Receiving staff and supervisors can assemble kits from stock, print barcode labels and check another person’s batch.

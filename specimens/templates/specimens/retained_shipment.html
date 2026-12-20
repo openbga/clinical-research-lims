@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'disposition' study.pk as overview %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=_("Retention and disposition") record_url=overview current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% status label=shipment.status plain=True %}</li>
+  <li>{{ study.code }}</li>
+  <li class="vr-break-anywhere">{{ shipment.destination }}</li>
+  <li>{{ shipment.get_condition_display }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if shipment.packing %}
+    <a class="btn btn-outline-secondary" href="{% url 'retained-cancel' study.pk shipment.pk %}">{% translate "Cancel shipment" %}</a>
+    {% if not changed %}<a class="btn btn-primary" href="{% url 'retained-dispatch' study.pk shipment.pk %}">{% translate "Dispatch shipment" %}</a>{% endif %}
+  {% elif shipment.dispatch %}
+    <a class="btn btn-outline-secondary" href="{% url 'retained-manifest' study.pk shipment.pk %}">{% translate "Download manifest" %}</a>
+    {% if not shipment.dispatch.receipt %}
+      <a class="btn btn-primary" href="{% url 'retained-receipt' study.pk shipment.pk %}">{% translate "Record receipt" %}</a>
+    {% elif shipment.dispatch.receipt.needs_follow_up %}
+      <a class="btn btn-primary" href="{% url 'retained-resolve' study.pk shipment.pk %}">{% translate "Resolve follow-up" %}</a>
+    {% endif %}
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% with sent=shipment.dispatch receipt=shipment.dispatch.receipt cancelled=shipment.cancellation %}
+    {% if changed %}
+      {% notice tone="hold" blocking=True %}{% translate "The pick list has changed. Cancel this shipment and pack a new one." %}{% endnotice %}
+    {% elif receipt.needs_follow_up %}
+      {% notice tone="warning" label=_("Follow-up required") %}{% translate "Check missing or damaged containers with the recipient." %}{% endnotice %}
+    {% endif %}
+    {% panel title=_("Shipment") class="mb-3" %}
+      <dl class="vr-facts">
+        {% fact label=_("Instruction reference") %}<a href="{% url 'disposition-detail' study.pk shipment.instruction_id %}">{{ shipment.instruction.reference }}</a>{% endfact %}
+        {% if sent %}
+          {% fact label=_("Courier reference") value=sent.courier_reference %}
+          {% fact label=_("Dispatch time") value=sent.occurred_at|date:"Y-m-d H:i T" %}
+          {% fact label="SHA-256" value=sent.checksum wide=True class="vr-break-anywhere" %}
+        {% endif %}
+        {% if receipt %}{% fact label=_("Reply reference") value=receipt.reference %}{% endif %}
+      </dl>
+    {% endpanel %}
+    {% panel title=_("Pick list") table=True count=lines.paginator.count class="mb-3" %}
+      {% list_results items=lines noun=_("Containers") %}
+        <div class="vr-table-wrap"><table class="table table-hover vr-table">
+          <thead><tr><th scope="col">{% translate "Barcode" %}</th><th scope="col">{% translate "Storage at packing" %}</th><th scope="col">{% translate "Participant code" %}</th><th scope="col">{% translate "Site" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Receipt" %}</th></tr></thead>
+          <tbody>{% for line in lines %}{% with s=line.item.specimen %}
+            <tr>
+              <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' s.pk %}">{{ s.barcode }}</a></th>
+              <td class="vr-break-anywhere">{{ line.location|default:"—" }}</td>
+              <td class="vr-break-anywhere">{{ s.visit.participant.code }}</td>
+              <td class="vr-break-anywhere">{{ s.visit.participant.site.name }}</td>
+              <td class="vr-break-anywhere">{{ s.specimen_type }}</td>
+              <td>
+                {% if s.barcode in receipt.missing %}{% translate "Missing" context "retained shipment" %}
+                {% elif s.barcode in receipt.damaged %}{% translate "Damaged" context "retained shipment" %}
+                {% elif receipt %}{% translate "Received" context "retained shipment" %}
+                {% else %}—{% endif %}
+              </td>
+            </tr>
+          {% endwith %}{% endfor %}</tbody>
+        </table></div>
+      {% endlist_results %}
+    {% endpanel %}
+    {% history_panel events=shipment %}
+      {% history_item title=_("Being packed") at=shipment.packed_at actor=shipment.packed_by %}
+      {% if cancelled %}{% translate "Cancelled" context "retained shipment" as label %}{% history_item title=label at=cancelled.recorded_at actor=cancelled.recorded_by reason=cancelled.reason %}{% endif %}
+      {% if sent %}{% history_item title=_("Dispatched") at=sent.recorded_at actor=sent.recorded_by %}{% endif %}
+      {% if receipt %}{% history_item title=shipment.status at=receipt.recorded_at actor=receipt.recorded_by %}{% endif %}
+      {% if receipt.resolution %}{% history_item title=_("Follow-up resolved") at=receipt.resolution.recorded_at actor=receipt.resolution.recorded_by reason=receipt.resolution.reason %}{% endif %}
+    {% endhistory_panel %}
+  {% endwith %}
+{% endblock %}

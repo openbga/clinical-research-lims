@@ -25,7 +25,7 @@
   ],
   "good_to_know": [
     "The instruction fixes the action. Cancel if the barcode or action differs.",
-    "Each container and aliquot needs its own entry. You cannot record the same one twice.",
+    "A shipment reserves its barcodes. Record dispatch on the shipment to complete all of them together.",
     "You can still record disposition after study lock. Earlier custody events and released results remain available."
   ],
   "sections": [
@@ -55,7 +55,8 @@
       "paragraphs": [
         "Accessioning and client services staff and laboratory supervisors can act on assigned studies, including locked studies. Administrators can act on all studies. A supervisor other than the person who recorded the instruction must approve it first.",
         "Record disposition adds a permanent custody event, frees any occupied position and returns you to the instruction. The container cannot go back into storage. This action preserves earlier records and does not arrange shipping.",
-        "If the container changed, reopen the instruction and check the barcode again. Completed rows no longer offer the action. To leave without saving, select Cancel and, if prompted, Discard changes."
+        "If the container changed, reopen the instruction and check the barcode again. Completed rows no longer offer the action. To leave without saving, select Cancel and, if prompted, Discard changes.",
+        "You cannot save an individual action if someone packed this container in the meantime. Reopen the instruction and follow the shipment link. Only cancellation before dispatch releases the barcode for an individual action."
       ]
     }
   ],
@@ -77,6 +78,9 @@
     "specimens/storage.py",
     "specimens/templates/specimens/instruction.html",
     "specimens/templates/specimens/detail.html",
-    "e2e/test_disposition.py"
+    "e2e/test_disposition.py",
+    "specimens/outbound.py",
+    "specimens/outbound_views.py",
+    "specimens/templates/specimens/retained_shipment.html"
   ]
 }

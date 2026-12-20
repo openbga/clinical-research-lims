@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from accounts.models import User
 from core import release_signing
+from specimens.seed import seed_retained_shipment
 from studies.ranges import record_alert_limit, record_range
 from studies.site_results import set_recipient, set_visibility
 
@@ -145,3 +146,4 @@ def seed_records(ctx):
     # Leave 10 and 11 ready for entry. The last two belong to the second study.
     orbit = [release(enter(12, "1.52")), release(enter(13, "3.15"))]
     ctx.created["results"] = {"released": released, "orbit": orbit}
+    seed_retained_shipment(ctx)

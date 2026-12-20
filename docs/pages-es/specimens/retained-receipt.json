@@ -1,0 +1,59 @@
+{
+  "title": "Registrar recepción",
+  "purpose": "Registre la respuesta del destinatario para un envío despachado.",
+  "summary": "El personal de recepción y los supervisores registran una respuesta por envío. Indique todos los recipientes faltantes o dañados antes de confirmar que los demás llegaron intactos.",
+  "tasks": [
+    {
+      "title": "Registrar una entrega intacta",
+      "steps": [
+        "Compruebe el envío e indique la [[Referencia de la respuesta]].",
+        "Deje vacías ambas listas de códigos.",
+        "Confirme la respuesta y seleccione [[Registrar recepción]]."
+      ]
+    },
+    {
+      "title": "Registrar discrepancias",
+      "steps": [
+        "Indique la [[Referencia de la respuesta]].",
+        "Introduzca un código por línea en [[Códigos de barras de recipientes faltantes]] o [[Códigos de barras de recipientes dañados]].",
+        "Confirme que los demás recipientes llegaron intactos y seleccione [[Registrar recepción]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Espere una respuesta que incluya todos los recipientes.",
+    "Cada código puede aparecer una sola vez entre las dos listas.",
+    "Cualquier discrepancia abre un seguimiento del envío."
+  ],
+  "sections": [
+    {
+      "title": "Respuesta del destinatario",
+      "items": [
+        {
+          "label": "Referencia de la respuesta",
+          "description": "Obligatoria, hasta 120 caracteres. Use un código que identifique la respuesta sin datos personales."
+        },
+        {
+          "label": "Códigos de barras de recipientes faltantes",
+          "description": "Opcional. Copie los códigos exactos de este envío para los recipientes que el destinatario no recibió."
+        },
+        {
+          "label": "Códigos de barras de recipientes dañados",
+          "description": "Opcional. Indique los recipientes que llegaron dañados. Use solo códigos de este manifiesto."
+        },
+        {
+          "label": "El destinatario confirmó que todos los demás recipientes llegaron intactos.",
+          "description": "La casilla es obligatoria."
+        },
+        {
+          "label": "Registrar recepción",
+          "description": "Al guardar, los recipientes no indicados figuran como recibidos. Se conservan su cuenta, la hora y la respuesta. Si el envío cambió, cancele el formulario y compruebe la respuesta registrada."
+        }
+      ],
+      "paragraphs": [
+        "El personal de recepción y los supervisores deben tener el estudio asignado, incluso tras el bloqueo. Los administradores pueden actuar en todos los estudios.",
+        "Compruebe el estudio, la instrucción, el número de envío, el destino, la condición requerida y el número de recipientes."
+      ]
+    }
+  ]
+}

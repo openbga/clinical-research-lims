@@ -4,7 +4,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
-from django.db.models import Count
+from django.db.models import Count, OuterRef, Subquery
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -23,7 +24,7 @@ from studies.permissions import COORDINATORS, MANAGERS, staff_studies
 
 from . import disposition
 from .disposition_forms import ExecutionForm, InstructionForm, RetentionForm
-from .models import DispositionItem
+from .models import DispositionItem, RetainedLine, RetainedShipment
 from .permissions import RECEIVE_ROLES, can_receive
 
 
@@ -38,6 +39,15 @@ def _page(request, rows, key="page"):
     size = request.GET.get("per_page")
     return Paginator(rows, int(size) if size in map(str, PAGE_SIZES) else PAGE_SIZES[0]).get_page(
         request.GET.get(key)
+    )
+
+
+def shipments_for(study):
+    return (
+        RetainedShipment.objects.filter(instruction__study=study)
+        .select_related("instruction", "cancellation", "dispatch__receipt__resolution")
+        .defer("dispatch__manifest")
+        .order_by("-pk")
     )
 
 
@@ -61,6 +71,9 @@ def overview(request, study_id):
             "study": study,
             "page_title": _("Retention and disposition"),
             "manager": manager,
+            "shipments": _page(request, shipments_for(study), "shipments")
+            if can_receive(actor)
+            else None,
             "rules": study.retention_rules.select_related("recorded_by"),
             "instructions": _page(request, _instructions(study).order_by("-pk")),
             "notices": _page(request, notices_for(actor, study), "notices") if manager else None,
@@ -74,12 +87,19 @@ def overview(request, study_id):
 def detail(request, study_id, pk):
     actor, study = _study(request, study_id, COORDINATORS)
     instruction = get_object_or_404(_instructions(study), pk=pk)
-    items = instruction.items.select_related(
-        "specimen__visit__participant__site",
-        "specimen__placement__unit",
-        "specimen__placement__box",
-        "execution__custody__recorded_by",
-    ).order_by("specimen__barcode")
+    active = RetainedLine.objects.filter(
+        item_id=OuterRef("pk"), shipment__cancellation__isnull=True
+    )
+    items = (
+        instruction.items.annotate(shipment_id=Subquery(active.values("shipment_id")[:1]))
+        .select_related(
+            "specimen__visit__participant__site",
+            "specimen__placement__unit",
+            "specimen__placement__box",
+            "execution__custody__recorded_by",
+        )
+        .order_by("specimen__barcode")
+    )
     access.note(request, AccessKind.RECORD, target=instruction)
     return render(
         request,
@@ -91,6 +111,10 @@ def detail(request, study_id, pk):
             "items": _page(request, items),
             "can_approve": has_role(actor, "supervisor") and instruction.recorded_by_id != actor.pk,
             "can_execute": can_receive(actor),
+            "can_pack": can_receive(actor)
+            and hasattr(instruction, "approval")
+            and instruction.action in (disposition.Action.SHIP, disposition.Action.RETURN)
+            and items.filter(execution__isnull=True, shipment_id__isnull=True).exists(),
         },
     )
 
@@ -127,6 +151,11 @@ def _action(request, study_id, notice_id, item_id):
             instruction__approval__isnull=False,
             **({"execution__isnull": True} if data is None else {}),
         )
+        if (
+            data is None
+            and item.shipment_lines.filter(shipment__cancellation__isnull=True).exists()
+        ):
+            raise Http404
         form = ExecutionForm(data, item)
         title = _("Record disposition")
         service = disposition.execute_disposition

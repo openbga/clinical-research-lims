@@ -1,0 +1,65 @@
+{
+  "title": "Envoi d’échantillons conservés",
+  "purpose": "Suivez un envoi de sa préparation à la réponse du destinataire.",
+  "summary": "Le personnel de réception et les superviseurs peuvent vérifier la liste, expédier l’envoi, télécharger le manifeste et suivre les écarts.",
+  "tasks": [
+    {
+      "title": "Expédier les contenants",
+      "steps": [
+        "Vérifiez la destination et la condition par rapport à l’instruction.",
+        "Vérifiez les codes-barres et emplacements de toutes les pages.",
+        "Après la remise au transporteur, sélectionnez [[Expédier l’envoi]].",
+        "Sélectionnez [[Télécharger le manifeste]] pour obtenir le CSV."
+      ]
+    },
+    {
+      "title": "Vérifier la livraison",
+      "steps": [
+        "Comparez la réponse du destinataire au manifeste.",
+        "Sélectionnez [[Enregistrer la réception]] et indiquez les contenants manquants ou endommagés.",
+        "Après examen de tous les écarts, sélectionnez [[Clore le suivi]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si un contenant a changé, sélectionnez [[Annuler l’envoi]] et préparez un nouvel envoi depuis l’instruction.",
+    "L’expédition libère les emplacements et empêche l’annulation.",
+    "Chaque téléchargement est enregistré. Protégez la copie car elle contient les codes des participants."
+  ],
+  "sections": [
+    {
+      "title": "Envoi",
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs doivent être affectés à l’étude, même après son verrouillage. Les administrateurs interviennent dans toutes les études.",
+        "Vérifiez le numéro, le statut, l’étude, la destination et la condition requise. Ouvrez la référence de l’instruction pour voir le périmètre approuvé. L’historique indique les comptes, les heures de saisie et les motifs d’annulation ou de résolution.",
+        "La liste indique le total et classe les lignes par emplacement lors de la préparation, puis par code-barres, avec 25 lignes par page par défaut. Un tiret dans le stockage indique l’absence d’emplacement enregistré. Vérifiez le code du participant, le centre et le type d’échantillon. Le code-barres ouvre l’historique de garde.",
+        "Réception confirmée signifie que le destinataire n’a signalé aucun problème. Avec écarts signifie qu’un contenant manquait ou était endommagé. Consultez l’avis de suivi ou l’historique pour savoir si des actions restent à mener."
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Annuler l’envoi",
+          "description": "Avant l’expédition, une annulation motivée libère les codes. Les listes annulées restent visibles."
+        },
+        {
+          "label": "Expédier l’envoi",
+          "description": "En préparation, saisissez la référence du transporteur et l’heure réelle d’expédition pour toute la liste inchangée."
+        },
+        {
+          "label": "Télécharger le manifeste",
+          "description": "Après expédition, le CSV figé contient une ligne par code-barres avec étude, centre, code du participant, visite, point temporel, type d’échantillon, condition requise et code du contenant parent pour les aliquotes. Comparez l’empreinte du fichier à la valeur SHA-256 affichée."
+        },
+        {
+          "label": "Enregistrer la réception",
+          "description": "Avant la saisie de la réponse, un tiret figure dans la colonne de réception. La référence identifie la confirmation. Chaque ligne indique ensuite si le contenant a été reçu, manque ou est endommagé."
+        },
+        {
+          "label": "Clore le suivi",
+          "description": "Un contenant manquant ou endommagé exige un suivi. Enregistrez un motif pour l’ensemble de l’envoi. Les écarts initiaux restent visibles après la résolution."
+        }
+      ]
+    }
+  ]
+}

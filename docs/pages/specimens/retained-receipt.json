@@ -1,0 +1,80 @@
+{
+  "id": "specimens-retained-receipt",
+  "routes": [
+    "retained-receipt"
+  ],
+  "title": "Record receipt",
+  "purpose": "Record the recipient’s reply for one dispatched shipment.",
+  "summary": "Receiving staff and supervisors record one reply for the shipment. List every missing or damaged container before confirming the rest arrived intact.",
+  "tasks": [
+    {
+      "title": "Record an intact shipment",
+      "steps": [
+        "Check the shipment and enter the [[Reply reference]].",
+        "Leave both barcode lists empty.",
+        "Confirm the reply and select [[Record receipt]]."
+      ]
+    },
+    {
+      "title": "Report discrepancies",
+      "steps": [
+        "Enter the [[Reply reference]].",
+        "Enter one code per line under [[Missing barcodes]] or [[Damaged barcodes]].",
+        "Confirm the remaining containers arrived intact and select [[Record receipt]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Wait for a reply covering every container.",
+    "Each barcode can appear only once across both lists.",
+    "Any discrepancy opens a follow-up on the shipment."
+  ],
+  "sections": [
+    {
+      "title": "Recipient’s reply",
+      "items": [
+        {
+          "label": "Reply reference",
+          "description": "Required, up to 120 characters. Use a code that identifies the reply without personal details."
+        },
+        {
+          "label": "Missing barcodes",
+          "description": "Optional. Copy exact barcodes from this shipment for containers the recipient did not receive."
+        },
+        {
+          "label": "Damaged barcodes",
+          "description": "Optional. List the containers that arrived damaged. Use only codes from this manifest."
+        },
+        {
+          "label": "The recipient confirmed all other containers arrived intact.",
+          "description": "The checkbox is required."
+        },
+        {
+          "label": "Record receipt",
+          "description": "Saving marks all unlisted containers received and keeps your account, time and reply. If the shipment changed, cancel the form and check the recorded reply."
+        }
+      ],
+      "paragraphs": [
+        "Receiving staff and supervisors need a study assignment, even after lock. Administrators can work across studies.",
+        "Check the study, instruction, shipment number, destination, required condition and container count."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/outbound_views.py",
+    "specimens/outbound_forms.py",
+    "specimens/outbound.py",
+    "specimens/models.py",
+    "specimens/disposition.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/retained_shipment.html",
+    "e2e/test_retained_shipments.py",
+    "specimens/templates/specimens/retained_form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Expédier l’envoi",
+  "purpose": "Enregistrez la remise au transporteur de tous les contenants de la liste.",
+  "summary": "Le personnel de réception et les superviseurs consignent le départ de l’envoi complet. L’enregistrement met fin à la garde du laboratoire et fige le manifeste.",
+  "tasks": [
+    {
+      "title": "Consigner l’expédition",
+      "steps": [
+        "Vérifiez la destination et toutes les pages de la liste de préparation.",
+        "Saisissez la [[Référence du transporteur]].",
+        "Vérifiez l’[[Heure d’expédition]].",
+        "Confirmez le départ de tous les contenants et sélectionnez [[Expédier l’envoi]]."
+      ]
+    },
+    {
+      "title": "Vérifier le manifeste",
+      "steps": [
+        "Dans l’envoi, sélectionnez [[Télécharger le manifeste]].",
+        "Comparez les codes-barres avec les contenants expédiés."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un envoi expédié ne peut plus être annulé.",
+    "L’expédition libère tous les emplacements occupés de la liste.",
+    "Si un contenant a changé après la préparation, annulez l’envoi et préparez-en un autre."
+  ],
+  "sections": [
+    {
+      "title": "Remise au transporteur",
+      "items": [
+        {
+          "label": "Référence du transporteur",
+          "description": "Obligatoire. Utilisez un code de 120 caractères maximum sans données personnelles. L’application ne réserve pas de transport."
+        },
+        {
+          "label": "Heure d’expédition",
+          "description": "Obligatoire. L’heure actuelle du laboratoire est proposée. Entrez l’heure locale réelle entre la préparation et maintenant. Pour la même minute, l’heure de préparation est retenue."
+        },
+        {
+          "label": "J’ai expédié tous les contenants de cette liste de préparation.",
+          "description": "La case est obligatoire."
+        },
+        {
+          "label": "Expédier l’envoi",
+          "description": "L’enregistrement conserve votre compte, l’heure, un dernier événement de garde pour chaque code, le CSV et son empreinte SHA-256. Si l’envoi a déjà été annulé ou expédié, rouvrez-le."
+        }
+      ],
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs doivent être affectés à l’étude, même après son verrouillage. Les administrateurs interviennent dans toutes les études.",
+        "Vérifiez l’étude, l’instruction, le numéro d’envoi, la destination, la condition requise et le nombre de contenants."
+      ]
+    }
+  ]
+}

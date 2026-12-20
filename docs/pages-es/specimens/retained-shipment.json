@@ -1,0 +1,65 @@
+{
+  "title": "Envío de muestras conservadas",
+  "purpose": "Siga un envío desde la preparación hasta la respuesta del destinatario.",
+  "summary": "El personal de recepción y los supervisores pueden comprobar la lista, despachar el envío, descargar el manifiesto y seguir las discrepancias.",
+  "tasks": [
+    {
+      "title": "Enviar los recipientes",
+      "steps": [
+        "Compare el destino y la condición con la instrucción.",
+        "Verifique los códigos de barras y las posiciones de todas las páginas.",
+        "Tras la entrega al transportista, seleccione [[Despachar envío]].",
+        "Seleccione [[Descargar manifiesto]] para obtener el CSV."
+      ]
+    },
+    {
+      "title": "Comprobar la entrega",
+      "steps": [
+        "Compare la respuesta del destinatario con el manifiesto.",
+        "Seleccione [[Registrar recepción]] e indique los recipientes faltantes o dañados.",
+        "Tras investigar todas las discrepancias, seleccione [[Resolver seguimiento]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si cambió un recipiente, seleccione [[Cancelar envío]] y prepare otro desde la instrucción.",
+    "El despacho libera las posiciones e impide cancelar el envío.",
+    "Cada descarga queda registrada. Proteja la copia porque contiene códigos de participantes."
+  ],
+  "sections": [
+    {
+      "title": "Envío",
+      "paragraphs": [
+        "El personal de recepción y los supervisores deben tener el estudio asignado, incluso tras el bloqueo. Los administradores pueden actuar en todos los estudios.",
+        "Compruebe número, estado, estudio, destino y condición requerida. Abra la referencia de la instrucción para ver el alcance aprobado. El historial indica quién registró cada paso y cuándo, con los motivos de cancelación o resolución.",
+        "La lista muestra el total y se ordena por posición al preparar el envío y código de barras, con 25 filas por página de forma predeterminada. Un guion en almacenamiento indica que no se registró posición. Compruebe código del participante, centro y tipo de muestra. Abra el código de barras para ver la custodia.",
+        "Recepción confirmada indica que el destinatario no comunicó problemas. Con discrepancias indica que faltaba algún recipiente o llegó dañado. Consulte el aviso de seguimiento o el historial para saber si quedan tareas pendientes."
+      ]
+    },
+    {
+      "title": "Acciones",
+      "items": [
+        {
+          "label": "Cancelar envío",
+          "description": "Antes del despacho puede cancelarla con un motivo para liberar los códigos. Las listas canceladas siguen visibles."
+        },
+        {
+          "label": "Despachar envío",
+          "description": "Durante la preparación, registre la referencia del transportista y la hora real de envío para toda la lista sin cambios."
+        },
+        {
+          "label": "Descargar manifiesto",
+          "description": "Tras el despacho, el CSV definitivo contiene una fila por código de barras con estudio, centro, código del participante, visita, momento, tipo de muestra, condición requerida y código de origen para alícuotas. Compare la suma del archivo con el valor SHA-256 de la página."
+        },
+        {
+          "label": "Registrar recepción",
+          "description": "Hasta que registre una respuesta, la columna de recepción muestra un guion. La referencia identifica la confirmación. Después se indica si cada recipiente se recibió, faltaba o llegó dañado."
+        },
+        {
+          "label": "Resolver seguimiento",
+          "description": "Si falta un recipiente o llega dañado, se requiere seguimiento. Guarde un motivo para todo el envío. Las discrepancias originales siguen visibles después de la resolución."
+        }
+      ]
+    }
+  ]
+}

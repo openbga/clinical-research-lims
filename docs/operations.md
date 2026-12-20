@@ -61,6 +61,8 @@ succeeded before taking the dump. Allow time to read every stored file.
   discrepancies, storage units, boxes and current placements across all studies. It also
   covers retention rules, site withdrawal notices and their resolutions, disposition
   instructions, the containers each instruction covers, approvals and completed actions.
+  Retained shipments include the pick lists, cancellations, dispatches with frozen manifests,
+  recipient replies and follow-up decisions.
   It writes only a count and a combined SHA-256 digest for each table. Use the same
   application revision before and after the restore. Earlier inventories omit the new tables.
 - `result_inventory` reads every result revision, repeat request, review decision and signature
@@ -266,6 +268,11 @@ and workers finish before recording instructions or notices. Older versions can 
 analysis or move a container without checking its disposition history. If you roll back,
 keep the migrated schema and pause specimen changes, result entry and imports until
 every worker supports disposition again.
+
+Apply specimens migration 0009 before packing retained shipments. Replace older
+workers first. They can record individual disposition for a container that a
+shipment reserves. Pause disposition if rolling back to an earlier version, keep
+the shipment tables and generate a fresh specimen inventory after upgrading.
 
 ## Deploying alert limits
 

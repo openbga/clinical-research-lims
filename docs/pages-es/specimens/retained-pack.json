@@ -1,0 +1,55 @@
+{
+  "title": "Preparar envío",
+  "purpose": "Reserve recipientes según una instrucción aprobada de envío o devolución.",
+  "summary": "El personal de recepción y los supervisores pueden preparar una lista para un solo destino. Los recipientes siguen almacenados hasta el despacho.",
+  "tasks": [
+    {
+      "title": "Preparar una lista de envío",
+      "steps": [
+        "Compruebe la instrucción y el destino.",
+        "Elija la [[Condición requerida]] para el envío.",
+        "En [[Códigos de barras]], introduzca un código exacto por línea.",
+        "Seleccione [[Preparar envío]] para revisar la lista."
+      ]
+    },
+    {
+      "title": "Devolver recipientes a un centro",
+      "steps": [
+        "Indique el [[Código del centro en el estudio]] para la devolución.",
+        "Incluya solo recipientes de ese centro."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Puede dividir una misma instrucción entre varios envíos.",
+    "No puede registrar el destino final por separado para un recipiente reservado.",
+    "Si se mueve un recipiente tras la preparación, cancele el envío y prepare otro."
+  ],
+  "sections": [
+    {
+      "title": "Selección",
+      "items": [
+        {
+          "label": "Código del centro en el estudio",
+          "description": "Obligatorio solo para devoluciones. Introduzca el código exacto del centro en el estudio, hasta 40 caracteres. En los envíos, la instrucción fija el destino."
+        },
+        {
+          "label": "Condición requerida",
+          "description": "Elija una condición para todo el manifiesto. Las opciones son Temperatura ambiente, Refrigerado, Congelado y Ultracongelado."
+        },
+        {
+          "label": "Códigos de barras",
+          "description": "Indique al menos un código pendiente de la instrucción. Los duplicados, las acciones completadas y los recipientes de otro envío abierto bloquean toda la lista. Si se rechaza un código, vuelva a consultar la instrucción."
+        },
+        {
+          "label": "Preparar envío",
+          "description": "Registra su cuenta, la hora y las posiciones. Para modificar la lista, cancele el envío antes del despacho."
+        }
+      ],
+      "paragraphs": [
+        "El personal de recepción y los supervisores deben tener el estudio asignado, incluso tras el bloqueo. Los administradores pueden actuar en todos los estudios.",
+        "Antes de elegir los recipientes, compruebe el estudio, la referencia de la instrucción y la acción aprobada."
+      ]
+    }
+  ]
+}

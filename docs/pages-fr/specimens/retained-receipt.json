@@ -1,0 +1,59 @@
+{
+  "title": "Enregistrer la réception",
+  "purpose": "Consignez la réponse du destinataire pour un envoi expédié.",
+  "summary": "Le personnel de réception et les superviseurs enregistrent une réponse par envoi. Listez les contenants manquants ou endommagés avant de confirmer que les autres sont arrivés intacts.",
+  "tasks": [
+    {
+      "title": "Enregistrer un envoi intact",
+      "steps": [
+        "Vérifiez l’envoi et saisissez la [[Référence de la réponse]].",
+        "Laissez les deux listes de codes-barres vides.",
+        "Confirmez la réponse et sélectionnez [[Enregistrer la réception]]."
+      ]
+    },
+    {
+      "title": "Signaler des écarts",
+      "steps": [
+        "Saisissez la [[Référence de la réponse]].",
+        "Entrez un code par ligne sous [[Codes-barres des contenants manquants]] ou [[Codes-barres des contenants endommagés]].",
+        "Confirmez que les autres contenants sont arrivés intacts et sélectionnez [[Enregistrer la réception]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Attendez une réponse concernant tous les contenants.",
+    "Chaque code-barres ne peut figurer qu’une fois dans l’ensemble des deux listes.",
+    "Tout écart ouvre un suivi pour l’envoi."
+  ],
+  "sections": [
+    {
+      "title": "Réponse du destinataire",
+      "items": [
+        {
+          "label": "Référence de la réponse",
+          "description": "Obligatoire, 120 caractères maximum. Identifiez la réponse par un code sans données personnelles."
+        },
+        {
+          "label": "Codes-barres des contenants manquants",
+          "description": "Facultatif. Recopiez les codes exacts de cet envoi pour les contenants que le destinataire n’a pas reçus."
+        },
+        {
+          "label": "Codes-barres des contenants endommagés",
+          "description": "Facultatif. Indiquez les contenants arrivés endommagés. Utilisez uniquement les codes de ce manifeste."
+        },
+        {
+          "label": "Le destinataire a confirmé que tous les autres contenants sont arrivés intacts.",
+          "description": "La case est obligatoire."
+        },
+        {
+          "label": "Enregistrer la réception",
+          "description": "Les contenants non listés sont marqués comme reçus. Votre compte, l’heure et la réponse sont conservés. Si l’envoi a changé, annulez la saisie et vérifiez la réponse enregistrée."
+        }
+      ],
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs doivent être affectés à l’étude, même après son verrouillage. Les administrateurs interviennent dans toutes les études.",
+        "Vérifiez l’étude, l’instruction, le numéro d’envoi, la destination, la condition requise et le nombre de contenants."
+      ]
+    }
+  ]
+}

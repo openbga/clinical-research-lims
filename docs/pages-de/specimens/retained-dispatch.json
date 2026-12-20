@@ -1,0 +1,55 @@
+{
+  "title": "Sendung versenden",
+  "purpose": "Erfassen Sie die Übergabe aller Behälter einer Entnahmeliste an den Kurier.",
+  "summary": "Annahme und Laboraufsicht erfassen den Versandzeitpunkt der gesamten Sendung. Das Speichern beendet den Gewahrsam des Labors und schreibt das Manifest fest.",
+  "tasks": [
+    {
+      "title": "Versand erfassen",
+      "steps": [
+        "Prüfen Sie die Zieladresse und alle Seiten der Entnahmeliste.",
+        "Geben Sie die [[Sendungsreferenz]] ein.",
+        "Prüfen Sie die [[Versandzeit]].",
+        "Bestätigen Sie den Versand aller Behälter und wählen Sie [[Sendung versenden]]."
+      ]
+    },
+    {
+      "title": "Manifest prüfen",
+      "steps": [
+        "Wählen Sie bei der Sendung [[Manifest herunterladen]].",
+        "Vergleichen Sie die Barcodes mit den versandten Behältern."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine versandte Sendung können Sie nicht mehr stornieren.",
+    "Der Versand gibt alle belegten Lagerplätze der Liste frei.",
+    "Hat sich ein Behälter nach dem Packen geändert, stornieren Sie die Sendung und packen Sie eine neue."
+  ],
+  "sections": [
+    {
+      "title": "Übergabe an den Kurier",
+      "items": [
+        {
+          "label": "Sendungsreferenz",
+          "description": "Pflichtangabe. Verwenden Sie einen Code mit bis zu 120 Zeichen ohne persönliche Angaben. Die Anwendung beauftragt keinen Kurier."
+        },
+        {
+          "label": "Versandzeit",
+          "description": "Erforderlich. Vorgabe ist die aktuelle Laborzeit. Geben Sie die tatsächliche Ortszeit zwischen Packen und jetzt ein. Bei derselben Minute gilt der Zeitpunkt des Packens."
+        },
+        {
+          "label": "Ich habe alle Behälter dieser Entnahmeliste versandt.",
+          "description": "Die Bestätigung ist erforderlich."
+        },
+        {
+          "label": "Sendung versenden",
+          "description": "Der Vorgang speichert Konto und Zeitpunkt, den letzten Gewahrsamseintrag je Barcode sowie die CSV-Datei mit SHA-256-Prüfsumme. Öffnen Sie eine bereits stornierte oder versandte Sendung erneut."
+        }
+      ],
+      "paragraphs": [
+        "Annahme und Laboraufsicht benötigen auch nach der Sperre eine Studienzuweisung. Die Administration kann in allen Studien arbeiten.",
+        "Prüfen Sie Studie, Anweisung, Sendungsnummer, Zieladresse, vorgeschriebene Bedingung und Anzahl der Behälter."
+      ]
+    }
+  ]
+}

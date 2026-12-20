@@ -20,6 +20,12 @@
         "Find the reference under [[Disposition instructions]].",
         "Open the reference to check the barcodes and remaining work."
       ]
+    },
+    {
+      "title": "Track a shipment",
+      "steps": [
+        "Under [[Retained shipments]], open the shipment number to check dispatch, receipt and follow-up."
+      ]
     }
   ],
   "good_to_know": [
@@ -45,6 +51,12 @@
       "paragraphs": [
         "Use the header to record an instruction independently of a notice. Check status, action, scope and completed count out of the total. Instructions and notices appear newest first, 25 per page by default. Empty tables mean no records yet."
       ]
+    },
+    {
+      "title": "Retained shipments",
+      "paragraphs": [
+        "Receiving staff and supervisors see shipments for assigned studies, newest first, 25 per page by default. Check the destination, condition and status, including any open or resolved follow-up. Open the instruction reference to see the approved containers. To start the first shipment, open an approved shipping or return instruction."
+      ]
     }
   ],
   "sources": [
@@ -59,6 +71,9 @@
     "specimens/templates/specimens/disposition.html",
     "studies/permissions.py",
     "portalresearch/withdrawals.py",
-    "results/services.py"
+    "results/services.py",
+    "specimens/outbound.py",
+    "specimens/outbound_views.py",
+    "specimens/templates/specimens/retained_shipment.html"
   ]
 }

@@ -20,6 +20,13 @@
         "Check the site, storage position and barcode.",
         "Select [[Record disposition]] for that barcode."
       ]
+    },
+    {
+      "title": "Send several containers together",
+      "steps": [
+        "For an approved shipment or return, select [[Pack shipment]].",
+        "After packing, use the shipment number under [[Disposition]] to open the pick list."
+      ]
     }
   ],
   "good_to_know": [
@@ -39,6 +46,12 @@
       "paragraphs": [
         "Open a barcode for custody history. Rows show participant, site, type and current storage in barcode order, 25 per page by default. After approval each completed row shows the time and account plus any witness or method. Completion requires every row."
       ]
+    },
+    {
+      "title": "Pack shipment",
+      "paragraphs": [
+        "Receiving staff and supervisors can pack a shipment when at least one approved container remains available for shipping or return. Packing reserves the selected barcodes. Dispatch records disposition for all of them. Cancellation before dispatch makes them available again."
+      ]
     }
   ],
   "sources": [
@@ -53,6 +66,9 @@
     "specimens/templates/specimens/instruction.html",
     "studies/permissions.py",
     "portalresearch/withdrawals.py",
-    "results/services.py"
+    "results/services.py",
+    "specimens/outbound.py",
+    "specimens/outbound_views.py",
+    "specimens/templates/specimens/retained_shipment.html"
   ]
 }

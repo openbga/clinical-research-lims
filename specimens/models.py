@@ -686,3 +686,121 @@ class DispositionExecution(models.Model):
     @property
     def recorded_at(self):
         return self.custody.recorded_at
+
+
+class RetainedShipment(models.Model):
+    """An immutable pick list. Cancellation releases the items for a new list."""
+
+    instruction = models.ForeignKey(
+        DispositionInstruction, on_delete=models.PROTECT, related_name="shipments"
+    )
+    destination = models.CharField(max_length=120)
+    condition = models.CharField(max_length=12, choices=Requirement.StorageCondition)
+    packed_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    packed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(condition__in=Requirement.StorageCondition.values) & ~Q(destination=""),
+                name="retained_shipment_terms",
+            )
+        ]
+
+    @property
+    def packing(self):
+        return not hasattr(self, "dispatch") and not hasattr(self, "cancellation")
+
+    @property
+    def status(self):
+        if hasattr(self, "cancellation"):
+            return pgettext("retained shipment", "Cancelled")
+        if not hasattr(self, "dispatch"):
+            return _("Being packed")
+        if not hasattr(self.dispatch, "receipt"):
+            return _("Dispatched")
+        if self.dispatch.receipt.discrepancies:
+            return _("With discrepancies")
+        return _("Receipt confirmed")
+
+    def __str__(self):
+        return _("Shipment #%(number)s") % {"number": self.pk}
+
+
+class RetainedLine(models.Model):
+    shipment = models.ForeignKey(RetainedShipment, on_delete=models.PROTECT, related_name="lines")
+    item = models.ForeignKey(
+        DispositionItem, on_delete=models.PROTECT, related_name="shipment_lines"
+    )
+    revision = models.PositiveIntegerField()
+    location = models.CharField(max_length=120, blank=True)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(fields=["shipment", "item"], name="retained_shipment_item")
+        ]
+
+
+class RetainedCancellation(models.Model):
+    shipment = models.OneToOneField(
+        RetainedShipment, on_delete=models.PROTECT, related_name="cancellation"
+    )
+    reason = models.CharField(max_length=500)
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()
+
+
+class RetainedDispatch(models.Model):
+    shipment = models.OneToOneField(
+        RetainedShipment, on_delete=models.PROTECT, related_name="dispatch"
+    )
+    courier_reference = models.CharField(max_length=120)
+    occurred_at = models.DateTimeField()
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    manifest = models.BinaryField()
+    checksum = models.CharField(max_length=64)
+
+    class Meta:
+        default_permissions = ()
+
+
+class RetainedReceipt(models.Model):
+    """Record the reply once. Unlisted barcodes were received intact."""
+
+    dispatch = models.OneToOneField(
+        RetainedDispatch, on_delete=models.PROTECT, related_name="receipt"
+    )
+    reference = models.CharField(max_length=120)
+    missing = ArrayField(models.CharField(max_length=80), blank=True)
+    damaged = ArrayField(models.CharField(max_length=80), blank=True)
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()
+
+    @property
+    def discrepancies(self):
+        return bool(self.missing or self.damaged)
+
+    @property
+    def needs_follow_up(self):
+        return self.discrepancies and not hasattr(self, "resolution")
+
+
+class RetainedResolution(models.Model):
+    receipt = models.OneToOneField(
+        RetainedReceipt, on_delete=models.PROTECT, related_name="resolution"
+    )
+    reason = models.CharField(max_length=500)
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()

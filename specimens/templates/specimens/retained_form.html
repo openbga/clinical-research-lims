@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=shipment|default:instruction.reference record_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+  <p class="vr-break-anywhere">
+    <strong>{{ study.code }}</strong> · {{ instruction.reference }}
+    {% if shipment %} · {{ shipment }} · {{ shipment.destination }} · {{ shipment.get_condition_display }} · {% translate "Containers" %} {{ shipment.lines.count }}
+    {% else %} · {{ instruction.get_action_display }} {{ instruction.destination }}{% endif %}
+  </p>
+  {% if action == "retained-dispatch" %}
+    {% notice tone="warning" %}{% translate "Dispatch removes every listed container from storage and freezes the manifest." %}{% endnotice %}
+  {% elif action == "retained-receipt" %}
+    {% notice %}{% translate "Check the recipient’s reply against the manifest. Leave both lists blank if all containers arrived intact." %}{% endnotice %}
+  {% elif action == "retained-cancel" %}
+    {% notice %}{% translate "Cancellation frees the containers for packing again. The instruction still applies." %}{% endnotice %}
+  {% elif action == "retained-resolve" %}
+    {% notice %}{% translate "Explain how you resolved all discrepancies. The original reply stays on record." %}{% endnotice %}
+  {% endif %}
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title %}{% endform_page %}
+{% endblock %}
