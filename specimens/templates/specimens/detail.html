@@ -12,13 +12,13 @@
 {% endblock %}
 {% block page_actions %}
   {% if can_receive %}
-    {% if specimen.status == "accepted" and not open_issues %}
+    {% if specimen.status == "accepted" and not open_issues and not item %}
       <a class="btn btn-outline-secondary" href="{% url 'specimen-aliquot' specimen.pk %}">{% translate "Record aliquot" %}</a>
     {% endif %}
     {% if specimen.arrival %}
       <a class="btn btn-outline-secondary" href="{% url 'specimen-correct-arrival' specimen.pk %}">{% translate "Correct arrival condition" %}</a>
     {% endif %}
-    {% if specimen.can_move and not specimen.placement %}
+    {% if specimen.can_move and not specimen.placement and not item %}
       <a class="btn btn-outline-secondary" href="{% url 'specimen-custody' specimen.pk %}">{% translate "Record custody transfer" %}</a>
     {% endif %}
     {% if specimen.status == "declared" %}
@@ -32,8 +32,11 @@
   {% endif %}
 {% endblock %}
 {% block content %}
+  {% if item %}
+    {% notice tone="hold" label=_("Disposition") %}{% if item.execution %}{% translate "Disposition has already been recorded for this container." %}{% else %}{% translate "This container is covered by a disposition instruction." %}{% endif %}{% endnotice %}
+  {% endif %}
   {% if locked and can_store %}
-    {% notice tone="hold" label=_("Study locked") %}{% translate "You can still record storage movements. Other study records are read-only." %}{% endnotice %}
+    {% notice tone="hold" label=_("Study locked") %}{% translate "Storage movements, withdrawal notices and disposition remain available." %}{% endnotice %}
   {% elif locked %}{% include "studies/_locked.html" only %}{% endif %}
   {% if open_issues %}
     {% for issue in open_issues %}
@@ -51,7 +54,7 @@
       {% panel title=_("Specimen record") heading_id="specimen-record" %}
         {% fill actions %}
           {% if can_store %}
-            {% if specimen.placement %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'specimen-take-out' specimen.pk %}">{% translate "Take out for analysis" %}</a>{% endif %}
+            {% if specimen.placement and not item %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'specimen-take-out' specimen.pk %}">{% translate "Take out for analysis" %}</a>{% endif %}
             <a class="btn btn-sm btn-outline-secondary" href="{% url 'specimen-store' specimen.pk %}">{% translate "Store or move" %}</a>
           {% endif %}
         {% endfill %}

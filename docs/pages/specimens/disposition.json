@@ -1,0 +1,64 @@
+{
+  "id": "specimens-disposition",
+  "routes": [
+    "disposition"
+  ],
+  "title": "Retention and disposition",
+  "purpose": "Check retention terms and follow instructions for retained containers.",
+  "summary": "Study managers and supervisors review site notices and record instructions. Receiving staff can check instructions and record what happened to each container.",
+  "tasks": [
+    {
+      "title": "Review a site notice",
+      "steps": [
+        "Check the site, participant code and date under [[Withdrawal notices]].",
+        "In that row, choose [[Record instruction]] or give a reason under [[Close without instruction]]."
+      ]
+    },
+    {
+      "title": "Check progress",
+      "steps": [
+        "Find the reference under [[Disposition instructions]].",
+        "Open the reference to check the barcodes and remaining work."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A notice alone does not block analysis.",
+    "Another supervisor must approve the instruction.",
+    "Study lock still allows notice review and disposition."
+  ],
+  "sections": [
+    {
+      "title": "Retention rule",
+      "paragraphs": [
+        "The newest rule shows the agreement and the date, sponsor instruction or years after lock. Earlier rules keep the author, time and reason. Managers and supervisors can record or correct the rule while the study is open."
+      ]
+    },
+    {
+      "title": "Withdrawal notices",
+      "paragraphs": [
+        "Only managers and supervisors see the reporting account and time, withdrawal date and outcome. Each notice can be decided once. The decision keeps the instruction or reason, account and time. Administrators can act across studies."
+      ]
+    },
+    {
+      "title": "Disposition instructions",
+      "paragraphs": [
+        "Use the header to record an instruction independently of a notice. Check status, action, scope and completed count out of the total. Instructions and notices appear newest first, 25 per page by default. Empty tables mean no records yet."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/disposition_forms.py",
+    "specimens/disposition.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/tests/test_disposition_pages.py",
+    "specimens/tests/test_disposition.py",
+    "specimens/templates/specimens/disposition.html",
+    "studies/permissions.py",
+    "portalresearch/withdrawals.py",
+    "results/services.py"
+  ]
+}

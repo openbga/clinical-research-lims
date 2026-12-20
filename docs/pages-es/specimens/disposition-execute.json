@@ -1,0 +1,58 @@
+{
+  "title": "Registrar destino final",
+  "purpose": "Registre la acción que realizó en un recipiente según una instrucción aprobada.",
+  "summary": "Compruebe el código de barras y registre cuándo destruyó, devolvió o envió el recipiente. Al guardar se retira del almacenamiento de forma permanente.",
+  "tasks": [
+    {
+      "title": "Registrar una acción realizada",
+      "steps": [
+        "Compare el estudio, el centro, el código de barras y la acción con la instrucción. Para un envío, compruebe el destino.",
+        "Compruebe [[Fecha y hora de la acción]]. En caso de destrucción, indique el [[Código del testigo]] o el [[Método de destrucción]].",
+        "Confirme que ha realizado la acción y seleccione [[Registrar destino final]]."
+      ]
+    },
+    {
+      "title": "Comprobar la acción registrada",
+      "steps": [
+        "En la instrucción, busque el código de barras y compruebe la hora y la cuenta en [[Destino final]].",
+        "Abra el código de barras y compruebe el último evento en [[Custodia]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La instrucción determina la acción. Si el código de barras o la acción no coinciden, cancele la operación.",
+    "Cada recipiente y alícuota requiere su propio registro. No se puede registrar dos veces el mismo recipiente.",
+    "Puede registrar el destino final tras el bloqueo del estudio. Se conservan los eventos de custodia y los resultados ya publicados."
+  ],
+  "sections": [
+    {
+      "title": "Acción y justificantes",
+      "items": [
+        {
+          "label": "Fecha y hora de la acción",
+          "description": "Obligatoria. Se propone la hora actual del laboratorio. Indique la fecha y la hora locales reales. No pueden ser anteriores al minuto de la aprobación ni al último evento de custodia, ni estar en el futuro."
+        },
+        {
+          "label": "Código del testigo",
+          "description": "Solo para destrucción. Indique el código del testigo, de hasta 120 caracteres. Omita nombres y datos personales. Es obligatorio si no indica el método."
+        },
+        {
+          "label": "Método de destrucción",
+          "description": "Solo para destrucción. Indique el método en un máximo de 120 caracteres. Es obligatorio si falta el código del testigo. Puede indicar ambos datos."
+        },
+        {
+          "label": "He realizado esta acción en el recipiente indicado.",
+          "description": "Obligatorio. Compruebe el código y el título del estudio, el centro, el código de barras, la referencia de la instrucción, la acción y el destino, si procede. Su cuenta identifica a quien realizó la acción."
+        }
+      ]
+    },
+    {
+      "title": "Acceso y cambios",
+      "paragraphs": [
+        "El personal de recepción de muestras y atención al cliente y los supervisores del laboratorio pueden actuar en los estudios asignados, incluso bloqueados. Los administradores pueden actuar en todos los estudios. Primero debe aprobar la instrucción un supervisor que no la haya registrado.",
+        "Registrar destino final añade un evento permanente de custodia, libera la posición ocupada y vuelve a la instrucción. El recipiente no puede volver a almacenarse. Se conservan los registros anteriores. Esta acción no organiza el envío.",
+        "Si cambió el registro del recipiente, vuelva a abrir la instrucción y compruebe el código de barras. Las filas completadas ya no ofrecen la acción. Para salir sin guardar, seleccione Cancelar y, si se le solicita, Descartar cambios."
+      ]
+    }
+  ]
+}

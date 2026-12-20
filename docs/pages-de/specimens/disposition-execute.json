@@ -1,0 +1,58 @@
+{
+  "title": "Verbleib erfassen",
+  "purpose": "Erfassen Sie, was Sie gemäß der genehmigten Anweisung mit einem Behälter getan haben.",
+  "summary": "Prüfen Sie den Barcode und erfassen Sie, wann Sie den Behälter vernichtet, zurückgegeben oder versandt haben. Das Speichern entfernt ihn dauerhaft aus dem Lager.",
+  "tasks": [
+    {
+      "title": "Ausgeführte Aktion erfassen",
+      "steps": [
+        "Vergleichen Sie Studie, Prüfzentrum, Barcode und Aktion mit der Anweisung. Prüfen Sie bei einem Versand die Zieladresse.",
+        "Prüfen Sie [[Zeitpunkt der Ausführung]]. Geben Sie bei einer Vernichtung den [[Code der bezeugenden Person]] oder die [[Vernichtungsmethode]] an.",
+        "Bestätigen Sie, dass Sie die Aktion ausgeführt haben, und wählen Sie [[Verbleib erfassen]]."
+      ]
+    },
+    {
+      "title": "Erfasste Aktion prüfen",
+      "steps": [
+        "Suchen Sie in der Anweisung den Barcode und prüfen Sie unter [[Verbleib]] Zeit und Konto.",
+        "Öffnen Sie den Barcode und prüfen Sie unter [[Aufbewahrung]] den letzten Eintrag."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Die Anweisung legt die Aktion fest. Brechen Sie bei abweichendem Barcode oder abweichender Aktion ab.",
+    "Jeder Behälter und jedes Aliquot benötigt einen eigenen Eintrag. Eine doppelte Erfassung ist ausgeschlossen.",
+    "Auch nach der Studiensperre können Sie den Verbleib erfassen. Frühere Einträge und freigegebene Ergebnisse bleiben erhalten."
+  ],
+  "sections": [
+    {
+      "title": "Aktion und Nachweis",
+      "items": [
+        {
+          "label": "Zeitpunkt der Ausführung",
+          "description": "Erforderlich. Vorgabe ist die aktuelle Laborzeit. Geben Sie den tatsächlichen Zeitpunkt in Ortszeit des Labors ein. Er darf weder vor der Minute der Genehmigung oder dem letzten Aufbewahrungseintrag noch in der Zukunft liegen."
+        },
+        {
+          "label": "Code der bezeugenden Person",
+          "description": "Nur bei Vernichtung. Geben Sie den Code der bezeugenden Person mit höchstens 120 Zeichen ein. Lassen Sie Namen und persönliche Angaben weg. Ohne Methode ist dieser Code erforderlich."
+        },
+        {
+          "label": "Vernichtungsmethode",
+          "description": "Nur bei Vernichtung. Geben Sie die Methode mit höchstens 120 Zeichen an. Ohne Zeugenangabe ist die Methode erforderlich. Sie können beides angeben."
+        },
+        {
+          "label": "Ich habe diese Aktion für den angezeigten Behälter ausgeführt.",
+          "description": "Erforderlich. Prüfen Sie Studiencode und Titel, Prüfzentrum, Barcode, Referenz der Anweisung, Aktion und gegebenenfalls Zieladresse. Ihr Konto gibt an, wer die Aktion ausgeführt hat."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Probenannahme und Kundenbetreuung sowie Laboraufsicht können in zugewiesenen Studien handeln, auch bei gesperrten Studien. Die Administration hat Zugriff auf alle Studien. Eine andere Person als die erfassende muss die Anweisung als Laboraufsicht genehmigen.",
+        "Verbleib erfassen ergänzt den Aufbewahrungsverlauf dauerhaft, gibt den belegten Platz frei und führt zurück zur Anweisung. Eine erneute Einlagerung ist ausgeschlossen. Frühere Einträge bleiben erhalten. Es wird kein Versand beauftragt.",
+        "Bei einer Änderung am Behältereintrag öffnen Sie die Anweisung erneut und prüfen den Barcode. Für abgeschlossene Zeilen ist die Aktion nicht mehr verfügbar. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

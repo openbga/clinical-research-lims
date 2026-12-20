@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=cancel_url current=page_title %}
+{% endblock %}
+{% block content %}
+  <p class="vr-break-anywhere"><strong>{{ study.code }}</strong> · {{ study.title }}</p>
+  {% if item %}
+    {% notice tone="warning" label=item.instruction.get_action_display %}
+      <strong>{{ item.specimen.barcode }}</strong> · {{ item.specimen.visit.participant.site.name }} · {{ item.instruction.reference }}
+      {% if item.instruction.destination %} · {{ item.instruction.destination }}{% endif %}
+      <p>{% translate "Saving removes the container from storage permanently." %}</p>
+    {% endnotice %}
+  {% elif form.action %}
+    {% notice tone="warning" label=_("Scope") %}
+      {% if notice %}{{ notice.participant.code }} · {{ notice.participant.site.name }} · {% translate "Withdrawal date" %} {{ notice.withdrawn_on|date:"Y-m-d" }}<br>{% endif %}
+      {% translate "Saving freezes the list of matching containers and blocks further analysis immediately." %}
+    {% endnotice %}
+  {% endif %}
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title destructive=item %}{% endform_page %}
+{% endblock %}

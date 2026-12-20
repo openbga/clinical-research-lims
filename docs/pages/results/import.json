@@ -77,7 +77,8 @@
         "A closed request or one with any earlier entry is unavailable for first entry. An ineligible specimen, including one with an open discrepancy, also blocks entry.",
         "Cancel from the preview returns to the upload form. Cancel from the upload form returns to Results. If the preview expires or was opened before the multi-test update, start a new preview and confirm within 15 minutes."
       ]
-    }
+    },
+    {"title": "Disposition", "paragraphs": ["An instruction stops first entries, including imports, and new repeat requests. Releases remain on file. Only confirm a pending repeat if measured before the instruction. Without that measurement the repeat remains pending and blocks closeout."]}
   ],
   "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/lookups.py", "studies/locking.py", "results/urls.py", "results/templates/results/worklist.html", "results/views.py", "results/forms.py", "results/csv_entry.py", "results/services.py", "results/permissions.py", "results/templates/results/import.html", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "templates/includes/form_page.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "studies/masking.py", "results/tests/test_request_imports.py"]
 }

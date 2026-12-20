@@ -11,12 +11,24 @@ from django.core.management.base import CommandError
 from django.db import transaction
 from django.utils import timezone
 
-from specimens import services
+from portalresearch import withdrawals
+from specimens import disposition, services
 from specimens.models import Arrival, CustodyEvent, Specimen
 
-from .factories import arrival, manifest
+from .factories import arrival, make_specimen, manifest
 
 pytestmark = pytest.mark.django_db
+
+
+DISPOSITION_HISTORY = {
+    "retention_rules",
+    "withdrawal_notices",
+    "withdrawal_resolutions",
+    "disposition_instructions",
+    "disposition_items",
+    "disposition_approvals",
+    "disposition_executions",
+}
 
 
 def inventory(*args):
@@ -93,6 +105,7 @@ def test_restore_with_identical_counts_and_ids(source, group):
         "storage_units": 0,
         "storage_boxes": 0,
         "storage_placements": 0,
+        **dict.fromkeys(DISPOSITION_HISTORY, 0),
     }
     assert after.keys() == counts.keys()
     for key, count in counts.items():
@@ -119,5 +132,65 @@ def test_empty_history_requires_a_readable_complete_inventory(tmp_path):
     empty = {"count": 0, "sha256": sha256(b"").hexdigest()}
     assert all(summary == empty for summary in json.loads(inventory()).values())
     path.write_text(inventory() + "extra", encoding="utf-8")
+    with pytest.raises(CommandError, match="inventories differ"):
+        inventory("--check", str(path))
+
+
+def test_restore_checks_disposition_and_withdrawal_history(
+    visit, account, receiver, site_user, tmp_path
+):
+    study = visit.participant.study
+    manager = account("manager", "study_manager")
+    supervisor = account("supervisor", "supervisor")
+    study.members.create(user=manager)
+    study.members.create(user=supervisor)
+    specimen = make_specimen(visit)
+    disposition.record_retention(
+        actor=manager,
+        study_id=study.pk,
+        kind="instruction",
+        agreement="AGR-1",
+        expected_previous=None,
+    )
+    notice = withdrawals.report_withdrawal(
+        actor=site_user,
+        visit_id=visit.pk,
+        participant_code=visit.participant.code,
+        withdrawn_on=timezone.localdate(),
+    )
+    instruction = withdrawals.instruct_withdrawal(
+        actor=manager,
+        study_id=study.pk,
+        notice_id=notice.pk,
+        reference="NOTICE-1",
+        action="destroy",
+    )
+    disposition.approve_instruction(actor=supervisor, instruction_id=instruction.pk)
+    path = tmp_path / "specimens.json"
+    with transaction.atomic():
+        execution = disposition.execute_disposition(
+            actor=receiver,
+            item_id=instruction.items.get().pk,
+            expected_revision=specimen.revision,
+            occurred_at=timezone.now(),
+            witness="W-1",
+        )
+        specimen.refresh_from_db()
+        source = inventory()
+        path.write_text(source, encoding="utf-8")
+        assert inventory("--check", str(path)) == "Specimen inventories match.\n"
+        transaction.set_rollback(True)
+
+    # Restore the same custody row and execution ID with only the witness changed.
+    specimen.save(update_fields=["revision"])
+    with patch("django.utils.timezone.now", return_value=execution.custody.recorded_at):
+        execution.custody.save(force_insert=True)
+    execution.witness = "W-2"
+    execution.save(force_insert=True)
+    before = json.loads(source)
+    after = json.loads(inventory())
+    for key in DISPOSITION_HISTORY:
+        assert before[key]["count"] == after[key]["count"] == 1
+    assert {key for key in before if before[key] != after[key]} == {"disposition_executions"}
     with pytest.raises(CommandError, match="inventories differ"):
         inventory("--check", str(path))

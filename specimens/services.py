@@ -152,6 +152,11 @@ def _create_specimen(actor, **values):
     return specimen
 
 
+def _require_available(specimen):
+    if hasattr(specimen, "disposition_item"):
+        raise ValidationError(_("This container is covered by a disposition instruction."))
+
+
 def _touch(specimen):
     """A newer reply or disposition must invalidate a pending late-receipt form too."""
     specimen.revision += 1
@@ -620,6 +625,7 @@ def resolve_query(*, actor, discrepancy_id, expected_revision, reason, decision=
 def record_custody(*, actor, specimen_id, expected_revision, occurred_at, location):
     actor = hold_actor(actor)
     specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
+    _require_available(specimen)
     if hasattr(specimen, "placement"):
         raise ValidationError(_("Move the container in storage or take it out for analysis."))
     if not specimen.can_move:
@@ -637,6 +643,7 @@ def record_custody(*, actor, specimen_id, expected_revision, occurred_at, locati
 def record_aliquot(*, actor, specimen_id, expected_revision, barcode, occurred_at, location):
     actor = hold_actor(actor)
     specimen = _specimen(actor, specimen_id, *RECEIVE_ROLES, expected_revision=expected_revision)
+    _require_available(specimen)
     if specimen.status != Status.ACCEPTED:
         raise ValidationError(_("Only an accepted primary container can have an aliquot."))
     _check_time(occurred_at, "occurred_at", specimen.received_at)

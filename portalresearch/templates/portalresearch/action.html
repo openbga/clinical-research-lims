@@ -7,8 +7,10 @@
     {% fact label=_("Study") value=study.code class="vr-id vr-id-wrap" %}
     {% fact label=_("Participant") value=participant.code class="vr-id vr-id-wrap" %}
     {% fact label=_("Site") %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
-    {% fact label=_("Scheduled") %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
-    {% if not query or query.kind == "window" %}{% include "portalresearch/_timing.html" with visit=visit only %}{% endif %}
+    {% if not withdrawal %}
+      {% fact label=_("Scheduled") %}<time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time>{% endfact %}
+      {% if not query or query.kind == "window" %}{% include "portalresearch/_timing.html" with visit=visit only %}{% endif %}
+    {% endif %}
     {% if query %}
       {% fact label=_("Container") %}{{ query.specimen.display_identifier }} · {{ query.specimen.specimen_type }}{% if query.specimen.requirement_id %} · {{ query.specimen.requirement|container_codes }}{% endif %}{% endfact %}
       {% fact label=_("Query") value=query.get_kind_display %}
@@ -16,7 +18,9 @@
     {% endif %}
   </dl>
 {% endpanel %}
-{% if query %}
+{% if withdrawal %}
+  {% form_page form=form cancel_url=visit_url submit_label=page_title note=_("Report withdrawal of consent for further use of this participant’s samples across all visits in this study.") %}{% endform_page %}
+{% elif query %}
   {% form_page form=form cancel_url=visit_url submit_label=page_title %}{% endform_page %}
 {% else %}
   {% form_page form=form cancel_url=visit_url submit_label=page_title times=True note=_("Check the site and participant code. This visit accepts one manifest.") %}{% endform_page %}

@@ -18,6 +18,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Track retention and disposition of specimens (2026-12-20, Studies)
+
+  Sites can report consent withdrawal. Laboratory teams can record retention rules and track each container against an independently approved instruction.
+
+  <details><summary>Technical notes</summary>
+
+  Apply specimens migration 0008 and portalresearch migration 0001. Replace older workers before recording instructions. Regenerate the specimen inventory after upgrading.
+
+  </details>
+
 - **Added:** Assemble and check kit batches (2026-12-19, Kit materials)
 
   Receiving staff and supervisors can assemble kits from stock, print barcode labels and check another person’s batch.

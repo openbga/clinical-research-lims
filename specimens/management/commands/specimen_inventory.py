@@ -1,10 +1,16 @@
 """Compare specimen history across a backup and restore."""
 
 from core.management.inventory import HistoryInventoryCommand
+from portalresearch.models import WithdrawalNotice, WithdrawalResolution
 from specimens.models import (
     Arrival,
     CustodyEvent,
     Discrepancy,
+    DispositionApproval,
+    DispositionExecution,
+    DispositionInstruction,
+    DispositionItem,
+    RetentionRule,
     Shipment,
     Specimen,
     StorageBox,
@@ -25,4 +31,11 @@ class Command(HistoryInventoryCommand):
         "storage_units": StorageUnit,
         "storage_boxes": StorageBox,
         "storage_placements": StoragePlacement,
+        "retention_rules": RetentionRule,
+        "withdrawal_notices": WithdrawalNotice,
+        "withdrawal_resolutions": WithdrawalResolution,
+        "disposition_instructions": DispositionInstruction,
+        "disposition_items": DispositionItem,
+        "disposition_approvals": DispositionApproval,
+        "disposition_executions": DispositionExecution,
     }

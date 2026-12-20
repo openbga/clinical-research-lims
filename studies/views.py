@@ -233,6 +233,8 @@ def study_detail(request, studies, pk):
         can_manage=can_manage,
         can_edit=can_edit,
         can_edit_schedule=can_edit and draft is not None and current is None,
+        can_dispose=has_role(request.user, *COORDINATORS),
+        retention=study.retention_rules.first() if has_role(request.user, *COORDINATORS) else None,
         can_schedule=not study.locked and has_role(request.user, *COORDINATORS),
         can_transfer=can_view_transfers(request.user, study.pk),
         can_mask=can_manage_masking(request.user, study.pk),

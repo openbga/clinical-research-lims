@@ -1,0 +1,65 @@
+{
+  "id": "portalresearch-decline",
+  "routes": [
+    "decline-withdrawal"
+  ],
+  "title": "Close without instruction",
+  "purpose": "Record why a site notice needs no disposition instruction.",
+  "summary": "Study managers and supervisors can close a withdrawal notice with a reason. The laboratory keeps this decision and the original notice.",
+  "tasks": [
+    {
+      "title": "Explain the decision",
+      "steps": [
+        "Check [[Site]], [[Participant code]] and [[Withdrawal date]] against the notice.",
+        "Enter the [[Reason]] and select [[Close without instruction]]."
+      ]
+    },
+    {
+      "title": "Leave the notice open",
+      "steps": [
+        "Select [[Cancel]] to leave without saving.",
+        "Review the notice under [[Retention and disposition]] before deciding whether to record an instruction."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Closing the notice leaves all containers in place.",
+    "The reason stays within the laboratory.",
+    "You can record this decision after study lock."
+  ],
+  "sections": [
+    {
+      "title": "Review and decision",
+      "items": [
+        {
+          "label": "Site, Participant code, Withdrawal date",
+          "description": "The study code identifies the study. Check the site name, participant code and date reported by the site. These details are read-only."
+        },
+        {
+          "label": "Reason",
+          "description": "Required. Explain why no instruction is needed in up to 500 characters. Omit participant and specimen details."
+        },
+        {
+          "label": "Close without instruction",
+          "description": "Requires study access and an open notice. Saves your account, time and reason permanently. A second response is refused. If another person responded first, return to the study to check the decision."
+        },
+        {
+          "label": "Cancel, Retention and disposition",
+          "description": "Return to the study’s notices and instructions without recording a decision."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/withdrawal_views.py",
+    "portalresearch/withdrawals.py",
+    "portalresearch/models.py",
+    "portalresearch/forms.py",
+    "portalresearch/tests/test_withdrawals.py",
+    "studies/permissions.py",
+    "specimens/disposition_urls.py",
+    "portalresearch/templates/portalresearch/decline.html",
+    "studies/forms.py",
+    "specimens/templates/specimens/disposition.html"
+  ]
+}

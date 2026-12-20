@@ -236,6 +236,12 @@ def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_se
     if request is None:
         raise ValidationError(_("This specimen is no longer available for testing."))
     latest = _latest(actor, request, study_id, intent)
+    # Preserve review and correction of work already recorded. The same study
+    # lock serializes new work with the creation of a disposition instruction.
+    if (intent == "repeat" or (intent == "entry" and not latest)) and hasattr(
+        request.specimen, "disposition_item"
+    ):
+        raise ValidationError(_("This container is covered by a disposition instruction."))
     disposition = request.dispositions.values_list("sequence", "action").last()
     sequence, action = disposition or (0, None)
     if (
@@ -316,12 +322,14 @@ def _observation(request, value, qc, reason, previous=None):
 
 
 @sensitive_variables()
-def _append(actor, result, *, batch=None, instrument=None, line=None):
+def _append(actor, result, *, batch=None, instrument=None, line=None, prior_instruction=None):
     """Manual and CSV submissions use the same checks, record and audit event."""
     result.entered_by = actor
     result.save(force_insert=True)
     # Reasons and observations live only on the access-controlled, immutable records.
     details = {"revision": result.revision, "qc": result.qc}
+    if prior_instruction:
+        details["measured_before_instruction"] = prior_instruction
     if batch:
         details.update(csv_batch=batch, line=line)
     if instrument:
@@ -373,6 +381,7 @@ def submit_result(
     qc,
     expected_revision,
     repeat_id=None,
+    measured_before_instruction=False,
     expected_sequence=0,
     reason="",
     token=None,
@@ -384,8 +393,11 @@ def submit_result(
     pending = getattr(previous, "repeat", None)
     if (pending.pk if pending else None) != repeat_id or (pending and type(repeat_id) is not int):
         raise ValidationError(STALE, code="stale")
+    item = getattr(request.specimen, "disposition_item", None) if pending else None
+    if item and measured_before_instruction is not True:
+        raise ValidationError(_("This container is covered by a disposition instruction."))
     observation = _observation(request, value, qc, reason, previous)
-    return _append(actor, observation)
+    return _append(actor, observation, prior_instruction=item.instruction_id if item else None)
 
 
 def _locked_ids(records):
@@ -410,7 +422,11 @@ def _entry_requests(actor, study_id, rows, lock):
         with_result_state(with_request_masking(actor, requests))
         .select_related("specimen__visit__shipment", "requirement")
         .annotate(
-            eligible=Exists(eligible_specimens().filter(pk=OuterRef("specimen_id"))),
+            eligible=Exists(
+                eligible_specimens().filter(
+                    pk=OuterRef("specimen_id"), disposition_item__isnull=True
+                )
+            ),
             **_confirmation_scope(actor, study_id, "entry"),
         )
     )

@@ -445,7 +445,29 @@ def _research_dialog_paths():
         portal_user, link, baseline, quantity=1, needed_by=timezone.localdate(), note=""
     )
     resupply.accept(supervisor, order)
+    from portalresearch.withdrawals import report_withdrawal
+    from specimens.disposition import approve_instruction, record_instruction
+
+    notice = report_withdrawal(
+        actor=portal_user,
+        visit_id=question.specimen.visit_id,
+        participant_code=question.specimen.visit.participant.code,
+        withdrawn_on=timezone.localdate(),
+    )
+    instruction = record_instruction(
+        actor=User.objects.get(username="demo_study_manager"),
+        study_id=orbit.pk,
+        source="sponsor",
+        reference="INS-6",
+        action="destroy",
+    )
+    approve_instruction(actor=supervisor, instruction_id=instruction.pk)
     staff_targets = {
+        "retention-record": [orbit.pk],
+        "instruction-record": [orbit.pk],
+        "instruct-withdrawal": [aurora.pk, notice.pk],
+        "decline-withdrawal": [aurora.pk, notice.pk],
+        "disposition-execute": [orbit.pk, instruction.items.first().pk],
         "kit-minimum": [link.pk, baseline.pk],
         "kit-fulfil": [order.pk],
         "kit-decline": [order.pk],
@@ -537,6 +559,7 @@ def _research_dialog_paths():
         "transfer-prior-delivery": [prepared.pk],
     }
     portal_paths = {
+        "portal-withdrawal": reverse("portal-withdrawal", args=[pending.pk]),
         "portal-kit-request": reverse("portal-kit-request", args=[link.pk, baseline.pk]),
         "portal-kit-discard": reverse("portal-kit-discard", args=[link.pk, baseline.pk]),
         "portal-kit-confirm": reverse("portal-kit-confirm", args=[pending_box.pk]),

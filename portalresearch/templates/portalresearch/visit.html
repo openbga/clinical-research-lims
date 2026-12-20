@@ -22,7 +22,7 @@
 {% endblock %}
 {% block content %}
 {% if locked %}
-  {% notice tone="hold" label=_("Study locked") %}{% translate "The visit and its records are read-only. Contact the laboratory if a correction is needed." %}{% endnotice %}
+  {% notice tone="hold" label=_("Study locked") %}{% translate "You can still report consent withdrawal. Contact the laboratory to correct a visit record." %}{% endnotice %}
 {% elif visit.portal_status == "reply" %}
   {% notice tone="warning" label=_("Reply needed") %}{% blocktranslate %}The laboratory has a question about this visit. <a href="#queries-heading">Check the open queries</a>.{% endblocktranslate %}{% endnotice %}
 {% elif visit.status != "scheduled" %}
@@ -31,7 +31,18 @@
 {% record_layout %}
   {% fill lead %}
     {% panel title=_("Visit details") %}
+      {% fill actions %}
+        {% if not withdrawal.pending %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'portal-withdrawal' visit.pk %}">{% translate "Report consent withdrawal" %}</a>
+        {% endif %}
+      {% endfill %}
       <dl class="vr-facts">
+        {% if withdrawal %}
+          {% fact label=_("Last reported withdrawal date") wide=True %}
+            <time datetime="{{ withdrawal.withdrawn_on|date:'Y-m-d' }}">{{ withdrawal.withdrawn_on|date:"Y-m-d" }}</time>
+            {% if withdrawal.pending %}{% status label=_("Awaiting laboratory review") tone="progress" %}{% endif %}
+          {% endfact %}
+        {% endif %}
         {% fact label=_("Site") %}{{ participant.site.name }} · <span class="vr-id vr-id-wrap">{{ site_code }}</span>{% endfact %}
         {% fact label=_("Protocol version") value=visit.plan.protocol.label %}
         {% if kit %}

@@ -3,6 +3,7 @@ from django.urls import include, path
 from . import views
 
 urlpatterns = [
+    path("disposition/<int:study_id>/", include("specimens.disposition_urls")),
     path("storage/", include("specimens.storage_urls")),
     path("", views.specimen_list, name="specimen-list"),
     path("visit/<int:pk>/", views.reconcile, name="reconcile-visit"),

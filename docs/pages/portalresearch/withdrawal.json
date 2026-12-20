@@ -1,0 +1,66 @@
+{
+  "id": "portalresearch-withdrawal",
+  "routes": [
+    "portal-withdrawal"
+  ],
+  "title": "Report consent withdrawal",
+  "purpose": "Tell the laboratory that a participant withdrew consent for further sample use.",
+  "summary": "Send the laboratory the participant code and withdrawal date for all visits in this study. Keep the original consent records at your site.",
+  "tasks": [
+    {
+      "title": "Send a notice",
+      "steps": [
+        "Check the study and site. Enter the displayed code in [[Participant code]].",
+        "Enter the [[Withdrawal date]] and select [[Report consent withdrawal]]."
+      ]
+    },
+    {
+      "title": "Verify a previous notice",
+      "steps": [
+        "Select [[Cancel]] to return to the visit without sending a notice.",
+        "Check [[Last reported withdrawal date]]. Contact the laboratory if the date is wrong."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can send a notice after study lock with current access to this site.",
+    "While a notice awaits review, no one can send another for this participant in this study.",
+    "The laboratory reviews what to do with the samples. Sending this notice does not destroy samples."
+  ],
+  "sections": [
+    {
+      "title": "Notice details",
+      "items": [
+        {
+          "label": "Study, Participant, Site",
+          "description": "The visit identifies the participant across the study. The study and participant codes, site name and site code are read-only. The site, its organization and study link must be active. You need a current site grant when sending."
+        },
+        {
+          "label": "Participant code",
+          "description": "Required. Match the code exactly, including capitalization. Use only this code, up to 40 characters."
+        },
+        {
+          "label": "Withdrawal date",
+          "description": "Required. Enter the actual date as YYYY-MM-DD, no later than today in laboratory time. The same date cannot be reported twice for this participant in this study."
+        },
+        {
+          "label": "Report consent withdrawal, Cancel",
+          "description": "Sending saves the date, account and reporting time. The notice cannot be edited. Cancel or the visit link returns without saving. If someone else reported first, review the visit before trying again."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/withdrawal_views.py",
+    "portalresearch/withdrawals.py",
+    "portalresearch/models.py",
+    "portalresearch/forms.py",
+    "portalresearch/tests/test_withdrawals.py",
+    "studies/permissions.py",
+    "portalresearch/urls.py",
+    "portalresearch/views.py",
+    "portalresearch/templates/portalresearch/visit.html",
+    "portalresearch/templates/portalresearch/action.html",
+    "clients/portal.py"
+  ]
+}

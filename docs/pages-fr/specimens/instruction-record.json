@@ -1,0 +1,46 @@
+{
+  "title": "Enregistrer l’instruction",
+  "purpose": "Définissez les contenants concernés.",
+  "summary": "Les responsables d’étude et superviseurs enregistrent une instruction pour un ensemble fixe de contenants, même après verrouillage.",
+  "tasks": [
+    {
+      "title": "Définir le périmètre",
+      "steps": [
+        "Vérifiez l’avis ou choisissez la source et le [[Périmètre]].",
+        "Utilisez [[Types d’échantillons]] pour limiter la sélection."
+      ]
+    },
+    {
+      "title": "Demander l’approbation",
+      "steps": [
+        "Indiquez la référence et choisissez l’action.",
+        "Sélectionnez [[Enregistrer l’instruction]] et vérifiez les codes-barres."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sans sélection, tous les types correspondants sont inclus.",
+    "L’enregistrement bloque immédiatement l’analyse et l’aliquotage.",
+    "Les arrivées ultérieures nécessitent une autre instruction."
+  ],
+  "sections": [
+    {
+      "title": "Source",
+      "paragraphs": [
+        "Choisissez l’instruction du promoteur, le retrait pour un participant ou la fin de conservation. Saisissez une référence codée de 120 caractères au plus. L’avis impose la source et le participant et se clôt à l’enregistrement."
+      ]
+    },
+    {
+      "title": "Périmètre",
+      "paragraphs": [
+        "Indiquez le code exact du centre ou du participant dans l’étude. Laissez le code vide pour toute l’étude. Chaque type choisi doit correspondre à un contenant accepté ou à une aliquote encore disponible. Une instruction ouverte sur le même contenant bloque l’enregistrement."
+      ]
+    },
+    {
+      "title": "Action",
+      "paragraphs": [
+        "Choisissez destruction, retour au centre d’origine ou expédition. Seule l’expédition exige un code de destination ou un nom d’organisme de 120 caractères maximum. Omettez les données identifiantes. Annuler laisse les dossiers inchangés."
+      ]
+    }
+  ]
+}

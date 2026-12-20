@@ -1,0 +1,49 @@
+{
+  "title": "Notificar retirada del consentimiento",
+  "purpose": "Avise al laboratorio de que un participante retiró el consentimiento para el uso posterior de sus muestras.",
+  "summary": "Envíe al laboratorio el código del participante y la fecha de retirada para todas las visitas del estudio. Conserve los documentos de consentimiento originales en su centro.",
+  "tasks": [
+    {
+      "title": "Enviar una notificación",
+      "steps": [
+        "Compruebe el estudio y el centro. Introduzca el código mostrado en [[Código del participante]].",
+        "Introduzca la [[Fecha de retirada]] y seleccione [[Notificar retirada del consentimiento]]."
+      ]
+    },
+    {
+      "title": "Comprobar una notificación anterior",
+      "steps": [
+        "Seleccione [[Cancelar]] para volver a la visita sin enviar la notificación.",
+        "Revise [[Última fecha de retirada notificada]]. Si es incorrecta, contacte con el laboratorio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Puede enviar una notificación tras el bloqueo del estudio si conserva el acceso al centro.",
+    "Mientras se revisa una notificación, nadie puede enviar otra para este participante del estudio.",
+    "El laboratorio evalúa qué hacer con las muestras. El envío de la notificación no las destruye."
+  ],
+  "sections": [
+    {
+      "title": "Datos de la notificación",
+      "items": [
+        {
+          "label": "Estudio, Participante, Centro",
+          "description": "La visita identifica al participante en todo el estudio. Los códigos de estudio y participante y el nombre y código del centro son de solo lectura. El centro, su organización y el vínculo al estudio deben estar activos. Necesita acceso vigente al centro al enviar."
+        },
+        {
+          "label": "Código del participante",
+          "description": "Obligatorio. Copie el código exactamente, respetando las mayúsculas. Use solo este código de hasta 40 caracteres."
+        },
+        {
+          "label": "Fecha de retirada",
+          "description": "Obligatoria. Introduzca la fecha real en formato AAAA-MM-DD. No puede ser posterior a hoy según la hora del laboratorio ni repetirse para este participante del estudio."
+        },
+        {
+          "label": "Notificar retirada del consentimiento, Cancelar",
+          "description": "El envío guarda la fecha, la cuenta y la hora de notificación. No se puede editar. Cancelar y el enlace de la visita permiten volver sin guardar. Si alguien envió antes una notificación, revise la visita antes de reintentar."
+        }
+      ]
+    }
+  ]
+}

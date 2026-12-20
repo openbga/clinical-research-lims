@@ -1,0 +1,84 @@
+{
+  "id": "specimens-retention-record",
+  "routes": [
+    "retention-record"
+  ],
+  "title": "Record retention rule",
+  "purpose": "Record the sponsor agreement that governs how long the laboratory keeps specimens for this study.",
+  "summary": "Record how long the laboratory keeps this study’s specimens or correct the current terms.",
+  "tasks": [
+    {
+      "title": "Record the agreed period",
+      "steps": [
+        "Check the study code and enter the [[Agreement reference]].",
+        "Choose the [[Retention rule]] and enter the date or number of years if needed.",
+        "Select [[Record retention rule]]."
+      ]
+    },
+    {
+      "title": "Correct an agreement",
+      "steps": [
+        "Change the terms or reference and give a [[Reason]].",
+        "Select [[Correct retention rule]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "For [[Until a sponsor instruction]], leave the date and years blank.",
+    "The end of a retention period never triggers automatic destruction.",
+    "A correction keeps every earlier rule in the study history."
+  ],
+  "sections": [
+    {
+      "title": "Agreement and period",
+      "items": [
+        {
+          "label": "Agreement reference",
+          "description": "Required. Use the agreement code, up to 120 characters. Omit names and personal details."
+        },
+        {
+          "label": "Retention rule",
+          "description": "Choose one end point for the whole study. Use a fixed date, wait for a sponsor instruction or count years from study lock."
+        },
+        {
+          "label": "Retain until",
+          "description": "Required only for Until a date. Otherwise leave it blank."
+        },
+        {
+          "label": "Years after study lock",
+          "description": "For the rule based on study lock, enter a whole number from 1 to 32767. Leave it blank for other rules."
+        },
+        {
+          "label": "Reason",
+          "description": "Shown and required only for corrections. Explain the change in up to 500 characters. Leave out participant and specimen details."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Study managers and laboratory supervisors can save rules for assigned studies. Administrators can do this for all studies. A locked study cannot accept a new or corrected rule.",
+        "Check the study code and title. Corrections start with the current values and require a change. Saving returns to Retention and disposition with the latest rule first. Disposition requires a separate approved instruction.",
+        "If someone else saved a rule first, reopen the form and compare the current terms. To leave without saving, select Cancel and, if prompted, Discard changes."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/disposition_forms.py",
+    "specimens/disposition.py",
+    "specimens/models.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/disposition_form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "specimens/tests/test_disposition.py",
+    "studies/forms.py",
+    "studies/locking.py",
+    "specimens/templates/specimens/disposition.html"
+  ]
+}

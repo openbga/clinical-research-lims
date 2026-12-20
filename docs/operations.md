@@ -58,9 +58,11 @@ succeeded before taking the dump. Allow time to read every stored file.
   and file checksums for each group. It omits file names and contents.
 - `trigger_inventory` records the database triggers described below.
 - `specimen_inventory` reads all manifests, specimens, arrival observations, custody events,
-  discrepancies, storage units, boxes and current placements across all studies. It writes only a count and a combined
-  SHA-256 digest for each table. Barcodes, locations and query text stay
-  out of the output.
+  discrepancies, storage units, boxes and current placements across all studies. It also
+  covers retention rules, site withdrawal notices and their resolutions, disposition
+  instructions, the containers each instruction covers, approvals and completed actions.
+  It writes only a count and a combined SHA-256 digest for each table. Use the same
+  application revision before and after the restore. Earlier inventories omit the new tables.
 - `result_inventory` reads every result revision, repeat request, review decision and signature
   across all studies, including results that never went to a sponsor. It writes only a
   count and a combined SHA-256 digest for each table. Use the same command version before
@@ -202,10 +204,11 @@ supply an isolated restored database.
 
    An aliquot could point to a different parent after a restore even when
    every table has the expected row count. This comparison covers all stored
-   fields in the four tables, including parent and visit IDs, dispatch and
-   receipt details, custody locations and times, site replies and resolutions.
-   A match shows agreement with the source. Check linked visits, protocol
-   requirements and accounts separately. Investigate any nonzero exit status
+   fields in each inventoried table, including parent and visit IDs, dispatch and
+   receipt details, custody locations and times, site replies, withdrawal dates,
+   instruction references and destruction evidence. A match shows agreement with
+   the source. Check linked participants, visits, protocol requirements and
+   accounts separately. Investigate any nonzero exit status
    before using the restore.
 8. Verify the restore serves `/ready/`. Sign in and open a known study. Check the
    visit's original version and the custody events on a specimen. If the source
@@ -255,6 +258,14 @@ recording the first placement. Older workers can record a custody transfer witho
 the storage position. If you roll back to older code, pause custody changes until every
 worker supports storage again. Keep the migrated schema and compare specimen inventories
 with the same application version on both sides of a restore.
+
+## Deploying retention and disposition
+
+Apply specimens migration 0008 and portalresearch migration 0001. Let older requests
+and workers finish before recording instructions or notices. Older versions can start
+analysis or move a container without checking its disposition history. If you roll back,
+keep the migrated schema and pause specimen changes, result entry and imports until
+every worker supports disposition again.
 
 ## Deploying alert limits
 

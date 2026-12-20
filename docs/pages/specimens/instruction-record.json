@@ -1,0 +1,65 @@
+{
+  "id": "specimens-instruction-record",
+  "routes": [
+    "instruction-record",
+    "instruct-withdrawal"
+  ],
+  "title": "Record instruction",
+  "purpose": "Define which retained containers need action.",
+  "summary": "Study managers and supervisors record one instruction for a fixed set of containers, even after study lock.",
+  "tasks": [
+    {
+      "title": "Set the scope",
+      "steps": [
+        "Check the notice or choose the source and [[Scope]].",
+        "Use [[Specimen types]] only to narrow the selection."
+      ]
+    },
+    {
+      "title": "Send for approval",
+      "steps": [
+        "Enter the reference and choose the action.",
+        "Select [[Record instruction]] and check the listed barcodes."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A blank type selection covers all matching types.",
+    "Analysis and aliquoting stop as soon as you save.",
+    "Later arrivals need a separate instruction."
+  ],
+  "sections": [
+    {
+      "title": "Source",
+      "paragraphs": [
+        "Use the sponsor instruction, a site withdrawal for one participant or the end of retention. Enter a coded reference up to 120 characters. A notice fixes the source and participant. Saving resolves that notice."
+      ]
+    },
+    {
+      "title": "Scope",
+      "paragraphs": [
+        "For one site or participant enter the exact study code for that site or participant. For the whole study leave the code blank. Each selected type must match an accepted container or aliquot still held. An overlapping open instruction blocks saving."
+      ]
+    },
+    {
+      "title": "Action",
+      "paragraphs": [
+        "Choose destruction, return to each originating site or shipment. Only shipment requires a destination code or organization name up to 120 characters. Keep identifying details out. Cancel leaves the records unchanged."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/disposition_forms.py",
+    "specimens/disposition.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/tests/test_disposition_pages.py",
+    "specimens/tests/test_disposition.py",
+    "specimens/templates/specimens/disposition_form.html",
+    "studies/permissions.py",
+    "portalresearch/withdrawals.py",
+    "results/services.py"
+  ]
+}

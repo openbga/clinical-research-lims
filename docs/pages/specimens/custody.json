@@ -64,6 +64,12 @@
         "You can review earlier custody records during a study lock. Recording a new transfer requires an open study.",
         "If a lock stops your save and you still have access, Submitted text shows any nonblank values the form can display. If there are none, you return to the record. Choose Cancel and, if asked, Discard changes to leave without saving."
       ]
+    },
+    {
+      "title": "Disposition",
+      "paragraphs": [
+        "An instruction blocks aliquots, custody transfers and removal for analysis immediately. Storage moves remain possible until disposition. The final action replaces the location and permanently frees the position. The barcode and custody history remain."
+      ]
     }
   ],
   "sources": [
@@ -86,6 +92,7 @@
     "studies/templates/studies/locked_form.html",
     "specimens/templatetags/specimen_ui.py",
     "specimens/storage.py",
-    "specimens/tests/test_kit_tracing.py"
+    "specimens/tests/test_kit_tracing.py",
+    "specimens/disposition.py"
   ]
 }

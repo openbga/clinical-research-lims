@@ -26,7 +26,7 @@
           <tr>
             <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' item.pk %}{% if list_query %}?list={{ list_query|urlencode:"" }}{% endif %}">{{ item.display_identifier }}</a></th>
             <td>{% status label=item.get_status_display tone=item.tone plain=True %}</td>
-            <td class="vr-break-anywhere">{% if not item.received_at and item.last_location %}{% translate "In transit" %}{% else %}{{ item.last_location|default:"—" }}{% endif %}</td>
+            <td class="vr-break-anywhere">{% if not item.received_at and item.last_location %}{% translate "In transit" %}{% elif item.disposition_item.execution %}{% translate item.last_location %}{% else %}{{ item.last_location|default:"—" }}{% endif %}</td>
             <td class="vr-id">{{ item.visit.participant.study.code }}</td>
             <td>{{ item.visit.participant.site.name }}</td>
             <td>{{ item.specimen_type }}</td>

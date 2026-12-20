@@ -82,7 +82,7 @@ class EntryForm(RequestForm):
         help_text=_("Required for a hold or a new revision. Leave out identifying details."),
     )
 
-    def __init__(self, *args, requirement, latest, **kwargs):
+    def __init__(self, *args, requirement, latest, restricted_repeat=False, **kwargs):
         super().__init__(*args, **kwargs)
         if requirement.result_format == ResultFormat.CODED:
             self.fields["value"] = forms.ChoiceField(
@@ -112,6 +112,13 @@ class EntryForm(RequestForm):
         else:
             self.fields["value"].widget.attrs["unit"] = requirement.unit
         self.fields["reason"].required = latest is not None
+        if restricted_repeat:
+            self.fields["measured_before_instruction"] = forms.BooleanField(
+                label=_(
+                    "I confirm the repeat measurement was completed "
+                    "before the disposition instruction."
+                )
+            )
 
 
 class RepeatForm(RequestForm):

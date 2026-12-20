@@ -1,0 +1,2 @@
+{% load i18n ui %}
+{% if not instruction.approval %}{% status label=_("Awaiting approval") tone="hold" plain=True %}{% elif instruction.completed == instruction.total %}{% status label=_("Completed") tone="success" plain=True %}{% else %}{% status label=_("Approved") tone="progress" plain=True %}{% endif %}

@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Retention and disposition of retained specimens.** Sites can report consent withdrawal. Staff [record retention rules and instructions](workflows.md#record-specimen-disposition), obtain independent approval and trace each container through destruction, return or shipment.
 - **Site result reports.** Named recipients can [print or download a report](workflows.md#issue-a-site-result-report) for one visit or all visits for a participant. The laboratory keeps each issued copy. A later correction marks affected reports as superseded.
 - **Alert values and recorded site notification.** Reviewers and supervisors [record who was notified](workflows.md#record-site-notification-for-an-alert-value) or explain why the site was not notified. Named recipients see alert marks on released results. Unresolved alerts block closeout.
 - **Site kit stock and resupply requests.** Sites can [check stock and request kits](workflows.md#check-site-stock-and-request-kits) or record discarded kits. Staff see shortages against minimums and upcoming visits and can send a shipment against an accepted request.
@@ -40,25 +41,11 @@ The first release follows a coded participant's visit from the study schedule to
 
 Take the items in order, Next first, then Later. On 2026-12-18 the maintainers decided that investigator sites may see released results and that collection kits are in scope.
 
-Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
+Each item names the roles as the code does. An item is done when it runs in the public demo on seeded synthetic data, with page help in all four languages, interface translations, regression tests and a changelog entry. Keep the existing rules unless an item changes them: server-side role and study scope, the current site grant in the portal, a reason for each correction, audit events committed with the change, masking for protected tests, and read-only study records after closeout except for storage movements, withdrawal notices, disposition and access restrictions. A large item can ship in the parts it names. Keep the item here with its remaining parts until the last part ships, then move a short summary to Built.
 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Retention and disposition of retained specimens
-
-The laboratory keeps specimens for as long as the sponsor's agreement requires, then destroys, returns or ships them on a recorded instruction. This includes a participant's withdrawal of consent for further use.
-
-- **Records:** a study manager or supervisor (`study_manager`, `supervisor`) records the study's retention rule: until a date, until a sponsor instruction, or for a number of years after the study lock, with the agreement reference. A disposition instruction records its source and reference (sponsor instruction, consent withdrawal notified by the site, or the end of the retention period), its scope (the whole study, a site or one participant code, optionally limited to specimen types), and the action: destroy, return to the site or ship to a named destination.
-- **States:** a recorded instruction is approved by a supervisor (`supervisor`) who did not record it, then carried out container by container. Each container's disposition records the date, the person, and for destruction a witness or a method. A disposed container leaves its storage position and keeps its history.
-- **Portal:** a site coordinator with a current grant can notify the laboratory that a participant at their site withdrew consent for further use of samples, giving only the participant code and the date. Laboratory staff turn the notice into an instruction or record why not.
-- **Rules:** instructions and dispositions remain recordable on a locked study. A container under an open instruction cannot be aliquoted or placed for analysis. Results already released are kept.
-- **Basis:** [EMA reflection paper, §6.8](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=9) (the laboratory told in time what to do when consent is withdrawn); [WHO GCLP, §16.2–16.3](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=24) (specimens retained as required and only while still fit for evaluation).
-- **Depends on:** [Storage locations for retained specimens](workflows.md#find-a-retained-specimen).
-- **Leaves out:** shipping retained specimens out (the next item), consent records themselves, which stay in the study's other systems, and automatic destruction on a date.
-- **Done means:** in the demo, the site coordinator sends a withdrawal notice for one seeded participant code. A study manager records the instruction and a different supervisor approves it. Two containers are destroyed with a witness and leave their box. The study lists the retention rule.
-- **Size:** medium. Build the instruction and its execution first, then the portal notice.
 
 ### Shipments of retained specimens
 
@@ -68,7 +55,7 @@ Retained specimens are often sent in batches to a sponsor's repository or anothe
 - **States:** being packed, dispatched, receipt confirmed or with discrepancies, and cancelled before dispatch. The recipient's confirmation is recorded by staff from the recipient's reply, with any missing or damaged containers listed.
 - **Rules:** a container can be on one open shipment. Dispatch moves each container out of storage with a custody event. The manifest download is recorded. A container reported missing by the recipient opens a follow-up on the shipment.
 - **Basis:** [EMA reflection paper, §6.9](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=10) (transport that preserves integrity, temperature in transit, tracking of each sample); [WHO GCLP, §11.2.1–11.2.2](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18) (traceability and the custody record).
-- **Depends on:** [Retention and disposition of retained specimens](#retention-and-disposition-of-retained-specimens).
+- **Depends on:** [Retention and disposition of retained specimens](workflows.md#record-specimen-disposition).
 - **Leaves out:** courier bookings and tracking, and receiving files from the recipient's system.
 - **Done means:** in the demo, a seeded shipment is packed from a box, dispatched, and its manifest matches the containers. The recipient's confirmation records one missing container.
 - **Size:** medium.
