@@ -18,6 +18,7 @@
       "title": "Check a corrected result",
       "steps": [
         "Compare the two released values and check the revision numbers.",
+        "Open a report number under [[Superseded reports]] to check which value you filed.",
         "Select [[Mark as seen]] for the revision you checked. For an earlier correction, use the button in its row."
       ]
     },
@@ -88,6 +89,10 @@
           "description": "Each row shows an earlier correction you have yet to acknowledge, with its revision, release time, corrected value and the value and revision it replaced. Use the action in that row for the earlier revision. The main action applies to the latest release only."
         },
         {
+          "label": "Superseded reports",
+          "description": "Links to your available reports that include an earlier release of this test on this container. The original report keeps its values. Open the visit to issue a new copy while the study is open."
+        },
+        {
           "label": "Mark as seen",
           "description": "The laboratory records your account, the time and the exact revision. You cannot undo this action. It confirms only that you saw the correction. Investigator assessment is separate."
         }
@@ -106,6 +111,8 @@
     "core/access.py",
     "portalresearch/templates/portalresearch/result.html",
     "studies/locking.py",
-    "results/acknowledgements.py"
+    "results/acknowledgements.py",
+    "portalresearch/report_views.py",
+    "results/site_reports.py"
   ]
 }

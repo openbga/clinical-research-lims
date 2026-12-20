@@ -15,6 +15,11 @@
   {% endif %}
 {% endblock %}
 {% block content %}
+{% if superseded %}
+  {% notice tone="warning" label=_("Superseded reports") %}
+    {% for number in superseded %}<a href="{% url 'portal-report' number %}">{% blocktranslate %}Report {{ number }}{% endblocktranslate %}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+  {% endnotice %}
+{% endif %}
 {% if row.correction_pending %}
   {% notice tone="warning" label=_("Correction in progress") %}{% translate "The last released value remains visible until the laboratory releases a correction." %}{% endnotice %}
 {% endif %}

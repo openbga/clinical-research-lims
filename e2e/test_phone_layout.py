@@ -68,6 +68,7 @@ PORTAL = {
         "/portal/research/kits/",
         "/portal/research/resupply/",
         "/portal/research/results/",
+        "/portal/research/reports/",
     ],
     "demo_client_site": ["/portal/", "/portal/research/"],
 }
@@ -168,6 +169,7 @@ LISTS = [
     "/specimens/",
     "/specimens/discrepancies/",
     "/specimens/storage/studies/{study}/",
+    "/studies/{study}/reports/",
     "/results/",
     "/results/alerts/",
     "/results/instruments/",
@@ -175,6 +177,7 @@ LISTS = [
     "/portal/research/kits/",
     "/portal/research/resupply/",
     "/portal/research/results/",
+    "/portal/research/reports/",
 ]
 THUMBBAR = 64  # the phone bottom bar, --vr-thumbbar-height
 SHEET = "Filter and sort"
@@ -254,6 +257,13 @@ def test_list_rows_come_first_behind_one_filter_and_sort_button(page: Page, demo
     post_announcement()
     record_instrument_rejection()
     record_kit_shipment()
+    from accounts.models import User
+    from results.site_reports import issue
+    from results.site_results import site_results
+
+    recipient = User.objects.get(username="demo_client")
+    visit_id = site_results(recipient).filter(release_id__isnull=False).first().specimen.visit_id
+    issue(actor=recipient, visit_id=visit_id, cumulative=False)
     page.set_viewport_size(phone)
     signed_in = None
     problems = []

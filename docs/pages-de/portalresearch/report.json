@@ -1,0 +1,92 @@
+{
+  "title": "Bericht",
+  "purpose": "Prüfen Sie die für Ihr Konto ausgestellten Ergebnisse und drucken oder speichern Sie eine Kopie.",
+  "summary": "Lesen Sie die Freigaben, die für Ihr Konto zum Ausstellungszeitpunkt sichtbar waren. Prüfen Sie vor der Ablage den Status.",
+  "tasks": [
+    {
+      "title": "Einen Bericht prüfen",
+      "steps": [
+        "Gleichen Sie Studie, Prüfzentrum und Teilnehmendencode mit Ihren Unterlagen ab.",
+        "Ist der Bericht als [[Ersetzt]] markiert, öffnen Sie unter [[Ergebnisse]] das korrigierte Ergebnis, bevor Sie über die Visite eine neue Ausgabe anfordern."
+      ]
+    },
+    {
+      "title": "Eine Kopie aufbewahren",
+      "steps": [
+        "Wählen Sie für eine Papierkopie [[Drucken]].",
+        "Wählen Sie für die Originaldatei [[CSV herunterladen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Beim erneuten Öffnen oder Speichern bleiben Ausstellungszeit und ursprüngliche Werte erhalten.",
+    "Die Signatur bestätigt die Freigabe des einzelnen Ergebnisses. Der Bericht selbst ist unsigniert.",
+    "Die Freigabeangaben behalten auch nach einem Sprachwechsel die Sprache der Ausstellung.",
+    "Nach der Studiensperre können Berechtigte bestehende Berichte weiterhin lesen."
+  ],
+  "sections": [
+    {
+      "title": "Berichtsdetails",
+      "items": [
+        {
+          "label": "Bericht",
+          "description": "Die Nummer kennzeichnet eine Ausgabe. Ein Visitenbericht umfasst eine Visite, ein kumulativer Bericht alle Visiten einer Person in der Studie. Vorläufige Werte und ohne Ergebnis geschlossene Aufträge entfallen."
+        },
+        {
+          "label": "Ausgestellt, Ersetzt",
+          "description": "Ausgestellt bedeutet, dass kein Ergebnis im Bericht eine neuere Freigabe hat. Ersetzt bedeutet, dass das Labor für mindestens ein Ergebnis eine Korrektur freigegeben hat. Die ursprüngliche Datei bleibt unverändert."
+        },
+        {
+          "label": "Teilnehmende Person, Studie, Prüfzentrum, Ausgestellt",
+          "description": "Labor, Teilnehmendencode, Studiencode und Prüfzentrum bei Ausstellung. Unterscheiden Sie die Ausstellungszeit von den einzelnen Freigabezeiten. Ausstellungs-, Freigabe- und Signaturzeiten enthalten die Abweichung von UTC."
+        }
+      ]
+    },
+    {
+      "title": "Freigegebene Ergebnisse",
+      "items": [
+        {
+          "label": "Test, Visite, Barcode oder Zeile",
+          "description": "Ordnen Sie den Testcode der Visite, gegebenenfalls dem Zeitpunkt und dem Behälter zu. Ein Behälter kann mehrere Tests haben. Die Ergebnisse folgen den geplanten Visitenterminen."
+        },
+        {
+          "label": "Wert, Alarmwert",
+          "description": "Gemeldeter Messwert mit Einheit, Text oder Code. Bei Wiederholungen wählt der Prüfer die Beobachtung aus. Alarmwert kennzeichnet eine Messung außerhalb der Alarmgrenzen."
+        },
+        {
+          "label": "Referenzbereich",
+          "description": "Vergleich und gegebenenfalls Grenzwerte und Version zum Zeitpunkt der Eingabe. Kein Referenzbereich bedeutet, dass keine Grenzen galten."
+        },
+        {
+          "label": "Freigegeben, Revision, Signatur",
+          "description": "Freigabezeit und Revision des Tests. Bei einer Signatur sehen Sie zusätzlich, wer die Freigabe wann genehmigt hat. Als Ergebnis kann eine frühere Beobachtung ausgewählt sein."
+        }
+      ]
+    },
+    {
+      "title": "Kopien und Zugriff",
+      "paragraphs": [
+        "Im Portal kann nur das Konto, das den Bericht erstellt hat, diesen erneut öffnen. Sie benötigen gültigen Zugang zum Prüfzentrum, eine Empfängerzuordnung für dieses Zentrum und diese Studie sowie Zugriff auf alle enthaltenen Tests. Funktioniert ein Link nicht mehr, bitten Sie das Labor, Ihren Zugang zu prüfen.",
+        "Das Portal prüft auch die Signaturen der ursprünglichen und aktuellen Freigaben."
+      ],
+      "items": [
+        {
+          "label": "Drucken",
+          "description": "Öffnet den Druckdialog Ihres Browsers für diesen Bericht."
+        },
+        {
+          "label": "CSV herunterladen",
+          "description": "Ruft die gespeicherte UTF-8-Datei ab. Das Labor protokolliert jeden Abruf und Download. Importieren Sie Codes und Werte als Text, damit Nullen erhalten bleiben. Manche Textfelder beginnen zum Schutz in Tabellenkalkulationen mit einem zusätzlichen Apostroph. Die gespeicherte Datei enthält keinen aktuellen Berichtsstatus."
+        },
+        {
+          "label": "SHA-256",
+          "description": "Vergleichen Sie diese Prüfsumme mit dem SHA-256-Wert der unveränderten CSV-Datei. Bei fehlgeschlagener Dateiprüfung sind Bericht und Download gesperrt. Wenden Sie sich an das Labor, wenn Datei oder Signatur nicht überprüfbar sind."
+        },
+        {
+          "label": "Berichte",
+          "description": "Zurück zur Liste der für Sie verfügbaren Berichte. Suche und Seitenzahl aus dem Link bleiben erhalten."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Informes",
+  "purpose": "Busque los informes emitidos para los destinatarios de los centros de este estudio.",
+  "summary": "Compruebe qué informes recibió una cuenta del centro y cuáles contienen algún resultado que el laboratorio corrigió después.",
+  "tasks": [
+    {
+      "title": "Buscar un informe",
+      "steps": [
+        "Introduzca el código del estudio o el nombre del centro en [[Buscar]] y seleccione [[Aplicar]].",
+        "Compruebe el código del participante y la hora de emisión y seleccione el número de informe."
+      ]
+    },
+    {
+      "title": "Comprobar qué copia usar",
+      "steps": [
+        "Compruebe si en [[Estado]] aparece [[Sustituido]].",
+        "Compruebe el destinatario en [[Cuenta]] y compare las revisiones de informes posteriores del mismo participante."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una corrección en curso mantiene el estado del informe.",
+    "Una prueba protegida puede restringir el acceso al informe completo.",
+    "Si la lista está vacía, es posible que el centro aún no haya emitido un informe."
+  ],
+  "sections": [
+    {
+      "title": "Buscar una copia",
+      "paragraphs": [
+        "El personal necesita una asignación vigente al estudio. Los administradores pueden abrir todos los estudios. Si alguna prueba del informe está ahora protegida, cada lector necesita además una autorización individual vigente para resultados protegidos.",
+        "El laboratorio registra el acceso a la lista.",
+        "El código del estudio sobre la lista vuelve a la página del estudio."
+      ],
+      "items": [
+        {
+          "label": "Buscar, Aplicar, Borrar todo",
+          "description": "Se buscan partes del código del estudio o del nombre del centro sin distinguir mayúsculas. Use hasta 200 caracteres. La búsqueda aparece en la dirección. Omita los datos del participante. Aplicar vuelve a la primera página. Borrar todo elimina la búsqueda. Acorte una búsqueda no válida para volver a ver las filas."
+        },
+        {
+          "label": "Filtrar y ordenar, Columnas, Filas por página",
+          "description": "Los informes más recientes aparecen primero de forma predeterminada. Seleccione de nuevo un encabezado ordenable para invertir el orden. En el teléfono, use Filtrar y ordenar. La columna de informe queda fija. La cuenta recuerda las columnas, el orden y el tamaño de página de 25, 50 o 100 filas. Al pasar de página se conserva la búsqueda."
+        }
+      ]
+    },
+    {
+      "title": "Leer la lista",
+      "items": [
+        {
+          "label": "Informe",
+          "description": "El número abre el informe guardado. El informe de visita abarca una visita. El acumulativo abarca las visitas del participante en el estudio hasta la emisión."
+        },
+        {
+          "label": "Estado",
+          "description": "Emitido indica que ningún resultado del informe tiene una liberación posterior. Sustituido indica que el laboratorio liberó una corrección de al menos un resultado. El archivo original se conserva intacto."
+        },
+        {
+          "label": "Participante, Estudio",
+          "description": "Código del participante, código del estudio y nombre del centro. Compruebe los tres datos al comparar informes."
+        },
+        {
+          "label": "Cuenta",
+          "description": "La cuenta del portal que emitió esta copia."
+        },
+        {
+          "label": "Emitido",
+          "description": "Momento en que el laboratorio guardó el informe para la cuenta del centro. Cada emisión recibe su propio número."
+        }
+      ]
+    }
+  ]
+}

@@ -36,7 +36,7 @@
         },
         {
           "label": "Menus",
-          "description": "Select a menu destination to change pages. The current destination is marked when it appears in your menu, and keyboard focus has a visible outline. The staff sidebar shows the destinations your roles can use and omits empty sections. Related record pages and direct links keep their own access checks, so a readable record may have no sidebar destination for your role; no sidebar item is marked on that page. The client portal has Home and Study visits. Study visits requires an active site grant."
+          "description": "Select a menu destination to change pages. The current destination is marked when it appears in your menu, and keyboard focus has a visible outline. The staff sidebar shows the destinations your roles can use and omits empty sections. Related record pages and direct links keep their own access checks, so a readable record may have no sidebar destination for your role. In that case, no sidebar item is marked. The client portal has Home and Study visits. Study visits requires an active site grant. Named recipients with current site access also see Results and Reports."
         },
         {
           "label": "On a phone",
@@ -172,6 +172,7 @@
     "accounts/enrolment.py",
     "accounts/compromised.py",
     "specimens/storage_views.py",
-    "specimens/permissions.py"
+    "specimens/permissions.py",
+    "results/site_results.py"
   ]
 }

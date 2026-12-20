@@ -8,6 +8,12 @@
   <li>{% translate "Scheduled" %} <time datetime="{{ visit.scheduled_on|date:'Y-m-d' }}">{{ visit.scheduled_on|date:"Y-m-d" }}</time></li>
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
+  {% if can_issue %}
+    {% url "portal-visit-report" visit.pk as visit_report_url %}
+    {% url "portal-cumulative-report" visit.pk as cumulative_url %}
+    {% post_button action=visit_report_url label=_("Visit report") %}
+    {% post_button action=cumulative_url label=_("Cumulative report") %}
+  {% endif %}
   {% if visit.shipment %}
     <a class="btn btn-outline-secondary" href="{% url 'portal-manifest' visit.pk %}">{% translate "Dispatch manifest" %}</a>
   {% elif not locked and visit.portal_status == "awaiting" %}

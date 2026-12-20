@@ -1,0 +1,40 @@
+{% extends layout %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("Reports") section_url=list_url %}{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% if report.superseded %}{% status label=_("Superseded") tone="warning" %}{% else %}{% status label=_("Issued") tone="success" %}{% endif %}</li>
+  <li>{% if report.visit_id %}{% translate "Visit report" %}{% else %}{% translate "Cumulative report" %}{% endif %}</li>
+  <li>{% translate "Study" %} <span class="vr-id vr-id-wrap">{{ rows.0.study }}</span></li>
+  <li>{% translate "Participant" %} <span class="vr-id vr-id-wrap">{{ rows.0.participant }}</span></li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  <a href="{{ download_url }}" class="btn btn-outline-secondary">{% translate "Download CSV" %}</a>
+  <button type="button" class="btn btn-primary" data-vr-print>{% translate "Print" %}</button>
+{% endblock %}
+{% block content %}
+{% if report.superseded %}
+  {% notice tone="warning" label=_("Superseded") %}{% translate "The laboratory has corrected a result. This copy shows the values at issue." %}{% endnotice %}
+{% endif %}
+{% panel title=rows.0.laboratory heading_id="report-lab" class="mb-3" %}
+  <dl class="vr-facts">
+    {% fact label=_("Site") value=rows.0.site %}
+    {% fact label=_("Issued") value=rows.0.issued %}
+    {% fact label="SHA-256" value=report.sha256 class="vr-id vr-id-wrap" wide=True %}
+  </dl>
+{% endpanel %}
+{% for row in rows %}
+  {% with number=forloop.counter|stringformat:"s" %}
+  {% panel heading_id="report-line-"|add:number class="mb-3" %}
+    {% fill title %}{{ row.test }} · {{ row.visit }}{% endfill %}
+    <dl class="vr-facts">
+      {% fact label=_("Barcode or line") value=row.barcode class="vr-id vr-id-wrap" %}
+      {% fact label=_("Value") wide=True %}<span class="vr-verbatim vr-break-anywhere">{{ row.value }}{% if row.unit %} {{ row.unit }}{% endif %}</span>{% if row.alert %} {% status label=row.alert tone="warning" %}{% endif %}{% endfact %}
+      {% if row.indicator %}{% fact label=_("Reference range") wide=True %}{{ row.indicator }}{% if row.range %} · {{ row.range }}{% endif %}{% endfact %}{% endif %}
+      {% fact label=_("Released") value=row.released %}
+      {% fact label=_("Revision") value=row.revision %}
+      {% if row.signer %}{% fact label=_("Signature") wide=True %}{{ row.approval }} · {{ row.signer }} · {{ row.signed }}{% endfact %}{% endif %}
+    </dl>
+  {% endpanel %}
+  {% endwith %}
+{% endfor %}
+{% endblock %}

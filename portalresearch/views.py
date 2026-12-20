@@ -23,6 +23,7 @@ from core.lists import list_response, return_list_params
 from core.models import AccessKind
 from kits.definitions import current_kit
 from results.acknowledgements import mark_seen
+from results.site_reports import portal_reports
 from results.site_results import (
     has_site_results,
     hydrate_results,
@@ -112,6 +113,9 @@ def visit_detail(request, pk):
         }
         if has_site_results(user):
             context["site_results"] = visit_results(user, visit)
+            context["can_issue"] = not context["locked"] and any(
+                row.release for row in context["site_results"]
+            )
         if hasattr(visit, "shipment"):
             context["questions"] = (
                 portal_discrepancies(user)
@@ -321,6 +325,11 @@ def result_detail(request, pk):
                 "page_title": row.requirement.test_code,
                 "row": row,
                 "release_anchor": f"correction-{row.release_id}" if row.release else "result",
+                "superseded": portal_reports(user, correction=row)
+                .order_by("-issued_at")
+                .values_list("pk", flat=True)
+                if row.previous_id
+                else (),
                 "needs_review": any(item.release_id == row.release_id for item in unseen),
                 "earlier": [item for item in unseen if item.release_id != row.release_id],
                 "locked": bool(unseen) and is_locked(row.specimen.visit.participant.study_id),

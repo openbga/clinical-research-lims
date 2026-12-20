@@ -16,13 +16,14 @@ from django.utils import timezone
 from accounts.models import User
 from clients.models import ClientSite, PortalAccess
 from core import release_signing
-from core.models import AccessCapacity, AccessRecord, AuditEvent
+from core.models import AccessCapacity, AccessRecord, AuditEvent, Lab
 from results.acknowledgements import mark_seen
 from results.alerts import record_notification
 from results.models import CorrectionAcknowledgement
 from results.services import decide_request, request_repeat, review_result, submit_result
+from results.site_reports import issue
 from results.site_results import outstanding_corrections, unseen_corrections
-from results.tests.factories import make_grouped_team, release_result, worker
+from results.tests.factories import release_result, worker
 from results.tests.test_masking import masking_decisions
 from results.tests.test_ranges import limits, main
 from specimens.tests.factories import make_specimen
@@ -32,37 +33,6 @@ from studies.site_results import set_recipient, set_visibility
 from studies.tests.factories import make_visit
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture
-def recipient(client):
-    team = make_grouped_team()
-    site = team.visit.participant.site
-    user = User.objects.create_user("reader", email="reader@example.invalid", client=site.client)
-    team.account = user
-    team.grant = PortalAccess.objects.create(user=user, client=site.client, whole_organization=True)
-    team.recipient = set_recipient(
-        actor=team.supervisor,
-        study_id=team.study.pk,
-        study_site_id=team.study.study_sites.get().pk,
-        user_id=user.pk,
-        granted=True,
-        expected_revision=0,
-        reason="Private assignment",
-    )
-    team.visibility = set_visibility(
-        actor=team.supervisor,
-        study_id=team.study.pk,
-        test_code="MX1",
-        shown=True,
-        reason="Private agreement",
-        expected_revision=0,
-    )
-    client.force_login(user)
-    team.list_url = reverse("portal-results")
-    team.visit_url = reverse("portal-visit", args=[team.visit.pk])
-    team.detail_url = reverse("portal-result", args=[team.numeric.pk])
-    return team
 
 
 def test_signed_release_on_all_three_pages_and_access_records(client, recipient):
@@ -307,6 +277,11 @@ def test_alert_follows_only_the_reported_observation(client, recipient, report_a
             assert (b"Site notified" in text) == report_alert
             if report_alert:
                 assert timezone.localtime(when).strftime("%Y-%m-%d %H:%M %Z").encode() in text
+    Lab.objects.create(name="Example Laboratory")
+    report = issue(actor=team.account, visit_id=team.visit.pk, cumulative=False)
+    assert (b"Alert value" in report.content) == report_alert
+    assert (b"4.01" in report.content) == report_alert
+    assert b"Private" not in report.content and b"Telephone" not in report.content
     if not report_alert:
         return
 

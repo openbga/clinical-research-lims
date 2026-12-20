@@ -1,8 +1,18 @@
 from django.urls import path
 
+from portalresearch import report_views
+
 from . import actions, closeout_views, masking_views, metric_views, site_result_views, views
 
 urlpatterns = [
+    path("<int:study_id>/reports/", report_views.staff, name="study-reports"),
+    path("<int:study_id>/reports/<int:pk>/", report_views.staff, name="study-report"),
+    path(
+        "<int:study_id>/reports/<int:pk>/download/",
+        report_views.staff,
+        {"download": True},
+        name="study-report-download",
+    ),
     path("", views.study_list, name="study-list"),
     path("new/", actions.study_create, name="study-create"),
     path("<int:pk>/", views.study_detail, name="study-detail"),

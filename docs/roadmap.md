@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Site result reports.** Named recipients can [print or download a report](workflows.md#issue-a-site-result-report) for one visit or all visits for a participant. The laboratory keeps each issued copy. A later correction marks affected reports as superseded.
 - **Alert values and recorded site notification.** Reviewers and supervisors [record who was notified](workflows.md#record-site-notification-for-an-alert-value) or explain why the site was not notified. Named recipients see alert marks on released results. Unresolved alerts block closeout.
 - **Site kit stock and resupply requests.** Sites can [check stock and request kits](workflows.md#check-site-stock-and-request-kits) or record discarded kits. Staff see shortages against minimums and upcoming visits and can send a shipment against an accepted request.
 - **Received containers traced to their kit.** Receiving staff and supervisors [check kits and component lots](workflows.md#trace-a-container-to-its-kit), review kit problems with sites and find specimens from withdrawn lots.
@@ -44,19 +45,6 @@ Each item names the roles as the code does. An item is done when it runs in the 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Site result reports
-
-Sites file a laboratory report with the participant's records. The laboratory keeps an exact copy of every report it issued.
-
-- **Records:** a result recipient downloads a report for a visit, or a cumulative report for a participant code. A report holds the released results of tests shown to sites, with range, indicator, signature and alert mark where those exist, the laboratory's name and the time of issue. Each issued report is kept as a frozen file with a checksum, the revisions it contains, the account and the time.
-- **Rules:** a report contains only what the account could see in the portal at that moment. When a result in an issued report is later corrected, the report is marked superseded in the portal and on the staff list, and the correction notice names it. Staff with study scope can open every issued report for the study. Each download is an access record.
-- **Pages:** a printable page with a matching CSV. In the portal, a **Reports** list of the account's issued reports. In the staff workspace, a list for each study.
-- **Basis:** [WHO GCLP, §13.1.5–13.1.6](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=21) (copies provided to the investigator and a copy of every issued result kept) and [§13.3.1](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=22) (corrections as amendments); [ICH E6(R3), Appendix C](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=62) (normal ranges and sample records among the essential records).
-- **Depends on:** [Corrected results for sites](workflows.md#review-corrected-results-at-a-site).
-- **Leaves out:** signing the report as a document, and sending it automatically.
-- **Done means:** in the demo, the site account downloads a visit report that matches the portal. After a correction, the report shows as superseded and a new report includes the corrected value. Staff see both issued reports.
-- **Size:** medium.
 
 ### Retention and disposition of retained specimens
 

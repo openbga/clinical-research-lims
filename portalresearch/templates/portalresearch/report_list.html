@@ -1,0 +1,36 @@
+{% extends layout %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% if study %}{% url 'study-detail' study.pk as study_url %}{% breadcrumbs section=study.code section_url=study_url %}{% endif %}{% endblock %}
+{% block content %}
+{% panel title=_("Reports") heading_id="reports-heading" table=True hidden_title=True %}
+  {% grid_toolbar label=_("Filter reports") grid="portalresearch.reports" %}
+  {% list_results items=page_obj noun=_("reports") filtered=active_filters|default:q invalid=filter_form.errors clear_url=request.path empty_title=_("No reports to show") empty_body=_("Reports appear here when a result recipient issues one from a visit.") %}
+    {% chosen_query_string as list_query %}
+    <div class="vr-table-wrap">
+      <table class="table table-hover vr-table" data-vr-grid="portalresearch.reports" data-vr-grid-version="1" aria-labelledby="reports-heading">
+        <thead><tr>
+          {% sort_header label=_("Report") asc="report" desc="-report" col="report" locked=True %}
+          <th scope="col" data-vr-col="status">{% translate "Status" %}</th>
+          {% sort_header label=_("Participant") asc="participant" desc="-participant" col="participant" %}
+          {% sort_header label=_("Study") asc="study" desc="-study" col="study" %}
+          {% if study %}{% sort_header label=_("Account") asc="account" desc="-account" col="account" %}{% endif %}
+          {% sort_header label=_("Issued") asc="issued" desc="-issued" col="issued" first="desc" %}
+        </tr></thead>
+        <tbody>
+        {% for report in page_obj %}
+          {% if study %}{% url 'study-report' study.pk report.pk as report_url %}{% else %}{% url 'portal-report' report.pk as report_url %}{% endif %}
+          <tr>
+            <th scope="row" class="vr-wrap"><a class="vr-row-link" href="{{ report_url }}{% if list_query %}?list={{ list_query|urlencode:'' }}{% endif %}">{% blocktranslate with number=report.pk %}Report {{ number }}{% endblocktranslate %} · {% if report.visit_id %}{% translate "Visit report" %}{% else %}{% translate "Cumulative report" %}{% endif %}</a></th>
+            <td>{% if report.superseded %}{% status label=_("Superseded") tone="warning" %}{% else %}{% status label=_("Issued") tone="success" %}{% endif %}</td>
+            <td><span class="vr-id vr-id-wrap">{{ report.participant.code }}</span></td>
+            <td class="vr-wrap vr-break-anywhere"><div>{{ report.participant.study.code }}<span class="vr-sub">{{ report.participant.site.name }}</span></div></td>
+            {% if study %}<td class="vr-wrap vr-break-anywhere">{{ report.recipient.username }}</td>{% endif %}
+            <td class="vr-wrap"><time datetime="{{ report.issued_at|date:'c' }}">{{ report.issued_at|date:"Y-m-d H:i:s T" }}</time></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endlist_results %}
+{% endpanel %}
+{% endblock %}

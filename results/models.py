@@ -460,3 +460,32 @@ class AlertNotification(models.Model):
                 name="alert_notification_evidence",
             ),
         ]
+
+
+class SiteReport(models.Model):
+    """One issue to a named recipient. The printable view reads the saved CSV."""
+
+    recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    participant = models.ForeignKey("studies.Participant", on_delete=models.PROTECT)
+    # A cumulative report covers the participant rather than a particular visit.
+    visit = models.ForeignKey("studies.Visit", null=True, on_delete=models.PROTECT)
+    issued_at = models.DateTimeField()
+    content = models.BinaryField()
+    sha256 = models.CharField(max_length=64)
+
+    class Meta:
+        default_permissions = ()
+
+
+class SiteReportLine(models.Model):
+    """The release identifies the review and, for repeats, its selected observation."""
+
+    report = models.ForeignKey(SiteReport, related_name="lines", on_delete=models.PROTECT)
+    request = models.ForeignKey(TestRequest, on_delete=models.PROTECT)
+    release = models.ForeignKey(Result, on_delete=models.PROTECT)
+
+    class Meta:
+        default_permissions = ()
+        constraints = [
+            models.UniqueConstraint(fields=("report", "request"), name="site_report_request")
+        ]
