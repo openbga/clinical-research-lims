@@ -1,0 +1,62 @@
+{
+  "title": "Änderungsverlauf",
+  "purpose": "Prüfen Sie die Änderungen an einer Studie und erfassen Sie das Ergebnis Ihrer Prüfung.",
+  "summary": "Die zugewiesene Studienleitung und Laboraufsicht sowie die Administration können die für sie sichtbaren Änderungen prüfen. Filtern Sie die Liste, öffnen Sie die Datensätze und dokumentieren Sie das Ergebnis.",
+  "tasks": [
+    {
+      "title": "Korrekturen prüfen",
+      "steps": [
+        "Legen Sie den Prüfzeitraum mit [[Von]] und [[Bis einschließlich]] fest.",
+        "Wählen Sie [[Korrekturen]] unter [[Schnellfilter]] und dann [[Anwenden]].",
+        "Vergleichen Sie [[Vorher]] und [[Nachher]]. Wählen Sie die Aktion, um den zugehörigen Datensatz zu öffnen.",
+        "Wählen Sie [[CSV herunterladen]], um alle Treffer zu speichern."
+      ]
+    },
+    {
+      "title": "Prüfergebnis erfassen",
+      "steps": [
+        "Kontrollieren Sie die gesetzten Filter und prüfen Sie sämtliche Seiten mit Änderungen.",
+        "Wählen Sie [[Prüfung erfassen]] und legen Sie das [[Ergebnis]] fest.",
+        "Geben Sie bei Auffälligkeiten eine [[Referenz zur Nachverfolgung]] an. Fügen Sie in beiden Fällen einen [[Prüfvermerk]] hinzu.",
+        "Wählen Sie [[Prüfung erfassen]] und kontrollieren Sie den Eintrag unter [[Bisherige Prüfungen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Der Aufruf dieser Seite und jeder CSV-Download werden als Zugriff protokolliert.",
+    "Je nach Zugriffsrecht können zwei Personen unterschiedliche Änderungen sehen. Die Berechtigungen für Ergebnisse, maskierte Werte und Transfers gelten auch hier.",
+    "Alle Personen mit Zugriff auf diesen Reiter können Ihre Prüfung lesen. Lassen Sie Ergebnisse und identifizierende Angaben in Vermerken und Referenzen weg.",
+    "Eine erfasste Prüfung lässt sich nicht bearbeiten. Bei gesperrter Studie sind nur Lesezugriffe und Downloads möglich."
+  ],
+  "sections": [
+    {
+      "title": "Prüfzeitraum",
+      "items": [
+        {"label": "Studie, Kennzahlen und Kits", "description": "Prüfen Sie Studiencode, Sperrstatus und Zeitzone oberhalb der Reiter. Kehren Sie zum Zeitplan zurück, vergleichen Sie Zahlen der Prüfzentren oder prüfen Sie die Kits für Visiten."},
+        {"label": "Von und Bis einschließlich", "description": "Beide Datumsangaben sind erforderlich. Es zählt der Tag der Erfassung in der angezeigten Zeitzone. Anfangs- und Enddatum sind eingeschlossen. Voreingestellt sind die letzten 30 Tage einschließlich heute."},
+        {"label": "Datensatzart und Aktion", "description": "Wählen Sie eine Kategorie oder eine für Sie sichtbare Aktion dieser Studie. Sie können Filter kombinieren. Lassen Sie die optionalen Filter leer, um alle für Sie sichtbaren Änderungen einzubeziehen."},
+        {"label": "Konto-ID", "description": "Geben Sie die Nummer neben dem Benutzernamen ein oder wählen Sie das Konto in der Tabelle, um dessen Änderungen zu sehen."},
+        {"label": "Schnellfilter", "description": "Der Filter Korrekturen umfasst geänderte Ergebnisse mit Ausnahme des ersten Eintrags nach einer Wiederholungsanforderung sowie Korrekturen an Grenzwerten, Referenzbereichen, Benachrichtigungen und Probeneingängen. Der Filter Rückgaben zeigt zurückgegebene Ergebnisse. Der Filter Sperren umfasst Proben und Qualitätskontrolle. Der Filter Wiedereröffnungen umfasst Studien, Testaufträge und wiederhergestellte Visiten."},
+        {"label": "Außerhalb der Arbeitszeit", "description": "Geben Sie die tägliche Schicht im Format HH:MM-HH:MM ein. Bei 22:00-06:00 sehen Sie die Änderungen jedes Tages ab 06:00 Uhr bis vor 22:00 Uhr. Lassen Sie das Feld leer, um alle Uhrzeiten einzubeziehen."},
+        {"label": "Anwenden und Alle zurücksetzen", "description": "Anwenden kombiniert die Filter. Berichtigen Sie ungültige Eingaben, bevor Sie fortfahren. Wenn keine Treffer erscheinen, erweitern Sie den Zeitraum oder setzen Sie alle Filter auf die Standardwerte zurück."}
+      ]
+    },
+    {
+      "title": "Änderungen",
+      "items": [
+        {"label": "Aktion, Erfasst am und Konto", "description": "Die Liste zeigt 25 Änderungen pro Seite, die neuesten zuerst. Jede Zeile nennt Aktion, Datensatznummer, Erfassungszeit und Konto. Über die Aktion gelangen Sie zum zugehörigen Datensatz oder Arbeitsbereich."},
+        {"label": "Vorher, Nachher und Grund", "description": "Vergleichen Sie erfasste Angaben oder Referenzen. Ein Strich bedeutet, dass keine Einzelheiten angezeigt werden. Bei der Ergebniseingabe sehen Sie den vorherigen und den neuen Eintrag, bei der Freigabe die für den Bericht gewählte Beobachtung. Geschützte Ergebnisse erfordern eine gültige Zugriffsfreigabe."},
+        {"label": "CSV herunterladen", "description": "Speichern Sie alle Treffer aller Seiten mit Studiencode, Zeitpunkt, Konto, Datensatz- und Aktionscodes, gegebenenfalls Test, Werten und Grund. Schützen Sie die Datei wie andere Studiendaten. Ein vorangestellter Apostroph verhindert, dass die Tabellenkalkulation Text als Formel auswertet."}
+      ]
+    },
+    {
+      "title": "Prüfung erfassen",
+      "items": [
+        {"label": "Ergebnis und Referenz zur Nachverfolgung", "description": "Wählen Sie Keine Auffälligkeiten und lassen Sie die Referenz leer, oder wählen Sie Auffälligkeiten und geben Sie eine Referenz mit bis zu 120 Zeichen an."},
+        {"label": "Prüfvermerk", "description": "Beschreiben Sie die Prüfung in 1 bis 500 Zeichen. Lassen Sie Ergebnisse und identifizierende Angaben in diesem gemeinsam einsehbaren Vermerk weg."},
+        {"label": "Prüfung erfassen", "description": "Die Studie muss offen sein und mindestens eine Änderung muss den Filtern entsprechen. Wenn sich die Liste vor dem Speichern ändert, laden Sie sie neu und prüfen Sie die aktuellen Treffer, bevor Sie die Prüfung erneut absenden."},
+        {"label": "Bisherige Prüfungen", "description": "Alle Prüfungen dieser Studie erscheinen unabhängig von den Filtern, die neuesten zuerst, zehn pro Seite. Gespeichert werden Ergebnis, Referenz, prüfende Person, Zeitpunkt, Zeitraum, Zeitzone, gesetzte Filter, Anzahl der Änderungen und Vermerk."}
+      ]
+    }
+  ]
+}

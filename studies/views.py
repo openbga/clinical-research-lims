@@ -184,12 +184,12 @@ def _schedule(request, protocol):
     }
 
 
-def study_tabs(study, *, period=None, kits=False):
+def study_tabs(study, *, period=None, kits=False, history=False):
     return [
         {
             "label": _("Study"),
             "url": reverse("study-detail", args=[study.pk]),
-            "current": period is None and not kits,
+            "current": period is None and not kits and not history,
         },
         {
             "label": _("Metrics"),
@@ -200,6 +200,11 @@ def study_tabs(study, *, period=None, kits=False):
             "label": _("Kits"),
             "url": reverse("study-kits", args=[study.pk]),
             "current": kits,
+        },
+        {
+            "label": _("Change history"),
+            "url": reverse("study-history", args=[study.pk]),
+            "current": history,
         },
     ]
 

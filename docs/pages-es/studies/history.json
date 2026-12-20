@@ -1,0 +1,62 @@
+{
+  "title": "Historial de cambios",
+  "purpose": "Consulte los cambios de un estudio y registre el resultado de una revisión.",
+  "summary": "Los responsables y supervisores asignados al estudio y los administradores pueden revisar los cambios a los que tienen acceso. Filtre la lista, abra los registros y guarde el resultado de la revisión.",
+  "tasks": [
+    {
+      "title": "Comprobar las correcciones",
+      "steps": [
+        "Indique el período de revisión en [[Desde]] y [[Hasta]].",
+        "Elija [[Correcciones]] en [[Acceso directo]] y seleccione [[Aplicar]].",
+        "Compare [[Antes]] y [[Después]]. Seleccione la acción para abrir el registro correspondiente.",
+        "Seleccione [[Descargar CSV]] para guardar todas las coincidencias."
+      ]
+    },
+    {
+      "title": "Registrar el resultado",
+      "steps": [
+        "Compruebe los filtros aplicados y revise todas las páginas de cambios.",
+        "Seleccione [[Registrar revisión]] y elija un [[Resultado]].",
+        "Si hay incidencias, indique una [[Referencia de seguimiento]]. Añada una [[Nota de revisión]] en ambos casos.",
+        "Seleccione [[Registrar revisión]] y consulte [[Revisiones anteriores]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Se registra cada visita a esta página y cada descarga del CSV.",
+    "Dos personas pueden ver cambios distintos. Se aplican los permisos de acceso a resultados, de consulta de resultados enmascarados y de transferencia.",
+    "Quienes puedan abrir esta pestaña podrán leer su revisión. Omita los resultados y los datos identificativos en las notas y referencias.",
+    "Una revisión registrada no se puede editar. Si el estudio está bloqueado, solo se permiten consultas y descargas."
+  ],
+  "sections": [
+    {
+      "title": "Período de revisión",
+      "items": [
+        {"label": "Estudio, Métricas y Kits", "description": "Compruebe el código del estudio, el estado de bloqueo y la zona horaria sobre las pestañas. Vuelva al calendario, compare recuentos por centro o consulte los kits de las visitas."},
+        {"label": "Desde y Hasta", "description": "Ambas fechas son obligatorias. El período abarca los días en que se registraron los cambios e incluye ambas fechas en la zona horaria indicada. Por defecto se muestran los últimos 30 días, incluido hoy."},
+        {"label": "Tipo de registro y Acción", "description": "Elija una categoría o una acción que pueda ver en el estudio. Puede combinar filtros. Deje en blanco los filtros opcionales para incluir todos los cambios que puede consultar."},
+        {"label": "ID de cuenta", "description": "Introduzca el número que figura junto al nombre de usuario o seleccione la cuenta en la tabla para ver sus cambios."},
+        {"label": "Acceso directo", "description": "Correcciones incluye los resultados modificados salvo el primer registro tras solicitar una repetición, así como las correcciones de límites, intervalos, notificaciones y llegadas. Devoluciones muestra los resultados devueltos. Retenciones abarca las muestras y el control de calidad. Reaperturas incluye estudios, solicitudes de pruebas y visitas restablecidas."},
+        {"label": "Fuera del horario laboral", "description": "Introduzca el turno diario en el formato HH:MM-HH:MM. Si indica 22:00-06:00, la lista muestra los cambios de cada día desde las 06:00 hasta antes de las 22:00. Deje el campo en blanco para incluir todas las horas."},
+        {"label": "Aplicar y Borrar todo", "description": "Aplicar combina los filtros. Corrija los campos no válidos antes de continuar. Si no hay coincidencias, amplíe el período o borre todos los filtros para recuperar los valores predeterminados."}
+      ]
+    },
+    {
+      "title": "Cambios",
+      "items": [
+        {"label": "Acción, Fecha de registro y Cuenta", "description": "La lista muestra 25 cambios por página, del más reciente al más antiguo. Cada fila indica la acción, el número de registro, la fecha y hora de registro y la cuenta. Seleccione la acción para abrir el registro o el área de trabajo correspondiente."},
+        {"label": "Antes, Después y Motivo", "description": "Compare los datos o referencias registrados. Un guion indica que no se muestran detalles. Al enviar un resultado aparecen la entrada anterior y la nueva. Al liberarlo se muestra la observación seleccionada para el informe. Para ver resultados protegidos necesita una autorización vigente."},
+        {"label": "Descargar CSV", "description": "Guarde todas las filas coincidentes de todas las páginas con el código del estudio, la fecha y hora, la cuenta, los códigos de registro y acción, la prueba si procede, los valores y el motivo. Proteja el archivo como los demás datos del estudio. Un apóstrofo inicial impide que una hoja de cálculo interprete el texto como fórmula."}
+      ]
+    },
+    {
+      "title": "Registrar revisión",
+      "items": [
+        {"label": "Resultado y Referencia de seguimiento", "description": "Elija Sin incidencias y deje la referencia en blanco, o elija Incidencias e indique una referencia de hasta 120 caracteres."},
+        {"label": "Nota de revisión", "description": "Describa la comprobación en un texto de 1 a 500 caracteres. Omita los resultados y los datos identificativos en esta nota compartida."},
+        {"label": "Registrar revisión", "description": "El estudio debe estar abierto y debe haber al menos un cambio que coincida. Si la lista cambia antes de guardar, vuelva a cargarla y revise las coincidencias actuales antes de enviarla de nuevo."},
+        {"label": "Revisiones anteriores", "description": "Todas las revisiones del estudio aparecen independientemente de los filtros, de la más reciente a la más antigua, diez por página. Cada una conserva el resultado, la referencia, la persona que revisó, la fecha y hora, el período, la zona horaria, los filtros aplicados, el número de cambios y la nota."}
+      ]
+    }
+  ]
+}

@@ -603,3 +603,36 @@ class SiteRecipientDecision(models.Model):
                 name="site_recipient_evidence",
             ),
         ]
+
+
+class StudyHistoryReview(models.Model):
+    """One decision about the changes visible to this reviewer with these filters."""
+
+    class Outcome(models.TextChoices):
+        CLEAR = "clear", _("No findings")
+        FINDINGS = "findings", _("Findings")
+
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="history_reviews")
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    date_from = models.DateField()
+    date_to = models.DateField()
+    timezone = models.CharField(max_length=64)
+    filters = models.JSONField(blank=True)
+    event_count = models.PositiveBigIntegerField()
+    outcome = models.CharField(max_length=8, choices=Outcome)
+    reference = models.CharField(max_length=120, blank=True)
+    note = models.CharField(max_length=500)
+
+    class Meta:
+        default_permissions = ()
+        ordering = ["-recorded_at", "-pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(date_from__lte=F("date_to"), event_count__gt=0, note__regex=r"\S")
+                & (
+                    Q(outcome="clear", reference="") | Q(outcome="findings", reference__regex=r"\S")
+                ),
+                name="study_history_review_evidence",
+            )
+        ]

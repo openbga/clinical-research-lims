@@ -50,6 +50,10 @@
           "description": "Assigned study managers and laboratory supervisors, and administrators, can check kit contents and history for each published visit. They can prepare and approve kits only while the study is open."
         },
         {
+          "label": "Change history",
+          "description": "Assigned study managers and laboratory supervisors, and administrators, can filter changes they have access to and download them as a CSV. They can record a review while the study is open."
+        },
+        {
           "label": "From and Through",
           "description": "Both dates are required. The period includes both days in the laboratory’s time zone. Opening Metrics from the study shows the last 30 days including today."
         },
@@ -206,6 +210,9 @@
     "studies/tests/test_metrics.py",
     "kits/definition_views.py",
     "specimens/services.py",
-    "specimens/tests/test_kit_tracing.py"
+    "specimens/tests/test_kit_tracing.py",
+    "studies/history_views.py",
+    "studies/history_events.py",
+    "studies/history.py"
   ]
 }

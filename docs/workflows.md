@@ -628,6 +628,26 @@ sponsor's final decision and response reference. Give a reason for a batch rejec
 comparison checks release IDs and reply statuses. The parties confirm file contents
 and delivery separately.
 
+## Review study changes
+
+1. As **Laboratory supervisor**, open **Studies**, **AURORA-01** and **Change history**.
+   Select **Corrections** under **Shortcut** and choose **Apply**.
+2. Find the correction from `2.63 AU` to `2.36 AU`. Select **Result submitted** to check
+   the revisions and the reason. Return to the list and check the other matches.
+3. To check times outside a daily shift, enter its local hours, for example `08:00-16:00`,
+   in **Outside working hours** and apply. This example includes changes before 08:00
+   or at and after 16:00, every day. Clear the field and apply to see all times again.
+4. **Download CSV** covers every matching page. **Record review** saves the period,
+   filters, count, reviewer and outcome. Choose **No findings** with a note, or choose
+   **Findings** and also enter a follow-up reference. Check **Past reviews**.
+
+Each reviewer sees only changes their current roles, study assignment and masking
+permissions allow. A review covers that selection. The review itself is shared with
+all assigned study managers, supervisors and administrators, so keep results and
+identifying details out of the note and reference. If the matching changes differ
+when you submit, review the current list again. A locked study still allows reading
+and downloads. Opening the tab and downloading a file each leave an access record.
+
 ## Close a study
 
 Open the study in **Studies** and select **Study closeout**. Study managers and laboratory

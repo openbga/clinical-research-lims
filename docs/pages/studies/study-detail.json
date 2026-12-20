@@ -76,6 +76,10 @@
           "description": "Assigned study managers and laboratory supervisors, and administrators, can check kit contents and history for each published visit. They can prepare and approve kits only while the study is open."
         },
         {
+          "label": "Change history",
+          "description": "Assigned study managers and laboratory supervisors, and administrators, can filter changes they have access to and download them as a CSV. They can record a review while the study is open."
+        },
+        {
           "label": "This study uses laboratory kits",
           "description": "Off by default. In an open study, an assigned study manager or laboratory supervisor, or an administrator, can select Use laboratory kits and give a reason. This turns on site queries for unrecognized container barcodes at receipt. It cannot be undone."
         },
@@ -235,6 +239,9 @@
     "results/site_reports.py",
     "results/models.py",
     "specimens/disposition_views.py",
-    "specimens/disposition.py"
+    "specimens/disposition.py",
+    "studies/history_views.py",
+    "studies/history_events.py",
+    "studies/history.py"
   ]
 }

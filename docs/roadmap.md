@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Audit trail review for a study.** Study managers and supervisors can [review study changes](workflows.md#review-study-changes), filter by activity and working hours, download the matching history and record an outcome with a follow-up reference for findings.
 - **Shipments of retained specimens.** Receiving staff and supervisors can [pack and dispatch approved containers](workflows.md#ship-retained-specimens), download the frozen manifest and follow up on missing or damaged containers.
 - **Retention and disposition of retained specimens.** Sites can report consent withdrawal. Staff [record retention rules and instructions](workflows.md#record-specimen-disposition), obtain independent approval and trace each container through destruction, return or shipment.
 - **Site result reports.** Named recipients can [print or download a report](workflows.md#issue-a-site-result-report) for one visit or all visits for a participant. The laboratory keeps each issued copy. A later correction marks affected reports as superseded.
@@ -47,19 +48,6 @@ Each item names the roles as the code does. An item is done when it runs in the 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Audit trail review for a study
-
-Study managers and supervisors review changes to a study's critical data during the study, not only at lock, and keep a record of each review.
-
-- **Records:** a review records the period, the filters used, who reviewed, the outcome (no findings, or findings with a follow-up reference) and a note. A review is never edited.
-- **Pages:** a **Change history** tab on the study for `study_manager` and `supervisor` lists the change events of the study's records: protocols, visits, specimens, discrepancies, results, reviews, request decisions, masking decisions, transfers and closeout. Filters cover a date range, record kind, account and action, with shortcuts for corrections, returns, holds, reopenings and changes recorded outside the laboratory's working hours. Opening the tab and downloading its CSV are recorded as access.
-- **Rules:** the page shows the before and after values that the reader may see elsewhere. Protected values need a masking grant. New change events carry their study so the list is fast. Events recorded before this item are found through their records.
-- **Basis:** [ICH E6(R3), Annex 1 §4.2.3](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=45) (planned, risk-based review of data and audit trails) and [§4.2.2](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=44) (interpretable audit trails); [EMA guideline on computerised systems, §6.2.2](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-and-electronic-data-clinical-trials_en.pdf#page=20).
-- **Depends on:** nothing unbuilt.
-- **Leaves out:** automatic detection of unusual patterns beyond the filters, and review of sign-in and access logs, which have their own pages.
-- **Done means:** in the demo, the supervisor filters the seeded study to corrections, opens the corrected result from the list and records a review with no findings. An analyst cannot open the tab.
-- **Size:** medium.
 
 ### Signatures on study lock and sponsor handoff
 

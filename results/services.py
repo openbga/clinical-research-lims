@@ -229,7 +229,7 @@ def _lock(actor, request_id, specimen_id, intent, expected_revision, expected_se
         raise ValidationError(_("This specimen is no longer available for testing."))
     request = (
         TestRequest.objects.filter(pk=request_id, specimen__in=specimens)
-        .select_related("specimen__visit__shipment", "requirement")
+        .select_related("specimen__visit__shipment", "specimen__visit__participant", "requirement")
         .select_for_update(of=("self",))
         .first()
     )
@@ -420,7 +420,7 @@ def _entry_requests(actor, study_id, rows, lock):
         requests = TestRequest.objects.filter(pk__in=_locked_ids(requests))
     return (
         with_result_state(with_request_masking(actor, requests))
-        .select_related("specimen__visit__shipment", "requirement")
+        .select_related("specimen__visit__shipment", "specimen__visit__participant", "requirement")
         .annotate(
             eligible=Exists(
                 eligible_specimens().filter(

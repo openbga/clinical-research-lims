@@ -39,6 +39,10 @@
           "description": "Check the study code and lock status. Select Study for the schedule or Metrics to compare activity by site."
         },
         {
+          "label": "Change history",
+          "description": "Assigned study managers and laboratory supervisors, and administrators, can filter changes they have access to and download them as a CSV. They can record a review while the study is open."
+        },
+        {
           "label": "Published visits",
           "description": "Each row identifies a published protocol version, visit and time point if set. The approved kit link opens its contents. A dash means no version is approved. If the table is empty, publish a protocol first."
         },
@@ -103,6 +107,9 @@
     "templates/includes/history_item.html",
     "portalresearch/views.py",
     "portalresearch/templates/portalresearch/visit.html",
-    "kits/tests/test_seed.py"
+    "kits/tests/test_seed.py",
+    "studies/history_views.py",
+    "studies/history_events.py",
+    "studies/history.py"
   ]
 }
