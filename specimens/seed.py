@@ -6,7 +6,7 @@ from django.utils import timezone
 
 from accounts.models import User
 
-from . import disposition, services, storage
+from . import disposition, outbound, services, storage
 from .models import Specimen
 
 
@@ -173,3 +173,45 @@ def seed_records(ctx):
             else "",
         )
     ctx.created["specimens"] = accepted
+
+
+def seed_retained_shipment(ctx):
+    """Pack the first participant's Matrix A containers after the example results are released."""
+    manager = User.objects.get(username="demo_study_manager")
+    receiver = User.objects.get(username="demo_client_services")
+    supervisor = User.objects.get(username="demo_supervisor")
+    first = ctx.created["specimens"][0]
+    instruction = disposition.record_instruction(
+        actor=manager,
+        study_id=ctx.created["studies"]["AURORA-01"].pk,
+        source="sponsor",
+        reference="SHIP-01",
+        action="ship",
+        destination="DEPOT-01",
+        participant_id=first.visit.participant_id,
+        specimen_types=[first.specimen_type],
+    )
+    disposition.approve_instruction(actor=supervisor, instruction_id=instruction.pk)
+    unit = storage.create_unit(
+        actor=supervisor, code="AM-01", name="Dispatch room", condition="ambient"
+    )
+    box = storage.create_box(actor=supervisor, unit_id=unit.pk, code="BOX-4", rows=4, columns=5)
+    items = instruction.items.select_related("specimen").order_by("specimen__barcode")
+    for column, item in enumerate(items, 1):
+        storage.store(
+            actor=receiver,
+            specimen_id=item.specimen_id,
+            expected_revision=item.specimen.revision,
+            occurred_at=timezone.now(),
+            unit_id=unit.pk,
+            box_id=box.pk,
+            row=1,
+            column=column,
+        )
+    outbound.pack(
+        actor=receiver,
+        study_id=instruction.study_id,
+        instruction_id=instruction.pk,
+        barcodes=[item.specimen.barcode for item in items],
+        condition=unit.condition,
+    )

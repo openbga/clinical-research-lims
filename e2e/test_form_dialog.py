@@ -349,7 +349,7 @@ def _research_dialog_paths():
     from kits.models import KitDefinition, Lot, Material
     from results.models import Result
     from results.services import decide_request
-    from specimens.models import Discrepancy, Specimen, StorageBox, StorageUnit
+    from specimens.models import Discrepancy, RetainedShipment, Specimen, StorageBox, StorageUnit
     from studies import masking
     from studies.models import SiteTestDecision, Study, Visit
     from studies.protocols import save_requirement
@@ -462,7 +462,15 @@ def _research_dialog_paths():
         action="destroy",
     )
     approve_instruction(actor=supervisor, instruction_id=instruction.pk)
+    shipment = RetainedShipment.objects.get(
+        instruction__study=aurora, instruction__reference="SHIP-01"
+    )
     staff_targets = {
+        "retained-pack": [aurora.pk, shipment.instruction_id],
+        "retained-cancel": [aurora.pk, shipment.pk],
+        "retained-dispatch": [aurora.pk, shipment.pk],
+        "retained-receipt": [aurora.pk, shipment.pk],
+        "retained-resolve": [aurora.pk, shipment.pk],
         "retention-record": [orbit.pk],
         "instruction-record": [orbit.pk],
         "instruct-withdrawal": [aurora.pk, notice.pk],
@@ -567,7 +575,22 @@ def _research_dialog_paths():
         "portal-answer": reverse("portal-answer", args=[question.pk]),
     }
     staff_paths = {name: reverse(name, args=args) for name, args in staff_targets.items()}
-    return staff_paths, portal_paths, prepared
+    return staff_paths, portal_paths, prepared, shipment
+
+
+def _advance_shipment(shipment, name):
+    """Open the receipt and follow-up dialogs only after the preceding action."""
+    from django.utils import timezone
+
+    from specimens import outbound
+
+    target = dict(
+        actor=shipment.packed_by, study_id=shipment.instruction.study_id, shipment_id=shipment.pk
+    )
+    if name == "retained-receipt":
+        outbound.dispatch(**target, courier_reference="REF-17", occurred_at=timezone.now())
+    elif name == "retained-resolve":
+        outbound.receive(**target, reference="REPLY-17", missing=["AUR-002-A"], damaged=[])
 
 
 def _amend_prepared_result(batch):
@@ -624,7 +647,7 @@ def test_every_form_surface_opens_as_a_dialog_and_cancel_leaves_it(page: Page, s
         "reveal-confirmation-edit": reverse("reveal-confirmation-edit"),
         "release-signing-edit": reverse("release-signing-edit"),
     }
-    research_paths, portal_paths, prepared = _research_dialog_paths()
+    research_paths, portal_paths, prepared, shipment = _research_dialog_paths()
     paths = platform_paths | research_paths | portal_paths
     assert set(paths) == set(FORM_SURFACES), "A form route was added or removed: update this test."
     dialog = page.locator("#vr-form-dialog")
@@ -635,6 +658,8 @@ def test_every_form_surface_opens_as_a_dialog_and_cancel_leaves_it(page: Page, s
     ):
         sign_in_as(role)
         for name, path in forms.items():
+            if name in ("retained-receipt", "retained-resolve"):
+                _advance_shipment(shipment, name)
             if name == "transfer-prior-delivery":
                 _amend_prepared_result(prepared)
             page.goto(path)

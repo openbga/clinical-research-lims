@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Shipments of retained specimens.** Receiving staff and supervisors can [pack and dispatch approved containers](workflows.md#ship-retained-specimens), download the frozen manifest and follow up on missing or damaged containers.
 - **Retention and disposition of retained specimens.** Sites can report consent withdrawal. Staff [record retention rules and instructions](workflows.md#record-specimen-disposition), obtain independent approval and trace each container through destruction, return or shipment.
 - **Site result reports.** Named recipients can [print or download a report](workflows.md#issue-a-site-result-report) for one visit or all visits for a participant. The laboratory keeps each issued copy. A later correction marks affected reports as superseded.
 - **Alert values and recorded site notification.** Reviewers and supervisors [record who was notified](workflows.md#record-site-notification-for-an-alert-value) or explain why the site was not notified. Named recipients see alert marks on released results. Unresolved alerts block closeout.
@@ -46,19 +47,6 @@ Each item names the roles as the code does. An item is done when it runs in the 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Shipments of retained specimens
-
-Retained specimens are often sent in batches to a sponsor's repository or another laboratory. The shipment needs a pick list, a manifest and a record of what the recipient confirmed.
-
-- **Records:** staff with `client_services` or `supervisor` build an outbound shipment from containers under a ship or return instruction: destination, required condition, courier reference and dispatch time. The manifest is a CSV with one row per container (barcode, study, site, participant code, visit, time point, specimen type, condition and parent barcode for an aliquot). It is frozen with a checksum when the shipment is dispatched.
-- **States:** being packed, dispatched, receipt confirmed or with discrepancies, and cancelled before dispatch. The recipient's confirmation is recorded by staff from the recipient's reply, with any missing or damaged containers listed.
-- **Rules:** a container can be on one open shipment. Dispatch moves each container out of storage with a custody event. The manifest download is recorded. A container reported missing by the recipient opens a follow-up on the shipment.
-- **Basis:** [EMA reflection paper, §6.9](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=10) (transport that preserves integrity, temperature in transit, tracking of each sample); [WHO GCLP, §11.2.1–11.2.2](https://assets.publishing.service.gov.uk/media/57a08b54e5274a31e0000ac6/gclp-web.pdf#page=18) (traceability and the custody record).
-- **Depends on:** [Retention and disposition of retained specimens](workflows.md#record-specimen-disposition).
-- **Leaves out:** courier bookings and tracking, and receiving files from the recipient's system.
-- **Done means:** in the demo, a seeded shipment is packed from a box, dispatched, and its manifest matches the containers. The recipient's confirmation records one missing container.
-- **Size:** medium.
 
 ### Audit trail review for a study
 

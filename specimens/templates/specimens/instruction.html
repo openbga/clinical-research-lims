@@ -11,6 +11,7 @@
   <li>{{ instruction.completed }} / {{ instruction.total }}</li>
 {% endpage_meta %}{% endblock %}
 {% block page_actions %}
+  {% if can_pack %}<a class="btn btn-primary" href="{% url 'retained-pack' study.pk instruction.pk %}">{% translate "Pack shipment" %}</a>{% endif %}
   {% if can_approve and not instruction.approval %}
     {% url 'instruction-approve' study.pk instruction.pk as approve_url %}
     {% post_button action=approve_url label=_("Approve instruction") variant="primary" %}
@@ -39,13 +40,16 @@
             <td class="vr-break-anywhere">{{ row.specimen.specimen_type }}</td>
             <td class="vr-break-anywhere">{{ row.specimen.placement.location|default:"—" }}</td>
             <td class="vr-break-anywhere">
+              {% if can_execute and row.shipment_id %}
+                <a href="{% url 'retained-shipment' study.pk row.shipment_id %}">{% blocktranslate with number=row.shipment_id %}Shipment #{{ number }}{% endblocktranslate %}</a>
+              {% endif %}
               {% if row.execution %}
                 {{ row.execution.occurred_at|date:"Y-m-d H:i T" }} · {{ row.execution.recorded_by.username }}
                 {% if row.execution.witness %}<br>{% translate "Witness code" %} · {{ row.execution.witness }}{% endif %}
                 {% if row.execution.method %}<br>{% translate "Destruction method" %} · {{ row.execution.method }}{% endif %}
-              {% elif instruction.approval and can_execute %}
+              {% elif instruction.approval and can_execute and not row.shipment_id %}
                 <a class="btn btn-sm btn-outline-secondary" href="{% url 'disposition-execute' study.pk row.pk %}">{% translate "Record disposition" %}<span class="visually-hidden"> {{ row.specimen.barcode }}</span></a>
-              {% else %}{% translate "Pending" %}{% endif %}
+              {% elif not row.shipment_id or not can_execute %}{% translate "Pending" %}{% endif %}
             </td>
           </tr>
         {% endfor %}</tbody>

@@ -219,7 +219,7 @@ instruction fixes its scope to matching accepted containers and aliquots at that
 time, including those outside storage. Later arrivals need a separate instruction.
 A manager or supervisor can also record a separate instruction for a study, site
 or participant. Each can cover selected specimen types. Return goes to the original
-site and shipment requires a named destination. No shipping paperwork is created.
+site and shipment requires a named destination. Use a [retained shipment](#ship-retained-specimens) for a batch with a manifest.
 
 An instruction blocks aliquoting, transfers of custody, removal for analysis,
 first result entry and new repeat requests immediately. Staff can still move the
@@ -228,6 +228,33 @@ of existing observations remain available on open studies. A previously requeste
 repeat requires confirmation that the measurement preceded the instruction. Without
 such a measurement the repeat stays pending and blocks closeout. Instructions and
 completed actions are permanent. Check the scope before saving.
+
+## Ship retained specimens
+
+Receiving staff and supervisors can use **Pack shipment** on an approved shipping
+or return instruction, including after study lock. Enter one pending barcode per
+line and choose the required condition for the journey. Ship to the destination
+on the instruction. For returns, enter the study site code and pack only containers
+from that site. A container can be on only one open shipment.
+
+1. In a fresh demo as `demo_client_services`, open **Studies**, **AURORA-01**,
+   **Retention and disposition**. Under **Retained shipments**, open the shipment
+   for `SHIP-01`. Check all three barcodes against the pick list for `BOX-4`.
+   While packing, **Cancel shipment** releases the barcodes with a reason.
+   If a container has moved, cancel and pack a new shipment.
+2. After handoff, choose **Dispatch shipment**, enter courier reference `EX-17`
+   and the dispatch time, and confirm. This records final custody for each
+   container, frees the box positions and saves the manifest and its SHA-256 checksum.
+3. Choose **Download manifest**. Check all three rows and the parent barcode
+   for aliquot `AUR-001-A-01`. The site column holds the study site code and the
+   condition is the shipment requirement. Each download is recorded. Protect the
+   CSV as study data and share it through the agreed channel.
+4. From the recipient’s reply, choose **Record receipt**, enter reference `REPLY-17`
+   and list `AUR-002-A` as missing. List any damaged containers separately.
+   Confirm that the recipient received all others intact.
+5. **Follow-up required** stays visible until you choose **Resolve follow-up**
+   and explain the outcome for all discrepancies. The original reply and manifest
+   stay unchanged. Arrange transport and confirm delivery outside the application.
 
 ## One visit from site to sponsor
 

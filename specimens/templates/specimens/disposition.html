@@ -57,6 +57,24 @@
       </table></div>
     {% endlist_results %}
   {% endpanel %}
+  {% if shipments != None %}
+    {% panel title=_("Retained shipments") table=True class="mb-3" %}
+      {% list_results items=shipments noun=_("Retained shipments") page_parameter="shipments" empty_title=_("No retained shipments") empty_body=_("Open an approved shipping or return instruction to pack a shipment.") %}
+        <div class="vr-table-wrap"><table class="table table-hover vr-table">
+          <thead><tr><th scope="col">{% translate "Shipment" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Instruction reference" %}</th><th scope="col">{% translate "Destination" %}</th><th scope="col">{% translate "Required condition" %}</th></tr></thead>
+          <tbody>{% for row in shipments %}
+            <tr>
+              <th scope="row"><a class="vr-row-link" href="{% url 'retained-shipment' study.pk row.pk %}">{{ row }}</a></th>
+              <td>{{ row.status }}{% if row.dispatch.receipt.needs_follow_up %}<br>{% status label=_("Follow-up required") tone="warning" plain=True %}{% elif row.dispatch.receipt.resolution %}<br>{% translate "Follow-up resolved" %}{% endif %}</td>
+              <td class="vr-break-anywhere"><a href="{% url 'disposition-detail' study.pk row.instruction_id %}">{{ row.instruction.reference }}</a></td>
+              <td class="vr-break-anywhere">{{ row.destination }}</td>
+              <td>{{ row.get_condition_display }}</td>
+            </tr>
+          {% endfor %}</tbody>
+        </table></div>
+      {% endlist_results %}
+    {% endpanel %}
+  {% endif %}
   {% panel title=_("Retention rule") table=True %}
     {% list_results items=rules empty_title=_("No retention rule recorded") %}
       <div class="vr-table-wrap"><table class="table vr-table">

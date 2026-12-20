@@ -1,0 +1,67 @@
+{
+  "id": "specimens-retained-cancel",
+  "routes": [
+    "retained-cancel"
+  ],
+  "title": "Cancel shipment",
+  "purpose": "Release the containers on a pick list before dispatch.",
+  "summary": "Receiving staff and supervisors can cancel an entire shipment before it leaves. The approved instruction still applies.",
+  "tasks": [
+    {
+      "title": "Cancel a pick list",
+      "steps": [
+        "Check the shipment number and destination.",
+        "Explain why in [[Reason]].",
+        "Select [[Cancel shipment]]."
+      ]
+    },
+    {
+      "title": "Keep the shipment open",
+      "steps": [
+        "Select [[Cancel]] to leave without saving."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cancellation leaves storage positions unchanged.",
+    "To change one barcode, cancel the shipment and pack a new one.",
+    "The cancelled shipment stays in the history."
+  ],
+  "sections": [
+    {
+      "title": "Cancellation",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Omit personal details. The shipment keeps the reason, your account and the time."
+        },
+        {
+          "label": "Cancel shipment",
+          "description": "Releases all reserved barcodes for another shipment or individual disposition. If someone already dispatched or cancelled this shipment, reopen it to check its status."
+        }
+      ],
+      "paragraphs": [
+        "Receiving staff and supervisors need a study assignment, even after lock. Administrators can work across studies.",
+        "Check the study, instruction, shipment number, destination, required condition and container count."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/outbound_views.py",
+    "specimens/outbound_forms.py",
+    "specimens/outbound.py",
+    "specimens/models.py",
+    "specimens/disposition.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/retained_shipment.html",
+    "e2e/test_retained_shipments.py",
+    "specimens/templates/specimens/retained_form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "studies/forms.py"
+  ]
+}

@@ -61,6 +61,8 @@ succeeded before taking the dump. Allow time to read every stored file.
   discrepancies, storage units, boxes and current placements across all studies. It also
   covers retention rules, site withdrawal notices and their resolutions, disposition
   instructions, the containers each instruction covers, approvals and completed actions.
+  Retained shipments include the pick lists, cancellations, dispatches with frozen manifests,
+  recipient replies and follow-up decisions.
   It writes only a count and a combined SHA-256 digest for each table. Use the same
   application revision before and after the restore. Earlier inventories omit the new tables.
 - `result_inventory` reads every result revision, repeat request, review decision and signature

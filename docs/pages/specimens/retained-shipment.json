@@ -1,0 +1,83 @@
+{
+  "id": "specimens-retained-shipment",
+  "routes": [
+    "retained-shipment"
+  ],
+  "title": "Retained shipment",
+  "purpose": "Follow one shipment from packing through the recipient’s reply.",
+  "summary": "Receiving staff and supervisors can check the pick list, dispatch the shipment, download its manifest and follow up on discrepancies.",
+  "tasks": [
+    {
+      "title": "Send the containers",
+      "steps": [
+        "Check the destination and condition against the instruction.",
+        "Match all barcodes and storage positions on every page.",
+        "After handover, select [[Dispatch shipment]].",
+        "Select [[Download manifest]] to obtain the CSV."
+      ]
+    },
+    {
+      "title": "Check delivery",
+      "steps": [
+        "Compare the recipient’s reply with the manifest.",
+        "Select [[Record receipt]] and list any missing or damaged containers.",
+        "After investigating all discrepancies, select [[Resolve follow-up]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "If a container changed, select [[Cancel shipment]] and pack a new shipment from the instruction.",
+    "Dispatch frees storage positions and prevents cancellation.",
+    "Each manifest download is recorded. Protect the copy because it contains participant codes."
+  ],
+  "sections": [
+    {
+      "title": "Shipment",
+      "paragraphs": [
+        "Receiving staff and supervisors need a study assignment, even after lock. Administrators can work across studies.",
+        "Check the number, status, study, destination and required condition. Open the instruction reference for the approved scope. The history shows who recorded each step and when, including reasons for cancellation or resolution.",
+        "The pick list shows the total and sorts by storage at packing, then barcode, 25 per page by default. A dash in storage means no recorded position. Check participant code, site and specimen type. Open a barcode for custody history.",
+        "Receipt confirmed means the recipient reported no problems. With discrepancies means a container was missing or damaged. Check the follow-up notice or history to see whether work remains."
+      ]
+    },
+    {
+      "title": "Actions",
+      "items": [
+        {
+          "label": "Cancel shipment",
+          "description": "Cancel a list with a reason before dispatch to release the barcodes. Cancelled lists remain visible."
+        },
+        {
+          "label": "Dispatch shipment",
+          "description": "While packing, record the courier reference and actual dispatch time for the entire unchanged list."
+        },
+        {
+          "label": "Download manifest",
+          "description": "After dispatch the frozen CSV has one row per barcode with study, site, participant code, visit, time point, specimen type, required condition and parent barcode for aliquots. Compare the file’s checksum with SHA-256 on this page."
+        },
+        {
+          "label": "Record receipt",
+          "description": "Until you record a reply, the receipt column shows a dash. The reply reference identifies the confirmation. The column then shows received, missing or damaged for each row."
+        },
+        {
+          "label": "Resolve follow-up",
+          "description": "Any missing or damaged container requires follow-up. Save one reason for the whole shipment. The original discrepancies stay visible after resolution."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/outbound_views.py",
+    "specimens/outbound_forms.py",
+    "specimens/outbound.py",
+    "specimens/models.py",
+    "specimens/disposition.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/retained_shipment.html",
+    "e2e/test_retained_shipments.py"
+  ]
+}

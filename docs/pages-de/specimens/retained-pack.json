@@ -1,0 +1,55 @@
+{
+  "title": "Sendung packen",
+  "purpose": "Reservieren Sie Behälter für eine genehmigte Versand- oder Rückgabeanweisung.",
+  "summary": "Annahme und Laboraufsicht können eine Entnahmeliste für ein Ziel erstellen. Bis zum Versand bleiben die Behälter im Lager.",
+  "tasks": [
+    {
+      "title": "Entnahmeliste erstellen",
+      "steps": [
+        "Prüfen Sie Anweisung und Zieladresse.",
+        "Wählen Sie unter [[Vorgeschriebene Bedingung]] die Bedingung für diese Sendung.",
+        "Geben Sie unter [[Barcodes]] jeweils einen exakten Code pro Zeile ein.",
+        "Wählen Sie [[Sendung packen]] und prüfen Sie die Entnahmeliste."
+      ]
+    },
+    {
+      "title": "Behälter an ein Prüfzentrum zurücksenden",
+      "steps": [
+        "Geben Sie unter [[Zentrumscode in der Studie]] das Ziel der Rücksendung an.",
+        "Nehmen Sie nur Behälter dieses Prüfzentrums auf."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sie können eine Anweisung auf mehrere Sendungen aufteilen.",
+    "Bei reservierten Behältern können Sie den Verbleib nicht einzeln erfassen.",
+    "Wird ein Behälter nach dem Packen umgelagert, stornieren Sie die Sendung und packen Sie eine neue."
+  ],
+  "sections": [
+    {
+      "title": "Auswahl",
+      "items": [
+        {
+          "label": "Zentrumscode in der Studie",
+          "description": "Nur bei Rückgaben erforderlich. Geben Sie den genauen Code des Zentrums in dieser Studie mit bis zu 40 Zeichen ein. Beim Versand gilt das Ziel der Anweisung."
+        },
+        {
+          "label": "Vorgeschriebene Bedingung",
+          "description": "Wählen Sie für das gesamte Manifest eine Bedingung aus den Optionen Raumtemperatur, Gekühlt, Gefroren und Tiefgefroren."
+        },
+        {
+          "label": "Barcodes",
+          "description": "Geben Sie mindestens einen offenen Barcode der Anweisung ein. Doppelte Codes, erledigte Aktionen und Behälter auf anderen offenen Sendungen blockieren die ganze Liste. Prüfen Sie bei Ablehnung eines Codes die Anweisung erneut."
+        },
+        {
+          "label": "Sendung packen",
+          "description": "Speichert Ihr Konto, Zeitpunkt und Lagerplätze. Für Änderungen an der Liste stornieren Sie die Sendung vor dem Versand."
+        }
+      ],
+      "paragraphs": [
+        "Annahme und Laboraufsicht benötigen auch nach der Sperre eine Studienzuweisung. Die Administration kann in allen Studien arbeiten.",
+        "Prüfen Sie vor der Auswahl der Behälter die Studie, die Anweisungsreferenz und die genehmigte Aktion."
+      ]
+    }
+  ]
+}

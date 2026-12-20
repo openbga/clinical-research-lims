@@ -1,0 +1,67 @@
+{
+  "id": "specimens-retained-resolve",
+  "routes": [
+    "retained-resolve"
+  ],
+  "title": "Resolve follow-up",
+  "purpose": "Record the outcome for every missing or damaged container on this shipment.",
+  "summary": "Receiving staff and supervisors close the follow-up for the whole shipment in one step. The recipient’s original reply stays on record.",
+  "tasks": [
+    {
+      "title": "Close the follow-up",
+      "steps": [
+        "Check every exception against the recipient’s reply.",
+        "Explain the outcome in [[Reason]].",
+        "Select [[Resolve follow-up]]."
+      ]
+    },
+    {
+      "title": "Keep an unresolved case open",
+      "steps": [
+        "Select [[Cancel]] if any container still needs investigation."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can record only one resolution.",
+    "The shipment still shows the discrepancies after you resolve them.",
+    "Closing the follow-up leaves custody and the manifest unchanged."
+  ],
+  "sections": [
+    {
+      "title": "Resolution",
+      "items": [
+        {
+          "label": "Reason",
+          "description": "Required, up to 500 characters. Describe the outcome without personal, participant or specimen details. Use a case reference if needed."
+        },
+        {
+          "label": "Resolve follow-up",
+          "description": "Saves your account, the time and reason for all discrepancies in the reply. If someone else already closed the follow-up, reopen the shipment to read the outcome."
+        }
+      ],
+      "paragraphs": [
+        "Receiving staff and supervisors need a study assignment, even after lock. Administrators can work across studies.",
+        "Check the study, instruction, shipment number, destination, required condition and container count."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/outbound_views.py",
+    "specimens/outbound_forms.py",
+    "specimens/outbound.py",
+    "specimens/models.py",
+    "specimens/disposition.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/retained_shipment.html",
+    "e2e/test_retained_shipments.py",
+    "specimens/templates/specimens/retained_form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "studies/forms.py"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "specimens-retained-pack",
+  "routes": [
+    "retained-pack"
+  ],
+  "title": "Pack shipment",
+  "purpose": "Reserve containers under one approved shipping or return instruction.",
+  "summary": "Receiving staff and supervisors can prepare a pick list for one destination. The containers stay in storage until dispatch.",
+  "tasks": [
+    {
+      "title": "Prepare a pick list",
+      "steps": [
+        "Check the instruction and destination.",
+        "Choose the [[Required condition]] for this shipment.",
+        "In [[Barcodes]], enter one exact code per line.",
+        "Select [[Pack shipment]] to check the pick list."
+      ]
+    },
+    {
+      "title": "Return containers to a site",
+      "steps": [
+        "Enter the [[Study site code]] for the return.",
+        "Include only containers from that site."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You can split one instruction across several shipments.",
+    "You cannot record individual disposition for a reserved container.",
+    "If a container moves after packing, cancel the shipment and pack a new one."
+  ],
+  "sections": [
+    {
+      "title": "Selection",
+      "items": [
+        {
+          "label": "Study site code",
+          "description": "Required only for a return. Enter the exact site code in this study, up to 40 characters. For shipping, the instruction sets the destination."
+        },
+        {
+          "label": "Required condition",
+          "description": "Choose one condition for the entire manifest. The choices are Ambient, Refrigerated, Frozen and Deep frozen."
+        },
+        {
+          "label": "Barcodes",
+          "description": "Enter at least one pending barcode from the instruction. Duplicates, completed actions and containers on another open shipment block the entire list. Check the instruction again if a code is refused."
+        },
+        {
+          "label": "Pack shipment",
+          "description": "Records your account, time and storage locations. Cancel the shipment before dispatch to change the list."
+        }
+      ],
+      "paragraphs": [
+        "Receiving staff and supervisors need a study assignment, even after lock. Administrators can work across studies.",
+        "Check the study, instruction reference and approved action before choosing containers."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/outbound_views.py",
+    "specimens/outbound_forms.py",
+    "specimens/outbound.py",
+    "specimens/models.py",
+    "specimens/disposition.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/retained_shipment.html",
+    "e2e/test_retained_shipments.py",
+    "specimens/templates/specimens/retained_form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "specimens/templates/specimens/instruction.html",
+    "studies/models.py"
+  ]
+}

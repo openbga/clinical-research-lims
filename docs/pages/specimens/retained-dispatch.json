@@ -1,0 +1,78 @@
+{
+  "id": "specimens-retained-dispatch",
+  "routes": [
+    "retained-dispatch"
+  ],
+  "title": "Dispatch shipment",
+  "purpose": "Record the handover to the courier for all containers on a pick list.",
+  "summary": "Receiving staff and supervisors record when the entire shipment left. Saving ends laboratory custody and freezes the manifest.",
+  "tasks": [
+    {
+      "title": "Record dispatch",
+      "steps": [
+        "Check the destination and every page of the pick list.",
+        "Enter the [[Courier reference]].",
+        "Check the [[Dispatch time]].",
+        "Confirm all containers left and select [[Dispatch shipment]]."
+      ]
+    },
+    {
+      "title": "Check the manifest",
+      "steps": [
+        "On the shipment, select [[Download manifest]].",
+        "Compare the barcodes with the containers you sent."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "You cannot cancel a dispatched shipment.",
+    "Dispatch frees all occupied storage positions on the list.",
+    "If a container changed after packing, cancel the shipment and pack a new one."
+  ],
+  "sections": [
+    {
+      "title": "Courier handover",
+      "items": [
+        {
+          "label": "Courier reference",
+          "description": "Required. Use a code of up to 120 characters without personal details. The application does not book a courier."
+        },
+        {
+          "label": "Dispatch time",
+          "description": "Required. The default is the current laboratory time. Enter the actual local time from packing to now. An entry in the packing minute uses the packing time."
+        },
+        {
+          "label": "I dispatched all containers on this pick list.",
+          "description": "The checkbox is required."
+        },
+        {
+          "label": "Dispatch shipment",
+          "description": "Saving records your account and time, adds a final custody event for each barcode and stores the CSV and its SHA-256 checksum. If already cancelled or dispatched, reopen the shipment."
+        }
+      ],
+      "paragraphs": [
+        "Receiving staff and supervisors need a study assignment, even after lock. Administrators can work across studies.",
+        "Check the study, instruction, shipment number, destination, required condition and container count."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/outbound_views.py",
+    "specimens/outbound_forms.py",
+    "specimens/outbound.py",
+    "specimens/models.py",
+    "specimens/disposition.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/retained_shipment.html",
+    "e2e/test_retained_shipments.py",
+    "specimens/templates/specimens/retained_form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "specimens/services.py",
+    "specimens/forms.py"
+  ]
+}

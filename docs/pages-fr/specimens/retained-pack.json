@@ -1,0 +1,55 @@
+{
+  "title": "Préparer l’envoi",
+  "purpose": "Réservez des contenants pour une même instruction d’expédition ou de retour approuvée.",
+  "summary": "Le personnel de réception et les superviseurs peuvent établir une liste de préparation pour une destination. Les contenants restent en stock jusqu’à l’expédition.",
+  "tasks": [
+    {
+      "title": "Établir une liste de préparation",
+      "steps": [
+        "Vérifiez l’instruction et la destination.",
+        "Choisissez la [[Condition requise]] pour cet envoi.",
+        "Dans [[Codes-barres]], saisissez un code exact par ligne.",
+        "Sélectionnez [[Préparer l’envoi]] pour vérifier la liste."
+      ]
+    },
+    {
+      "title": "Renvoyer des contenants à un centre",
+      "steps": [
+        "Saisissez le [[Code du centre dans l’étude]] pour le retour.",
+        "Incluez uniquement des contenants de ce centre."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous pouvez répartir une instruction sur plusieurs envois.",
+    "Vous ne pouvez pas enregistrer séparément le devenir d’un contenant réservé.",
+    "Si un contenant est déplacé après la préparation, annulez l’envoi et préparez-en un autre."
+  ],
+  "sections": [
+    {
+      "title": "Sélection",
+      "items": [
+        {
+          "label": "Code du centre dans l’étude",
+          "description": "Obligatoire uniquement pour un retour. Saisissez le code exact du centre dans cette étude, limité à 40 caractères. Pour une expédition, l’instruction fixe la destination."
+        },
+        {
+          "label": "Condition requise",
+          "description": "Choisissez une condition pour tout le manifeste parmi Température ambiante, Réfrigéré, Congelé et Surgelé."
+        },
+        {
+          "label": "Codes-barres",
+          "description": "Saisissez au moins un code en attente de l’instruction. Un doublon, une action terminée ou un contenant déjà réservé bloque toute la liste. En cas de refus d’un code, revérifiez l’instruction."
+        },
+        {
+          "label": "Préparer l’envoi",
+          "description": "Enregistre votre compte, l’heure et les emplacements. Pour modifier la liste, annulez l’envoi avant l’expédition."
+        }
+      ],
+      "paragraphs": [
+        "Le personnel de réception et les superviseurs doivent être affectés à l’étude, même après son verrouillage. Les administrateurs interviennent dans toutes les études.",
+        "Vérifiez l’étude, la référence de l’instruction et l’action approuvée avant de choisir les contenants."
+      ]
+    }
+  ]
+}

@@ -190,6 +190,8 @@ def execute_disposition(*, actor, item_id, expected_revision, occurred_at, witne
     )
     if specimen.revision != expected_revision or hasattr(item, "execution"):
         raise ValidationError(STALE)
+    if item.shipment_lines.filter(shipment__cancellation__isnull=True).exists():
+        raise ValidationError(_("This container is on a shipment. Dispatch or cancel it there."))
     latest = specimen.custody_events.last()
     _check_time(occurred_at, "occurred_at")
     approved_at = instruction.approval.approved_at
@@ -209,6 +211,14 @@ def execute_disposition(*, actor, item_id, expected_revision, occurred_at, witne
     elif witness or method:
         raise ValidationError(_("A witness or method applies only to destruction."))
 
+    execution = _complete(actor, item, specimen, occurred_at, witness, method)
+    advance_activity(study.pk)
+    return execution
+
+
+def _complete(actor, item, specimen, occurred_at, witness="", method=""):
+    """Write final custody for a checked item under the study and specimen locks."""
+    instruction = item.instruction
     StoragePlacement.objects.filter(specimen=specimen).delete()
     _touch(specimen)
     custody = _movement(
@@ -220,13 +230,12 @@ def execute_disposition(*, actor, item_id, expected_revision, occurred_at, witne
         witness=_text(witness, "witness", 120) if witness else "",
         method=_text(method, "method", 120) if method else "",
     )
-    advance_activity(study.pk)
     record_event(
         actor=actor,
         obj=execution,
         action="disposition.executed",
         after={
-            "study": study.pk,
+            "study": instruction.study_id,
             "instruction": instruction.pk,
             "specimen": specimen.pk,
             "custody": custody.pk,

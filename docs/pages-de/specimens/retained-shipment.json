@@ -1,0 +1,65 @@
+{
+  "title": "Sendung aufbewahrter Proben",
+  "purpose": "Verfolgen Sie eine Sendung vom Packen bis zur Rückmeldung des Empfängers.",
+  "summary": "Annahme und Laboraufsicht können die Entnahmeliste prüfen, die Sendung versenden, das Manifest herunterladen und Abweichungen nachverfolgen.",
+  "tasks": [
+    {
+      "title": "Behälter versenden",
+      "steps": [
+        "Vergleichen Sie Zieladresse und Bedingung mit der Anweisung.",
+        "Gleichen Sie auf allen Seiten Barcodes und Lagerplätze ab.",
+        "Wählen Sie nach der Übergabe [[Sendung versenden]].",
+        "Wählen Sie [[Manifest herunterladen]], um die CSV-Datei zu erhalten."
+      ]
+    },
+    {
+      "title": "Lieferung prüfen",
+      "steps": [
+        "Vergleichen Sie die Rückmeldung mit dem Manifest.",
+        "Wählen Sie [[Eingang erfassen]] und geben Sie fehlende oder beschädigte Behälter an.",
+        "Wählen Sie nach Klärung aller Abweichungen [[Nachverfolgung abschließen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bei einer Änderung an einem Behälter wählen Sie [[Sendung stornieren]] und packen über die Anweisung eine neue Sendung.",
+    "Der Versand gibt die Lagerplätze frei und schließt eine Stornierung aus.",
+    "Jeder Download wird erfasst. Schützen Sie die Datei mit den Teilnehmendencodes."
+  ],
+  "sections": [
+    {
+      "title": "Sendung",
+      "paragraphs": [
+        "Annahme und Laboraufsicht benötigen auch nach der Sperre eine Studienzuweisung. Die Administration kann in allen Studien arbeiten.",
+        "Prüfen Sie Nummer, Status, Studie, Zieladresse und vorgeschriebene Bedingung. Die Anweisungsreferenz öffnet den genehmigten Umfang. Der Verlauf zeigt für jeden Schritt Konto und Erfassungszeit sowie Gründe für Stornierung oder Abschluss.",
+        "Die Entnahmeliste zeigt die Gesamtzahl und ist nach Lagerplatz beim Packen und dann nach Barcode sortiert, standardmäßig mit 25 Zeilen pro Seite. Ein Strich beim Lagerplatz bedeutet, dass kein Platz erfasst war. Prüfen Sie Personencode, Prüfzentrum und Probenart. Der Barcode öffnet den Gewahrsamsverlauf.",
+        "Eingang bestätigt bedeutet, dass der Empfänger keine Probleme gemeldet hat. Mit Abweichungen bedeutet, dass ein Behälter fehlte oder beschädigt war. Der Hinweis zur Nachverfolgung oder der Verlauf zeigt, ob noch etwas zu klären ist."
+      ]
+    },
+    {
+      "title": "Aktionen",
+      "items": [
+        {
+          "label": "Sendung stornieren",
+          "description": "Vor dem Versand gibt eine begründete Stornierung die Barcodes frei. Stornierte Listen bleiben sichtbar."
+        },
+        {
+          "label": "Sendung versenden",
+          "description": "Erfassen Sie während der Vorbereitung Sendungsreferenz und tatsächliche Versandzeit für die gesamte unveränderte Liste."
+        },
+        {
+          "label": "Manifest herunterladen",
+          "description": "Nach dem Versand enthält die festgeschriebene CSV-Datei pro Barcode Studie, Prüfzentrum, Personencode, Besuch, Zeitpunkt, Probenart, Bedingung und bei Aliquoten den Barcode des Ausgangsbehälters. Vergleichen Sie die Prüfsumme der Datei mit dem SHA-256-Wert auf der Seite."
+        },
+        {
+          "label": "Eingang erfassen",
+          "description": "Bis zur Rückmeldung zeigt die Eingangsspalte einen Strich. Die Antwortreferenz kennzeichnet die Bestätigung. Danach sehen Sie je Zeile, ob der Behälter eingegangen ist, fehlt oder beschädigt war."
+        },
+        {
+          "label": "Nachverfolgung abschließen",
+          "description": "Bei fehlenden oder beschädigten Behältern ist eine Nachverfolgung erforderlich. Speichern Sie eine Begründung für die gesamte Sendung. Die gemeldeten Abweichungen bleiben auch danach sichtbar."
+        }
+      ]
+    }
+  ]
+}

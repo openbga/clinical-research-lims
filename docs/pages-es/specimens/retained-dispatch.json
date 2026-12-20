@@ -1,0 +1,55 @@
+{
+  "title": "Despachar envío",
+  "purpose": "Registre la entrega al transportista de todos los recipientes de la lista.",
+  "summary": "El personal de recepción y los supervisores registran cuándo salió todo el envío. Al guardar, finaliza la custodia del laboratorio y se fija el manifiesto.",
+  "tasks": [
+    {
+      "title": "Registrar la salida",
+      "steps": [
+        "Compruebe el destino y todas las páginas de la lista.",
+        "Indique la [[Referencia del transportista]].",
+        "Compruebe la [[Hora de envío]].",
+        "Confirme la salida de todos los recipientes y seleccione [[Despachar envío]]."
+      ]
+    },
+    {
+      "title": "Comprobar el manifiesto",
+      "steps": [
+        "En el envío, seleccione [[Descargar manifiesto]].",
+        "Compare los códigos de barras con los recipientes enviados."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "No puede cancelar un envío despachado.",
+    "El despacho libera todas las posiciones ocupadas de la lista.",
+    "Si cambió un recipiente tras la preparación, cancele el envío y prepare otro."
+  ],
+  "sections": [
+    {
+      "title": "Entrega al transportista",
+      "items": [
+        {
+          "label": "Referencia del transportista",
+          "description": "Obligatoria. Use un código de hasta 120 caracteres sin datos personales. La aplicación no contrata el transporte."
+        },
+        {
+          "label": "Hora de envío",
+          "description": "Obligatoria. Se propone la hora actual del laboratorio. Indique la hora local real entre la preparación y el momento actual. Si coincide el minuto, se usa la hora de preparación."
+        },
+        {
+          "label": "He despachado todos los recipientes de esta lista de preparación.",
+          "description": "La casilla es obligatoria."
+        },
+        {
+          "label": "Despachar envío",
+          "description": "Se registran su cuenta y la hora, se añade un evento final de custodia por código y se guardan el CSV y su suma SHA-256. Si el envío ya se canceló o despachó, vuelva a abrirlo."
+        }
+      ],
+      "paragraphs": [
+        "El personal de recepción y los supervisores deben tener el estudio asignado, incluso tras el bloqueo. Los administradores pueden actuar en todos los estudios.",
+        "Compruebe el estudio, la instrucción, el número de envío, el destino, la condición requerida y el número de recipientes."
+      ]
+    }
+  ]
+}

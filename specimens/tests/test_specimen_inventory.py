@@ -106,6 +106,12 @@ def test_restore_with_identical_counts_and_ids(source, group):
         "storage_boxes": 0,
         "storage_placements": 0,
         **dict.fromkeys(DISPOSITION_HISTORY, 0),
+        "retained_shipments": 0,
+        "retained_lines": 0,
+        "retained_cancellations": 0,
+        "retained_dispatches": 0,
+        "retained_receipts": 0,
+        "retained_resolutions": 0,
     }
     assert after.keys() == counts.keys()
     for key, count in counts.items():

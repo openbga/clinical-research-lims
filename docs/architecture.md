@@ -88,7 +88,10 @@ a custody event in the same transaction. Occupancy spans studies, but the box gr
 a barcode only within the reader’s specimen access. A disposition instruction fixes
 its set of containers under the same study lock as custody and result entry.
 The approval covers that set. Each completed action removes any placement, records
-the final custody event and preserves the result history.
+the final custody event and preserves the result history. A retained shipment reserves
+a subset of one approved instruction under that same lock. Cancellation releases
+the reservation. Dispatch checks every packed revision and commits the manifest bytes,
+checksum and all dispositions together. Follow-up preserves the recipient’s reply.
 
 A result revision holds one observation in the published format for its specimen and test.
 A numeric revision keeps its decimal places and unit. A qualitative or coded revision has

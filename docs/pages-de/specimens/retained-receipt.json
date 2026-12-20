@@ -1,0 +1,59 @@
+{
+  "title": "Eingang erfassen",
+  "purpose": "Erfassen Sie die Rückmeldung des Empfängers zu einer versandten Sendung.",
+  "summary": "Annahme und Laboraufsicht erfassen eine Rückmeldung je Sendung. Erfassen Sie alle fehlenden oder beschädigten Behälter, bevor Sie den unversehrten Eingang der übrigen bestätigen.",
+  "tasks": [
+    {
+      "title": "Vollständigen, unbeschädigten Eingang erfassen",
+      "steps": [
+        "Prüfen Sie die Sendung und geben Sie die [[Antwortreferenz]] ein.",
+        "Lassen Sie beide Barcode-Listen leer.",
+        "Bestätigen Sie die Rückmeldung und wählen Sie [[Eingang erfassen]]."
+      ]
+    },
+    {
+      "title": "Abweichungen erfassen",
+      "steps": [
+        "Geben Sie die [[Antwortreferenz]] ein.",
+        "Tragen Sie unter [[Barcodes fehlender Behälter]] oder [[Barcodes beschädigter Behälter]] je Zeile einen Code ein.",
+        "Bestätigen Sie den unversehrten Eingang der übrigen Behälter und wählen Sie [[Eingang erfassen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Warten Sie auf eine Rückmeldung zu allen Behältern.",
+    "Jeder Barcode darf in beiden Listen zusammen nur einmal vorkommen.",
+    "Jede Abweichung löst eine Nachverfolgung der Sendung aus."
+  ],
+  "sections": [
+    {
+      "title": "Rückmeldung des Empfängers",
+      "items": [
+        {
+          "label": "Antwortreferenz",
+          "description": "Pflichtangabe mit bis zu 120 Zeichen. Verwenden Sie einen Code für die Rückmeldung ohne persönliche Angaben."
+        },
+        {
+          "label": "Barcodes fehlender Behälter",
+          "description": "Optional. Übernehmen Sie die genauen Barcodes der Behälter dieser Sendung, die beim Empfänger fehlen."
+        },
+        {
+          "label": "Barcodes beschädigter Behälter",
+          "description": "Optional. Geben Sie die beschädigt eingetroffenen Behälter an. Verwenden Sie nur Codes aus diesem Manifest."
+        },
+        {
+          "label": "Der Empfänger hat bestätigt, dass alle übrigen Behälter unbeschädigt angekommen sind.",
+          "description": "Die Bestätigung ist erforderlich."
+        },
+        {
+          "label": "Eingang erfassen",
+          "description": "Alle nicht aufgeführten Behälter gelten als eingegangen. Ihr Konto, der Zeitpunkt und die Rückmeldung bleiben gespeichert. Bei Änderungen brechen Sie ab und prüfen die erfasste Rückmeldung."
+        }
+      ],
+      "paragraphs": [
+        "Annahme und Laboraufsicht benötigen auch nach der Sperre eine Studienzuweisung. Die Administration kann in allen Studien arbeiten.",
+        "Prüfen Sie Studie, Anweisung, Sendungsnummer, Zieladresse, vorgeschriebene Bedingung und Anzahl der Behälter."
+      ]
+    }
+  ]
+}
