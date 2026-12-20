@@ -237,12 +237,16 @@ def test_transfer_queues_count_each_visible_study_once(
         # Record the account's first What's new preference before its first dashboard read.
         assert client.get(reverse("whats-new")).status_code == 200
 
-    def check(expected, queue_count):
+    def check(expected, *, supervisor):
         with django_assert_max_num_queries(25):
             dashboard = client.get(reverse("dashboard"))
         assert dashboard.status_code == 200
-        assert len(dashboard.context["queues"]) == queue_count
+        assert len(dashboard.context["queues"]) == (16 if supervisor else 6)
         counts = {q["url"]: q["count"] for q in dashboard.context["queues"]}
+        if supervisor:
+            assert counts[reverse("alert-list")] == 0
+        else:
+            assert reverse("alert-list") not in counts
         for queue, studies in (
             ("setup", [other]),
             ("ready", expected),
@@ -254,15 +258,15 @@ def test_transfer_queues_count_each_visible_study_once(
             assert list(client.get(path).context["page_obj"]) == studies
 
     sign_in(limited)
-    check([], 15)
+    check([], supervisor=True)
     add_member(actor=t.approver, study_id=t.study.pk, user_id=limited.pk)
-    check([], 15)
+    check([], supervisor=True)
     policy("grant", user=limited)
-    check([t.study], 15)
+    check([t.study], supervisor=True)
     sign_in(t.manager)
-    check([t.study], 6)
+    check([t.study], supervisor=False)
     policy("revoke")
-    check([], 6)
+    check([], supervisor=False)
 
 
 def test_historical_row_checks_the_result_study_independently(ready):
