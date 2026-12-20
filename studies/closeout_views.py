@@ -14,7 +14,7 @@ from django.views.decorators.debug import sensitive_post_parameters, sensitive_v
 from django.views.decorators.http import require_http_methods
 
 from accounts.roles import has_role, require_role
-from core import access
+from core import access, release_signing, signoffs
 from core.concurrency import one_reading, reading_account
 from core.models import AccessKind
 from results.permissions import READ_ROLES, REVIEW_ROLES
@@ -144,7 +144,9 @@ def study_closeout(request, pk):
         actor = reading_account(request)
         require_role(actor, *(REOPEN_ROLES if reopening else MANAGERS))
         get_object_or_404(staff_studies(actor), pk=pk)
-        form = CloseoutForm(request.POST, reopening=reopening)
+        form = CloseoutForm(
+            request.POST, reopening=reopening, signing=release_signing.rule().enabled
+        )
         if form.is_valid():
             try:
                 event = closeout.decide(actor=actor, study_id=pk, **form.cleaned_data)
@@ -183,9 +185,18 @@ def study_closeout(request, pk):
             form = None
         elif form is None and available:
             form = CloseoutForm(
-                initial={"token": sheet.token, "intent": intent}, reopening=sheet.locked
+                initial={"token": sheet.token, "intent": intent},
+                reopening=sheet.locked,
+                signing=sheet.signing,
             )
         history = list(sheet.study.closeouts.select_related("actor"))
+        signoffs.attach_approvals(
+            sheet.study,
+            history,
+            actions=("study.locked", "study.reopened"),
+            event_key="closeout",
+            facts=closeout.approval_facts,
+        )
         response = render(
             request,
             "studies/closeout.html",

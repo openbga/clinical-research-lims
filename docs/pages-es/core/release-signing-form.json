@@ -1,7 +1,7 @@
 {
   "title": "Editar firmas de resultados",
-  "purpose": "Elija si los revisores deben firmar cada resultado que liberan.",
-  "summary": "Los administradores pueden exigir una firma por cada resultado liberado. Indique el motivo cada vez que cambie esta regla.",
+  "purpose": "Elija si el personal debe firmar las liberaciones de resultados, los bloqueos y reaperturas de estudios y las entregas al patrocinador.",
+  "summary": "Los administradores pueden exigir firmas para liberar resultados, bloquear o reabrir estudios y registrar entregas al patrocinador en todos los estudios. Indique el motivo de cada cambio.",
   "tasks": [
     {
       "title": "Exigir firmas",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "title": "Permitir liberaciones sin firma",
+      "title": "Desactivar la obligación de firmar",
       "steps": [
         "Desmarque la casilla, indique el [[Motivo]] y seleccione [[Guardar cambios]]."
       ]
@@ -26,8 +26,8 @@
     }
   ],
   "good_to_know": [
-    "Las liberaciones anteriores conservan su estado original. Al desactivar las firmas se mantienen todas las firmas existentes.",
-    "Una confirmación de identidad reciente le permite guardar este ajuste. Para firmar cada resultado hay que volver a escribir la contraseña.",
+    "Las decisiones anteriores conservan su estado original. Al desactivar las firmas se mantienen todas las firmas existentes.",
+    "Una confirmación de identidad reciente puede bastar para guardar el ajuste. Para cada firma debe volver a introducir su contraseña.",
     "Si alguien guardó este ajuste desde que abrió el formulario, se rechaza su cambio y se conserva lo que eligió. Recargue la página y compare.",
     "Al guardar, se le pide que confirme su identidad (con su contraseña, un código o ambos, según la página), salvo si ya lo hizo en este navegador en los últimos 5 minutos."
   ],
@@ -43,7 +43,7 @@
       "items": [
         {
           "label": "Exigir una firma para cada liberación de resultados",
-          "description": "Cuando se exigen firmas, los revisores deben volver a introducir su contraseña para liberar cada resultado, incluidas las correcciones. Se aplica a todos los estudios. El ajuste está desactivado en un laboratorio nuevo y activado en la demostración."
+          "description": "Si se activa esta regla, el personal debe volver a introducir su contraseña para liberar resultados, incluidas las correcciones, bloquear o reabrir estudios y registrar entregas al patrocinador, incluidas las anteriores. Se aplica a todos los estudios. El ajuste está desactivado en un laboratorio nuevo y activado en la demostración."
         },
         {
           "label": "Motivo",
@@ -70,7 +70,7 @@
     {
       "title": "Confirme su identidad",
       "paragraphs": [
-        "Confirme su identidad antes de guardar, salvo si ya lo hizo en este navegador durante los últimos cinco minutos. Un nuevo inicio de sesión borra la confirmación anterior. Una confirmación reciente nunca sustituye la firma de un resultado.",
+        "Confirme su identidad antes de guardar, salvo si ya lo hizo en este navegador durante los últimos cinco minutos. Un nuevo inicio de sesión borra la confirmación anterior. Una confirmación reciente nunca sustituye a una firma.",
         "Si la confirmación falla, el formulario conserva su elección y el motivo. Su historial de inicios de sesión muestra los intentos fallidos. El historial de cambios nunca incluye la contraseña ni el código.",
         "Una cuenta sin contraseña ni aplicación de autenticación no puede confirmar su identidad. Para guardar este ajuste, debe establecer primero una contraseña."
       ]
@@ -78,7 +78,7 @@
     {
       "title": "Reglas y estados",
       "paragraphs": [
-        "Las liberaciones anteriores conservan su estado original. Al desactivar las firmas se mantienen todas las firmas existentes.",
+        "Las decisiones anteriores conservan su estado original. Al desactivar las firmas se mantienen todas las firmas existentes.",
         "Si alguien ha cambiado el ajuste, el formulario conserva lo que eligió y el motivo. Recargue la página y compare el nuevo ajuste antes de volver a intentarlo.",
         "Mientras se exijan firmas, el portal del centro oculta todas las liberaciones sin firma, incluidas las anteriores. Al desactivar la regla, pueden volver a mostrarse. Devolver un resultado para su corrección no requiere firma. Un revisor sin contraseña no puede firmar resultados."
       ]

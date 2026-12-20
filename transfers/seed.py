@@ -16,7 +16,7 @@ def seed_records(ctx):
     if not ctx.created.get("fresh"):
         return
     actor = User.objects.get(username="demo_data_manager")
-    for code in ("AURORA-01", "ORBIT-02"):
+    for code in ("AURORA-01", "ORBIT-02", "ZENITH-03"):
         study = ctx.created["studies"][code]
         owner = {"actor": actor, "study_id": study.pk}
         spec = save_specification(
@@ -26,8 +26,16 @@ def seed_records(ctx):
             test_codes={"MX1": "EX01", "MX2": "EX02"},
             reason="Initial example file layout.",
         )
+        if code == "ZENITH-03":
+            continue  # No participants or releases. Ready for closeout.
         batch = prepare(**owner, token=preview(actor, study).token)
-        record_step(**owner, transfer_id=batch.pk, action=State.SENT, reference=f"DEMO-{code}")
+        record_step(
+            **owner,
+            transfer_id=batch.pk,
+            action=State.SENT,
+            reference=f"DEMO-{code}",
+            confirm_password=ctx.password,
+        )
         if code == "AURORA-01":
             record_step(
                 **owner,

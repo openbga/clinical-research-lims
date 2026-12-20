@@ -16,7 +16,7 @@
         "Saisissez les valeurs réelles dans [[Date et heure de livraison]], selon l’heure locale du laboratoire, et dans [[Référence de livraison]].",
         "Expliquez dans [[Motif]] pourquoi vous consignez cette livraison après coup.",
         "Cochez [[Je confirme que ce fichier exact a déjà été livré au promoteur]] après avoir vérifié le justificatif.",
-        "Sélectionnez [[Consigner une livraison antérieure]]. Consultez l’historique et convenez du suivi avec le promoteur."
+        "Si le formulaire le demande, saisissez à nouveau [[Votre mot de passe]] pour signer. Sélectionnez [[Consigner une livraison antérieure]] et vérifiez l’historique."
       ]
     }
   ],
@@ -52,6 +52,10 @@
         {
           "label": "Je confirme que ce fichier exact a déjà été livré au promoteur",
           "description": "Cochez cette case uniquement si le justificatif confirme la livraison de ce fichier précis."
+        },
+        {
+          "label": "Votre mot de passe",
+          "description": "Si la signature est obligatoire, saisissez votre mot de passe actuel pour approuver cette remise. Vérifiez le numéro de transfert, le nombre de libérations et le SHA-256 du CSV avant de signer. Le paquet EDC a sa propre somme de contrôle. Si la règle de signature change, rouvrez le formulaire. Si le mot de passe est incorrect, la décision reste en attente. Saisissez de nouveau le mot de passe."
         },
         {
           "label": "Consigner une livraison antérieure",

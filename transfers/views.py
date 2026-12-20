@@ -15,7 +15,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 
 from accounts.roles import has_role, require_role
 from attachments.downloads import file_response
-from core import access
+from core import access, release_signing, signoffs
 from core.concurrency import one_reading, reading_account
 from core.lists import list_response
 from core.models import AccessKind
@@ -43,12 +43,12 @@ from .selectors import (
     current_spec,
     delivery_history,
     frozen_rows,
+    open_acknowledgements,
     preview,
     published_codes,
     stale,
     study_queue,
     transfer_files,
-    unresolved_acknowledgements,
 )
 
 TITLE = gettext_lazy("Sponsor transfers")
@@ -300,17 +300,21 @@ def detail(request, pk):
             batch.state == State.PREPARED and not (blocked or locked)
         )
         package_checksum = package_warning = file_error = ""
-        if downloadable:
-            try:
+        can_record_prior = blocked and has_role(actor, PRIOR_DELIVERY_ROLE)
+        try:
+            if downloadable:
                 package_checksum = checksum(edc_bytes(batch, rows))
-            except FrozenFileMismatch as exc:
-                downloadable = False
-                file_error = str(exc)
-            except ValidationError as exc:
-                package_warning = exc.messages[0]
+            elif can_record_prior and release_signing.rule().enabled:
+                verified_csv(batch, rows)
+        except FrozenFileMismatch as exc:
+            downloadable = can_record_prior = False
+            file_error = str(exc)
+        except ValidationError as exc:
+            package_warning = exc.messages[0]
+        # The whole study was authorized by _transfer in this same snapshot.
         later = (
-            transfer_files(actor)
-            .filter(specification__study=batch.specification.study, rows__previous__transfer=batch)
+            batches_for(batch.specification.study)
+            .filter(rows__previous__transfer=batch)
             .exclude(state=State.VOID)
             .distinct()
         )
@@ -320,15 +324,23 @@ def detail(request, pk):
         toc = [("file-heading", _("Transfer file"))]
         if batch.delivered:
             toc.append(("acknowledgements-heading", _("Acknowledgements")))
-            pending = unresolved_acknowledgements(actor, batch.specification.study).filter(
-                transfer=batch
-            )
+            pending = open_acknowledgements().filter(transfer=batch)
             has_reviews = pending.exists()
             records = pending if reviews_only else batch.acknowledgements.all()
             comparisons = Paginator(records.select_related("actor", "review"), 20).get_page(
                 request.GET.get("page")
             )
         access.note(request, AccessKind.RECORD, target=batch)
+        history = list(batch.events.select_related("actor"))
+        signoffs.attach_approvals(
+            batch,
+            history,
+            actions=("transfer.sent",),
+            event_key="event",
+            facts=lambda event: (
+                services.approval_facts(event, len(rows)) if not file_error else None
+            ),
+        )
         access.note(request, AccessKind.HISTORY, target=batch)
         return render(
             request,
@@ -345,11 +357,11 @@ def detail(request, pk):
                 "file_error": file_error,
                 "package_checksum": package_checksum,
                 "package_warning": package_warning,
-                "can_record_prior": blocked and has_role(actor, PRIOR_DELIVERY_ROLE),
+                "can_record_prior": can_record_prior,
                 "historical": superseded and not blocked,
                 "later": later,
                 "warning": services.STALE_BATCH if blocked else "",
-                "history": [batch, *batch.events.select_related("actor")],
+                "history": [batch, *history],
                 "has_reviews": has_reviews,
                 "reviews_only": reviews_only,
                 "comparisons": comparisons,
@@ -418,14 +430,21 @@ def transition(request, pk, step):
         if prior:
             require_role(actor, PRIOR_DELIVERY_ROLE)
         batch = _transfer(actor, pk)
-        form = form_class(request.POST if request.method == "POST" else None)
+        data = request.POST if request.method == "POST" else None
+        if fixed == State.SENT:
+            token = services.handoff_token(actor, batch, release_signing.rule(), prior)
+            form = form_class(data, token=token)
+            if token:
+                form.release_count = batch.rows.count()
+        else:
+            form = form_class(data)
         back = reverse("transfer-detail", args=[pk])
         if is_locked(batch.specification.study_id):
             return locked_form(request, form, back, target=batch)
         available = batch.state == required
         if available and fixed == State.SENT:
             available = stale(actor, batch) == prior
-            if available and not prior:
+            if available and (not prior or token):
                 try:
                     verified_csv(batch, batch.rows.all())
                 except FrozenFileMismatch:
@@ -439,6 +458,8 @@ def transition(request, pk, step):
             target = {"actor": actor, "study_id": study.pk, "transfer_id": pk}
             if prior:
                 event = services.record_prior_delivery(**target, **form.cleaned_data)
+            elif fixed == State.SENT:
+                event = services.record_step(**target, action=fixed, **form.cleaned_data)
             else:
                 event = services.record_step(
                     **target,

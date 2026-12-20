@@ -5,7 +5,7 @@ from decimal import Decimal
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from accounts.confirmation import ConfirmIdentity
+from accounts.confirmation import ConfirmIdentity, password_field
 from accounts.models import User
 from clients.models import ClientSite
 from core.forms import SearchFilter, StaffChoiceField, StyledForm
@@ -122,8 +122,14 @@ class CloseoutForm(StyledForm, forms.Form):
     )
     reason = reason_field()
 
-    def __init__(self, *args, reopening, **kwargs):
+    def __init__(self, *args, reopening, signing=False, **kwargs):
         super().__init__(*args, **kwargs)
+        if signing:
+            password = password_field()
+            password.help_text = _(
+                "Enter your password again to sign this closeout decision as Approved."
+            )
+            self.fields["confirm_password"] = password
         if not reopening:
             del self.fields["approval_reference"]
         self.fields["reason"].widget.attrs["autocomplete"] = "off"

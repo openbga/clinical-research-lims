@@ -1,10 +1,17 @@
-"""The laboratory's result release rule, shared by all studies."""
+"""The laboratory's signing rule, shared by all studies."""
 
+from allauth.account.adapter import get_adapter
+from allauth.core import context, ratelimit
+from django.contrib.auth.hashers import check_password
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection, transaction
+from django.utils.crypto import constant_time_compare
 from django.utils.translation import gettext as _
+from django.views.decorators.debug import sensitive_variables
 
+from accounts import confirmation, signin_history
 from accounts.acting import hold_actor
+from accounts.models import SignInEvent, SignInFactor, User
 from accounts.roles import require_role
 
 from .audit import record_event
@@ -16,14 +23,51 @@ ACTION = "lab.release_signing_changed"
 RULE_LOCK = (19563, 0)
 
 
+@sensitive_variables()
+def verify_password(actor, password):
+    """Check before taking study locks. The service compares the accepted hash under lock."""
+    request = context.request
+    if request is not None:
+        if not ratelimit.consume(request, action="reauthenticate", user=actor):
+            raise ValidationError(
+                _("Too many attempts to confirm it is you. Wait a minute, then try again.")
+            )
+        # The adapter records failures even if the decision never starts a transaction.
+        if get_adapter(request).reauthenticate(actor, password):
+            return request.__dict__.pop(confirmation.CHECKED, None)
+    else:
+        # A service call outside a browser (including the synthetic demo seed).
+        stored = User.objects.values_list("password", flat=True).get(pk=actor.pk)
+        if check_password(password, stored):
+            return stored
+        signin_history.record(
+            actor, SignInEvent.Kind.REAUTHENTICATION_FAILED, None, factor=SignInFactor.PASSWORD
+        )
+    raise ValidationError({"confirm_password": _("Incorrect password.")})
+
+
+@sensitive_variables()
+def require_password(actor, checked):
+    """Compare the one-use check to the password of the account held for this decision."""
+    # The actor's FOR KEY SHARE lock allows a password-only update. It may have
+    # committed while we waited for the study. Hold the current hash until commit.
+    current = (
+        User.objects.select_for_update(no_key=True)
+        .values_list("password", flat=True)
+        .get(pk=actor.pk)
+    )
+    if not checked or not constant_time_compare(current, checked):
+        raise ValidationError(_("Enter your password again to sign this decision."))
+
+
 def rule():
     return ReleaseSigningRule.objects.filter(pk=1).first() or ReleaseSigningRule(pk=1)
 
 
 def locked_rule():
-    """Read after holding the actor and keep the rule stable until release commits."""
+    """Read after holding the actor and keep the rule stable until the decision commits."""
     if not connection.in_atomic_block:
-        raise RuntimeError("The signing rule must be held in the release transaction.")
+        raise RuntimeError("The signing rule must be held in the decision transaction.")
     with connection.cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock_shared(%s, %s)", RULE_LOCK)
     return rule()

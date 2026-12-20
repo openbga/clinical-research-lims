@@ -71,7 +71,7 @@
           {% if latest.review %}
             {% fact label=_("Reviewed by") %}{{ latest.review.reviewer.get_full_name|default:latest.review.reviewer.get_username }}{% endfact %}
             {% if latest.signature %}
-              {% fact label=_("Signature") wide=True %}{% include "results/_signature.html" with entry=latest only %}{% endfact %}
+              {% fact label=_("Signature") wide=True %}{% include "core/_signature.html" with entry=latest only %}{% endfact %}
             {% endif %}
             {% translate "Reviewed" context "result review time" as reviewed_label %}
             {% fact label=reviewed_label %}<time datetime="{{ latest.review.reviewed_at|date:'c' }}">{{ latest.review.reviewed_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
@@ -110,7 +110,7 @@
         {% history_item title=observation_title|default:entry.history_title|result_history_title detail=entry|range_summary at=entry.entered_at actor=entry.entered_by by=_("Entered by") reason=entry.reason %}
         {% if entry.review %}
           {% if entry.review.decision == "release" %}
-            {% history_item title=_("Released for transfer") detail=entry.review.reported.observation_label at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason extra="results/_signature.html" %}
+            {% history_item title=_("Released for transfer") detail=entry.review.reported.observation_label at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason extra="core/_signature.html" %}
           {% else %}
             {% history_item title=returned_label at=entry.review.reviewed_at actor=entry.review.reviewer by=_("Reviewed by") reason=entry.review.reason %}
           {% endif %}

@@ -1,3 +1,6 @@
 {% load i18n %}
 {% comment %}Historical delivery occurred before the supervisor recorded the event in the laboratory log.{% endcomment %}
-{% blocktranslate with iso_date=event.occurred_at|date:"c" date=event.occurred_at|date:"Y-m-d H:i:s T" %}Delivered at <time datetime="{{ iso_date }}">{{ date }}</time>{% endblocktranslate %}
+{% if event.occurred_at %}
+<div>{% blocktranslate with iso_date=event.occurred_at|date:"c" date=event.occurred_at|date:"Y-m-d H:i:s T" %}Delivered at <time datetime="{{ iso_date }}">{{ date }}</time>{% endblocktranslate %}</div>
+{% endif %}
+{% include "core/_signature.html" with entry=event only %}

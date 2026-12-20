@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Signed study decisions and sponsor handoffs.** The laboratory can require a [signature on each lock, reopening and handoff](workflows.md#sign-a-study-decision-or-handoff). Staff can check the approval against the recorded decision in History.
 - **Audit trail review for a study.** Study managers and supervisors can [review study changes](workflows.md#review-study-changes), filter by activity and working hours, download the matching history and record an outcome with a follow-up reference for findings.
 - **Shipments of retained specimens.** Receiving staff and supervisors can [pack and dispatch approved containers](workflows.md#ship-retained-specimens), download the frozen manifest and follow up on missing or damaged containers.
 - **Retention and disposition of retained specimens.** Sites can report consent withdrawal. Staff [record retention rules and instructions](workflows.md#record-specimen-disposition), obtain independent approval and trace each container through destruction, return or shipment.
@@ -48,18 +49,6 @@ Each item names the roles as the code does. An item is done when it runs in the 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Signatures on study lock and sponsor handoff
-
-The study lock and the handoff of a sponsor file are the other decisions that a sponsor or inspector asks to see signed.
-
-- **Records:** with the signing setting on, a study manager locking a study and a data manager or supervisor (`data_manager`, `supervisor`) recording a handoff type their password again. Each writes a sign-off through `core.signoffs`: Approved for a lock, with the checklist outcome and reason; Approved for a handoff, with the file checksum, batch and release count. An approved reopening is signed by the supervisor who records it.
-- **Pages:** the closeout page and the transfer detail show the signatures with name, time, meaning and whether the signed facts still match.
-- **Basis:** [21 CFR Part 11](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11) and [EMA guideline on computerised systems and electronic data in clinical trials, §4.8](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-and-electronic-data-clinical-trials_en.pdf#page=15).
-- **Depends on:** [Signed release of results](workflows.md#sign-a-result-release).
-- **Leaves out:** signatures by site staff.
-- **Done means:** in the demo, a seeded study that passes the closeout checks is ready to lock. Locking it and recording a handoff each ask for the password and show the signature.
-- **Size:** small.
 
 ### Read-only API with personal tokens
 

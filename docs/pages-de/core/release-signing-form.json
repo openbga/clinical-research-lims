@@ -1,7 +1,7 @@
 {
   "title": "Ergebnissignaturen bearbeiten",
-  "purpose": "Legen Sie fest, ob Prüfende jede Ergebnisfreigabe signieren müssen.",
-  "summary": "Mit der Rolle „Administration“ können Sie für jede Ergebnisfreigabe eine Signatur verlangen. Geben Sie für jede Änderung dieser Regel einen Grund an.",
+  "purpose": "Legen Sie fest, ob Mitarbeitende Ergebnisfreigaben, Studiensperren, Wiedereröffnungen und Übergaben an den Sponsor signieren müssen.",
+  "summary": "Die Administration kann für alle Studien Signaturen bei Ergebnisfreigaben, Sperren, Wiedereröffnungen und Übergaben an den Sponsor verlangen. Geben Sie für jede Änderung einen Grund an.",
   "tasks": [
     {
       "title": "Signaturen verlangen",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "title": "Freigaben ohne Signatur erlauben",
+      "title": "Signaturpflicht deaktivieren",
       "steps": [
         "Entfernen Sie das Häkchen, geben Sie einen [[Grund]] an und wählen Sie [[Änderungen speichern]]."
       ]
@@ -26,8 +26,8 @@
     }
   ],
   "good_to_know": [
-    "Frühere Freigaben behalten ihren ursprünglichen Status. Beim Deaktivieren bleiben vorhandene Signaturen erhalten.",
-    "Eine kürzlich erfolgte Identitätsbestätigung kann zum Speichern der Einstellung ausreichen. Zum Signieren eines Ergebnisses muss das Passwort jedes Mal neu eingegeben werden.",
+    "Frühere Entscheidungen behalten ihren ursprünglichen Status. Beim Deaktivieren bleiben vorhandene Signaturen erhalten.",
+    "Eine kürzliche Identitätsbestätigung kann zum Speichern dieser Einstellung ausreichen. Für jede Signatur müssen Sie Ihr Passwort erneut eingeben.",
     "Wenn die Einstellung zwischenzeitlich gespeichert wurde, wird Ihre Änderung abgelehnt und Ihre Auswahl bleibt erhalten. Laden Sie die Seite neu und vergleichen Sie die Einstellung.",
     "Zum Speichern bestätigen Sie Ihre Identität wie angefordert per Passwort, Code oder beidem. Eine Bestätigung in diesem Browser aus den letzten fünf Minuten genügt."
   ],
@@ -43,7 +43,7 @@
       "items": [
         {
           "label": "Für jede Ergebnisfreigabe eine Signatur verlangen",
-          "description": "Sind Signaturen erforderlich, müssen Prüfende bei jeder Ergebnisfreigabe ihr Passwort erneut eingeben, auch bei Korrekturen. Dies gilt für alle Studien. In einem neuen Labor ist die Einstellung deaktiviert, in der Demo aktiviert."
+          "description": "Bei aktivierter Regel müssen Mitarbeitende ihr Passwort für jede Ergebnisfreigabe einschließlich Korrekturen, jede Studiensperre und jede Wiedereröffnung erneut eingeben. Das gilt auch für die Dokumentation von Übergaben an den Sponsor einschließlich früherer Lieferungen. Dies gilt für alle Studien. In einem neuen Labor ist die Einstellung deaktiviert, in der Demo aktiviert."
         },
         {
           "label": "Grund",
@@ -70,7 +70,7 @@
     {
       "title": "Identität bestätigen",
       "paragraphs": [
-        "Bestätigen Sie vor dem Speichern Ihre Identität, sofern Sie dies nicht in den letzten fünf Minuten in diesem Browser getan haben. Bei einer neuen Anmeldung verfällt die vorherige Bestätigung. Eine kürzlich erfolgte Bestätigung ersetzt keine Ergebnissignatur.",
+        "Bestätigen Sie vor dem Speichern Ihre Identität, sofern Sie dies nicht in den letzten fünf Minuten in diesem Browser getan haben. Bei einer neuen Anmeldung verfällt die vorherige Bestätigung. Eine kürzliche Bestätigung ersetzt keine Signatur.",
         "Schlägt die Bestätigung fehl, bleiben Ihre Auswahl und der Grund im Formular erhalten. Fehlgeschlagene Versuche sehen Sie im Anmeldeverlauf. Der Änderungsverlauf enthält weder Passwort noch Code.",
         "Mit einem Konto ohne Passwort und ohne Authenticator-App können Sie Ihre Identität nicht bestätigen. Legen Sie zuerst ein Passwort fest, um die Einstellung speichern zu können."
       ]
@@ -78,7 +78,7 @@
     {
       "title": "Regeln und Status",
       "paragraphs": [
-        "Frühere Freigaben behalten ihren ursprünglichen Status. Beim Deaktivieren bleiben vorhandene Signaturen erhalten.",
+        "Frühere Entscheidungen behalten ihren ursprünglichen Status. Beim Deaktivieren bleiben vorhandene Signaturen erhalten.",
         "Hat jemand die Einstellung geändert, behält das Formular Ihre Auswahl und den Grund bei. Laden Sie die Seite neu und vergleichen Sie die neue Einstellung vor einem weiteren Versuch.",
         "Bei Signaturpflicht blendet das Prüfstellenportal alle unsignierten Freigaben aus, auch frühere. Nach dem Ausschalten können sie wieder sichtbar werden. Eine Rückgabe zur Korrektur erfordert keine Signatur. Prüfende ohne Passwort können keine Ergebnisse signieren."
       ]

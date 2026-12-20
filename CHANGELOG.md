@@ -28,6 +28,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Sign study decisions and sponsor handoffs (2026-12-20)
+
+  When result signatures are required, enter your password again to lock or reopen a study or record a sponsor handoff.
+
+  <details><summary>Technical notes</summary>
+
+  If signing is on, pause these decisions until all application processes have been upgraded.
+
+  </details>
+
 - **Added:** Track retention and disposition of specimens (2026-12-20, Studies)
 
   Sites can report consent withdrawal. Laboratory teams can record retention rules and track each container against an independently approved instruction.

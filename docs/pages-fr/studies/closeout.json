@@ -16,14 +16,15 @@
       "steps": [
         "Vérifiez les libérations actuelles, les demandes closes sans résultat et l’éventuel [[Brouillon inutilisé]].",
         "Lorsque le statut [[Prête à être verrouillée]] s’affiche, repérez [[Verrouiller l’étude]] dans Décision du laboratoire. Si seul le bouton s’affiche, sélectionnez-le pour ouvrir le formulaire.",
-        "Saisissez un [[Motif]], puis envoyez le formulaire avec [[Verrouiller l’étude]]. Vérifiez la décision enregistrée dans [[Historique]]."
+        "Saisissez un [[Motif]]. Si le formulaire le demande, saisissez à nouveau [[Votre mot de passe]] pour signer.",
+        "Envoyez le formulaire avec [[Verrouiller l’étude]] et vérifiez la décision dans [[Historique]]."
       ]
     },
     {
       "title": "Rouvrir pour une correction approuvée",
       "steps": [
         "Responsable de la supervision affecté à l’étude ou administrateur, repérez [[Rouvrir l’étude]] dans Décision du laboratoire. Si seul le bouton s’affiche, sélectionnez-le pour ouvrir le formulaire.",
-        "Saisissez la [[Référence d’approbation]] et expliquez la correction dans [[Motif]].",
+        "Saisissez la [[Référence d’approbation]] et expliquez la correction dans [[Motif]]. Si le formulaire le demande, saisissez à nouveau [[Votre mot de passe]] pour signer.",
         "Envoyez le formulaire avec [[Rouvrir l’étude]]. Demandez à l’équipe affectée d’enregistrer la correction, ainsi que toute vérification ou tout transfert de remplacement requis.",
         "Une fois le travail terminé, vérifiez la liste et suivez de nouveau les étapes de [[Verrouiller l’étude]]."
       ]
@@ -114,12 +115,20 @@
           "description": "Indiquez un motif de 500 caractères au maximum pour chaque décision. Une réouverture exige également une référence de 120 caractères au maximum qui identifie l’approbation de la correction. Excluez les informations identifiantes, les résultats et les affectations de traitement."
         },
         {
+          "label": "Votre mot de passe",
+          "description": "Si la signature est obligatoire, saisissez votre mot de passe actuel à chaque verrouillage et réouverture. Vous approuvez le bilan des vérifications et le motif, ainsi que la référence d’approbation en cas de réouverture. Si la règle de signature change, vérifiez de nouveau la liste à jour. Si le mot de passe est incorrect, la décision reste en attente. Saisissez de nouveau le mot de passe."
+        },
+        {
           "label": "Décision non enregistrée",
           "description": "Le serveur vérifie à nouveau votre accès et l’état actuel de l’étude. Un changement dans l’étude peut invalider une confirmation même si les nombres semblent identiques. Si vous avez toujours accès à l’étude, vérifiez le texte saisi qui apparaît à titre de référence. Sélectionnez Consultez la liste de vérification à jour avant d’enregistrer une nouvelle décision."
         },
         {
           "label": "Historique",
           "description": "Chaque décision affiche le nombre d’origine de libérations, l’heure, le compte, le motif, l’éventuel brouillon inutilisé et la référence d’approbation d’une réouverture. Les nouvelles décisions affichent aussi le nombre de demandes closes sans résultat, même s’il est nul. Les anciennes entrées gardent les totaux enregistrés à l’époque. Un historique vide indique qu’aucune décision n’a été enregistrée."
+        },
+        {
+          "label": "Approuvée",
+          "description": "« Approuvée » indique qui a signé et quand. Le nom reste celui enregistré au moment de la signature. « Les données signées concordent » signifie que la signature et sa somme de contrôle correspondent à l’enregistrement. Si « Signature non concordante » apparaît, consultez l’administration avant de vous fier à la décision. Les signatures antérieures restent visibles après désactivation."
         }
       ]
     },

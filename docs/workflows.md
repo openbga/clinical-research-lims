@@ -294,6 +294,27 @@ value of that revision. **Signature mismatch** means the stored signature or its
 could not be verified against the record. Earlier signatures remain visible if an
 administrator turns signing off. Releases made while signing is off stay unsigned.
 
+## Sign a study decision or handoff
+
+The same **Result signatures** setting covers all studies. Enter your own password
+again for each approval, even if you just signed another decision.
+
+- As the demo study manager, open **Study closeout** for `ZENITH-03`. Enrollment
+  ended without participants. Check that all counts are clear, choose **Lock study**
+  and give a reason. To reopen it for a correction, use the assigned supervisor
+  account and give the approval reference and reason. Each decision signs the
+  checklist as it stood then, the reason and any approval reference.
+- As the demo data manager, prepare the replacement file for `AURORA-01`. After
+  the simulated delivery, choose **Record handoff**. Check the batch, release
+  count and CSV SHA-256 against your evidence. Enter the delivery reference and
+  sign. A supervisor recording a prior delivery also signs its actual time and
+  the explanation. The sponsor response and voiding an unsent file stay separate.
+
+Check **History** on the closeout page or transfer. **Approved** shows the name
+at signing and the time of approval. **Signed facts match** compares the signature
+with the recorded decision. Investigate **Signature mismatch** before relying on
+the approval. A later change to the setting leaves earlier decisions as recorded.
+
 ## A correction after release
 
 Open `AUR-004-A` in **Results** as a reviewer. Compare the released value with the proposed

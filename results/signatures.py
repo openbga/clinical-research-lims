@@ -1,42 +1,12 @@
-"""A fresh password for one release. Never reuse or extend a session confirmation."""
+"""Signed result revisions and the observations approved for reporting."""
 
-from allauth.account.adapter import get_adapter
-from allauth.core import context, ratelimit
-from django.contrib.auth.hashers import check_password
-from django.core.exceptions import ValidationError
-from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_variables
 
-from accounts import confirmation, signin_history
-from accounts.models import SignInEvent, SignInFactor, User
 from core import signoffs
 from core.models import SignOff
 from core.request_logging import current_request_id
 
 from .models import Result
-
-
-@sensitive_variables()
-def verify_password(actor, password):
-    """Check before taking study locks. The service compares the accepted hash under lock."""
-    request = context.request
-    if request is not None:
-        if not ratelimit.consume(request, action="reauthenticate", user=actor):
-            raise ValidationError(
-                _("Too many attempts to confirm it is you. Wait a minute, then try again.")
-            )
-        # The adapter records failures even if the release never starts a transaction.
-        if get_adapter(request).reauthenticate(actor, password):
-            return request.__dict__.pop(confirmation.CHECKED, None)
-    else:
-        # A service call outside a browser (including the synthetic demo seed).
-        stored = User.objects.values_list("password", flat=True).get(pk=actor.pk)
-        if check_password(password, stored):
-            return stored
-        signin_history.record(
-            actor, SignInEvent.Kind.REAUTHENTICATION_FAILED, None, factor=SignInFactor.PASSWORD
-        )
-    raise ValidationError({"confirm_password": _("Incorrect password.")})
 
 
 @sensitive_variables()

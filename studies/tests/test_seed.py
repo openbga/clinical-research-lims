@@ -19,7 +19,11 @@ def test_synthetic_schedules_are_only_seeded_once_on_a_fresh_lab(
     monkeypatch.setattr(seeding, "SEED_APPS", ("clients", "studies", "specimens"))
     start_day = later_today()
     call_command("seed_demo", verbosity=0)
-    assert list(Study.objects.values_list("code", flat=True)) == ["AURORA-01", "ORBIT-02"]
+    assert list(Study.objects.values_list("code", flat=True)) == [
+        "AURORA-01",
+        "ORBIT-02",
+        "ZENITH-03",
+    ]
     assert Participant.objects.count() == 7
     follow_up = Visit.objects.get(participant__code="O-001", plan__day=2)
     assert start_day <= follow_up.scheduled_on <= later_today()
@@ -52,7 +56,7 @@ def test_synthetic_schedules_are_only_seeded_once_on_a_fresh_lab(
         "data_manager",
         "admin",
     ]:
-        assert staff_studies(User.objects.get(username=f"demo_{role}")).count() == 2
+        assert staff_studies(User.objects.get(username=f"demo_{role}")).count() == 3
     assert not staff_studies(User.objects.get(username="demo_billing")).exists()
     call_command("seed_demo", verbosity=0)
     assert Visit.objects.count() == 12

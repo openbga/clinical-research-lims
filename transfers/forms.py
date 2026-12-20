@@ -6,6 +6,7 @@ from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.debug import sensitive_variables
 
+from accounts.confirmation import password_field
 from core.forms import GroupedForm, SearchFilter, StyledForm
 from studies.models import validate_code
 
@@ -93,7 +94,19 @@ class SpecificationForm(GroupedForm, StyledForm, forms.Form):
         }
 
 
-class HandoffForm(GroupedForm, StyledForm, forms.Form):
+class DeliveryForm(GroupedForm, StyledForm, forms.Form):
+    token = forms.CharField(required=False, widget=forms.HiddenInput)
+
+    def __init__(self, *args, token="", **kwargs):
+        super().__init__(*args, **kwargs)
+        self.initial["token"] = token
+        if token:
+            password = password_field()
+            password.help_text = _("Enter your password again to sign this handoff as Approved.")
+            self.fields["confirm_password"] = password
+
+
+class HandoffForm(DeliveryForm):
     reference = forms.CharField(
         label=_("Delivery reference"),
         max_length=120,
@@ -103,10 +116,15 @@ class HandoffForm(GroupedForm, StyledForm, forms.Form):
             privacy=PRIVATE,
         ),
     )
-    groups = ((_("Record an external delivery"), (("reference", "col-12"),)),)
+    groups = (
+        (
+            _("Record an external delivery"),
+            (("reference", "col-12"), ("confirm_password", "col-12")),
+        ),
+    )
 
 
-class PriorDeliveryForm(GroupedForm, StyledForm, forms.Form):
+class PriorDeliveryForm(DeliveryForm):
     occurred_at = forms.DateTimeField(
         label=_("Delivery time"),
         widget=forms.DateTimeInput(
@@ -137,6 +155,7 @@ class PriorDeliveryForm(GroupedForm, StyledForm, forms.Form):
                 ("reference", "col-md-6"),
                 ("reason", "col-12"),
                 ("confirmed", "col-12"),
+                ("confirm_password", "col-12"),
             ),
         ),
     )

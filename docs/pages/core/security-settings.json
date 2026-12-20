@@ -44,7 +44,7 @@
   ],
   "good_to_know": [
     "Each value is read from the running application when the page opens. The page states what is in force; it does not rate the deployment or say whether it meets any rule.",
-    "Use [[Edit]] under [[Result signatures]] to require a password for every release. This applies to all studies.",
+    "Use [[Edit]] under [[Result signatures]] to require a password for each result release, study lock, reopening and sponsor handoff in all studies.",
     "Saving a session limit or a rule asks you to confirm it is you, unless you confirmed recently in this browser. Every change needs a reason.",
     "A new second sign-in factor rule applies at each account's next sign-in. Sessions the rule did not cover are not interrupted.",
     "The Patient information panel describes controls reserved for identifying details. The research workspace uses participant codes. Study and site assignments decide access."
@@ -123,7 +123,7 @@
       "items": [
         {
           "label": "Require a signature for each result release",
-          "description": "When signatures are required, reviewers must enter their password again to release each result, including corrections. This applies to every study. The setting starts off in a new laboratory and on in the demo. Earlier releases keep their original status. Turning signatures off preserves every existing signature. While signatures are required, the site portal hides all unsigned releases, including earlier ones. Turning the rule off can make them visible again."
+          "description": "When this rule is on, staff reenter their password for each result release, including corrections. They also sign each study lock, reopening and sponsor handoff, including a prior delivery. This applies to every study. The setting starts off in a new laboratory and on in the demo. Earlier decisions keep their original status. Turning signatures off preserves every existing signature. While signatures are required, the site portal hides all unsigned releases, including earlier ones. Turning the rule off can make them visible again."
         },
         {
           "label": "Edit",
@@ -200,6 +200,10 @@
     "core/patient_information.py",
     "templates/core/_reveal_confirmation_panel.html",
     "core/access.py",
-    "core/release_signing.py"
+    "core/release_signing.py",
+    "studies/closeout.py",
+    "transfers/services.py",
+    "tests/test_release_signing_rule.py",
+    "core/lab_profile_forms.py"
   ]
 }

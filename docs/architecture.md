@@ -487,6 +487,9 @@ Independent decisions in the result workflow use `results.ResultReview`, one per
 When signing is required, the release, its audit event and the revision’s approval in
 `core.models.SignOff` commit together. A repeat signs the selected observation against
 the reviewed revision. The signature covers the release, not a clinical report.
+The same rule covers study lock and reopening decisions and sponsor handoffs,
+including prior deliveries. Each approval names the individual event. The audit
+entry links to its signature without copying private reasons or references.
 
 ## Scheduled jobs and the outbox
 

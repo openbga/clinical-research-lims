@@ -66,7 +66,7 @@ succeeded before taking the dump. Allow time to read every stored file.
   It writes only a count and a combined SHA-256 digest for each table. Use the same
   application revision before and after the restore. Earlier inventories omit the new tables.
 - `result_inventory` reads every result revision, repeat request, review decision and signature
-  across all studies, including results that never went to a sponsor. It writes only a
+  across all studies, including signatures on study decisions and sponsor handoffs. It writes only a
   count and a combined SHA-256 digest for each table. Use the same command version before
   and after a restore. Earlier versions omit signatures.
 - `transfer_inventory` checks frozen sponsor files across all studies, including
@@ -385,16 +385,17 @@ with the laboratory and its host.
 ### Requiring signatures on result releases
 
 Apply the migrations and finish upgrading every application process before enabling
-**Result signatures**. Earlier versions can release results without checking this setting.
-If signatures are required and you roll back to an earlier version, pause releases until
-you have restored a version that enforces the setting.
+**Result signatures**. If it is already on, the upgrade extends it to study locks,
+reopenings and sponsor handoffs, including prior deliveries. Tell staff before
+upgrading. Pause affected decisions during a rolling upgrade or rollback until
+every process enforces the same rule.
 
 A new laboratory starts with signatures off. The synthetic demo starts with them on.
 Select **Edit** in **Result signatures**, choose whether to require a signature, enter a
 reason and confirm your identity if prompted. The change appears in **History** and
-applies to new releases in all studies. Reviewers need a password to sign each release,
-including corrections. The setting preserves earlier signatures and leaves previously
-unsigned releases unsigned.
+applies to new decisions in all studies. Each release (including corrections),
+lock, reopening and handoff requires a fresh password entry. Earlier decisions
+keep their original signature status.
 
 ## Marking a password as compromised
 
@@ -579,7 +580,8 @@ on the PR into `main` before publishing. Follow the
 ## Public demonstration
 
 Use a dedicated deployment with synthetic data: the seed creates "Example Clinical Research Laboratory",
-two studies with coded participants, staff accounts and two portal accounts. Never put a real
+two studies with coded participants, one ready for closeout without enrollment,
+staff accounts and two portal accounts. Never put a real
 patient record or a real clinical research report on a demonstration. To display shared sign-in credentials,
 run `seed_demo --announce-accounts` with a public `DEMO_PASSWORD` and a different,
 private `DEMO_ADMIN_PASSWORD`. The seed checks that announced accounts have the expected

@@ -31,6 +31,7 @@ LANGUAGES = {
         "unit": "Unidad",
         "unit_error": "Deje la unidad en blanco para un resultado cualitativo o codificado.",
         "reason": "Motivo",
+        "password": "Su contraseña",
         "save": "Guardar cambios",
         "revision": "Requisito del protocolo editado",
         "planned": "1 visita planificada",
@@ -68,6 +69,7 @@ LANGUAGES = {
         "unit": "Einheit",
         "unit_error": "Lassen Sie die Einheit für ein qualitatives oder kodiertes Ergebnis leer.",
         "reason": "Grund",
+        "password": "Ihr Passwort",
         "save": "Änderungen speichern",
         "revision": "Probenanforderung im Protokoll bearbeitet",
         "planned": "1 geplante Visite",
@@ -105,6 +107,7 @@ LANGUAGES = {
         "unit": "Unité",
         "unit_error": "Laissez l’unité vide pour un résultat qualitatif ou codé.",
         "reason": "Motif",
+        "password": "Votre mot de passe",
         "save": "Enregistrer les modifications",
         "revision": "Exigence du protocole modifiée",
         "planned": "1 visite prévue",
@@ -349,14 +352,15 @@ def test_translated_closeout_help_matches_the_decision_forms(page, code, ready_c
     for step in (lock_steps.nth(1), reopen_steps.nth(0)):
         expect(step).to_contain_text(ui["decision"])
         expect(step).to_contain_text(ui["open_form"])
-    for step in (lock_steps.nth(2), reopen_steps.nth(2)):
+    for step in (lock_steps.nth(3), reopen_steps.nth(2)):
         expect(step).to_contain_text(ui["submit_form"], ignore_case=True)
     expect(lock_steps.nth(1).locator(".vr-help-ui")).to_have_text([ui["ready"], ui["lock"]])
-    expect(lock_steps.nth(2).locator(".vr-help-ui")).to_have_text(
-        [ui["reason"], ui["lock"], ui["history"]]
-    )
+    expect(lock_steps.nth(2).locator(".vr-help-ui")).to_have_text([ui["reason"], ui["password"]])
+    expect(lock_steps.nth(3).locator(".vr-help-ui")).to_have_text([ui["lock"], ui["history"]])
     expect(reopen_steps.nth(0).locator(".vr-help-ui")).to_have_text(ui["reopen"])
-    expect(reopen_steps.nth(1).locator(".vr-help-ui")).to_have_text([ui["approval"], ui["reason"]])
+    expect(reopen_steps.nth(1).locator(".vr-help-ui")).to_have_text(
+        [ui["approval"], ui["reason"], ui["password"]]
+    )
     expect(reopen_steps.nth(2).locator(".vr-help-ui")).to_have_text(ui["reopen"])
     page.keyboard.press("Escape")
     expect(drawer).to_be_hidden()

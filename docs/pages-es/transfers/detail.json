@@ -9,7 +9,7 @@
         "Confirme el número de transferencia, el estudio y el patrocinador. Compruebe [[Resultados congelados]] y [[Especificación del archivo]].",
         "En [[Archivo de transferencia]], elija [[Descargar CSV]] o [[Descargar paquete EDC]] según el acuerdo. Verifique el SHA-256 del archivo.",
         "Entregue la copia exacta por el canal acordado.",
-        "Seleccione [[Registrar entrega]] e introduzca la referencia de entrega."
+        "Seleccione [[Registrar entrega]] e introduzca la referencia de entrega. Si se solicita, firme con su contraseña."
       ]
     },
     {
@@ -124,7 +124,7 @@
         },
         {
           "label": "Archivo no disponible",
-          "description": "Si el CSV reconstruido no supera la comprobación de seguridad o de suma de verificación, se impiden las descargas y el registro de entrega habitual. El personal autorizado puede consultar las filas guardadas y el historial."
+          "description": "Si el CSV reconstruido no supera la comprobación de seguridad o de suma de verificación, se impiden las descargas y el registro de entrega habitual. Si se exigen firmas, tampoco se puede registrar una entrega anterior. El personal autorizado puede consultar las filas guardadas y el historial."
         },
         {
           "label": "Resultados históricos",
@@ -254,7 +254,9 @@
       "title": "Historial",
       "paragraphs": [
         "Consulte la cuenta y la fecha y hora de la preparación y de cada acción posterior. La entrega y la respuesta del patrocinador incluyen sus referencias externas. El rechazo y la anulación incluyen el motivo.",
-        "Entrega anterior registrada identifica una entrega externa documentada por un supervisor. El historial muestra cuándo se registró y, junto a Entrega, la fecha y hora que constan en el registro externo."
+        "Entrega anterior registrada identifica una entrega externa documentada por un supervisor. El historial muestra cuándo se registró y, junto a Entrega, la fecha y hora que constan en el registro externo.",
+        "Si se exige firma, usted aprueba el registro de entrega del lote con la suma de comprobación del CSV y el total de liberaciones. La respuesta del patrocinador es independiente. En una entrega anterior, la hora de firma es la del registro y se conserva la hora real de entrega.",
+        "«Aprobado» muestra quién firmó y cuándo. Se conserva el nombre registrado al firmar. «Los datos firmados coinciden» indica que la firma y su suma de comprobación concuerdan con el registro. Si aparece «La firma no coincide», consulte al administrador antes de basarse en la decisión. Las firmas anteriores siguen visibles aunque se desactive la regla."
       ]
     }
   ]

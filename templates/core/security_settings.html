@@ -25,6 +25,7 @@ with detail naming what changed).
   <dl class="vr-facts">
     {% fact label=_("Require a signature for each result release") wide=True %}{% if release_signing.enabled %}{% translate "Required" %}{% else %}{% translate "Not required" %}{% endif %}{% endfact %}
   </dl>
+  <p>{% translate "When this setting is on, staff also reenter their password to lock or reopen a study or record a sponsor handoff, including a prior delivery." %}</p>
 {% endpanel %}
 
 {% for group in groups %}

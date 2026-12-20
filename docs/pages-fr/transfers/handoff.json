@@ -8,6 +8,7 @@
       "steps": [
         "Vérifiez le nom du fichier, l’étude et le promoteur affichés au-dessus du formulaire à l’aide du justificatif de livraison.",
         "Dans [[Référence de livraison]], saisissez le code qui permet de retrouver le justificatif externe.",
+        "Si le formulaire le demande, saisissez à nouveau [[Votre mot de passe]] pour signer.",
         "Sélectionnez [[Consigner la remise]]. Le transfert passe au statut En attente de réponse."
       ]
     },
@@ -39,6 +40,10 @@
         {
           "label": "Référence de livraison",
           "description": "Obligatoire. Saisissez le code de livraison externe, de 120 caractères au maximum. Il doit permettre de retrouver le justificatif du fichier exact envoyé, de son format et de sa somme SHA-256. Omettez les noms et les informations sur les participants."
+        },
+        {
+          "label": "Votre mot de passe",
+          "description": "Si la signature est obligatoire, saisissez votre mot de passe actuel pour approuver cette remise. Vérifiez le numéro de transfert, le nombre de libérations et le SHA-256 du CSV avant de signer. Le paquet EDC a sa propre somme de contrôle. Si la règle de signature change, rouvrez le formulaire. Si le mot de passe est incorrect, la décision reste en attente. Saisissez de nouveau le mot de passe."
         },
         {
           "label": "Consigner la remise",

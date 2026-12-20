@@ -8,6 +8,7 @@
       "steps": [
         "Compruebe que el nombre del archivo, el estudio y el patrocinador que figuran sobre el formulario coincidan con los del registro de entrega.",
         "Introduzca en [[Referencia de entrega]] el código que identifica el justificante externo.",
+        "Si se solicita, vuelva a introducir [[Su contraseña]] para firmar.",
         "Seleccione [[Registrar entrega]]. La transferencia pasará a Pendiente de respuesta."
       ]
     },
@@ -39,6 +40,10 @@
         {
           "label": "Referencia de entrega",
           "description": "Obligatoria. Introduzca el código de entrega externo, de hasta 120 caracteres. Use un código que identifique el justificante del archivo exacto enviado, su formato y su suma SHA-256. Omita nombres y datos de participantes."
+        },
+        {
+          "label": "Su contraseña",
+          "description": "Si se exigen firmas, introduzca su contraseña actual para aprobar esta entrega. Compruebe el número de transferencia, el total de liberaciones y el SHA-256 del CSV antes de firmar. El paquete EDC tiene su propia suma de comprobación. Si cambia la regla de firma, vuelva a abrir el formulario. Si la contraseña es incorrecta, la decisión no se guarda. Vuelva a introducirla para intentarlo de nuevo."
         },
         {
           "label": "Registrar entrega",
