@@ -1,0 +1,54 @@
+{
+  "title": "Límites de alerta",
+  "purpose": "Defina los límites que señalan los nuevos resultados numéricos que requieren registrar si se avisó al centro.",
+  "summary": "Compruebe qué límites de alerta corresponden a una fecha de recogida. Añada límites o corrija una versión anterior sin cambiar los intervalos de referencia.",
+  "tasks": [
+    {
+      "title": "Definir límites",
+      "steps": [
+        "Busque el código y la unidad en [[Pruebas numéricas publicadas]].",
+        "Seleccione [[Registrar límites de alerta]] e indique la fecha, los límites, el origen y el motivo."
+      ]
+    },
+    {
+      "title": "Corregir un registro",
+      "steps": [
+        "Compruebe la prueba, la unidad, la versión y la fecha de inicio en [[Historial de versiones]].",
+        "Seleccione [[Corregir límites de alerta]] en esa versión. Compruebe los datos nuevos y explique la corrección."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si un resultado enviado está por debajo del límite inferior o por encima del superior, hay que registrar si se avisó al centro. Un valor igual al límite no genera una alerta.",
+    "Prevalece la fecha de inicio aplicable más reciente. Si se desconoce la hora de recogida, se usa la fecha de recepción.",
+    "Al corregir se conservan la versión original y todos los resultados enviados.",
+    "Un estudio bloqueado solo permite consultas."
+  ],
+  "sections": [
+    {
+      "title": "Pruebas y versiones",
+      "items": [
+        {
+          "label": "Pruebas numéricas publicadas",
+          "description": "Una fila por código y unidad exactos, incluidos los protocolos anteriores, por código y unidad. Si no hay filas, publique primero una prueba numérica."
+        },
+        {
+          "label": "Registrar límites de alerta",
+          "description": "Empiece en una fecha distinta. Las versiones empiezan en 1 para cada código y unidad. Sin límites de alerta aplicables, el resultado enviado no genera una alerta."
+        },
+        {
+          "label": "Historial de versiones",
+          "description": "Cada registro muestra prueba, unidad, versión, fecha de inicio, límites, origen, autor, hora de registro, motivo y posibles sustituciones. Un guion indica que falta ese límite. Ambos paneles muestran diez entradas por página. El cambio más reciente cierra la primera página del historial."
+        },
+        {
+          "label": "Corregir límites de alerta",
+          "description": "Sustituya una versión que aún no se haya sustituido. Se conservan las alertas anteriores. La corrección solo se aplica a resultados enviados después."
+        },
+        {
+          "label": "Acceso",
+          "description": "Los gestores y supervisores asignados al estudio y los administradores pueden consultar los límites de alerta. Solo pueden registrarlos o corregirlos si el estudio está abierto."
+        }
+      ]
+    }
+  ]
+}

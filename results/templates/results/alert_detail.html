@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("Alert values to notify") section_url=list_url current=identifier %}{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% include "results/_alert_status.html" with state=result.notification_status only %}</li>
+  <li>{{ participant.study.code }}</li>
+  <li>{{ participant.site.name }}</li>
+  <li>{% blocktranslate with revision=result.revision %}Revision {{ revision }}{% endblocktranslate %}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if not result.locked %}<a class="btn btn-primary" href="{% url 'alert-record' result.pk %}">{{ action }}</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% if result.locked %}{% include "studies/_locked.html" only %}{% endif %}
+{% record_layout aside_label=_("Study visit") %}
+  {% fill lead %}
+    {% panel title=_("Alert value") class="h-100" %}
+      <dl class="vr-facts">
+        {% fact label=_("Result value") wide=True %}<strong class="vr-verbatim">{{ result.display_value }}</strong>{% endfact %}
+        {% fact label=_("Alert limits") wide=True value=limits %}
+        {% fact label=_("Quality control") value=result.get_qc_display %}
+        {% fact label=_("Entered") %}<time datetime="{{ result.entered_at|date:'c' }}">{{ result.entered_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+        {% fact label=_("Test request") %}<a href="{% url 'result-request-detail' result.request_id %}">{{ identifier }}</a>{% endfact %}
+        {% if current.notified_at %}
+          {% fact label=_("Notification time") %}<time datetime="{{ current.notified_at|date:'c' }}">{{ current.notified_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+          {% fact label=_("Channel") value=current.get_channel_display %}
+          {% fact label=_("Contact") value=current.contact_name|default:current.contact_role %}
+          {% fact label=_("Read back") %}{% if current.read_back %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}{% endfact %}
+        {% elif current %}
+          {% fact label=_("Reason for not notifying") wide=True value=current.reason %}
+        {% endif %}
+      </dl>
+    {% endpanel %}
+  {% endfill %}
+  {% fill aside %}
+    {% panel title=_("Study visit") %}
+      <dl class="vr-facts">
+        {% fact label=_("Study") value=participant.study.code %}
+        {% fact label=_("Site") value=participant.site.name %}
+        {% fact label=_("Participant code") value=participant.code %}
+        {% fact label=_("Visit") value=result.specimen.visit.label %}
+      </dl>
+    {% endpanel %}
+  {% endfill %}
+  {% history_panel events=history class="vr-break-anywhere" empty_title=_("No entries yet") %}
+    {% for entry in history %}
+      {% if entry.notified_at %}{% translate "Notified" as outcome %}{% else %}{% translate "Not notified" as outcome %}{% endif %}
+      {% history_item title=outcome at=entry.recorded_at actor=entry.actor by=_("Recorded by") reason=entry.correction_reason extra="results/_notification.html" %}
+    {% endfor %}
+  {% endhistory_panel %}
+{% endrecord_layout %}
+{% endblock %}

@@ -347,6 +347,7 @@ def _research_dialog_paths():
     from kits import shipments
     from kits.definitions import create_definition
     from kits.models import KitDefinition, Lot, Material
+    from results.models import Result
     from results.services import decide_request
     from specimens.models import Discrepancy, Specimen, StorageBox, StorageUnit
     from studies import masking
@@ -468,6 +469,9 @@ def _research_dialog_paths():
         ],
         "study-create": [],
         "study-enable-lab-kits": [orbit.pk],
+        "study-alert-limit-record": [aurora.pk, accepted.requirement_id],
+        "study-alert-limit-correct": [aurora.pk, aurora.alert_limits.get(replacement=None).pk],
+        "alert-record": [Result.objects.get(is_alert=True).pk],
         "study-range-record": [aurora.pk, accepted.requirement_id],
         "study-range-correct": [aurora.pk, aurora.reference_ranges.get(replacement=None).pk],
         "study-site-add": [orbit.pk],

@@ -4,7 +4,7 @@ from django.conf import settings
 from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext as _
-from django.utils.translation import pgettext, pgettext_lazy
+from django.utils.translation import gettext_lazy, pgettext, pgettext_lazy
 
 from studies.models import validate_code
 from studies.validators import MAX_DECIMALS, MAX_DIGITS, validate_export_text
@@ -102,6 +102,10 @@ class Result(models.Model):
     reference_range = models.ForeignKey(
         "studies.ReferenceRange", on_delete=models.PROTECT, null=True, blank=True
     )
+    alert_limit = models.ForeignKey(
+        "studies.AlertLimit", on_delete=models.PROTECT, null=True, blank=True
+    )
+    is_alert = models.BooleanField(default=False, db_default=False)
     range_indicator = models.CharField(
         max_length=6, choices=RangeIndicator, blank=True, default="", db_default=""
     )
@@ -154,6 +158,11 @@ class Result(models.Model):
                     )
                 ),
                 name="result_range_snapshot",
+            ),
+            models.CheckConstraint(
+                condition=Q(alert_limit__isnull=True, is_alert=False)
+                | Q(alert_limit__isnull=False, number__isnull=False, range_on__isnull=False),
+                name="result_alert_snapshot",
             ),
             models.CheckConstraint(condition=Q(qc__in=Quality.values), name="result_valid_quality"),
             models.CheckConstraint(
@@ -387,3 +396,67 @@ class CorrectionAcknowledgement(models.Model):
     class Meta:
         default_permissions = ()
         constraints = [models.UniqueConstraint(fields=("user", "release"), name="result_seen_once")]
+
+
+class NotificationChannel(models.TextChoices):
+    TELEPHONE = "telephone", gettext_lazy("Telephone")
+    FAX = "fax", gettext_lazy("Fax")
+    SECURE = "secure", gettext_lazy("Secure message")
+    PERSON = "person", gettext_lazy("In person")
+
+
+class AlertNotification(models.Model):
+    """One decision or correction on a submitted measurement. Values stay on Result."""
+
+    result = models.ForeignKey(Result, on_delete=models.PROTECT, related_name="alert_notifications")
+    site = models.ForeignKey("clients.ClientSite", on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    version = models.PositiveIntegerField()
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    contact = models.ForeignKey(
+        "clients.ClientContact", on_delete=models.PROTECT, null=True, blank=True
+    )
+    contact_name = models.CharField(max_length=160, blank=True)
+    contact_role = models.CharField(max_length=80, blank=True)
+    channel = models.CharField(max_length=10, choices=NotificationChannel, blank=True)
+    notified_at = models.DateTimeField(null=True, blank=True)
+    read_back = models.BooleanField(null=True, blank=True)
+    note = models.CharField(max_length=500, blank=True)
+    reason = models.CharField(max_length=500, blank=True)
+    correction_reason = models.CharField(max_length=500, blank=True)
+
+    class Meta:
+        default_permissions = ()
+        ordering = ["-version"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=("result", "version"), name="alert_notification_version"
+            ),
+            models.CheckConstraint(
+                condition=Q(version=1, correction_reason="")
+                | Q(version__gt=1) & ~Q(correction_reason=""),
+                name="alert_correction_reason",
+            ),
+            models.CheckConstraint(
+                condition=Q(
+                    notified_at__isnull=True,
+                    channel="",
+                    read_back__isnull=True,
+                    contact__isnull=True,
+                    contact_name="",
+                    contact_role="",
+                )
+                & ~Q(reason="")
+                | Q(
+                    notified_at__isnull=False,
+                    channel__in=NotificationChannel.values,
+                    read_back__isnull=False,
+                    reason="",
+                )
+                & (
+                    Q(contact__isnull=False, contact_role="") & ~Q(contact_name="")
+                    | Q(contact__isnull=True, contact_name="") & ~Q(contact_role="")
+                ),
+                name="alert_notification_evidence",
+            ),
+        ]

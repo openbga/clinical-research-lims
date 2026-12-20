@@ -1,0 +1,54 @@
+{
+  "title": "Seuils d’alerte",
+  "purpose": "Définissez les seuils à partir desquels il faut consigner si le centre a été averti d’un nouveau résultat numérique.",
+  "summary": "Vérifiez les seuils d’alerte applicables à une date de prélèvement. Ajoutez des seuils ou corrigez une version antérieure sans modifier les intervalles de référence.",
+  "tasks": [
+    {
+      "title": "Définir les limites",
+      "steps": [
+        "Repérez le code et l’unité sous [[Analyses numériques publiées]].",
+        "Sélectionnez [[Enregistrer les seuils d’alerte]] et indiquez la date, les limites, la source et le motif."
+      ]
+    },
+    {
+      "title": "Rectifier une saisie",
+      "steps": [
+        "Vérifiez l’analyse, l’unité, la version et la date de début dans [[Historique des versions]].",
+        "Sélectionnez [[Corriger les seuils d’alerte]] sur cette version. Vérifiez les nouvelles données et expliquez la correction."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Si le résultat soumis est inférieur au seuil bas ou supérieur au seuil haut, il faut consigner si le centre a été averti. Une valeur égale au seuil ne déclenche aucune alerte.",
+    "La dernière date de début applicable prévaut. Si l’heure du prélèvement est inconnue, la date de réception s’applique.",
+    "Une correction laisse la version initiale et tous les résultats soumis inchangés.",
+    "Une étude verrouillée permet uniquement la consultation."
+  ],
+  "sections": [
+    {
+      "title": "Analyses et versions",
+      "items": [
+        {
+          "label": "Analyses numériques publiées",
+          "description": "Une ligne par code et unité exacts, anciens protocoles compris, triée par code puis par unité. Si la liste est vide, publiez d’abord une analyse numérique."
+        },
+        {
+          "label": "Enregistrer les seuils d’alerte",
+          "description": "Choisissez une date distincte. La numérotation commence à 1 pour chaque code et unité. Sans seuil applicable, le résultat soumis ne déclenche aucune alerte."
+        },
+        {
+          "label": "Historique des versions",
+          "description": "Chaque entrée indique l’analyse, l’unité, la version, la date de début, les limites, la source, l’auteur, l’heure de saisie, le motif et les remplacements éventuels. Un tiret signale une limite absente. Chaque section affiche dix entrées par page. La dernière modification termine la première page de l’historique."
+        },
+        {
+          "label": "Corriger les seuils d’alerte",
+          "description": "Remplacez une version qui n’a pas déjà été remplacée. Les alertes antérieures sont conservées. La correction ne s’applique qu’aux résultats soumis par la suite."
+        },
+        {
+          "label": "Accès",
+          "description": "Les responsables et superviseurs affectés à l’étude et les administrateurs peuvent consulter les seuils d’alerte. Ils ne peuvent les enregistrer ou les corriger que si l’étude est ouverte."
+        }
+      ]
+    }
+  ]
+}

@@ -457,3 +457,33 @@ def test_parallel_locks_or_equal_count_edit_cannot_both_commit(study, manager, s
     draft.refresh_from_db()
     assert study.closeouts.count() + (draft.revision - 1) == 1
     assert AuditEvent.objects.filter(action="study.locked").count() == study.closeouts.count()
+
+
+def test_only_outstanding_alert_stops_lock_even_after_protection(closeout_received):
+    from decimal import Decimal
+
+    from results.tests.test_masking import masking_decisions
+    from studies.ranges import record_alert_limit
+
+    t = closeout_received
+    record_alert_limit(
+        **t.scope,
+        test_code="MX1",
+        unit="AU",
+        lower=None,
+        upper=Decimal("70"),
+        source="laboratory",
+        expected_version=0,
+        reason="Example alert limit",
+        effective_on=timezone.localdate(t.line.received_at) - timedelta(days=30),
+    )
+    t.release = release_result(t.line, t.analyst, t.supervisor, value="70.1", reason="Correction")
+    deliver(t)
+    visible = sheet(t.manager, t.study)
+    assert visible.counts["alerts"] == 1 and not visible.ready
+    masking_decisions(t)()
+    hidden = sheet(t.manager, t.study)
+    assert {key for key, n in hidden.counts.items() if n} == {"restricted"}
+    with pytest.raises(ValidationError, match="outstanding"):
+        lock(t.manager, t.study)
+    assert not is_locked(t.study.pk)

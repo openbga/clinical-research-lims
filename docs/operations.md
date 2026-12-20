@@ -256,6 +256,17 @@ the storage position. If you roll back to older code, pause custody changes unti
 worker supports storage again. Keep the migrated schema and compare specimen inventories
 with the same application version on both sides of a restore.
 
+## Deploying alert limits
+
+Apply studies migration 0013 and results migration 0011. Finish replacing older workers
+and let their requests finish before [setting alert limits](workflows.md#record-site-notification-for-an-alert-value).
+Older workers can save results without checking the limits and lock studies with unresolved
+alerts. Reopen pending result forms and preview CSV and instrument files again.
+Earlier revisions keep their original history and do not generate alerts.
+
+Keep the migrated schema after recording limits. If recovery requires older code, pause
+result entry, imports and closeout until every worker supports alerts again.
+
 ## Deploying repeat analysis
 
 Apply the results migration and retire all older workers before requesting a repeat

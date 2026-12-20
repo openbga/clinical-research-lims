@@ -1,0 +1,49 @@
+{
+  "title": "Alarmwert",
+  "purpose": "Prüfen Sie eine Revision und den Verlauf der Benachrichtigungen an die Prüfstelle.",
+  "summary": "Prüfen Sie Test, Prüfstelle und Messwert, bevor Sie erfassen, ob die Prüfstelle benachrichtigt wurde. Jede Revision hat ihren eigenen Verlauf.",
+  "tasks": [
+    {
+      "title": "Die Entscheidung erfassen",
+      "steps": [
+        "Prüfen Sie Studie, Prüfstelle, Teilnahmecode, Besuch und Revision.",
+        "Wählen Sie [[Benachrichtigung erfassen]] und geben Sie den Ablauf an."
+      ]
+    },
+    {
+      "title": "Eine Benachrichtigung korrigieren",
+      "steps": [
+        "Prüfen Sie den letzten Eintrag am Ende des Verlaufs.",
+        "Wählen Sie [[Benachrichtigung korrigieren]] und begründen Sie die Änderung."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Eine spätere Revision kann einen anderen Wert haben. Die Meldung bleibt beim ursprünglichen Messwert.",
+    "Der Eintrag verschickt keine Nachricht und gibt das Ergebnis nicht frei.",
+    "Gesperrte Studien sind schreibgeschützt."
+  ],
+  "sections": [
+    {
+      "title": "Revision und Nachverfolgung",
+      "items": [
+        {
+          "label": "Alarmwert",
+          "description": "Der Messwert mit Einheit liegt über der oberen oder unter der unteren Grenze der gespeicherten Version. Prüfen Sie Qualitätskontrolle und Eingabezeit. Der Testauftrag öffnet den vollständigen Testverlauf."
+        },
+        {
+          "label": "Studienvisite",
+          "description": "Studie, Prüfstelle, Teilnahmecode und Besuch bestimmen das Ziel. Prüfende und Laboraufsicht benötigen Studienzugriff. Die Administration hat studienübergreifenden Zugriff. Geschützte Tests erfordern zusätzlich eine persönliche Freigabe."
+        },
+        {
+          "label": "Benachrichtigung erfassen",
+          "description": "Bei leerem Verlauf fehlt der Eintrag und der Studienabschluss ist gesperrt. Die Aktion öffnet das Formular für diese Revision. Danach fügt Benachrichtigung korrigieren einen begründeten Eintrag hinzu. Beide Aktionen erfordern eine offene Studie."
+        },
+        {
+          "label": "Verlauf",
+          "description": "Der letzte Eintrag bestimmt den Status. Jeder Eintrag zeigt Konto, Erfassungszeit, mögliche Notiz und Korrekturgrund sowie Kontakt oder Rolle, Kanal, Benachrichtigungszeit und Rücklesen oder den Grund der unterbliebenen Meldung. Zeiten gelten am Laborstandort. Zugriffe werden protokolliert."
+        }
+      ]
+    }
+  ]
+}

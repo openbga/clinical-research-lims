@@ -1,0 +1,53 @@
+{
+  "title": "Valores de alerta por notificar",
+  "purpose": "Busque resultados registrados fuera de los límites de alerta y compruebe el estado de la notificación.",
+  "summary": "Los revisores y supervisores ven una fila por revisión en alerta. La lista muestra primero las revisiones sin registro de notificación.",
+  "tasks": [
+    {
+      "title": "Buscar una alerta",
+      "steps": [
+        "Introduzca un código de barras, de estudio o de prueba en [[Buscar]] y seleccione [[Aplicar]].",
+        "Compruebe el centro y la prueba y seleccione el código de barras y la revisión."
+      ]
+    },
+    {
+      "title": "Consultar una notificación anterior",
+      "steps": [
+        "Elija [[Todos los estados]] en [[Estado]] y seleccione [[Aplicar]].",
+        "Abra la revisión para ver el historial de notificaciones."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Una retención, repetición o corrección posterior no retira la alerta original de la lista hasta que registre la decisión.",
+    "Registrar por qué no se notificó al centro también quita la alerta de la lista inicial.",
+    "La aplicación no envía mensajes al centro."
+  ],
+  "sections": [
+    {
+      "title": "Alcance, columnas y filtros",
+      "items": [
+        {
+          "label": "Estudio",
+          "description": "Los revisores y supervisores pueden filtrar sus estudios asignados por código. Los administradores acceden a todos. Las pruebas protegidas exigen autorización individual vigente. Las filas y los recuentos excluyen las alertas sin acceso."
+        },
+        {
+          "label": "Muestra",
+          "description": "El código de barras y la revisión abren la medición registrada. Prueba indica el código local y Centro, el del participante. Registrado indica la hora local del laboratorio, de la más antigua a la más reciente por defecto. Se registra la consulta de las revisiones mostradas."
+        },
+        {
+          "label": "Estado",
+          "description": "Por notificar indica que aún no hay registro. Si la lista está vacía, no hay alertas pendientes en su ámbito. Los estados de notificación siguen el último registro de la revisión. Todos los estados incluye alertas pendientes y resueltas."
+        },
+        {
+          "label": "Buscar",
+          "description": "La búsqueda coincide con partes del código de barras, estudio o prueba sin distinguir mayúsculas. Aplicar combina los filtros. Los filtros inválidos no muestran filas. Borre todos los filtros para volver a las alertas pendientes. En el móvil use Filtrar y ordenar."
+        },
+        {
+          "label": "Columnas",
+          "description": "Seleccione un encabezado para ordenar la lista filtrada o invertir el orden. Elija las columnas, su orden y 25, 50 o 100 filas por página. Se guardan las preferencias."
+        }
+      ]
+    }
+  ]
+}

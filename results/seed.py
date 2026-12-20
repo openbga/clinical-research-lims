@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from accounts.models import User
 from core import release_signing
-from studies.ranges import record_range
+from studies.ranges import record_alert_limit, record_range
 from studies.site_results import set_recipient, set_visibility
 
 from .models import Decision, Quality
@@ -54,6 +54,13 @@ def seed_records(ctx):
         granted=True,
         reason="Example recipient for S01.",
         expected_revision=0,
+    )
+    # Only the pending AUR-004-A amendment crosses this invented limit.
+    record_alert_limit(
+        **{**setup, "lower": Decimal("1.39")},
+        upper=None,
+        expected_version=0,
+        reason="Example alert for the site notification workflow.",
     )
     original = record_range(
         **setup,

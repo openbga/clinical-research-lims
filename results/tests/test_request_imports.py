@@ -218,7 +218,7 @@ def test_hundred_rows_share_authorization_and_ordered_locks(
     assert len(rows) == csv_entry.MAX_ROWS
     with pytest.raises(ValidationError, match="100 result rows"):
         preview(group, *rows, CODED, instrument=instrument)
-    with django_assert_max_num_queries(24 if instrument else 6):
+    with django_assert_max_num_queries(24 if instrument else 7):
         entries, token = preview(group, *rows, instrument=instrument)
         assert len(entries) == 100 and entries[0].test_request.requirement.test_code == "MX3"
     with django_assert_max_num_queries(2 * len(rows) + (28 if instrument else 22)):

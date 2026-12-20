@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Alert values and recorded site notification.** Reviewers and supervisors [record who was notified](workflows.md#record-site-notification-for-an-alert-value) or explain why the site was not notified. Named recipients see alert marks on released results. Unresolved alerts block closeout.
 - **Site kit stock and resupply requests.** Sites can [check stock and request kits](workflows.md#check-site-stock-and-request-kits) or record discarded kits. Staff see shortages against minimums and upcoming visits and can send a shipment against an accepted request.
 - **Received containers traced to their kit.** Receiving staff and supervisors [check kits and component lots](workflows.md#trace-a-container-to-its-kit), review kit problems with sites and find specimens from withdrawn lots.
 - **Sending kits to sites.** Receiving staff and supervisors [send checked kits](workflows.md#send-kits-to-study-sites) and follow up on overdue confirmations. Site accounts report each kit as received, missing or damaged. Staff record a resolution for each problem.
@@ -43,20 +44,6 @@ Each item names the roles as the code does. An item is done when it runs in the 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Alert values and recorded site notification
-
-Some results must reach the investigator quickly. The laboratory records that the site was told, by whom and how, without putting the value in an email.
-
-- **Records:** a study manager or supervisor (`study_manager`, `supervisor`) records alert limits for a numeric test, versioned in the same way as its reference range. A submitted result beyond an alert limit enters an **Alert values to notify** queue for reviewers and supervisors (`reviewer`, `supervisor`) with study scope. The notification record holds the site, the contact chosen from the site's client contacts or typed as a role, the channel (telephone, fax, secure message or in person), the time, whether the value was read back, and a note.
-- **States:** to notify, notified, or not notified with a reason (for example, a repeat is under way). A correction to a notification keeps the original.
-- **Portal:** for a test shown to sites, a released result beyond an alert limit carries an **Alert value** mark. The visit page shows the time and channel of the laboratory's notification. A result that is not released does not appear, even after a telephone notification.
-- **Rules:** notification records hold no result value. The value stays on the result. The portal mark never replaces the notification record. Study information stays out of email, so the queue is a dashboard queue and sends nothing. Closeout treats an alert with no notification record as unresolved. A protected test's alert is visible only to accounts with a grant.
-- **Basis:** [EMA reflection paper, §6.7](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=9) (clinically significant deviations communicated to the sponsor and investigator as quickly as possible); [ICH E6(R3), Annex 1 §2.7.1(c)](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=17) and [§3.16.1(k)](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=39) (investigator care for clinically significant laboratory values and timely access to central laboratory data).
-- **Depends on:** [Released results in the site portal](workflows.md#share-released-results-with-sites).
-- **Leaves out:** automatic messages, and alerts in the portal before a result is released.
-- **Done means:** in the demo, a seeded result beyond its alert limit appears in the queue. The reviewer records a telephone notification with read-back and the queue clears. After release, the site account sees the alert mark and the notification time. Closeout lists an alert with no record.
-- **Size:** medium.
 
 ### Site result reports
 

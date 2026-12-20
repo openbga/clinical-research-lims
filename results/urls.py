@@ -1,9 +1,12 @@
 from django.urls import path
 
-from . import instrument_views, views
+from . import alert_views, instrument_views, views
 
 urlpatterns = [
     path("", views.result_list, name="result-list"),
+    path("alerts/", alert_views.alert_list, name="alert-list"),
+    path("alerts/<int:pk>/", alert_views.alert_detail, name="alert-detail"),
+    path("alerts/<int:pk>/record/", alert_views.alert_record, name="alert-record"),
     path("import/", views.result_import, name="result-import"),
     path("template.csv", views.result_template, name="result-template"),
     path("instruments/", instrument_views.instrument_list, name="instrument-list"),

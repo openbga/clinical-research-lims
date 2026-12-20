@@ -26,6 +26,13 @@
         "Sélectionnez le code d’analyse d’un résultat marqué [[Corrigé]].",
         "Comparez les deux valeurs libérées et vérifiez les numéros de révision."
       ]
+    },
+    {
+      "title": "Vérifier une alerte",
+      "steps": [
+        "Repérez [[Valeur d’alerte]] à côté de la mesure libérée.",
+        "Consultez [[Centre averti]] pour connaître le moyen et l’heure de la notification, si ces informations sont disponibles."
+      ]
     }
   ],
   "good_to_know": [
@@ -174,6 +181,14 @@
         {
           "label": "Valeur, Aucun résultat communiqué",
           "description": "Mesure avec unité, texte ou code tels qu’enregistrés. Une demande close ne présente ni valeur ni motif."
+        },
+        {
+          "label": "Valeur d’alerte",
+          "description": "La dernière valeur libérée était inférieure à la limite basse ou supérieure à la limite haute d’alerte pour cette analyse."
+        },
+        {
+          "label": "Centre averti",
+          "description": "Le dernier enregistrement pour cette mesure indique comment et quand le laboratoire a averti le centre, à l’heure du laboratoire. Si cet enregistrement manque ou indique que le centre n’a pas été averti, seule la mention d’alerte apparaît."
         },
         {
           "label": "Intervalle de référence",

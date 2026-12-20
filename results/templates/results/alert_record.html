@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% url 'alert-detail' result.pk as detail_url %}{% breadcrumbs section=_("Alert values to notify") section_url=list_url record=identifier record_url=detail_url current=page_title %}{% endblock %}
+{% block content %}
+{% url 'alert-detail' result.pk as detail_url %}
+{% form_page form=form cancel_url=detail_url submit_label=page_title times=True no_submit=stale note=_("Leave out result values, identifying details and treatment assignments.") %}
+  <fieldset class="vr-form-section">
+    <legend class="vr-break-anywhere">{{ identifier }}</legend>
+    <dl class="vr-facts">
+      {% fact label=_("Study") value=participant.study.code %}
+      {% fact label=_("Site") value=participant.site.name %}
+      {% fact label=_("Participant code") value=participant.code %}
+      {% fact label=_("Visit") value=result.specimen.visit.label %}
+      {% fact label=_("Revision") value=result.revision %}
+      {% fact label=_("Entered") %}<time datetime="{{ result.entered_at|date:'c' }}">{{ result.entered_at|date:"Y-m-d H:i T" }}</time>{% endfact %}
+      {% fact label=_("Alert value") wide=True value=result.display_value %}
+    </dl>
+  </fieldset>
+  {% include "includes/grouped_fields.html" with form=form only %}
+{% endform_page %}
+{% endblock %}

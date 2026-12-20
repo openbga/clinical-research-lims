@@ -19,9 +19,11 @@ from studies.site_results import effective_recipients, shown_tests
 
 from . import signatures
 from .models import (
+    AlertNotification,
     CorrectionAcknowledgement,
     Decision,
     Disposition,
+    NotificationChannel,
     Quality,
     RequestDisposition,
     Result,
@@ -220,6 +222,33 @@ def hydrate_results(rows):
         if row.previous and not valid(row, row.previous):
             row.previous = None
         visible.append(row)
+    return visible
+
+
+@sensitive_variables()
+def visit_results(user, visit):
+    """Only show how and when the site was notified for a verified, reported alert."""
+    rows = site_results(user).filter(specimen__visit=visit).order_by("requirement_id")
+    visible = hydrate_results(rows)
+    alerts = {
+        row.release.reported.pk: row
+        for row in visible
+        if row.release and row.release.reported.is_alert
+    }
+    # Select the latest record before checking for a notification. A correction
+    # can withdraw an earlier notification, even if the result is unchanged.
+    latest = (
+        AlertNotification.objects.filter(result_id__in=alerts)
+        .order_by("result_id", "-version")
+        .distinct("result_id")
+        .values_list("result_id", "site_id", "channel", "notified_at")
+    )
+    for result_id, site_id, channel, notified_at in latest:
+        if notified_at and site_id == visit.participant.site_id:
+            alerts[result_id].notification = {
+                "channel": NotificationChannel(channel).label,
+                "notified_at": notified_at,
+            }
     return visible
 
 

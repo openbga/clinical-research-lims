@@ -1,0 +1,57 @@
+{
+  "title": "Enregistrer la notification",
+  "purpose": "Consignez ou corrigez la décision concernant une alerte.",
+  "summary": "Indiquez qui a reçu l’alerte et par quel moyen, ou pourquoi le site n’a pas été averti. L’application n’envoie aucun message.",
+  "tasks": [
+    {
+      "title": "Consigner un appel",
+      "steps": [
+        "Vérifiez le site et la révision. Indiquez sous [[Statut]] que le site a été averti.",
+        "Indiquez le contact ou le rôle, le canal téléphonique, l’heure et la réponse sous [[Relecture]]. Sélectionnez [[Enregistrer la notification]]."
+      ]
+    },
+    {
+      "title": "Justifier l’absence de notification",
+      "steps": [
+        "Indiquez sous [[Statut]] que le site n’a pas été averti. Laissez vides les champs de contact, rôle, canal, heure et relecture.",
+        "Justifiez la décision et sélectionnez [[Enregistrer la notification]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "N’inscrivez aucune valeur de résultat, donnée identifiante ou attribution de traitement dans les champs de texte.",
+    "Les deux décisions retirent cette révision de la liste des alertes en attente.",
+    "[[Corriger la notification]] conserve l’entrée précédente et exige un motif."
+  ],
+  "sections": [
+    {
+      "title": "Notification",
+      "items": [
+        {
+          "label": "Statut",
+          "description": "Indiquez si le site a été averti. Vérifiez les données en lecture seule, dont code-barres, analyse, étude, site, code participant, visite, révision, heure de saisie et valeur d’alerte. La valeur reste sur le résultat. Le site provient de la visite."
+        },
+        {
+          "label": "Contact",
+          "description": "Si le site a été averti, recherchez par nom ou rôle un contact actif du site ou de toute son organisation. Vous pouvez aussi saisir uniquement son rôle, jusqu’à 80 caractères. Laissez l’autre champ vide. Si le contact change avant l’enregistrement, vérifiez-le et sélectionnez-le à nouveau. Après un changement de nom, le champ reste vide lors de la correction. L’historique conserve le nom initial."
+        },
+        {
+          "label": "Canal",
+          "description": "En cas de notification, choisissez téléphone, fax, message sécurisé ou en personne. Indiquez la date et l’heure locales du laboratoire, de la minute de saisie du résultat à maintenant. Précisez si le destinataire a répété la valeur."
+        },
+        {
+          "label": "Motif de l’absence de notification",
+          "description": "Obligatoire si le site n’a pas été averti. Sinon, laissez ce champ vide. Chaque motif et la note facultative acceptent 500 caractères au maximum."
+        },
+        {
+          "label": "Corriger la notification",
+          "description": "Vérifiez les données préremplies, modifiez-les et justifiez séparément la correction. L’enregistrement ajoute votre compte et l’heure à l’historique. Annuler revient sans enregistrer. Si une autre personne a enregistré avant vous, rouvrez et comparez les données."
+        },
+        {
+          "label": "Enregistrer la notification",
+          "description": "Seuls les réviseurs et superviseurs affectés à une étude ouverte ou les administrateurs peuvent enregistrer. Les résultats protégés exigent une autorisation nominative en cours. Le verrouillage empêche l’enregistrement même si le formulaire était déjà ouvert."
+        }
+      ]
+    }
+  ]
+}

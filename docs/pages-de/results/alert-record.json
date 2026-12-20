@@ -1,0 +1,57 @@
+{
+  "title": "Benachrichtigung erfassen",
+  "purpose": "Erfassen oder korrigieren Sie die Entscheidung für einen Alarmwert.",
+  "summary": "Erfassen Sie, wer wie informiert wurde oder weshalb die Benachrichtigung ausblieb. Die Anwendung sendet keine Nachrichten.",
+  "tasks": [
+    {
+      "title": "Einen Anruf erfassen",
+      "steps": [
+        "Prüfen Sie Prüfstelle und Revision. Geben Sie unter [[Status]] an, dass die Prüfstelle informiert wurde.",
+        "Geben Sie Kontakt oder Rolle, Telefon, Uhrzeit und die Antwort auf [[Rückgelesen]] an. Wählen Sie [[Benachrichtigung erfassen]]."
+      ]
+    },
+    {
+      "title": "Eine ausgebliebene Meldung begründen",
+      "steps": [
+        "Geben Sie unter [[Status]] an, dass die Prüfstelle nicht informiert wurde. Lassen Sie Kontakt, Rolle, Kanal, Uhrzeit und Rücklesen leer.",
+        "Geben Sie den Grund an und wählen Sie [[Benachrichtigung erfassen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Lassen Sie Messwerte, identifizierende Angaben und Behandlungszuordnungen aus allen Textfeldern heraus.",
+    "Beide Entscheidungen entfernen die Revision aus der Liste der offenen Meldungen.",
+    "[[Benachrichtigung korrigieren]] erhält den früheren Eintrag und erfordert eine Begründung."
+  ],
+  "sections": [
+    {
+      "title": "Benachrichtigung",
+      "items": [
+        {
+          "label": "Status",
+          "description": "Geben Sie an, ob die Prüfstelle informiert wurde. Prüfen Sie Barcode, Test, Studie, Prüfstelle, Teilnahmecode, Visite, Revision, Eingabezeit und Alarmwert. Diese Angaben sind schreibgeschützt. Der Wert bleibt beim Ergebnis. Die Prüfstelle stammt aus der Visite."
+        },
+        {
+          "label": "Kontakt",
+          "description": "Suchen Sie bei erfolgter Meldung nach Name oder Rolle eines aktiven Kontakts der Prüfstelle oder der gesamten Organisation. Alternativ erfassen Sie nur die Kontaktrolle mit bis zu 80 Zeichen. Lassen Sie das andere Feld leer. Prüfen und wählen Sie einen vor dem Speichern geänderten Kontakt erneut aus. Nach einer Namensänderung bleibt das Feld bei der Korrektur leer. Im Verlauf bleibt der ursprüngliche Name erhalten."
+        },
+        {
+          "label": "Kanal",
+          "description": "Bei erfolgter Meldung wählen Sie Telefon, Fax, sichere Nachricht oder persönlich. Geben Sie Datum und Laborortszeit ab der Minute der Ergebniseingabe bis jetzt an. Vermerken Sie, ob der Wert zurückgelesen wurde."
+        },
+        {
+          "label": "Grund für die fehlende Benachrichtigung",
+          "description": "Nur bei ausgebliebener Meldung erforderlich, sonst leer lassen. Jede Begründung und die optionale Notiz erlauben bis zu 500 Zeichen."
+        },
+        {
+          "label": "Benachrichtigung korrigieren",
+          "description": "Prüfen Sie den vorausgefüllten Eintrag, ändern Sie die Angaben und begründen Sie die Korrektur separat. Beim Speichern werden Konto und Erfassungszeit protokolliert. Abbrechen verwirft die Eingabe. Hat jemand zuerst gespeichert, öffnen und vergleichen Sie den Eintrag erneut."
+        },
+        {
+          "label": "Benachrichtigung erfassen",
+          "description": "Nur zugewiesene Prüfende und die Laboraufsicht oder die Administration dürfen in offenen Studien speichern. Geschützte Ergebnisse erfordern eine gültige persönliche Freigabe. Eine Studiensperre verhindert das Speichern auch bei bereits offenem Formular."
+        }
+      ]
+    }
+  ]
+}

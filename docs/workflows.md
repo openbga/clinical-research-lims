@@ -341,6 +341,32 @@ An amendment after release revises the selected observation. A new release has i
 even when the reviewer selects the original observation again. The sponsor gets only the
 selected value with its original precision and any agreed range fields.
 
+## Record site notification for an alert value
+
+1. On the study, open **Alert limits** as a study manager or supervisor. Choose a published
+   numeric test and unit, then record the laboratory or sponsor limits and start date.
+   These are independent of the reference range. A correction keeps the original limits.
+2. At submission, each numeric revision uses its collection date, or the laboratory receipt
+   date if there is no collection date. Values strictly below the lower or above the upper
+   limit enter **Alert values to notify**. This includes holds, repeat observations and file
+   imports. Later changes to limits or results leave earlier alert decisions intact.
+3. As a reviewer or supervisor, open the dashboard queue. In the synthetic demo, select
+   **AUR-004-A** in **AURORA-01**. Check the revision, quality status and site. Follow your
+   laboratory’s procedure for deciding whom to notify and how. The application sends nothing.
+4. Choose **Record notification**. For a telephone call, choose **Notified**, select a contact
+   or enter a role, then record **Telephone**, the time and whether the recipient read back
+   the value. Keep results and identifying details out of notes. If the site was not notified,
+   choose **Not notified** and give the reason. Either outcome clears that revision from the
+   pending queue. Find it under **All statuses** to correct the record with a reason.
+5. Release is a separate decision. After release, [authorized site recipients](#share-released-results-with-sites)
+   see an **Alert value** mark on the reported measurement and the time and channel of the
+   latest notification on the visit. The portal never shows the staff note or contact.
+   A repeat chosen for reporting carries its own alert status.
+
+Each alert needs a decision before study lock. The usual masking grant is required to open
+protected alerts. If only restricted work remains at closeout, ask an authorized reviewer
+to check the queue.
+
 ## Share released results with sites
 
 1. As a study manager or laboratory supervisor, open the study and choose **Site results**.
@@ -533,6 +559,7 @@ permits access to the worklist, or ask the team named under **Follow-up**.
 | Visits to reconcile | Account for every scheduled visit. Check visits with no dispatch, expected lines missing from a manifest, containers awaiting receipt and unresolved holds, including holds on unexpected arrivals. Record a missed or cancelled visit where appropriate. |
 | Open discrepancies | Record a laboratory decision for each open question, including those the site has answered. |
 | Results | Settle each eligible test request. Resolve holds and returns, obtain independent release of the current revision including corrections, or record **Close without result** when eligible. The checklist counts requests closed without a result separately. |
+| Alert values | [Record site notification](#record-site-notification-for-an-alert-value) for each alert revision or explain why the site was not notified. |
 | Sponsor transfers | For each prepared file, record its handoff or void it if unsent. Record the final sponsor response for every delivered file and review outstanding acknowledgement findings separately. Each current release must appear in an accepted batch. Acceptance of an earlier revision leaves the correction outstanding. |
 
 Visits already marked missed or cancelled need no dispatch. Resolved omissions, confirmed missing

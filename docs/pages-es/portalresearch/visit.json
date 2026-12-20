@@ -26,6 +26,13 @@
         "Seleccione el código de prueba de un resultado marcado como [[Corregido]].",
         "Compare los dos valores liberados y compruebe los números de revisión."
       ]
+    },
+    {
+      "title": "Comprobar una alerta",
+      "steps": [
+        "Busque [[Valor de alerta]] junto a la medición liberada.",
+        "Consulte [[Centro avisado]] para ver el medio y la hora, si constan."
+      ]
     }
   ],
   "good_to_know": [
@@ -174,6 +181,14 @@
         {
           "label": "Valor, Sin resultado comunicado",
           "description": "Medición y unidad, texto o código tal como se registraron. Las solicitudes cerradas no muestran valor ni motivo."
+        },
+        {
+          "label": "Valor de alerta",
+          "description": "El último valor liberado estaba por debajo del límite de alerta inferior o por encima del superior para esta prueba."
+        },
+        {
+          "label": "Centro avisado",
+          "description": "El último registro de aviso de esta medición muestra cómo y cuándo avisó el laboratorio al centro, según la hora del laboratorio. Si falta el registro o indica que no se avisó al centro, solo aparece la marca de alerta."
         },
         {
           "label": "Intervalo de referencia",

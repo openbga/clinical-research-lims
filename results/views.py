@@ -72,7 +72,8 @@ def _requests(actor):
 @one_reading()
 def result_list(request):
     actor = reading_account(request)
-    can_enter = bool(effective_roles(actor).intersection(ENTRY_ROLES))
+    roles = effective_roles(actor)
+    can_enter = bool(roles.intersection(ENTRY_ROLES))
     return list_response(
         request,
         queryset=ranges.with_indicators(_requests(actor)),
@@ -88,6 +89,7 @@ def result_list(request):
         extra={
             "can_enter": can_enter and entry_studies(actor).exists(),
             "can_files": can_enter and file_studies(actor).exists(),
+            "can_review": bool(roles.intersection(REVIEW_ROLES)),
         },
     )
 
@@ -302,7 +304,7 @@ def _show_action(request, context, form, intent, *, locked=False, stale=False):
     _note_current(request, context)
     if intent == "entry":
         row = context["test_request"]
-        day, version = ranges.for_entry(row, row.specimen.visit.participant.study_id)
+        day, version, _alert_limit = ranges.for_entry(row, row.specimen.visit.participant.study_id)
         context.update(range_on=day, version=version, limits=ranges.limits(version))
     if intent == "review" and context["repeat_count"]:
         access.note(request, AccessKind.HISTORY, target=context["test_request"])

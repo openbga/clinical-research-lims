@@ -1,0 +1,73 @@
+{
+  "id": "results-alert-record",
+  "routes": [
+    "alert-record"
+  ],
+  "title": "Record notification",
+  "purpose": "Record or correct the outcome for one alert.",
+  "summary": "Record who received the alert and how, or why the site was not notified. The application sends no messages.",
+  "tasks": [
+    {
+      "title": "Record a call",
+      "steps": [
+        "Check the site and revision. Set [[Status]] to indicate that the site was notified.",
+        "Give the contact or role, telephone channel, time and [[Read back]] response. Select [[Record notification]]."
+      ]
+    },
+    {
+      "title": "Record why no notification was made",
+      "steps": [
+        "Set [[Status]] to indicate that the site was not notified and leave contact, channel, time and read-back fields blank.",
+        "Give the reason and select [[Record notification]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Keep result values, identifying details and treatment assignments out of all text fields.",
+    "Either outcome removes this revision from the pending queue.",
+    "[[Correct notification]] keeps the earlier record and requires a reason."
+  ],
+  "sections": [
+    {
+      "title": "Notification",
+      "items": [
+        {
+          "label": "Status",
+          "description": "Choose Notified or Not notified. Check the read-only barcode, test, study, site, participant code, visit, revision, entry time and alert value. The value stays on the result. The site comes from the visit."
+        },
+        {
+          "label": "Contact",
+          "description": "If notified, search by name or role for one active contact serving this site or its whole organization. Alternatively enter only the contact role, up to 80 characters. Leave the other field blank. If a contact changes before you save, check and select the contact again. A renamed contact is left blank on correction. History keeps the name originally recorded."
+        },
+        {
+          "label": "Channel",
+          "description": "If notified, choose telephone, fax, secure message or in person. Give the notification date and time in laboratory local time, from the minute the result was entered through now. Indicate whether the recipient read back the value."
+        },
+        {
+          "label": "Reason for not notifying",
+          "description": "Required only if the site was not notified. Otherwise leave blank. Each reason and the optional note allow up to 500 characters."
+        },
+        {
+          "label": "Correct notification",
+          "description": "Check the prefilled record, update the details and enter a separate correction reason. Save to append your account and recording time to the history. Cancel returns without saving. If another person saved first, reopen and compare before trying again."
+        },
+        {
+          "label": "Record notification",
+          "description": "Only reviewers and supervisors assigned to an open study, or administrators, can save. Protected results require a current named grant. A study lock prevents saving even if the form was already open."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "results/urls.py",
+    "results/alert_views.py",
+    "results/alert_forms.py",
+    "results/alerts.py",
+    "results/models.py",
+    "results/tests/test_alert_views.py",
+    "results/templates/results/alert_record.html",
+    "core/lookups.py",
+    "studies/locked_forms.py",
+    "clients/models.py"
+  ]
+}

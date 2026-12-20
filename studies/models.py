@@ -475,10 +475,9 @@ class RangeSource(models.TextChoices):
     SPONSOR = "sponsor", _("Sponsor")
 
 
-class ReferenceRange(models.Model):
+class NumericLimits(models.Model):
     """A dated decision for one published test and unit. Replacements preserve the original."""
 
-    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="reference_ranges")
     test_code = models.CharField(max_length=40)
     unit = models.CharField(max_length=30)
     version = models.PositiveIntegerField()
@@ -500,28 +499,7 @@ class ReferenceRange(models.Model):
     reason = models.CharField(max_length=500)
 
     class Meta:
-        default_permissions = ()
-        constraints = [
-            models.UniqueConstraint(
-                fields=("study", "test_code", "unit", "version"), name="study_range_version"
-            ),
-            models.CheckConstraint(
-                condition=(Q(lower__isnull=False) | Q(upper__isnull=False))
-                & Q(
-                    lower__lte=F("upper"),
-                    lower_places__lte=MAX_DECIMALS,
-                    upper_places__lte=MAX_DECIMALS,
-                ),
-                name="study_range_limits",
-            ),
-            models.CheckConstraint(
-                condition=Q(version__gt=0, source__in=RangeSource.values)
-                & ~Q(reason="")
-                & ~Q(unit="")
-                & ~Q(test_code=""),
-                name="study_range_evidence",
-            ),
-        ]
+        abstract = True
 
     @property
     def lower_text(self):
@@ -530,6 +508,46 @@ class ReferenceRange(models.Model):
     @property
     def upper_text(self):
         return "" if self.upper is None else f"{self.upper:.{self.upper_places}f}"
+
+
+def _limit_constraints(kind):
+    return [
+        models.UniqueConstraint(
+            fields=("study", "test_code", "unit", "version"), name=f"study_{kind}_version"
+        ),
+        models.CheckConstraint(
+            condition=(Q(lower__isnull=False) | Q(upper__isnull=False))
+            & Q(
+                lower__lte=F("upper"),
+                lower_places__lte=MAX_DECIMALS,
+                upper_places__lte=MAX_DECIMALS,
+            ),
+            name=f"study_{kind}_limits",
+        ),
+        models.CheckConstraint(
+            condition=Q(version__gt=0, source__in=RangeSource.values)
+            & ~Q(reason="")
+            & ~Q(unit="")
+            & ~Q(test_code=""),
+            name=f"study_{kind}_evidence",
+        ),
+    ]
+
+
+class ReferenceRange(NumericLimits):
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="reference_ranges")
+
+    class Meta:
+        default_permissions = ()
+        constraints = _limit_constraints("range")
+
+
+class AlertLimit(NumericLimits):
+    study = models.ForeignKey(Study, on_delete=models.PROTECT, related_name="alert_limits")
+
+    class Meta:
+        default_permissions = ()
+        constraints = _limit_constraints("alert_limit")
 
 
 class SiteTestDecision(models.Model):

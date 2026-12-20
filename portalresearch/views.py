@@ -29,6 +29,7 @@ from results.site_results import (
     reviewable,
     site_results,
     unseen_corrections,
+    visit_results,
 )
 from specimens.forms import AnswerForm, DispatchForm
 from specimens.selectors import current_arrival, portal_discrepancies, portal_specimens
@@ -110,8 +111,7 @@ def visit_detail(request, pk):
             "list_url": reverse("research-portal", query=return_list_params(request, VisitFilter)),
         }
         if has_site_results(user):
-            rows = site_results(user).filter(specimen__visit=visit).order_by("requirement_id")
-            context["site_results"] = hydrate_results(rows)
+            context["site_results"] = visit_results(user, visit)
         if hasattr(visit, "shipment"):
             context["questions"] = (
                 portal_discrepancies(user)

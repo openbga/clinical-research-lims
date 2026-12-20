@@ -37,7 +37,7 @@
       {% fact label=_("Title") value=study.title %}
       {% fact label=_("Sponsor") value=study.sponsor %}
       {% fact label=_("Participants") %}<a href="{% url 'participant-list' study.pk %}">{% blocktranslate with count=participant_count %}Participants ({{ count }}){% endblocktranslate %}</a>{% endfact %}
-      {% if can_manage %}{% fact label=_("Numeric tests") %}<a href="{% url 'study-ranges' study.pk %}">{% translate "Reference ranges" %}</a>{% endfact %}{% endif %}
+      {% if can_manage %}{% fact label=_("Numeric tests") %}<a href="{% url 'study-ranges' study.pk %}">{% translate "Reference ranges" %}</a> · <a href="{% url 'study-alert-limits' study.pk %}">{% translate "Alert limits" %}</a>{% endfact %}{% endif %}
       {% if can_manage %}{% fact label=_("Site portal") %}<a href="{% url 'study-site-results' study.pk %}">{% translate "Site results" %}</a>{% endfact %}{% endif %}
       {% if can_transfer %}{% fact label=_("Sponsor data") %}<a href="{% url 'transfer-study' study.pk %}">{% translate "Study transfers" %}</a>{% endfact %}{% endif %}
       {% fact label=_("Participant visits") %}<a href="{{ visits_url }}">{% translate "Study visits" %}</a>{% endfact %}

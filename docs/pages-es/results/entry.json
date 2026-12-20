@@ -49,7 +49,7 @@
       "paragraphs": [
         "Los resultados numéricos usan los límites del estudio, la prueba y la unidad en la fecha de obtención. Si se desconoce la hora de obtención, se muestra y utiliza la fecha de recepción.",
         "Bajo indica un valor inferior al límite inferior y Alto un valor superior al límite superior. Dentro del intervalo incluye los límites. Sin intervalo indica que no se aplicaron límites. La comparación no determina la calidad ni la importancia clínica.",
-        "Compruebe el indicador al escribir. Al modificar, compare el intervalo registrado con el de la nueva revisión. Si cambia mientras trabaja, vuelva a abrir el formulario."
+        "Compruebe el indicador al escribir. Al modificar, compare el intervalo registrado con el de la nueva revisión. Si cambia mientras trabaja, vuelva a abrir el formulario. Cada envío numérico también comprueba límites de alerta independientes para la misma fecha. Si se rebasa un límite, el valor entra en la cola de notificaciones de revisión. Si cambian los límites aplicables, vuelva a confirmar."
       ]
     },
     {
@@ -93,7 +93,7 @@
         },
         {
           "label": "Guardar resultado o Guardar revisión",
-          "description": "Guarda el registro junto con su cuenta y la hora. Una modificación debe cambiar el valor, la precisión, el intervalo de referencia o el estado del control de calidad. Si se guardó primero otro registro, vuelva a abrir la ficha y compare la última revisión antes de registrar la suya. Cancelar conserva la ficha sin cambios."
+          "description": "Guarda el registro junto con su cuenta y la hora. Una modificación debe cambiar el valor, la precisión, el intervalo de referencia, los límites de alerta o el estado del control de calidad. Si se guardó primero otro registro, vuelva a abrir la ficha y compare la última revisión antes de registrar la suya. Cancelar conserva la ficha sin cambios."
         }
       ]
     }

@@ -3,6 +3,7 @@
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from decimal import Decimal
 from secrets import token_urlsafe
 from threading import Barrier
 
@@ -17,13 +18,16 @@ from clients.models import ClientSite, PortalAccess
 from core import release_signing
 from core.models import AccessCapacity, AccessRecord, AuditEvent
 from results.acknowledgements import mark_seen
+from results.alerts import record_notification
 from results.models import CorrectionAcknowledgement
-from results.services import decide_request, review_result, submit_result
+from results.services import decide_request, request_repeat, review_result, submit_result
 from results.site_results import outstanding_corrections, unseen_corrections
 from results.tests.factories import make_grouped_team, release_result, worker
+from results.tests.test_masking import masking_decisions
 from results.tests.test_ranges import limits, main
 from specimens.tests.factories import make_specimen
 from studies.models import StudyCloseout
+from studies.ranges import record_alert_limit
 from studies.site_results import set_recipient, set_visibility
 from studies.tests.factories import make_visit
 
@@ -245,6 +249,83 @@ def test_no_unreleased_value_or_reason_reaches_the_site(client, recipient, state
         page = client.get(url)
         assert b"92.100" not in page.content and b"Private" not in page.content
         assert team.detail_url not in page.content.decode()
+
+
+@pytest.mark.parametrize("report_alert", [True, False])
+def test_alert_follows_only_the_reported_observation(client, recipient, report_alert):
+    team = recipient
+    record_alert_limit(
+        actor=team.supervisor,
+        study_id=team.study.pk,
+        test_code="MX1",
+        unit="AU",
+        effective_on=timezone.localdate(team.specimen.received_at),
+        source="laboratory",
+        lower=None,
+        upper=Decimal("4.00"),
+        expected_version=0,
+        reason="Private limits",
+    )
+    entry = dict(actor=team.analyst, request_id=team.numeric.pk)
+    alert = submit_result(**entry, value="4.01", qc="pass", expected_revision=0)
+    notification = dict(actor=team.reviewer, result_id=alert.pk)
+    when = timezone.now()
+    record_notification(
+        **notification,
+        expected_version=0,
+        notified=True,
+        contact_role="Private role",
+        channel="telephone",
+        notified_at=when,
+        read_back=True,
+        note="Private details",
+    )
+    for url in (team.list_url, team.visit_url):
+        text = main(client.get(url))
+        assert b"Alert value" not in text and b"Telephone" not in text and b"4.01 AU" not in text
+    assert client.get(team.detail_url).status_code == 404
+
+    repeat = request_repeat(**entry, expected_revision=1, category="qc")
+    second = submit_result(
+        **entry, repeat_id=repeat.pk, value="3.40", qc="pass", expected_revision=1, reason="Repeat"
+    )
+    review_result(
+        actor=team.reviewer,
+        request_id=team.numeric.pk,
+        decision="release",
+        expected_revision=2,
+        reported_id=alert.pk if report_alert else second.pk,
+        reason="Private decision",
+    )
+    for url in (team.list_url, team.detail_url, team.visit_url):
+        text = main(client.get(url))
+        assert (b"4.01 AU" in text) == report_alert
+        assert (b"Alert value" in text) == report_alert
+        assert b"Private" not in text
+        if url == team.visit_url:
+            assert (b"Telephone" in text) == report_alert
+            assert (b"Site notified" in text) == report_alert
+            if report_alert:
+                assert timezone.localtime(when).strftime("%Y-%m-%d %H:%M %Z").encode() in text
+    if not report_alert:
+        return
+
+    record_notification(
+        **notification,
+        expected_version=1,
+        notified=False,
+        reason="Private reason",
+        correction_reason="Private correction",
+    )
+    visit = main(client.get(team.visit_url))
+    assert b"Alert value" in visit and b"Private" not in visit
+    assert b"Site notified" not in visit and b"Telephone" not in visit
+
+    masking_decisions(team)()
+    assert client.get(team.detail_url).status_code == 404
+    for url in (team.list_url, team.visit_url):
+        text = main(client.get(url))
+        assert b"Alert value" not in text and b"4.01 AU" not in text
 
 
 def corrected(team):

@@ -1,0 +1,69 @@
+{
+  "id": "results-alert-list",
+  "routes": [
+    "alert-list"
+  ],
+  "title": "Alert values to notify",
+  "purpose": "Find submitted results beyond an alert limit and check notification status.",
+  "summary": "Reviewers and supervisors see one row per alert revision. The queue starts with those that still need a notification record.",
+  "tasks": [
+    {
+      "title": "Find an alert",
+      "steps": [
+        "Enter a barcode, study code or test code in [[Search]] and select [[Apply]].",
+        "Check the site and test, then select the barcode and revision."
+      ]
+    },
+    {
+      "title": "Check a prior notification",
+      "steps": [
+        "Choose [[All statuses]] under [[Status]] and select [[Apply]].",
+        "Open the revision to see the notification history."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A hold, repeat or later correction leaves the original alert in the queue until you record an outcome.",
+    "Recording why the site was not notified also clears the alert from the default queue.",
+    "The application sends no messages to the site."
+  ],
+  "sections": [
+    {
+      "title": "Scope, columns and filters",
+      "items": [
+        {
+          "label": "Study",
+          "description": "Reviewers and laboratory supervisors can filter their assigned studies by study code. Administrators work across studies. Protected tests require a current named grant. Rows and counts exclude inaccessible alerts."
+        },
+        {
+          "label": "Specimen",
+          "description": "The barcode and revision open the submitted measurement. Test shows the local code and Site gives the participant’s site. Entered is the result entry time in laboratory time, oldest first by default. Opening the list records access to the displayed revisions."
+        },
+        {
+          "label": "Status",
+          "description": "To notify means no record yet. An empty queue means no pending alerts in scope. Notified and Not notified follow the latest record for that revision. All statuses includes pending and completed work."
+        },
+        {
+          "label": "Search",
+          "description": "Search matches part of a barcode, study code or test code regardless of case. Apply combines filters. Invalid filters show no rows. Clear all restores the pending queue. On a phone use Filter and sort."
+        },
+        {
+          "label": "Columns",
+          "description": "Select a heading to sort or reverse the filtered list. Choose columns and their order, and 25, 50 or 100 rows per page. The application remembers these settings."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "results/urls.py",
+    "results/alert_views.py",
+    "results/alert_forms.py",
+    "results/alerts.py",
+    "results/models.py",
+    "results/tests/test_alert_views.py",
+    "results/templates/results/alerts.html",
+    "core/lists.py",
+    "core/grids.py",
+    "results/templates/results/_alert_status.html"
+  ]
+}

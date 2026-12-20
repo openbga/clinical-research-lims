@@ -1,0 +1,65 @@
+{
+  "id": "results-alert-detail",
+  "routes": [
+    "alert-detail"
+  ],
+  "title": "Alert value",
+  "purpose": "Check one submitted revision and its site notification history.",
+  "summary": "Check the test, site and measurement before recording whether the site was notified. Each revision keeps its own history.",
+  "tasks": [
+    {
+      "title": "Record the outcome",
+      "steps": [
+        "Check the study, site, participant code, visit and revision.",
+        "Select [[Record notification]] and enter what happened."
+      ]
+    },
+    {
+      "title": "Correct a notification",
+      "steps": [
+        "Check the latest entry at the end of the history.",
+        "Select [[Correct notification]] and give the reason for the change."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A later revision may have a different value. The alert stays with the original measurement.",
+    "Recording a notification neither contacts the site nor releases the result.",
+    "A locked study allows reading only."
+  ],
+  "sections": [
+    {
+      "title": "Revision and follow-up",
+      "items": [
+        {
+          "label": "Alert value",
+          "description": "The value and unit exceeded the upper limit or fell below the lower limit shown for the saved version. Check quality control and entry time. The test request link opens the complete test history."
+        },
+        {
+          "label": "Study visit",
+          "description": "The study, site, participant code and visit identify the destination. Reviewers and supervisors need study access. Administrators may work across studies. A protected test also needs a named grant."
+        },
+        {
+          "label": "Record notification",
+          "description": "An empty history means the alert awaits a record and blocks closeout. The action opens the form for this revision. Once recorded, Correct notification adds another entry with a reason. Both actions require an open study."
+        },
+        {
+          "label": "History",
+          "description": "The latest entry determines the status. Each entry shows who recorded it and when, any note and correction reason, and either the contact or role, channel, notification time and read-back status, or why no notification was made. Times are laboratory local time. Access is recorded."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "results/urls.py",
+    "results/alert_views.py",
+    "results/alert_forms.py",
+    "results/alerts.py",
+    "results/models.py",
+    "results/tests/test_alert_views.py",
+    "results/templates/results/alert_detail.html",
+    "results/ranges.py",
+    "results/templates/results/_notification.html",
+    "results/templates/results/_alert_status.html"
+  ]
+}

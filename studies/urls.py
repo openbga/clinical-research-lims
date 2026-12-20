@@ -8,9 +8,29 @@ urlpatterns = [
     path("<int:pk>/", views.study_detail, name="study-detail"),
     path("<int:pk>/laboratory-kits/", actions.enable_lab_kits, name="study-enable-lab-kits"),
     path("<int:pk>/metrics/", metric_views.overview, name="study-metrics"),
-    path("<int:pk>/ranges/", views.reference_ranges, name="study-ranges"),
+    path("<int:pk>/ranges/", views.numeric_limits, name="study-ranges"),
     path("<int:pk>/ranges/record/<int:target>/", actions.range_action, name="study-range-record"),
-    path("<int:pk>/ranges/correct/<int:target>/", actions.range_action, name="study-range-correct"),
+    path(
+        "<int:pk>/ranges/correct/<int:target>/",
+        actions.range_action,
+        {"correct": True},
+        name="study-range-correct",
+    ),
+    path(
+        "<int:pk>/alert-limits/", views.numeric_limits, {"alerts": True}, name="study-alert-limits"
+    ),
+    path(
+        "<int:pk>/alert-limits/record/<int:target>/",
+        actions.range_action,
+        {"alerts": True},
+        name="study-alert-limit-record",
+    ),
+    path(
+        "<int:pk>/alert-limits/correct/<int:target>/",
+        actions.range_action,
+        {"alerts": True, "correct": True},
+        name="study-alert-limit-correct",
+    ),
     path("<int:pk>/closeout/", closeout_views.study_closeout, name="study-closeout"),
     path("<int:pk>/site-results/", site_result_views.overview, name="study-site-results"),
     path(

@@ -132,6 +132,10 @@
           "description": "Test requests whose current result is held for quality review."
         },
         {
+          "label": "Alert values to notify",
+          "description": "Reviewers and supervisors see each alert revision still awaiting a notification record. Protected alerts require a current grant. Record the call or other contact, or explain why the site was not notified. No message is sent."
+        },
+        {
           "label": "Awaiting independent review",
           "description": "Test requests with a submitted result waiting for independent review. Staff who entered a revision on that request cannot review it."
         },
@@ -196,6 +200,7 @@
     }
   ],
   "sources": [
+    "results/alerts.py",
     "core/views.py",
     "core/announcements.py",
     "clients/permissions.py",

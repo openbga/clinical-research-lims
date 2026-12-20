@@ -69,6 +69,7 @@
     {
       "title": "Columns and controls",
       "items": [
+        {"label": "Alert values to notify", "description": "Reviewers and supervisors open the queue for submitted revisions beyond their study’s alert limits. Administrators can work across studies. Protected tests require a current named grant. Change the status filter to find previous notifications."},
         {"label": "Import results", "description": "Analysts and laboratory supervisors can import up to 100 first entries in an open assigned study. Administrators can import across open studies. Each row must match a published request you can access and that is awaiting entry. Independent review is required for release. The action appears when you have an open study available for entry."},
         {"label": "Instrument files", "description": "Opens the INS1 receipt list for an analyst, laboratory supervisor or administrator with access to files in at least one study. For any study with protected tests, a current named grant is required for all its instrument files and receipts, including locked study records. New checks require an open study."},
         {"label": "Specimen", "description": "Opens the request for that test. The link includes the test code when multiple requests share the barcode. This column stays visible. Masked means you need a current named grant to see values, reasons and history."},
@@ -81,5 +82,5 @@
       ]
     }
   ],
-  "sources": ["results/ranges.py", "results/tests/test_ranges.py", "studies/forms.py", "studies/locking.py", "results/urls.py", "results/instrument_views.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/services.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
+  "sources": ["results/alert_views.py", "results/ranges.py", "results/tests/test_ranges.py", "studies/forms.py", "studies/locking.py", "results/urls.py", "results/instrument_views.py", "results/views.py", "results/permissions.py", "results/selectors.py", "results/services.py", "results/forms.py", "results/templates/results/worklist.html", "results/tests/test_views.py", "results/templates/results/import.html", "results/csv_entry.py", "results/tests/test_import.py", "studies/permissions.py", "specimens/selectors.py", "core/lists.py", "core/grids.py", "templates/includes/grid_toolbar.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

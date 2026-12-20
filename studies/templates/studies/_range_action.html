@@ -3,5 +3,5 @@
 {% if item.replacement %}
   {% blocktranslate with version=item.replacement.version %}Replaced by version {{ version }}{% endblocktranslate %}
 {% elif not study.locked %}
-  <a class="btn btn-sm btn-outline-secondary" href="{% url 'study-range-correct' study.pk item.pk %}">{% translate "Correct range" %}<span class="visually-hidden"> {{ item.test_code }} {{ item.unit }} · {% blocktranslate with version=item.version %}Version {{ version }}{% endblocktranslate %}</span></a>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url correct_route study.pk item.pk %}">{{ correct_label }}<span class="visually-hidden"> {{ item.test_code }} {{ item.unit }} · {% blocktranslate with version=item.version %}Version {{ version }}{% endblocktranslate %}</span></a>
 {% endif %}

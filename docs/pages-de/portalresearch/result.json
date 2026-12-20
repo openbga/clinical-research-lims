@@ -28,7 +28,8 @@
     "Bei [[Korrektur läuft]] sehen Sie weiterhin den zuletzt vom Labor freigegebenen Wert.",
     "[[Kein Ergebnis berichtet]] bedeutet, dass das Labor den Auftrag ohne Ergebnis geschlossen hat. Der Grund bleibt intern.",
     "Wenn ein Ergebnis fehlt, lassen Sie das Labor Ihren Zugriff und die Freigabe des Tests für Prüfzentren prüfen.",
-    "Jeder Empfänger bestätigt einzeln. Nach Ihrer Bestätigung verschwindet diese Revision aus Ihrer Liste und aus der Liste des Labors für Ihr Konto."
+    "Jeder Empfänger bestätigt einzeln. Nach Ihrer Bestätigung verschwindet diese Revision aus Ihrer Liste und aus der Liste des Labors für Ihr Konto.",
+    "[[Alarmwert]] allein bestätigt keine Benachrichtigung. Öffnen Sie die Visite, um zu prüfen, wie und wann das Labor das Prüfzentrum benachrichtigt hat."
   ],
   "sections": [
     {
@@ -49,6 +50,10 @@
         {
           "label": "Wert, Kein Ergebnis berichtet",
           "description": "Messwert und Einheit, Text oder Code wie erfasst. Bei einem geschlossenen Auftrag bleiben Wert und Grund leer."
+        },
+        {
+          "label": "Alarmwert",
+          "description": "Der aktuell freigegebene Messwert lag unter der unteren oder über der oberen Alarmgrenze für diesen Test."
         },
         {
           "label": "Referenzbereich",
