@@ -99,6 +99,14 @@
         {
           "label": "Outside window",
           "description": "The collection date was earlier or later than the planned window in the recorded time zone. Each declared barcode opens a separate timing query. The original timing stays visible after review."
+        },
+        {
+          "label": "Report consent withdrawal",
+          "description": "Send the withdrawal date and verify the participant code for all visits in this study, even after lock. The laboratory reviews the notice before deciding what happens to the samples."
+        },
+        {
+          "label": "Last reported withdrawal date, Awaiting laboratory review",
+          "description": "The most recent notice for this participant in the study shows the date supplied by the site. While a notice awaits review, the action is hidden. The laboratory keeps its decision and reason private."
         }
       ]
     },
@@ -278,6 +286,9 @@
     "specimens/tests/test_kit_tracing.py",
     "portalresearch/report_views.py",
     "results/site_reports.py",
-    "templates/layouts/portal.html"
+    "templates/layouts/portal.html",
+    "portalresearch/withdrawals.py",
+    "portalresearch/withdrawal_views.py",
+    "portalresearch/tests/test_withdrawals.py"
   ]
 }

@@ -6,7 +6,7 @@ from django.utils import timezone
 
 from accounts.models import User
 
-from . import services, storage
+from . import disposition, services, storage
 from .models import Specimen
 
 
@@ -146,4 +146,30 @@ def seed_records(ctx):
             column=1,
         )
         retained.refresh_from_db()
+    # One participant with two retained containers for the withdrawal journey.
+    orbit = ctx.created["studies"]["ORBIT-02"]
+    disposition.record_retention(
+        actor=User.objects.get(username="demo_study_manager"),
+        study_id=orbit.pk,
+        kind="instruction",
+        agreement="RET-02",
+        expected_previous=None,
+    )
+    box = storage.create_box(actor=supervisor, unit_id=freezer.pk, code="BOX-3", rows=4, columns=5)
+    for column, item in enumerate(
+        orbit.participants.get().visits.get(plan__day=1).specimens.order_by("barcode"), 1
+    ):
+        storage.store(
+            actor=receiver,
+            specimen_id=item.pk,
+            expected_revision=item.revision,
+            occurred_at=now,
+            unit_id=freezer.pk,
+            box_id=box.pk,
+            row=1,
+            column=column,
+            reason="Archive agreement RET-02"
+            if item.requirement.storage_condition != freezer.condition
+            else "",
+        )
     ctx.created["specimens"] = accepted

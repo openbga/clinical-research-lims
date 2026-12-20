@@ -191,6 +191,44 @@ container.
 5. In **Custody**, open **Study inventory** and check the returned barcode. The CSV covers all
    containers currently in storage for that study. The application records each download.
 
+## Record specimen disposition
+
+Use a fresh demo for this example. In **Studies**, open **ORBIT-02**. The retention
+rule is **Until a sponsor instruction** under agreement `RET-02`. Study managers and
+supervisors can record a date, a wait for instructions or a number of years after
+study lock. Corrections require a reason and an open study. Dates never trigger
+automatic destruction.
+
+1. As the site coordinator (`demo_client`), open the baseline visit for `O-001`.
+   Choose **Report consent withdrawal**, enter the same participant code and
+   today's date and submit. Keep the consent record at the site.
+2. As **Study manager**, open **Retention and disposition** from the study.
+   Check the withdrawal notice and use **Record instruction** in its row. Enter
+   `WD-26`, leave specimen types blank and select **Destroy**. If no instruction
+   is appropriate, use **Close without instruction** and explain why.
+3. As a different **Laboratory supervisor**, open `WD-26`. Check the scope,
+   action and both barcodes in `BOX-3`, then **Approve instruction**. Approval
+   covers the whole list. Check all pages before approving.
+4. As the supervisor or receiving staff, use **Record disposition** on each
+   container. In this example, enter the witness code `W-09` and confirm the
+   action. Check that both positions are free and each barcode still shows its
+   custody history. The released results remain on file.
+
+A notice alone leaves the containers available. Review it promptly. Saving an
+instruction fixes its scope to matching accepted containers and aliquots at that
+time, including those outside storage. Later arrivals need a separate instruction.
+A manager or supervisor can also record a separate instruction for a study, site
+or participant. Each can cover selected specimen types. Return goes to the original
+site and shipment requires a named destination. No shipping paperwork is created.
+
+An instruction blocks aliquoting, transfers of custody, removal for analysis,
+first result entry and new repeat requests immediately. Staff can still move the
+containers within storage until disposition. Corrections and independent review
+of existing observations remain available on open studies. A previously requested
+repeat requires confirmation that the measurement preceded the instruction. Without
+such a measurement the repeat stays pending and blocks closeout. Instructions and
+completed actions are permanent. Check the scope before saving.
+
 ## One visit from site to sponsor
 
 Use the follow-up visit for participant `O-001` on `ORBIT-02`. It is scheduled for the reset
@@ -590,7 +628,8 @@ Select **Lock study**, enter a **Reason** and confirm. If the study changes befo
 select **Review current checklist** and check it again before starting a new decision. Once
 locked, authorized laboratory and site users can still read the records their access covers.
 Receiving staff can still record [storage movements](#find-a-retained-specimen) for
-accepted containers and aliquots. Authorized staff can still download archived sponsor files.
+accepted containers and aliquots. Sites can still send withdrawal notices and the laboratory can
+[review notices and record disposition](#record-specimen-disposition). Authorized staff can still download archived sponsor files.
 Study managers and supervisors can suspend staff assignments and site links within their
 study scope, and administrators can do so across studies. Adding or restoring an assignment or link requires an open study.
 

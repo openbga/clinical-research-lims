@@ -1,0 +1,58 @@
+{
+  "id": "specimens-disposition-detail",
+  "routes": [
+    "disposition-detail"
+  ],
+  "title": "Disposition instruction",
+  "purpose": "Review the exact containers and follow each action.",
+  "summary": "Check the instruction before approving it or recording what happened to a container.",
+  "tasks": [
+    {
+      "title": "Approve an instruction",
+      "steps": [
+        "Check the source, scope, action, destination and all pages of barcodes.",
+        "As a different supervisor, select [[Approve instruction]]."
+      ]
+    },
+    {
+      "title": "Record a completed action",
+      "steps": [
+        "Check the site, storage position and barcode.",
+        "Select [[Record disposition]] for that barcode."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Approval covers every page.",
+    "Only receiving staff and supervisors record completed actions.",
+    "A completed action frees the storage position."
+  ],
+  "sections": [
+    {
+      "title": "Status",
+      "paragraphs": [
+        "The reference identifies the instruction. Check the study code, action, source, scope, optional type list and shipment destination. The page shows the author and approval account with times. Approval is final and does not remove containers."
+      ]
+    },
+    {
+      "title": "Containers",
+      "paragraphs": [
+        "Open a barcode for custody history. Rows show participant, site, type and current storage in barcode order, 25 per page by default. After approval each completed row shows the time and account plus any witness or method. Completion requires every row."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/disposition_forms.py",
+    "specimens/disposition.py",
+    "specimens/models.py",
+    "specimens/permissions.py",
+    "specimens/tests/test_disposition_pages.py",
+    "specimens/tests/test_disposition.py",
+    "specimens/templates/specimens/instruction.html",
+    "studies/permissions.py",
+    "portalresearch/withdrawals.py",
+    "results/services.py"
+  ]
+}

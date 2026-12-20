@@ -15,6 +15,7 @@
 {% block content %}
 {% translate "Returned for correction" context "single result" as returned_label %}
 {% if locked %}{% include "studies/_locked.html" only %}{% endif %}
+{% if specimen.disposition_item %}{% notice tone="hold" label=_("Disposition") %}{% translate "This container is covered by a disposition instruction." %}{% endnotice %}{% endif %}
 {% if test_request.is_masked %}
   {% notice tone="info" label=_("Masked") %}{% translate "You can see the status of this test. Ask a study manager for access to protected results." %}{% endnotice %}
 {% elif test_request.result_state == "repeat" %}

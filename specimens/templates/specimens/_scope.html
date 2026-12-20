@@ -1,0 +1,3 @@
+{% load i18n %}
+{% if instruction.participant_id %}{% translate "Participant code" %} · {{ instruction.participant.code }}{% elif instruction.site_id %}{% translate "Study site code" %} · {{ instruction.site.code }}{% else %}{% translate "Whole study" %}{% endif %}
+{% if instruction.specimen_types %} · {{ instruction.specimen_types|join:", " }}{% endif %}

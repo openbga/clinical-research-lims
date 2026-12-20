@@ -1,0 +1,62 @@
+{
+  "title": "Enregistrer la règle de conservation",
+  "purpose": "Enregistrez l’accord avec le promoteur qui fixe la durée de conservation des échantillons de cette étude.",
+  "summary": "Indiquez combien de temps le laboratoire conserve les échantillons de l’étude ou corrigez les conditions en vigueur.",
+  "tasks": [
+    {
+      "title": "Enregistrer la durée convenue",
+      "steps": [
+        "Vérifiez le code de l’étude et indiquez la [[Référence de l’accord]].",
+        "Sélectionnez la [[Règle de conservation]] et indiquez la date ou le nombre d’années si nécessaire.",
+        "Sélectionnez [[Enregistrer la règle de conservation]]."
+      ]
+    },
+    {
+      "title": "Corriger un accord",
+      "steps": [
+        "Modifiez les conditions ou la référence et indiquez un [[Motif]].",
+        "Sélectionnez [[Corriger la règle de conservation]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Pour [[Jusqu’à réception d’une instruction du promoteur]], laissez la date et le nombre d’années vides.",
+    "La fin de la période de conservation ne déclenche jamais de destruction automatique.",
+    "Chaque correction conserve les règles antérieures dans l’historique de l’étude."
+  ],
+  "sections": [
+    {
+      "title": "Accord et durée",
+      "items": [
+        {
+          "label": "Référence de l’accord",
+          "description": "Obligatoire. Utilisez le code de l’accord, limité à 120 caractères. Omettez les noms et les données personnelles."
+        },
+        {
+          "label": "Règle de conservation",
+          "description": "Choisissez pour toute l’étude une date fixe, une instruction du promoteur ou un nombre d’années à compter du verrouillage de l’étude."
+        },
+        {
+          "label": "Conserver jusqu’au",
+          "description": "Obligatoire uniquement pour « Jusqu’à une date donnée ». Sinon, laissez ce champ vide."
+        },
+        {
+          "label": "Années après le verrouillage de l’étude",
+          "description": "Pour une durée à compter du verrouillage, saisissez un nombre entier de 1 à 32767. Laissez le champ vide dans les autres cas."
+        },
+        {
+          "label": "Motif",
+          "description": "Visible et obligatoire uniquement pour une correction. Expliquez la modification en 500 caractères maximum. Omettez les détails sur les participants et les échantillons."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Les responsables d’étude et de la supervision du laboratoire peuvent enregistrer une règle pour les études qui leur sont attribuées. Les administrateurs peuvent le faire pour toutes les études. Le verrouillage empêche tout ajout ou toute correction.",
+        "Vérifiez le code et le titre de l’étude. Une correction reprend les valeurs actuelles et exige une modification. Après enregistrement, la règle la plus récente apparaît en tête dans Conservation et devenir. Le devenir des échantillons exige une instruction approuvée distincte.",
+        "Si une autre personne a enregistré une règle entre-temps, rouvrez le formulaire et comparez les conditions en vigueur. Pour quitter sans enregistrer, sélectionnez Annuler puis, si nécessaire, Ignorer les modifications."
+      ]
+    }
+  ]
+}

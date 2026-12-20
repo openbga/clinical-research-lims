@@ -13,7 +13,7 @@ from studies.permissions import lock_study_scope
 
 from .models import CustodyEvent, Specimen, StorageBox, StoragePlacement, StorageUnit
 from .permissions import RECEIVE_ROLES, STORAGE_MANAGERS
-from .services import STALE, _check_time, _movement, _text, _touch
+from .services import STALE, _check_time, _movement, _require_available, _text, _touch
 
 
 def _manager(actor):
@@ -106,7 +106,7 @@ def retire_box(*, actor, box_id, reason):
 
 
 def _container(actor, specimen_id, expected_revision, occurred_at):
-    # Storage alone remains writable after closeout. Serialize with assignment
+    # Storage remains writable after closeout. Serialize with assignment
     # changes and invalidate any pending closeout confirmation as usual.
     study_id = (
         Specimen.objects.filter(pk=specimen_id)
@@ -116,11 +116,13 @@ def _container(actor, specimen_id, expected_revision, occurred_at):
     study = lock_study_scope(actor, study_id, *RECEIVE_ROLES)
     specimen = (
         Specimen.objects.select_for_update(of=("self",))
-        .select_related("requirement", "parent__requirement")
+        .select_related("requirement", "parent__requirement", "disposition_item__execution")
         .get(pk=specimen_id, visit__participant__study=study)
     )
     if specimen.revision != expected_revision:
         raise ValidationError(STALE)
+    if hasattr(getattr(specimen, "disposition_item", None), "execution"):
+        raise ValidationError(_("Disposition has already been recorded for this container."))
     if not specimen.can_store:
         raise ValidationError(_("Only an accepted container or aliquot can enter storage."))
     latest = specimen.custody_events.last()
@@ -159,7 +161,11 @@ def _position(unit, box_id, row, column, occurred_at):
             CustodyEvent.objects.filter(
                 specimen_id=previous.specimen_id,
                 pk__gt=previous.pk,
-                kind__in=(CustodyEvent.Kind.MOVE, CustodyEvent.Kind.TAKE_OUT),
+                kind__in=(
+                    CustodyEvent.Kind.MOVE,
+                    CustodyEvent.Kind.TAKE_OUT,
+                    CustodyEvent.Kind.DISPOSE,
+                ),
             )
             .order_by("pk")
             .values_list("occurred_at", flat=True)
@@ -220,6 +226,7 @@ def take_out(*, actor, specimen_id, expected_revision, occurred_at, location):
     actor = hold_actor(actor)
     specimen = _container(actor, specimen_id, expected_revision, occurred_at)
     current = getattr(specimen, "placement", None)
+    _require_available(specimen)
     if current is None:
         raise ValidationError(_("This container is not in storage."))
     location = _text(location, "location", 120)

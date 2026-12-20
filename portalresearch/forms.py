@@ -4,6 +4,8 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from core.forms import SearchFilter
+from specimens.forms import SpecimenForm
+from studies.forms import DATE, reason_field
 from studies.models import Visit
 
 
@@ -65,3 +67,16 @@ class ResultFilter(SearchFilter):
             ("", _("All visits")),
             *((str(pk), " · ".join(filter(None, labels))) for pk, *labels in plans),
         ]
+
+
+class WithdrawalForm(SpecimenForm):
+    participant_code = forms.CharField(
+        label=_("Participant code"),
+        max_length=40,
+        help_text=_("Confirm the code shown above. Keep names and consent records at your site."),
+    )
+    withdrawn_on = forms.DateField(label=_("Withdrawal date"), widget=DATE)
+
+
+class DeclineWithdrawalForm(SpecimenForm):
+    reason = reason_field()

@@ -41,7 +41,10 @@ line. Its barcode, when supplied, and custody history are shared by all its test
 The laboratory can track an accepted container or aliquot in a **storage unit** or a
 specific position in one of its boxes. Moving a container into a unit with a different
 condition from the protocol requires a reason. The [study inventory](workflows.md#find-a-retained-specimen)
-shows the containers currently in storage.
+shows the containers currently in storage. A study can record retention terms and
+[disposition instructions](workflows.md#record-specimen-disposition). A site can
+notify the laboratory of withdrawal by participant code and date. The site keeps
+the consent record.
 
 A **test request** is the work for one published test on an expected container. Eligible
 requests have independent entry, review and release histories. An authorized independent
@@ -74,7 +77,7 @@ current release. A correction or reissue links to the earlier delivery of the sa
 test request. One barcode can appear on several rows with distinct mapped test codes.
 
 A **study lock** makes the laboratory study records read-only under their existing access
-rules. Staff can still record storage movements and restrict access. Closeout checks
+rules. Storage movements, access restrictions, withdrawal notices and disposition remain available. Closeout checks
 that visit and specimen work is settled, each eligible test request is released or closed
 without a result, transfers and acknowledgement reviews are complete,
 and the sponsor has accepted each current release. Decisions record who locked or

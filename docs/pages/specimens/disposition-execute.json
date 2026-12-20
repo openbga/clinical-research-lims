@@ -1,0 +1,82 @@
+{
+  "id": "specimens-disposition-execute",
+  "routes": [
+    "disposition-execute"
+  ],
+  "title": "Record disposition",
+  "purpose": "Record the action you carried out on one container under an approved instruction.",
+  "summary": "Check the barcode and record when you destroyed, returned or shipped this container. Saving permanently removes it from storage.",
+  "tasks": [
+    {
+      "title": "Record a completed action",
+      "steps": [
+        "Match the study, site, barcode and action to the instruction. Check the destination for a shipment.",
+        "Check [[Disposition time]]. For destruction, enter a [[Witness code]] or [[Destruction method]].",
+        "Confirm that you carried out the action and select [[Record disposition]]."
+      ]
+    },
+    {
+      "title": "Check the recorded action",
+      "steps": [
+        "On the instruction, find the barcode and check the time and account under [[Disposition]].",
+        "Open the barcode and check the latest event under [[Custody]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The instruction fixes the action. Cancel if the barcode or action differs.",
+    "Each container and aliquot needs its own entry. You cannot record the same one twice.",
+    "You can still record disposition after study lock. Earlier custody events and released results remain available."
+  ],
+  "sections": [
+    {
+      "title": "Action and evidence",
+      "items": [
+        {
+          "label": "Disposition time",
+          "description": "Required. The default is the current laboratory time. Enter the actual local date and time, no earlier than the approval minute or the latest custody event. Future times are refused."
+        },
+        {
+          "label": "Witness code",
+          "description": "For destruction only. Enter the witness’s code, up to 120 characters. Omit names and personal details. This field is required if the method is blank."
+        },
+        {
+          "label": "Destruction method",
+          "description": "For destruction only. Enter the method in up to 120 characters. Required if the witness code is blank. You can provide both."
+        },
+        {
+          "label": "I carried out this action on the container shown.",
+          "description": "Required. Check the study code and title, site, barcode, instruction reference, action and any destination. Your account identifies who carried out the action."
+        }
+      ]
+    },
+    {
+      "title": "Access and changes",
+      "paragraphs": [
+        "Accessioning and client services staff and laboratory supervisors can act on assigned studies, including locked studies. Administrators can act on all studies. A supervisor other than the person who recorded the instruction must approve it first.",
+        "Record disposition adds a permanent custody event, frees any occupied position and returns you to the instruction. The container cannot go back into storage. This action preserves earlier records and does not arrange shipping.",
+        "If the container changed, reopen the instruction and check the barcode again. Completed rows no longer offer the action. To leave without saving, select Cancel and, if prompted, Discard changes."
+      ]
+    }
+  ],
+  "sources": [
+    "specimens/disposition_urls.py",
+    "specimens/disposition_views.py",
+    "specimens/disposition_forms.py",
+    "specimens/disposition.py",
+    "specimens/models.py",
+    "specimens/services.py",
+    "specimens/permissions.py",
+    "studies/permissions.py",
+    "accounts/roles.py",
+    "specimens/templates/specimens/disposition_form.html",
+    "templates/includes/form_page.html",
+    "templates/includes/form_actions.html",
+    "specimens/tests/test_disposition.py",
+    "specimens/forms.py",
+    "specimens/storage.py",
+    "specimens/templates/specimens/instruction.html",
+    "specimens/templates/specimens/detail.html",
+    "e2e/test_disposition.py"
+  ]
+}

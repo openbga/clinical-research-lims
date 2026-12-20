@@ -1,0 +1,58 @@
+{
+  "title": "Enregistrer le devenir",
+  "purpose": "Enregistrez l’action effectuée sur un contenant selon une instruction approuvée.",
+  "summary": "Vérifiez le code-barres et indiquez quand vous avez détruit, renvoyé ou expédié ce contenant. L’enregistrement le retire définitivement du stock.",
+  "tasks": [
+    {
+      "title": "Enregistrer une action effectuée",
+      "steps": [
+        "Vérifiez que l’étude, le centre, le code-barres et l’action correspondent à l’instruction. Pour un envoi, vérifiez la destination.",
+        "Vérifiez [[Date et heure de l’action]]. En cas de destruction, indiquez le [[Code du témoin]] ou la [[Méthode de destruction]].",
+        "Confirmez que vous avez effectué l’action et sélectionnez [[Enregistrer le devenir]]."
+      ]
+    },
+    {
+      "title": "Vérifier l’action enregistrée",
+      "steps": [
+        "Dans l’instruction, recherchez le code-barres et vérifiez l’heure et le compte sous [[Devenir]].",
+        "Ouvrez le code-barres et vérifiez le dernier événement sous [[Garde]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "L’instruction détermine l’action. Annulez si le code-barres ou l’action diffère.",
+    "Chaque contenant et chaque aliquote nécessitent une saisie distincte. Une deuxième saisie pour le même contenant est impossible.",
+    "Vous pouvez enregistrer le devenir après le verrouillage de l’étude. Les événements de garde et les résultats déjà libérés restent disponibles."
+  ],
+  "sections": [
+    {
+      "title": "Action et justificatifs",
+      "items": [
+        {
+          "label": "Date et heure de l’action",
+          "description": "Obligatoire. L’heure actuelle du laboratoire s’affiche par défaut. Indiquez la date et l’heure locales réelles. Elles ne peuvent précéder la minute de l’approbation ou le dernier événement de garde, ni être dans le futur."
+        },
+        {
+          "label": "Code du témoin",
+          "description": "Pour une destruction uniquement. Indiquez le code du témoin, limité à 120 caractères. Omettez les noms et les données personnelles. Ce code est obligatoire en l’absence de méthode."
+        },
+        {
+          "label": "Méthode de destruction",
+          "description": "Pour une destruction uniquement. Décrivez la méthode en 120 caractères maximum. Elle est obligatoire sans code de témoin. Vous pouvez renseigner les deux champs."
+        },
+        {
+          "label": "J’ai effectué cette action sur le contenant indiqué.",
+          "description": "Obligatoire. Vérifiez le code et le titre de l’étude, le centre, le code-barres, la référence de l’instruction, l’action et la destination éventuelle. Votre compte identifie la personne qui a effectué l’action."
+        }
+      ]
+    },
+    {
+      "title": "Accès et modifications",
+      "paragraphs": [
+        "Le personnel de réception des échantillons et du service aux clients et les responsables de la supervision peuvent agir dans les études attribuées, même verrouillées. Les administrateurs le peuvent dans toutes les études. Un responsable de la supervision autre que l’auteur de l’instruction doit d’abord l’approuver.",
+        "Enregistrer le devenir ajoute un événement permanent à la garde, libère l’emplacement occupé et vous ramène à l’instruction. Le contenant ne peut plus être stocké. Les enregistrements antérieurs sont conservés. Cette action n’organise pas l’expédition.",
+        "Si la fiche du contenant a changé, rouvrez l’instruction et vérifiez le code-barres. Les lignes terminées ne proposent plus l’action. Pour quitter sans enregistrer, sélectionnez Annuler puis, si nécessaire, Ignorer les modifications."
+      ]
+    }
+  ]
+}

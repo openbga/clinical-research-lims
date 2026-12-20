@@ -1,0 +1,49 @@
+{
+  "title": "Signaler le retrait du consentement",
+  "purpose": "Informez le laboratoire du retrait du consentement d’un participant à toute utilisation ultérieure de ses échantillons.",
+  "summary": "Envoyez au laboratoire le code du participant et la date du retrait pour toutes ses visites dans cette étude. Conservez les documents de consentement originaux dans votre centre.",
+  "tasks": [
+    {
+      "title": "Envoyer un avis",
+      "steps": [
+        "Vérifiez l’étude et le centre. Saisissez le code affiché dans [[Code du participant]].",
+        "Saisissez la [[Date du retrait]] et sélectionnez [[Signaler le retrait du consentement]]."
+      ]
+    },
+    {
+      "title": "Vérifier un avis précédent",
+      "steps": [
+        "Sélectionnez [[Annuler]] pour revenir à la visite sans envoyer d’avis.",
+        "Consultez [[Dernière date de retrait signalée]]. Si la date est incorrecte, contactez le laboratoire."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Avec un accès en cours au centre, vous pouvez envoyer un avis après le verrouillage de l’étude.",
+    "Pendant l’examen de l’avis, personne ne peut en envoyer un autre pour ce participant de cette étude.",
+    "Le laboratoire évalue le devenir des échantillons. L’envoi de l’avis ne détruit aucun échantillon."
+  ],
+  "sections": [
+    {
+      "title": "Détails de l’avis",
+      "items": [
+        {
+          "label": "Étude, Participant, Centre",
+          "description": "La visite identifie le participant dans toute l’étude. Les codes de l’étude et du participant ainsi que le nom et le code du centre sont en lecture seule. Le centre, son organisation et son lien à l’étude doivent être actifs. Vous devez disposer d’un accès au centre lors de l’envoi."
+        },
+        {
+          "label": "Code du participant",
+          "description": "Obligatoire. Recopiez uniquement ce code de 40 caractères maximum en respectant la casse."
+        },
+        {
+          "label": "Date du retrait",
+          "description": "Obligatoire. Saisissez la date réelle au format AAAA-MM-JJ, au plus tard aujourd’hui selon l’heure du laboratoire. Une date déjà signalée pour ce participant dans cette étude est refusée."
+        },
+        {
+          "label": "Signaler le retrait du consentement, Annuler",
+          "description": "L’envoi conserve la date, le compte et l’heure du signalement. L’avis est définitif. Annuler et le lien de la visite permettent de revenir sans enregistrer. Si une autre personne a envoyé un avis entre-temps, vérifiez la visite avant de réessayer."
+        }
+      ]
+    }
+  ]
+}

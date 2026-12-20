@@ -1,0 +1,46 @@
+{
+  "title": "Anweisung erfassen",
+  "purpose": "Legen Sie fest, welche Behälter betroffen sind.",
+  "summary": "Studienleitung und Laboraufsicht erfassen auch nach der Sperre eine Anweisung für eine feste Gruppe von Behältern.",
+  "tasks": [
+    {
+      "title": "Geltungsbereich festlegen",
+      "steps": [
+        "Prüfen Sie die Meldung oder wählen Sie Quelle und [[Geltungsbereich]].",
+        "Mit [[Probenarten]] schränken Sie die Auswahl ein."
+      ]
+    },
+    {
+      "title": "Genehmigung vorbereiten",
+      "steps": [
+        "Geben Sie die Referenz ein und wählen Sie die Aktion.",
+        "Wählen Sie [[Anweisung erfassen]] und prüfen Sie die Barcodes."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ohne Auswahl gelten alle passenden Probenarten.",
+    "Das Speichern sperrt Analyse und Aliquotierung sofort.",
+    "Spätere Eingänge benötigen eine eigene Anweisung."
+  ],
+  "sections": [
+    {
+      "title": "Quelle",
+      "paragraphs": [
+        "Wählen Sie Sponsorweisung, Widerruf für eine Person oder Fristende. Geben Sie eine codierte Referenz mit bis zu 120 Zeichen ein. Eine Meldung legt Quelle und Person fest und wird beim Speichern abgeschlossen."
+      ]
+    },
+    {
+      "title": "Geltungsbereich",
+      "paragraphs": [
+        "Geben Sie den genauen Code des Prüfzentrums oder der Person in der Studie an. Für die ganze Studie bleibt das Feld leer. Jede gewählte Art muss auf einen noch vorhandenen angenommenen Behälter oder ein Aliquot zutreffen. Eine Überschneidung mit einer offenen Anweisung verhindert das Speichern."
+      ]
+    },
+    {
+      "title": "Aktion",
+      "paragraphs": [
+        "Wählen Sie Vernichtung, Rückgabe an das jeweilige Prüfzentrum oder Versand. Nur beim Versand ist ein Zielcode oder Organisationsname mit bis zu 120 Zeichen erforderlich. Keine personenbezogenen Angaben. Abbrechen ändert nichts."
+      ]
+    }
+  ]
+}

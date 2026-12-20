@@ -85,7 +85,7 @@ def specimen_list(request):
                 .values("location")[:1]
             )
         )
-        .select_related(*SPECIMEN_RELATED)
+        .select_related(*SPECIMEN_RELATED, "disposition_item__execution")
         .prefetch_related("requirement__additional_tests"),
         columns=LIST_FIELDS,
         default_sort="barcode",
@@ -286,7 +286,9 @@ def detail(request, pk):
     require_role(actor, *READ_ROLES)
     specimen = get_object_or_404(
         staff_specimens(actor)
-        .select_related(*SPECIMEN_RELATED, "parent__requirement", "placement")
+        .select_related(
+            *SPECIMEN_RELATED, "parent__requirement", "placement", "disposition_item__execution"
+        )
         .prefetch_related("arrivals"),
         pk=pk,
     )
@@ -338,7 +340,10 @@ def detail(request, pk):
             "history": _history(specimen, issues),
             "locked": locked,
             "can_receive": not locked and can_receive(actor),
-            "can_store": can_receive(actor) and specimen.can_store,
+            "item": getattr(specimen, "disposition_item", None),
+            "can_store": can_receive(actor)
+            and specimen.can_store
+            and not hasattr(getattr(specimen, "disposition_item", None), "execution"),
             "can_arrive": specimen.status == Specimen.Status.DECLARED
             or (specimen.status == Specimen.Status.MISSING and has_missing),
             "result_requests": result_requests,
@@ -404,6 +409,11 @@ def _available(name, visit, specimen, issue):
         return bool(specimen.arrival)
     if name == "specimen-missing":
         return specimen.status == Specimen.Status.DECLARED
+    if item := getattr(specimen, "disposition_item", None):
+        if name in ("specimen-aliquot", "specimen-custody", "specimen-take-out"):
+            return False
+        if name == "specimen-store" and hasattr(item, "execution"):
+            return False
     if name == "specimen-aliquot":
         return specimen.status == Specimen.Status.ACCEPTED
     if name == "specimen-custody":

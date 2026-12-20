@@ -54,6 +54,12 @@
         "Client services staff and laboratory supervisors can act on assigned studies. Administrators can act on all studies. Check the study, site, participant code and visit before saving. Use codes only and omit personal details. Choose Cancel and, if asked, Discard changes to leave without saving. If another change takes precedence, reopen the record and review it before trying again.",
         "Storage movements remain available when the study is locked."
       ]
+    },
+    {
+      "title": "Disposition",
+      "paragraphs": [
+        "An instruction blocks aliquots, custody transfers and removal for analysis immediately. Storage moves remain possible until disposition. The final action replaces the location and permanently frees the position. The barcode and custody history remain."
+      ]
     }
   ],
   "sources": [
@@ -70,6 +76,7 @@
     "specimens/templates/specimens/action.html",
     "templates/includes/form_page.html",
     "specimens/templates/specimens/detail.html",
-    "specimens/tests/test_storage.py"
+    "specimens/tests/test_storage.py",
+    "specimens/disposition.py"
   ]
 }

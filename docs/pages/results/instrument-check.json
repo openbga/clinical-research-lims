@@ -119,7 +119,8 @@
         "After a rejection, submit the complete corrected file with the next attempt number, including all withheld lines. After a rejection at 9999, keep the source files and receipts and choose a new run number with attempt 1. For an accepted run, correct individual results from Results and give a reason.",
         "A new entry, closure or change in authorization can make a preview stale. Open a fresh preview after the multi-test update too. A refused confirmation consumes no attempt number."
       ]
-    }
+    },
+    {"title": "Disposition", "paragraphs": ["An instruction stops first entries, including imports, and new repeat requests. Releases remain on file. Only confirm a pending repeat if measured before the instruction. Without that measurement the repeat remains pending and blocks closeout."]}
   ],
   "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html",
     "results/urls.py",
@@ -140,6 +141,7 @@
     "studies/validators.py",
     "templates/includes/form_page.html",
     "studies/masking.py",
-    "results/tests/test_request_imports.py"
+    "results/tests/test_request_imports.py",
+    "results/views.py"
   ]
 }

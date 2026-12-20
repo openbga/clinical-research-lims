@@ -59,6 +59,7 @@ ENTRANCE_ROUTES = {
 # Not pages: POST-only actions that redirect, and downloads, PDFs, archives and probes.
 NON_PAGE_ROUTES = {
     "portal-visit-report",
+    "instruction-approve",
     "portal-cumulative-report",
     "portal-report-download",
     "study-report-download",

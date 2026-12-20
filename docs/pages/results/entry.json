@@ -74,7 +74,8 @@
         {"label": "Reason", "description": "Up to 500 characters. Required for every hold and every new revision after the first. Optional for a first entry that passed. Omit personal identifiers. The reason remains visible in the record history."},
         {"label": "Save result or Save revision", "description": "Save the entry with your account and time. An amendment must change the value, precision, reference range, alert limits or QC disposition. If another entry was saved first, reopen the record and compare the latest revision before entering yours. Cancel leaves the record unchanged."}
       ]
-    }
+    },
+    {"title": "Disposition", "paragraphs": ["An instruction stops first entries, including imports, and new repeat requests. Releases remain on file. Only confirm a pending repeat if measured before the instruction. Without that measurement the repeat remains pending and blocks closeout."]}
   ],
   "sources": ["results/ranges.py", "results/tests/test_ranges.py", "results/templates/results/_range_date.html", "studies/locked_forms.py", "studies/templates/studies/locked_form.html", "studies/locking.py", "results/urls.py", "results/views.py", "results/templates/results/action.html", "results/forms.py", "results/services.py", "results/models.py", "results/permissions.py", "results/tests/test_services.py", "results/tests/test_views.py", "templates/includes/form_page.html", "templates/django/forms/widgets/number.html", "studies/models.py", "results/tests/test_result_formats.py", "studies/validators.py", "transfers/tests/test_result_formats.py", "studies/masking.py", "results/tests/test_request_services.py", "results/tests/test_request_views.py"]
 }

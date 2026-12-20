@@ -9,6 +9,7 @@ from functools import partial
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.db.models import Exists, OuterRef
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -40,6 +41,7 @@ from studies.locking import StudyLocked, is_locked
 from studies.models import Visit
 
 from .forms import ResultFilter, VisitFilter
+from .models import WithdrawalResolution
 from .selectors import visits_for
 
 COLUMNS = {
@@ -111,6 +113,16 @@ def visit_detail(request, pk):
             "kit": current_kit(visit.plan),
             "list_url": reverse("research-portal", query=return_list_params(request, VisitFilter)),
         }
+        withdrawal = (
+            visit.participant.withdrawal_notices.only("withdrawn_on")
+            .annotate(
+                pending=~Exists(WithdrawalResolution.objects.filter(notice_id=OuterRef("pk")))
+            )
+            .first()
+        )
+        if withdrawal:
+            context["withdrawal"] = withdrawal
+            access.note(request, AccessKind.RECORD, target=withdrawal)
         if has_site_results(user):
             context["site_results"] = visit_results(user, visit)
             context["can_issue"] = not context["locked"] and any(

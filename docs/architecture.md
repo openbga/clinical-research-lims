@@ -85,7 +85,10 @@ commit together, so a cancellation and a shipment cannot both close the same req
 A retained container has at most one current storage location, and a box position can
 hold only one container. Each storage movement updates the current inventory and appends
 a custody event in the same transaction. Occupancy spans studies, but the box grid shows
-a barcode only within the reader’s specimen access.
+a barcode only within the reader’s specimen access. A disposition instruction fixes
+its set of containers under the same study lock as custody and result entry.
+The approval covers that set. Each completed action removes any placement, records
+the final custody event and preserves the result history.
 
 A result revision holds one observation in the published format for its specimen and test.
 A numeric revision keeps its decimal places and unit. A qualitative or coded revision has
@@ -112,7 +115,7 @@ Closeout and ordinary study changes share the study row lock. A lock or reopenin
 acting account, current study scope and the same checklist state the person reviewed.
 Study changes invalidate a pending confirmation even when the counts are unchanged.
 The latest closeout event determines whether study writes are permitted. Each decision adds
-to protected history and commits with its audit event. Access suspension and storage movements
+to protected history and commits with its audit event. Access suspension, storage movements, withdrawal notices and disposition
 remain available during a lock. Closeout uses status and release identifiers to check eligible
 requests, including protected ones. It tallies closures without a result separately and
 checks acceptance of each current release. See [Study closeout](workflows.md#close-a-study).

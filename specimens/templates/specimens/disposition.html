@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'study-detail' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=study.code record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  {% if study.locked %}<li>{% status label=_("Locked") tone="hold" plain=True %}</li>{% endif %}
+  <li>{{ study.code }}</li>
+  <li class="vr-break-anywhere">{{ study.title }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if manager %}
+    {% if not study.locked %}<a class="btn btn-outline-secondary" href="{% url 'retention-record' study.pk %}">{% if rules %}{% translate "Correct retention rule" %}{% else %}{% translate "Record retention rule" %}{% endif %}</a>{% endif %}
+    <a class="btn btn-primary" href="{% url 'instruction-record' study.pk %}">{% translate "Record instruction" %}</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if study.locked %}{% notice tone="hold" label=_("Study locked") %}{% translate "Storage movements, withdrawal notices and disposition remain available." %}{% endnotice %}{% endif %}
+  {% if manager %}
+    {% panel title=_("Withdrawal notices") table=True class="mb-3" %}
+      {% list_results items=notices noun=_("Withdrawal notices") page_parameter="notices" empty_title=_("No withdrawal notices") %}
+        <div class="vr-table-wrap"><table class="table vr-table">
+          <thead><tr><th scope="col">{% translate "Participant code" %}</th><th scope="col">{% translate "Site" %}</th><th scope="col">{% translate "Withdrawal date" %}</th><th scope="col">{% translate "Reported by" %}</th><th scope="col">{% translate "Decision" %}</th><th scope="col">{% translate "Action" %}</th></tr></thead>
+          <tbody>{% for notice in notices %}
+            <tr>
+              <th scope="row">{{ notice.participant.code }}</th>
+              <td class="vr-break-anywhere">{{ notice.participant.site.name }}</td>
+              <td>{{ notice.withdrawn_on|date:"Y-m-d" }}</td>
+              <td class="vr-break-anywhere">{{ notice.reported_by.username }}<br>{{ notice.reported_at|date:"Y-m-d H:i" }}</td>
+              {% if notice.resolution %}
+                <td class="vr-break-anywhere">{% if notice.resolution.instruction %}<a href="{% url 'disposition-detail' study.pk notice.resolution.instruction_id %}">{{ notice.resolution.instruction.reference }}</a>{% else %}{{ notice.resolution.reason }}{% endif %}</td>
+                <td class="vr-break-anywhere">{{ notice.resolution.recorded_by.username }}<br>{{ notice.resolution.recorded_at|date:"Y-m-d H:i" }}</td>
+              {% else %}
+                <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'instruct-withdrawal' study.pk notice.pk %}">{% translate "Record instruction" %}</a></td>
+                <td><a href="{% url 'decline-withdrawal' study.pk notice.pk %}">{% translate "Close without instruction" %}</a></td>
+              {% endif %}
+            </tr>
+          {% endfor %}</tbody>
+        </table></div>
+      {% endlist_results %}
+    {% endpanel %}
+  {% endif %}
+  {% panel title=_("Disposition instructions") table=True class="mb-3" %}
+    {% list_results items=instructions noun=_("Disposition instructions") empty_title=_("No disposition instructions") %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table">
+        <thead><tr><th scope="col">{% translate "Instruction reference" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Action" %}</th><th scope="col">{% translate "Scope" %}</th><th scope="col">{% translate "Completed" %}</th></tr></thead>
+        <tbody>{% for row in instructions %}
+          <tr>
+            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'disposition-detail' study.pk row.pk %}">{{ row.reference }}</a></th>
+            <td>{% include "specimens/_disposition_status.html" with instruction=row only %}</td>
+            <td>{{ row.get_action_display }}</td>
+            <td class="vr-break-anywhere">{% include "specimens/_scope.html" with instruction=row only %}</td>
+            <td>{{ row.completed }} / {{ row.total }}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+  {% panel title=_("Retention rule") table=True %}
+    {% list_results items=rules empty_title=_("No retention rule recorded") %}
+      <div class="vr-table-wrap"><table class="table vr-table">
+        <thead><tr><th scope="col">{% translate "Agreement reference" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Retention rule" %}</th><th scope="col">{% translate "Recorded by" %}</th><th scope="col">{% translate "Reason" %}</th></tr></thead>
+        <tbody>{% for rule in rules %}
+          <tr>
+            <th scope="row" class="vr-break-anywhere">{{ rule.agreement }}</th>
+            <td>{% if forloop.first %}{% translate "Current" context "current retention rule" %}{% else %}{% translate "Earlier" %}{% endif %}</td>
+            <td>{{ rule.get_kind_display }} {{ rule.until|date:"Y-m-d" }}{{ rule.years|default:"" }}</td>
+            <td class="vr-break-anywhere">{{ rule.recorded_by.username }}<br>{{ rule.recorded_at|date:"Y-m-d H:i" }}</td>
+            <td class="vr-break-anywhere">{{ rule.reason|default:"—" }}</td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+{% endblock %}

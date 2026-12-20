@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}
+  {% url 'study-list' as list_url %}{% url 'disposition' study.pk as study_url %}
+  {% breadcrumbs section=_("Studies") section_url=list_url record=_("Retention and disposition") record_url=study_url current=page_title %}
+{% endblock %}
+{% block page_meta %}{% page_meta %}
+  <li>{% include "specimens/_disposition_status.html" with instruction=instruction only %}</li>
+  <li>{{ study.code }}</li>
+  <li>{{ instruction.get_action_display }}</li>
+  <li>{{ instruction.completed }} / {{ instruction.total }}</li>
+{% endpage_meta %}{% endblock %}
+{% block page_actions %}
+  {% if can_approve and not instruction.approval %}
+    {% url 'instruction-approve' study.pk instruction.pk as approve_url %}
+    {% post_button action=approve_url label=_("Approve instruction") variant="primary" %}
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if not instruction.approval %}{% notice tone="hold" label=_("Awaiting approval") %}{% translate "A different supervisor must check the instruction and all listed containers before disposition." %}{% endnotice %}{% endif %}
+  {% panel title=_("Disposition instruction") class="mb-3" %}
+    <dl class="vr-facts">
+      {% fact label=_("Source") value=instruction.get_source_display %}
+      {% fact label=_("Scope") %}{% include "specimens/_scope.html" with instruction=instruction only %}{% endfact %}
+      {% if instruction.destination %}{% fact label=_("Destination") value=instruction.destination %}{% endif %}
+      {% fact label=_("Recorded by") %}{{ instruction.recorded_by.username }} · {{ instruction.recorded_at|date:"Y-m-d H:i T" }}{% endfact %}
+      {% if instruction.approval %}{% fact label=_("Approved by") %}{{ instruction.approval.approved_by.username }} · {{ instruction.approval.approved_at|date:"Y-m-d H:i T" }}{% endfact %}{% endif %}
+    </dl>
+  {% endpanel %}
+  {% panel title=_("Containers") table=True count=instruction.total %}
+    {% list_results items=items %}
+      <div class="vr-table-wrap"><table class="table table-hover vr-table">
+        <thead><tr><th scope="col">{% translate "Barcode" %}</th><th scope="col">{% translate "Participant code" %}</th><th scope="col">{% translate "Site" %}</th><th scope="col">{% translate "Specimen type" %}</th><th scope="col">{% translate "Storage" %}</th><th scope="col">{% translate "Disposition" %}</th></tr></thead>
+        <tbody>{% for row in items %}
+          <tr>
+            <th scope="row"><a class="vr-row-link vr-break-anywhere" href="{% url 'specimen-detail' row.specimen_id %}">{{ row.specimen.barcode }}</a></th>
+            <td>{{ row.specimen.visit.participant.code }}</td>
+            <td class="vr-break-anywhere">{{ row.specimen.visit.participant.site.name }}</td>
+            <td class="vr-break-anywhere">{{ row.specimen.specimen_type }}</td>
+            <td class="vr-break-anywhere">{{ row.specimen.placement.location|default:"—" }}</td>
+            <td class="vr-break-anywhere">
+              {% if row.execution %}
+                {{ row.execution.occurred_at|date:"Y-m-d H:i T" }} · {{ row.execution.recorded_by.username }}
+                {% if row.execution.witness %}<br>{% translate "Witness code" %} · {{ row.execution.witness }}{% endif %}
+                {% if row.execution.method %}<br>{% translate "Destruction method" %} · {{ row.execution.method }}{% endif %}
+              {% elif instruction.approval and can_execute %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'disposition-execute' study.pk row.pk %}">{% translate "Record disposition" %}<span class="visually-hidden"> {{ row.specimen.barcode }}</span></a>
+              {% else %}{% translate "Pending" %}{% endif %}
+            </td>
+          </tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% endlist_results %}
+  {% endpanel %}
+{% endblock %}

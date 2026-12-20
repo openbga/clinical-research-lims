@@ -102,6 +102,12 @@
         "Study managers, laboratory supervisors, client services staff, analysts, reviewers and data managers can read their assigned studies. Administrators can read all studies. Site accounts use their own portal.",
         "Select a heading to sort and select it again to reverse the order. Choose 25, 50 or 100 rows per page. The initial size is 25 unless a saved preference applies. Columns changes the visible fields. A new search starts on page one. Clear all removes the filters. Invalid filters show no rows."
       ]
+    },
+    {
+      "title": "Disposition",
+      "paragraphs": [
+        "An instruction blocks aliquots, custody transfers and removal for analysis immediately. Storage moves remain possible until disposition. The final action replaces the location and permanently frees the position. The barcode and custody history remain."
+      ]
     }
   ],
   "sources": [
@@ -125,6 +131,7 @@
     "specimens/tests/test_grouped_containers.py",
     "specimens/storage.py",
     "specimens/tests/test_storage.py",
-    "specimens/tests/test_kit_tracing.py"
+    "specimens/tests/test_kit_tracing.py",
+    "specimens/disposition.py"
   ]
 }

@@ -8,6 +8,12 @@ from django.urls import URLResolver, get_resolver
 
 # Dedicated editing pages only. Record pages with inline actions remain record pages.
 FORM_SURFACES = {
+    "retention-record": "lg",
+    "instruction-record": "lg",
+    "instruct-withdrawal": "lg",
+    "decline-withdrawal": "lg",
+    "disposition-execute": "lg",
+    "portal-withdrawal": "lg",
     "portal-dispatch": "lg",
     "portal-answer": "lg",
     "study-create": "lg",

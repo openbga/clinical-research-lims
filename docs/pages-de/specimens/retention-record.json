@@ -1,0 +1,62 @@
+{
+  "title": "Aufbewahrungsregel erfassen",
+  "purpose": "Erfassen Sie die Vereinbarung mit dem Sponsor zur Aufbewahrungsdauer der Proben dieser Studie.",
+  "summary": "Erfassen Sie, wie lange das Labor die Proben dieser Studie aufbewahrt, oder korrigieren Sie die aktuellen Bedingungen.",
+  "tasks": [
+    {
+      "title": "Vereinbarte Frist erfassen",
+      "steps": [
+        "Prüfen Sie den Studiencode und geben Sie die [[Referenz der Vereinbarung]] ein.",
+        "Wählen Sie die [[Aufbewahrungsregel]] und geben Sie bei Bedarf das Datum oder die Anzahl der Jahre ein.",
+        "Wählen Sie [[Aufbewahrungsregel erfassen]]."
+      ]
+    },
+    {
+      "title": "Vereinbarung korrigieren",
+      "steps": [
+        "Ändern Sie die Bedingungen oder die Referenz und geben Sie einen [[Grund]] an.",
+        "Wählen Sie [[Aufbewahrungsregel korrigieren]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Bei [[Bis zu einer Anweisung des Sponsors]] bleiben Datum und Jahre leer.",
+    "Das Ende der Aufbewahrungsfrist löst keine automatische Vernichtung aus.",
+    "Bei einer Korrektur bleiben alle früheren Regeln im Studienverlauf erhalten."
+  ],
+  "sections": [
+    {
+      "title": "Vereinbarung und Frist",
+      "items": [
+        {
+          "label": "Referenz der Vereinbarung",
+          "description": "Erforderlich. Verwenden Sie den Vereinbarungscode mit höchstens 120 Zeichen. Lassen Sie Namen und personenbezogene Angaben weg."
+        },
+        {
+          "label": "Aufbewahrungsregel",
+          "description": "Wählen Sie für die ganze Studie ein festes Datum, eine Anweisung des Sponsors oder eine Anzahl von Jahren ab der Studiensperre."
+        },
+        {
+          "label": "Aufbewahren bis",
+          "description": "Nur bei „Bis zu einem Datum“ erforderlich. Lassen Sie das Feld sonst leer."
+        },
+        {
+          "label": "Jahre nach Studiensperre",
+          "description": "Geben Sie für die Frist ab Studiensperre eine ganze Zahl von 1 bis 32767 an. Lassen Sie das Feld bei anderen Regeln leer."
+        },
+        {
+          "label": "Grund",
+          "description": "Nur bei Korrekturen sichtbar und erforderlich. Erklären Sie die Änderung in höchstens 500 Zeichen. Lassen Sie Angaben zu Teilnehmenden und Proben weg."
+        }
+      ]
+    },
+    {
+      "title": "Zugriff und Änderungen",
+      "paragraphs": [
+        "Studienleitung und Laboraufsicht können Regeln für zugewiesene Studien speichern, die Administration für alle Studien. Bei gesperrten Studien sind neue Regeln und Korrekturen gesperrt.",
+        "Prüfen Sie Studiencode und Titel. Korrekturen zeigen die aktuellen Werte und erfordern eine Änderung. Nach dem Speichern steht die neueste Regel unter Aufbewahrung und Verbleib an erster Stelle. Für den Verbleib ist eine separate genehmigte Anweisung erforderlich.",
+        "Hat jemand vorher eine Regel gespeichert, öffnen Sie das Formular erneut und vergleichen Sie die aktuellen Bedingungen. Wählen Sie zum Verlassen ohne Speichern „Abbrechen“ und bei Nachfrage „Änderungen verwerfen“."
+      ]
+    }
+  ]
+}

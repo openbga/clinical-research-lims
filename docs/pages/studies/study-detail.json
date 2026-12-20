@@ -192,6 +192,12 @@
       "paragraphs": [
         "Study managers, laboratory supervisors, accessioning and client services staff, analysts, reviewers and data managers see studies assigned to them. Administrators see all studies. Billing and portal accounts have no access here."
       ]
+    },
+    {
+      "title": "Retention and disposition",
+      "paragraphs": [
+        "Study managers, supervisors and receiving staff can open the retention rule and instructions from the study. Administrators can do so across studies. Lock still allows site withdrawal notices, decisions on them and disposition. Changing the rule requires an open study."
+      ]
     }
   ],
   "sources": [
@@ -227,6 +233,8 @@
     "specimens/services.py",
     "portalresearch/report_views.py",
     "results/site_reports.py",
-    "results/models.py"
+    "results/models.py",
+    "specimens/disposition_views.py",
+    "specimens/disposition.py"
   ]
 }

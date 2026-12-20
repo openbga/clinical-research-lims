@@ -126,6 +126,18 @@
           "description": "Each decision shows the original release count, time, author and reason, any unused draft and the approval reference for a reopening. New decisions also show the number closed without a result, including zero. Earlier entries keep the totals recorded at the time. Empty history means no decision has been recorded."
         }
       ]
+    },
+    {
+      "title": "Retention and disposition",
+      "paragraphs": [
+        "Study managers, supervisors and receiving staff can open the retention rule and instructions from the study. Administrators can do so across studies. Lock still allows site withdrawal notices, decisions on them and disposition. Changing the rule requires an open study."
+      ]
+    },
+    {
+      "title": "Disposition",
+      "paragraphs": [
+        "An instruction stops first entries, including imports, and new repeat requests. Releases remain on file. Only confirm a pending repeat if measured before the instruction. Without that measurement the repeat remains pending and blocks closeout."
+      ]
     }
   ],
   "sources": [
@@ -149,6 +161,11 @@
     "results/tests/test_request_services.py",
     "specimens/storage.py",
     "specimens/services.py",
-    "studies/site_results.py"
+    "studies/site_results.py",
+    "specimens/disposition_views.py",
+    "specimens/disposition.py",
+    "studies/templates/studies/study_detail.html",
+    "results/forms.py",
+    "results/views.py"
   ]
 }

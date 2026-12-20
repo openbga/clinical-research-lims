@@ -530,6 +530,7 @@ class CustodyEvent(models.Model):
         STORE = "store", gettext_lazy("Placed in storage")
         MOVE = "move", gettext_lazy("Moved in storage")
         TAKE_OUT = "take_out", gettext_lazy("Taken out for analysis")
+        DISPOSE = "dispose", gettext_lazy("Disposition")
         TRANSFER = "transfer", gettext_lazy("Custody transfer")
         ALIQUOT = "aliquot", gettext_lazy("Aliquot recorded")
 
@@ -552,4 +553,136 @@ class CustodyEvent(models.Model):
     def display_location(self):
         if self.kind == self.Kind.DISPATCH and self.location == DISPATCH_LOCATION:
             return _(DISPATCH_LOCATION)
+        if self.kind == self.Kind.DISPOSE:
+            return _(self.location)
         return self.location
+
+
+class RetentionRule(models.Model):
+    """A correction adds a rule. The last one recorded is the current agreement."""
+
+    class Kind(models.TextChoices):
+        DATE = "date", gettext_lazy("Until a date")
+        INSTRUCTION = "instruction", gettext_lazy("Until a sponsor instruction")
+        YEARS = "years", gettext_lazy("Years after study lock")
+
+    study = models.ForeignKey(
+        "studies.Study", on_delete=models.PROTECT, related_name="retention_rules"
+    )
+    kind = models.CharField(max_length=12, choices=Kind)
+    until = models.DateField(null=True, blank=True)
+    years = models.PositiveSmallIntegerField(null=True, blank=True)
+    agreement = models.CharField(max_length=120)
+    reason = models.CharField(max_length=500, blank=True)
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("-pk",)
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(agreement="")
+                & (
+                    Q(kind="date", until__isnull=False, years__isnull=True)
+                    | Q(kind="instruction", until__isnull=True, years__isnull=True)
+                    | Q(kind="years", until__isnull=True, years__isnull=False, years__gt=0)
+                ),
+                name="specimens_retention_terms",
+            ),
+        ]
+
+
+class DispositionInstruction(models.Model):
+    """Both scope fields empty means the whole study. The items freeze the actual barcodes."""
+
+    class Source(models.TextChoices):
+        SPONSOR = "sponsor", gettext_lazy("Sponsor instruction")
+        WITHDRAWAL = "withdrawal", gettext_lazy("Consent withdrawal reported by site")
+        EXPIRY = "expiry", gettext_lazy("End of retention period")
+
+    class Action(models.TextChoices):
+        DESTROY = "destroy", gettext_lazy("Destroy")
+        RETURN = "return", gettext_lazy("Return to site")
+        SHIP = "ship", gettext_lazy("Ship to destination")
+
+    study = models.ForeignKey(
+        "studies.Study", on_delete=models.PROTECT, related_name="disposition_instructions"
+    )
+    source = models.CharField(max_length=12, choices=Source)
+    reference = models.CharField(max_length=120)
+    site = models.ForeignKey("studies.StudySite", on_delete=models.PROTECT, null=True, blank=True)
+    participant = models.ForeignKey(
+        "studies.Participant", on_delete=models.PROTECT, null=True, blank=True
+    )
+    specimen_types = ArrayField(models.CharField(max_length=120), default=list, blank=True)
+    action = models.CharField(max_length=12, choices=Action)
+    destination = models.CharField(max_length=120, blank=True)
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("-pk",)
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(reference="")
+                & (Q(site__isnull=True) | Q(participant__isnull=True))
+                & (
+                    Q(source__in=["sponsor", "expiry"])
+                    | Q(source="withdrawal", participant__isnull=False)
+                )
+                & (
+                    Q(action__in=["destroy", "return"], destination="")
+                    | Q(action="ship") & ~Q(destination="")
+                ),
+                name="specimens_disposition_terms",
+            ),
+        ]
+
+
+class DispositionItem(models.Model):
+    instruction = models.ForeignKey(
+        DispositionInstruction, on_delete=models.PROTECT, related_name="items"
+    )
+    specimen = models.OneToOneField(
+        Specimen, on_delete=models.PROTECT, related_name="disposition_item"
+    )
+
+    class Meta:
+        default_permissions = ()
+
+
+class DispositionApproval(models.Model):
+    instruction = models.OneToOneField(
+        DispositionInstruction, on_delete=models.PROTECT, related_name="approval"
+    )
+    approved_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    approved_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        default_permissions = ()
+
+
+class DispositionExecution(models.Model):
+    """The custody event holds the actor and both event and recording times."""
+
+    item = models.OneToOneField(DispositionItem, on_delete=models.PROTECT, related_name="execution")
+    custody = models.OneToOneField(CustodyEvent, on_delete=models.PROTECT)
+    witness = models.CharField(max_length=120, blank=True)
+    method = models.CharField(max_length=120, blank=True)
+
+    class Meta:
+        default_permissions = ()
+
+    @property
+    def occurred_at(self):
+        return self.custody.occurred_at
+
+    @property
+    def recorded_by(self):
+        return self.custody.recorded_by
+
+    @property
+    def recorded_at(self):
+        return self.custody.recorded_at

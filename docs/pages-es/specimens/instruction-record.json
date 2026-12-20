@@ -1,0 +1,46 @@
+{
+  "title": "Registrar instrucción",
+  "purpose": "Defina qué recipientes requieren una acción.",
+  "summary": "Los responsables del estudio y supervisores registran una instrucción para un conjunto fijo de recipientes, incluso tras el bloqueo.",
+  "tasks": [
+    {
+      "title": "Definir el alcance",
+      "steps": [
+        "Compruebe el aviso o elija el origen y el [[Alcance]].",
+        "Use [[Tipos de muestras]] solo para limitar la selección."
+      ]
+    },
+    {
+      "title": "Enviar para aprobación",
+      "steps": [
+        "Introduzca la referencia y seleccione la acción.",
+        "Elija [[Registrar instrucción]] y compruebe los códigos de barras."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Sin selección se incluyen todos los tipos correspondientes.",
+    "Se bloquean el análisis y las alícuotas al guardar.",
+    "Las llegadas posteriores requieren otra instrucción."
+  ],
+  "sections": [
+    {
+      "title": "Origen",
+      "paragraphs": [
+        "Use la instrucción del patrocinador, la retirada de un participante o el fin del plazo. Introduzca una referencia codificada de hasta 120 caracteres. El aviso fija el origen y el participante y se resuelve al guardar."
+      ]
+    },
+    {
+      "title": "Alcance",
+      "paragraphs": [
+        "Para un centro o participante indique su código exacto en el estudio. Para todo el estudio deje el código vacío. Cada tipo elegido debe corresponder a un recipiente aceptado o alícuota que se conserve. Otra instrucción abierta sobre el mismo recipiente impide guardar."
+      ]
+    },
+    {
+      "title": "Acción",
+      "paragraphs": [
+        "Elija destrucción, devolución al centro de origen o envío. Solo para el envío se exige un código o nombre de organización de hasta 120 caracteres. Omita datos identificativos. Cancelar deja los registros intactos."
+      ]
+    }
+  ]
+}

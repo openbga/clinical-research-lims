@@ -23,6 +23,7 @@ from core.page_docs import (
 # Each exclusion is deliberately named: a newly mounted page must acquire help.
 # Actions/downloads are explained on their invoking page, not a second endpoint.
 NON_PAGE_ROUTES = {
+    "instruction-approve": "Approve the listed containers for disposition (POST)",
     "portal-visit-report": "Issue a visit report (POST)",
     "portal-cumulative-report": "Issue a cumulative report (POST)",
     "portal-report-download": "Site report CSV",

@@ -57,6 +57,13 @@ STAFF_NAV = (
         "journal-text",
         (
             "study-detail",
+            "retention-record",
+            "instruction-record",
+            "instruct-withdrawal",
+            "decline-withdrawal",
+            "disposition-execute",
+            "disposition",
+            "disposition-detail",
             "study-metrics",
             "study-kits",
             "kit-definition-create",
@@ -297,6 +304,7 @@ PORTAL_NAV = (
         routes=(
             "portal-visit",
             "portal-dispatch",
+            "portal-withdrawal",
             "portal-manifest",
             "portal-answer",
         ),

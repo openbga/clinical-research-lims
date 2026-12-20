@@ -2,7 +2,7 @@ from django.urls import path
 
 from kits import resupply_views, shipment_views
 
-from . import report_views, views
+from . import report_views, views, withdrawal_views
 
 urlpatterns = [
     path("reports/", report_views.portal, name="portal-reports"),
@@ -49,6 +49,7 @@ urlpatterns = [
         "results/<int:pk>/seen/<int:release_id>/", views.acknowledge, name="portal-correction-seen"
     ),
     path("visits/<int:pk>/", views.visit_detail, name="portal-visit"),
+    path("visits/<int:pk>/withdrawal/", withdrawal_views.report, name="portal-withdrawal"),
     path("visits/<int:pk>/dispatch/", views.record_dispatch, name="portal-dispatch"),
     path("visits/<int:pk>/manifest/", views.manifest, name="portal-manifest"),
     path("queries/<int:pk>/answer/", views.answer, name="portal-answer"),

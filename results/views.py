@@ -100,7 +100,9 @@ def _record(request, pk, *, legacy, intent=None):
     lookup = {"specimen_id": pk, "grouped": False} if legacy else {"pk": pk}
     row = get_object_or_404(
         _requests(actor).select_related(
-            "specimen__visit__plan__protocol", "specimen__visit__shipment"
+            "specimen__visit__plan__protocol",
+            "specimen__visit__shipment",
+            "specimen__disposition_item",
         ),
         **lookup,
     )
@@ -151,9 +153,10 @@ def _record(request, pk, *, legacy, intent=None):
             State.RETURNED: _("Correct result"),
             State.HOLD: _("Update held result"),
         }.get(row.result_state)
-        if entry:
+        restricted = hasattr(specimen, "disposition_item")
+        if entry and (revisions or not restricted):
             actions["entry"] = entry
-        if revisions and row.result_state not in (State.CLOSED, State.REPEAT):
+        if revisions and not restricted and row.result_state not in (State.CLOSED, State.REPEAT):
             actions["repeat"] = _("Request repeat")
     if can_review and not is_entrant:
         if row.result_state == State.REVIEW:
@@ -260,6 +263,8 @@ def _action_form(request, context, intent):
             initial=initial,
             legacy_post=legacy_post,
             requirement=row.requirement,
+            restricted_repeat=row.result_state == State.REPEAT
+            and hasattr(row.specimen, "disposition_item"),
             latest=latest,
         )
     if intent == "repeat":
