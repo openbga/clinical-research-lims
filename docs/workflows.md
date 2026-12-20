@@ -559,6 +559,7 @@ permits access to the worklist, or ask the team named under **Follow-up**.
 | Visits to reconcile | Account for every scheduled visit. Check visits with no dispatch, expected lines missing from a manifest, containers awaiting receipt and unresolved holds, including holds on unexpected arrivals. Record a missed or cancelled visit where appropriate. |
 | Open discrepancies | Record a laboratory decision for each open question, including those the site has answered. |
 | Results | Settle each eligible test request. Resolve holds and returns, obtain independent release of the current revision including corrections, or record **Close without result** when eligible. The checklist counts requests closed without a result separately. |
+| Alert values | [Record site notification](#record-site-notification-for-an-alert-value) for each alert revision or explain why the site was not notified. |
 | Sponsor transfers | For each prepared file, record its handoff or void it if unsent. Record the final sponsor response for every delivered file and review outstanding acknowledgement findings separately. Each current release must appear in an accepted batch. Acceptance of an earlier revision leaves the correction outstanding. |
 
 Visits already marked missed or cancelled need no dispatch. Resolved omissions, confirmed missing
