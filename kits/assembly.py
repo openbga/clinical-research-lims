@@ -188,9 +188,13 @@ def issue_labels(actor, batch, *, reason=""):
     if hasattr(batch, "review") and not batch.review.accepted:
         raise ValidationError(_("Rejected kits have void codes."))
     # Freeze the selection under the same study lock used by specimen dispatch.
-    ids = list(batch.kits.filter(~kit_used()).values_list("pk", flat=True))
+    ids = list(
+        batch.kits.filter(~kit_used(), shipment_item__discard__isnull=True).values_list(
+            "pk", flat=True
+        )
+    )
     if not ids:
-        raise ValidationError(_("All kits in this batch have been used."))
+        raise ValidationError(_("All kits in this batch have been used or discarded."))
     reprint = history(batch).filter(action="kit.labels").exists()
     record_event(
         actor=actor,

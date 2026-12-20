@@ -1,0 +1,53 @@
+{
+  "title": "Existencias de kits del centro",
+  "purpose": "Consulte una versión de kit y sus solicitudes para este centro.",
+  "summary": "Compare los kits utilizables con las próximas visitas. Solicite más kits o registre uno descartado por su centro.",
+  "tasks": [
+    {
+      "title": "Solicitar más kits",
+      "steps": [
+        "Compruebe el centro, la versión del kit y las próximas visitas.",
+        "Revise sus solicitudes abiertas.",
+        "Seleccione [[Solicitar kits]]."
+      ]
+    },
+    {
+      "title": "Informar de un descarte",
+      "steps": [
+        "Compare el código del kit con el envío.",
+        "Seleccione [[Registrar descarte]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Solo ve las solicitudes de su cuenta.",
+    "[[Cancelar solicitud]] cierra la solicitud de inmediato, incluso después de la aceptación.",
+    "Los kits enviados cuentan como utilizables cuando el centro confirma la recepción y se cumplen los requisitos de existencias."
+  ],
+  "sections": [
+    {
+      "title": "Acceso y solicitudes",
+      "paragraphs": [
+        "La organización, el centro, el vínculo al estudio y su acceso al portal deben seguir activos. Las existencias son las del centro. Solo ve las solicitudes de su propia cuenta.",
+        "Cada fila muestra número y hora de solicitud, estado, cantidad, fecha límite y nota opcional. La más reciente aparece primero. Las solicitudes abiertas muestran un aviso en los 30 días previos al plazo y se consideran atrasadas desde el día siguiente según la hora del laboratorio.",
+        "Un estudio bloqueado es de solo lectura. Si cambia una solicitud, consulte el estado actual. El envío, el rechazo o la cancelación cierran la solicitud. Se muestra el motivo del rechazo."
+      ]
+    },
+    {
+      "title": "Acciones",
+      "paragraphs": [
+        "Solicitar kits abre el formulario para esta versión aprobada aunque no haya faltantes. Registrar descarte permite declarar un kit sin usar confirmado como recibido, incluso de una versión retirada.",
+        "Puede cancelar sus solicitudes pendientes o aceptadas hasta el envío o rechazo. Abra el envío para comprobar la entrega. Una lista vacía indica que su cuenta no tiene solicitudes para este centro y versión."
+      ]
+    },
+    {
+      "title": "Existencias y visitas",
+      "paragraphs": [
+        "Son utilizables los kits verificados de la versión aprobada que el centro confirmó como recibidos, conserva y no ha usado. Un lote de componentes vencido, en cuarentena, retirado o con cambios de número o vencimiento excluye el kit.",
+        "Los vencimientos en 30 días cuentan kits utilizables cuyo primer vencimiento llega en ese plazo. El kit deja de ser utilizable el día del vencimiento. Se cuentan como usados los kits enviados al centro con al menos un recipiente vinculado a una muestra, incluso antes de recibirla. Los descartados corresponden a descartes registrados por el centro.",
+        "El mínimo es el último objetivo del centro para esta versión. Un guion indica que no se ha fijado. Se cuentan las visitas correspondientes previstas desde hoy hasta 29 días después, sin manifiesto ni muestra. Hay un faltante si hay menos kits utilizables que el mínimo o que las visitas.",
+        "Las versiones retiradas no tienen existencias utilizables ni próximas visitas. No generan avisos de faltantes."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Stock de kits du centre",
+  "purpose": "Vérifiez une version de kit et vos demandes pour ce centre.",
+  "summary": "Comparez le stock utilisable aux visites à venir. Demandez des kits ou enregistrez un kit mis au rebut par votre centre.",
+  "tasks": [
+    {
+      "title": "Demander des kits supplémentaires",
+      "steps": [
+        "Vérifiez le centre, la version du kit et les prochaines visites.",
+        "Consultez vos demandes en cours.",
+        "Sélectionnez [[Demander des kits]]."
+      ]
+    },
+    {
+      "title": "Signaler un kit mis au rebut",
+      "steps": [
+        "Comparez le code du kit avec l’envoi.",
+        "Sélectionnez [[Enregistrer la mise au rebut]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Vous voyez uniquement les demandes de votre compte.",
+    "[[Annuler la demande]] clôt immédiatement la demande, même après acceptation.",
+    "Les kits envoyés comptent comme utilisables après confirmation de la réception si les conditions de stock sont remplies."
+  ],
+  "sections": [
+    {
+      "title": "Accès et demandes",
+      "paragraphs": [
+        "L’organisation, le centre, le lien avec l’étude et votre accès au portail doivent être actifs. Le stock couvre l’ensemble du centre. Seules les demandes de votre compte apparaissent.",
+        "Les demandes apparaissent de la plus récente à la plus ancienne avec leur numéro, date et heure, statut, quantité, date souhaitée et remarque éventuelle. Une alerte apparaît dans les 30 jours précédant la date des demandes en cours. Le retard commence le lendemain selon l’heure du laboratoire.",
+        "Une étude verrouillée est en lecture seule. Si une demande change, vérifiez son statut actuel. L’expédition, le refus ou l’annulation clôt la demande. Le motif du refus s’affiche."
+      ]
+    },
+    {
+      "title": "Actions",
+      "paragraphs": [
+        "Demander des kits ouvre le formulaire pour cette version approuvée même sans pénurie. Enregistrer la mise au rebut concerne un kit inutilisé confirmé comme reçu, même pour une version retirée.",
+        "Vous pouvez annuler vos demandes en attente ou acceptées jusqu’à l’expédition ou au refus. Ouvrez l’envoi pour vérifier la livraison. Une liste vide indique que votre compte n’a aucune demande pour ce centre et cette version."
+      ]
+    },
+    {
+      "title": "Stock et visites",
+      "paragraphs": [
+        "Les kits utilisables sont les kits contrôlés de la version approuvée dont le centre a confirmé la réception et qu’il conserve sans les avoir utilisés. Un lot de composant périmé, en quarantaine, retiré ou dont le numéro ou la date de péremption a changé exclut le kit.",
+        "Les péremptions à 30 jours comptent les kits utilisables dont la première date de péremption tombe dans ce délai. Le kit cesse d’être utilisable à cette date. Les kits envoyés au centre comptent comme utilisés dès qu’un récipient est lié à un échantillon, même avant sa réception. Les mises au rebut correspondent aux déclarations du centre.",
+        "Le minimum est la dernière cible définie pour ce centre et cette version. Un tiret indique l’absence de cible. Les visites comprennent celles prévues pour ce kit entre aujourd’hui et le 29ᵉ jour suivant inclus, sans manifeste ni échantillon. Il y a pénurie si le nombre de kits utilisables est inférieur au minimum ou au nombre de visites.",
+        "Les versions retirées n’ont ni stock utilisable ni visites à venir. Elles ne déclenchent pas d’alerte de pénurie."
+      ]
+    }
+  ]
+}

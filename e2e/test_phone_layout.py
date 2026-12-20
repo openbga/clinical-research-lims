@@ -17,6 +17,7 @@ STAFF = [
     "/",
     "/studies/",
     "/kits/shipments/",
+    "/kits/resupply/",
     "/studies/new/",
     "/studies/visits/",
     "/specimens/",
@@ -64,6 +65,7 @@ PORTAL = {
         "/portal/",
         "/portal/research/",
         "/portal/research/kits/",
+        "/portal/research/resupply/",
         "/portal/research/results/",
     ],
     "demo_client_site": ["/portal/", "/portal/research/"],
@@ -160,6 +162,7 @@ LISTS = [
     "/lab/announcements/",
     "/studies/",
     "/kits/shipments/",
+    "/kits/resupply/",
     "/studies/visits/",
     "/specimens/",
     "/specimens/discrepancies/",
@@ -168,6 +171,7 @@ LISTS = [
     "/results/instruments/",
     "/transfers/",
     "/portal/research/kits/",
+    "/portal/research/resupply/",
     "/portal/research/results/",
 ]
 THUMBBAR = 64  # the phone bottom bar, --vr-thumbbar-height

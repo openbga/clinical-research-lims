@@ -1,0 +1,51 @@
+{
+  "title": "Réapprovisionnement en kits",
+  "purpose": "Comparez le stock du centre aux visites à venir.",
+  "summary": "Repérez les centres qui manquent de kits et vérifiez les versions demandées.",
+  "tasks": [
+    {
+      "title": "Repérer une pénurie",
+      "steps": [
+        "Choisissez [[Pénuries]] et sélectionnez [[Appliquer]].",
+        "Comparez le stock utilisable au minimum et au nombre de visites à venir.",
+        "Sélectionnez le code du kit pour l’étude et le centre voulus."
+      ]
+    },
+    {
+      "title": "Suivre les demandes",
+      "steps": [
+        "Choisissez [[Demandes en cours]] et sélectionnez [[Appliquer]].",
+        "Ouvrez une version du kit pour vérifier les quantités et les dates."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Les kits en transit sont exclus du stock utilisable.",
+    "Vérifiez les péremptions. Certains kits peuvent être périmés avant la visite.",
+    "Chaque demande en cours compte une fois, quel que soit le nombre de kits demandés."
+  ],
+  "sections": [
+    {
+      "title": "Accès et versions",
+      "paragraphs": [
+        "Le personnel de réception, les responsables d’étude et les superviseurs voient les études qui leur sont attribuées. Les administrateurs voient toutes les études. L’organisation, le centre et le lien avec l’étude doivent être actifs.",
+        "Chaque ligne associe un centre de l’étude à une version approuvée, même sans stock. Les versions retirées restent affichées en présence d’un envoi ou d’une demande visible. Aucun kit utilisable, visite ou pénurie ne compte pour ces versions. Le code ouvre le stock du centre."
+      ]
+    },
+    {
+      "title": "Stock et visites",
+      "paragraphs": [
+        "Les kits utilisables sont les kits contrôlés de la version approuvée dont le centre a confirmé la réception et qu’il conserve sans les avoir utilisés. Un lot de composant périmé, en quarantaine, retiré ou dont le numéro ou la date de péremption a changé exclut le kit.",
+        "Les péremptions à 30 jours comptent les kits utilisables dont la première date de péremption tombe dans ce délai. Le kit cesse d’être utilisable à cette date. Les kits envoyés au centre comptent comme utilisés dès qu’un récipient est lié à un échantillon, même avant sa réception. Les mises au rebut correspondent aux déclarations du centre.",
+        "Le minimum est la dernière cible définie pour ce centre et cette version. Un tiret indique l’absence de cible. Les visites comprennent celles prévues pour ce kit entre aujourd’hui et le 29ᵉ jour suivant inclus, sans manifeste ni échantillon. Il y a pénurie si le nombre de kits utilisables est inférieur au minimum ou au nombre de visites."
+      ]
+    },
+    {
+      "title": "Recherche et filtres",
+      "paragraphs": [
+        "Recherchez le code de l’étude, le nom ou le code du centre ou le code du kit. Affichez tous les résultats ou limitez la liste aux pénuries ou aux demandes en cours. Celles-ci comprennent les demandes en attente et acceptées. Le plus grand nombre apparaît en premier par défaut.",
+        "Un filtre invalide masque toutes les lignes. Effacez les filtres pour rétablir la liste. Si elle reste vide, vérifiez les droits d’accès et l’approbation du kit. Triez par en-tête, choisissez les colonnes et affichez 25, 50 ou 100 lignes par page."
+      ]
+    }
+  ]
+}

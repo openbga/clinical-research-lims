@@ -18,6 +18,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check site stock and request kits (2026-12-19, Kit resupply)
+
+  Sites can request kits and record discards. Staff can check shortages, set minimums and send kits against accepted requests.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations to add site minimums, discard records, resupply requests and their history.
+
+  </details>
+
 - **Added:** Define kits for published visits (2026-12-19, Studies)
 
   Study managers and supervisors can approve kit contents for each visit plan. Sites see the approved kit code and version.

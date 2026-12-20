@@ -1,0 +1,59 @@
+{
+  "id": "kits-portal-kit-request",
+  "routes": [
+    "portal-kit-request"
+  ],
+  "title": "Request kits",
+  "purpose": "Ask the laboratory to send kits to your site.",
+  "summary": "Request one version of a kit for your site and tell the laboratory when you need it.",
+  "tasks": [
+    {
+      "title": "Submit a request",
+      "steps": [
+        "Check the site and kit version.",
+        "Enter the [[Quantity]] and the date in [[Needed by]].",
+        "Add a note if helpful and select [[Request kits]]."
+      ]
+    },
+    {
+      "title": "Check progress",
+      "steps": [
+        "Return to the site’s stock for that version.",
+        "Check the request status before requesting more."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Your account shows only your own requests. Check with colleagues to avoid duplicates.",
+    "The laboratory must still accept and send the kits.",
+    "Leave personal details, participant codes and treatment information out of the note."
+  ],
+  "sections": [
+    {
+      "title": "Quantity and date",
+      "paragraphs": [
+        "Enter a positive whole number of kits for one shipment. The default shipment limit is 499 kits. If the form shows a lower limit, split the request.",
+        "The required date can be today or later in the laboratory’s time zone. The optional note allows 500 characters and is visible to laboratory staff."
+      ]
+    },
+    {
+      "title": "Access and saving",
+      "paragraphs": [
+        "You need current access to this active study site. The study must be open and the version approved when you submit. Cancel closes the form without creating a request."
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "clients/portal.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/resupply_form.html",
+    "kits/shipments.py",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py"
+  ]
+}

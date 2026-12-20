@@ -1,0 +1,53 @@
+{
+  "title": "Existencias de kits del centro",
+  "purpose": "Revise las existencias y solicitudes de una versión de kit en un centro.",
+  "summary": "Consulte las existencias y solicitudes de un centro. Los gestores del estudio y supervisores fijan el mínimo, y el personal de recepción y los supervisores atienden solicitudes.",
+  "tasks": [
+    {
+      "title": "Atender una solicitud",
+      "steps": [
+        "Compruebe el estudio, centro, versión del kit, cantidad y fecha límite.",
+        "Seleccione [[Aceptar solicitud]] en la fila correcta.",
+        "Al hacer el envío, seleccione [[Enviar kits]] en esa fila."
+      ]
+    },
+    {
+      "title": "Revisar el mínimo",
+      "steps": [
+        "Compare los kits utilizables con las próximas visitas.",
+        "Seleccione [[Fijar mínimo]] para registrar un objetivo nuevo."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La aceptación no reserva kits ni inicia un envío.",
+    "Quien solicitó los kits puede cancelar incluso después de la aceptación, hasta que se registre el envío.",
+    "Quien hizo la solicitud verá el motivo que indique en [[Rechazar solicitud]]."
+  ],
+  "sections": [
+    {
+      "title": "Acceso y solicitudes",
+      "paragraphs": [
+        "El personal de recepción, los gestores y los supervisores ven sus estudios asignados. Los administradores ven todos los estudios. La organización, el centro y el vínculo al estudio deben estar activos.",
+        "Cada fila muestra número y hora de solicitud, estado, cantidad, fecha límite y nota opcional. La más reciente aparece primero. Las solicitudes abiertas muestran un aviso en los 30 días previos al plazo y se consideran atrasadas desde el día siguiente según la hora del laboratorio.",
+        "Un estudio bloqueado es de solo lectura. Si cambia una solicitud, consulte el estado actual. El envío, el rechazo o la cancelación cierran la solicitud. Se muestra el motivo del rechazo."
+      ]
+    },
+    {
+      "title": "Acciones",
+      "paragraphs": [
+        "Los gestores y supervisores pueden fijar el mínimo de una versión aprobada. El personal de recepción y los supervisores pueden aceptar de inmediato una solicitud pendiente, enviar una aceptada y abrir el envío. Los administradores pueden realizar ambas tareas.",
+        "Solo se pueden aceptar y enviar versiones aprobadas. El personal de recepción y los supervisores pueden rechazar una solicitud pendiente o aceptada de una versión retirada. Puede consultar las existencias aunque no haya solicitudes."
+      ]
+    },
+    {
+      "title": "Existencias y visitas",
+      "paragraphs": [
+        "Son utilizables los kits verificados de la versión aprobada que el centro confirmó como recibidos, conserva y no ha usado. Un lote de componentes vencido, en cuarentena, retirado o con cambios de número o vencimiento excluye el kit.",
+        "Los vencimientos en 30 días cuentan kits utilizables cuyo primer vencimiento llega en ese plazo. El kit deja de ser utilizable el día del vencimiento. Se cuentan como usados los kits enviados al centro con al menos un recipiente vinculado a una muestra, incluso antes de recibirla. Los descartados corresponden a descartes registrados por el centro.",
+        "El mínimo es el último objetivo del centro para esta versión. Un guion indica que no se ha fijado. Se cuentan las visitas correspondientes previstas desde hoy hasta 29 días después, sin manifiesto ni muestra. Hay un faltante si hay menos kits utilizables que el mínimo o que las visitas.",
+        "Las versiones retiradas no tienen existencias utilizables ni próximas visitas. No generan avisos de faltantes."
+      ]
+    }
+  ]
+}

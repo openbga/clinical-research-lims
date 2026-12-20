@@ -12,7 +12,7 @@ served locally. [Browser dependency versions and licenses](../static/vendor/READ
 | --- | --- |
 | `studies` | Study membership, investigator sites, protocol versions, participant codes, visit schedules, result masking and study closeout |
 | `portalresearch` | Site-scoped visit and manifest pages, dispatch and site answers using the same services as the laboratory |
-| `kits` | Laboratory-wide collection materials, stock and lot history, plus study-specific kit definitions, assembly, code reservations, label issues, independent batch review and shipments to study sites |
+| `kits` | Laboratory-wide collection materials, stock and lot history, plus study-specific kit definitions, assembly, code reservations, label issues, independent batch review, shipments, site stock and resupply |
 | `specimens` | Manifests, reconciliation, custody, storage locations, aliquot lineage, discrepancies and the eligible-specimen query |
 | `results` | Test requests, result revisions in the published format, signed CSV previews, instrument attempt receipts, independent review and request decisions |
 | `transfers` | Sponsor layouts, frozen CSV files, EDC packages, handoff and response events, acknowledgement comparisons and reissue references |
@@ -75,6 +75,12 @@ A checked kit can leave laboratory stock once. The shipment preserves the destin
 at dispatch. The site confirms the whole shipment once, with an outcome for every kit.
 A staff resolution leaves that outcome intact. Sending, confirming and resolving all
 require an open study. Only the original site report is shared in the portal.
+
+Site stock is derived from shipments, site confirmations, component lots, specimen links
+and discards. The first specimen link and a site discard are mutually exclusive under
+the study lock. A discard leaves the kit and container codes reserved. Site accounts
+share stock counts but see only their own requests. Dispatch and its request event
+commit together, so a cancellation and a shipment cannot both close the same request.
 
 A retained container has at most one current storage location, and a box position can
 hold only one container. Each storage movement updates the current inventory and appends

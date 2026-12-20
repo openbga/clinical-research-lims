@@ -1,0 +1,42 @@
+{
+  "title": "Fijar mínimo",
+  "purpose": "Fije un objetivo de existencias para una versión del kit en un centro.",
+  "summary": "Los gestores del estudio y supervisores pueden fijar cuántos kits utilizables debe tener el centro.",
+  "tasks": [
+    {
+      "title": "Fijar un objetivo",
+      "steps": [
+        "Compruebe el centro y la versión del kit.",
+        "Indique el número de kits en [[Mínimo]].",
+        "Indique el [[Motivo]] y seleccione [[Fijar mínimo]]."
+      ]
+    },
+    {
+      "title": "Revisar un objetivo",
+      "steps": [
+        "Compare el mínimo anterior con las próximas visitas.",
+        "Indique el nuevo total y explique el cambio."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "La falta de kits nunca genera un envío automático.",
+    "Incluso con un mínimo de cero, las visitas previstas pueden superar las existencias.",
+    "Omita los códigos de participantes y los datos personales en el motivo."
+  ],
+  "sections": [
+    {
+      "title": "Mínimo y motivo",
+      "paragraphs": [
+        "Indique un número entero de kits a partir de cero y un motivo de hasta 500 caracteres. La última entrada sustituye el objetivo de este centro y versión. Se conservan las anteriores.",
+        "Se indica un faltante si hay menos kits utilizables que el mínimo o que las próximas visitas."
+      ]
+    },
+    {
+      "title": "Guardar",
+      "paragraphs": [
+        "Los gestores y supervisores asignados y los administradores pueden guardar un valor nuevo para una versión aprobada de un estudio abierto. Si cambió el mínimo, vuelva a abrir el formulario y compare los valores. Cancelar conserva el anterior."
+      ]
+    }
+  ]
+}

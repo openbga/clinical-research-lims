@@ -1,0 +1,60 @@
+{
+  "id": "kits-minimum",
+  "routes": [
+    "kit-minimum"
+  ],
+  "title": "Set minimum",
+  "purpose": "Set a stock target for one kit version at one site.",
+  "summary": "Study managers and supervisors can set how many usable kits a site should keep on hand.",
+  "tasks": [
+    {
+      "title": "Set a target",
+      "steps": [
+        "Check the site and kit version.",
+        "Enter the number of kits in [[Minimum]].",
+        "Give a [[Reason]] and select [[Set minimum]]."
+      ]
+    },
+    {
+      "title": "Revise a target",
+      "steps": [
+        "Compare the previous minimum with upcoming visits.",
+        "Enter the new total and explain the change."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A shortage never starts a shipment automatically.",
+    "Even with a minimum of zero, scheduled visits can exceed stock.",
+    "Keep participant codes and personal details out of the reason."
+  ],
+  "sections": [
+    {
+      "title": "Minimum and reason",
+      "paragraphs": [
+        "Enter a whole number of kits, zero or more, and a reason of up to 500 characters. The latest entry replaces the target for this site and version. Earlier entries remain on record.",
+        "A shortage appears when the usable count falls below this target or the number of upcoming visits."
+      ]
+    },
+    {
+      "title": "Saving",
+      "paragraphs": [
+        "Assigned study managers, supervisors and administrators can save a new value for an approved version in an open study. If the minimum changed while you worked, reopen the form and compare before saving. Cancel leaves it unchanged."
+      ]
+    }
+  ],
+  "sources": [
+    "kits/urls.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/resupply_form.html",
+    "kits/stock.py",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py",
+    "kits/services.py"
+  ]
+}

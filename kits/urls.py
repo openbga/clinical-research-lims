@@ -1,8 +1,13 @@
 from django.urls import path
 
-from . import assembly_views, definition_views, shipment_views, views
+from . import assembly_views, definition_views, resupply_views, shipment_views, views
 
 urlpatterns = [
+    path("resupply/", resupply_views.overview, name="kit-resupply"),
+    path("resupply/<int:site>/<int:version>/", resupply_views.detail, name="kit-stock"),
+    path("resupply/<int:site>/<int:version>/minimum/", resupply_views.minimum, name="kit-minimum"),
+    path("requests/<int:pk>/decline/", resupply_views.process, name="kit-decline"),
+    path("requests/<int:pk>/send/", resupply_views.process, name="kit-fulfil"),
     path("shipments/", shipment_views.overview, name="kit-shipments"),
     path("shipments/send/", shipment_views.send, name="kit-send"),
     path("shipments/<int:pk>/", shipment_views.detail, name="kit-shipment"),

@@ -1,0 +1,51 @@
+{
+  "title": "Kit-Nachschub",
+  "purpose": "Vergleichen Sie den Bestand im Zentrum mit den anstehenden Visiten.",
+  "summary": "Finden Sie Zentren mit zu wenigen Kits und prüfen Sie, welche Versionen sie angefordert haben.",
+  "tasks": [
+    {
+      "title": "Engpass finden",
+      "steps": [
+        "Wählen Sie [[Engpässe]] und dann [[Anwenden]].",
+        "Vergleichen Sie den verwendbaren Bestand mit dem Mindestbestand und der Zahl anstehender Visiten.",
+        "Wählen Sie den Kit-Code für die richtige Studie und das richtige Zentrum."
+      ]
+    },
+    {
+      "title": "Anfragen prüfen",
+      "steps": [
+        "Wählen Sie [[Offene Anfragen]] und dann [[Anwenden]].",
+        "Öffnen Sie eine Kit-Version, um Mengen und Termine zu prüfen."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Unterwegs befindliche Kits zählen nicht zum verwendbaren Bestand.",
+    "Prüfen Sie die anstehenden Verfallsdaten. Einige Kits könnten vor der Visite ablaufen.",
+    "Jede offene Anfrage zählt einmal, unabhängig von der Kit-Menge."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff und Versionen",
+      "paragraphs": [
+        "Probeneingang, Studienmanagement und Laborleitung sehen die ihnen zugewiesenen Studien. Die Administration sieht alle Studien. Organisation, Zentrum und Studienzuordnung müssen aktiv sein.",
+        "Jede Zeile zeigt ein Studienzentrum und eine freigegebene Kit-Version, auch ohne Bestand. Zurückgezogene Versionen bleiben bei vorhandener Sendung oder sichtbarer Anfrage aufgeführt. Für sie zählen keine verwendbaren Kits, Visiten oder Engpässe. Der Code öffnet den Bestand im Zentrum."
+      ]
+    },
+    {
+      "title": "Bestand und Visiten",
+      "paragraphs": [
+        "Verwendbar sind geprüfte Kits der freigegebenen Version, deren Empfang das Zentrum bestätigt hat und die dort noch unbenutzt vorliegen. Verfall, Quarantäne, Rücknahme oder Änderungen an Nummer oder Verfallsdatum einer Materialcharge schließen das Kit aus.",
+        "Der Verfall in 30 Tagen zählt verwendbare Kits, deren frühestes Verfallsdatum in diese Frist fällt. Ab dem Verfallsdatum zählt das Kit nicht mehr zum verwendbaren Bestand. Als verwendet zählen an das Zentrum versandte Kits, sobald ein Behälter mit einer Probe verknüpft ist, auch schon vor Probeneingang. Entsorgt zählt die im Zentrum erfassten Entsorgungen.",
+        "Der Mindestbestand ist der zuletzt festgelegte Zielwert für Zentrum und Version. Ein Strich bedeutet, dass kein Wert festgelegt wurde. Es zählen passende geplante Visiten von heute bis einschließlich 29 Tage nach heute ohne Manifest oder Probe. Es besteht ein Engpass, wenn die Zahl verwendbarer Kits unter dem Mindestbestand oder der Zahl der Visiten liegt."
+      ]
+    },
+    {
+      "title": "Suche und Filter",
+      "paragraphs": [
+        "Suchen Sie nach Studiencode, Zentrumscode oder -name oder Kit-Code. Zeigen Sie alle Treffer oder nur Engpässe oder offene Anfragen an. Offene Anfragen umfassen ausstehende und angenommene Anfragen. Die höchste Anzahl steht standardmäßig zuerst.",
+        "Ungültige Filter blenden alle Zeilen aus. Entfernen Sie die Filter. Bleibt die Liste leer, prüfen Sie Zugriff und Kit-Freigabe. Sortieren Sie über die Überschriften, wählen Sie Spalten und zeigen Sie 25, 50 oder 100 Zeilen pro Seite an."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Registrar descarte",
+  "purpose": "Indique por qué el centro descartó un kit sin usar.",
+  "summary": "Retire un kit de las existencias del centro tras descartarlo. Necesita acceso vigente al centro y un estudio abierto.",
+  "tasks": [
+    {
+      "title": "Registrar un kit descartado",
+      "steps": [
+        "Copie el [[Código del kit]] de la etiqueta del kit.",
+        "Elija una [[Categoría]] e indique el [[Motivo]].",
+        "Compruebe el código y seleccione [[Registrar descarte]]."
+      ]
+    },
+    {
+      "title": "Comprobar un código rechazado",
+      "steps": [
+        "Abra el envío en [[Kits entrantes]].",
+        "Compruebe que su centro recibió el kit y que eligió la versión correcta."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Un código de recipiente no identifica el kit en este formulario.",
+    "No se puede deshacer el descarte en esta página.",
+    "Omita nombres, códigos de participantes y tratamientos en el motivo."
+  ],
+  "sections": [
+    {
+      "title": "Código y motivo",
+      "paragraphs": [
+        "Indique el código de 13 caracteres de un kit confirmado como recibido para este centro y versión. Se excluyen los kits declarados faltantes o dañados al llegar, ya descartados o vinculados a alguna muestra.",
+        "Elija vencido, dañado u otro y explique lo ocurrido en un máximo de 500 caracteres. Los tres campos son obligatorios."
+      ]
+    },
+    {
+      "title": "Guardar",
+      "paragraphs": [
+        "Al guardar se vuelve a comprobar el kit y se conserva la recepción. Sus etiquetas ya no aparecen en las hojas. Los códigos de recipiente quedan reservados y no se pueden usar para muestras. Cancelar sale sin registrar el descarte."
+      ]
+    }
+  ]
+}

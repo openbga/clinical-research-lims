@@ -49,7 +49,7 @@
       "paragraphs": [
         "Each kit code groups its container codes by test and specimen type. The sheet shows each code as text and a Code 128 barcode with study, visit and specimen type. The site adds the participant code at collection. Each code shows the kit’s status. Select a sent kit code to see its shipment and any site confirmation.",
         "Issue labels opens the first sheet for assembled or checked kits. Reprint labels requires a reason for each later issue. Print opens the browser print dialog. Closing the print dialog returns you to the batch, even if you cancel. Back to batch also opens the record. History records each sheet issued. The browser controls the number of copies.",
-        "Used means at least one container code is linked to a specimen, even before receipt. Both first issues and reprints omit all labels for used kits. If all kits are used, no sheet is available."
+        "Used means at least one container code is linked to a specimen, even before receipt. Discarded means the site recorded a discard. Label sheets and reprints omit both. If no kits remain, no sheet is available."
       ]
     },
     {
@@ -78,6 +78,7 @@
     "kits/barcodes.py",
     "static/js/app.js",
     "specimens/models.py",
-    "kits/tests/test_shipments.py"
+    "kits/tests/test_shipments.py",
+    "kits/resupply.py"
   ]
 }

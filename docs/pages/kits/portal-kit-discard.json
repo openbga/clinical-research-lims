@@ -1,0 +1,62 @@
+{
+  "id": "kits-portal-kit-discard",
+  "routes": [
+    "portal-kit-discard"
+  ],
+  "title": "Record discard",
+  "purpose": "Record why the site discarded an unused kit.",
+  "summary": "Remove one kit from site stock after discarding it. You need current site access and an open study.",
+  "tasks": [
+    {
+      "title": "Record a discarded kit",
+      "steps": [
+        "Copy the [[Kit code]] from the kit label.",
+        "Choose a [[Category]] and enter the [[Reason]].",
+        "Check the code again and select [[Record discard]]."
+      ]
+    },
+    {
+      "title": "Check a refused code",
+      "steps": [
+        "Open the shipment under [[Incoming kits]].",
+        "Check that your site received the kit and that you selected the right version."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "A container code will not identify the kit here.",
+    "You cannot undo a discard on this page.",
+    "Leave names, participant codes and treatments out of the reason."
+  ],
+  "sections": [
+    {
+      "title": "Code and reason",
+      "paragraphs": [
+        "Enter the 13-character code of one kit confirmed as received for this site and version. A kit reported missing or damaged on arrival, already discarded or linked to any specimen is ineligible.",
+        "Select expired, damaged or other and explain what happened in up to 500 characters. All three fields are required."
+      ]
+    },
+    {
+      "title": "Saving",
+      "paragraphs": [
+        "Saving checks the kit again and preserves the receipt. The kit’s labels no longer appear on label sheets. Its container codes stay reserved and cannot be used for specimens. Cancel exits without recording a discard."
+      ]
+    }
+  ],
+  "sources": [
+    "portalresearch/urls.py",
+    "clients/portal.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/resupply_form.html",
+    "kits/services.py",
+    "kits/assembly.py",
+    "specimens/services.py",
+    "kits/templates/kits/shipment.html",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py"
+  ]
+}

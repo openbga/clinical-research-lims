@@ -1,10 +1,24 @@
 from django.urls import path
 
-from kits import shipment_views
+from kits import resupply_views, shipment_views
 
 from . import views
 
 urlpatterns = [
+    path("resupply/", resupply_views.portal_overview, name="portal-kit-resupply"),
+    path(
+        "resupply/<int:site>/<int:version>/", resupply_views.portal_detail, name="portal-kit-stock"
+    ),
+    path(
+        "resupply/<int:site>/<int:version>/request/",
+        resupply_views.portal_action,
+        name="portal-kit-request",
+    ),
+    path(
+        "resupply/<int:site>/<int:version>/discard/",
+        resupply_views.portal_action,
+        name="portal-kit-discard",
+    ),
     path("kits/", shipment_views.incoming, name="portal-kits"),
     path("kits/<int:pk>/", shipment_views.portal_detail, name="portal-kit-shipment"),
     path("kits/<int:pk>/confirm/", shipment_views.confirm, name="portal-kit-confirm"),

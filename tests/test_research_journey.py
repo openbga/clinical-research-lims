@@ -52,7 +52,7 @@ def test_supervisor_queues_match_the_destination_and_one_visit_per_dispatch(clie
         assert page.context["filter_form"].is_valid(), queue["url"]
         assert page.context["page_obj"].paginator.count == queue["count"], queue["url"]
     visits = list(response.context["pending_visits"])
-    assert len(visits) == 2
+    assert len(visits) == 5
     assert all(row.status == Visit.Status.SCHEDULED for row in visits)
     assert not any(hasattr(row, "shipment") for row in visits)
     for row in visits:

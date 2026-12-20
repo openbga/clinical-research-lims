@@ -1,0 +1,75 @@
+{
+  "id": "kits-stock",
+  "routes": [
+    "kit-stock"
+  ],
+  "title": "Site kit stock",
+  "purpose": "Review stock and requests for a kit version at one site.",
+  "summary": "Check stock and requests for one site. Study managers and supervisors set the minimum, and receiving staff and supervisors handle requests.",
+  "tasks": [
+    {
+      "title": "Fill a request",
+      "steps": [
+        "Check the study, site, kit version, quantity and date needed.",
+        "Select [[Accept request]] on the correct row.",
+        "When dispatching, select [[Send kits]] on that row."
+      ]
+    },
+    {
+      "title": "Review the minimum",
+      "steps": [
+        "Compare usable kits with upcoming visits.",
+        "Select [[Set minimum]] to record a new target."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Acceptance does not reserve kits or start a shipment.",
+    "The requester can cancel even after acceptance, until you record dispatch.",
+    "The requester sees the reason you give under [[Decline request]]."
+  ],
+  "sections": [
+    {
+      "title": "Access and requests",
+      "paragraphs": [
+        "Receiving staff, study managers and supervisors see their assigned studies. Administrators see all studies. The organization, site and study link must be active.",
+        "Each row shows the request number and time, status, quantity, date needed and optional note, newest request first. Open requests show a warning within 30 days of the date and are overdue the following day in laboratory time.",
+        "A locked study is read-only. If a request changes before you act, check its latest status. Sent, declined and cancelled requests are closed. A declined request shows the reason."
+      ]
+    },
+    {
+      "title": "Actions",
+      "paragraphs": [
+        "Study managers and supervisors can set the minimum for an approved version. Receiving staff and supervisors can accept a pending request immediately, send an accepted request and open its shipment. Administrators can do both jobs.",
+        "Only approved versions can be accepted or sent. Receiving staff and supervisors can still decline a pending or accepted request for a retired version. With no requests, you can still check stock."
+      ]
+    },
+    {
+      "title": "Stock and visits",
+      "paragraphs": [
+        "Usable kits must have passed the batch check, still be approved and have a confirmed receipt at the site. Use or discard removes a kit from stock. A component lot also blocks a kit if it expires, is quarantined or withdrawn, or its number or expiry changes.",
+        "Expiring in 30 days counts usable kits whose earliest expiry falls within 30 days. Kits leave usable stock on the expiry date. A kit sent to this site counts as used once any container links to a specimen, even before receipt. The discarded count comes from site records.",
+        "The minimum is the latest target for this site and version. A dash means none set. Visits count scheduled visits for this version without a manifest or specimen, including today and the next 29 days. A shortage appears if usable stock is below the minimum or the number of visits.",
+        "Retired versions have no usable stock and no upcoming visits. They do not trigger shortage warnings."
+      ]
+    }
+  ],
+  "sources": [
+    "kits/urls.py",
+    "studies/permissions.py",
+    "kits/permissions.py",
+    "kits/models.py",
+    "kits/resupply.py",
+    "kits/resupply_views.py",
+    "kits/resupply_forms.py",
+    "kits/templates/kits/stock.html",
+    "kits/stock.py",
+    "kits/shipments.py",
+    "studies/models.py",
+    "specimens/models.py",
+    "core/due.py",
+    "templates/includes/due_pill.html",
+    "kits/tests/test_resupply.py",
+    "kits/tests/test_resupply_pages.py"
+  ]
+}

@@ -142,7 +142,7 @@ def detail(request, studies, data, pk):
     )
     kits = (
         batch.kits.annotate(used=kit_used())
-        .select_related("shipment_item__outcome", "batch__review")
+        .select_related("shipment_item__outcome", "shipment_item__discard", "batch__review")
         .prefetch_related(
             Prefetch("containers", queryset=ContainerCode.objects.select_related("line__container"))
         )
@@ -178,6 +178,7 @@ def detail(request, studies, data, pk):
             messages.error(request, exc.messages[0])
             return redirect(back)
     batch.used = any(kit.used for kit in kits)
+    batch.discarded = any(hasattr(getattr(kit, "shipment_item", None), "discard") for kit in kits)
     events = assembly.history(batch).select_related("actor")
     for event in events:
         event.title = EVENTS[event.action]
@@ -195,7 +196,11 @@ def detail(request, studies, data, pk):
             "batch": batch,
             "locked": locked,
             "kits": kits,
-            "can_label": not locked and any(not kit.used for kit in kits),
+            "can_label": not locked
+            and any(
+                not kit.used and not hasattr(getattr(kit, "shipment_item", None), "discard")
+                for kit in kits
+            ),
             "components": components,
             "history": events,
             "lot_warning": any(item.blocks_check(today) for item in components),

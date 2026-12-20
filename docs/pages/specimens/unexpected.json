@@ -62,7 +62,7 @@
       "items": [
         {
           "label": "Kit problems",
-          "description": "A matching checked container code marks its kit used. Each kit problem opens a separate query. The unexpected arrival still has no scheduled tests."
+          "description": "A matching checked container code marks its kit used. Each kit problem opens a separate query. The unexpected arrival still has no scheduled tests. Container codes from discarded kits stay reserved and cannot be used."
         }
       ]
     },
@@ -115,6 +115,8 @@
     "studies/locked_forms.py",
     "studies/templates/studies/locked_form.html",
     "specimens/tests/test_arrivals.py",
-    "specimens/tests/test_kit_tracing.py"
+    "specimens/tests/test_kit_tracing.py",
+    "kits/models.py",
+    "kits/resupply.py"
   ]
 }

@@ -317,6 +317,9 @@ def _ready_kits(request):
     study = whole_number(request.GET.get("study"))
     if study is None:
         return kits.none()
+    if "definition" in request.GET:
+        definition = whole_number(request.GET["definition"])
+        kits = kits.filter(batch__definition_id=definition)
     return kits.filter(batch__definition__study_id=study).select_related("batch__definition")
 
 

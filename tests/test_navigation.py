@@ -232,12 +232,13 @@ def test_every_staff_destination_has_an_explicit_menu_rule_and_one_section():
 COMMON_MENU = {"dashboard", "clients", "lab-profile"}
 RESEARCH_MENU = COMMON_MENU | {"studies", "visits", "specimens", "storage", "discrepancies"}
 ROLE_MENUS = {
-    "supervisor": RESEARCH_MENU | {"results", "transfers", "kit-materials", "kit-shipments"},
+    "supervisor": RESEARCH_MENU
+    | {"results", "transfers", "kit-resupply", "kit-materials", "kit-shipments"},
     "analyst": RESEARCH_MENU | {"results"},
     "reviewer": RESEARCH_MENU | {"results"},
-    "study_manager": RESEARCH_MENU | {"kit-materials"},
+    "study_manager": RESEARCH_MENU | {"kit-resupply", "kit-materials"},
     "data_manager": RESEARCH_MENU | {"transfers"},
-    "client_services": RESEARCH_MENU | {"kit-materials", "kit-shipments"},
+    "client_services": RESEARCH_MENU | {"kit-resupply", "kit-materials", "kit-shipments"},
     "billing": COMMON_MENU,
     "admin": STAFF_KEYS - {"accounts-roles"},
 }

@@ -38,7 +38,7 @@ def test_shipment(page, demo, view):
     page.context.clear_cookies()
     sign_in(page, "demo_client", demo.password)
     page.get_by_role("link", name="Incoming kits").press("Enter")
-    page.locator("a.vr-row-link").first.press("Enter")
+    page.get_by_role("link", name=str(shipment.pk), exact=True).press("Enter")
     page.get_by_role("link", name="Confirm receipt").press("Enter")
     for kit, state in zip(kits, ["received", "received", "damaged"], strict=True):
         group = dialog.get_by_role("group", name=kit.code)

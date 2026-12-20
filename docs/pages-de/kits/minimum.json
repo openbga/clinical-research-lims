@@ -1,0 +1,42 @@
+{
+  "title": "Mindestbestand festlegen",
+  "purpose": "Legen Sie für eine Kit-Version den Zielbestand eines Zentrums fest.",
+  "summary": "Studienmanagement und Laborleitung können festlegen, wie viele verwendbare Kits ein Zentrum vorrätig haben soll.",
+  "tasks": [
+    {
+      "title": "Ziel festlegen",
+      "steps": [
+        "Prüfen Sie Zentrum und Kit-Version.",
+        "Geben Sie unter [[Mindestbestand]] die Zahl der Kits ein.",
+        "Geben Sie den [[Grund]] an und wählen Sie [[Mindestbestand festlegen]]."
+      ]
+    },
+    {
+      "title": "Ziel ändern",
+      "steps": [
+        "Vergleichen Sie den bisherigen Mindestbestand mit den anstehenden Visiten.",
+        "Geben Sie die neue Gesamtzahl ein und begründen Sie die Änderung."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Ein Engpass löst keinen automatischen Versand aus.",
+    "Auch bei einem Mindestbestand von null kann der Bedarf für Visiten den Bestand übersteigen.",
+    "Lassen Sie Teilnehmercodes und persönliche Angaben in der Begründung weg."
+  ],
+  "sections": [
+    {
+      "title": "Mindestbestand und Grund",
+      "paragraphs": [
+        "Geben Sie eine ganze Zahl ab null und einen Grund mit bis zu 500 Zeichen an. Der letzte Eintrag bestimmt das Ziel für dieses Zentrum und diese Version. Frühere Einträge bleiben erhalten.",
+        "Ein Engpass liegt vor, wenn weniger Kits verwendbar sind als der Mindestbestand oder die Zahl der anstehenden Visiten."
+      ]
+    },
+    {
+      "title": "Speichern",
+      "paragraphs": [
+        "Zugewiesene Personen aus Studienmanagement und Laborleitung sowie die Administration können in einer offenen Studie einen neuen Wert für eine freigegebene Version speichern. Hat sich der Mindestbestand inzwischen geändert, öffnen Sie das Formular erneut und vergleichen Sie die Werte. Abbrechen behält den bisherigen Wert bei."
+      ]
+    }
+  ]
+}
