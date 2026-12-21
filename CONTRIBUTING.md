@@ -144,8 +144,19 @@ To use the report in a script, run
 `uv run python manage.py requirement_report --check test-results/requirements.json`.
 It prints the same report and exits successfully only if pytest returned zero and every
 requirement falls under **All passed**. A failure in an unlinked test also fails the check.
-Without `--check`, the command succeeds for any valid run file. Neither mode can detect
-individual tests excluded from collection by a path filter.
+
+To check which commit the run came from, pass the full commit SHA you expect.
+For example, to require both passing tests and a clean run at the current commit, use
+
+```sh
+uv run python manage.py requirement_report --check --expect-revision "$(git rev-parse HEAD)" test-results/requirements.json
+```
+
+`--expect-revision` compares the revision recorded at the start of pytest with the supplied
+SHA. A different commit or a **local changes** label makes the command print the report
+and exit with an error. The comparison relies on the saved metadata. You can omit
+`--check` to check the revision alone. With neither option, any valid run file succeeds.
+Neither option can detect individual tests excluded from collection by a path filter.
 
 The details below the table show each case. **not run** means pytest collected a
 linked test but did not execute it. A failed test run still produces evidence. Check the

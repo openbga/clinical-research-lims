@@ -103,12 +103,25 @@ class Command(BaseCommand):
             action="store_true",
             help="After printing, fail unless pytest succeeded and every requirement passed.",
         )
+        parser.add_argument(
+            "--expect-revision",
+            metavar="SHA",
+            help="Require a run recorded at this full commit SHA without local changes.",
+        )
 
-    def handle(self, *args, run, check, **options):
+    def handle(self, *args, run, check, expect_revision, **options):
+        if expect_revision is not None and not re.fullmatch(r"[a-fA-F0-9]{40}", expect_revision):
+            raise CommandError("--expect-revision requires a full 40-digit hexadecimal commit SHA.")
         try:
-            report, passed = render(json.loads(run.read_text(encoding="utf-8")))
+            evidence = json.loads(run.read_text(encoding="utf-8"))
+            report, passed = render(evidence)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             raise CommandError("Cannot read a valid requirement run.") from error
+        if expect_revision is not None and evidence["revision"] != expect_revision.lower():
+            self.stdout.write(report)
+            raise CommandError(
+                f"Expected a clean run at {expect_revision}, recorded {evidence['revision']}."
+            )
         if check and not passed:
             self.stdout.write(report)
             raise CommandError(

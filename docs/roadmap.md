@@ -4,7 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
-- **Requirement traceability.** The [requirement report](../CONTRIBUTING.md#requirement-report) shows which tests ran for selected requirements across laboratory, site and API workflows. It summarizes coverage by workflow and flags requirements with no collected tests. Scripts can check that pytest succeeded and every requirement appears under **All passed**.
+- **Requirement traceability.** The [requirement report](../CONTRIBUTING.md#requirement-report) shows which tests ran for selected requirements across laboratory, site and API workflows. It summarizes coverage by workflow and flags requirements with no collected tests. Scripts can check that pytest succeeded and every requirement appears under **All passed**. They can also check that the run recorded the expected commit without local changes.
 - **Read-only API with personal tokens.** Administrators can issue expiring tokens to staff. Laboratory systems can [read study visits and expected containers](api.md) within the account’s current scope. Staff can check last use and revoke their own tokens.
 - **Signed study decisions and sponsor handoffs.** The laboratory can require a [signature on each lock, reopening and handoff](workflows.md#sign-a-study-decision-or-handoff). Staff can check the approval against the recorded decision in History.
 - **Audit trail review for a study.** Study managers and supervisors can [review study changes](workflows.md#review-study-changes), filter by activity and working hours, download the matching history and record an outcome with a follow-up reference for findings.
