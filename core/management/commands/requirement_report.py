@@ -13,31 +13,48 @@ from core.requirements import REQUIREMENTS
 
 OUTCOMES = ("passed", "failed", "error", "skipped", "xfailed", "xpassed", "not run")
 
+CATEGORIES = {
+    "passed": "All passed",
+    "failed": "Failure or error",
+    "incomplete": "Incomplete",
+    "missing": "No tests collected",
+}
 
-def workflow_counts(links):
+
+def requirement_category(cases):
+    outcomes = {outcome for outcome, _ in cases}
+    if not outcomes:
+        return "missing"
+    if outcomes & {"failed", "error"}:
+        return "failed"
+    if outcomes == {"passed"}:
+        return "passed"
+    return "incomplete"
+
+
+def check_coverage(status, categories):
+    problems = []
+    if status:
+        problems.append(f"pytest exit code {status}")
+    grouped = defaultdict(list)
+    for code, category in categories.items():
+        if category != "passed":
+            grouped[category].append(code)
+    for category, label in CATEGORIES.items():
+        if category in grouped:
+            problems.append(f"{label}: {', '.join(grouped[category])}")
+    if problems:
+        raise CommandError("Requirement check failed.\n" + "\n".join(problems))
+
+
+def workflow_summary(categories):
     counts = defaultdict(Counter)
     for code, (workflow, _) in REQUIREMENTS.items():
-        outcomes = {outcome for outcome, _ in links[code]}
-        if not outcomes:
-            category = "missing"
-        elif outcomes & {"failed", "error"}:
-            category = "failed"
-        elif outcomes == {"passed"}:
-            category = "passed"
-        else:
-            category = "incomplete"
-        counts[workflow][category] += 1
-    return counts
-
-
-def workflow_summary(counts):
-    yield "| Workflow | All passed | Failure or error | Incomplete | No tests collected |"
+        counts[workflow][categories[code]] += 1
+    yield "| Workflow | " + " | ".join(CATEGORIES.values()) + " |"
     yield "| --- | ---: | ---: | ---: | ---: |"
     for workflow, row in counts.items():
-        yield (
-            f"| {workflow} | {row['passed']} | {row['failed']} | "
-            f"{row['incomplete']} | {row['missing']} |"
-        )
+        yield f"| {workflow} | " + " | ".join(str(row[key]) for key in CATEGORIES) + " |"
 
 
 @dataclass
@@ -106,7 +123,7 @@ def check_links(run, path, expect_revision):
 
 def render(run):
     links = run.links
-    counts = workflow_counts(links)
+    categories = {code: requirement_category(cases) for code, cases in links.items()}
     lines = [
         "## OpenBGA Clinical Research LIMS requirement report",
         "",
@@ -121,7 +138,7 @@ def render(run):
         "Otherwise, evidence is incomplete if a linked test was skipped, marked xfailed or "
         "xpassed, or collected without running.",
         "",
-        *workflow_summary(counts),
+        *workflow_summary(categories),
     ]
     section = None
     for code, (workflow, statement) in REQUIREMENTS.items():
@@ -133,8 +150,7 @@ def render(run):
             lines.extend(f"    {outcome:<8} {node}" for outcome, node in links[code])
         else:
             lines.append("**No linked test collected**")
-    passed = run.status == 0 and sum(row["passed"] for row in counts.values()) == len(REQUIREMENTS)
-    return "\n".join(lines), passed
+    return "\n".join(lines), categories
 
 
 class Command(BaseCommand):
@@ -164,15 +180,13 @@ class Command(BaseCommand):
         if expect_revision is not None and not re.fullmatch(r"[a-fA-F0-9]{40}", expect_revision):
             raise CommandError("--expect-revision requires a full 40-digit hexadecimal commit SHA.")
         evidence = read_run(run)
-        report, passed = render(evidence)
+        report, categories = render(evidence)
         try:
             check_revision(evidence, expect_revision)
             if expect_links is not None:
                 check_links(evidence, expect_links, expect_revision)
-            if check and not passed:
-                raise CommandError(
-                    "Requirement check failed. Check the pytest exit code and workflow summary."
-                )
+            if check:
+                check_coverage(evidence.status, categories)
         except CommandError:
             self.stdout.write(report)
             raise

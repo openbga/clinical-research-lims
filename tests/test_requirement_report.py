@@ -161,7 +161,8 @@ def test_summary_counts_requirements_once_per_workflow(tmp_path, monkeypatch):
     }
     path = tmp_path / "run.json"
     path.write_text(json.dumps(run))
-    summary, details = report(path).split("### First")
+    text = report(path)
+    summary, details = text.split("### First")
     assert [line for line in summary.splitlines() if line.startswith("|")] == [
         "| Workflow | All passed | Failure or error | Incomplete | No tests collected |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -170,6 +171,18 @@ def test_summary_counts_requirements_once_per_workflow(tmp_path, monkeypatch):
     ]
     assert details.count("passed   test_shared[1]") == 3
     assert "**B1** No test was collected.\n\n**No linked test collected**" in details
+
+    output = StringIO()
+    with pytest.raises(CommandError) as error:
+        call_command("requirement_report", str(path), "--check", stdout=output)
+    assert output.getvalue() == text
+    assert str(error.value).splitlines() == [
+        "Requirement check failed.",
+        "pytest exit code 1",
+        "Failure or error: A2, A3",
+        "Incomplete: A4, B2, B3, B4",
+        "No tests collected: B1",
+    ]
 
 
 def save_run(tmp_path, tests, exit_code, revision="a" * 40):
@@ -215,8 +228,14 @@ def test_check_requires_a_successful_run_and_complete_coverage(tmp_path, outcome
     if outcome == "passed" and exit_code == 0:
         call_command("requirement_report", str(path), "--check", stdout=output)
     else:
-        with pytest.raises(CommandError, match="Requirement check failed"):
+        with pytest.raises(CommandError, match="Requirement check failed") as error:
             call_command("requirement_report", str(path), "--check", stdout=output)
+        message = str(error.value)
+        assert ("pytest exit code 1" in message) == bool(exit_code)
+        if outcome == "passed":
+            assert message.splitlines() == ["Requirement check failed.", "pytest exit code 1"]
+        else:
+            assert message.endswith(last)
     assert output.getvalue() == expected
 
 

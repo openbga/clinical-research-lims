@@ -488,6 +488,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Changed:** See why a requirement check failed (2026-12-21)
+
+  The check lists requirements with failed tests, incomplete results or no tests collected.
+
+  <details><summary>Technical notes</summary>
+
+  requirement_report --check writes the affected IDs and any nonzero pytest exit code to standard error. The Markdown report stays on standard output.
+
+  </details>
+
 - **Changed:** Trace more workflow requirements to tests (2026-12-21)
 
   The requirement report now includes study setup, kits, storage, site results, access reviews, the API and closeout.
