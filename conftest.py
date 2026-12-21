@@ -3,6 +3,8 @@
 import pytest
 from django.utils import translation
 
+pytest_plugins = ["tools.requirement_run"]
+
 
 @pytest.fixture(autouse=True)
 def _restore_language():

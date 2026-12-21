@@ -53,15 +53,13 @@ Each item names the roles as the code does. An item is done when it runs in the 
 
 ### Requirement traceability for validation
 
-A laboratory validating its deployment needs the product's requirements, the tests that check each one, and the result of the last run for the release it installs.
+The [requirement report](../CONTRIBUTING.md#requirement-report) now covers selected receiving, results and sponsor transfer requirements. It lists linked tests and their outcomes for one run, including gaps. Release checks reject unknown requirement identifiers.
 
-- **Records:** a versioned list of the product's requirements in the repository, each with an identifier, a short statement and the workflow it belongs to. Automated tests name the requirements they check. A management command writes a report for a release: each requirement with its tests and their outcome from a given test run, and requirements without a test.
-- **Rules:** the report states what was tested by the project. It does not say the deployment is validated. A requirement without a test is listed, not hidden. Release checks fail if a test names an unknown requirement.
+Extend the versioned list and test links to the other workflows. Keep requirements without a linked test visible.
+
 - **Basis:** [EMA guideline on computerised systems, Annex 2 §A2.4](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-and-electronic-data-clinical-trials_en.pdf#page=31) (traceability between requirements and tests); [EMA reflection paper, §6.16](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=13) (validation before use, documented and approved by the laboratory).
 - **Depends on:** nothing unbuilt.
 - **Leaves out:** the laboratory's own validation plan, risk assessment, user acceptance tests and approval, and installation records for a particular deployment.
-- **Done means:** a reviewer runs the command on the current release and gets a report covering the receiving, results and transfer workflows, with requirements that have no test listed.
-- **Size:** medium. Start with the receiving, results and transfer requirements. Add the other areas in later parts.
 
 ## Exploring
 

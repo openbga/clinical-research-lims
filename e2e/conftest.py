@@ -14,6 +14,9 @@ from django.core.management import call_command
 from helpers import sign_in
 from playwright.sync_api import Page, expect
 
+# The browser configuration has its own root and cannot inherit the application plugin.
+pytest_plugins = ["tools.requirement_run"]
+
 # Playwright's sync API keeps an asyncio loop running in the test thread; Django then refuses
 # ORM calls there. Fixture/assertion queries are synchronous test-side code, so the guard is
 # lifted for this suite only. The application server runs in its own thread and is unaffected.

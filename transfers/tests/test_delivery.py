@@ -43,6 +43,7 @@ def step(team, action, *, reference="EX-SEND", reason=""):
     )
 
 
+@pytest.mark.requirement("RES-001", "TRF-001")
 def test_only_approved_latest_revisions_are_prepared(ready):
     pending = submit_result(
         actor=ready.analyst,
@@ -85,6 +86,7 @@ def test_only_approved_latest_revisions_are_prepared(ready):
         prepare(**ready.scope, token=next_plan.token)
 
 
+@pytest.mark.requirement("TRF-003")
 def test_rejection_and_correction_are_linked_to_what_was_sent(prepared):
     t = prepared
     original = t.batch.rows.get()
@@ -120,6 +122,7 @@ def test_rejection_and_correction_are_linked_to_what_was_sent(prepared):
     assert revised.cells["revision"] == "2" and revised.cells["result"] == "4.60"
 
 
+@pytest.mark.requirement("RES-004", "TRF-002")
 def test_pending_correction_suspends_prepared_file_until_void(prepared):
     t = prepared
     entry = submit_result(
@@ -147,6 +150,7 @@ def test_pending_correction_suspends_prepared_file_until_void(prepared):
     assert row.cells["result"] == "9.00"
 
 
+@pytest.mark.requirement("TRF-005")
 def test_cannot_acknowledge_an_unsent_or_already_decided_batch(prepared):
     t = prepared
     for invalid in (State.ACCEPTED, State.REJECTED, State.PREPARED, "unknown"):

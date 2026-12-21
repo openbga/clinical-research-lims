@@ -48,6 +48,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Trace requirements to automated tests (2026-12-20)
+
+  Reviewers can see test outcomes and gaps for receiving, results and sponsor transfers.
+
+  <details><summary>Technical notes</summary>
+
+  Run pytest with --requirement-run=test-results/run.json, then run python manage.py requirement_report test-results/run.json in the same checkout.
+
+  </details>
+
 - **Added:** Track retention and disposition of specimens (2026-12-20, Studies)
 
   Sites can report consent withdrawal. Laboratory teams can record retention rules and track each container against an independently approved instruction.
