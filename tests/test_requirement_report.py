@@ -129,3 +129,44 @@ def test_report_refuses_missing_damaged_or_incompatible_evidence(tmp_path):
     path.write_text('{"catalog": {}}')
     with pytest.raises(CommandError, match="Requirements differ"):
         report(path)
+
+
+def test_summary_counts_requirements_once_per_workflow(tmp_path, monkeypatch):
+    catalog = {
+        "A1": ("First", "All cases pass."),
+        "A2": ("First", "A failure takes precedence over a skip."),
+        "A3": ("First", "An error takes precedence over a pass."),
+        "A4": ("First", "One case was skipped."),
+        "B1": ("Second", "No test was collected."),
+        "B2": ("Second", "The test was deselected."),
+        "B3": ("Second", "The test failed as expected."),
+        "B4": ("Second", "The test passed unexpectedly."),
+    }
+    monkeypatch.setattr("core.management.commands.requirement_report.REQUIREMENTS", catalog)
+    run = {
+        "catalog": catalog,
+        "revision": "a" * 40,
+        "started": "2026-12-21T10:00:00+00:00",
+        "exit_code": 1,
+        "tests": {
+            "test_shared[1]": {"requirements": ["A1", "A3", "A4"], "outcome": "passed"},
+            "test_shared[2]": {"requirements": ["A1"], "outcome": "passed"},
+            "test_skip": {"requirements": ["A2", "A4"], "outcome": "skipped"},
+            "test_failure": {"requirements": ["A2"], "outcome": "failed"},
+            "test_error": {"requirements": ["A3"], "outcome": "error"},
+            "test_omitted": {"requirements": ["B2"], "outcome": "not run"},
+            "test_expected": {"requirements": ["B3"], "outcome": "xfailed"},
+            "test_unexpected": {"requirements": ["B4"], "outcome": "xpassed"},
+        },
+    }
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(run))
+    summary, details = report(path).split("### First")
+    assert [line for line in summary.splitlines() if line.startswith("|")] == [
+        "| Workflow | All passed | Failure or error | Incomplete | No tests collected |",
+        "| --- | ---: | ---: | ---: | ---: |",
+        "| First | 1 | 2 | 1 | 0 |",
+        "| Second | 0 | 0 | 3 | 1 |",
+    ]
+    assert details.count("passed   test_shared[1]") == 3
+    assert "**B1** No test was collected.\n\n**No linked test collected**" in details
