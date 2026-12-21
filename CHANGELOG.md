@@ -468,6 +468,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Detect missing tests in requirement reports (2026-12-21)
+
+  Scripts can flag a missing test even when another test passed for the same requirement.
+
+  <details><summary>Technical notes</summary>
+
+  Pass --expect-links FILE to requirement_report to compare test cases and their requirement IDs with a saved pytest collection.
+
+  </details>
+
 - **Changed:** Review requirement coverage by workflow (2026-12-21)
 
   The report counts requirements by workflow so reviewers can spot failed tests, incomplete runs and gaps in coverage.
