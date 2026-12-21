@@ -143,7 +143,9 @@ all links. The summary counts each requirement once within its workflow.
 To use the report in a script, run
 `uv run python manage.py requirement_report --check test-results/requirements.json`.
 It prints the same report and exits successfully only if pytest returned zero and every
-requirement falls under **All passed**. A failure in an unlinked test also fails the check.
+requirement falls under **All passed**. If this check fails, standard error lists the
+affected requirement IDs under the same headings as the summary. It reports a nonzero
+pytest exit code separately, even if only an unlinked test failed.
 
 To check which commit the run came from, pass the full commit SHA you expect.
 For example, to require both passing tests and a clean run at the current commit, use
