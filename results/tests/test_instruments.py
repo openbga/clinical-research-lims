@@ -251,6 +251,7 @@ def test_mixed_formats_follow_the_original_protocol_and_need_independent_review(
         )
 
 
+@pytest.mark.requirement("EXC-001")
 def test_confirmation_requires_a_current_scope_and_unchanged_target(team):
     good = instrument_file(FIRST)
     preview = check(team, good)

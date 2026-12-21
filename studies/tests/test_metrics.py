@@ -5,6 +5,7 @@ from datetime import timedelta
 from decimal import Decimal
 from io import StringIO
 
+import pytest
 from django.urls import reverse
 from django.utils import timezone
 
@@ -113,6 +114,7 @@ def test_scoped_counts_lists_csv_and_protected_history(closeout_received, client
     )
 
 
+@pytest.mark.requirement("REV-001")
 def test_role_and_study_required_for_every_read(closeout_team, staff, client):
     t = closeout_team
     reviewer = staff("reviewer", "reviewer")
@@ -163,6 +165,7 @@ def test_period_paging_and_site_boundaries(closeout_team, client, django_assert_
         assert len(page.context["records"]) == 2
 
 
+@pytest.mark.requirement("REV-002")
 def test_receipt_day_in_lab_zone_and_pooled_median(closeout_team, django_assert_max_num_queries):
     from datetime import UTC, datetime
 

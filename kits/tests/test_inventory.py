@@ -90,6 +90,7 @@ def test_receipt_rules_and_lot_number_per_material(supervisor, receiver, receipt
         )
 
 
+@pytest.mark.requirement("KIT-001")
 def test_corrections_preserve_original_values_and_require_reasons(
     client, supervisor, receiver, material, lot
 ):

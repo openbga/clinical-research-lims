@@ -240,6 +240,7 @@ def test_unresolved_hold_without_a_query_blocks_closeout(closeout_team, status):
         lock(t.manager, t.study, current.token)
 
 
+@pytest.mark.requirement("CLS-001")
 def test_current_result_and_sponsor_checks_are_independent(closeout_received):
     t = closeout_received
 
@@ -359,6 +360,7 @@ def test_locked_study_preserves_access_revocation_and_other_studies(closeout_tea
     assert not t.study.study_sites.get().is_active
 
 
+@pytest.mark.requirement("CLS-003")
 def test_locked_study_blocks_receiving_results_and_transfer_writes(closeout_received):
     t = closeout_received
     deliver(t)
@@ -459,6 +461,7 @@ def test_parallel_locks_or_equal_count_edit_cannot_both_commit(study, manager, s
     assert AuditEvent.objects.filter(action="study.locked").count() == study.closeouts.count()
 
 
+@pytest.mark.requirement("CLS-002")
 def test_only_outstanding_alert_stops_lock_even_after_protection(closeout_received):
     from decimal import Decimal
 

@@ -45,6 +45,7 @@ def movement(item):
     return dict(specimen_id=item.pk, expected_revision=item.revision, occurred_at=timezone.now())
 
 
+@pytest.mark.requirement("RET-001")
 def test_storage_moves_are_atomic_and_invalidate_pending_custody(
     item, receiver, unit, box, supervisor, monkeypatch
 ):
@@ -191,6 +192,7 @@ def test_staff_roles_status_and_active_lookups(client, item, box, account, recei
 
 
 @pytest.mark.parametrize("leave", ["move", "take_out"])
+@pytest.mark.requirement("RET-002")
 def test_reuse_cannot_overlap_earlier_custody(receiver, item, box, leave):
     second = services.receive(
         actor=receiver, **arrival(item.visit.specimens.get(status="declared"))

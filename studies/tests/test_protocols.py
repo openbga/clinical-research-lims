@@ -17,6 +17,7 @@ def setup(study, manager):
     return {"actor": manager, "study_id": study.pk, "protocol_id": study.protocols.get().pk}
 
 
+@pytest.mark.requirement("STU-001")
 def test_publishing_requires_a_complete_schedule_and_review_of_last_change(setup, study):
     with pytest.raises(ValidationError, match="at least one visit"):
         protocols.publish_protocol(**setup, expected_revision=1, reason="Ready")
@@ -165,6 +166,7 @@ def test_a_draft_is_isolated_from_other_studies_and_published_versions(manager):
         protocols.amend_protocol(**amend, label="3.0")
 
 
+@pytest.mark.requirement("STU-002")
 def test_database_guards_against_rewriting_published_history_or_scheduling_from_draft(manager):
     visit = make_visit(manager)
     study = visit.participant.study

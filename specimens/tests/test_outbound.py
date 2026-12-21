@@ -142,6 +142,7 @@ def test_destroy_instruction_cannot_be_shipped(team):
         )
 
 
+@pytest.mark.requirement("RET-006")
 def test_stale_pick_list_needs_cancellation_and_repacking(team, approved, client):
     shipment = outbound.pack(**approved)
     with pytest.raises(ValidationError, match="precede packing"):
@@ -176,6 +177,7 @@ def test_stale_pick_list_needs_cancellation_and_repacking(team, approved, client
     assert not team.box.placements.exists()
 
 
+@pytest.mark.requirement("RET-007")
 def test_audit_failure_rolls_back_the_entire_dispatch(team, approved, monkeypatch):
     shipment = outbound.pack(**approved)
 

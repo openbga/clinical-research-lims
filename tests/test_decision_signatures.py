@@ -53,6 +53,7 @@ def signature(event, action, response, password):
     return signoffs.signed(approval)["record"]
 
 
+@pytest.mark.requirement("CLS-004")
 def test_lock_and_reopening_need_individual_approvals(client, lab, monkeypatch):
     users, password = lab
     study = Study.objects.get(code="ZENITH-03")
@@ -101,6 +102,7 @@ def test_lock_and_reopening_need_individual_approvals(client, lab, monkeypatch):
 
 
 @pytest.mark.parametrize("prior", [False, True])
+@pytest.mark.requirement("TRF-006")
 def test_handoffs_sign_frozen_file_and_evidence(client, lab, prior, monkeypatch):
     users, password = lab
     batch = prepared(users)

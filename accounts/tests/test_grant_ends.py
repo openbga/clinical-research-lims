@@ -62,6 +62,7 @@ def owner(make_user):
 # --- every check -------------------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-002")
 def test_a_grant_with_an_end_to_come_holds_and_an_ended_one_gives_nothing(make_user):
     holder = make_user("holder", "analyst")
     give(holder, FIRST, future())
@@ -156,6 +157,7 @@ def test_setting_an_end_takes_the_accounts_access_gate(make_user, monkeypatch):
 
 
 @override_settings(TIME_ZONE="America/New_York")
+@pytest.mark.requirement("ACC-002")
 def test_a_last_day_ends_at_the_start_of_the_next_day_in_the_laboratorys_zone():
     zone = ZoneInfo("America/New_York")
     for day in (date(2026, 12, 31), date(2027, 3, 13), date(2027, 3, 14), date(2026, 11, 1)):

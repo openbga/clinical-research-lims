@@ -88,6 +88,7 @@ def test_signed_release_on_all_three_pages_and_access_records(client, recipient)
     assert records.filter(object_type="results.result", object_id=str(result.pk)).exists()
 
 
+@pytest.mark.requirement("SIT-001")
 def test_recipient_sees_only_named_site_and_selected_test_on_shared_container(client, recipient):
     team = recipient
     release_result(team.numeric, team.analyst, team.reviewer)
@@ -195,6 +196,7 @@ def test_site_scope_is_rechecked_before_opening_any_result(client, recipient, lo
 
 
 @pytest.mark.parametrize("state", ["hold", "pending", "return"])
+@pytest.mark.requirement("SIT-002")
 def test_no_unreleased_value_or_reason_reaches_the_site(client, recipient, state):
     team = recipient
     submit_result(
@@ -384,6 +386,7 @@ def test_pending_and_returned_values_never_replace_the_previous_release(client, 
     assert b"Correction in progress" not in detail
 
 
+@pytest.mark.requirement("SIT-004")
 def test_acknowledgement_is_personal_and_limited_to_current_recipients(client, recipient):
     team = recipient
     second = User.objects.create_user(

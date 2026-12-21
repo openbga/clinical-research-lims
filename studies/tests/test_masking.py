@@ -280,6 +280,7 @@ def test_historical_and_future_published_codes_match_postgresql_upper_only(team)
 
 
 @pytest.mark.parametrize("lost", ["assignment", "account", "role"])
+@pytest.mark.requirement("RES-010")
 def test_even_temporary_loss_of_eligibility_requires_another_approval(team, lost):
     t = team
     user = t.analyst

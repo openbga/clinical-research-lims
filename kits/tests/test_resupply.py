@@ -167,6 +167,7 @@ def test_one_request_is_fulfilled_with_one_matching_shipment(team):
             model.objects.filter(pk=pk).update(id=pk)
 
 
+@pytest.mark.requirement("KIT-007")
 def test_same_study_and_count_cannot_substitute_another_kit_version(team):
     amend_result_formats(team.supervisor, team.link.study)
     visit = make_visit(study=team.link.study, site=team.link.site)

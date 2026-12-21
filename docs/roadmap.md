@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Requirement traceability.** The [requirement report](../CONTRIBUTING.md#requirement-report) shows which tests ran for selected requirements across laboratory, site and API workflows. It lists outcomes and flags requirements with no collected tests.
 - **Read-only API with personal tokens.** Administrators can issue expiring tokens to staff. Laboratory systems can [read study visits and expected containers](api.md) within the account’s current scope. Staff can check last use and revoke their own tokens.
 - **Signed study decisions and sponsor handoffs.** The laboratory can require a [signature on each lock, reopening and handoff](workflows.md#sign-a-study-decision-or-handoff). Staff can check the approval against the recorded decision in History.
 - **Audit trail review for a study.** Study managers and supervisors can [review study changes](workflows.md#review-study-changes), filter by activity and working hours, download the matching history and record an outcome with a follow-up reference for findings.
@@ -50,16 +51,6 @@ Each item names the roles as the code does. An item is done when it runs in the 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Requirement traceability for validation
-
-The [requirement report](../CONTRIBUTING.md#requirement-report) now covers selected receiving, results and sponsor transfer requirements. It lists linked tests and their outcomes for one run, including gaps. Release checks reject unknown requirement identifiers.
-
-Extend the versioned list and test links to the other workflows. Keep requirements without a linked test visible.
-
-- **Basis:** [EMA guideline on computerised systems, Annex 2 §A2.4](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-and-electronic-data-clinical-trials_en.pdf#page=31) (traceability between requirements and tests); [EMA reflection paper, §6.16](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-laboratories-perform-analysis-or-evaluation-clinical-trial-samples_en.pdf#page=13) (validation before use, documented and approved by the laboratory).
-- **Depends on:** nothing unbuilt.
-- **Leaves out:** the laboratory's own validation plan, risk assessment, user acceptance tests and approval, and installation records for a particular deployment.
 
 ## Exploring
 

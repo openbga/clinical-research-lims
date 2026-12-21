@@ -65,6 +65,7 @@ def test_a_portal_account_sees_its_own_organization_and_active_contacts(
     assert "Internal: pays late." not in page  # internal notes stay internal
 
 
+@pytest.mark.requirement("POR-001")
 def test_a_portal_account_never_sees_another_organization(portal, lab, clinic, hospital, contacts):
     for url in (reverse("portal:home"), reverse("dashboard")):
         page = portal.get(url, follow=True).content.decode()

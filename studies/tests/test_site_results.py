@@ -135,6 +135,7 @@ def test_staff_and_portal_agree_on_latest_release_while_correction_is_pending(
     assert b"No result visible to sites" in client.get(url).content
 
 
+@pytest.mark.requirement("SIT-003")
 def test_masking_hides_in_same_transaction_without_copying_the_private_reason(closeout_received):
     t = closeout_received
     publish(t)

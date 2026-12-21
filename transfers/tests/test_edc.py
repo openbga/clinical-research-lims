@@ -85,6 +85,7 @@ def delivered(ready):
     return t
 
 
+@pytest.mark.requirement("EXC-002")
 def test_download_protects_frozen_bytes_without_recording_handoff(prepared, client):
     t = prepared
     client.force_login(t.manager)

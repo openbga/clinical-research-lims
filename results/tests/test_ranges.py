@@ -78,6 +78,7 @@ def main(page):
     return page.content.split(b"<main", 1)[1].split(b"</main>", 1)[0]
 
 
+@pytest.mark.requirement("RES-007")
 def test_correction_flags_only_changed_releases_and_preserves_history(team, client):
     original = limits(team)
     released = release_result(team.specimen, team.analyst, team.reviewer)

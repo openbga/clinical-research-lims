@@ -93,6 +93,7 @@ def test_site_dispatch_links_both_lines_and_preserves_receiving_scope(team, clie
     assert "CAP-1" not in page and team.kits[0].code not in page
 
 
+@pytest.mark.requirement("KIT-008")
 def test_reserved_codes_cannot_cross_study_or_be_reused_for_aliquots(team):
     other = make_visit(team.receiver, code="OTHER")
     fields = manifest(other)

@@ -53,6 +53,7 @@ def draft(manager, plan, material):
     return definitions.create_definition(manager, plan, **values(plan, material))
 
 
+@pytest.mark.requirement("KIT-002")
 def test_one_line_per_published_container(manager, plan, material):
     protocol = Protocol.objects.create(study=plan.protocol.study, number=2, label="Amended")
     revised = VisitPlan.objects.create(protocol=protocol, day=1, name="Baseline")

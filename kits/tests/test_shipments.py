@@ -184,6 +184,7 @@ def test_linking_one_container_removes_the_whole_kit_from_stock_and_labels(clien
     assert event.after["kits"] == [kit.pk for kit in remaining]
 
 
+@pytest.mark.requirement("KIT-005")
 def test_only_checked_kits_may_be_sent():
     team = shipment_team(checked=False)
     with pytest.raises(ValidationError, match="available"):
@@ -281,6 +282,7 @@ def test_date_selection_and_receipt_validation(team, settings):
 @pytest.mark.parametrize(
     "change", ["organization", "site", "expired", "link", "client", "inactive"]
 )
+@pytest.mark.requirement("KIT-006")
 def test_portal_needs_a_current_grant_and_active_link(team, change):
     shipment = send(team)
     if change == "organization":
