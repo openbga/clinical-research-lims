@@ -229,6 +229,7 @@ def test_custody_transfer_requires_a_different_location(receiver, visit):
     services.dispatch(actor=receiver, **manifest(visit))
     receipt = arrival(visit.specimens.first())
     item = services.receive(actor=receiver, **receipt)
+    history = list(item.custody_events.all())
     transfer = dict(
         actor=receiver,
         specimen_id=item.pk,
@@ -237,11 +238,10 @@ def test_custody_transfer_requires_a_different_location(receiver, visit):
     )
     with pytest.raises(ValidationError, match="different location"):
         services.record_custody(**transfer, location=receipt["location"])
-    services.record_custody(**transfer, location="Shelf 1")
-    assert list(item.custody_events.values_list("location", flat=True)) == [
-        receipt["location"],
-        "Shelf 1",
-    ]
+    assert list(item.custody_events.all()) == history
+    moved = services.record_custody(**transfer, location="Shelf 1")
+    assert moved.location == "Shelf 1"
+    assert list(item.custody_events.all()) == [*history, moved]
 
 
 def test_aliquot_and_custody_are_independent_of_manifest_counts(receiver, visit, site_user):

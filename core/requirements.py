@@ -82,7 +82,7 @@ REQUIREMENTS = {
     ),
     "RET-007": (
         "Retained specimens",
-        "A failed dispatch audit leaves all packed containers in storage.",
+        "A failed dispatch audit preserves existing storage placements.",
     ),
     "RES-001": ("Results", "Numeric revisions preserve the entered decimal places and unit."),
     "RES-002": ("Results", "An account that entered any revision cannot review the request."),

@@ -62,6 +62,7 @@ def owner(make_user):
 # --- every check -------------------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-002")
 def test_a_grant_with_an_end_to_come_holds_and_an_ended_one_gives_nothing(make_user):
     holder = make_user("holder", "analyst")
     give(holder, FIRST, future())
