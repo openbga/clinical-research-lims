@@ -13,7 +13,7 @@ from core.requirements import REQUIREMENTS
 OUTCOMES = ("passed", "failed", "error", "skipped", "xfailed", "xpassed", "not run")
 
 
-def workflow_summary(links):
+def workflow_counts(links):
     counts = defaultdict(Counter)
     for code, (workflow, _) in REQUIREMENTS.items():
         outcomes = {outcome for outcome, _ in links[code]}
@@ -26,7 +26,10 @@ def workflow_summary(links):
         else:
             category = "incomplete"
         counts[workflow][category] += 1
+    return counts
 
+
+def workflow_summary(counts):
     yield "| Workflow | All passed | Failure or error | Incomplete | No tests collected |"
     yield "| --- | ---: | ---: | ---: | ---: |"
     for workflow, row in counts.items():
@@ -58,6 +61,7 @@ def render(run):
         for code in ids:
             links[code].append((outcome, node))
 
+    counts = workflow_counts(links)
     lines = [
         "## OpenBGA Clinical Research LIMS requirement report",
         "",
@@ -72,7 +76,7 @@ def render(run):
         "Otherwise, evidence is incomplete if a linked test was skipped, marked xfailed or "
         "xpassed, or collected without running.",
         "",
-        *workflow_summary(links),
+        *workflow_summary(counts),
     ]
     section = None
     for code, (workflow, statement) in REQUIREMENTS.items():
@@ -84,7 +88,8 @@ def render(run):
             lines.extend(f"    {outcome:<8} {node}" for outcome, node in links[code])
         else:
             lines.append("**No linked test collected**")
-    return "\n".join(lines)
+    passed = status == 0 and sum(row["passed"] for row in counts.values()) == len(REQUIREMENTS)
+    return "\n".join(lines), passed
 
 
 class Command(BaseCommand):
@@ -93,9 +98,20 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("run", type=Path)
+        parser.add_argument(
+            "--check",
+            action="store_true",
+            help="After printing, fail unless pytest succeeded and every requirement passed.",
+        )
 
-    def handle(self, *args, run, **options):
+    def handle(self, *args, run, check, **options):
         try:
-            return render(json.loads(run.read_text(encoding="utf-8")))
+            report, passed = render(json.loads(run.read_text(encoding="utf-8")))
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             raise CommandError("Cannot read a valid requirement run.") from error
+        if check and not passed:
+            self.stdout.write(report)
+            raise CommandError(
+                "Requirement check failed. Check the pytest exit code and workflow summary."
+            )
+        return report

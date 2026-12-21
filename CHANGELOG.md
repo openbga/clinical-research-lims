@@ -448,6 +448,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Added:** Check that every requirement passed (2026-12-21)
+
+  Scripts can now flag failed test runs, incomplete results and requirements with no tests.
+
+  <details><summary>Technical notes</summary>
+
+  Run python manage.py requirement_report --check test-results/run.json to print the report and return a nonzero exit code if the check fails.
+
+  </details>
+
 - **Changed:** Review requirement coverage by workflow (2026-12-21)
 
   The report counts requirements by workflow so reviewers can spot failed tests, incomplete runs and gaps in coverage.

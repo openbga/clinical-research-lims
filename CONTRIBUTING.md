@@ -140,6 +140,13 @@ all links. The summary counts each requirement once within its workflow.
 | Incomplete | No case failed or raised an error, but at least one was skipped, marked xfailed or xpassed, or collected without running. |
 | No tests collected | No collected test named the requirement. A path filter can hide links outside its scope. |
 
+To use the report in a script, run
+`uv run python manage.py requirement_report --check test-results/requirements.json`.
+It prints the same report and exits successfully only if pytest returned zero and every
+requirement falls under **All passed**. A failure in an unlinked test also fails the check.
+Without `--check`, the command succeeds for any valid run file. Neither mode can detect
+individual tests excluded from collection by a path filter.
+
 The details below the table show each case. **not run** means pytest collected a
 linked test but did not execute it. A failed test run still produces evidence. Check the
 exit code, revision and UTC start time before using the report. A local changes label
