@@ -446,6 +446,8 @@ ACCOUNT_ROUTES = frozenset(
         "whats-new",
         "account-sessions",
         "account-sign-ins",
+        "account-api-tokens",
+        "account-api-token-issue",
         "account-second-factor",
         "account-confirm-reveal",
         "account-new-password",

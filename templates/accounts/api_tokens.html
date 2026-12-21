@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block page_intro %}<p class="vr-page-intro">{% translate "Tokens let a system read visits and expected containers within the account’s current study access. Revoke any you do not recognize." %}</p>{% endblock %}
+{% block page_actions %}
+  {% if can_issue %}<a class="btn btn-primary" href="{% url 'account-api-token-issue' %}">{% translate "Issue token" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% if can_issue %}{% translate "All staff tokens" as title %}{% else %}{% translate "Your tokens" as title %}{% endif %}
+{% panel title=title heading_id="tokens-heading" count=tokens.paginator.count table=True flush=True %}
+  {% list_results items=tokens paginate=False empty_title=_("No tokens issued yet") %}
+  <div class="vr-table-wrap">
+    <table class="table vr-table" aria-labelledby="tokens-heading">
+      <thead><tr>
+        <th scope="col">{% translate "Label" %}</th>
+        <th scope="col">{% translate "Staff account" %}</th>
+        <th scope="col">{% translate "Status" %}</th>
+        <th scope="col">{% translate "End date" %}</th>
+        <th scope="col">{% translate "Last used" %}</th>
+        <th scope="col">{% translate "Issued" %}</th>
+        <th scope="col"><span class="visually-hidden">{% translate "Actions" %}</span></th>
+      </tr></thead>
+      <tbody>
+        {% for token in tokens %}
+        <tr>
+          <th scope="row" class="vr-break-anywhere">{{ token.label }}</th>
+          <td class="vr-break-anywhere">{{ token.account.username }}</td>
+          <td class="vr-break-anywhere">
+            {% if token.revoked_at %}{% status label=_("Revoked") plain=True %}<div>{{ token.revoked_by.username }} · {{ token.revoked_at|date:"Y-m-d H:i" }}</div>
+            {% elif token.expired %}{% status label=_("Expired") plain=True %}
+            {% else %}{% status label=_("Active") tone="success" plain=True %}{% endif %}
+          </td>
+          <td>{{ token.end_date|date:"Y-m-d" }}{% if not token.revoked_at and not token.expired %} {% due_pill due=token.end_date plain=True %}{% endif %}</td>
+          <td>{% if token.last_used_at %}{{ token.last_used_at|date:"Y-m-d H:i" }}{% else %}<span class="vr-muted">{% translate "Never" %}</span>{% endif %}</td>
+          <td class="vr-break-anywhere">{{ token.issued_by.username }} · {{ token.issued_at|date:"Y-m-d H:i" }}</td>
+          <td class="text-end">
+            {% if not token.revoked_at and not token.expired %}
+              <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#revoke-{{ token.pk }}">{% translate "Revoke" %}<span class="visually-hidden"> {{ token.label }} ({{ token.account.username }})</span></button>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if tokens.has_other_pages %}{% pagination page_obj=tokens noun=_("tokens") fixed_size=True %}{% endif %}
+  {% endlist_results %}
+{% endpanel %}
+{% for token in tokens %}
+  {% if not token.revoked_at and not token.expired %}
+    {% url 'account-api-token-revoke' token.pk as revoke_url %}
+    {% capture as dialog_id %}revoke-{{ token.pk }}{% endcapture %}
+    {% blocktranslate asvar question with label=token.label account=token.account.username %}Revoke {{ label }} ({{ account }})?{% endblocktranslate %}
+    {% confirm_dialog id=dialog_id label=_("Revoke") title=question action=revoke_url body=_("Systems using this token will lose access immediately. You cannot undo this.") %}
+  {% endif %}
+{% endfor %}
+{% endblock %}

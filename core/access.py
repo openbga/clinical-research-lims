@@ -6,7 +6,7 @@ record whose reads the laboratory must be able to trace (kind RECORD), its chang
 recorded: rows shown in a list, a search or its text, and a HEAD request, which answers without the
 page.
 
-Each record holds the account that made the request (as signed in when its view was called), the
+Each record holds the account that made the request (token owner or signed-in account), the
 capacity it read in (laboratory staff or client portal; an account's kind never changes), what was
 read (the kind and the record, as its model label and primary key), the request ID
 (core.request_logging) and the time by the database's clock. Never what was shown: no title, text,
@@ -35,7 +35,7 @@ from django.db import transaction
 from core.models import AccessCapacity, AccessKind, AccessRecord
 
 PENDING = "_vr_access_pending"
-# The account the request was made by, as signed in when its view was called (AccessBindMiddleware):
+# For browser reads, the account signed in when the view was called (AccessBindMiddleware):
 # every record of the request names it. A page that signs the browser out while it is drawn
 # (request.user then turns anonymous) is still recorded for it. Not covered: code that signs
 # another account in during the request (nothing in this release does) is not followed.
@@ -70,18 +70,20 @@ def capacity_of(account):
     return AccessCapacity.CLIENT if account.client_id is not None else AccessCapacity.LABORATORY
 
 
-def note(request, kind, *, target, account=None):
+def note(request, kind, *, target, account=None, api_token=None):
     """Note that the request read `kind` of `target`, a saved model instance (for a file, the
     Attachment). The record names the account that made the request (ACCOUNT), or `account`
-    where a caller without the middleware gives one. Written with the answer the view returns (see
+    where a caller without the middleware gives one. A bearer request always acts as the
+    token owner, independently of any browser session. Written with the answer the view returns (see
     the module's docstring). The same read noted twice in one request is recorded once."""
     if kind not in AccessKind.values:
         raise ValueError(f"Unknown access kind {kind!r}.")
     if target is None or target.pk is None:
         raise ValueError("An access record names a saved record.")
-    # The account captured when the view was called wins; `account` only stands in for it where
-    # no middleware captured one (no shipped view passes it).
-    account = request.__dict__.get(ACCOUNT) or account or getattr(request, "user", None)
+    if api_token is not None:
+        account = api_token.account
+    else:
+        account = request.__dict__.get(ACCOUNT) or account or getattr(request, "user", None)
     if getattr(account, "pk", None) is None:
         return  # nobody was signed in: nothing of the record was drawn
     object_type, object_id = target._meta.label_lower, str(target.pk)
@@ -91,6 +93,8 @@ def note(request, kind, *, target, account=None):
         return
     pending[key] = AccessRecord(
         account_id=account.pk,
+        api_token_id=api_token.pk if api_token else None,
+        api_token_label=api_token.label if api_token else "",
         capacity=capacity_of(account),
         kind=kind,
         object_type=object_type,

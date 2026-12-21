@@ -4,6 +4,7 @@ The first release follows a coded participant's visit from the study schedule to
 
 ## Built
 
+- **Read-only API with personal tokens.** Administrators can issue expiring tokens to staff. Laboratory systems can [read study visits and expected containers](api.md) within the account’s current scope. Staff can check last use and revoke their own tokens.
 - **Signed study decisions and sponsor handoffs.** The laboratory can require a [signature on each lock, reopening and handoff](workflows.md#sign-a-study-decision-or-handoff). Staff can check the approval against the recorded decision in History.
 - **Audit trail review for a study.** Study managers and supervisors can [review study changes](workflows.md#review-study-changes), filter by activity and working hours, download the matching history and record an outcome with a follow-up reference for findings.
 - **Shipments of retained specimens.** Receiving staff and supervisors can [pack and dispatch approved containers](workflows.md#ship-retained-specimens), download the frozen manifest and follow up on missing or damaged containers.
@@ -49,19 +50,6 @@ Each item names the roles as the code does. An item is done when it runs in the 
 ## Later
 
 - **Instrument and EDC connections.** Agree an operational exchange with a laboratory and sponsor. Verify source, mappings, delivery, rejections and retries across their systems before using study files.
-
-### Read-only API with personal tokens
-
-A laboratory's own systems need to read study status without anyone downloading CSVs by hand. The first part issues tokens and serves one resource.
-
-- **Records:** an administrator (`admin`) issues a token to a named staff account with a label and an end date no more than a year away. The token is shown once and stored only as a hash. The administrator or the account can revoke it. The token list shows each token's last use.
-- **Resource:** a read-only list of a study's visits and expected containers with participant code, visit, time point, container status, receipt time and current storage location. It is limited to the account's current roles and study scope, paged and in JSON, with a documented schema and a sample response in the repository.
-- **Rules:** a token acts as its account and stops when the account, its roles or its study assignments end. It can only read. Each request is recorded as an access with the token's label, and request rates are limited. No result values are served in this part.
-- **Basis:** [ICH E6(R3), Annex 1 §4.2.5](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=45) (transfers that keep integrity and confidentiality) and [§4.3.8](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf#page=48) (access attributable to an individual); [EMA guideline on computerised systems, §6.1.2](https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-and-electronic-data-clinical-trials_en.pdf#page=18).
-- **Depends on:** nothing unbuilt.
-- **Leaves out:** writing through the API, results (a second part once masking and signatures are settled for it), tokens for portal accounts and push notifications.
-- **Done means:** in the demo, the administrator issues a token to the data manager account. A request with it returns the seeded study's containers and is shown on the access record. A revoked token is refused, and a study outside the account's scope is not found.
-- **Size:** medium.
 
 ### Requirement traceability for validation
 

@@ -408,6 +408,12 @@ Active on the account until the deployment has finished. Removing a password has
 `PASSWORD_HASHERS` that a mark's stored hash uses stops that password being refused as a new one;
 Security settings then reports the setting as changed.
 
+Review [API tokens](api.md) as a separate step. Neither a compromised password mark,
+a password reset nor signing out ends a token. In an account incident, deactivate the
+account to suspend its access, then revoke affected tokens before restoring access.
+Check for tokens issued by the affected account as well. After restoring a backup,
+review revocations made since the backup before reopening the API.
+
 ## Sign-in history
 
 Each account's sign-ins, sign-outs and refused or failed attempts are kept in the table

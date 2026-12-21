@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block breadcrumbs %}{% breadcrumbs section=_("API tokens") section_url=cancel_url current=page_title %}{% endblock %}
+{% block content %}
+{% if secret %}
+  {% notice tone="warning" label=_("Copy this token now") %}{% translate "You can only see it once. Store it securely and keep it out of email and logs." %}{% endnotice %}
+  {% panel title=_("Token issued") class="vr-narrow" %}
+    <dl class="vr-facts">
+      {% fact label=_("Staff account") value=token.account.username class="vr-break-anywhere" %}
+      {% fact label=_("Label") value=token.label class="vr-break-anywhere" %}
+      {% fact label=_("End date") value=token.end_date|date:"Y-m-d" %}
+      {% fact label=_("API token") wide=True class="vr-break-anywhere" %}
+        <div data-vr-forget-cell data-vr-forget-text="{% translate 'Token hidden' %}" hx-history="false"><code id="api-token-secret" data-vr-forget>{{ secret }}</code></div>
+      {% endfact %}
+    </dl>
+    <div><a class="btn btn-primary" href="{{ cancel_url }}">{% translate "API tokens" %}</a></div>
+  {% endpanel %}
+{% else %}
+  {% form_page form=form cancel_url=cancel_url submit_label=page_title note=_("The token allows read-only access to visits and expected containers. You will see it once.") %}
+    {% form_sections form=form %}
+  {% endform_page %}
+{% endif %}
+{% endblock %}

@@ -175,6 +175,7 @@ Before using these features, follow the upgrade and recovery procedures for
 | --- | --- |
 | [Product scope](docs/product.md) | Intended users, supported records, design sources and limits |
 | [Workflows](docs/workflows.md) | Demo exercises for study, laboratory and site staff |
+| [Read-only API](docs/api.md) | Personal tokens, study visits and expected containers, with an example JSON response |
 | [File exchanges](docs/exchanges.md) | Synthetic instrument and EDC exercises and an offline sponsor mapping example for maintainers |
 | [Roadmap](docs/roadmap.md) | Available features and proposed work |
 | [Operations](docs/operations.md) | Hosting, backup, restore, mail and the daily demo reset |

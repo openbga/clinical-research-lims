@@ -42,6 +42,8 @@ NON_PAGE_ROUTES = {
     "health": "JSON process health probe",
     "ready": "JSON database readiness probe",
     "lookup": "JSON option lookup for remote selects (core/lookups.py)",
+    "api-study-visits": "Read-only JSON of visits and expected containers",
+    "account-api-token-revoke": "Revoke a personal API token (POST)",
     "set-language": "POST-only interface language preference",
     "preference": "POST-only per-user presentation setting (core/preferences.py)",
     "account-session": "JSON time left in the session, asked before the sign-out warning",

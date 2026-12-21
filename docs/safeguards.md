@@ -61,6 +61,12 @@ a demonstration with invented data. The platform's reserved patient-information 
 does not grant study access. The study workspace checks roles, study scope and, when
 required, the current result access grant.
 
+An administrator can issue a [personal API token](api.md) to a staff account with a study
+role. A holder can read visit and container status without a browser sign-in or second factor.
+Review tokens when roles or assignments change. Revoke unused or exposed tokens separately
+from changing passwords and ending sessions. Keep the secret in the calling system’s credential
+store and exclude authorization headers and response bodies from logs.
+
 Study pages use the application's signed-in browser cache policy. Result previews use a
 time-limited signed form. Signing detects a changed preview but does not encrypt the contents.
 Use HTTPS. Downloaded files, screenshots and files saved by a user remain outside the browser

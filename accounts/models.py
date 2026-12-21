@@ -512,3 +512,33 @@ class AccessReview(models.Model):
                 fields=["previous"], nulls_distinct=False, name="access_review_successor"
             ),
         ]
+
+
+class ApiToken(models.Model):
+    """A staff credential. Only the digest of the random bearer secret is retained."""
+
+    account = models.ForeignKey(User, on_delete=models.PROTECT, related_name="api_tokens")
+    label = models.CharField(max_length=64)
+    digest = models.CharField(max_length=64, unique=True, editable=False)
+    issued_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name="+")
+    issued_at = models.DateTimeField(db_default=Now())
+    ends_at = models.DateTimeField()
+    revoked_by = models.ForeignKey(User, null=True, on_delete=models.PROTECT, related_name="+")
+    revoked_at = models.DateTimeField(null=True)
+
+    class Meta:
+        default_permissions = ()
+        ordering = ("-issued_at", "-pk")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(revoked_at__isnull=True, revoked_by__isnull=True)
+                | models.Q(revoked_at__isnull=False, revoked_by__isnull=False),
+                name="api_token_revocation",
+            ),
+        ]
+
+    @property
+    def end_date(self):
+        from .grant_ends import last_day_of
+
+        return last_day_of(self.ends_at)

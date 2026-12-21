@@ -6,7 +6,7 @@ from django.shortcuts import redirect, resolve_url
 from django.urls import include, path
 from django.views.decorators.cache import never_cache
 
-from accounts import compromised, enrolment, review_views, session_views
+from accounts import compromised, enrolment, review_views, session_views, token_views
 from core import (
     announcement_views,
     lab_profile_views,
@@ -17,6 +17,7 @@ from core import (
     security_settings_views,
     views,
 )
+from studies import api
 
 
 @never_cache
@@ -50,6 +51,14 @@ urlpatterns = [
     path("account/session/keep/", session_views.keep_typing, name="account-session-keep"),
     path("account/second-factor/", enrolment.enrolment_page, name="account-second-factor"),
     path("account/new-password/", compromised.new_password_page, name="account-new-password"),
+    path("api/v1/studies/<int:study_id>/visits/", api.visits, name="api-study-visits"),
+    path("account/api-tokens/", token_views.tokens_page, name="account-api-tokens"),
+    path("account/api-tokens/issue/", token_views.issue, name="account-api-token-issue"),
+    path(
+        "account/api-tokens/<int:token_id>/revoke/",
+        token_views.revoke,
+        name="account-api-token-revoke",
+    ),
     path("account/sessions/", session_views.sessions_page, name="account-sessions"),
     path("account/sign-ins/", session_views.sign_in_history_page, name="account-sign-ins"),
     path(

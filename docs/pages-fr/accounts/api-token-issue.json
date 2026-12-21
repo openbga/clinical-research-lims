@@ -1,0 +1,63 @@
+{
+  "title": "Émettre un jeton",
+  "purpose": "Donner à un compte du personnel un accès en lecture seule à l’API.",
+  "summary": "Les administrateurs peuvent émettre un jeton pour un compte du personnel. Il permet à un système de consulter les visites et les contenants attendus des études de ce compte.",
+  "tasks": [
+    {
+      "title": "Émettre un jeton",
+      "steps": [
+        "Recherchez la personne sous [[Compte du personnel]] et vérifiez son identifiant.",
+        "Saisissez un [[Libellé]] et choisissez la [[Date de fin]].",
+        "Confirmez votre identité si nécessaire et sélectionnez [[Émettre un jeton]]."
+      ]
+    },
+    {
+      "title": "Protéger le jeton",
+      "steps": [
+        "Avant de quitter cette page, copiez toute la valeur sous [[Jeton d’API]] dans un emplacement sécurisé.",
+        "Sélectionnez [[Jetons d’API]] pour revenir à la liste."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Toute personne qui détient le jeton peut l’utiliser. Évitez les e-mails, les journaux et les captures d’écran.",
+    "La valeur secrète ne s’affiche qu’une fois. En cas de perte, révoquez le jeton avant d’en émettre un autre.",
+    "Les droits d’accès aux études peuvent changer pendant la validité du jeton. Il ne donne jamais accès aux valeurs des résultats."
+  ],
+  "sections": [
+    {
+      "title": "Champs obligatoires",
+      "items": [
+        {
+          "label": "Compte du personnel",
+          "description": "Recherchez par identifiant ou nom. Seuls les membres actifs avec un rôle d’étude, y compris les administrateurs, apparaissent. Le rôle de facturation seul ne suffit pas. Les droits sont revérifiés à l’enregistrement et à chaque requête."
+        },
+        {
+          "label": "Libellé",
+          "description": "Saisissez 1 à 64 caractères imprimables. Le libellé doit être unique parmi les jetons actifs du compte, sans distinction de casse. Il figure dans le registre des accès. Omettez les données personnelles et les détails de l’étude."
+        },
+        {
+          "label": "Date de fin",
+          "description": "Choisissez aujourd’hui ou l’un des 365 prochains jours. Le jour choisi est inclus, à l’heure du laboratoire."
+        }
+      ]
+    },
+    {
+      "title": "Confirmation et émission",
+      "items": [
+        {
+          "label": "Confirmer votre identité",
+          "description": "Saisissez votre mot de passe et le code de l’application ou de récupération demandés. Une confirmation récente dans cette session peut encore être valable. Après une erreur, vérifiez les données et saisissez à nouveau les facteurs demandés."
+        },
+        {
+          "label": "Émettre un jeton / Annuler",
+          "description": "Émettre un jeton enregistre l’auteur de l’émission, le compte, le libellé et la date de fin. Annuler revient à la liste sans émettre de jeton."
+        },
+        {
+          "label": "Jeton émis",
+          "description": "Vérifiez le compte, le libellé et la date de fin au-dessus de la valeur secrète. Seule son empreinte est conservée. Revenez à Jetons d’API pour vérifier son utilisation ou le révoquer."
+        }
+      ]
+    }
+  ]
+}

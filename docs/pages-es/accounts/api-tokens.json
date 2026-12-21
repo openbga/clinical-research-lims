@@ -1,0 +1,65 @@
+{
+  "title": "Tokens de API",
+  "purpose": "Consulte qué tokens permiten leer las visitas y los recipientes previstos y revoque el acceso.",
+  "summary": "Compruebe cuándo usó un sistema un token por última vez y revóquelo si es necesario. Los administradores ven todos los tokens del personal y pueden emitir otros nuevos.",
+  "tasks": [
+    {
+      "title": "Comprobar un token",
+      "steps": [
+        "Identifique el token por su [[Etiqueta]] y su [[Cuenta del personal]].",
+        "Compruebe [[Estado]], [[Fecha de fin]] y [[Último uso]]."
+      ]
+    },
+    {
+      "title": "Retirar el acceso de un sistema",
+      "steps": [
+        "Seleccione [[Revocar]] en la fila correspondiente.",
+        "Compruebe la etiqueta y la cuenta y vuelva a seleccionar [[Revocar]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "El token depende de los roles y los permisos actuales de la cuenta en cada estudio. No permite cambiar registros ni consultar resultados.",
+    "Cerrar sesión no revoca el token.",
+    "Si pierde el token, revóquelo y solicite otro a un administrador. El valor secreto no vuelve a mostrarse."
+  ],
+  "sections": [
+    {
+      "title": "Acceso y acciones",
+      "paragraphs": [
+        "Abra Tokens de API en el menú de la cuenta del personal. Los administradores ven todos los tokens. El resto del personal solo ve los suyos, incluso tras perder un rol de estudio. Las cuentas del portal no tienen acceso. Una lista vacía indica que no se han emitido tokens en este ámbito. Los más recientes aparecen primero, 25 por página."
+      ],
+      "items": [
+        {
+          "label": "Emitir token",
+          "description": "Solo los administradores pueden abrir el formulario. La emisión y la revocación quedan registradas en el historial."
+        },
+        {
+          "label": "Revocar",
+          "description": "Un administrador o el titular puede anular para siempre un token activo. Confirme para bloquear de inmediato las nuevas solicitudes o cancele para conservarlo. Si ya no está activo, recargue la lista."
+        }
+      ]
+    },
+    {
+      "title": "Columnas",
+      "items": [
+        {
+          "label": "Etiqueta / Cuenta del personal",
+          "description": "La etiqueta del registro de accesos a la API y el nombre del usuario cuyos permisos se aplican."
+        },
+        {
+          "label": "Estado / Fecha de fin",
+          "description": "Activo hasta el final de la fecha indicada según la hora del laboratorio, salvo revocación. Aparece un aviso en los últimos 30 días. Los tokens vencidos o revocados siguen en la lista. Se muestra quién revocó el token y cuándo."
+        },
+        {
+          "label": "Último uso",
+          "description": "Última solicitud autenticada, aunque no se devolvieran datos. Nunca indica que no se ha registrado ninguna."
+        },
+        {
+          "label": "Emitido",
+          "description": "Administrador que emitió el token y fecha y hora locales."
+        }
+      ]
+    }
+  ]
+}

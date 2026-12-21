@@ -80,6 +80,8 @@ NON_PAGE_ROUTES = {
     "lookup",
     "set-language",
     "preference",
+    "api-study-visits",
+    "account-api-token-revoke",
     "account-session",
     "account-session-continue",
     "account-session-keep",
