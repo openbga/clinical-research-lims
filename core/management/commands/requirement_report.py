@@ -3,6 +3,7 @@
 import json
 import re
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -39,7 +40,18 @@ def workflow_summary(counts):
         )
 
 
-def render(run):
+@dataclass
+class Run:
+    revision: str
+    started: datetime
+    status: int
+    links: dict[str, list[tuple[str, str]]]
+
+    def pairs(self):
+        return {(code, node) for code, cases in self.links.items() for _, node in cases}
+
+
+def parse_run(run):
     if run["catalog"] != {code: list(fields) for code, fields in REQUIREMENTS.items()}:
         raise CommandError("Requirements differ. Use the checkout that produced this run.")
     revision = run["revision"]
@@ -61,13 +73,46 @@ def render(run):
         for code in ids:
             links[code].append((outcome, node))
 
+    return Run(revision, started, status, links)
+
+
+def read_run(path):
+    try:
+        return parse_run(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise CommandError("Cannot read a valid requirement run.") from error
+
+
+def check_revision(run, expected):
+    if expected is not None and run.revision != expected.lower():
+        raise CommandError(f"Expected a clean run at {expected}, recorded {run.revision}.")
+
+
+def check_links(run, path, expect_revision):
+    try:
+        reference = read_run(path)
+        check_revision(reference, expect_revision)
+    except CommandError as error:
+        raise CommandError(f"--expect-links: {error}") from error
+    expected = reference.pairs()
+    actual = run.pairs()
+    if expected != actual:
+        differences = [
+            *(f"Missing {code} {node}" for code, node in sorted(expected - actual)),
+            *(f"Unexpected {code} {node}" for code, node in sorted(actual - expected)),
+        ]
+        raise CommandError("Requirement links differ.\n" + "\n".join(differences))
+
+
+def render(run):
+    links = run.links
     counts = workflow_counts(links)
     lines = [
         "## OpenBGA Clinical Research LIMS requirement report",
         "",
-        f"Revision `{revision}`  ",
-        f"Run started {started.isoformat()}  ",
-        f"pytest exit code {status}",
+        f"Revision `{run.revision}`  ",
+        f"Run started {run.started.isoformat()}  ",
+        f"pytest exit code {run.status}",
         "",
         "This report lists project tests collected in this run. "
         "Each laboratory validates its own deployment.",
@@ -88,7 +133,7 @@ def render(run):
             lines.extend(f"    {outcome:<8} {node}" for outcome, node in links[code])
         else:
             lines.append("**No linked test collected**")
-    passed = status == 0 and sum(row["passed"] for row in counts.values()) == len(REQUIREMENTS)
+    passed = run.status == 0 and sum(row["passed"] for row in counts.values()) == len(REQUIREMENTS)
     return "\n".join(lines), passed
 
 
@@ -106,25 +151,29 @@ class Command(BaseCommand):
         parser.add_argument(
             "--expect-revision",
             metavar="SHA",
-            help="Require a run recorded at this full commit SHA without local changes.",
+            help="Require each input to record this full commit SHA without local changes.",
+        )
+        parser.add_argument(
+            "--expect-links",
+            type=Path,
+            metavar="FILE",
+            help="Require the same requirement IDs per test case as in this reference run.",
         )
 
-    def handle(self, *args, run, check, expect_revision, **options):
+    def handle(self, *args, run, check, expect_revision, expect_links, **options):
         if expect_revision is not None and not re.fullmatch(r"[a-fA-F0-9]{40}", expect_revision):
             raise CommandError("--expect-revision requires a full 40-digit hexadecimal commit SHA.")
+        evidence = read_run(run)
+        report, passed = render(evidence)
         try:
-            evidence = json.loads(run.read_text(encoding="utf-8"))
-            report, passed = render(evidence)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
-            raise CommandError("Cannot read a valid requirement run.") from error
-        if expect_revision is not None and evidence["revision"] != expect_revision.lower():
+            check_revision(evidence, expect_revision)
+            if expect_links is not None:
+                check_links(evidence, expect_links, expect_revision)
+            if check and not passed:
+                raise CommandError(
+                    "Requirement check failed. Check the pytest exit code and workflow summary."
+                )
+        except CommandError:
             self.stdout.write(report)
-            raise CommandError(
-                f"Expected a clean run at {expect_revision}, recorded {evidence['revision']}."
-            )
-        if check and not passed:
-            self.stdout.write(report)
-            raise CommandError(
-                "Requirement check failed. Check the pytest exit code and workflow summary."
-            )
+            raise
         return report

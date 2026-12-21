@@ -155,8 +155,25 @@ uv run python manage.py requirement_report --check --expect-revision "$(git rev-
 `--expect-revision` compares the revision recorded at the start of pytest with the supplied
 SHA. A different commit or a **local changes** label makes the command print the report
 and exit with an error. The comparison relies on the saved metadata. You can omit
-`--check` to check the revision alone. With neither option, any valid run file succeeds.
-Neither option can detect individual tests excluded from collection by a path filter.
+`--check` to check the revision alone. Without any checks, any valid run file succeeds.
+
+A path filter can leave out one test even when another test passes for the same
+requirement. To catch this, save a reference collection with the default test paths
+and compare the run against it. Choose a new filename for each pytest command.
+
+```sh
+uv run pytest -q --collect-only --requirement-run=test-results/collection.json
+uv run pytest -q -m requirement --requirement-run=test-results/linked.json
+uv run python manage.py requirement_report --check --expect-revision "$(git rev-parse HEAD)" \
+  --expect-links test-results/collection.json test-results/linked.json
+```
+
+`--expect-links` compares each requirement ID and pytest case name, including parameter
+IDs. If the links differ, the command prints the report, lists missing and unexpected
+links on standard error and exits with an error. The reference supplies only the
+expected links. Its tests can all be **not run**. With `--expect-revision`, both files
+must record the requested commit without local changes. The comparison cannot detect
+a case omitted from both files.
 
 The details below the table show each case. **not run** means pytest collected a
 linked test but did not execute it. A failed test run still produces evidence. Check the

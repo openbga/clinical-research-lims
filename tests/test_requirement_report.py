@@ -252,3 +252,75 @@ def test_revision_check_is_independent_of_test_outcomes(tmp_path):
 def test_expected_revision_must_be_a_full_sha(tmp_path, sha):
     with pytest.raises(CommandError, match="--expect-revision requires"):
         call_command("requirement_report", str(tmp_path / "run.json"), "--expect-revision", sha)
+
+
+def test_expected_links_detect_a_case_excluded_by_path_even_when_check_passes(tmp_path, settings):
+    reference = tmp_path / "collection.json"
+    run = tmp_path / "run.json"
+    source = f"""
+@pytest.mark.requirement(*{list(REQUIREMENTS)!r})
+@pytest.mark.parametrize("case", [1, 2])
+def test_shared(case):
+    pass
+"""
+    collected = run_pytest(
+        tmp_path, settings, source, "--collect-only", "--requirement-run", str(reference)
+    )
+    assert collected.returncode == 0, collected.stdout
+    filtered = run_pytest(
+        tmp_path, settings, source, "test_example.py::test_shared[1]", "--requirement-run", str(run)
+    )
+    assert filtered.returncode == 0, filtered.stdout
+    args = ("requirement_report", str(run), "--check")
+    output = StringIO()
+    call_command(*args, stdout=output)
+    checked = StringIO()
+    with pytest.raises(CommandError, match="Missing") as error:
+        call_command(*args, "--expect-links", str(reference), stdout=checked)
+    assert "RES-004 test_example.py::test_shared[2]" in str(error.value)
+    assert "test_shared[1]" not in str(error.value)
+    assert checked.getvalue() == output.getvalue()
+
+    complete = tmp_path / "complete.json"
+    result = run_pytest(tmp_path, settings, source, "--requirement-run", str(complete))
+    assert result.returncode == 0, result.stdout
+    output = StringIO()
+    call_command(
+        "requirement_report",
+        str(complete),
+        "--expect-links",
+        str(reference),
+        "--check",
+        stdout=output,
+    )
+    assert output.getvalue() == report(complete)
+
+
+def test_expected_links_compare_each_requirement_even_with_the_same_cases(tmp_path):
+    tests = {
+        "test_one": {"requirements": ["REC-001", "REC-002"], "outcome": "passed"},
+        "test_two": {"requirements": ["REC-001"], "outcome": "passed"},
+    }
+    reference = save_run(tmp_path, tests, 0).rename(tmp_path / "reference.json")
+    tests["test_one"], tests["test_two"] = tests["test_two"], tests["test_one"]
+    run = save_run(tmp_path, tests, 0)
+    with pytest.raises(CommandError) as error:
+        call_command(
+            "requirement_report", str(run), "--expect-links", str(reference), stdout=StringIO()
+        )
+    assert "Missing REC-002 test_one" in str(error.value)
+    assert "Unexpected REC-002 test_two" in str(error.value)
+    assert "REC-001" not in str(error.value)
+
+
+def test_reference_run_must_be_valid_and_match_any_expected_revision(tmp_path):
+    tests = {"test_one": {"requirements": ["REC-001"], "outcome": "not run"}}
+    reference = save_run(tmp_path, tests, 0, "b" * 40).rename(tmp_path / "reference.json")
+    run = save_run(tmp_path, tests, 0)
+    args = ("requirement_report", str(run), "--expect-links", str(reference))
+    call_command(*args, stdout=StringIO())
+    with pytest.raises(CommandError, match="--expect-links.*Expected a clean run"):
+        call_command(*args, "--expect-revision", "a" * 40, stdout=StringIO())
+    reference.write_text("{")
+    with pytest.raises(CommandError, match="--expect-links.*valid requirement run"):
+        call_command(*args, stdout=StringIO())
