@@ -3815,3 +3815,15 @@ msgstr "Le rapport compte les exigences par flux de travail pour faciliter le re
 msgctxt "release note"
 msgid "The requirement_report command reads existing run files. Each requirement counts once, even when several tests cover it."
 msgstr "La commande requirement_report lit les fichiers d’exécution existants. Chaque exigence compte une seule fois, même si plusieurs tests la couvrent."
+
+msgctxt "release note"
+msgid "Check that every requirement passed"
+msgstr "Vérifier que chaque exigence a passé les tests"
+
+msgctxt "release note"
+msgid "Scripts can now flag failed test runs, incomplete results and requirements with no tests."
+msgstr "Les scripts peuvent désormais signaler les échecs des campagnes de tests, les résultats incomplets et les exigences sans tests."
+
+msgctxt "release note"
+msgid "Run python manage.py requirement_report --check test-results/run.json to print the report and return a nonzero exit code if the check fails."
+msgstr "Exécutez python manage.py requirement_report --check test-results/run.json pour afficher le rapport et obtenir un code de sortie non nul en cas d’échec de la vérification."

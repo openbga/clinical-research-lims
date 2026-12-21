@@ -170,3 +170,46 @@ def test_summary_counts_requirements_once_per_workflow(tmp_path, monkeypatch):
     ]
     assert details.count("passed   test_shared[1]") == 3
     assert "**B1** No test was collected.\n\n**No linked test collected**" in details
+
+
+@pytest.mark.parametrize(
+    ("outcome", "exit_code"),
+    [
+        ("passed", 0),
+        ("passed", 1),  # A failure outside the linked tests still fails the run.
+        ("failed", 1),
+        ("error", 1),
+        ("skipped", 0),
+        ("xfailed", 0),
+        ("xpassed", 0),
+        ("not run", 0),
+        (None, 0),  # No test collected for the last requirement.
+    ],
+)
+def test_check_requires_a_successful_run_and_complete_coverage(tmp_path, outcome, exit_code):
+    *others, last = REQUIREMENTS
+    tests = {
+        "test_shared": {
+            "requirements": list(REQUIREMENTS) if outcome else others,
+            "outcome": "passed",
+        }
+    }
+    if outcome:
+        tests["test_last"] = {"requirements": [last], "outcome": outcome}
+    run = {
+        "catalog": REQUIREMENTS,
+        "revision": "a" * 40,
+        "started": "2026-12-21T10:00:00+00:00",
+        "exit_code": exit_code,
+        "tests": tests,
+    }
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(run))
+    expected = report(path)
+    output = StringIO()
+    if outcome == "passed" and exit_code == 0:
+        call_command("requirement_report", str(path), "--check", stdout=output)
+    else:
+        with pytest.raises(CommandError, match="Requirement check failed"):
+            call_command("requirement_report", str(path), "--check", stdout=output)
+    assert output.getvalue() == expected

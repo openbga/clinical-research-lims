@@ -3790,3 +3790,15 @@ msgstr "Der Bericht zählt die Anforderungen je Arbeitsablauf. So lassen sich fe
 msgctxt "release note"
 msgid "The requirement_report command reads existing run files. Each requirement counts once, even when several tests cover it."
 msgstr "Der Befehl requirement_report liest vorhandene Dateien aus Testläufen. Jede Anforderung zählt einmal, auch wenn mehrere Tests sie abdecken."
+
+msgctxt "release note"
+msgid "Check that every requirement passed"
+msgstr "Prüfen, ob alle Anforderungen die Tests bestanden haben"
+
+msgctxt "release note"
+msgid "Scripts can now flag failed test runs, incomplete results and requirements with no tests."
+msgstr "Skripte können jetzt fehlgeschlagene Testläufe, unvollständige Ergebnisse und Anforderungen ohne Tests melden."
+
+msgctxt "release note"
+msgid "Run python manage.py requirement_report --check test-results/run.json to print the report and return a nonzero exit code if the check fails."
+msgstr "Führen Sie python manage.py requirement_report --check test-results/run.json aus, um den Bericht auszugeben und bei fehlgeschlagener Prüfung einen Rückgabewert ungleich null zu erhalten."
