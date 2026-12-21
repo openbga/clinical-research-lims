@@ -116,10 +116,10 @@ test sessions, set `TEST_DATABASE_NAME` to a unique disposable database name beg
 The [catalog](core/requirements.py) lists selected requirements for receiving, results and
 sponsor transfers. Give each requirement a stable ID, a workflow and one testable statement.
 Mark the tests that assert it with `@pytest.mark.requirement("REC-002", "REC-003")`, using
-the relevant IDs. Collection rejects unknown IDs even when a filter would skip the test.
+the relevant IDs. Both suites reject unknown IDs during collection, before filtering.
 Keep test names and parameter IDs synthetic because they appear in the report.
 
-The release checks include the report in the application job summary. To reproduce it,
+The release checks include the application suite report in the job summary. To reproduce it,
 start from a clean checkout of the release with the local PostgreSQL setup above. Choose
 a new JSON filename for each run.
 

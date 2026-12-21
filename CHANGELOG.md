@@ -54,7 +54,7 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   <details><summary>Technical notes</summary>
 
-  Run pytest with --requirement-run=run.json, then run python manage.py requirement_report run.json in the same checkout.
+  Run pytest with --requirement-run=test-results/run.json, then run python manage.py requirement_report test-results/run.json in the same checkout.
 
   </details>
 

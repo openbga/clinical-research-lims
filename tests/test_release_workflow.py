@@ -25,6 +25,9 @@ def test_candidate_verification_includes_the_whole_application_suite():
         "docker compose" in step.get("run", "")
         for step in workflow["jobs"]["container-smoke"]["steps"]
     )
+    # Each suite has its own pytest root. Both must validate requirement IDs at collection.
+    for root in (ROOT, ROOT / "e2e"):
+        assert 'pytest_plugins = ["tools.requirement_run"]' in (root / "conftest.py").read_text()
     job = workflow["jobs"]["application"]
     assert job["services"]["postgres"]["image"] == "postgres:17"
     steps = {step.get("id"): step for step in job["steps"] if "id" in step}
