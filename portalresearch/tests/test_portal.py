@@ -127,6 +127,7 @@ def test_site_sees_only_the_approved_kit_code_and_version(client, account, visit
     assert b"BASE-42" not in client.get(url).content
 
 
+@pytest.mark.requirement("POR-004")
 def test_dispatch_and_query_reply_preserve_the_original_declaration(client, account, visit):
     url = visit_url(visit, "dispatch")
     data = payload(visit, second="")
@@ -273,6 +274,7 @@ def test_locked_grouped_visit_can_only_dispatch_after_reopening_and_restoration(
 
 
 @pytest.mark.parametrize("bound", ["foreign", "other_site", "inactive", "ended", "unlinked"])
+@pytest.mark.requirement("POR-002")
 def test_scope_protects_every_read_and_write(client, account, visit, staff, bound):
     """A hidden query and its visit both respond as absent, including on POST."""
     if bound in {"foreign", "other_site"}:
@@ -472,6 +474,7 @@ def test_site_list_query_cost_is_bounded_across_pages(
     assert len(rows) == 25 and rows.paginator.count == 26
 
 
+@pytest.mark.requirement("POR-003")
 def test_invalid_or_outdated_declarations_save_nothing(client, account, visit):
     url = visit_url(visit, "dispatch")
     data = payload(visit)

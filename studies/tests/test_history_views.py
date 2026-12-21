@@ -120,6 +120,7 @@ def test_authorization_on_all_paths(closeout_received, client, staff):
     assert b"70.0030" not in client.get(path, {"download": 1}).content
 
 
+@pytest.mark.requirement("REV-003")
 def test_review_validation_replay_audit_and_append_only(closeout_received, client):
     t = closeout_received
     client.force_login(t.manager)
@@ -154,6 +155,7 @@ def test_review_validation_replay_audit_and_append_only(closeout_received, clien
         StudyHistoryReview.objects.all().delete()
 
 
+@pytest.mark.requirement("REV-004")
 def test_new_changes_and_closeout_invalidate_review(closeout_team, client):
     t = closeout_team
     client.force_login(t.manager)

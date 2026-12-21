@@ -43,6 +43,7 @@ def issue(team):
     return site_reports.issue(actor=team.account, visit_id=team.visit.pk, cumulative=False)
 
 
+@pytest.mark.requirement("SIT-006")
 def test_frozen_report_matches_the_visible_release_and_names_each_superseded_copy(client, team):
     assert client.get(team.issue).status_code == 405
     assert client.post(team.issue).status_code == 404
@@ -309,6 +310,7 @@ def test_issue_rechecks_visibility_after_waiting_for_a_study_change(team):
     assert not SiteReport.objects.exists()
 
 
+@pytest.mark.requirement("SIT-007")
 def test_hiding_one_test_blocks_the_entire_file_but_allows_a_new_copy(client, team):
     release_result(team.numeric, team.analyst, team.reviewer)
     release_result(team.coded, team.analyst, team.reviewer, value="007")

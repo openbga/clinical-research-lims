@@ -113,8 +113,9 @@ test sessions, set `TEST_DATABASE_NAME` to a unique disposable database name beg
 
 ### Requirement report
 
-The [catalog](core/requirements.py) lists selected requirements for receiving, results and
-sponsor transfers. Give each requirement a stable ID, a workflow and one testable statement.
+The [catalog](core/requirements.py) lists selected requirements across laboratory, site and
+API workflows. Give each requirement a stable ID, a workflow and one testable statement.
+Keep each workflow together so it appears under one heading in the report.
 Mark the tests that assert it with `@pytest.mark.requirement("REC-002", "REC-003")`, using
 the relevant IDs. Both suites reject unknown IDs during collection, before filtering.
 Keep test names and parameter IDs synthetic because they appear in the report.

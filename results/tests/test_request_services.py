@@ -50,6 +50,7 @@ def proof(actor, target, intent):
     return services.confirmation_token(actor=actor, request_id=target.pk, intent=intent)
 
 
+@pytest.mark.requirement("RES-006")
 def test_entrant_review_and_current_releases_are_independent_across_tests(
     group, django_assert_max_num_queries
 ):

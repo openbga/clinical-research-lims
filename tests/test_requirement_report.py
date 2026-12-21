@@ -98,8 +98,11 @@ def test_unlinked():
     text = report(path)
     assert json.loads(saved)["revision"] in text and "pytest exit code 1" in text
     assert "Each laboratory validates its own deployment" in text
-    for code, (workflow, statement) in REQUIREMENTS.items():
-        assert f"### {workflow}" in text
+    headings = [line for line in text.splitlines() if line.startswith("### ")]
+    assert headings == list(
+        dict.fromkeys(f"### {workflow}" for workflow, _ in REQUIREMENTS.values())
+    )
+    for code, (_, statement) in REQUIREMENTS.items():
         assert f"**{code}** {statement}" in text
     assert text.count("passed   test_example.py::test_receipt[1]") == 2
     assert text.count("failed   test_example.py::test_receipt[2]") == 2

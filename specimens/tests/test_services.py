@@ -224,6 +224,26 @@ def test_holds_are_excluded_after_closure_and_cannot_be_relabelled(visit, receiv
     assert not eligible_specimens().exists()
 
 
+@pytest.mark.requirement("REC-005")
+def test_custody_transfer_requires_a_different_location(receiver, visit):
+    services.dispatch(actor=receiver, **manifest(visit))
+    receipt = arrival(visit.specimens.first())
+    item = services.receive(actor=receiver, **receipt)
+    transfer = dict(
+        actor=receiver,
+        specimen_id=item.pk,
+        expected_revision=item.revision,
+        occurred_at=timezone.now(),
+    )
+    with pytest.raises(ValidationError, match="different location"):
+        services.record_custody(**transfer, location=receipt["location"])
+    services.record_custody(**transfer, location="Shelf 1")
+    assert list(item.custody_events.values_list("location", flat=True)) == [
+        receipt["location"],
+        "Shelf 1",
+    ]
+
+
 def test_aliquot_and_custody_are_independent_of_manifest_counts(receiver, visit, site_user):
     services.dispatch(actor=site_user, **manifest(visit))
     parent = services.receive(actor=receiver, **arrival(visit.specimens.first()))

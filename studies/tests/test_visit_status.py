@@ -132,6 +132,7 @@ def test_queue_filters_history_and_status_controls_use_the_same_scope(manager, c
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("STU-005")
 def test_dispatch_and_cancellation_cannot_both_commit(staff):
     actor = staff("coordinator", "client_services")
     visit = make_visit(actor)

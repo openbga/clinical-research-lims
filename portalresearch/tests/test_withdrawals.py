@@ -90,6 +90,7 @@ def test_locked_site_notice_to_participant_instruction(client, team):
 
 
 @pytest.mark.parametrize("bound", ["other_client", "other_site", "expired", "unlinked"])
+@pytest.mark.requirement("RET-003")
 def test_site_scope_protects_the_form_and_service(client, team, bound):
     visit = team.visit
     if bound == "other_client":

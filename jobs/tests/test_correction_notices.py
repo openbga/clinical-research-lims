@@ -55,6 +55,7 @@ def test_no_reminder_when_disabled(team, settings):
     assert not Notice.objects.exists()
 
 
+@pytest.mark.requirement("SIT-005")
 def test_only_a_visible_correction_sends_after_commit(
     team, settings, django_capture_on_commit_callbacks
 ):

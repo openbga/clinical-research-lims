@@ -67,6 +67,7 @@ def test_register_computes_signed_days_and_inclusive_windows_without_exposing_va
     assert events.count() == 4
 
 
+@pytest.mark.requirement("STU-003")
 def test_amendment_adds_only_new_timepoints_to_existing_participant_by_explicit_choice(manager):
     first = make_visit(manager)
     participant = first.participant
@@ -106,6 +107,7 @@ def test_amendment_adds_only_new_timepoints_to_existing_participant_by_explicit_
     assert list(current.visits.values_list("plan__protocol_id", flat=True)) == [draft.pk, draft.pk]
 
 
+@pytest.mark.requirement("STU-004")
 def test_scheduling_requires_live_assignment_and_active_linked_site(manager, staff):
     visit = make_visit(manager)
     other = make_visit(manager, code="TRIAL-2")

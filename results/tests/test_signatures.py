@@ -94,6 +94,7 @@ def test_password_is_fresh_and_never_echoed_or_saved_with_the_result(team, signi
             write()
 
 
+@pytest.mark.requirement("RES-009")
 def test_correction_needs_its_own_signature_and_preserves_history(team, signing, client):
     first = submit(team)
     review(team, confirm_password=signing)

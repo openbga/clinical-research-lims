@@ -353,6 +353,7 @@ def _amend(t):
     return visit, release_result(request, t.analyst, t.reviewer, value="Signal ñ"), collected_at
 
 
+@pytest.mark.requirement("EXC-003")
 def test_projection_preserves_original_group_and_delivery_lineage(
     grouped, client, django_assert_num_queries
 ):

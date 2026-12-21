@@ -162,6 +162,7 @@ def test_scope_must_match_retained_material_in_the_selected_study(primary, manag
     assert instruction.items.count() == 1
 
 
+@pytest.mark.requirement("RET-004")
 def test_scope_and_separation_of_duties(
     primary, study, supervisor, manager, receiver, site_user, account
 ):
@@ -210,6 +211,7 @@ def test_return_or_shipment_requires_current_custody(
     assert not unit.placements.exists()
 
 
+@pytest.mark.requirement("RET-005")
 def test_destroy_after_closeout_keeps_history_releases_position_and_rolls_back_on_audit_failure(
     study, primary, manager, receiver, supervisor, monkeypatch
 ):

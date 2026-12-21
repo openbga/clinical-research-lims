@@ -171,6 +171,7 @@ def test_each_write_requires_role_assignment_and_open_study(supervisor, receiver
     assert assembly.history(batch).count() == 1
 
 
+@pytest.mark.requirement("KIT-003")
 def test_independent_check_reprint_and_history(batch, supervisor, receiver):
     assert batch.status == "Assembled"
     assembly.issue_labels(receiver, batch)
@@ -256,6 +257,7 @@ def test_existing_specimen_forces_fresh_codes_without_double_deduction(
     assert AuditEvent.objects.filter(action="kit.stock_used").count() == 1
 
 
+@pytest.mark.requirement("KIT-004")
 def test_audit_failure_rolls_back_stock_batch_and_codes(monkeypatch, receiver, lot, kit):
     def fail(**kwargs):
         raise RuntimeError("Audit unavailable")

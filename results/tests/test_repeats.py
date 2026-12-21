@@ -162,6 +162,7 @@ def test_reasons_permissions_audit_rollback_and_lock(team, monkeypatch):
 
 
 @pytest.mark.django_db
+@pytest.mark.requirement("RES-008")
 def test_choice_excludes_siblings_holds_returns_and_every_entrant(client):
     group = make_grouped_team()
     target = group.coded

@@ -86,6 +86,7 @@ def test_audit_failure_rolls_back_issue_and_revoke(admin, reader, monkeypatch):
     assert ApiToken.objects.get().revoked_at is None
 
 
+@pytest.mark.requirement("API-001")
 def test_authorization_ignores_session_and_tracks_changes(client, admin, reader, study):
     member = study.members.create(user=reader)
     token, secret = issue(admin, reader)
@@ -118,6 +119,7 @@ def test_authorization_ignores_session_and_tracks_changes(client, admin, reader,
     api_tokens.revoke_token(actor=reader, token_id=token.pk)
 
 
+@pytest.mark.requirement("API-002")
 def test_cancelled_credentials_and_sessionless_requests(client, admin, reader, study):
     study.members.create(user=reader)
     token, secret = issue(admin, reader)
@@ -142,6 +144,7 @@ def test_cancelled_credentials_and_sessionless_requests(client, admin, reader, s
     assert client.get(url(study)).status_code == 401
 
 
+@pytest.mark.requirement("API-003")
 def test_page_contract_includes_plans_and_receipts_without_results(
     client, admin, closeout_received, monkeypatch
 ):
@@ -201,6 +204,7 @@ def test_limits_are_per_token_and_failed_attempts_per_address(client, admin, stu
         )
 
 
+@pytest.mark.requirement("API-004")
 def test_revocation_during_rate_check_is_seen_before_read(client, admin, study, monkeypatch):
     token, secret = issue(admin, admin)
 

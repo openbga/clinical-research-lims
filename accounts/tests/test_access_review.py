@@ -170,6 +170,7 @@ def test_sign_in_during_review_is_recorded_without_invalidating_access(client, a
     )
 
 
+@pytest.mark.requirement("ACC-004")
 def test_invalid_review_and_stale_submission(client, admin, people):
     post = submission(client)
     for invalid in [
@@ -193,6 +194,7 @@ def test_invalid_review_and_stale_submission(client, admin, people):
     assert AccessReview.objects.count() == 1
 
 
+@pytest.mark.requirement("ACC-003")
 def test_supervisor_owner_and_portal_cannot_read_download_or_record(
     client, admin, people, make_user
 ):

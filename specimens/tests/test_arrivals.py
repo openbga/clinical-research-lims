@@ -128,6 +128,7 @@ def test_held_arrival_and_correction_in_site_scope(
         assert client.get(url).status_code == 404
 
 
+@pytest.mark.requirement("REC-006")
 def test_accepted_with_condition_and_append_only_corrections(client, declared, receiver, account):
     line = services.receive(actor=receiver, **arrival(declared), conditions=["haemolysed"])
     assert eligible_specimens().get() == line

@@ -143,6 +143,7 @@ def test_three_wrong_codes_abandon_the_pending_sign_in(make_user, client, codes_
     assert "_auth_user_id" not in client.session
 
 
+@pytest.mark.requirement("ACC-001")
 def test_email_code_does_not_bypass_an_enrolled_second_factor(make_user, client, codes_on):
     user = make_user("analyst", "analyst")
     TOTP.activate(user, generate_totp_secret())
