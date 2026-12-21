@@ -131,8 +131,16 @@ uv run python manage.py requirement_report test-results/requirements.json > test
 ```
 
 For a focused run, add `-m requirement` to pytest. Keep the default test paths to collect
-all links. **No linked test collected** means no collected test names that requirement.
-A path filter can hide links outside its scope. **not run** means pytest collected a
+all links. The summary counts each requirement once within its workflow.
+
+| Column | Linked tests in this run |
+| --- | --- |
+| All passed | Every collected case passed. |
+| Failure or error | At least one case failed or raised an error, regardless of other outcomes. |
+| Incomplete | No case failed or raised an error, but at least one was skipped, marked xfailed or xpassed, or collected without running. |
+| No tests collected | No collected test named the requirement. A path filter can hide links outside its scope. |
+
+The details below the table show each case. **not run** means pytest collected a
 linked test but did not execute it. A failed test run still produces evidence. Check the
 exit code, revision and UTC start time before using the report. A local changes label
 means the checkout differed from the commit. The report describes project tests only.

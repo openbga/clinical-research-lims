@@ -448,6 +448,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Review requirement coverage by workflow (2026-12-21)
+
+  The report counts requirements by workflow so reviewers can spot failed tests, incomplete runs and gaps in coverage.
+
+  <details><summary>Technical notes</summary>
+
+  The requirement_report command reads existing run files. Each requirement counts once, even when several tests cover it.
+
+  </details>
+
 - **Changed:** Trace more workflow requirements to tests (2026-12-21)
 
   The requirement report now includes study setup, kits, storage, site results, access reviews, the API and closeout.

@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -10,6 +11,29 @@ from django.core.management.base import BaseCommand, CommandError
 from core.requirements import REQUIREMENTS
 
 OUTCOMES = ("passed", "failed", "error", "skipped", "xfailed", "xpassed", "not run")
+
+
+def workflow_summary(links):
+    counts = defaultdict(Counter)
+    for code, (workflow, _) in REQUIREMENTS.items():
+        outcomes = {outcome for outcome, _ in links[code]}
+        if not outcomes:
+            category = "missing"
+        elif outcomes & {"failed", "error"}:
+            category = "failed"
+        elif outcomes == {"passed"}:
+            category = "passed"
+        else:
+            category = "incomplete"
+        counts[workflow][category] += 1
+
+    yield "| Workflow | All passed | Failure or error | Incomplete | No tests collected |"
+    yield "| --- | ---: | ---: | ---: | ---: |"
+    for workflow, row in counts.items():
+        yield (
+            f"| {workflow} | {row['passed']} | {row['failed']} | "
+            f"{row['incomplete']} | {row['missing']} |"
+        )
 
 
 def render(run):
@@ -32,7 +56,7 @@ def render(run):
         if not isinstance(ids, list) or not ids or (not status and outcome in ("error", "failed")):
             raise ValueError
         for code in ids:
-            links[code].append(f"    {outcome:<8} {node}")
+            links[code].append((outcome, node))
 
     lines = [
         "## OpenBGA Clinical Research LIMS requirement report",
@@ -43,6 +67,12 @@ def render(run):
         "",
         "This report lists project tests collected in this run. "
         "Each laboratory validates its own deployment.",
+        "",
+        "Each requirement counts once. Any failure or error takes precedence. "
+        "Otherwise, evidence is incomplete if a linked test was skipped, marked xfailed or "
+        "xpassed, or collected without running.",
+        "",
+        *workflow_summary(links),
     ]
     section = None
     for code, (workflow, statement) in REQUIREMENTS.items():
@@ -50,7 +80,10 @@ def render(run):
             lines.extend(["", f"### {workflow}"])
             section = workflow
         lines.extend(["", f"**{code}** {statement}", ""])
-        lines.extend(links[code] or ["**No linked test collected**"])
+        if links[code]:
+            lines.extend(f"    {outcome:<8} {node}" for outcome, node in links[code])
+        else:
+            lines.append("**No linked test collected**")
     return "\n".join(lines)
 
 
