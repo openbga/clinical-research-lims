@@ -80,6 +80,7 @@ def delivered(ready):
     return t
 
 
+@pytest.mark.requirement("TRF-004")
 def test_exact_and_mixed_replies_do_not_decide_or_reissue_a_delivery(delivered):
     t = delivered
     archive = csv_bytes(t.spec, t.batch.rows.all())

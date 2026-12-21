@@ -94,7 +94,11 @@ jobs:
       - name: Collect static assets for template-serving tests
         run: uv run python manage.py collectstatic --noinput
       - name: PostgreSQL application suite
-        run: uv run pytest -q
+        id: suite
+        run: uv run pytest -q --requirement-run=test-results/requirements.json
+      - name: Summarize requirement coverage
+        if: ${{ !cancelled() && steps.suite.outcome != 'skipped' }}
+        run: uv run python manage.py requirement_report test-results/requirements.json >> "$GITHUB_STEP_SUMMARY"
 
   browser:
     needs: candidate

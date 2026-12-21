@@ -103,6 +103,7 @@ def test_duplicate_and_stale_manifests_roll_back_all_records(visit, receiver):
         services.dispatch(actor=receiver, **values)
 
 
+@pytest.mark.requirement("REC-001")
 def test_read_and_write_scope_holds_for_unassigned_and_wrong_roles(receiver, visit, account):
     reader = account("reader", "reviewer")
     other = account("unassigned", "client_services")
@@ -142,6 +143,7 @@ def test_portal_scope_is_rechecked_for_each_action(receiver, visit, site_user):
         services.answer_query(actor=site_user, discrepancy_id=issue.pk, answer="Cannot reply")
 
 
+@pytest.mark.requirement("REC-004")
 def test_missing_container_requires_a_late_receipt_reason(visit, receiver):
     services.dispatch(actor=receiver, **manifest(visit))
     line = visit.specimens.first()
@@ -165,6 +167,7 @@ def test_missing_container_requires_a_late_receipt_reason(visit, receiver):
         )
 
 
+@pytest.mark.requirement("REC-002", "REC-003")
 def test_receipt_requires_matching_code_chronology_and_decision(visit, receiver):
     shipment = services.dispatch(actor=receiver, **manifest(visit))
     line = visit.specimens.first()

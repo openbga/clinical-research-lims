@@ -111,6 +111,32 @@ PostgreSQL must allow the configured user to create a separate test database. To
 test sessions, set `TEST_DATABASE_NAME` to a unique disposable database name beginning with
 `test_`. Collect static assets again after changing templates' assets.
 
+### Requirement report
+
+The [catalog](core/requirements.py) lists selected requirements for receiving, results and
+sponsor transfers. Give each requirement a stable ID, a workflow and one testable statement.
+Mark the tests that assert it with `@pytest.mark.requirement("REC-002", "REC-003")`, using
+the relevant IDs. Collection rejects unknown IDs even when a filter would skip the test.
+Keep test names and parameter IDs synthetic because they appear in the report.
+
+The release checks include the report in the application job summary. To reproduce it,
+start from a clean checkout of the release with the local PostgreSQL setup above. Choose
+a new JSON filename for each run.
+
+```sh
+uv run python manage.py collectstatic --noinput
+uv run pytest -q --requirement-run=test-results/requirements.json
+uv run python manage.py requirement_report test-results/requirements.json > test-results/report.md
+```
+
+For a focused run, add `-m requirement` to pytest. Keep the default test paths to collect
+all links. **No linked test collected** means no collected test names that requirement.
+A path filter can hide links outside its scope. **not run** means pytest collected a
+linked test but did not execute it. A failed test run still produces evidence. Check the
+exit code, revision and UTC start time before using the report. A local changes label
+means the checkout differed from the commit. The report describes project tests only.
+Each laboratory determines how to validate its deployment.
+
 ### Browser journeys
 
 The headless browser suite starts its own server on an ephemeral port and uses a separate

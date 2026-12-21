@@ -38,6 +38,7 @@ def state(team):
     return result_worklist(team.analyst).get().result_state
 
 
+@pytest.mark.requirement("RES-001")
 def test_release_is_a_separate_decision_and_preserves_precision(team):
     assert state(team) == "new"
     entry = submit(team, value="-0.012300", reason="Example source note")
@@ -64,6 +65,7 @@ def test_release_is_a_separate_decision_and_preserves_precision(team):
         assert set(event.after) <= {"revision", "review", "qc"}
 
 
+@pytest.mark.requirement("RES-004")
 def test_only_latest_release_after_amendment_and_return(team):
     original = release_result(team.specimen, team.analyst, team.reviewer)
     with pytest.raises(ValidationError, match="reason"):
@@ -89,6 +91,7 @@ def test_only_latest_release_after_amendment_and_return(team):
     assert original.value == "3.40" and original.released_at is not None
 
 
+@pytest.mark.requirement("RES-003")
 def test_qc_hold_cannot_be_released(team):
     with pytest.raises(ValidationError, match="reason"):
         submit(team, qc="hold")
@@ -119,6 +122,7 @@ def test_stale_entry_and_decision_do_not_change_history(team):
     assert ResultReview.objects.count() == 2
 
 
+@pytest.mark.requirement("RES-002")
 def test_no_entrant_can_review_even_as_admin_or_after_resubmission(team):
     admin = worker("admin")
     submit(team, actor=admin)
@@ -174,6 +178,7 @@ def test_rejects_inexact_or_unsupported_values_without_saving(team, value):
     assert not Result.objects.exists()
 
 
+@pytest.mark.requirement("RES-005")
 def test_commit_requires_audit_event(team, monkeypatch):
     def failed(**kwargs):
         raise RuntimeError("audit unavailable")
