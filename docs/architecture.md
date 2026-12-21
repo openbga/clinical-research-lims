@@ -295,6 +295,12 @@ Not covered: code that signs another account in during a request (nothing here d
 change the account recorded, and a deployment's own template-response hook that replaces a
 deferred page leaves the records with the answer Django ends with.
 
+[API reads](api.md) use the token owner even if the request also carries a session cookie.
+The token ID and label accompany each authenticated GET. The study is the target on success.
+An authenticated refusal records the token check alone. The most recent access record for a
+token supplies its last use. Issuance and revocation are separate change events. The credential
+table holds only a digest of the random secret.
+
 ## Security settings
 
 `core.security_settings` reads what protects sign-in and sessions from the running configuration

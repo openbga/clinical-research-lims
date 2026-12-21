@@ -1,0 +1,79 @@
+{
+  "id": "accounts-api-tokens",
+  "routes": [
+    "account-api-tokens"
+  ],
+  "title": "API tokens",
+  "purpose": "Check which tokens can read visits and expected containers, and stop access.",
+  "summary": "See when a system last used a token and revoke it if necessary. Administrators see all staff tokens and can issue new ones.",
+  "tasks": [
+    {
+      "title": "Check a token",
+      "steps": [
+        "Identify the token by [[Label]] and [[Staff account]].",
+        "Check [[Status]], [[End date]] and [[Last used]]."
+      ]
+    },
+    {
+      "title": "Stop a system’s access",
+      "steps": [
+        "Select [[Revoke]] on its row.",
+        "Check the label and account, then select [[Revoke]] again."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "The token follows the account’s current roles and study access. It cannot change records or read results.",
+    "Signing out does not revoke a token.",
+    "Lost the token? Revoke it and ask an administrator for a replacement. You cannot see the secret again."
+  ],
+  "sections": [
+    {
+      "title": "Access and actions",
+      "paragraphs": [
+        "Open API tokens from the staff account menu. Administrators see all tokens. Other staff see only their own, even after losing a study role. Portal accounts have no access. An empty list means no tokens have been issued in this scope. The newest appear first, 25 per page."
+      ],
+      "items": [
+        {
+          "label": "Issue token",
+          "description": "Only administrators can open the issue form. Issuing and revoking a token both leave a history entry."
+        },
+        {
+          "label": "Revoke",
+          "description": "An administrator or the owner can permanently stop an active token. Confirm to block future requests immediately or cancel to keep it. If it has already ended, reload the list."
+        }
+      ]
+    },
+    {
+      "title": "Columns",
+      "items": [
+        {
+          "label": "Label / Staff account",
+          "description": "The label on API access records and the username whose permissions apply."
+        },
+        {
+          "label": "Status / End date",
+          "description": "Active through the end date in laboratory time unless revoked. A warning appears in the last 30 days. Expired and revoked tokens stay listed. A revocation shows who stopped the token and when."
+        },
+        {
+          "label": "Last used",
+          "description": "Most recent authenticated request, even if no data was returned. Never means none has been recorded."
+        },
+        {
+          "label": "Issued",
+          "description": "Administrator who issued the token and the local date and time."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/token_views.py",
+    "accounts/api_tokens.py",
+    "accounts/models.py",
+    "studies/api.py",
+    "core/due.py",
+    "templates/accounts/api_tokens.html",
+    "templates/includes/user_menu.html",
+    "accounts/tests/test_token_views.py"
+  ]
+}

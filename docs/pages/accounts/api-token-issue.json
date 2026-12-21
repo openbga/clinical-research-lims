@@ -1,0 +1,78 @@
+{
+  "id": "accounts-api-token-issue",
+  "routes": [
+    "account-api-token-issue"
+  ],
+  "title": "Issue token",
+  "purpose": "Give a staff account read-only API access.",
+  "summary": "Administrators can issue a token to one staff account. It lets a system read visits and expected containers for that account’s studies.",
+  "tasks": [
+    {
+      "title": "Issue a token",
+      "steps": [
+        "Find the person in [[Staff account]] and check the username.",
+        "Enter a [[Label]] and choose the [[End date]].",
+        "Confirm your identity if prompted and select [[Issue token]]."
+      ]
+    },
+    {
+      "title": "Keep the token secure",
+      "steps": [
+        "Copy the whole value under [[API token]] into secure storage before leaving this page.",
+        "Select [[API tokens]] to return to the list."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Anyone with this token can use it. Keep it out of email, logs and screenshots.",
+    "The secret appears only once. If you lose it, revoke the token before issuing a replacement.",
+    "The account’s study access can change while the token is active. It never grants access to result values."
+  ],
+  "sections": [
+    {
+      "title": "Required details",
+      "items": [
+        {
+          "label": "Staff account",
+          "description": "Search by username or name. Only active staff with a study role, including administrators, appear. Billing alone is insufficient. Access is checked again when you save and on each request."
+        },
+        {
+          "label": "Label",
+          "description": "Enter 1 to 64 printable characters. Active labels must be unique per account regardless of case. The access record shows the label, so omit study and personal details."
+        },
+        {
+          "label": "End date",
+          "description": "Choose today or one of the next 365 days. The date is inclusive in laboratory time."
+        }
+      ]
+    },
+    {
+      "title": "Confirmation and issue",
+      "items": [
+        {
+          "label": "Confirm it is you",
+          "description": "Enter your own password and authenticator or recovery code as requested. A recent confirmation in this session may still apply. After an error, check the details and enter any requested factors again."
+        },
+        {
+          "label": "Issue token / Cancel",
+          "description": "Issue token records who issued it, the account, label and end date. Cancel returns to the list without issuing anything."
+        },
+        {
+          "label": "Token issued",
+          "description": "Check the account, label and end date above the secret. Only a hash is saved. Return to API tokens to check use or revoke it."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "accounts/token_views.py",
+    "accounts/api_tokens.py",
+    "accounts/models.py",
+    "accounts/confirmation.py",
+    "core/lookups.py",
+    "studies/permissions.py",
+    "studies/api.py",
+    "templates/accounts/api_token_issue.html",
+    "accounts/tests/test_token_views.py"
+  ]
+}

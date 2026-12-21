@@ -1,0 +1,63 @@
+{
+  "title": "Emitir token",
+  "purpose": "Dar acceso de solo lectura a la API a una cuenta del personal.",
+  "summary": "Los administradores pueden emitir un token para una cuenta del personal. Permite a un sistema consultar las visitas y los recipientes previstos de los estudios de esa cuenta.",
+  "tasks": [
+    {
+      "title": "Emitir un token",
+      "steps": [
+        "Busque a la persona en [[Cuenta del personal]] y compruebe el nombre de usuario.",
+        "Escriba una [[Etiqueta]] y elija la [[Fecha de fin]].",
+        "Confirme su identidad si se le solicita y seleccione [[Emitir token]]."
+      ]
+    },
+    {
+      "title": "Proteger el token",
+      "steps": [
+        "Antes de salir, copie el valor completo de [[Token de API]] en un lugar seguro.",
+        "Seleccione [[Tokens de API]] para volver a la lista."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Cualquiera que tenga este token puede utilizarlo. No lo incluya en correos electrónicos, registros ni capturas de pantalla.",
+    "El valor secreto solo aparece una vez. Si lo pierde, revoque el token antes de emitir otro.",
+    "Los permisos de la cuenta en los estudios pueden cambiar mientras el token esté activo. Nunca da acceso a valores de resultados."
+  ],
+  "sections": [
+    {
+      "title": "Datos obligatorios",
+      "items": [
+        {
+          "label": "Cuenta del personal",
+          "description": "Busque por nombre de usuario o nombre. Solo aparecen miembros activos con un rol de estudio, incluidos los administradores. Facturación por sí sola no basta. Se vuelve a comprobar el acceso al guardar y en cada solicitud."
+        },
+        {
+          "label": "Etiqueta",
+          "description": "Introduzca de 1 a 64 caracteres imprimibles. Cada token activo de la cuenta necesita una etiqueta única, sin distinguir mayúsculas de minúsculas. Aparece en el registro de accesos, por lo que debe omitir datos personales y del estudio."
+        },
+        {
+          "label": "Fecha de fin",
+          "description": "Elija hoy o uno de los próximos 365 días. El día elegido está incluido según la hora del laboratorio."
+        }
+      ]
+    },
+    {
+      "title": "Confirmación y emisión",
+      "items": [
+        {
+          "label": "Confirme su identidad",
+          "description": "Introduzca su contraseña y el código de autenticación o recuperación que se le soliciten. Puede que siga vigente una confirmación reciente en esta sesión. Si hay un error, compruebe los datos y vuelva a introducir los factores solicitados."
+        },
+        {
+          "label": "Emitir token / Cancelar",
+          "description": "Emitir token registra quién lo emitió, la cuenta, la etiqueta y la fecha de fin. Cancelar vuelve a la lista sin emitir el token."
+        },
+        {
+          "label": "Token emitido",
+          "description": "Compruebe la cuenta, la etiqueta y la fecha de fin encima del valor secreto. Solo se guarda un resumen criptográfico. Vuelva a Tokens de API para comprobar el uso o revocarlo."
+        }
+      ]
+    }
+  ]
+}

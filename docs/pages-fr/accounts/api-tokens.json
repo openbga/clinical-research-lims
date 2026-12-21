@@ -1,0 +1,65 @@
+{
+  "title": "Jetons d’API",
+  "purpose": "Consultez les jetons permettant de lire les visites et les contenants attendus et retirez l’accès.",
+  "summary": "Vérifiez la dernière utilisation d’un jeton et révoquez-le si nécessaire. Les administrateurs voient tous les jetons du personnel et peuvent en émettre de nouveaux.",
+  "tasks": [
+    {
+      "title": "Vérifier un jeton",
+      "steps": [
+        "Identifiez le jeton grâce aux colonnes [[Libellé]] et [[Compte du personnel]].",
+        "Vérifiez les colonnes [[Statut]], [[Date de fin]] et [[Dernière utilisation]]."
+      ]
+    },
+    {
+      "title": "Retirer l’accès d’un système",
+      "steps": [
+        "Sélectionnez [[Révoquer]] sur la ligne correspondante.",
+        "Vérifiez le libellé et le compte, puis sélectionnez à nouveau [[Révoquer]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Le jeton suit les rôles et les accès actuels du compte aux études. Il ne permet ni de modifier des données ni de lire des résultats.",
+    "La déconnexion ne révoque pas le jeton.",
+    "Jeton perdu ? Révoquez-le et demandez un nouveau jeton à un administrateur. La valeur secrète ne s’affiche qu’une fois."
+  ],
+  "sections": [
+    {
+      "title": "Accès et actions",
+      "paragraphs": [
+        "Ouvrez Jetons d’API dans le menu du compte du personnel. Les administrateurs voient tous les jetons. Les autres membres du personnel ne voient que les leurs, même après la perte d’un rôle d’étude. Les comptes du portail n’y ont pas accès. Une liste vide indique qu’aucun jeton n’a été émis dans ce périmètre. Les plus récents figurent en premier, par pages de 25."
+      ],
+      "items": [
+        {
+          "label": "Émettre un jeton",
+          "description": "Seuls les administrateurs peuvent ouvrir le formulaire. L’émission et la révocation figurent dans l’historique."
+        },
+        {
+          "label": "Révoquer",
+          "description": "Un administrateur ou le titulaire peut révoquer définitivement un jeton actif. Confirmez pour bloquer immédiatement les prochaines requêtes ou annulez pour le conserver. S’il est déjà inactif, rechargez la liste."
+        }
+      ]
+    },
+    {
+      "title": "Colonnes",
+      "items": [
+        {
+          "label": "Libellé / Compte du personnel",
+          "description": "Libellé du registre des accès à l’API et identifiant du compte dont les droits s’appliquent."
+        },
+        {
+          "label": "Statut / Date de fin",
+          "description": "Actif jusqu’à la fin du jour indiqué à l’heure du laboratoire, sauf révocation. Un avertissement apparaît dans les 30 derniers jours. Les jetons expirés ou révoqués restent affichés. En cas de révocation, la date et l’auteur sont indiqués."
+        },
+        {
+          "label": "Dernière utilisation",
+          "description": "Dernière requête authentifiée, même sans données en réponse. Jamais indique qu’aucune n’a été enregistrée."
+        },
+        {
+          "label": "Émis",
+          "description": "Administrateur ayant émis le jeton, date et heure locales."
+        }
+      ]
+    }
+  ]
+}

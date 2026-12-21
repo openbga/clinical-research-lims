@@ -1,0 +1,65 @@
+{
+  "title": "API-Token",
+  "purpose": "Prüfen Sie, welche Token Besuche und erwartete Behälter lesen können, und entziehen Sie den Zugriff.",
+  "summary": "Prüfen Sie die letzte Nutzung eines Tokens und widerrufen Sie es bei Bedarf. Die Administration sieht alle Token des Personals und kann neue ausstellen.",
+  "tasks": [
+    {
+      "title": "Token prüfen",
+      "steps": [
+        "Suchen Sie das Token anhand von [[Bezeichnung]] und [[Personalkonto]].",
+        "Prüfen Sie [[Status]], [[Enddatum]] und [[Zuletzt verwendet]]."
+      ]
+    },
+    {
+      "title": "Zugriff eines Systems beenden",
+      "steps": [
+        "Wählen Sie in der Zeile [[Widerrufen]].",
+        "Prüfen Sie Bezeichnung und Konto und wählen Sie erneut [[Widerrufen]]."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Es gelten die aktuellen Rollen und Studienzugriffsrechte des Kontos. Das Token kann keine Einträge ändern oder Ergebnisse lesen.",
+    "Die Abmeldung widerruft das Token nicht.",
+    "Token verloren? Widerrufen Sie es und bitten Sie die Administration um Ersatz. Der geheime Wert wird nur einmal angezeigt."
+  ],
+  "sections": [
+    {
+      "title": "Zugriff und Aktionen",
+      "paragraphs": [
+        "Öffnen Sie API-Token im Kontomenü des Personals. Die Administration sieht alle Token. Andere sehen nur ihre eigenen, auch nach Verlust einer Studienrolle. Portalkonten haben keinen Zugriff. Eine leere Liste bedeutet, dass für diesen Bereich noch keine Token ausgestellt wurden. Die neuesten stehen zuerst, 25 pro Seite."
+      ],
+      "items": [
+        {
+          "label": "Token ausstellen",
+          "description": "Nur die Administration kann das Formular öffnen. Ausstellung und Widerruf werden im Verlauf erfasst."
+        },
+        {
+          "label": "Widerrufen",
+          "description": "Die Administration und der Kontoinhaber können ein aktives Token dauerhaft widerrufen. Bestätigen Sie, um weitere Anfragen sofort zu sperren, oder brechen Sie ab, um es zu behalten. Ist es bereits inaktiv, laden Sie die Liste neu."
+        }
+      ]
+    },
+    {
+      "title": "Spalten",
+      "items": [
+        {
+          "label": "Bezeichnung / Personalkonto",
+          "description": "Bezeichnung im API-Zugriffsprotokoll und Benutzername des Kontos, dessen Rechte gelten."
+        },
+        {
+          "label": "Status / Enddatum",
+          "description": "Bis einschließlich Enddatum in Laborzeit aktiv, außer bei Widerruf. Ein Hinweis erscheint in den letzten 30 Tagen. Abgelaufene und widerrufene Token bleiben sichtbar. Bei Widerruf sehen Sie, wer das Token wann widerrufen hat."
+        },
+        {
+          "label": "Zuletzt verwendet",
+          "description": "Letzte authentifizierte Anfrage, auch ohne zurückgegebene Daten. Nie bedeutet, dass noch keine erfasst wurde."
+        },
+        {
+          "label": "Ausgestellt",
+          "description": "Ausstellendes Administrationskonto mit Datum und Uhrzeit in Laborzeit."
+        }
+      ]
+    }
+  ]
+}

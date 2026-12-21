@@ -162,6 +162,25 @@ register(
 )
 
 
+def _token_accounts(request):
+    from accounts.api_tokens import eligible_accounts
+    from accounts.roles import require_role
+
+    require_role(request.user, "admin")
+    return eligible_accounts()
+
+
+register(
+    Lookup(
+        "token-accounts",
+        _token_accounts,
+        ("username", "first_name", "last_name"),
+        ("first_name", "last_name", "username"),
+        label=staff_label,
+    )
+)
+
+
 def _kit_components(request):
     from accounts.roles import require_role
     from studies.permissions import MANAGERS

@@ -364,6 +364,10 @@ class AccessRecord(models.Model):
     object_id = models.CharField(max_length=64)
     request_ref = models.CharField("request ID", max_length=32, blank=True)
 
+    # A token read is attributable even when labels are reused after revocation.
+    api_token_id = models.PositiveBigIntegerField(null=True)
+    api_token_label = models.CharField(max_length=64, blank=True, db_default="")
+
     class Meta:
         # Written only by core.access: no model permission to grant, and no admin.
         default_permissions = ()
@@ -373,6 +377,11 @@ class AccessRecord(models.Model):
             ),
             models.Index(fields=["account", "-occurred_at"], name="access_record_account"),
             models.Index(fields=["-occurred_at"], name="access_record_recent"),
+            models.Index(
+                fields=["api_token_id", "-occurred_at"],
+                condition=models.Q(api_token_id__isnull=False),
+                name="access_record_token",
+            ),
         ]
         constraints = [
             models.CheckConstraint(

@@ -1,0 +1,63 @@
+{
+  "title": "Token ausstellen",
+  "purpose": "Einem Personalkonto Lesezugriff auf die API geben.",
+  "summary": "Die Administration kann für ein Personalkonto ein Token ausstellen. Damit kann ein System Besuche und erwartete Behälter für die Studien dieses Kontos lesen.",
+  "tasks": [
+    {
+      "title": "Ein Token ausstellen",
+      "steps": [
+        "Suchen Sie unter [[Personalkonto]] die Person und prüfen Sie den Benutzernamen.",
+        "Geben Sie eine [[Bezeichnung]] ein und wählen Sie das [[Enddatum]].",
+        "Bestätigen Sie bei Aufforderung Ihre Identität und wählen Sie [[Token ausstellen]]."
+      ]
+    },
+    {
+      "title": "Token sicher aufbewahren",
+      "steps": [
+        "Kopieren Sie den gesamten Wert unter [[API-Token]] in einen sicheren Speicher, bevor Sie die Seite verlassen.",
+        "Wählen Sie [[API-Token]], um zur Liste zurückzukehren."
+      ]
+    }
+  ],
+  "good_to_know": [
+    "Jede Person mit diesem Token kann es nutzen. Halten Sie es aus E-Mails, Protokollen und Bildschirmfotos heraus.",
+    "Der geheime Wert erscheint nur einmal. Bei Verlust widerrufen Sie das Token, bevor Sie ein neues ausstellen.",
+    "Der Studienzugriff des Kontos kann sich während der Laufzeit ändern. Das Token erlaubt nie den Zugriff auf Ergebniswerte."
+  ],
+  "sections": [
+    {
+      "title": "Pflichtangaben",
+      "items": [
+        {
+          "label": "Personalkonto",
+          "description": "Suchen Sie nach Benutzername oder Name. Nur aktive Personen mit Studienrolle einschließlich Administration erscheinen. Abrechnung allein reicht nicht aus. Der Zugriff wird beim Speichern und bei jeder Anfrage erneut geprüft."
+        },
+        {
+          "label": "Bezeichnung",
+          "description": "Geben Sie 1 bis 64 druckbare Zeichen ein. Die Bezeichnung muss unter den aktiven Token des Kontos auch ohne Beachtung der Großschreibung eindeutig sein. Sie erscheint im Zugriffsprotokoll. Lassen Sie Studien- und Personendaten weg."
+        },
+        {
+          "label": "Enddatum",
+          "description": "Wählen Sie heute oder einen der nächsten 365 Tage. Der gewählte Tag zählt in Laborzeit mit."
+        }
+      ]
+    },
+    {
+      "title": "Bestätigung und Ausstellung",
+      "items": [
+        {
+          "label": "Identität bestätigen",
+          "description": "Geben Sie bei Aufforderung Ihr eigenes Passwort und den Authenticator- oder Wiederherstellungscode ein. Eine kürzlich erfolgte Bestätigung dieser Sitzung kann noch gelten. Prüfen Sie nach einem Fehler die Angaben und geben Sie angeforderte Faktoren erneut ein."
+        },
+        {
+          "label": "Token ausstellen / Abbrechen",
+          "description": "Token ausstellen erfasst, wer es für welches Konto mit welcher Bezeichnung und welchem Enddatum ausgestellt hat. Abbrechen führt ohne Ausstellung zur Liste zurück."
+        },
+        {
+          "label": "Token ausgestellt",
+          "description": "Prüfen Sie Konto, Bezeichnung und Enddatum über dem geheimen Wert. Nur ein Hashwert wird gespeichert. Unter API-Token prüfen Sie die Nutzung oder widerrufen das Token."
+        }
+      ]
+    }
+  ]
+}

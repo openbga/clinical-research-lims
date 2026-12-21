@@ -6,11 +6,15 @@ import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.urls import reverse
 
-from accounts.models import User
+from accounts.api_tokens import issue_token
+from accounts.grant_ends import database_today
+from accounts.models import ApiToken, User
 from clients.models import Client, ClientContact
 from core.announcements import announcements_for, save_announcement, withdraw_announcement
 from core.models import Announcement, AuditEvent, Lab
+from studies.models import Study
 
 pytestmark = pytest.mark.django_db
 
@@ -41,7 +45,7 @@ def reset(**options):
     call_command("reset_demo", interactive=False, announce_accounts=True, verbosity=0, **options)
 
 
-def test_reset_returns_a_used_demo_to_the_seed_state(demo):
+def test_reset_returns_a_used_demo_to_the_seed_state(demo, client):
     seeded = state()
     assert seeded["contacts"] and seeded["audit"]  # history the row triggers protect
 
@@ -52,12 +56,23 @@ def test_reset_returns_a_used_demo_to_the_seed_state(demo):
     Client.objects.create(name="Example Visitor Clinic", account_number="VISIT")
     User.objects.create_user("visitor", "visitor@example.invalid", "left-behind-password")
     admin = User.objects.get(username="demo_admin")
+    _, secret = issue_token(
+        actor=admin,
+        account_id=User.objects.get(username="demo_data_manager").pk,
+        label="Inventory",
+        end_date=database_today(),
+    )
+    path = reverse("api-study-visits", args=[Study.objects.get(code="AURORA-01").pk])
+    client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + secret
+    assert client.get(path).status_code == 200
     withdraw_announcement(actor=admin, pk=Announcement.objects.get().pk)
     save_announcement(
         actor=admin, instance=Announcement(title="Left behind", body="x", show_on_sign_in=True)
     )
 
     reset()
+    assert not ApiToken.objects.exists()
+    assert client.get(path).status_code == 401
     assert state() == seeded
     assert User.objects.get(username="demo_analyst").check_password(SHARED)
     assert User.objects.get(username="demo_admin").check_password(ADMIN_ONLY)

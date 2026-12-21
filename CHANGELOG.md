@@ -18,6 +18,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Read study visits with API tokens (2026-12-20)
+
+  Administrators can issue staff tokens so laboratory systems can check visits, expected containers and storage locations.
+
+  <details><summary>Technical notes</summary>
+
+  Run migrations before upgrading the web service. Forward the Authorization header over HTTPS and exclude it from logs.
+
+  </details>
+
 - **Added:** Review changes to a study (2026-12-20, Studies)
 
   Study managers and supervisors can filter change history, download a CSV and record findings or confirm none.
