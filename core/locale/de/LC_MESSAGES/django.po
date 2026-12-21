@@ -3802,3 +3802,15 @@ msgstr "Skripte können jetzt fehlgeschlagene Testläufe, unvollständige Ergebn
 msgctxt "release note"
 msgid "Run python manage.py requirement_report --check test-results/run.json to print the report and return a nonzero exit code if the check fails."
 msgstr "Führen Sie python manage.py requirement_report --check test-results/run.json aus, um den Bericht auszugeben und bei fehlgeschlagener Prüfung einen Rückgabewert ungleich null zu erhalten."
+
+msgctxt "release note"
+msgid "Check the commit in a requirement report"
+msgstr "Commit im Anforderungsbericht prüfen"
+
+msgctxt "release note"
+msgid "Scripts can reject test runs that recorded a different commit or local changes."
+msgstr "Skripte können Testläufe ablehnen, bei denen ein anderer Commit oder lokale Änderungen vermerkt sind."
+
+msgctxt "release note"
+msgid "Pass --expect-revision SHA to requirement_report with the full commit SHA. Add --check to require passing tests and complete requirement coverage."
+msgstr "Geben Sie bei requirement_report mit --expect-revision SHA den vollständigen SHA-Wert des Commits an. Mit --check müssen außerdem alle Tests bestanden und alle Anforderungen abgedeckt sein."

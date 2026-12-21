@@ -458,6 +458,16 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Added:** Check the commit in a requirement report (2026-12-21)
+
+  Scripts can reject test runs that recorded a different commit or local changes.
+
+  <details><summary>Technical notes</summary>
+
+  Pass --expect-revision SHA to requirement_report with the full commit SHA. Add --check to require passing tests and complete requirement coverage.
+
+  </details>
+
 - **Changed:** Review requirement coverage by workflow (2026-12-21)
 
   The report counts requirements by workflow so reviewers can spot failed tests, incomplete runs and gaps in coverage.

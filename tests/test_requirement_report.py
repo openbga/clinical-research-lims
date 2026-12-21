@@ -172,6 +172,19 @@ def test_summary_counts_requirements_once_per_workflow(tmp_path, monkeypatch):
     assert "**B1** No test was collected.\n\n**No linked test collected**" in details
 
 
+def save_run(tmp_path, tests, exit_code, revision="a" * 40):
+    run = {
+        "catalog": REQUIREMENTS,
+        "revision": revision,
+        "started": "2026-12-21T10:00:00+00:00",
+        "exit_code": exit_code,
+        "tests": tests,
+    }
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(run))
+    return path
+
+
 @pytest.mark.parametrize(
     ("outcome", "exit_code"),
     [
@@ -196,15 +209,7 @@ def test_check_requires_a_successful_run_and_complete_coverage(tmp_path, outcome
     }
     if outcome:
         tests["test_last"] = {"requirements": [last], "outcome": outcome}
-    run = {
-        "catalog": REQUIREMENTS,
-        "revision": "a" * 40,
-        "started": "2026-12-21T10:00:00+00:00",
-        "exit_code": exit_code,
-        "tests": tests,
-    }
-    path = tmp_path / "run.json"
-    path.write_text(json.dumps(run))
+    path = save_run(tmp_path, tests, exit_code)
     expected = report(path)
     output = StringIO()
     if outcome == "passed" and exit_code == 0:
@@ -213,3 +218,37 @@ def test_check_requires_a_successful_run_and_complete_coverage(tmp_path, outcome
         with pytest.raises(CommandError, match="Requirement check failed"):
             call_command("requirement_report", str(path), "--check", stdout=output)
     assert output.getvalue() == expected
+
+
+@pytest.mark.parametrize("options", [(), ("--check",)])
+@pytest.mark.parametrize("revision", ["a" * 40, "b" * 40, "a" * 40 + " (local changes)"])
+def test_expected_revision_requires_a_clean_match(tmp_path, revision, options):
+    tests = {"test_all": {"requirements": list(REQUIREMENTS), "outcome": "passed"}}
+    path = save_run(tmp_path, tests, 0, revision)
+    expected = report(path)
+    output = StringIO()
+    args = ("requirement_report", str(path), *options, "--expect-revision", "A" * 40)
+    if revision == "a" * 40:
+        call_command(*args, stdout=output)
+    else:
+        with pytest.raises(CommandError, match="Expected a clean run") as error:
+            call_command(*args, stdout=output)
+        assert revision in str(error.value)
+    assert output.getvalue() == expected
+
+
+def test_revision_check_is_independent_of_test_outcomes(tmp_path):
+    path = save_run(tmp_path, {}, 1)
+    expected = report(path)
+    args = ("requirement_report", str(path), "--expect-revision", "a" * 40)
+    output = StringIO()
+    call_command(*args, stdout=output)
+    assert output.getvalue() == expected
+    with pytest.raises(CommandError, match="Requirement check failed"):
+        call_command(*args, "--check", stdout=StringIO())
+
+
+@pytest.mark.parametrize("sha", ["", "abcdef0", "g" * 40, "a" * 40 + " (local changes)"])
+def test_expected_revision_must_be_a_full_sha(tmp_path, sha):
+    with pytest.raises(CommandError, match="--expect-revision requires"):
+        call_command("requirement_report", str(tmp_path / "run.json"), "--expect-revision", sha)

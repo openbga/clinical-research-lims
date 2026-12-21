@@ -3827,3 +3827,15 @@ msgstr "Les scripts peuvent désormais signaler les échecs des campagnes de tes
 msgctxt "release note"
 msgid "Run python manage.py requirement_report --check test-results/run.json to print the report and return a nonzero exit code if the check fails."
 msgstr "Exécutez python manage.py requirement_report --check test-results/run.json pour afficher le rapport et obtenir un code de sortie non nul en cas d’échec de la vérification."
+
+msgctxt "release note"
+msgid "Check the commit in a requirement report"
+msgstr "Vérifier le commit du rapport des exigences"
+
+msgctxt "release note"
+msgid "Scripts can reject test runs that recorded a different commit or local changes."
+msgstr "Les scripts peuvent refuser les exécutions de tests qui indiquent un autre commit ou des modifications locales."
+
+msgctxt "release note"
+msgid "Pass --expect-revision SHA to requirement_report with the full commit SHA. Add --check to require passing tests and complete requirement coverage."
+msgstr "Indiquez le SHA complet du commit avec l’option --expect-revision SHA de requirement_report. Ajoutez --check pour exiger la réussite des tests et la couverture de toutes les exigences."
