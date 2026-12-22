@@ -245,6 +245,7 @@ def test_invalid_filters_no_download_and_local_shift_boundaries(closeout_team, c
 def test_page_and_export_cover_the_same_selection(
     study, manager, client, django_assert_max_num_queries
 ):
+    reasons = [f"Change {i}" for i in range(28)]
     AuditEvent.objects.bulk_create(
         [
             AuditEvent(
@@ -253,9 +254,9 @@ def test_page_and_export_cover_the_same_selection(
                 object_type="studies.study",
                 object_id=str(study.pk),
                 action="study.created",
-                reason=f"Change {i}",
+                reason=reason,
             )
-            for i in range(28)
+            for reason in reasons
         ]
     )
     client.force_login(manager)
@@ -264,10 +265,12 @@ def test_page_and_export_cover_the_same_selection(
     with django_assert_max_num_queries(40):
         page = client.get(path, {**filters, "page": 2})
     rows = page.context["changes"]
-    assert rows.number == 2 and rows.paginator.count > 25
+    assert rows.number == 2
     download = client.get(page.context["download"])
     exported = list(csv.DictReader(StringIO(download.content.decode())))
-    assert len(exported) == rows.paginator.count
+    # The fixture also records the original study creation without a reason.
+    assert len(exported) == rows.paginator.count == len(reasons) + 1
+    assert {item["reason"] for item in exported} == {"", *reasons}
     assert {item["action"] for item in exported} == {"study.created"}
     snapshot = page.wsgi_request.GET["snapshot"]
     assert f"snapshot={snapshot}" in page.content.decode()
