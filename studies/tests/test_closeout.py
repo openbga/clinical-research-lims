@@ -27,6 +27,7 @@ from .closeout_helpers import deliver, lock, prepare, reopen, sheet
 from .test_visit_status import change
 
 
+@pytest.mark.requirement("CLS-007", "CLS-008", "CLS-010")
 def test_drafts_are_advisory_and_closure_never_overwrites_an_earlier_decision(
     study, manager, staff
 ):
@@ -89,9 +90,8 @@ def test_drafts_are_advisory_and_closure_never_overwrites_an_earlier_decision(
             attempt()
 
 
-def test_authorization_is_rechecked_and_draft_edits_invalidate_equal_counts(
-    study, manager, staff, monkeypatch
-):
+@pytest.mark.requirement("CLS-005")
+def test_checklist_and_lock_require_current_authority(study, manager, staff):
     outsider = staff("outsider", "supervisor")
     viewer = staff("reader", "analyst")
     services.add_member(actor=manager, study_id=study.pk, user_id=viewer.pk)
@@ -103,6 +103,19 @@ def test_authorization_is_rechecked_and_draft_edits_invalidate_equal_counts(
     for actor in (outsider, viewer):
         with pytest.raises(PermissionDenied):
             lock(actor, study, before.token)
+    admin = staff("admin", "admin")
+    scope = dict(actor=admin, study_id=study.pk, user_id=manager.pk)
+    services.change_member(**scope, expected_revision=1, reason="Access ended")
+    with pytest.raises(PermissionDenied):
+        lock(manager, study, before.token)
+    assert not study.closeouts.exists()
+    assert not AuditEvent.objects.filter(action="study.locked").exists()
+    assert lock(admin, study).locked
+
+
+@pytest.mark.requirement("CLS-006")
+def test_draft_edit_invalidates_lock_even_with_equal_counts(study, manager):
+    before = sheet(manager, study)
     draft = study.protocols.get()
     protocols.rename_draft(
         actor=manager,
@@ -116,28 +129,61 @@ def test_authorization_is_rechecked_and_draft_edits_invalidate_equal_counts(
     assert after.ready and before.counts == after.counts
     with pytest.raises(ValidationError, match="changed"):
         lock(manager, study, before.token)
-    admin = staff("admin", "admin")
-    scope = dict(actor=admin, study_id=study.pk, user_id=manager.pk)
-    services.change_member(**scope, expected_revision=1, reason="Access ended")
+    assert not study.closeouts.exists()
+    assert not AuditEvent.objects.filter(action="study.locked").exists()
+    lock(manager, study, after.token)
+
+
+@pytest.mark.requirement("CLS-007")
+def test_ending_supervisor_assignment_blocks_pending_reopening(study, manager, staff):
+    supervisor = staff("supervisor", "supervisor")
+    member = services.add_member(actor=manager, study_id=study.pk, user_id=supervisor.pk)
+    first = lock(manager, study)
+    pending = sheet(supervisor, study)
+    services.change_member(
+        actor=manager,
+        study_id=study.pk,
+        user_id=supervisor.pk,
+        expected_revision=member.revision,
+        reason="Assignment ended",
+    )
     with pytest.raises(PermissionDenied):
-        lock(manager, study, after.token)
+        reopen(supervisor, study, pending.token)
+    assert list(study.closeouts.all()) == [first]
+    assert not AuditEvent.objects.filter(action="study.reopened").exists()
+    admin = staff("admin", "admin")
+    reopen(admin, study, sheet(admin, study).token)
+    assert not is_locked(study.pk)
+
+
+@pytest.mark.requirement("CLS-009")
+@pytest.mark.parametrize("decision", [lock, reopen])
+def test_failed_audit_preserves_decisions_and_checklist(study, staff, decision, monkeypatch):
+    admin = staff("admin", "admin")
+    if decision is reopen:
+        lock(admin, study)
+    before = sheet(admin, study)
+    history = list(study.closeouts.all())
+    events = AuditEvent.objects.filter(action__in=("study.locked", "study.reopened"))
+    recorded = list(events)
+    record_event = closeout.record_event
 
     def fail(**kwargs):
+        record_event(**kwargs)
         raise RuntimeError("Audit unavailable")
 
     with monkeypatch.context() as patch:
         patch.setattr(closeout, "record_event", fail)
         with pytest.raises(RuntimeError, match="Audit"):
-            lock(admin, study)
-    assert not study.closeouts.exists() and not is_locked(study.pk)
-    lock(admin, study)
-    token = sheet(admin, study).token
-    with monkeypatch.context() as patch:
-        patch.setattr(closeout, "record_event", fail)
-        with pytest.raises(RuntimeError, match="Audit"):
-            reopen(admin, study, token)
-    assert study.closeouts.count() == 1 and is_locked(study.pk)
-    reopen(admin, study, token)
+            decision(admin, study, before.token)
+    assert list(study.closeouts.all()) == history
+    assert list(events.all()) == recorded
+    assert sheet(admin, study).revision == before.revision
+    assert is_locked(study.pk) == before.locked
+    saved = decision(admin, study, before.token)
+    assert saved.revision == before.revision + 1
+    assert saved.locked != before.locked
+    assert events.get(after__closeout=saved.pk).actor == admin
 
 
 def test_visit_and_query_counts_distinguish_terminal_and_incomplete_activity(closeout_team):
@@ -422,6 +468,7 @@ def test_locked_study_blocks_receiving_results_and_transfer_writes(closeout_rece
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("CLS-011")
 @pytest.mark.parametrize("competitor", ["lock", "edit"])
 def test_parallel_locks_or_equal_count_edit_cannot_both_commit(study, manager, staff, competitor):
     second = staff("second", "supervisor")

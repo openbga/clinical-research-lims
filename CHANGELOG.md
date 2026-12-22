@@ -456,6 +456,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report shows which tests check how staff compare sponsor acknowledgements with delivered results and review findings.
 
+- **Changed:** Trace study closeout decisions to tests (2026-12-22)
+
+  The requirement report lists tests for reopening permissions, stale confirmations and audit failures when staff lock or reopen a study.
+
 - **Changed:** Trace study history reviews to tests (2026-12-22)
 
   The requirement report lists tests for access to study history, result masking, CSV downloads and recording reviews.

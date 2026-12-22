@@ -266,4 +266,32 @@ REQUIREMENTS = {
         "Study closeout",
         "With signing enabled, locking and reopening each require a signature.",
     ),
+    "CLS-005": (
+        "Study closeout",
+        "Viewing the checklist and locking a study require a management role and study access.",
+    ),
+    "CLS-006": (
+        "Study closeout",
+        "Study changes invalidate a confirmation even when checklist counts stay the same.",
+    ),
+    "CLS-007": (
+        "Study closeout",
+        "Only an assigned supervisor or an administrator can reopen a study.",
+    ),
+    "CLS-008": (
+        "Study closeout",
+        "Reopening requires a reason and an approval reference.",
+    ),
+    "CLS-009": (
+        "Study closeout",
+        "An audit failure rolls back the lock or reopening and its study revision.",
+    ),
+    "CLS-010": (
+        "Study closeout",
+        "Earlier closeout decisions cannot be edited or deleted.",
+    ),
+    "CLS-011": (
+        "Study closeout",
+        "A lock and a competing lock or draft edit cannot both succeed.",
+    ),
 }
