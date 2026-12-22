@@ -223,6 +223,7 @@ def test_no_unreleased_value_or_reason_reaches_the_site(client, recipient, state
         assert team.detail_url not in page.content.decode()
 
 
+@pytest.mark.requirement("ALT-007")
 @pytest.mark.parametrize("report_alert", [True, False])
 def test_alert_follows_only_the_reported_observation(client, recipient, report_alert):
     team = recipient

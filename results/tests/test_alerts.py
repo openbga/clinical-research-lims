@@ -115,6 +115,41 @@ def test_pending_alert_blocks_closeout_even_when_masked(team, alert, client):
     assert not counts["alerts"] and not counts.get("restricted")
 
 
+@pytest.mark.requirement("ALT-003")
+def test_correction_leaves_another_alert_revision_pending(team):
+    def pending():
+        return set(alerts.alerts_for(team.reviewer).filter(notified=False))
+
+    limits(team)
+    first = release_result(team.specimen, team.analyst, team.reviewer, value="4.00")
+    second = release_result(
+        team.specimen, team.analyst, team.reviewer, value="4.10", reason="Corrected reading"
+    )
+    assert pending() == {first, second}
+    alerts.record_notification(
+        actor=team.reviewer,
+        result_id=first.pk,
+        expected_version=0,
+        notified=False,
+        reason="Checking source",
+    )
+    assert pending() == {second}
+    notify(team, first, expected_version=1, correction_reason="Call confirmed")
+    assert pending() == {second}
+    notify(team, second)
+    assert not pending()
+
+
+@pytest.mark.requirement("ALT-004")
+def test_not_notified_requires_a_reason(team, alert):
+    with pytest.raises(ValidationError, match="Explain why"):
+        alerts.record_notification(
+            actor=team.reviewer, result_id=alert.pk, expected_version=0, notified=False, reason=" "
+        )
+    assert not alert.alert_notifications.exists()
+
+
+@pytest.mark.requirement("ALT-001", "ALT-005")
 def test_scope_version_and_append_only_history(team, alert):
     for actor in [team.analyst, team.manager, worker("reviewer", "unassigned")]:
         with pytest.raises(PermissionDenied):
@@ -143,6 +178,7 @@ def test_scope_version_and_append_only_history(team, alert):
         notify(team, alert, expected_version=2, correction_reason="New check")
 
 
+@pytest.mark.requirement("ALT-006")
 def test_contact_scope_snapshot_and_audit_rollback(team, alert, monkeypatch):
     site = team.visit.participant.site
     contact = ClientContact.objects.create(client=site.client, name="Example contact", phone="000")

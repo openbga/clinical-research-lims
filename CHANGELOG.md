@@ -498,6 +498,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   </details>
 
+- **Changed:** Trace alert notifications to tests (2026-12-21)
+
+  The requirement report now shows which tests check access to alerts, notification decisions, corrections and what sites can see.
+
 - **Changed:** Trace more workflow requirements to tests (2026-12-21)
 
   The requirement report now includes study setup, kits, storage, site results, access reviews, the API and closeout.
