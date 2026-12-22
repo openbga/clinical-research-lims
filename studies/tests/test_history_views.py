@@ -45,6 +45,7 @@ def decision(response, **changes):
     }
 
 
+@pytest.mark.requirement("REV-009")
 def test_correction_values_links_and_recorded_download(closeout_received, client):
     t = closeout_received
     correction(t)
@@ -61,15 +62,15 @@ def test_correction_values_links_and_recorded_download(closeout_received, client
     assert row.url == reverse("result-request-detail", args=[t.line.test_requests.get().pk])
     assert "64.0900 AU" in row.old and "70.0030 AU" in row.new
     assert row.reason == "=Synthetic hold"
+    reads = AccessRecord.objects.filter(
+        account=t.supervisor, object_type="studies.study", object_id=str(t.study.pk)
+    ).values_list("kind", flat=True)
+    assert list(reads) == [AccessKind.HISTORY]
     download = client.get(page.context["download"])
     (item,) = list(csv.DictReader(StringIO(download.content.decode())))
     assert (item["before"], item["after"], item["reason"]) == (row.old, row.new, "'=Synthetic hold")
     assert item["test"] == "MX1"
-    assert set(
-        AccessRecord.objects.filter(
-            account=t.supervisor, object_type="studies.study", object_id=str(t.study.pk)
-        ).values_list("kind", flat=True)
-    ) == {AccessKind.HISTORY, AccessKind.FILE}
+    assert set(reads.all()) == {AccessKind.HISTORY, AccessKind.FILE}
     assert client.post(page.context["review_url"], decision(page)).status_code == 302
     review = t.study.history_reviews.get()
     assert review.actor == t.supervisor and review.filters == params
@@ -77,6 +78,7 @@ def test_correction_values_links_and_recorded_download(closeout_received, client
     assert client.get(url(t, account=t.manager.pk, kind="result")).context["review"] is None
 
 
+@pytest.mark.requirement("REV-005")
 def test_authorization_on_all_paths(closeout_received, client, staff):
     t = closeout_received
     path = url(t)
@@ -98,6 +100,12 @@ def test_authorization_on_all_paths(closeout_received, client, staff):
             )
     client.force_login(t.analyst)
     assert path not in client.get(reverse("study-detail", args=[t.study.pk])).content.decode()
+
+
+@pytest.mark.requirement("REV-006")
+def test_masking_applies_to_history_and_downloads(closeout_received, client):
+    t = closeout_received
+    path = url(t)
     correction(t)
     client.force_login(t.manager)
     assert path in client.get(reverse("study-detail", args=[t.study.pk])).content.decode()
@@ -120,7 +128,45 @@ def test_authorization_on_all_paths(closeout_received, client, staff):
     assert b"70.0030" not in client.get(path, {"download": 1}).content
 
 
-@pytest.mark.requirement("REV-003")
+@pytest.mark.requirement("REV-007")
+def test_revocation_invalidates_review_even_when_other_changes_remain(closeout_received, client):
+    t = closeout_received
+    t.manager.user_permissions.add(permission())
+    decide(t)
+    decide(t, "grant", user=t.supervisor)
+    client.force_login(t.supervisor)
+    page = client.get(url(t))
+    assert b"64.0900" in page.content
+    data = decision(page)
+
+    decide(t, "revoke", user=t.supervisor)
+    refused = client.post(page.context["review_url"], data)
+    assert refused.context["stale"] and refused.context["review"] is None
+    assert refused.context["changes"] and b"64.0900" not in refused.content
+    assert not t.study.history_reviews.exists()
+    assert not AuditEvent.objects.filter(action="study.history_reviewed").exists()
+
+    current = client.get(url(t))
+    assert client.post(current.context["review_url"], decision(current)).status_code == 302
+    assert t.study.history_reviews.get().event_count == current.context["changes"].paginator.count
+
+
+@pytest.mark.requirement("REV-010")
+def test_audit_failure_rolls_back_history_review(closeout_received, client):
+    t = closeout_received
+    client.force_login(t.manager)
+    page = client.get(url(t))
+    data = decision(page, outcome="findings", reference="EX-23")
+    with (
+        patch("studies.history.record_event", side_effect=RuntimeError),
+        pytest.raises(RuntimeError),
+    ):
+        client.post(page.context["review_url"], data)
+    assert not t.study.history_reviews.exists()
+    assert client.post(page.context["review_url"], data).status_code == 302
+
+
+@pytest.mark.requirement("REV-003", "REV-011", "REV-012")
 def test_review_validation_replay_audit_and_append_only(closeout_received, client):
     t = closeout_received
     client.force_login(t.manager)
@@ -133,12 +179,6 @@ def test_review_validation_replay_audit_and_append_only(closeout_received, clien
     assert "reference" in client.post(path, decision(page, reference="X")).context["review"].errors
     data.update(reference="EX-23")
     assert client.post(url(t, kind="specimen"), data).status_code == 200
-    assert not t.study.history_reviews.exists()
-    with (
-        patch("studies.history.record_event", side_effect=RuntimeError),
-        pytest.raises(RuntimeError),
-    ):
-        client.post(path, data)
     assert not t.study.history_reviews.exists()
     assert client.post(path, data).status_code == 302
     assert client.post(path, data).status_code == 200
@@ -201,6 +241,7 @@ def test_invalid_filters_no_download_and_local_shift_boundaries(closeout_team, c
         assert len(page.context["changes"]) == count
 
 
+@pytest.mark.requirement("REV-008")
 def test_page_and_export_cover_the_same_selection(
     study, manager, client, django_assert_max_num_queries
 ):
@@ -212,21 +253,29 @@ def test_page_and_export_cover_the_same_selection(
                 object_type="studies.study",
                 object_id=str(study.pk),
                 action="study.created",
+                reason=f"Change {i}",
             )
-            for _ in range(28)
+            for i in range(28)
         ]
     )
     client.force_login(manager)
     path = reverse("study-history", args=[study.pk])
+    filters = {"action": "study.created"}
     with django_assert_max_num_queries(40):
-        page = client.get(path, {"page": 2})
+        page = client.get(path, {**filters, "page": 2})
     rows = page.context["changes"]
     assert rows.number == 2 and rows.paginator.count > 25
     download = client.get(page.context["download"])
-    assert len(list(csv.DictReader(StringIO(download.content.decode())))) == rows.paginator.count
+    exported = list(csv.DictReader(StringIO(download.content.decode())))
+    assert len(exported) == rows.paginator.count
+    assert {item["action"] for item in exported} == {"study.created"}
     snapshot = page.wsgi_request.GET["snapshot"]
     assert f"snapshot={snapshot}" in page.content.decode()
-    assert client.get(path, {"page": 1, "snapshot": snapshot}).context["review"]
+    first = client.get(path, {**filters, "page": 1, "snapshot": snapshot})
+    assert first.context["review"]
+    assert [item["reason"] for item in exported] == [
+        row.reason for row in [*first.context["changes"], *rows]
+    ]
     AuditEvent.objects.create(
         study=study,
         actor=manager,
@@ -234,9 +283,9 @@ def test_page_and_export_cover_the_same_selection(
         object_id=str(study.pk),
         action="study.created",
     )
-    stale = client.get(path, {"page": 1, "snapshot": snapshot})
+    stale = client.get(path, {**filters, "page": 1, "snapshot": snapshot})
     assert stale.context["stale"] and stale.context["review"] is None
-    assert client.get(path).context["review"]
+    assert client.get(path, filters).context["review"]
 
 
 def test_amendment_compares_with_reported_observation(closeout_received, client):
