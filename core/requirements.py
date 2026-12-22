@@ -218,6 +218,38 @@ REQUIREMENTS = {
     "REV-002": ("Study review", "The study median pools collection-to-receipt times across sites."),
     "REV-003": ("Study review", "An audit review with findings requires a follow-up reference."),
     "REV-004": ("Study review", "New study changes invalidate a pending audit review."),
+    "REV-005": (
+        "Study review",
+        "Viewing, downloading and reviewing study history require both role and study access.",
+    ),
+    "REV-006": (
+        "Study review",
+        "Study history and CSV downloads hide protected results without a current grant.",
+    ),
+    "REV-007": (
+        "Study review",
+        "Losing access to part of the selected history invalidates a pending review.",
+    ),
+    "REV-008": (
+        "Study review",
+        "The history CSV includes every matching change across all pages.",
+    ),
+    "REV-009": (
+        "Study review",
+        "Opening study history and downloading its CSV each leave an access record.",
+    ),
+    "REV-010": (
+        "Study review",
+        "An audit failure rolls back the study history review.",
+    ),
+    "REV-011": (
+        "Study review",
+        "Resubmitting the same decision cannot create a second study history review.",
+    ),
+    "REV-012": (
+        "Study review",
+        "Recorded study history reviews cannot be edited or deleted.",
+    ),
     "CLS-001": (
         "Study closeout",
         "A pending acknowledgement review blocks closeout even after acceptance.",
