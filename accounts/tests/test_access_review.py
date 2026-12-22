@@ -69,6 +69,7 @@ def download(client, key, **filters):
     return {row["username"]: row for row in csv.DictReader(io.StringIO(response.content.decode()))}
 
 
+@pytest.mark.requirement("ACC-009")
 def test_directory_and_recorded_downloads(client, admin, people):
     staff, portal = people
     inactive = User.objects.create(username="former", is_active=False)
@@ -135,6 +136,52 @@ def test_filters_intersect_and_include_never_signed_in(client, admin, people):
     assert invalid.context["rows"] == [] and invalid.context["form"] is None
 
 
+def retry_stale_review(client, post):
+    assert b"Reload and compare" in client.post(URL, post).content
+    assert not AccessReview.objects.exists()
+    events = AuditEvent.objects.filter(action=access_reviews.ACTION)
+    assert not events.exists()
+
+    assert client.post(URL, submission(client)).status_code == 302
+    review = AccessReview.objects.get()
+    assert events.get().object_id == str(review.pk)
+    return download(client, review.pk)
+
+
+@pytest.mark.requirement("ACC-005")
+def test_ending_study_assignment_invalidates_review(client, admin, people):
+    staff, _ = people
+    post = submission(client)
+    StudyMember.objects.filter(user=staff, study__code="S-1").update(is_active=False)
+
+    row = retry_stale_review(client, post)[staff.username]
+    assert row["active_studies"] == ""
+    assert row["ended_studies"] == "S-1; S-2"
+
+
+@pytest.mark.requirement("ACC-006")
+def test_direct_capability_last_day_invalidates_review(client, admin, people):
+    staff, _ = people
+    post = submission(client)
+    last_day = database_today() + timedelta(days=2)
+    CapabilityEnd.objects.filter(user=staff).update(ends_at=end_of(last_day))
+
+    row = retry_stale_review(client, post)[staff.username]
+    assert f"example_capability / direct (last day {last_day})" in row["capabilities"]
+
+
+@pytest.mark.requirement("ACC-006")
+def test_portal_grant_last_day_invalidates_review(client, admin, people):
+    _, portal = people
+    post = submission(client)
+    last_day = database_today() + timedelta(days=2)
+    PortalAccess.objects.filter(user=portal).update(ends_at=end_of(last_day))
+
+    row = retry_stale_review(client, post)[portal.username]
+    assert row["grant_last_day"] == str(last_day)
+
+
+@pytest.mark.requirement("ACC-007")
 def test_same_name_sites_and_deactivation_invalidate_review(client, admin, people):
     portal = people[1]
     grant = portal.portal_access
@@ -159,6 +206,7 @@ def test_same_name_sites_and_deactivation_invalidate_review(client, admin, peopl
     assert f"West #{second.pk} (inactive)" in row["sites"]
 
 
+@pytest.mark.requirement("ACC-008")
 def test_sign_in_during_review_is_recorded_without_invalidating_access(client, admin, people):
     post = submission(client)
     staff = people[0]
@@ -218,6 +266,7 @@ def test_supervisor_owner_and_portal_cannot_read_download_or_record(
     assert AccessReview.objects.count() == 1
 
 
+@pytest.mark.requirement("ACC-010")
 def test_audit_failure_rolls_back_review(client, admin, monkeypatch):
     def fail(**kwargs):
         raise RuntimeError("audit failed")
@@ -251,6 +300,7 @@ def test_directory_query_budget(admin, people, django_assert_max_num_queries):
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("ACC-011")
 def test_concurrent_first_reviews_only_one_succeeds(admin, client, monkeypatch):
     post = submission(client)
     post.pop("confirmed")

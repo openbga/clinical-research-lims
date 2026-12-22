@@ -14,6 +14,34 @@ REQUIREMENTS = {
         "Only administrators can view, download or record access reviews.",
     ),
     "ACC-004": ("Accounts and access", "A change in roles invalidates a pending access review."),
+    "ACC-005": (
+        "Accounts and access",
+        "Ending a study assignment invalidates a pending access review.",
+    ),
+    "ACC-006": (
+        "Accounts and access",
+        "A new end date for a direct capability or portal grant invalidates a pending review.",
+    ),
+    "ACC-007": (
+        "Accounts and access",
+        "Replacing or deactivating a granted site invalidates a pending access review.",
+    ),
+    "ACC-008": (
+        "Accounts and access",
+        "A sign-in during an access review is recorded without invalidating the review.",
+    ),
+    "ACC-009": (
+        "Accounts and access",
+        "Recording an access review leaves grants unchanged and preserves the reviewed access.",
+    ),
+    "ACC-010": (
+        "Accounts and access",
+        "An audit failure rolls back the access review.",
+    ),
+    "ACC-011": (
+        "Accounts and access",
+        "Concurrent submissions of the first access review save one review and one audit event.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
