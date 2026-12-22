@@ -20,7 +20,7 @@ REQUIREMENTS = {
     ),
     "ACC-006": (
         "Accounts and access",
-        "Changing the last day of a direct capability or portal grant invalidates a pending review.",
+        "A new end date for a direct capability or portal grant invalidates a pending review.",
     ),
     "ACC-007": (
         "Accounts and access",
