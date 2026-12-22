@@ -100,6 +100,34 @@ REQUIREMENTS = {
         "Results",
         "A lapse in eligibility ends access to masked results until a new grant.",
     ),
+    "ALT-001": (
+        "Alert notifications",
+        "Recording a notification requires a review role and current study access.",
+    ),
+    "ALT-002": (
+        "Alert notifications",
+        "A reviewer without a masking grant cannot view or act on a protected alert.",
+    ),
+    "ALT-003": (
+        "Alert notifications",
+        "Each alert revision stays pending until it has its own notification decision.",
+    ),
+    "ALT-004": (
+        "Alert notifications",
+        "A decision not to notify the site requires a reason.",
+    ),
+    "ALT-005": (
+        "Alert notifications",
+        "A notification correction requires a reason and preserves the previous decision.",
+    ),
+    "ALT-006": (
+        "Alert notifications",
+        "A failed audit write rolls back the notification decision.",
+    ),
+    "ALT-007": (
+        "Alert notifications",
+        "The site sees notification details only for the reported observation.",
+    ),
     "SIT-001": ("Site results", "Recipients see only selected tests at their authorized sites."),
     "SIT-002": ("Site results", "Sites cannot read unreleased values or their review reasons."),
     "SIT-003": ("Site results", "Protecting a test hides its results from the site immediately."),

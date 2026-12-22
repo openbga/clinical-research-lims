@@ -52,6 +52,7 @@ def telephone(alert, **fields):
     )
 
 
+@pytest.mark.requirement("ALT-005")
 def test_record_correct_filter_and_read_history(team, alert, client):
     queue = reverse("alert-list")
     detail = reverse("alert-detail", args=[alert.pk])
@@ -136,6 +137,7 @@ def test_contact_search_pages_and_validation_follow_the_alert_site(team, alert, 
     assert local.name.encode() in client.get(reverse("alert-detail", args=[alert.pk])).content
 
 
+@pytest.mark.requirement("ALT-001", "ALT-002")
 def test_role_scope_and_masking_exclude_queue_rows_forms_and_contacts(team, alert, client):
     site = team.visit.participant.site
     site.client.contacts.create(name="Organization coordinator", phone="111")
@@ -193,6 +195,7 @@ def test_queue_query_budget_covers_multiple_revisions(team, client, django_asser
     assert reads(queue).filter(object_type="results.result").count() == 25
 
 
+@pytest.mark.requirement("ALT-002")
 @pytest.mark.django_db(transaction=True)
 def test_invalid_post_rechecks_mask_before_displaying_unsaved_input(
     team, alert, client, monkeypatch
