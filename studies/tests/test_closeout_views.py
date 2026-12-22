@@ -5,7 +5,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from django.utils import timezone
 
-from core.models import AccessKind, AccessRecord
+from core.models import AccessKind, AccessRecord, AuditEvent
 from results import views as result_views
 from results.tests.factories import release_result
 from specimens import services as receiving
@@ -115,6 +115,7 @@ def test_checklist_never_exposes_values_or_an_unavailable_worklist(
         assert list(client.get(work[key].url).context["batches"]) == [t.batch]
 
 
+@pytest.mark.requirement("CLS-006")
 def test_stale_forms_keep_text_outside_a_new_decision_and_check_current_authority(
     study, manager, staff, client
 ):
@@ -128,6 +129,7 @@ def test_stale_forms_keep_text_outside_a_new_decision_and_check_current_authorit
     supervisor = staff("supervisor", "supervisor")
     services.add_member(actor=manager, study_id=study.pk, user_id=supervisor.pk)
     stale = client.post(path, data)
+    assert stale.context["sheet"].counts == page.context["sheet"].counts
     assert b"Decision not saved" in stale.content
     assert b'vr-verbatim">Check  &lt;private-text&gt;\nsecond line</dd>' in stale.content
     assert b"<private-text>" not in stale.content
@@ -138,13 +140,17 @@ def test_stale_forms_keep_text_outside_a_new_decision_and_check_current_authorit
     assert client.get(path).context["form"] is None
     assert b'name="token"' not in client.post(path, data).content
     client.force_login(supervisor)
-    token = client.get(path).context["form"]["token"].value()
+    locked = client.get(path)
+    token = locked.context["form"]["token"].value()
     reopen = {"intent": "reopen", "token": token, "reason": "Review discrepancy"}
     assert client.post(path, reopen).context["form"].has_error("approval_reference")
     reopen["approval_reference"] = "<approval>"
     scope = {"actor": supervisor, "study_id": study.pk, "user_id": manager.pk}
     services.change_member(**scope, expected_revision=1, reason="Staff change")
     stale = client.post(path, reopen)
+    assert stale.context["sheet"].counts == locked.context["sheet"].counts
+    assert stale.context["sheet"].locked
+    assert not AuditEvent.objects.filter(action="study.reopened").exists()
     assert b"&lt;approval&gt;" in stale.content and b"Review discrepancy" in stale.content
     assert b'name="token"' not in stale.content
     assert "<approval>" not in str(dict(client.session))
