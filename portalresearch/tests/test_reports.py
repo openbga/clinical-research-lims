@@ -23,6 +23,7 @@ from results.tests.factories import release_result, worker
 from results.tests.test_masking import lock, masking_decisions
 from results.tests.test_ranges import limits, main
 from specimens.tests.factories import make_specimen
+from studies.models import Protocol, StudyActivity
 from studies.site_results import set_recipient, set_visibility
 from studies.tests.factories import make_visit
 
@@ -104,6 +105,7 @@ def test_frozen_report_matches_the_visible_release_and_names_each_superseded_cop
     assert AccessRecord.objects.get(request_ref=copy["X-Request-ID"]).kind == AccessKind.FILE
 
 
+@pytest.mark.requirement("SIT-008")
 def test_personal_history_and_study_scope(client, team):
     release_result(team.numeric, team.analyst, team.reviewer)
     report = issue(team)
@@ -123,6 +125,13 @@ def test_personal_history_and_study_scope(client, team):
     client.force_login(second)
     assert not client.get(team.reports).context["page_obj"]
     assert client.get(reverse("portal-report", args=[report.pk])).status_code == 404
+    assert client.get(reverse("portal-report-download", args=[report.pk])).status_code == 404
+    # The other recipient can issue and download the same release in their own report.
+    own = client.post(team.issue)
+    copy = SiteReport.objects.get(recipient=second)
+    assert own.url == reverse("portal-report", args=[copy.pk])
+    assert copy.lines.get().release_id == report.lines.get().release_id
+    assert client.get(reverse("portal-report-download", args=[copy.pk])).content == copy.content
     outsider = make_visit()
     account = User.objects.create_user(
         "elsewhere", email="outside@example.invalid", client=outsider.participant.site.client
@@ -186,6 +195,7 @@ def test_current_access_applies_to_old_files_and_new_issues(client, team, loss):
     assert client.get(url).content == report.content
 
 
+@pytest.mark.requirement("SIT-011")
 def test_locked_read_only_and_immutable_history(client, team):
     release_result(team.numeric, team.analyst, team.reviewer)
     report = issue(team)
@@ -200,6 +210,7 @@ def test_locked_read_only_and_immutable_history(client, team):
         SiteReportLine.objects.all().delete()
 
 
+@pytest.mark.requirement("SIT-012")
 def test_report_rollback_and_unconfigured_laboratory(team, client, monkeypatch):
     release_result(team.numeric, team.analyst, team.reviewer)
     Lab.objects.update(name="")
@@ -207,28 +218,77 @@ def test_report_rollback_and_unconfigured_laboratory(team, client, monkeypatch):
     assert not SiteReport.objects.exists()
     Lab.objects.update(name="=SUM(1,2)")
 
+    activity = StudyActivity.objects.get(study=team.study)
+    revision = activity.revision
+
     def fail(**kwargs):
-        raise RuntimeError
+        assert kwargs["action"] == "result.site_report_issued"
+        raise RuntimeError("Audit unavailable")
 
     with monkeypatch.context() as patch:
         patch.setattr(site_reports, "record_event", fail)
-        with pytest.raises(RuntimeError):
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
             issue(team)
+    activity.refresh_from_db()
+    assert activity.revision == revision
     assert not SiteReport.objects.exists() and not SiteReportLine.objects.exists()
     report = issue(team)
     assert b"\x27=SUM" in report.content
     assert site_reports.printable_rows(report.content)[0]["laboratory"] == "=SUM(1,2)"
 
 
-def test_cumulative_is_limited_to_one_participant_and_lists_page_without_row_queries(
-    client, team, django_assert_max_num_queries
-):
-    release_result(team.numeric, team.analyst, team.reviewer)
-    other = make_visit(study=team.study, site=team.visit.participant.site)
+@pytest.mark.parametrize(
+    "scope",
+    [
+        pytest.param("cumulative", marks=pytest.mark.requirement("SIT-009")),
+        pytest.param("visit", marks=pytest.mark.requirement("SIT-010")),
+    ],
+)
+def test_report_scope_across_visits_and_participants(client, team, scope):
+    participant = team.visit.participant
+    first = release_result(team.numeric, team.analyst, team.reviewer, value="3.400")
+    release_result(team.text, team.analyst, team.reviewer, value="Hidden")
+    other = make_visit(study=team.study, site=participant.site)
     request = make_specimen(other).test_requests.get(requirement__test_code="MX1")
     release_result(request, team.analyst, team.reviewer, value="91.33")
-    report = site_reports.issue(actor=team.account, visit_id=team.visit.pk, cumulative=True)
-    assert report.visit_id is None and b"91.33" not in report.content
+
+    amendment = Protocol.objects.create(study=team.study, number=2, label="Version 2")
+    plan = amendment.plans.create(day=2, name="Follow-up")
+    plan.requirements.create(
+        storage_condition="ambient", specimen_type="Matrix A", test_code="MX1", unit="AU"
+    )
+    amendment.published_at = timezone.now()
+    amendment.published_by = team.supervisor
+    amendment.save()
+    follow_up = participant.visits.create(
+        plan=plan, scheduled_on=plan.target_on(participant.reference_on)
+    )
+    second = release_result(make_specimen(follow_up), team.analyst, team.reviewer, value="5.10")
+
+    target = follow_up if scope == "cumulative" else team.visit
+    response = client.post(reverse(f"portal-{scope}-report", args=[target.pk]))
+    report = SiteReport.objects.get()
+    assert response.url == reverse("portal-report", args=[report.pk])
+    assert report.participant == participant
+    assert report.visit == (None if scope == "cumulative" else team.visit)
+    expected_ids = [first.pk]
+    expected_rows = [(scope, participant.code, "Baseline", "MX1", "3.400")]
+    if scope == "cumulative":
+        expected_ids.append(second.pk)
+        expected_rows.append((scope, participant.code, "Follow-up", "MX1", "5.10"))
+    assert sorted(report.lines.values_list("release_id", flat=True)) == expected_ids
+    download = client.get(reverse("portal-report-download", args=[report.pk]))
+    assert download.status_code == 200
+    assert b"91.33" not in download.content and b"Hidden" not in download.content
+    rows = csv.DictReader(io.StringIO(download.content.decode()))
+    assert [
+        (r["scope"], r["participant"], r["visit"], r["test"], r["value"]) for r in rows
+    ] == expected_rows
+
+
+def test_report_list_pages_without_row_queries(client, team, django_assert_max_num_queries):
+    release_result(team.numeric, team.analyst, team.reviewer)
+    site_reports.issue(actor=team.account, visit_id=team.visit.pk, cumulative=True)
     for _ in range(25):
         issue(team)
     with django_assert_max_num_queries(30):
@@ -237,6 +297,7 @@ def test_cumulative_is_limited_to_one_participant_and_lists_page_without_row_que
     assert not client.get(team.reports, {"q": "unrelated"}).context["page_obj"]
 
 
+@pytest.mark.requirement("SIT-014")
 def test_later_signature_does_not_restore_access_to_an_unsigned_report(client, team, monkeypatch):
     release_result(team.numeric, team.analyst, team.reviewer)
     original = issue(team)
@@ -271,6 +332,7 @@ def test_later_signature_does_not_restore_access_to_an_unsigned_report(client, t
     assert client.get(reverse("portal-report-download", args=[current.pk])).status_code == 404
 
 
+@pytest.mark.requirement("SIT-013")
 @pytest.mark.django_db(transaction=True)
 def test_issue_rechecks_visibility_after_waiting_for_a_study_change(team):
     from concurrent.futures import ThreadPoolExecutor
@@ -308,6 +370,7 @@ def test_issue_rechecks_visibility_after_waiting_for_a_study_change(team):
         with pytest.raises(PermissionDenied):
             future.result(timeout=10)
     assert not SiteReport.objects.exists()
+    assert not AuditEvent.objects.filter(action="result.site_report_issued").exists()
 
 
 @pytest.mark.requirement("SIT-007")
