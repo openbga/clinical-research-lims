@@ -166,6 +166,34 @@ REQUIREMENTS = {
         "A correction supersedes issued reports without changing their files.",
     ),
     "SIT-007": ("Site results", "Losing access to one test blocks the entire issued report."),
+    "SIT-008": (
+        "Site results",
+        "Only the account that issued a report can reopen or download it in the portal.",
+    ),
+    "SIT-009": (
+        "Site results",
+        "A cumulative report includes visible releases across visits for one participant.",
+    ),
+    "SIT-010": (
+        "Site results",
+        "A visit report includes only visible releases from the selected visit.",
+    ),
+    "SIT-011": (
+        "Site results",
+        "Study lock prevents new reports but leaves issued reports available for download.",
+    ),
+    "SIT-012": (
+        "Site results",
+        "A failed audit write rolls back the report, its lines and the study revision.",
+    ),
+    "SIT-013": (
+        "Site results",
+        "Issuing a report rechecks test visibility after a concurrent study change.",
+    ),
+    "SIT-014": (
+        "Site results",
+        "A later signed release cannot restore portal access to an unsigned report.",
+    ),
     "EXC-001": (
         "File exchanges",
         "Instrument confirmation rechecks study access and the target revision.",
