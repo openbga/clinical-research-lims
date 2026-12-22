@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Trace access review decisions to tests (2026-12-22)
+
+  The requirement report shows which tests check when administrators must reload an access review and how earlier decisions are preserved.
+
 - **Changed:** Trace sponsor reconciliation to tests (2026-12-22)
 
   The requirement report shows which tests check how staff compare sponsor acknowledgements with delivered results and review findings.
