@@ -150,6 +150,42 @@ REQUIREMENTS = {
     "TRF-004": ("Transfers", "Row acknowledgements leave the batch decision separate."),
     "TRF-005": ("Transfers", "Only a sent batch can receive a single final response."),
     "TRF-006": ("Transfers", "A signed handoff binds the file checksum and delivery reference."),
+    "ACK-001": (
+        "Sponsor reconciliation",
+        "Only delivered transfers can receive acknowledgements.",
+    ),
+    "ACK-002": (
+        "Sponsor reconciliation",
+        "Comparison and review require a transfer role and current study access.",
+    ),
+    "ACK-003": (
+        "Sponsor reconciliation",
+        "Only release IDs in the selected delivery can match acknowledgement rows.",
+    ),
+    "ACK-004": (
+        "Sponsor reconciliation",
+        "Repeated release IDs count once and retain all their CSV line numbers.",
+    ),
+    "ACK-005": (
+        "Sponsor reconciliation",
+        "A malformed acknowledgement leaves no comparison or audit event.",
+    ),
+    "ACK-006": (
+        "Sponsor reconciliation",
+        "Each comparison with findings needs its own review and reason.",
+    ),
+    "ACK-007": (
+        "Sponsor reconciliation",
+        "Concurrent retries create only one comparison and one review for the same file.",
+    ),
+    "ACK-008": (
+        "Sponsor reconciliation",
+        "An audit failure rolls back the comparison and findings or the review.",
+    ),
+    "ACK-009": (
+        "Sponsor reconciliation",
+        "Revoking access to a protected file blocks retries and review of its acknowledgement.",
+    ),
     "REV-001": ("Study review", "Metrics and downloads require both role and study access."),
     "REV-002": ("Study review", "The study median pools collection-to-receipt times across sites."),
     "REV-003": ("Study review", "An audit review with findings requires a follow-up reference."),

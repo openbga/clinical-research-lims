@@ -116,6 +116,7 @@ def test_exact_and_mixed_replies_do_not_decide_or_reissue_a_delivery(delivered):
     assert open_acknowledgements().get() == mixed
 
 
+@pytest.mark.requirement("ACK-004")
 def test_missing_unknown_and_repeated_ids_are_counted_once(delivered):
     t = delivered
     first, second = t.ids
@@ -152,6 +153,31 @@ def test_missing_unknown_and_repeated_ids_are_counted_once(delivered):
     assert also.findings.get().rejected_lines == [2, 3]
 
 
+@pytest.mark.requirement("ACK-003", "ACK-006")
+def test_release_from_another_delivery_leaves_the_selected_delivery_unreconciled(prepared):
+    t = prepared
+    target = dict(**t.scope, transfer_id=t.batch.pk)
+    record_step(**target, action=State.SENT, reference="EX-FIRST")
+    second = release_result(t.second, t.analyst, t.reviewer)
+    other = prepare(**t.scope, token=preview(t.manager, t.study).token)
+    record_step(**t.scope, transfer_id=other.pk, action=State.SENT, reference="EX-SECOND")
+    assert other.rows.get().result_id == second.pk
+
+    content = csv_file(t.batch, (second.pk, "accepted"))
+    mismatch, _ = compare_acknowledgement(**target, content=content)
+    assert mismatch.accepted == 0 and mismatch.unknown == mismatch.missing == 1
+    unknown = mismatch.findings.get(kind=FindingKind.UNKNOWN)
+    assert unknown.row_id is None and unknown.accepted_lines == [2]
+    assert mismatch.findings.get(kind=FindingKind.MISSING).row == t.batch.rows.get()
+
+    corrected = csv_file(t.batch, (t.released.pk, "accepted"))
+    match, _ = compare_acknowledgement(**target, content=corrected)
+    assert match.complete and match.accepted == 1
+    assert open_acknowledgements().get() == mismatch
+    assert not other.acknowledgements.exists()
+
+
+@pytest.mark.requirement("ACK-003")
 def test_late_handoff_and_historical_releases_match_only_the_frozen_ids(prepared, monkeypatch):
     t = prepared
     supervisor = assign(t)
@@ -174,6 +200,7 @@ def test_late_handoff_and_historical_releases_match_only_the_frozen_ids(prepared
     assert preview(supervisor, t.study).rows[0].result == new
 
 
+@pytest.mark.requirement("ACK-001")
 def test_unissued_and_void_files_refused_in_service_and_view(prepared, client):
     t = prepared
     target = dict(**t.scope, transfer_id=t.batch.pk)
@@ -193,6 +220,7 @@ def test_unissued_and_void_files_refused_in_service_and_view(prepared, client):
     assert not Acknowledgement.objects.exists()
 
 
+@pytest.mark.requirement("ACK-005")
 def test_malformed_files_are_rejected_in_full_without_echoing_values(delivered):
     t = delivered
     row = f"{t.batch},{t.ids[0]},accepted\n".encode()
@@ -228,6 +256,7 @@ def test_malformed_files_are_rejected_in_full_without_echoing_values(delivered):
     assert comparison.lines == MAX_ROWS and comparison.duplicates == 1
 
 
+@pytest.mark.requirement("ACK-006")
 def test_upload_review_and_queue_keep_each_comparison_separate(client, delivered, caplog):
     t = delivered
     client.force_login(t.manager)
@@ -310,6 +339,7 @@ def test_upload_review_and_queue_keep_each_comparison_separate(client, delivered
     assert client.get(action("download", t.batch)).content == archive
 
 
+@pytest.mark.requirement("ACK-002")
 def test_access_checks_both_assigned_study_and_requested_transfer(client, delivered):
     t = delivered
     comparison, _ = compare_acknowledgement(**t.target, content=t.mixed)
@@ -369,6 +399,7 @@ def test_access_checks_both_assigned_study_and_requested_transfer(client, delive
     assert not AcknowledgementReview.objects.exists() and Acknowledgement.objects.count() == 1
 
 
+@pytest.mark.requirement("ACK-006")
 def test_review_requires_a_reason_and_history_is_append_only(delivered):
     t = delivered
     comparison, _ = compare_acknowledgement(**t.target, content=t.mixed)
@@ -389,6 +420,7 @@ def test_review_requires_a_reason_and_history_is_append_only(delivered):
         comparison.save(force_insert=True)
 
 
+@pytest.mark.requirement("ACK-008")
 def test_audit_failure_rolls_back_comparison_findings_and_review(delivered, monkeypatch):
     t = delivered
     first, _ = compare_acknowledgement(**t.target, content=t.mixed)
@@ -427,6 +459,7 @@ def test_production_error_report_omits_upload_name_and_contents(
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("ACK-007")
 def test_concurrent_retry_and_review_each_commit_once(delivered):
     t = delivered
     actors = [t.manager, assign(t)]

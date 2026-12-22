@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-21)
+## December 2026 (2026-12-14 to 2026-12-22)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Changed:** Trace sponsor reconciliation to tests (2026-12-22)
+
+  The requirement report shows which tests check how staff compare sponsor acknowledgements with delivered results and review findings.
 
 - **Added:** Check that every requirement passed (2026-12-21)
 

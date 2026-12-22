@@ -300,6 +300,7 @@ def test_historical_row_checks_the_result_study_independently(ready):
 
 
 @pytest.mark.parametrize("edc", [False, True])
+@pytest.mark.requirement("ACK-009")
 def test_archives_comparisons_and_exact_retries_follow_current_access(
     delivered, policy, edc, client, monkeypatch
 ):
