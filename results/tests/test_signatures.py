@@ -17,7 +17,7 @@ from results.tests.test_masking import masking_decisions
 from results.tests.test_ranges import main
 from results.tests.test_repeats import ask, enter
 from results.tests.test_request_views import proof, url
-from results.tests.test_services import review, submit
+from results.tests.test_services import review, state, submit
 
 
 @pytest.fixture
@@ -34,6 +34,7 @@ def signing(team):
     return password
 
 
+@pytest.mark.requirement("SIG-005", "SIG-009")
 def test_password_is_fresh_and_never_echoed_or_saved_with_the_result(team, signing, client):
     result = submit(team, value="1.2300")
     row = team.specimen.test_requests.get()
@@ -51,6 +52,7 @@ def test_password_is_fresh_and_never_echoed_or_saved_with_the_result(team, signi
     )
     assert not ResultReview.objects.exists() and not SignOff.objects.exists()
     assert not AuditEvent.objects.filter(action="result.released").exists()
+    assert state(team) == "review"
 
     saved = client.post(path, post | {"confirm_password": signing})
     assert saved.url == url(row)
@@ -120,6 +122,7 @@ def test_correction_needs_its_own_signature_and_preserves_history(team, signing,
     assert b"Masked" in page and b"Approved" not in page and b"Demo Reader" not in page
 
 
+@pytest.mark.requirement("SIG-008")
 def test_repeat_signs_the_selected_value_and_detects_drift(team, signing, client, monkeypatch):
     first = submit(team, value="2.040")
     second = enter(team, first, "2.10", repeat=ask(team, first))
@@ -141,6 +144,7 @@ def test_repeat_signs_the_selected_value_and_detects_drift(team, signing, client
     assert main(client.get(detail)).count(b"Signature mismatch") == 2
 
 
+@pytest.mark.requirement("SIG-004", "SIG-007")
 def test_return_is_unsigned_and_rule_changes_invalidate_pending_reviews(team, signing, client):
     submit(team)
     client.force_login(team.reviewer)
@@ -155,10 +159,12 @@ def test_return_is_unsigned_and_rule_changes_invalidate_pending_reviews(team, si
     assert b"Changes not saved" in page and signing.encode() not in page
     assert not ResultReview.objects.exists()
     review(team, decision="return", reason="Please check")
+    assert state(team) == "returned"
     assert not SignOff.objects.exists()
 
 
-def test_service_rechecks_password_permissions_and_atomicity(team, signing, monkeypatch):
+@pytest.mark.requirement("SIG-005", "SIG-006")
+def test_service_rechecks_password_and_permissions(team, signing, monkeypatch):
     submit(team)
     with pytest.raises(ValidationError, match="password"):
         review(team)
@@ -167,15 +173,9 @@ def test_service_rechecks_password_permissions_and_atomicity(team, signing, monk
     with pytest.raises(ValidationError, match="Incorrect password"):
         review(team, confirm_password=signing + "x")
     assert SignInEvent.objects.filter(kind=SignInEvent.Kind.REAUTHENTICATION_FAILED).exists()
-
-    def fail(**kwargs):
-        assert SignOff.objects.exists()
-        raise RuntimeError("Audit unavailable")
-
-    monkeypatch.setattr(services, "record_event", fail)
-    with pytest.raises(RuntimeError, match="Audit unavailable"):
-        review(team, confirm_password=signing)
+    assert state(team) == "review"
     assert not ResultReview.objects.exists() and not SignOff.objects.exists()
+
     verify = release_signing.verify_password
 
     def change_password(actor, password):
@@ -188,6 +188,39 @@ def test_service_rechecks_password_permissions_and_atomicity(team, signing, monk
     with pytest.raises(ValidationError, match="password"):
         review(team, confirm_password=signing)
     assert not ResultReview.objects.exists() and not SignOff.objects.exists()
+
+
+@pytest.mark.requirement("SIG-010")
+def test_signed_release_can_be_retried_after_audit_failure(team, signing, monkeypatch):
+    result = submit(team)
+    events = AuditEvent.objects.filter(action="result.released")
+    record_event = services.record_event
+
+    def fail(**kwargs):
+        event = record_event(**kwargs)
+        assert event.after["signature"] == SignOff.objects.get().pk
+        raise RuntimeError("Audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
+            review(team, confirm_password=signing)
+    assert not events.exists()
+    assert state(team) == "review"
+    assert not ResultReview.objects.exists() and not SignOff.objects.exists()
+
+    saved = review(team, confirm_password=signing)
+    assert state(team) == "released"
+    assert ResultReview.objects.get() == saved
+    signature = SignOff.objects.get()
+    assert signature.record_id == saved.result_id == result.pk
+    event = events.get()
+    assert event.object_id == str(result.pk)
+    assert event.after == {
+        "review": saved.pk,
+        "revision": result.revision,
+        "signature": signature.pk,
+    }
 
 
 def test_signed_legacy_route_requires_current_form_and_localizes_history(

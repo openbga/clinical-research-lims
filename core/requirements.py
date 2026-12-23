@@ -160,6 +160,46 @@ REQUIREMENTS = {
         "Results",
         "A lapse in eligibility ends access to masked results until a new grant.",
     ),
+    "SIG-001": (
+        "Result signatures",
+        "Only administrators can change the result signature rule.",
+    ),
+    "SIG-002": (
+        "Result signatures",
+        "Changing the signature rule requires a reason and records the previous setting.",
+    ),
+    "SIG-003": (
+        "Result signatures",
+        "The first rule change waits for transactions holding the default rule.",
+    ),
+    "SIG-004": (
+        "Result signatures",
+        "Changing the signature rule invalidates an open release form.",
+    ),
+    "SIG-005": (
+        "Result signatures",
+        "A wrong password records a failed attempt and leaves the result awaiting review.",
+    ),
+    "SIG-006": (
+        "Result signatures",
+        "A password change before the release transaction invalidates the earlier check.",
+    ),
+    "SIG-007": (
+        "Result signatures",
+        "Returning a result for correction requires no signature.",
+    ),
+    "SIG-008": (
+        "Result signatures",
+        "A repeat signature identifies the selected observation and the reviewed revision.",
+    ),
+    "SIG-009": (
+        "Result signatures",
+        "Result signatures cannot be edited or deleted.",
+    ),
+    "SIG-010": (
+        "Result signatures",
+        "After an audit failure, retrying saves one review, one signature and one release event.",
+    ),
     "ALT-001": (
         "Alert notifications",
         "Recording a notification requires a review role and current study access.",
