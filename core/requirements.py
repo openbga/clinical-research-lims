@@ -212,7 +212,7 @@ REQUIREMENTS = {
     ),
     "SIT-019": (
         "Site results",
-        "Concurrent acknowledgements by one recipient create one record and one audit event.",
+        "Concurrent retries save one acknowledgement and audit event per recipient and release.",
     ),
     "SIT-020": (
         "Site results",
