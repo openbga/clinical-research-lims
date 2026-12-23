@@ -46,6 +46,38 @@ REQUIREMENTS = {
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
     "API-004": ("Read-only API", "Revocation during a rate check prevents the read."),
+    "API-005": (
+        "Read-only API",
+        "Only administrators can issue tokens to active staff with a study role.",
+    ),
+    "API-006": (
+        "Read-only API",
+        "The token secret appears only in the successful issue response.",
+    ),
+    "API-007": (
+        "Read-only API",
+        "Only the owner and administrators can list or revoke a token.",
+    ),
+    "API-008": (
+        "Read-only API",
+        "Concurrent requests for the same account and label issue one token and one audit event.",
+    ),
+    "API-009": (
+        "Read-only API",
+        "Issue and revocation events identify the actor and token without the secret or digest.",
+    ),
+    "API-010": (
+        "Read-only API",
+        "An audit failure rolls back token issuance or revocation.",
+    ),
+    "API-011": (
+        "Read-only API",
+        "Changing the laboratory time zone leaves a token’s expiry instant unchanged.",
+    ),
+    "API-012": (
+        "Read-only API",
+        "Revoking the old token blocks its reads while the replacement still works.",
+    ),
     "STU-001": ("Study setup", "Publication requires a complete, current schedule."),
     "STU-002": ("Study setup", "Published visit plans and test requirements cannot be rewritten."),
     "STU-003": ("Study setup", "Existing visits keep their protocol version after amendment."),

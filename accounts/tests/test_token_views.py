@@ -21,6 +21,7 @@ LOOKUP = reverse("lookup", args=["token-accounts"])
 
 
 @pytest.mark.confirmation
+@pytest.mark.requirement("API-006")
 def test_admin_confirms_and_secret_only_appears_in_the_issue_response(client, make_user):
     admin = make_user("issuer", "admin", credentials_locked=True)
     owner = make_user("reader", "data_manager", credentials_locked=True)
@@ -47,6 +48,7 @@ def test_admin_confirms_and_secret_only_appears_in_the_issue_response(client, ma
         assert secret.encode() not in page.content and token.digest.encode() not in page.content
 
 
+@pytest.mark.requirement("API-005")
 def test_admin_chooses_eligible_accounts_and_corrects_invalid_form(client, make_user):
     admin = make_user("issuer", "admin")
     staff = make_user("staff-reader", "analyst", first_name="Example")
@@ -66,6 +68,7 @@ def test_admin_chooses_eligible_accounts_and_corrects_invalid_form(client, make_
     assert not ApiToken.objects.exists()
 
 
+@pytest.mark.requirement("API-007")
 def test_only_owner_and_admin_can_see_and_revoke_even_after_roles_end(client, make_user):
     admin = make_user("issuer", "admin")
     owner = make_user("reader", "reviewer")
@@ -73,6 +76,8 @@ def test_only_owner_and_admin_can_see_and_revoke_even_after_roles_end(client, ma
         actor=admin, account_id=owner.pk, label="Inventory", end_date=timezone.localdate()
     )
     revoke = reverse("account-api-token-revoke", args=[token.pk])
+    client.force_login(admin)
+    assert revoke.encode() in client.get(PAGE).content
     client.force_login(make_user("other", "reviewer"))
     response = client.get(PAGE)
     assert b"No tokens issued yet" in response.content
@@ -90,6 +95,7 @@ def test_only_owner_and_admin_can_see_and_revoke_even_after_roles_end(client, ma
 
 
 @pytest.mark.parametrize("portal", [True, False])
+@pytest.mark.requirement("API-005")
 def test_staff_role_is_not_issuance_and_portal_has_no_token_menu(client, make_user, portal):
     user = (
         make_user("site", client=Client.objects.create(name="Example organization"))
