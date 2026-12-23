@@ -200,6 +200,30 @@ REQUIREMENTS = {
         "Result signatures",
         "After an audit failure, retrying saves one review, one signature and one release event.",
     ),
+    "DEC-001": (
+        "Decision signatures",
+        "Changing the signing rule invalidates open study lock and handoff forms.",
+    ),
+    "DEC-002": (
+        "Decision signatures",
+        "A password change during a handoff invalidates the earlier password check.",
+    ),
+    "DEC-003": (
+        "Decision signatures",
+        "Audit entries link to signed decisions without copying their reasons or references.",
+    ),
+    "DEC-004": (
+        "Decision signatures",
+        "History flags a mismatch when a decision differs from its signed facts.",
+    ),
+    "DEC-005": (
+        "Decision signatures",
+        "Handoff history flags a missing signature after a restore.",
+    ),
+    "DEC-006": (
+        "Decision signatures",
+        "After an audit failure, retrying saves one decision, one signature and one audit entry.",
+    ),
     "ALT-001": (
         "Alert notifications",
         "Recording a notification requires a review role and current study access.",

@@ -1,6 +1,7 @@
 """The same signing rule protects closeout decisions and both kinds of handoff."""
 
 from datetime import timedelta
+from functools import partial
 from secrets import token_urlsafe
 
 import pytest
@@ -48,12 +49,17 @@ def signature(event, action, response, password):
     assert approval.meaning == SignOff.Meaning.APPROVED and signoffs.intact(approval)
     audit = AuditEvent.objects.get(action=action, after__signature=approval.pk)
     assert audit.actor == event.actor
+    assert not audit.reason
+    facts = signoffs.signed(approval)["record"]
+    for field in ("reason", "reference", "approval_reference"):
+        if value := facts.get(field):
+            assert value not in str(audit.before) and value not in str(audit.after)
     assert password not in approval.content
     assert password not in str(audit.after)
-    return signoffs.signed(approval)["record"]
+    return facts
 
 
-@pytest.mark.requirement("CLS-004")
+@pytest.mark.requirement("CLS-004", "DEC-003", "DEC-004")
 def test_lock_and_reopening_need_individual_approvals(client, lab, monkeypatch):
     users, password = lab
     study = Study.objects.get(code="ZENITH-03")
@@ -101,8 +107,24 @@ def test_lock_and_reopening_need_individual_approvals(client, lab, monkeypatch):
     assert main(client.get(url)).count(b"Signature mismatch") == 2
 
 
-@pytest.mark.parametrize("prior", [False, True])
-@pytest.mark.requirement("TRF-006")
+def block_prepared_file(users, batch, monkeypatch):
+    row = batch.rows.first()
+    submit_result(
+        actor=users["analyst"],
+        specimen_id=row.result.specimen_id,
+        value="6.401",
+        qc="pass",
+        expected_revision=row.result.revision,
+        reason="Check amendment",
+    )
+    delivered = batch.prepared_at + timedelta(seconds=10)
+    now = delivered + timedelta(minutes=2)
+    monkeypatch.setattr(timezone, "now", lambda: now)
+    return delivered
+
+
+@pytest.mark.parametrize("prior", [False, True], ids=["handoff", "prior-delivery"])
+@pytest.mark.requirement("TRF-006", "DEC-003", "DEC-004")
 def test_handoffs_sign_frozen_file_and_evidence(client, lab, prior, monkeypatch):
     users, password = lab
     batch = prepared(users)
@@ -111,18 +133,7 @@ def test_handoffs_sign_frozen_file_and_evidence(client, lab, prior, monkeypatch)
     route = "transfer-handoff"
     if prior:
         route = "transfer-prior-delivery"
-        row = batch.rows.first()
-        submit_result(
-            actor=users["analyst"],
-            specimen_id=row.result.specimen_id,
-            value="6.401",
-            qc="pass",
-            expected_revision=row.result.revision,
-            reason="Check amendment",
-        )
-        delivered = batch.prepared_at + timedelta(seconds=10)
-        now = delivered + timedelta(minutes=2)
-        monkeypatch.setattr(timezone, "now", lambda: now)
+        delivered = block_prepared_file(users, batch, monkeypatch)
         data.update(confirmed="on", reason="Late record", occurred_at=delivered.isoformat())
     client.force_login(actor)
     url = reverse(route, args=[batch.pk])
@@ -159,7 +170,8 @@ def test_handoffs_sign_frozen_file_and_evidence(client, lab, prior, monkeypatch)
     assert client.get(detail).status_code in (403, 404)
 
 
-def test_rule_changes_invalidate_decisions_and_audit_failure_rolls_back(lab, monkeypatch):
+@pytest.mark.requirement("DEC-001")
+def test_rule_changes_invalidate_decisions(lab):
     users, password = lab
     batch = prepared(users)
     study = Study.objects.get(code="ZENITH-03")
@@ -188,27 +200,115 @@ def test_rule_changes_invalidate_decisions_and_audit_failure_rolls_back(lab, mon
         services.record_step(**handoff, token=token)
     with pytest.raises(ValidationError, match="changed"):
         closeout.decide(**decision, token=close_token)
-    release_signing.save_rule(actor=users["admin"], enabled=True, expected_revision=2, reason="New")
-    before = SignOff.objects.count()
-
-    def fail(**kwargs):
-        assert SignOff.objects.count() == before + 1
-        raise RuntimeError("Audit unavailable")
-
-    monkeypatch.setattr(services, "record_event", fail)
-    monkeypatch.setattr(closeout, "record_event", fail)
-    with pytest.raises(RuntimeError, match="Audit unavailable"):
-        services.record_step(**handoff, confirm_password=password)
-    with pytest.raises(RuntimeError, match="Audit unavailable"):
-        closeout.decide(
-            **decision,
-            token=closeout.checklist(actor=manager, study_id=study.pk).token,
-            confirm_password=password,
-        )
-    assert SignOff.objects.count() == before
     assert not batch.events.exists() and not study.closeouts.exists()
 
 
+def retry_after_audit_failure(monkeypatch, module, submit, history, action):
+    recorded = list(history.all())
+    signatures = SignOff.objects.count()
+    parent = history.instance
+    audits = AuditEvent.objects.filter(
+        action=action, object_type=parent._meta.label_lower, object_id=str(parent.pk)
+    )
+    assert not audits.exists()
+    record_event = module.record_event
+
+    def fail(**kwargs):
+        audit = record_event(**kwargs)
+        assert audit.action == action
+        assert SignOff.objects.filter(pk=audit.after["signature"]).exists()
+        assert SignOff.objects.count() == signatures + 1
+        raise RuntimeError("Audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(module, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
+            submit()
+    assert list(history.all()) == recorded
+    assert SignOff.objects.count() == signatures
+    assert not audits.exists()
+
+    event = submit()
+    assert list(history.all()) == [*recorded, event]
+    assert SignOff.objects.count() == signatures + 1
+    approval = signoffs.for_record(event._meta.label_lower, event.pk).get()
+    assert approval.signed_by == event.actor and signoffs.intact(approval)
+    audit = audits.get()
+    assert audit.after["signature"] == approval.pk
+    assert audit.actor == event.actor
+    return event, audit
+
+
+@pytest.mark.requirement("DEC-006")
+@pytest.mark.parametrize("intent", ["lock", "reopen"])
+def test_signed_closeout_retries_after_audit_failure(lab, monkeypatch, intent):
+    users, password = lab
+    study = Study.objects.get(code="ZENITH-03")
+    actor = users["supervisor"]
+    sheet = closeout.checklist(actor=actor, study_id=study.pk)
+    if intent == "reopen":
+        closeout.decide(
+            actor=actor,
+            study_id=study.pk,
+            intent="lock",
+            token=sheet.token,
+            reason="Complete",
+            confirm_password=password,
+        )
+        sheet = closeout.checklist(actor=actor, study_id=study.pk)
+    submit = partial(
+        closeout.decide,
+        actor=actor,
+        study_id=study.pk,
+        intent=intent,
+        token=sheet.token,
+        reason="Study decision",
+        confirm_password=password,
+        approval_reference="EX-APPROVAL" if intent == "reopen" else "",
+    )
+    action = "study.locked" if intent == "lock" else "study.reopened"
+    event, audit = retry_after_audit_failure(monkeypatch, closeout, submit, study.closeouts, action)
+    assert event.actor == actor
+    assert event.locked == (intent == "lock")
+    assert event.revision == sheet.revision + 1
+    assert audit.after["closeout"] == event.pk
+
+
+@pytest.mark.requirement("DEC-006")
+@pytest.mark.parametrize("prior", [False, True], ids=["handoff", "prior-delivery"])
+def test_signed_handoff_retries_after_audit_failure(lab, monkeypatch, prior):
+    users, password = lab
+    batch = prepared(users)
+    actor = users["supervisor" if prior else "data_manager"]
+    if prior:
+        delivered = block_prepared_file(users, batch, monkeypatch)
+        handoff = partial(
+            services.record_prior_delivery,
+            confirmed=True,
+            occurred_at=delivered,
+            reason="Late record",
+        )
+    else:
+        handoff = partial(services.record_step, action=State.SENT)
+    submit = partial(
+        handoff,
+        actor=actor,
+        study_id=batch.specification.study_id,
+        transfer_id=batch.pk,
+        reference="EX-SENT",
+        confirm_password=password,
+        token=services.handoff_token(actor, batch, release_signing.rule(), prior),
+    )
+    event, audit = retry_after_audit_failure(
+        monkeypatch, services, submit, batch.events, "transfer.sent"
+    )
+    assert event.actor == actor
+    assert event.action == State.SENT
+    assert audit.after["event"] == event.pk
+    assert audit.after.get("prior_delivery_confirmed", False) == prior
+
+
+@pytest.mark.requirement("DEC-002")
 def test_password_changed_while_waiting_for_the_study_refuses_signature(lab, monkeypatch):
     users, password = lab
     batch = prepared(users)
@@ -221,6 +321,7 @@ def test_password_changed_while_waiting_for_the_study_refuses_signature(lab, mon
         owner.set_password(token_urlsafe(24))
         User.objects.filter(pk=actor.pk).update(password=owner.password)
 
+    signatures = SignOff.objects.count()
     monkeypatch.setattr(services, "_check_step", rotate)
     with pytest.raises(ValidationError, match="password"):
         services.record_step(
@@ -232,8 +333,13 @@ def test_password_changed_while_waiting_for_the_study_refuses_signature(lab, mon
             confirm_password=password,
         )
     assert not batch.events.exists()
+    assert SignOff.objects.count() == signatures
+    assert not AuditEvent.objects.filter(
+        action="transfer.sent", object_type="transfers.transfer", object_id=str(batch.pk)
+    ).exists()
 
 
+@pytest.mark.requirement("DEC-005")
 def test_localized_approvals_and_missing_signature_after_restore(
     client, lab, settings, monkeypatch
 ):
