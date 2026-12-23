@@ -40,6 +40,7 @@ def activity(team):
     return StudyActivity.objects.filter(study=team.study).values_list("revision", flat=True).first()
 
 
+@pytest.mark.requirement("EXC-012")
 def test_malformed_files_and_inconsistent_envelopes_consume_no_attempt(team):
     assert instruments.HEADER == (
         b"profile,study,source,run,attempt,barcode,test_code,unit,value,qc,reason\r\n"
@@ -86,6 +87,7 @@ def test_malformed_files_and_inconsistent_envelopes_consume_no_attempt(team):
     assert not AuditEvent.objects.exists() and activity(team) is None
 
 
+@pytest.mark.requirement("EXC-013")
 def test_all_line_dispositions_are_stable_and_unknown_targets_are_indistinguishable(team):
     for barcode in ("VALUE", "QC", "REASON", "PROTOCOL", "UNAVAILABLE"):
         specimen = make_specimen(make_visit(study=team.study), barcode=barcode)
@@ -143,6 +145,7 @@ def test_all_line_dispositions_are_stable_and_unknown_targets_are_indistinguisha
     assert activity(team) == 1
 
 
+@pytest.mark.requirement("EXC-014", "EXC-015")
 def test_rejection_correction_acceptance_and_replay_all_use_the_original_bytes(team):
     second = make_specimen(
         team.visit, barcode="EX-456", requirement=team.visit.requirements().last()
@@ -217,6 +220,32 @@ def test_rejection_correction_acceptance_and_replay_all_use_the_original_bytes(t
             f"SIM01,17,2,{accepted.checksum},3,accepted,\r\n"
         ).encode()
     )
+
+
+@pytest.mark.requirement("EXC-016")
+def test_same_instrument_run_and_attempt_replay_separately_per_study(team):
+    other = make_visit(team.analyst, code="TRIAL-02").participant.study
+    original = instrument_file(FIRST)
+    accepted, created = confirm(team, check(team, original))
+    assert created and accepted.study == team.study and accepted.status == "accepted"
+
+    # The same barcode belongs only to the first study.
+    second = dict(
+        actor=team.analyst, study_id=other.pk, content=instrument_file(FIRST, study=other.code)
+    )
+    rejected, created = instruments.check_file(**second)
+    assert created and rejected.study == other and rejected.status == "rejected"
+    assert (rejected.source, rejected.run, rejected.attempt) == (
+        accepted.source,
+        accepted.run,
+        accepted.attempt,
+    )
+    assert rejected.lines.get().reason_code == "unavailable"
+    assert check(team, original) == (accepted, False)
+    assert instruments.check_file(**second) == (rejected, False)
+    assert InstrumentAttempt.objects.count() == 2
+    assert Result.objects.get() == accepted.lines.get().result
+    assert AuditEvent.objects.filter(action="instrument.recorded").count() == 2
 
 
 def test_mixed_formats_follow_the_original_protocol_and_need_independent_review(team):
@@ -310,22 +339,48 @@ def test_signature_is_bound_to_this_profile_data_and_time(team, monkeypatch):
     assert not InstrumentAttempt.objects.exists() and activity(team) is None
 
 
-def test_both_outcomes_roll_back_with_failed_audit_and_can_be_retried(team, monkeypatch):
+@pytest.mark.requirement("EXC-019")
+@pytest.mark.parametrize("status", ["accepted", "rejected"])
+def test_instrument_retry_after_failed_audit_saves_one_receipt(team, monkeypatch, status):
     def fail(**kwargs):
+        assert kwargs["action"] == "instrument.recorded"
         raise RuntimeError("Audit unavailable")
 
-    preview = check(team, instrument_file(FIRST))
+    make_specimen(team.visit, barcode="EX-456", requirement=team.visit.requirements().last())
+    content = instrument_file(FIRST, SECOND if status == "accepted" else FIRST)
+    preview = check(team, content) if status == "accepted" else None
+
+    def save():
+        return confirm(team, preview) if preview else check(team, content)
+
     with monkeypatch.context() as patch:
         patch.setattr(instruments, "record_event", fail)
         with pytest.raises(RuntimeError, match="Audit unavailable"):
-            confirm(team, preview)
-        with pytest.raises(RuntimeError, match="Audit unavailable"):
-            check(team, instrument_file(FIRST, FIRST))
+            save()
     for model in (InstrumentAttempt, InstrumentLine, Result, AuditEvent, StudyActivity):
         assert not model.objects.exists()
-    assert confirm(team, preview).created and activity(team) == 1
+
+    attempt, created = save()
+    assert created and attempt.status == status and attempt.checksum == sha256(content).hexdigest()
+    assert save() == (attempt, False)
+    assert InstrumentAttempt.objects.get() == attempt and activity(team) == 1
+    event = AuditEvent.objects.get(action="instrument.recorded")
+    assert event.actor == team.analyst and event.object_id == str(attempt.pk)
+    assert event.after == {"status": status, "lines": 2}
+    if status == "accepted":
+        assert list(attempt.lines.values_list("result__value", flat=True)) == [
+            "0.0000",
+            "1.234500",
+        ]
+        assert Result.objects.count() == 2
+        assert AuditEvent.objects.filter(action="result.submitted").count() == 2
+    else:
+        assert list(attempt.lines.values_list("status", flat=True)) == ["withheld", "rejected"]
+        assert not Result.objects.exists()
+        assert not AuditEvent.objects.filter(action="result.submitted").exists()
 
 
+@pytest.mark.requirement("EXC-022")
 def test_database_guards_complete_receipts_and_first_result_links(team):
     attempt = confirm(team, check(team, instrument_file(FIRST))).attempt
     for records in (InstrumentAttempt.objects.all(), InstrumentLine.objects.all()):

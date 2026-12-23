@@ -340,6 +340,7 @@ def test_changed_protections_and_regrant_require_a_new_preview_before_writing(
     assert Result.objects.get().specimen == sibling
 
 
+@pytest.mark.requirement("EXC-021")
 def test_instrument_policy_includes_rejected_attempts_retries_and_locked_archives(
     team, sibling, decide, client
 ):

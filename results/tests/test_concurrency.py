@@ -99,6 +99,7 @@ def test_import_and_manual_entry_cannot_both_record_the_same_specimen(team):
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("EXC-017")
 def test_same_instrument_confirmation_and_rejection_replay_the_first_receipt(team):
     content = instrument_file("EX-123,MX1,AU,2.070,pass,")
     invalid = content.replace(b"2.070", b"2e3")
@@ -122,6 +123,7 @@ def test_same_instrument_confirmation_and_rejection_replay_the_first_receipt(tea
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("EXC-018")
 def test_manual_entry_and_instrument_confirmation_cannot_partially_accept(team):
     second = make_specimen(
         team.visit, barcode="EX-456", requirement=team.visit.requirements().last()
@@ -152,6 +154,7 @@ def test_manual_entry_and_instrument_confirmation_cannot_partially_accept(team):
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("EXC-015")
 def test_changed_instrument_files_competing_for_one_attempt_cannot_both_win(team):
     def preview(actor, value):
         data = instrument_file(f"EX-123,MX1,AU,{value},pass,")
