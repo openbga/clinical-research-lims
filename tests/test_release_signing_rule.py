@@ -15,6 +15,7 @@ pytestmark = pytest.mark.django_db
 CHANGE = {"enabled": True, "expected_revision": 0, "reason": "Require approval on release."}
 
 
+@pytest.mark.requirement("SIG-001")
 def test_only_active_admins_can_change_the_rule(client, staff, portal_user, client_org):
     url = reverse("release-signing-edit")
     for actor in (staff("lab", "supervisor"), portal_user(client_org)):
@@ -29,6 +30,7 @@ def test_only_active_admins_can_change_the_rule(client, staff, portal_user, clie
     assert not ReleaseSigningRule.objects.exists()
 
 
+@pytest.mark.requirement("SIG-001", "SIG-002")
 @pytest.mark.confirmation
 def test_confirmed_admin_changes_the_rule_with_reasons_and_history(client, staff):
     admin = staff("owner", "admin")
@@ -63,6 +65,7 @@ def test_confirmed_admin_changes_the_rule_with_reasons_and_history(client, staff
     assert disabled.before == {"enabled": True} and disabled.after == {"enabled": False}
 
 
+@pytest.mark.requirement("SIG-002")
 def test_only_real_changes_with_a_reason_are_recorded(staff, monkeypatch):
     admin = staff("owner", "admin")
     for invalid in ({"reason": " "}, {"enabled": "yes"}):
@@ -81,6 +84,7 @@ def test_only_real_changes_with_a_reason_are_recorded(staff, monkeypatch):
     assert not ReleaseSigningRule.objects.exists()
 
 
+@pytest.mark.requirement("SIG-003")
 @pytest.mark.django_db(transaction=True)
 def test_first_save_waits_for_a_release_using_the_default(staff):
     admin = staff("owner", "admin")
