@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-22)
+## December 2026 (2026-12-14 to 2026-12-23)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Changed:** Find tests for personal API tokens (2026-12-23)
+
+  The requirement report lists tests for who can issue and revoke API tokens and how rotation affects access.
 
 - **Changed:** Find tests for corrected results in the portal (2026-12-22)
 

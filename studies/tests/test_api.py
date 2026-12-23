@@ -40,6 +40,22 @@ def reader(staff):
     return staff("monitor", "data_manager")
 
 
+@pytest.mark.requirement("API-005")
+@pytest.mark.parametrize("change", ["role_removed", "deactivated"])
+def test_issue_rechecks_eligibility_after_account_changes(admin, reader, change):
+    assert api_tokens.eligible_accounts().filter(pk=reader.pk).exists()
+    if change == "role_removed":
+        reader.groups.clear()
+    else:
+        reader.is_active = False
+        reader.save()
+    with pytest.raises(ValidationError):
+        issue(admin, reader)
+    assert not ApiToken.objects.exists()
+    assert not AuditEvent.objects.filter(action="api_token.issued").exists()
+
+
+@pytest.mark.requirement("API-005", "API-009")
 def test_issue_checks_current_roles_dates_and_unique_live_labels(admin, reader, closeout_team):
     with pytest.raises(PermissionDenied):
         issue(reader, reader)
@@ -60,9 +76,9 @@ def test_issue_checks_current_roles_dates_and_unique_live_labels(admin, reader, 
     with pytest.raises(ValidationError):
         api_tokens.revoke_token(actor=admin, token_id=token.pk)
     events = AuditEvent.objects.filter(object_type="accounts.apitoken").order_by("action")
-    assert list(events.values_list("action", "actor_id")) == [
-        ("api_token.issued", admin.pk),
-        ("api_token.revoked", reader.pk),
+    assert list(events.values_list("action", "actor_id", "object_id")) == [
+        ("api_token.issued", admin.pk, str(token.pk)),
+        ("api_token.revoked", reader.pk, str(token.pk)),
     ]
     assert all(value not in str(list(events.values())) for value in (secret, token.digest))
     replacement, new_secret = issue(admin, reader)
@@ -72,10 +88,13 @@ def test_issue_checks_current_roles_dates_and_unique_live_labels(admin, reader, 
         issue(admin, reader, "New")
 
 
+@pytest.mark.requirement("API-010")
 def test_audit_failure_rolls_back_issue_and_revoke(admin, reader, monkeypatch):
     token, _ = issue(admin, reader)
+    record_event = api_tokens.record_event
 
     def fail(**kwargs):
+        record_event(**kwargs)
         raise RuntimeError("History unavailable")
 
     monkeypatch.setattr(api_tokens, "record_event", fail)
@@ -83,7 +102,31 @@ def test_audit_failure_rolls_back_issue_and_revoke(admin, reader, monkeypatch):
         issue(admin, reader, "Second")
     with pytest.raises(RuntimeError):
         api_tokens.revoke_token(actor=admin, token_id=token.pk)
-    assert ApiToken.objects.get().revoked_at is None
+    saved = ApiToken.objects.get()
+    assert saved.pk == token.pk and saved.revoked_at is None and saved.revoked_by_id is None
+    event = AuditEvent.objects.get(object_type="accounts.apitoken")
+    assert event.action == "api_token.issued" and event.object_id == str(token.pk)
+
+
+@pytest.mark.requirement("API-007", "API-012")
+@pytest.mark.parametrize("revoker", ["owner", "administrator"])
+def test_rotation_retires_only_the_old_token(client, admin, reader, study, revoker):
+    study.members.create(user=reader)
+    old, original = issue(admin, reader)
+    replacement, new_secret = issue(admin, reader, "Replacement")
+
+    def read(secret):
+        return client.get(url(study), HTTP_AUTHORIZATION="Bearer " + secret)
+
+    assert read(original).status_code == 200
+    assert read(new_secret).status_code == 200
+    actor = reader if revoker == "owner" else admin
+    api_tokens.revoke_token(actor=actor, token_id=old.pk)
+    assert read(original).status_code == 401
+    response = read(new_secret)
+    assert response.status_code == 200
+    record = AccessRecord.objects.get(request_ref=response["X-Request-ID"])
+    assert record.api_token_id == replacement.pk and record.account == reader
 
 
 @pytest.mark.requirement("API-001")
@@ -233,6 +276,7 @@ def test_grouped_tests_share_one_container_and_pages_use_bounded_queries(
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("API-008")
 def test_concurrent_issue_for_one_label_creates_only_one_credential(admin, reader):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier
@@ -258,6 +302,7 @@ def test_concurrent_issue_for_one_label_creates_only_one_credential(admin, reade
     assert AuditEvent.objects.filter(action="api_token.issued").count() == 1
 
 
+@pytest.mark.requirement("API-011")
 def test_expiry_keeps_the_original_instant_when_the_laboratory_moves(admin, reader, settings):
     from accounts import grant_ends
 
