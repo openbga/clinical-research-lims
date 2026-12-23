@@ -28,7 +28,7 @@ def team(make_user):
     team.grant = PortalAccess.objects.create(user=team.reader, client=site.client)
     team.grant.sites.add(site)
     scope = {"actor": team.supervisor, "study_id": team.study.pk}
-    set_recipient(
+    team.recipient = set_recipient(
         **scope,
         study_site_id=team.study.study_sites.get().pk,
         user_id=team.reader.pk,
@@ -55,7 +55,7 @@ def test_no_reminder_when_disabled(team, settings):
     assert not Notice.objects.exists()
 
 
-@pytest.mark.requirement("SIT-005")
+@pytest.mark.requirement("SIT-005", "SIT-021")
 def test_only_a_visible_correction_sends_after_commit(
     team, settings, django_capture_on_commit_callbacks
 ):
@@ -95,12 +95,15 @@ def test_only_a_visible_correction_sends_after_commit(
     )
 
 
-@pytest.mark.parametrize("change", ["disabled", "seen", "hidden", "expired", "unsigned"])
+@pytest.mark.requirement("SIT-022")
+@pytest.mark.parametrize("change", ["disabled", "seen", "hidden", "expired", "revoked", "unsigned"])
 def test_attempt_rechecks_the_recipient_and_both_releases(team, settings, change, make_user):
     settings.SITE_CORRECTION_EMAILS = True
     release_result(team.numeric, team.analyst, team.reviewer)
     release = correct(team)
     notice = Notice.objects.get()
+    assert notice.status == NoticeStatus.WAITING and notice.recipient == team.reader
+    assert notice.object_id == release.pk
     if change == "disabled":
         settings.SITE_CORRECTION_EMAILS = False
     elif change == "seen":
@@ -114,6 +117,16 @@ def test_attempt_rechecks_the_recipient_and_both_releases(team, settings, change
             expected_revision=team.visibility.pk,
             reason="Stop sharing",
         )
+    elif change == "revoked":
+        set_recipient(
+            actor=team.supervisor,
+            study_id=team.study.pk,
+            study_site_id=team.recipient.study_site_id,
+            user_id=team.reader.pk,
+            granted=False,
+            expected_revision=team.recipient.pk,
+            reason="End result access",
+        )
     elif change == "expired":
         team.grant.ends_at = timezone.now() - timedelta(days=1)
         team.grant.save()
@@ -126,4 +139,5 @@ def test_attempt_rechecks_the_recipient_and_both_releases(team, settings, change
         )
     assert outbox.attempt(notice.pk) == "not_sent"
     notice.refresh_from_db()
+    assert notice.status == NoticeStatus.NOT_SENT
     assert notice.not_sent_reason == NotSentReason.NO_LONGER_APPLIES and mail.outbox == []
