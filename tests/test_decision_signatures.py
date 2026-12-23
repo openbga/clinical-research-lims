@@ -193,14 +193,19 @@ def test_rule_changes_invalidate_decisions(lab):
         closeout.decide(**decision, token=close_token)
     with pytest.raises(PermissionDenied):
         services.record_step(**(handoff | {"actor": manager}), confirm_password=password)
-    release_signing.save_rule(
-        actor=users["admin"], enabled=False, expected_revision=1, reason="End"
-    )
-    with pytest.raises(ValidationError, match="changed"):
-        services.record_step(**handoff, token=token)
-    with pytest.raises(ValidationError, match="changed"):
-        closeout.decide(**decision, token=close_token)
-    assert not batch.events.exists() and not study.closeouts.exists()
+    # Returning to the original setting must not revive either confirmation.
+    signatures = SignOff.objects.count()
+    for revision, enabled in enumerate((False, True), 1):
+        release_signing.save_rule(
+            actor=users["admin"], enabled=enabled, expected_revision=revision, reason="Change"
+        )
+        confirmation = password if enabled else None
+        with pytest.raises(ValidationError, match="changed"):
+            services.record_step(**handoff, token=token, confirm_password=confirmation)
+        with pytest.raises(ValidationError, match="changed"):
+            closeout.decide(**decision, token=close_token, confirm_password=confirmation)
+        assert not batch.events.exists() and not study.closeouts.exists()
+        assert SignOff.objects.count() == signatures
 
 
 def retry_after_audit_failure(monkeypatch, module, submit, history, action):
