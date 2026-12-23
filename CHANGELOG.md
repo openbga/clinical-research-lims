@@ -468,6 +468,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for signature checks and retries after audit failures during study closeout and sponsor handoffs.
 
+- **Changed:** Find tests for study metrics (2026-12-23)
+
+  The requirement report lists tests for counting shared containers, distinguishing repeats from corrections and checking CSV downloads.
+
 - **Changed:** Find tests for corrected results in the portal (2026-12-22)
 
   The requirement report lists tests for who can mark corrections as seen and when the system sends reminders.

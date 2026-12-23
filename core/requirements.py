@@ -482,6 +482,38 @@ REQUIREMENTS = {
         "Study review",
         "Recorded study history reviews cannot be edited or deleted.",
     ),
+    "REV-013": (
+        "Study review",
+        "Receipt counts include shared and unexpected containers once each and exclude aliquots.",
+    ),
+    "REV-014": (
+        "Study review",
+        "Only the first entry after a repeat request for the same test counts as a repeat.",
+    ),
+    "REV-015": (
+        "Study review",
+        "Metrics, matching records and CSVs omit protected result values and reasons.",
+    ),
+    "REV-016": (
+        "Study review",
+        "The metrics CSV preserves site and study figures and leaves unavailable medians blank.",
+    ),
+    "REV-017": (
+        "Study review",
+        "Each metrics download records file access for the account and study.",
+    ),
+    "REV-018": (
+        "Study review",
+        "Visit counts and matching records respect the selected site and dates across pages.",
+    ),
+    "REV-019": (
+        "Study review",
+        "Receipt counts use the laboratory’s calendar day.",
+    ),
+    "REV-020": (
+        "Study review",
+        "Release to handoff times use the actual delivery date and time for a prior delivery.",
+    ),
     "CLS-001": (
         "Study closeout",
         "A pending acknowledgement review blocks closeout even after acceptance.",
