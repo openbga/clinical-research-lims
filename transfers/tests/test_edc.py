@@ -154,7 +154,9 @@ def test_package_limits_include_the_envelope(prepared, monkeypatch):
                 layout.edc_bytes(batch, rows * 100)
 
 
-@pytest.mark.parametrize("sent", [False, True])
+@pytest.mark.parametrize(
+    "sent", [False, pytest.param(True, marks=pytest.mark.requirement("EXC-005"))]
+)
 def test_checksum_failure_keeps_history_and_void_available(prepared, client, monkeypatch, sent):
     t = prepared
     client.force_login(t.manager)
@@ -221,6 +223,27 @@ def test_profiles_cannot_be_swapped_on_first_upload_or_retry(delivered, client):
     assert client.post(edc, upload(t.reply)).url == url("acknowledgement", t.batch, edc_ack)
     assert client.post(generic, upload(plain)).url == url("acknowledgement", t.batch, generic_ack)
     assert AuditEvent.objects.filter(action="transfer.compared").count() == 2
+
+
+@pytest.mark.requirement("EXC-004")
+@pytest.mark.parametrize("line", [2, 3])
+def test_each_receipt_row_must_identify_the_selected_package(delivered, line):
+    t = delivered
+    start = revision(t)
+    rows = t.reply.splitlines(keepends=True)
+    original = rows[line - 1]
+    digest = sha256(package(t.batch)).hexdigest().encode()
+    # The other row is valid. The CSV checksum alone does not identify the full package.
+    for current, wrong in (
+        (str(t.batch).encode(), b"TR-999999"),
+        (digest, t.batch.checksum.encode()),
+    ):
+        rows[line - 1] = original.replace(current, wrong)
+        with pytest.raises(ValidationError, match=rf"[Ll]ine {line}\b"):
+            compare_acknowledgement(**t.target, content=b"".join(rows), edc=True)
+    assert revision(t) == start
+    assert not Acknowledgement.objects.exists()
+    assert not AuditEvent.objects.filter(action="transfer.compared").exists()
 
 
 def test_invalid_envelopes_leave_no_comparison_or_activity(delivered):
@@ -315,6 +338,7 @@ def test_numbered_findings_preserve_bytes_and_lines_without_unknown_values(
     assert t.batch.events.get().action == State.SENT
 
 
+@pytest.mark.requirement("EXC-007", "EXC-009", "EXC-011")
 def test_retry_after_review_reissue_and_final_decision_stays_scoped_to_the_delivery(
     delivered, client
 ):
@@ -331,6 +355,7 @@ def test_retry_after_review_reissue_and_final_decision_stays_scoped_to_the_deliv
         with pytest.raises(ValidationError, match="different file"):
             compare_acknowledgement(**t.target, content=changed, edc=True)
     assert revision(t) == start and Acknowledgement.objects.get() == issue
+    assert AuditEvent.objects.get(action="transfer.compared").after["acknowledgement"] == issue.pk
 
     corrected = receipt(t.batch, 2)
     clean, created = compare_acknowledgement(**t.target, content=corrected, edc=True)
@@ -376,6 +401,7 @@ def test_retry_after_review_reissue_and_final_decision_stays_scoped_to_the_deliv
     assert AuditEvent.objects.filter(action="transfer.compared").count() == 3
 
 
+@pytest.mark.requirement("EXC-006")
 def test_current_role_and_study_gate_every_receipt_and_download(delivered, client):
     t = delivered
     record, _ = compare_acknowledgement(**t.target, content=t.reply, edc=True)
@@ -415,6 +441,7 @@ def test_current_role_and_study_gate_every_receipt_and_download(delivered, clien
     assert revision(t) == start and Acknowledgement.objects.get() == record
 
 
+@pytest.mark.requirement("EXC-010")
 def test_audit_failure_rolls_back_the_number_and_suppresses_upload_details(
     delivered, settings, client, monkeypatch
 ):
@@ -424,14 +451,17 @@ def test_audit_failure_rolls_back_the_number_and_suppresses_upload_details(
     client.raise_request_exception = False
     content = receipt(t.batch, rows=[(UNKNOWN, "rejected")])
     start = revision(t)
+    audit_error = RuntimeError("Audit unavailable")
 
     def fail(**kwargs):
-        raise RuntimeError("Audit unavailable")
+        assert kwargs["action"] == "transfer.compared"
+        raise audit_error
 
     with monkeypatch.context() as patch:
         patch.setattr(services, "record_event", fail)
         response = client.post(url("edc-compare", t.batch), upload(content))
     assert response.status_code == 500 and not response.wsgi_request.FILES
+    assert response.exc_info[1] is audit_error
     report = ExceptionReporter(response.wsgi_request, *response.exc_info).get_traceback_text()
     assert UNKNOWN not in report and "example-private.csv" not in report
     assert not Acknowledgement.objects.exists() and not AcknowledgementFinding.objects.exists()
@@ -440,6 +470,15 @@ def test_audit_failure_rolls_back_the_number_and_suppresses_upload_details(
     )
     saved, created = compare_acknowledgement(**t.target, content=content, edc=True)
     assert saved.edc_receipt == 1 and created and revision(t) == start + 1
+    assert compare_acknowledgement(**t.target, content=content, edc=True) == (saved, False)
+    assert Acknowledgement.objects.get() == saved and revision(t) == start + 1
+    assert saved.checksum == sha256(content).hexdigest()
+    assert saved.findings.get(kind=FindingKind.UNKNOWN).rejected_lines == [2]
+    missing = saved.findings.filter(kind=FindingKind.MISSING)
+    assert set(missing.values_list("row__result_id", flat=True)) == set(t.ids)
+    event = AuditEvent.objects.get(action="transfer.compared")
+    assert event.actor == t.manager and event.object_id == str(t.batch.pk)
+    assert event.after["acknowledgement"] == saved.pk and event.after["sha256"] == saved.checksum
 
 
 def test_database_guards_scoped_number_and_original_comparison(delivered):
@@ -467,6 +506,7 @@ def test_database_guards_scoped_number_and_original_comparison(delivered):
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("EXC-008")
 @pytest.mark.parametrize("changed", [False, True])
 def test_concurrent_receipts_create_one_comparison(delivered, changed):
     t = delivered
