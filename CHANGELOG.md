@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Find tests for EDC receipts (2026-12-23)
+
+  The requirement report lists tests for package checksums, corrected EDC receipts and retries after an audit failure.
+
 - **Changed:** Find tests for personal API tokens (2026-12-23)
 
   The requirement report lists tests for who can issue and revoke API tokens and how rotation affects access.

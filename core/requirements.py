@@ -328,6 +328,38 @@ REQUIREMENTS = {
     ),
     "EXC-002": ("File exchanges", "Downloading an EDC package does not record a handoff."),
     "EXC-003": ("File exchanges", "The offline mapping retains each source value and release ID."),
+    "EXC-004": (
+        "File exchanges",
+        "Every EDC receipt row must match the selected transfer and the full package checksum.",
+    ),
+    "EXC-005": (
+        "File exchanges",
+        "An EDC receipt retry rechecks the frozen file before returning a saved comparison.",
+    ),
+    "EXC-006": (
+        "File exchanges",
+        "EDC receipt comparisons and retries require a transfer role and current study access.",
+    ),
+    "EXC-007": (
+        "File exchanges",
+        "Changing an EDC receipt file requires a new receipt number for that transfer.",
+    ),
+    "EXC-008": (
+        "File exchanges",
+        "Concurrent uploads with the same EDC receipt number save one comparison per transfer.",
+    ),
+    "EXC-009": (
+        "File exchanges",
+        "A corrected EDC receipt leaves earlier findings open until review.",
+    ),
+    "EXC-010": (
+        "File exchanges",
+        "Retrying an EDC receipt after an audit failure saves one comparison and one audit event.",
+    ),
+    "EXC-011": (
+        "File exchanges",
+        "A study lock blocks EDC receipt retries but allows downloads of the archived package.",
+    ),
     "TRF-001": ("Transfers", "Preparation checks the preview against current released rows."),
     "TRF-002": ("Transfers", "A pending correction blocks handoff of the affected file."),
     "TRF-003": ("Transfers", "Reissues and corrections refer back to the earlier delivery."),
