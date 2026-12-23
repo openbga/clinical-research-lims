@@ -360,6 +360,50 @@ REQUIREMENTS = {
         "File exchanges",
         "A study lock blocks EDC receipt retries but allows downloads of the archived package.",
     ),
+    "EXC-012": (
+        "File exchanges",
+        "A malformed instrument file consumes no attempt.",
+    ),
+    "EXC-013": (
+        "File exchanges",
+        "A rejected instrument file withholds valid rows and saves no results.",
+    ),
+    "EXC-014": (
+        "File exchanges",
+        "Resubmitting the exact instrument file returns its original receipt.",
+    ),
+    "EXC-015": (
+        "File exchanges",
+        "Different files cannot share an instrument attempt within the same study and run.",
+    ),
+    "EXC-016": (
+        "File exchanges",
+        "Each study keeps its own instrument receipts for the same source, run and attempt.",
+    ),
+    "EXC-017": (
+        "File exchanges",
+        "Concurrent retries of the same instrument attempt save only one receipt.",
+    ),
+    "EXC-018": (
+        "File exchanges",
+        "A competing manual entry cannot cause a partial instrument import.",
+    ),
+    "EXC-019": (
+        "File exchanges",
+        "Retrying after an audit failure saves one instrument receipt and one receipt event.",
+    ),
+    "EXC-020": (
+        "File exchanges",
+        "Viewing or downloading an instrument receipt requires an entry role and study access.",
+    ),
+    "EXC-021": (
+        "File exchanges",
+        "In a protected study, instrument retries and receipts require a current masking grant.",
+    ),
+    "EXC-022": (
+        "File exchanges",
+        "Instrument receipts and their line outcomes cannot be edited or deleted.",
+    ),
     "TRF-001": ("Transfers", "Preparation checks the preview against current released rows."),
     "TRF-002": ("Transfers", "A pending correction blocks handoff of the affected file."),
     "TRF-003": ("Transfers", "Reissues and corrections refer back to the earlier delivery."),

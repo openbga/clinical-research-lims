@@ -1,5 +1,6 @@
 """The instrument workspace must preserve scope and avoid retaining raw upload data."""
 
+import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
@@ -153,6 +154,7 @@ def test_bad_uploads_and_denials_clear_original_filenames(team, client, caplog):
     assert not InstrumentAttempt.objects.exists()
 
 
+@pytest.mark.requirement("EXC-020")
 def test_only_entry_staff_in_scope_can_see_or_download_a_receipt(team, client):
     bad = instrument_file(BAD)
     attempt, _ = instruments.check_file(actor=team.analyst, study_id=team.study.pk, content=bad)
