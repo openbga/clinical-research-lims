@@ -194,6 +194,38 @@ REQUIREMENTS = {
         "Site results",
         "A later signed release cannot restore portal access to an unsigned report.",
     ),
+    "SIT-015": (
+        "Site results",
+        "Acknowledging one corrected release leaves newer corrections pending.",
+    ),
+    "SIT-016": (
+        "Site results",
+        "Acknowledging a correction requires current access to the result and an open study.",
+    ),
+    "SIT-017": (
+        "Site results",
+        "When signing is required, an unsigned previous release blocks acknowledgement.",
+    ),
+    "SIT-018": (
+        "Site results",
+        "An invalid current signature prevents acknowledgement of earlier corrections.",
+    ),
+    "SIT-019": (
+        "Site results",
+        "Concurrent acknowledgements by one recipient create one record and one audit event.",
+    ),
+    "SIT-020": (
+        "Site results",
+        "An audit failure rolls back the acknowledgement and the study revision.",
+    ),
+    "SIT-021": (
+        "Site results",
+        "Only a committed, visible correction can trigger a reminder.",
+    ),
+    "SIT-022": (
+        "Site results",
+        "Before sending a reminder, the system rechecks email settings and unseen corrections.",
+    ),
     "EXC-001": (
         "File exchanges",
         "Instrument confirmation rechecks study access and the target revision.",

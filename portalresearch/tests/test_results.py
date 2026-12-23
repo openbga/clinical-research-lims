@@ -27,7 +27,7 @@ from results.tests.factories import release_result, worker
 from results.tests.test_masking import masking_decisions
 from results.tests.test_ranges import limits, main
 from specimens.tests.factories import make_specimen
-from studies.models import StudyCloseout
+from studies.models import StudyActivity, StudyCloseout
 from studies.ranges import record_alert_limit
 from studies.site_results import set_recipient, set_visibility
 from studies.tests.factories import make_visit
@@ -317,6 +317,7 @@ def seen_url(team, release):
     return reverse("portal-correction-seen", args=[team.numeric.pk, release.pk])
 
 
+@pytest.mark.requirement("SIT-015")
 def test_each_release_stays_until_seen_and_records_exact_history(client, recipient):
     team = recipient
     changed = corrected(team)
@@ -430,6 +431,7 @@ def test_acknowledgement_is_personal_and_limited_to_current_recipients(client, r
     assert CorrectionAcknowledgement.objects.count() == 1
 
 
+@pytest.mark.requirement("SIT-016")
 @pytest.mark.parametrize("loss", ["locked", "hidden", "different_client", "recipient", "link"])
 def test_correction_rechecks_authorization_after_the_page_opens(client, recipient, loss):
     team = recipient
@@ -481,8 +483,10 @@ def test_correction_rechecks_authorization_after_the_page_opens(client, recipien
         assert response.status_code == 404 and client.get(team.detail_url).status_code == 404
         assert b"corrections-heading" not in main(client.get(reverse("portal:home")))
     assert not CorrectionAcknowledgement.objects.exists()
+    assert not AuditEvent.objects.filter(action="result.correction_seen").exists()
 
 
+@pytest.mark.requirement("SIT-017")
 def test_earlier_unsigned_value_stays_hidden_under_signing_rule(client, recipient):
     team = recipient
     release_result(team.numeric, team.analyst, team.reviewer)
@@ -514,6 +518,7 @@ def test_earlier_unsigned_value_stays_hidden_under_signing_rule(client, recipien
     assert client.post(seen_url(team, changed)).status_code == 404
 
 
+@pytest.mark.requirement("SIT-019")
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_tabs_record_one_acknowledgement(recipient):
     team = recipient
@@ -537,6 +542,7 @@ def test_concurrent_tabs_record_one_acknowledgement(recipient):
     assert AuditEvent.objects.filter(action="result.correction_seen").count() == 1
 
 
+@pytest.mark.requirement("SIT-018")
 def test_invalid_current_signature_also_blocks_earlier_notices(client, recipient, monkeypatch):
     from results import signatures
 
@@ -585,17 +591,24 @@ def test_invalid_current_signature_also_blocks_earlier_notices(client, recipient
     ]
 
 
+@pytest.mark.requirement("SIT-020")
 def test_seen_and_audit_commit_together(recipient, monkeypatch):
     team = recipient
     release = corrected(team)
+    activity = StudyActivity.objects.get(study=team.study)
+    revision = activity.revision
 
     def fail(**kwargs):
+        assert kwargs["action"] == "result.correction_seen"
         raise RuntimeError("Audit failed")
 
     monkeypatch.setattr("results.acknowledgements.record_event", fail)
     with pytest.raises(RuntimeError, match="Audit failed"):
         mark_seen(actor=team.account, request_id=team.numeric.pk, release_id=release.pk)
+    activity.refresh_from_db()
+    assert activity.revision == revision
     assert not CorrectionAcknowledgement.objects.exists()
+    assert [row.release_id for row in unseen_corrections(team.account)] == [release.pk]
 
 
 @pytest.mark.django_db(transaction=True)
