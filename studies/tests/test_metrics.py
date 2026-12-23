@@ -1,6 +1,7 @@
 """Metrics use the laboratory calendar, existing event history and study scope."""
 
 import csv
+from collections import Counter
 from datetime import timedelta
 from decimal import Decimal
 from io import StringIO
@@ -10,7 +11,10 @@ from django.urls import reverse
 from django.utils import timezone
 
 from core.models import AccessKind, AccessRecord
-from results.services import submit_result
+from results.services import request_repeat, submit_result
+from results.tests.factories import make_grouped_team, make_grouped_visit, release_result
+from specimens import services as receiving
+from specimens.tests.factories import arrival, manifest
 from studies.metrics import Metrics
 from studies.models import Visit
 from studies.tests.factories import make_visit
@@ -29,6 +33,94 @@ def url(study, **params):
     )
 
 
+def metric_cells(response):
+    return {
+        (row["site"], cell["key"]): cell
+        for table in response.context["tables"]
+        for row in table["rows"]
+        for cell in row["cells"]
+    }
+
+
+def check_counts(client, study, **expected):
+    """Follow each total to its exact events and check the corresponding CSV row."""
+    response = client.get(url(study))
+    cells = metric_cells(response)
+    download = client.get(response.context["download"])
+    exported = list(csv.DictReader(StringIO(download.content.decode())))
+    for key, events in expected.items():
+        cell = cells["Total", key]
+        assert cell["value"] == len(events)
+        records = client.get(cell["url"]).context["records"]
+        assert Counter((r["target"], r["happened"]) for r in records) == Counter(events)
+        values = [r["value"] for r in exported if not r["site"] and r["metric"] == key]
+        assert values == [str(len(events))]
+
+
+@pytest.mark.requirement("REV-013")
+def test_receipts_count_shared_and_unexpected_containers_but_exclude_aliquots(staff, client):
+    supervisor = staff("supervisor", "supervisor")
+    visit = make_grouped_visit(supervisor)
+    receiving.dispatch(actor=supervisor, **manifest(visit))
+    line = visit.specimens.get(requirement__test_code="MX1")
+    shared = receiving.receive(actor=supervisor, **arrival(line))
+    assert shared.test_requests.count() == 3
+    receiving.record_aliquot(
+        actor=supervisor,
+        specimen_id=shared.pk,
+        expected_revision=shared.revision,
+        barcode="CHILD",
+        occurred_at=timezone.now(),
+        location="Storage",
+    )
+    extra = receiving.record_unexpected(
+        actor=supervisor,
+        visit_id=visit.pk,
+        barcode="EXTRA",
+        specimen_type="Matrix A",
+        received_at=timezone.now(),
+        location="Receiving",
+        reason="Additional container",
+    )
+    client.force_login(supervisor)
+    check_counts(
+        client,
+        visit.participant.study,
+        received=[(shared.pk, shared.received_at), (extra.pk, extra.received_at)],
+        unexpected=[(extra.pk, extra.received_at)],
+    )
+
+
+@pytest.mark.django_db
+@pytest.mark.requirement("REV-014")
+def test_repeat_and_corrections_on_a_shared_container(client):
+    t = make_grouped_team()
+    release_result(t.numeric, t.analyst, t.reviewer)
+    release_result(t.coded, t.analyst, t.reviewer, value="007")
+    repeat = request_repeat(
+        actor=t.analyst, request_id=t.numeric.pk, expected_revision=1, category="qc"
+    )
+    sibling = release_result(t.coded, t.analyst, t.reviewer, value="A-2", reason="Correct code")
+    client.force_login(t.supervisor)
+    check_counts(client, t.study, repeated=[], corrected=[(t.specimen.pk, sibling.entered_at)])
+
+    target = dict(actor=t.analyst, request_id=t.numeric.pk)
+    repeated = submit_result(
+        **target, expected_revision=1, repeat_id=repeat.pk, value="3.50", qc="hold", reason="Check"
+    )
+    corrected = submit_result(
+        **target, expected_revision=2, value="3.51", qc="pass", reason="Correct entry"
+    )
+    check_counts(
+        client,
+        t.study,
+        repeated=[(t.specimen.pk, repeated.entered_at)],
+        corrected=[(t.specimen.pk, r.entered_at) for r in (sibling, corrected)],
+        qc_hold=[(t.specimen.pk, repeated.entered_at)],
+    )
+
+
+@pytest.mark.requirement("REV-015", "REV-016", "REV-017")
 def test_scoped_counts_lists_csv_and_protected_history(closeout_received, client):
     t = closeout_received
     deliver(t)
@@ -49,14 +141,9 @@ def test_scoped_counts_lists_csv_and_protected_history(closeout_received, client
     client.force_login(t.manager)
     response = client.get(reverse("study-metrics", args=[t.study.pk]))
     assert response.status_code == 200
-    assert b"71.9876" not in response.content
-    tables = response.context["tables"]
-    cells = {
-        (row["site"], c["key"]): c
-        for table in tables
-        for row in table["rows"]
-        for c in row["cells"]
-    }
+    protected = (b"71.9876", b"64.0900", b"Synthetic hold")
+    assert all(value not in response.content for value in protected)
+    cells = metric_cells(response)
     first = t.study.study_sites.get(site=t.site).code
     assert cells[first, "due"]["value"] == 2
     assert cells[first, "missed"]["value"] == 0
@@ -88,7 +175,7 @@ def test_scoped_counts_lists_csv_and_protected_history(closeout_received, client
         cell = cells[site, key]
         page = client.get(cell["url"])
         assert page.context["records"].paginator.count == cell["value"]
-        assert b"71.9876" not in page.content and b"Synthetic hold" not in page.content
+        assert all(value not in page.content for value in protected)
         if key == "due":
             assert "Baseline · Morning" in page.content.decode()
         if key == "opened_missing":
@@ -97,21 +184,23 @@ def test_scoped_counts_lists_csv_and_protected_history(closeout_received, client
             assert b"MX1" not in page.content and b"Revision 2" not in page.content
     download = client.get(response.context["download"])
     assert download["Content-Type"].startswith("text/csv")
-    assert b"71.9876" not in download.content and b"64.0900" not in download.content
+    assert all(value not in download.content for value in protected)
     exported = list(csv.DictReader(StringIO(download.content.decode())))
     assert len(exported) == len(cells)
-    for row in exported:
-        cell = cells[row["site"] or "Total", row["metric"].removesuffix("_hours")]
-        assert row["value"] == ("" if cell["value"] is None else str(cell["value"]))
-    assert (
-        AccessRecord.objects.filter(
-            account=t.manager,
-            kind=AccessKind.FILE,
-            object_type="studies.study",
-            object_id=str(t.study.pk),
-        ).count()
-        == 1
+    hours = {"collection_receipt", "receipt_release", "release_handoff"}
+    assert {(r["site"], r["metric"]): r["value"] for r in exported} == {
+        ("" if site == "Total" else site, key + "_hours" if key in hours else key): (
+            "" if cell["value"] is None else str(cell["value"])
+        )
+        for (site, key), cell in cells.items()
+    }
+    files = AccessRecord.objects.filter(
+        account=t.manager,
+        kind=AccessKind.FILE,
+        object_type="studies.study",
+        object_id=str(t.study.pk),
     )
+    assert files.get().request_ref == download["X-Request-ID"]
 
 
 @pytest.mark.requirement("REV-001")
@@ -136,6 +225,7 @@ def test_role_and_study_required_for_every_read(closeout_team, staff, client):
     assert client.get(path).status_code == 200
 
 
+@pytest.mark.requirement("REV-017")
 def test_invalid_and_empty_periods(closeout_team, client):
     t = closeout_team
     client.force_login(t.manager)
@@ -151,21 +241,29 @@ def test_invalid_and_empty_periods(closeout_team, client):
                 assert cell["value"] == (0 if cell["url"] else None)
 
 
+@pytest.mark.requirement("REV-018")
 def test_period_paging_and_site_boundaries(closeout_team, client, django_assert_max_num_queries):
     t = closeout_team
     today = timezone.localdate()
-    for _ in range(26):
-        make_visit(study=t.study, site=t.site)
+    visits = [t.visit] + [make_visit(study=t.study, site=t.site) for _ in range(26)]
     make_visit(study=t.study, site=t.site, scheduled_on=today - timedelta(days=1))
-    report = Metrics(t.study, today, today, today)
-    assert report.figures()["due"][None] == 27
+    make_visit(study=t.study, site=t.site, scheduled_on=today + timedelta(days=1))
+    make_visit(study=t.study)
     client.force_login(t.manager)
+    cells = metric_cells(client.get(url(t.study, date_from=today)))
+    site = t.study.study_sites.get(site=t.site).code
+    assert cells[site, "due"]["value"] == 27
+    assert cells["Total", "due"]["value"] == 28
+    target = cells[site, "due"]["url"]
+    first = client.get(target).context["records"]
     with django_assert_max_num_queries(35):
-        page = client.get(url(t.study, date_from=today, metric="due", site=t.site.pk, page=2))
-        assert len(page.context["records"]) == 2
+        second = client.get(f"{target}&page=2").context["records"]
+        assert len(second) == 2
+    assert first.paginator.count == cells[site, "due"]["value"]
+    assert {row["target"] for row in [*first, *second]} == {visit.pk for visit in visits}
 
 
-@pytest.mark.requirement("REV-002")
+@pytest.mark.requirement("REV-002", "REV-019")
 def test_receipt_day_in_lab_zone_and_pooled_median(closeout_team, django_assert_max_num_queries):
     from datetime import UTC, datetime
 
@@ -207,6 +305,7 @@ def test_receipt_day_in_lab_zone_and_pooled_median(closeout_team, django_assert_
         assert Metrics(t.study, day, day, day).figures()["received"][None] == 2
 
 
+@pytest.mark.requirement("REV-020")
 def test_prior_delivery_uses_the_actual_handoff_not_its_later_entry(closeout_received, monkeypatch):
     from transfers.services import record_prior_delivery
 
