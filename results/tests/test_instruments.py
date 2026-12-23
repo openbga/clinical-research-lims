@@ -368,10 +368,8 @@ def test_instrument_retry_after_failed_audit_saves_one_receipt(team, monkeypatch
     assert event.actor == team.analyst and event.object_id == str(attempt.pk)
     assert event.after == {"status": status, "lines": 2}
     if status == "accepted":
-        assert list(attempt.lines.values_list("result__value", flat=True)) == [
-            "0.0000",
-            "1.234500",
-        ]
+        lines = attempt.lines.select_related("result")
+        assert [line.result.value for line in lines] == ["0.0000", "1.234500"]
         assert Result.objects.count() == 2
         assert AuditEvent.objects.filter(action="result.submitted").count() == 2
     else:
