@@ -106,6 +106,54 @@ REQUIREMENTS = {
         "Collection kits",
         "Reserved kit codes cannot be used in another study or for aliquots.",
     ),
+    "KIT-009": (
+        "Collection kits",
+        "Requesting kits or cancelling a request requires current access to the study site.",
+    ),
+    "KIT-010": (
+        "Collection kits",
+        "Only the requesting site account can see or cancel its request in the portal.",
+    ),
+    "KIT-011": (
+        "Collection kits",
+        "Retiring a kit version blocks new requests and acceptance of pending requests.",
+    ),
+    "KIT-012": (
+        "Collection kits",
+        "Accepting or declining a kit request requires a receiving role and study access.",
+    ),
+    "KIT-013": (
+        "Collection kits",
+        "Declining a kit request requires a reason visible to the requester.",
+    ),
+    "KIT-014": (
+        "Collection kits",
+        "An accepted request must ship in full with the requested number of distinct kits.",
+    ),
+    "KIT-015": (
+        "Collection kits",
+        "Dispatch cannot precede the minute the kit request was accepted.",
+    ),
+    "KIT-016": (
+        "Collection kits",
+        "A change to the site address blocks dispatch from an older resupply form.",
+    ),
+    "KIT-017": (
+        "Collection kits",
+        "Acceptance leaves kits available for other shipments until dispatch.",
+    ),
+    "KIT-018": (
+        "Collection kits",
+        "A study lock blocks cancellation, decline and dispatch of accepted kit requests.",
+    ),
+    "KIT-019": (
+        "Collection kits",
+        "Retrying a resupply dispatch after an audit failure creates exactly one shipment.",
+    ),
+    "KIT-020": (
+        "Collection kits",
+        "Concurrent cancellation and dispatch save one outcome and one request audit event.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),

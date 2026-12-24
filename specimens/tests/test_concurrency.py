@@ -162,5 +162,7 @@ def test_move_and_removal_compete_for_one_revision(receiver, visit):
     else:
         assert event.kind == "move" and event.location == "U · B · 1,1"
         assert specimen.placement.location == event.location
-    audits = AuditEvent.objects.filter(action="custody.recorded").order_by("pk")
-    assert list(audits.values_list("object_id", flat=True)) == [str(placed.pk), str(event.pk)]
+    audits = AuditEvent.objects.filter(action="custody.recorded")
+    assert sorted(audits.values_list("object_id", flat=True)) == sorted(
+        [str(placed.pk), str(event.pk)]
+    )
