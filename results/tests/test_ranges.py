@@ -8,8 +8,9 @@ from django.core.exceptions import ValidationError
 from django.urls import reverse
 from django.utils import timezone
 
+from core.models import AuditEvent
 from results import services
-from results.models import Result
+from results.models import InstrumentAttempt, Result
 from results.tests.factories import make_grouped_team, release_result
 from results.tests.test_masking import masking_decisions
 from results.tests.test_request_imports import CODED, NUMERIC, TEXT, confirm, preview
@@ -33,6 +34,7 @@ def limits(team, *, lower="1.00", upper="3.40", day=None, version=0, replaces=No
     )
 
 
+@pytest.mark.requirement("RNG-006", "RNG-007")
 @pytest.mark.parametrize(
     "lower,upper,value,expected",
     [
@@ -44,6 +46,7 @@ def limits(team, *, lower="1.00", upper="3.40", day=None, version=0, replaces=No
 )
 def test_exact_limits_and_receipt_fallback(team, client, lower, upper, value, expected):
     version = limits(team, lower=lower, upper=upper)
+    limits(team, day=version.effective_on + timedelta(days=1), version=1)
     result = release_result(team.specimen, team.analyst, team.reviewer, value=value)
     assert result.reference_range == version
     assert result.range_indicator == expected
@@ -54,6 +57,7 @@ def test_exact_limits_and_receipt_fallback(team, client, lower, upper, value, ex
     assert result.get_range_indicator_display().encode() in main(page)
 
 
+@pytest.mark.requirement("RNG-005")
 def test_collection_date_wins_over_receipt_and_later_start(team):
     collected = team.specimen.received_at - timedelta(days=3)
     shipment = Shipment.objects.create(
@@ -78,7 +82,7 @@ def main(page):
     return page.content.split(b"<main", 1)[1].split(b"</main>", 1)[0]
 
 
-@pytest.mark.requirement("RES-007")
+@pytest.mark.requirement("RES-007", "RNG-010")
 def test_correction_flags_only_changed_releases_and_preserves_history(team, client):
     original = limits(team)
     released = release_result(team.specimen, team.analyst, team.reviewer)
@@ -101,6 +105,7 @@ def test_correction_flags_only_changed_releases_and_preserves_history(team, clie
     assert not flagged()
 
 
+@pytest.mark.requirement("RNG-010")
 def test_later_schedule_cannot_trigger_a_correction_warning(team, client):
     day = timezone.localdate(team.specimen.received_at)
     original = limits(team, day=day - timedelta(days=10), upper="10")
@@ -112,6 +117,7 @@ def test_later_schedule_cannot_trigger_a_correction_warning(team, client):
     assert row.indicator == "within" and not row.range_review
 
 
+@pytest.mark.requirement("RNG-011")
 def test_date_correction_and_masking(team, client):
     original = limits(team)
     result = release_result(team.specimen, team.analyst, team.reviewer)
@@ -130,30 +136,43 @@ def test_date_correction_and_masking(team, client):
             assert row.indicator is None and row.range_review is None
 
 
-def test_manual_form_rejects_concurrent_range_change(team):
+@pytest.mark.requirement("RNG-008")
+@pytest.mark.parametrize("correction", [False, True], ids=["first-range", "corrected-range"])
+def test_manual_form_rejects_concurrent_range_change(team, correction):
     args = dict(actor=team.analyst, request_id=team.specimen.test_requests.get().pk)
+    original = limits(team) if correction else None
     token = services.confirmation_token(**args, intent="entry")
-    limits(team)
+    current = limits(team, upper="4", version=1 if correction else 0, replaces=original)
+    entry = dict(value="3", qc="pass", expected_revision=0)
     with pytest.raises(ValidationError, match="changed"):
-        services.submit_result(**args, value="3", qc="pass", expected_revision=0, token=token)
+        services.submit_result(**args, **entry, token=token)
     assert not Result.objects.exists()
+    assert not AuditEvent.objects.filter(action="result.submitted").exists()
+    fresh = services.confirmation_token(**args, intent="entry")
+    result = services.submit_result(**args, **entry, token=fresh)
+    assert result.reference_range == current and result.range_indicator == "within"
 
 
-@pytest.mark.parametrize("instrument", [True, False])
+@pytest.mark.requirement("RNG-009")
+@pytest.mark.parametrize("instrument", [True, False], ids=["instrument", "csv"])
+@pytest.mark.parametrize("lower,expected", [("-1", "within"), ("0", "low")])
 @pytest.mark.django_db
-def test_import_previews_bind_numeric_range_only(instrument):
+def test_import_previews_bind_numeric_range_only(instrument, lower, expected):
     group = make_grouped_team()
     original = limits(group)
     entries, token = preview(group, NUMERIC, TEXT, CODED, instrument=instrument)
     assert [r.range_indicator for r in entries] == ["low", "", ""]
-    replacement = limits(group, lower="-1", version=1, replaces=original)
-    with pytest.raises(ValidationError):
+    replacement = limits(group, lower=lower, version=1, replaces=original)
+    with pytest.raises(ValidationError, match="changed after preview"):
         confirm(group, token, instrument)
     assert not Result.objects.exists()
-    _, token = preview(group, NUMERIC, TEXT, CODED, instrument=instrument)
+    assert not InstrumentAttempt.objects.exists()
+    assert not AuditEvent.objects.filter(action="result.submitted").exists()
+    entries, token = preview(group, NUMERIC, TEXT, CODED, instrument=instrument)
+    assert [r.range_indicator for r in entries] == [expected, "", ""]
     confirm(group, token, instrument)
     number = Result.objects.get(test_code="MX1")
-    assert number.reference_range == replacement and number.range_indicator == "within"
+    assert number.reference_range == replacement and number.range_indicator == expected
     assert (
         Result.objects.filter(reference_range=None, range_on=None, range_indicator="").count() == 2
     )

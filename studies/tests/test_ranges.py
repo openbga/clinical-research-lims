@@ -36,6 +36,7 @@ def limits(team, **changes):
     }
 
 
+@pytest.mark.requirement("RNG-002")
 def test_dated_versions_and_corrections_preserve_precision_and_audit(closeout_team):
     team = closeout_team
     first = ranges.record_range(**limits(team))
@@ -94,6 +95,27 @@ def test_dated_versions_and_corrections_preserve_precision_and_audit(closeout_te
             ranges.record_range(**limits(team, **{"expected_version": 3, **changes}))
 
 
+@pytest.mark.requirement("RNG-003")
+def test_failed_correction_keeps_the_current_range(closeout_team, monkeypatch):
+    team = closeout_team
+    original = ranges.record_range(**limits(team))
+
+    def fail(**kwargs):
+        assert kwargs["action"] == "study.range_corrected"
+        raise RuntimeError("Audit unavailable")
+
+    monkeypatch.setattr(ranges, "record_event", fail)
+    with pytest.raises(RuntimeError, match="Audit unavailable"):
+        ranges.record_range(
+            **limits(
+                team, replaces_id=original.pk, expected_version=1, lower=None, reason="Fix limit"
+            )
+        )
+    assert ReferenceRange.objects.get() == original
+    assert ranges.current_ranges(team.study.pk).get() == original
+    assert not AuditEvent.objects.filter(action="study.range_corrected").exists()
+
+
 @pytest.mark.parametrize(
     "invalid",
     [
@@ -140,7 +162,13 @@ def test_lock_and_audit_failure_leave_no_partial_change(closeout_team, monkeypat
 @pytest.mark.parametrize(
     "page,route,record,model",
     [
-        ("study-ranges", "study-range-record", ranges.record_range, ReferenceRange),
+        pytest.param(
+            "study-ranges",
+            "study-range-record",
+            ranges.record_range,
+            ReferenceRange,
+            marks=pytest.mark.requirement("RNG-001"),
+        ),
         ("study-alert-limits", "study-alert-limit-record", ranges.record_alert_limit, AlertLimit),
     ],
 )
@@ -241,7 +269,12 @@ def test_version_history_pages_have_bounded_queries(
 @pytest.mark.parametrize(
     "record,model,stale",
     [
-        (ranges.record_range, ReferenceRange, "ranges changed"),
+        pytest.param(
+            ranges.record_range,
+            ReferenceRange,
+            "ranges changed",
+            marks=pytest.mark.requirement("RNG-004"),
+        ),
         (ranges.record_alert_limit, AlertLimit, "alert limits changed"),
     ],
 )

@@ -192,6 +192,54 @@ REQUIREMENTS = {
         "Results",
         "A correction revises the selected observation without increasing the repeat count.",
     ),
+    "RNG-001": (
+        "Reference ranges",
+        "Range changes require study access and a study manager or supervisor role.",
+    ),
+    "RNG-002": (
+        "Reference ranges",
+        "A correction preserves the original limits, precision and audit history.",
+    ),
+    "RNG-003": (
+        "Reference ranges",
+        "A correction without its audit event cannot replace the current range.",
+    ),
+    "RNG-004": (
+        "Reference ranges",
+        "Only one of two concurrent first versions of a range can take effect.",
+    ),
+    "RNG-005": (
+        "Reference ranges",
+        "The collection date takes precedence over the receipt date when selecting a range.",
+    ),
+    "RNG-006": (
+        "Reference ranges",
+        "Without a collection date, numeric results use the range for the receipt date.",
+    ),
+    "RNG-007": (
+        "Reference ranges",
+        "Numeric comparisons use exact decimals and include both limits.",
+    ),
+    "RNG-008": (
+        "Reference ranges",
+        "A change to the applicable range invalidates a pending manual entry.",
+    ),
+    "RNG-009": (
+        "Reference ranges",
+        "Correcting an applicable range invalidates the entire CSV or instrument preview.",
+    ),
+    "RNG-010": (
+        "Reference ranges",
+        "A correction flags a release for review only when its range indicator changes.",
+    ),
+    "RNG-011": (
+        "Reference ranges",
+        "Masking hides the limits, indicator and correction warning.",
+    ),
+    "RNG-012": (
+        "Reference ranges",
+        "Sponsor files with range columns keep the released limits and indicator after correction.",
+    ),
     "SIG-001": (
         "Result signatures",
         "Only administrators can change the result signature rule.",
