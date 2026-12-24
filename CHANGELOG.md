@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Find tests for kit discards (2026-12-24)
+
+  The requirement report lists tests for site access, simultaneous discard and first use, and retries after audit failures.
+
 - **Changed:** Find tests for kit receipts (2026-12-24)
 
   The requirement report lists tests for competing kit confirmations, retries after audit failures and follow-up on missing or damaged kits.

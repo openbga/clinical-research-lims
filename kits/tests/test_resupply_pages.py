@@ -31,6 +31,7 @@ def url(team, name):
     return reverse(name, args=[team.link.pk, team.batch.definition_id])
 
 
+@pytest.mark.requirement("KIT-035")
 def test_counts_by_kit_and_site_through_dispatch_and_discard(team, client):
     def counts():
         row = stock.rows(team.portal, portal=True).get()

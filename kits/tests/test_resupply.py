@@ -12,11 +12,12 @@ from django.utils import timezone
 from accounts.models import User
 from clients.models import Client, ClientSite, PortalAccess
 from core.models import AuditEvent
-from kits import definitions, resupply, shipments
+from kits import definitions, resupply, shipments, stock
 from kits.models import KitDiscard, KitMinimum, ResupplyEvent, ResupplyRequest, Shipment
 from kits.tests.test_assembly import ready_kit
 from kits.tests.test_inventory import staff
 from kits.tests.test_shipments import receive, send, shipment_team
+from specimens.models import Shipment as Manifest
 from specimens.services import dispatch
 from studies.locking import StudyLocked
 from studies.models import StudyCloseout, StudySite
@@ -228,14 +229,38 @@ def test_acceptance_does_not_reserve_stock_and_dispatch_rechecks_selected_kits(t
     assert_request_outcome(order, "sent", team.receiver, shipment)
 
 
-def test_discard_needs_receipt_and_excludes_used_or_already_discarded_kits(team):
+def use_kit(team, item, actor):
+    first, second = item.kit.containers.select_related("line")
+    dispatch(
+        actor=actor,
+        visit_id=team.visit.pk,
+        reference="VISIT-1",
+        dispatched_at=timezone.now(),
+        barcodes={first.line.container_id: first.code, second.line.container_id: ""},
+        confirm_omissions=True,
+    )
+
+
+def assert_first_use(team, item, actor):
+    manifest = Manifest.objects.get(visit=team.visit)
+    audit = AuditEvent.objects.get(action="shipment.declared")
+    assert (manifest.declared_by, audit.actor, audit.object_id) == (actor, actor, str(manifest.pk))
+    linked = team.visit.specimens.get(kit_container__isnull=False)
+    assert linked.kit_container == item.kit.containers.first()
+    audit = AuditEvent.objects.get(action="specimen.registered", object_id=str(linked.pk))
+    assert (audit.actor, audit.after["kit_container"]) == (actor, linked.kit_container_id)
+
+
+@pytest.mark.requirement("KIT-033", "KIT-034", "KIT-036")
+@pytest.mark.parametrize("problem", ["missing", "damaged"])
+def test_discard_needs_receipt_and_excludes_used_or_already_discarded_kits(team, problem):
     shipment = send(team)
     first, second, third = shipment.items.all()
 
     def discard(item, kind="damaged", reason="Split cover"):
         return resupply.discard(team.portal, item, kind=kind, reason=reason)
 
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="unused kit"):
         discard(first)
     receive(
         team,
@@ -243,36 +268,107 @@ def test_discard_needs_receipt_and_excludes_used_or_already_discarded_kits(team)
         outcomes={
             first.pk: ("received", ""),
             second.pk: ("received", ""),
-            third.pk: ("missing", "Box short"),
+            third.pk: (problem, "Check shipment"),
         },
     )
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="unused kit"):
         discard(third)
     with pytest.raises(ValidationError, match="reason"):
         discard(first, reason=" ")
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="Choose why"):
         discard(first, kind="unknown")
     discard(first)
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="unused kit"):
         discard(first)
 
-    def use(item):
-        a, b = item.kit.containers.select_related("line")
-        dispatch(
-            actor=team.portal,
-            visit_id=team.visit.pk,
-            reference="VISIT-1",
-            dispatched_at=timezone.now(),
-            barcodes={a.line.container_id: a.code, b.line.container_id: ""},
-            confirm_omissions=True,
-        )
-
     with pytest.raises(ValidationError, match="unavailable"):
-        use(first)
-    use(second)
-    with pytest.raises(ValidationError):
+        use_kit(team, first, team.portal)
+    use_kit(team, second, team.portal)
+    with pytest.raises(ValidationError, match="unused kit"):
         discard(second)
     assert KitDiscard.objects.get().item == first
+    assert_first_use(team, second, team.portal)
+
+
+def assert_discard(team, item):
+    discard = KitDiscard.objects.get()
+    assert (discard.item, discard.actor, discard.kind, discard.reason) == (
+        item,
+        team.portal,
+        "damaged",
+        "Split cover",
+    )
+    audit = AuditEvent.objects.get(action="kit.discarded")
+    assert (audit.object_type, audit.object_id) == ("kits.kitdiscard", str(discard.pk))
+    assert (audit.actor, audit.reason) == (discard.actor, discard.reason)
+    assert (audit.after["item"], audit.after["kind"]) == (item.pk, discard.kind)
+
+
+@pytest.mark.requirement("KIT-037")
+def test_discard_and_audit_roll_back_together_before_retry(team, monkeypatch):
+    shipment = send(team, kits=team.kits[:1])
+    receive(team, shipment)
+    item = shipment.items.get()
+    record = resupply.record_event
+
+    def fail(**kwargs):
+        record(**kwargs)
+        raise RuntimeError("Audit failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(resupply, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            resupply.discard(team.portal, item, kind="damaged", reason="Split cover")
+    assert not KitDiscard.objects.exists()
+    assert not AuditEvent.objects.filter(action="kit.discarded").exists()
+    assert stock.rows(team.portal, portal=True).get().usable == 1
+
+    resupply.discard(team.portal, item, kind="damaged", reason="Split cover")
+    assert_discard(team, item)
+    assert shipment.items.get().outcome.state == "received"
+    row = stock.rows(team.portal, portal=True).get()
+    assert (row.usable, row.discarded) == (0, 1)
+
+
+@pytest.mark.requirement("KIT-036")
+@pytest.mark.django_db(transaction=True)
+def test_concurrent_discard_and_first_use_commit_only_the_winner(team):
+    shipment = send(team, kits=team.kits[:1])
+    receive(team, shipment)
+    item = shipment.items.get()
+    barrier = Barrier(2, timeout=10)
+
+    def compete(action):
+        try:
+            barrier.wait()
+            if action == "discard":
+                resupply.discard(team.portal, item, kind="damaged", reason="Split cover")
+            else:
+                use_kit(team, item, team.receiver)
+            return action
+        except ValidationError as exc:
+            assert ("unused kit" if action == "discard" else "unavailable") in str(exc)
+            return None
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(compete, ["discard", "use"], timeout=30))
+    assert results.count(None) == 1
+    row = stock.rows(team.portal, portal=True).get()
+    if "discard" in results:
+        assert (row.usable, row.discarded, row.used) == (0, 1, 0)
+        assert_discard(team, item)
+        assert not Manifest.objects.exists()
+        assert not team.visit.specimens.exists()
+        assert not AuditEvent.objects.filter(
+            action__in=["shipment.declared", "specimen.registered"]
+        ).exists()
+    else:
+        assert (row.usable, row.discarded, row.used) == (0, 0, 1)
+        assert not KitDiscard.objects.exists()
+        assert not AuditEvent.objects.filter(action="kit.discarded").exists()
+        assert_first_use(team, item, team.receiver)
 
 
 @pytest.mark.requirement("KIT-010")
@@ -294,7 +390,7 @@ def test_another_site_account_cannot_see_or_cancel_a_request(team):
         fulfill(team, order)
 
 
-@pytest.mark.requirement("KIT-009")
+@pytest.mark.requirement("KIT-009", "KIT-031")
 @pytest.mark.parametrize(
     "change", ["organization", "site", "expired", "link", "client", "inactive"]
 )
@@ -320,11 +416,13 @@ def test_current_site_grant_required_for_all_portal_writes(team, change):
         resupply.cancel(team.portal, order)
     with pytest.raises(PermissionDenied):
         resupply.discard(team.portal, shipment.items.first(), kind="damaged", reason="Split")
+    assert not KitDiscard.objects.exists()
+    assert not AuditEvent.objects.filter(action="kit.discarded").exists()
     assert ResupplyRequest.objects.get() == order
     assert order.events.get().state == "requested"
 
 
-@pytest.mark.requirement("KIT-012", "KIT-018")
+@pytest.mark.requirement("KIT-012", "KIT-018", "KIT-032")
 def test_roles_assignments_and_study_lock(team):
     order = request_kits(team)
     manager = staff("study_manager")
@@ -352,6 +450,8 @@ def test_roles_assignments_and_study_lock(team):
         minimum(team, manager, 3)
     with pytest.raises(StudyLocked):
         resupply.discard(team.portal, shipment.items.get(), kind="other", reason="Box open")
+    assert not KitDiscard.objects.exists()
+    assert not AuditEvent.objects.filter(action="kit.discarded").exists()
     with pytest.raises(StudyLocked):
         resupply.cancel(team.portal, order)
     with pytest.raises(StudyLocked):

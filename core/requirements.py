@@ -194,6 +194,28 @@ REQUIREMENTS = {
         "Collection kits",
         "Retrying a resolution after an audit failure preserves the original kit outcome.",
     ),
+    "KIT-031": (
+        "Collection kits",
+        "Recording a discard requires current access to the study site.",
+    ),
+    "KIT-032": ("Collection kits", "A study lock blocks kit discards."),
+    "KIT-033": (
+        "Collection kits",
+        "A site can discard an unused kit only once and only after confirming it as received.",
+    ),
+    "KIT-034": ("Collection kits", "A discard requires a valid category and a reason."),
+    "KIT-035": (
+        "Collection kits",
+        "Discarded kits leave usable stock and are excluded from new label sheets.",
+    ),
+    "KIT-036": (
+        "Collection kits",
+        "A discard and the first use of the same kit cannot both succeed.",
+    ),
+    "KIT-037": (
+        "Collection kits",
+        "Retrying after an audit failure saves one discard and one matching audit event.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),
