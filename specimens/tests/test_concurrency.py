@@ -1,4 +1,4 @@
-"""Simultaneous users must not overwrite a declaration or an unseen site reply."""
+"""Competing changes to declarations, discrepancies and storage placements."""
 
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
@@ -6,12 +6,21 @@ from threading import Barrier
 import pytest
 from django.core.exceptions import ValidationError
 from django.db import connections
+from django.utils import timezone
 
-from specimens import services
-from specimens.models import CustodyEvent, Shipment, Specimen
+from core.models import AuditEvent
+from specimens import services, storage
+from specimens.models import (
+    CustodyEvent,
+    Shipment,
+    Specimen,
+    StorageBox,
+    StoragePlacement,
+    StorageUnit,
+)
 from studies.tests.factories import make_visit
 
-from .factories import arrival, manifest
+from .factories import arrival, make_specimen, manifest
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -84,14 +93,8 @@ def test_late_arrival_cannot_close_a_missing_question_with_an_unseen_reply(
         assert issue.answered_by == site_user and not issue.resolved_at
 
 
+@pytest.mark.requirement("RET-008")
 def test_studies_competing_for_one_position(receiver, visit):
-    from django.utils import timezone
-
-    from specimens import storage
-    from specimens.models import StorageBox, StoragePlacement, StorageUnit
-
-    from .factories import make_specimen
-
     unit = StorageUnit.objects.create(code="U", name="North", condition="ambient")
     box = StorageBox.objects.create(unit=unit, code="B", rows=1, columns=1)
     first = make_specimen(visit)
@@ -111,5 +114,53 @@ def test_studies_competing_for_one_position(receiver, visit):
 
     outcomes = _race(lambda: place(first), lambda: place(second))
     assert outcomes.count("") == 1 and "occupied" in "".join(outcomes)
-    assert StoragePlacement.objects.get().specimen == CustodyEvent.objects.get().specimen
-    assert sorted(Specimen.objects.values_list("revision", flat=True)) == [1, 2]
+    winner, loser = (first, second) if not outcomes[0] else (second, first)
+    placement = StoragePlacement.objects.get()
+    event = CustodyEvent.objects.get()
+    assert placement.specimen == event.specimen == winner
+    assert placement.location == event.location == "U · B · 1,1"
+    assert event.kind == "store"
+    audit = AuditEvent.objects.get(action="custody.recorded")
+    assert audit.object_id == str(event.pk) and audit.actor == receiver
+    winner.refresh_from_db()
+    loser.refresh_from_db()
+    assert (winner.revision, loser.revision) == (2, 1)
+
+
+@pytest.mark.requirement("RET-009")
+def test_move_and_removal_compete_for_one_revision(receiver, visit):
+    unit = StorageUnit.objects.create(code="U", name="North", condition="ambient")
+    box = StorageBox.objects.create(unit=unit, code="B", rows=1, columns=1)
+    specimen = make_specimen(visit)
+    placed = storage.store(
+        actor=receiver,
+        specimen_id=specimen.pk,
+        expected_revision=specimen.revision,
+        occurred_at=timezone.now(),
+        unit_id=unit.pk,
+    )
+    specimen.refresh_from_db()
+    revision = specimen.revision
+    movement = dict(
+        actor=receiver,
+        specimen_id=specimen.pk,
+        expected_revision=revision,
+        occurred_at=timezone.now(),
+    )
+    move_error, removal_error = _race(
+        lambda: storage.store(**movement, unit_id=unit.pk, box_id=box.pk, row=1, column=1),
+        lambda: storage.take_out(**movement, location="Bench"),
+    )
+    assert bool(move_error) != bool(removal_error)
+    assert "record changed" in (move_error or removal_error)
+    specimen.refresh_from_db()
+    assert specimen.revision == revision + 1
+    event = specimen.custody_events.exclude(pk=placed.pk).get()
+    if move_error:
+        assert event.kind == "take_out" and event.location == "Bench"
+        assert not StoragePlacement.objects.exists()
+    else:
+        assert event.kind == "move" and event.location == "U · B · 1,1"
+        assert specimen.placement.location == event.location
+    audits = AuditEvent.objects.filter(action="custody.recorded").order_by("pk")
+    assert list(audits.values_list("object_id", flat=True)) == [str(placed.pk), str(event.pk)]
