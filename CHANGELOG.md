@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-23)
+## December 2026 (2026-12-14 to 2026-12-24)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Changed:** Find tests for specimen storage (2026-12-24)
+
+  The requirement report lists tests for competing storage movements, barcode visibility and study inventory downloads.
 
 - **Changed:** Find tests for EDC receipts (2026-12-23)
 

@@ -127,6 +127,7 @@ def test_position_bounds_and_retirement(receiver, item, supervisor, unit, box):
     assert not StoragePlacement.objects.exists()
 
 
+@pytest.mark.requirement("RET-010", "RET-011")
 def test_locked_study_aliquot_inherits_condition_and_scope(client, item, receiver, supervisor):
     study = item.visit.participant.study
     study.members.create(user=supervisor)
@@ -146,9 +147,12 @@ def test_locked_study_aliquot_inherits_condition_and_scope(client, item, receive
     assert b"data-vr-keep" not in form.content
     data = dict(expected_revision=1, unit_id=other.pk, occurred_at=timezone.now().isoformat())
     shown(client.post(store, data), "Explain why")
+    assert not StoragePlacement.objects.filter(specimen=child).exists()
     data["reason"] = "EX-17"
     assert client.post(store, data).url == record
     shown(client.get(record), "EX-17", "Frozen", "Take out for analysis")
+    placed = child.custody_events.get(kind="store")
+    assert placed.storage_reason == "EX-17" and placed.unit == other
     shown(client.post(store, data), "This record changed")
     assert "EX-17" not in str(
         AuditEvent.objects.filter(action="custody.recorded").values_list("after")
@@ -158,10 +162,14 @@ def test_locked_study_aliquot_inherits_condition_and_scope(client, item, receive
         services.record_custody(actor=receiver, **movement(child), location="Test")
     storage.take_out(actor=supervisor, **movement(child), location="STATION-2")
     shown(client.get(reverse("specimen-list"), {"q": "AL-1"}), "STATION-2")
+    child.refresh_from_db()
+    data.update(expected_revision=child.revision, occurred_at=timezone.now().isoformat())
     study.members.filter(user=receiver).update(is_active=False)
     assert client.post(store, data).status_code == 404
     with pytest.raises(PermissionDenied):
-        storage.store(actor=receiver, **movement(child), unit_id=other.pk)
+        storage.store(actor=receiver, **movement(child), unit_id=other.pk, reason="EX-17")
+    assert not StoragePlacement.objects.filter(specimen=child).exists()
+    assert child.custody_events.last().kind == "take_out"
 
 
 def test_staff_roles_status_and_active_lookups(client, item, box, account, receiver, site_user):

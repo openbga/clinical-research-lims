@@ -144,6 +144,42 @@ REQUIREMENTS = {
         "Retained specimens",
         "A failed dispatch audit preserves existing storage placements.",
     ),
+    "RET-008": (
+        "Retained specimens",
+        "Only one study can claim a shared box position at a time.",
+    ),
+    "RET-009": (
+        "Retained specimens",
+        "A move and a removal cannot both use the same container revision.",
+    ),
+    "RET-010": (
+        "Retained specimens",
+        "Storing an aliquot outside its required condition needs a reason after closeout.",
+    ),
+    "RET-011": (
+        "Retained specimens",
+        "Ending a study assignment prevents further storage placements for that study.",
+    ),
+    "RET-012": (
+        "Retained specimens",
+        "An occupied box cannot be retired.",
+    ),
+    "RET-013": (
+        "Retained specimens",
+        "Adding a box invalidates a pending confirmation to retire its unit.",
+    ),
+    "RET-014": (
+        "Retained specimens",
+        "The box grid hides barcodes outside the reader’s current study access.",
+    ),
+    "RET-015": (
+        "Retained specimens",
+        "The inventory and its CSV include only the selected study’s stored containers.",
+    ),
+    "RET-016": (
+        "Retained specimens",
+        "Each inventory download records the reader and study.",
+    ),
     "RES-001": ("Results", "Numeric revisions preserve the entered decimal places and unit."),
     "RES-002": ("Results", "An account that entered any revision cannot review the request."),
     "RES-003": ("Results", "A quality hold requires a reason and prevents release."),

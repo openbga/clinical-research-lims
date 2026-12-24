@@ -61,6 +61,7 @@ def test_manage_storage(client, account, receiver):
         assert client.post(url, reason).status_code == 403
 
 
+@pytest.mark.requirement("RET-012", "RET-014")
 def test_box_shows_only_authorized_barcodes_and_rechecks_retirement(client, account, visit, box):
     supervisor = account("storage", "supervisor")
     reader = account("box-reader", "analyst")
@@ -76,7 +77,8 @@ def test_box_shows_only_authorized_barcodes_and_rechecks_retirement(client, acco
         StoragePlacement.objects.create(
             unit=box.unit, box=box, row=2, column=column, specimen=specimen
         )
-    assert client.post(retire, {"reason": "Replaced"}).context["form"].non_field_errors()
+    refused = client.post(retire, {"reason": "Replaced"})
+    assert "Move all containers out" in str(refused.context["form"].non_field_errors())
     assert not StorageBox.objects.get().retired
 
     client.force_login(reader)
@@ -85,6 +87,7 @@ def test_box_shows_only_authorized_barcodes_and_rechecks_retirement(client, acco
     assert unit.occupied == unit.boxes.get().occupied == 2
     assert b"OTHER" not in index.content
     page = client.get(grid)
+    assert first.barcode.encode() in page.content
     assert route("specimen-detail", first) in page.content.decode()
     assert other.barcode.encode() not in page.content
     assert route("specimen-detail", other) not in page.content.decode()
@@ -92,9 +95,13 @@ def test_box_shows_only_authorized_barcodes_and_rechecks_retirement(client, acco
     assert grid_body.count(b"Occupied") == 1
     assert grid_body.count(b"Empty") == 28
     visit.participant.study.members.filter(user=reader).update(is_active=False)
-    assert first.barcode.encode() not in client.get(grid).content
+    revoked = client.get(grid)
+    assert revoked.status_code == 200 and revoked.context["occupied"] == 2
+    assert first.barcode.encode() not in revoked.content
+    assert route("specimen-detail", first) not in revoked.content.decode()
 
 
+@pytest.mark.requirement("RET-015", "RET-016")
 def test_full_inventory_access_and_download(client, receiver, visit, box, site_user):
     study = visit.participant.study
     first, second = visit.requirements()
@@ -102,12 +109,17 @@ def test_full_inventory_access_and_download(client, receiver, visit, box, site_u
     direct = make_specimen(visit, barcode="A-2", requirement=second)
     StoragePlacement.objects.create(unit=box.unit, box=box, row=3, column=4, specimen=stored)
     StoragePlacement.objects.create(unit=box.unit, specimen=direct)
+    make_specimen(make_visit(study=study), barcode="UNSTORED-1")
     other = make_specimen(make_visit(code="OTHER"), barcode="OTHER-1")
     StoragePlacement.objects.create(unit=box.unit, specimen=other)
+    shared = make_specimen(make_visit(receiver, code="SHARED"), barcode="SHARED-1")
+    StoragePlacement.objects.create(unit=box.unit, specimen=shared)
     listing = route("storage-inventory", study)
     download = route("storage-download", study)
     client.force_login(receiver)
     assert listing in client.get(reverse("storage-list")).content.decode()
+    inventory = client.get(listing)
+    assert [row.specimen for row in inventory.context["page_obj"]] == [stored, direct]
     page = client.get(listing, {"q": "BX-1"})
     assert b"A-1" in page.content and b"A-2" not in page.content
     assert download in page.content.decode()
@@ -126,13 +138,17 @@ def test_full_inventory_access_and_download(client, receiver, visit, box, site_u
     event = files.get()
     assert event.account == receiver
     assert event.object_type == "studies.study" and event.object_id == str(study.pk)
+    assert client.get(download).content == result.content
+    repeat = files.exclude(pk=event.pk).get()
+    assert repeat.account == receiver and repeat.request_ref != event.request_ref
+    assert repeat.object_type == "studies.study" and repeat.object_id == str(study.pk)
     study.members.filter(user=receiver).update(is_active=False)
     for url in (listing, download):
         assert client.get(url).status_code == 404
     client.force_login(site_user)
     for url in (reverse("storage-list"), route("storage-box", box), listing, download):
         assert client.get(url).status_code == 403
-    assert files.count() == 1
+    assert files.count() == 2
 
 
 def test_storage_query_budget(client, receiver, visit, box, django_assert_max_num_queries):
@@ -151,6 +167,7 @@ def test_storage_query_budget(client, receiver, visit, box, django_assert_max_nu
         assert page.context["page_obj"].paginator.count == 26
 
 
+@pytest.mark.requirement("RET-013")
 def test_unit_retirement_rechecks_boxes_added_since_confirmation(client, account, box):
     client.force_login(account("supervisor", "supervisor"))
     retire = route("storage-unit-retire", box.unit)
