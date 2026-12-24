@@ -14,6 +14,7 @@ from specimens.models import (
     DispositionExecution,
     DispositionItem,
     StorageBox,
+    StoragePlacement,
     StorageUnit,
 )
 from studies.locking import StudyLocked
@@ -170,6 +171,7 @@ def test_scope_must_match_retained_material_in_the_selected_study(
     assert instruction.items.get().specimen == primary
     pending = primary.visit.specimens.get(status="declared")
     later = services.receive(actor=receiver, **(arrival(pending) | {"received_at": timezone.now()}))
+    assert later.status == "accepted"
     assert instruction.items.get().specimen == primary
     assert not hasattr(later, "disposition_item")
 
@@ -255,15 +257,18 @@ def test_return_or_shipment_requires_current_custody(
     item = instruction.items.select_related("specimen").get()
     with pytest.raises(ValidationError, match="only to destruction"):
         execute(supervisor, item, method="M1")
-    unit = StorageUnit.objects.create(code="UNIT", name="Storage", condition="ambient")
-    storage.store(actor=supervisor, **movement(primary), unit_id=unit.pk)
-    with pytest.raises(ValidationError, match="changed"):
-        execute(supervisor, item)
-    assert unit.placements.get().specimen == primary
-    assert not DispositionExecution.objects.exists()
-    item.specimen.refresh_from_db()
+    for code, kind in (("UNIT-1", "store"), ("UNIT-2", "move")):
+        unit = StorageUnit.objects.create(code=code, name=code, condition="ambient")
+        event = storage.store(actor=supervisor, **movement(item.specimen), unit_id=unit.pk)
+        assert event.kind == kind
+        with pytest.raises(ValidationError, match="changed"):
+            execute(supervisor, item)
+        assert unit.placements.get().specimen == primary
+        assert primary.custody_events.last() == event
+        assert not DispositionExecution.objects.exists()
+        item.specimen.refresh_from_db()
     assert execute(supervisor, item).custody.display_location == location
-    assert not unit.placements.exists()
+    assert not StoragePlacement.objects.filter(specimen=primary).exists()
 
 
 @pytest.mark.requirement("RET-005")
