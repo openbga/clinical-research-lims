@@ -259,6 +259,7 @@ def test_a_close_cannot_bypass_a_concurrent_independent_review(decision):
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("RES-013")
 def test_repeat_and_review_cannot_both_act_on_the_same_snapshot(team):
     target = team.specimen.test_requests.get()
     submit_result(
@@ -279,3 +280,40 @@ def test_repeat_and_review_cannot_both_act_on_the_same_snapshot(team):
     )
     assert "changed" in refused and saved == "saved"
     assert ResultReview.objects.count() + services.RepeatRequest.objects.count() == 1
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("RES-014")
+def test_competing_entries_for_one_repeat_save_one_observation(team):
+    target = team.specimen.test_requests.get()
+    first = submit_result(
+        actor=team.analyst, request_id=target.pk, expected_revision=0, value="1.00", qc="pass"
+    )
+    repeat = services.request_repeat(
+        actor=team.analyst, request_id=target.pk, expected_revision=first.revision, category="qc"
+    )
+    before = StudyActivity.objects.get().revision
+
+    def enter(actor, value):
+        submit_result(
+            actor=actor,
+            request_id=target.pk,
+            expected_revision=first.revision,
+            repeat_id=repeat.pk,
+            value=value,
+            qc="pass",
+            reason="Repeat measurement",
+        )
+
+    refused, saved = _race(
+        lambda: enter(team.analyst, "1.20"), lambda: enter(team.supervisor, "1.30")
+    )
+    assert "changed" in refused and saved == "saved"
+    second = target.results().exclude(pk=first.pk).get()
+    assert (second.revision, second.observation, second.repeat_count) == (2, 2, 1)
+    assert (second.entered_by, second.value) in ((team.analyst, "1.20"), (team.supervisor, "1.30"))
+    events = AuditEvent.objects.filter(action="result.submitted")
+    assert events.count() == 2
+    assert events.get(object_id=first.pk).actor == team.analyst
+    assert events.get(object_id=second.pk).actor == second.entered_by
+    assert StudyActivity.objects.get().revision == before + 1

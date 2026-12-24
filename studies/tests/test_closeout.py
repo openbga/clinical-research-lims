@@ -286,6 +286,24 @@ def test_unresolved_hold_without_a_query_blocks_closeout(closeout_team, status):
         lock(t.manager, t.study, current.token)
 
 
+@pytest.mark.requirement("CLS-012")
+def test_pending_repeat_blocks_closeout_after_sponsor_acceptance(closeout_received):
+    t = closeout_received
+    deliver(t)
+    assert sheet(t.manager, t.study).ready
+    results.request_repeat(
+        actor=t.analyst,
+        request_id=t.line.test_requests.get().pk,
+        expected_revision=t.release.revision,
+        category="qc",
+    )
+    pending = sheet(t.manager, t.study)
+    assert {key: n for key, n in pending.counts.items() if n} == {"repeat": 1}
+    with pytest.raises(ValidationError, match="outstanding"):
+        lock(t.manager, t.study, pending.token)
+    assert not is_locked(t.study.pk)
+
+
 @pytest.mark.requirement("CLS-001")
 def test_current_result_and_sponsor_checks_are_independent(closeout_received):
     t = closeout_received
