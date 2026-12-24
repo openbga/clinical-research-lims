@@ -56,6 +56,20 @@ def fulfill(team, order, **values):
     return resupply.send(team.receiver, order, **(fields | values))
 
 
+def assert_request_outcome(order, state, actor, shipment):
+    event = order.events.exclude(state__in=["requested", "accepted"]).get()
+    assert (event.state, event.actor, event.shipment) == (state, actor, shipment)
+    audit = (
+        AuditEvent.objects.filter(object_type="kits.resupplyrequest", object_id=str(order.pk))
+        .exclude(action__in=["kit.resupply_requested", "kit.resupply_accepted"])
+        .get()
+    )
+    assert (audit.action, audit.actor) == (f"kit.resupply_{state}", actor)
+    assert audit.after["event"]["id"] == event.pk
+    assert audit.after["event"]["state"] == state
+    assert audit.after["event"]["shipment"] == event.shipment_id
+
+
 def test_minimum_keeps_history_and_rechecks_previous_entry(team):
     manager = staff("study_manager")
     team.link.study.members.create(user=manager)
@@ -85,6 +99,7 @@ def test_minimum_keeps_history_and_rechecks_previous_entry(team):
     )
 
 
+@pytest.mark.requirement("KIT-011", "KIT-013")
 def test_request_validation_and_approved_version(team, settings):
     settings.DATA_UPLOAD_MAX_NUMBER_FIELDS = 6
     for changes in [
@@ -118,10 +133,12 @@ def test_request_validation_and_approved_version(team, settings):
     resupply.decline(team.receiver, order, reason="Use a new version")
     declined = resupply.orders(team.portal, portal=True).get()
     assert (declined.state, declined.reason) == ("declined", "Use a new version")
+    assert_request_outcome(order, "declined", team.receiver, None)
     with pytest.raises(ValidationError, match="no longer open"):
         resupply.cancel(team.portal, order)
 
 
+@pytest.mark.requirement("KIT-014")
 def test_one_request_is_fulfilled_with_one_matching_shipment(team):
     order = request_kits(team)
     assert resupply.orders(team.receiver, portal=False).get().state == "requested"
@@ -141,6 +158,7 @@ def test_one_request_is_fulfilled_with_one_matching_shipment(team):
     sent = resupply.orders(team.portal, portal=True).get()
     assert shipment.study_site == team.link
     assert shipment.items.count() == order.quantity
+    assert set(shipment.items.values_list("kit_id", flat=True)) == {k.pk for k in team.kits[:2]}
     assert (sent.state, sent.shipment_id) == ("sent", shipment.pk)
     assert list(order.events.order_by("pk").values_list("state", flat=True)) == [
         "requested",
@@ -182,17 +200,32 @@ def test_same_study_and_count_cannot_substitute_another_kit_version(team):
     assert not Shipment.objects.exists()
 
 
+@pytest.mark.requirement("KIT-015")
 def test_acceptance_time_limits_dispatch_and_preserves_minute_precision(team, monkeypatch):
     order = request_kits(team)
-    earlier = timezone.now()
-    later = earlier + timedelta(minutes=5)
+    later = timezone.now() + timedelta(minutes=5)
     monkeypatch.setattr(timezone, "now", lambda: later)
     resupply.accept(team.receiver, order)
-    with pytest.raises(ValidationError, match="acceptance"):
-        fulfill(team, order, dispatched_at=earlier)
-    assert not Shipment.objects.exists()
     minute = later.replace(second=0, microsecond=0)
+    with pytest.raises(ValidationError, match="acceptance"):
+        fulfill(team, order, dispatched_at=minute - timedelta(seconds=1))
+    assert not Shipment.objects.exists()
     assert fulfill(team, order, dispatched_at=minute).dispatched_at == minute
+
+
+@pytest.mark.requirement("KIT-017")
+def test_acceptance_does_not_reserve_stock_and_dispatch_rechecks_selected_kits(team):
+    order = request_kits(team)
+    resupply.accept(team.receiver, order)
+    first, second, third = team.kits
+    other = send(team, kits=[first])
+    with pytest.raises(ValidationError, match="no longer available"):
+        fulfill(team, order, kits=[first, second])
+    assert Shipment.objects.get() == other
+    assert resupply.orders(team.portal, portal=True).get().state == "accepted"
+    shipment = fulfill(team, order, kits=[second, third])
+    assert set(shipment.items.values_list("kit_id", flat=True)) == {second.pk, third.pk}
+    assert_request_outcome(order, "sent", team.receiver, shipment)
 
 
 def test_discard_needs_receipt_and_excludes_used_or_already_discarded_kits(team):
@@ -242,6 +275,7 @@ def test_discard_needs_receipt_and_excludes_used_or_already_discarded_kits(team)
     assert KitDiscard.objects.get().item == first
 
 
+@pytest.mark.requirement("KIT-010")
 def test_another_site_account_cannot_see_or_cancel_a_request(team):
     order = request_kits(team)
     colleague = User.objects.create_user(
@@ -255,10 +289,12 @@ def test_another_site_account_cannot_see_or_cancel_a_request(team):
     resupply.accept(team.supervisor, order)
     resupply.cancel(team.portal, order)
     assert resupply.orders(team.supervisor, portal=False).get().state == "cancelled"
+    assert_request_outcome(order, "cancelled", team.portal, None)
     with pytest.raises(ValidationError, match="no longer open"):
         fulfill(team, order)
 
 
+@pytest.mark.requirement("KIT-009")
 @pytest.mark.parametrize(
     "change", ["organization", "site", "expired", "link", "client", "inactive"]
 )
@@ -284,8 +320,11 @@ def test_current_site_grant_required_for_all_portal_writes(team, change):
         resupply.cancel(team.portal, order)
     with pytest.raises(PermissionDenied):
         resupply.discard(team.portal, shipment.items.first(), kind="damaged", reason="Split")
+    assert ResupplyRequest.objects.get() == order
+    assert order.events.get().state == "requested"
 
 
+@pytest.mark.requirement("KIT-012", "KIT-018")
 def test_roles_assignments_and_study_lock(team):
     order = request_kits(team)
     manager = staff("study_manager")
@@ -322,21 +361,31 @@ def test_roles_assignments_and_study_lock(team):
     assert resupply.orders(team.portal, portal=True).get().state == "accepted"
 
 
-def test_audit_failure_rolls_back_shipment_and_request_event(team, monkeypatch):
+@pytest.mark.requirement("KIT-019")
+def test_audit_failure_rolls_back_shipment_and_request_event_before_retry(team, monkeypatch):
     order = request_kits(team)
     resupply.accept(team.receiver, order)
 
     def fail(**kwargs):
         raise RuntimeError("No audit")
 
-    monkeypatch.setattr(resupply, "record_event", fail)
-    with pytest.raises(RuntimeError, match="No audit"):
-        fulfill(team, order)
+    with monkeypatch.context() as patch:
+        patch.setattr(resupply, "record_event", fail)
+        with pytest.raises(RuntimeError, match="No audit"):
+            fulfill(team, order)
     assert not Shipment.objects.exists()
-    assert not AuditEvent.objects.filter(action="kit.sent").exists()
+    assert not AuditEvent.objects.filter(action__in=["kit.sent", "kit.resupply_sent"]).exists()
+    assert list(shipments.available_kits(team.receiver)) == team.kits
     assert resupply.orders(team.portal, portal=True).get().state == "accepted"
 
+    shipment = fulfill(team, order)
+    assert Shipment.objects.get() == shipment
+    assert_request_outcome(order, "sent", team.receiver, shipment)
+    audit = AuditEvent.objects.get(action="kit.sent")
+    assert (audit.actor, audit.object_id) == (team.receiver, str(shipment.pk))
 
+
+@pytest.mark.requirement("KIT-020")
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_cancel_and_dispatch_cannot_both_commit(team):
     order = request_kits(team)
@@ -361,4 +410,12 @@ def test_concurrent_cancel_and_dispatch_cannot_both_commit(team):
         results = list(pool.map(compete, [False, True], timeout=30))
     assert results.count(None) == 1
     assert Shipment.objects.count() == results.count("sent")
-    assert resupply.orders(team.portal, portal=True).get().state in results
+    current = resupply.orders(team.portal, portal=True).get()
+    assert current.state in results
+    if "sent" in results:
+        shipment = Shipment.objects.get()
+        assert current.shipment_id == shipment.pk
+        assert_request_outcome(order, "sent", team.receiver, shipment)
+    else:
+        assert current.shipment_id is None
+        assert_request_outcome(order, "cancelled", team.portal, None)

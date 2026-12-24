@@ -88,6 +88,7 @@ def test_visit_and_expiry_boundaries(team, monkeypatch):
     assert read().coming == 1 and read().usable == read().expiring == 0
 
 
+@pytest.mark.requirement("KIT-010")
 def test_staff_and_portal_scope_filters_and_minimum(client, team):
     list_url = reverse("kit-resupply")
     detail = url(team, "kit-stock")
@@ -143,6 +144,7 @@ def test_staff_and_portal_scope_filters_and_minimum(client, team):
     assert client.post(url(team, "portal-kit-request"), data).status_code == 404
 
 
+@pytest.mark.requirement("KIT-016")
 def test_request_to_shipment_and_stale_address(client, team):
     client.force_login(team.portal)
     portal = url(team, "portal-kit-stock")
@@ -174,15 +176,18 @@ def test_request_to_shipment_and_stale_address(client, team):
     ClientSite.objects.filter(pk=team.link.site_id).update(city="West")
     assert b"This record changed" in client.post(fulfil, data).content
     assert not Shipment.objects.exists()
+    assert order.events.last().state == "accepted"
     data["original_state"] = client.get(fulfil).context["form"]["original_state"].value()
     result = client.post(fulfil, data)
     shipment = Shipment.objects.get()
+    assert shipment.destination == "5 Example Avenue, West"
     assert result.url == reverse("kit-shipment", args=[shipment.pk])
     client.force_login(team.portal)
     assert reverse("portal-kit-shipment", args=[shipment.pk]).encode() in client.get(portal).content
     assert stock.rows(team.receiver).get().open_requests == 0
 
 
+@pytest.mark.requirement("KIT-013")
 def test_decline_reason_and_locked_study(client, team):
     order = request_kits(team)
     client.force_login(team.supervisor)

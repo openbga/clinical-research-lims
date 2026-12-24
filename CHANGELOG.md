@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Find tests for kit resupply (2026-12-24)
+
+  The requirement report lists tests for access to kit requests, cancellations and shipment retries after an audit failure.
+
 - **Changed:** Find tests for retained specimen shipments (2026-12-24)
 
   The requirement report lists tests for packing approval, manifest downloads and follow-up on missing or damaged containers.
