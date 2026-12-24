@@ -224,6 +224,58 @@ REQUIREMENTS = {
         "Retained specimens",
         "A pending repeat requires confirmation that measurement preceded the instruction.",
     ),
+    "RET-028": (
+        "Retained specimens",
+        "Packing requires an approved shipping or return instruction.",
+    ),
+    "RET-029": (
+        "Retained specimens",
+        "A return can include only containers from the selected study site.",
+    ),
+    "RET-030": (
+        "Retained specimens",
+        "Cancelling with a reason releases the containers and preserves the original pick list.",
+    ),
+    "RET-031": (
+        "Retained specimens",
+        "Concurrent packing attempts can reserve the same containers only once.",
+    ),
+    "RET-032": (
+        "Retained specimens",
+        "Dispatch and cancellation cannot both succeed for the same shipment.",
+    ),
+    "RET-033": (
+        "Retained specimens",
+        "Dispatch after closeout records final custody and frees each packed container’s position.",
+    ),
+    "RET-034": (
+        "Retained specimens",
+        "The shipment manifest preserves the parent barcode for each aliquot.",
+    ),
+    "RET-035": (
+        "Retained specimens",
+        "Downloading a shipment manifest requires a receiving role and current study access.",
+    ),
+    "RET-036": (
+        "Retained specimens",
+        "Each manifest download records the reader and the dispatch.",
+    ),
+    "RET-037": (
+        "Retained specimens",
+        "Only shipped barcodes may be reported missing or damaged, once each.",
+    ),
+    "RET-038": (
+        "Retained specimens",
+        "Concurrent replies to one dispatch save one receipt and one audit event.",
+    ),
+    "RET-039": (
+        "Retained specimens",
+        "An audit failure leaves the dispatch open for a receipt retry.",
+    ),
+    "RET-040": (
+        "Retained specimens",
+        "Resolving a shipment discrepancy requires a reason and preserves the recipient’s reply.",
+    ),
     "RES-001": ("Results", "Numeric revisions preserve the entered decimal places and unit."),
     "RES-002": ("Results", "An account that entered any revision cannot review the request."),
     "RES-003": ("Results", "A quality hold requires a reason and prevents release."),
