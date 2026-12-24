@@ -460,6 +460,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for who can issue and revoke API tokens and how rotation affects access.
 
+- **Changed:** Find tests for repeat results (2026-12-23)
+
+  The requirement report lists tests for competing repeat entries, the observation chosen for release and study closeout.
+
 - **Changed:** Find tests for result signatures (2026-12-23)
 
   The requirement report lists tests for signature settings, password checks and retries after a failed audit entry.

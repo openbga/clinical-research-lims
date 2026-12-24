@@ -160,6 +160,38 @@ REQUIREMENTS = {
         "Results",
         "A lapse in eligibility ends access to masked results until a new grant.",
     ),
+    "RES-011": (
+        "Results",
+        "Requesting a repeat requires a result entry role and current study access.",
+    ),
+    "RES-012": (
+        "Results",
+        "An audit failure rolls back the repeat request and the study revision.",
+    ),
+    "RES-013": (
+        "Results",
+        "Competing repeat and review forms for the same result cannot both succeed.",
+    ),
+    "RES-014": (
+        "Results",
+        "Competing entries for one repeat save one observation and one submission event.",
+    ),
+    "RES-015": (
+        "Results",
+        "A pending repeat blocks handoff of a file prepared with the previous release.",
+    ),
+    "RES-016": (
+        "Results",
+        "Releasing a repeat requires the reviewer to choose an observation and give a reason.",
+    ),
+    "RES-017": (
+        "Results",
+        "The sponsor file uses the selected observation’s precision and reference limits.",
+    ),
+    "RES-018": (
+        "Results",
+        "A correction revises the selected observation without increasing the repeat count.",
+    ),
     "SIG-001": (
         "Result signatures",
         "Only administrators can change the result signature rule.",
@@ -557,5 +589,9 @@ REQUIREMENTS = {
     "CLS-011": (
         "Study closeout",
         "A lock and a competing lock or draft edit cannot both succeed.",
+    ),
+    "CLS-012": (
+        "Study closeout",
+        "A pending repeat blocks closeout even after the sponsor accepted the earlier release.",
     ),
 }
