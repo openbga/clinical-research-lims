@@ -180,6 +180,50 @@ REQUIREMENTS = {
         "Retained specimens",
         "Each inventory download records the reader and study.",
     ),
+    "RET-017": (
+        "Retained specimens",
+        "Correcting a retention rule requires the current rule and a reason.",
+    ),
+    "RET-018": (
+        "Retained specimens",
+        "An instruction for a site excludes later arrivals at that site.",
+    ),
+    "RET-019": (
+        "Retained specimens",
+        "An instruction blocks aliquoting and removal for analysis before approval.",
+    ),
+    "RET-020": (
+        "Retained specimens",
+        "Ending a study assignment prevents execution of an approved instruction.",
+    ),
+    "RET-021": (
+        "Retained specimens",
+        "Disposition approval must commit with its audit event.",
+    ),
+    "RET-022": (
+        "Retained specimens",
+        "A storage move invalidates a pending return or shipment confirmation.",
+    ),
+    "RET-023": (
+        "Retained specimens",
+        "Only one competing instruction can cover the same container.",
+    ),
+    "RET-024": (
+        "Retained specimens",
+        "Concurrent dispositions record only one final custody event per container.",
+    ),
+    "RET-025": (
+        "Retained specimens",
+        "An instruction blocks first results even if staff already previewed the CSV.",
+    ),
+    "RET-026": (
+        "Retained specimens",
+        "An instruction blocks new repeat requests but allows corrections to released results.",
+    ),
+    "RET-027": (
+        "Retained specimens",
+        "A pending repeat requires confirmation that measurement preceded the instruction.",
+    ),
     "RES-001": ("Results", "Numeric revisions preserve the entered decimal places and unit."),
     "RES-002": ("Results", "An account that entered any revision cannot review the request."),
     "RES-003": ("Results", "A quality hold requires a reason and prevents release."),

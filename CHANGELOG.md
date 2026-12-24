@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Find tests for specimen disposition (2026-12-24)
+
+  The requirement report lists tests for retention corrections, disposition approvals and limits on new results and repeats.
+
 - **Changed:** Find tests for specimen storage (2026-12-24)
 
   The requirement report lists tests for competing storage movements, barcode visibility and study inventory downloads.

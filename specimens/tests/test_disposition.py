@@ -10,9 +10,11 @@ from django.utils import timezone
 from core.models import AuditEvent
 from specimens import disposition, services, storage
 from specimens.models import (
+    DispositionApproval,
     DispositionExecution,
     DispositionItem,
     StorageBox,
+    StoragePlacement,
     StorageUnit,
 )
 from studies.locking import StudyLocked
@@ -72,6 +74,7 @@ def execute(actor, item, *, when=None, **evidence):
     )
 
 
+@pytest.mark.requirement("RET-017")
 def test_retention_correction_requires_current_terms_and_reason(
     study, manager, supervisor, receiver
 ):
@@ -99,6 +102,10 @@ def test_retention_correction_requires_current_terms_and_reason(
     event = AuditEvent.objects.get(action="retention.recorded", object_id=str(second.pk))
     assert event.actor == supervisor and event.reason == second.reason == "Revised terms"
     assert event.before == {"rule": first.pk}
+    with pytest.raises(ValidationError, match="changed"):
+        disposition.record_retention(
+            actor=manager, **values, kind="years", years=3, reason="Earlier proposal"
+        )
     values["expected_previous"] = second.pk
     final = disposition.record_retention(
         actor=manager, **values, kind="date", until=timezone.localdate(), reason="New end date"
@@ -108,6 +115,7 @@ def test_retention_correction_requires_current_terms_and_reason(
         study.retention_rules.filter(pk=first.pk).update(agreement="New")
 
 
+@pytest.mark.requirement("RET-019")
 def test_instruction_freezes_participant_and_types_including_aliquots(
     study, visit, primary, manager, receiver
 ):
@@ -140,7 +148,10 @@ def test_instruction_freezes_participant_and_types_including_aliquots(
     assert unit.placements.get().specimen == primary
 
 
-def test_scope_must_match_retained_material_in_the_selected_study(primary, manager, study):
+@pytest.mark.requirement("RET-018")
+def test_scope_must_match_retained_material_in_the_selected_study(
+    primary, manager, study, receiver
+):
     site = study.study_sites.get()
     other = make_visit(code="OTHER")
     make_specimen(other)
@@ -158,11 +169,14 @@ def test_scope_must_match_retained_material_in_the_selected_study(primary, manag
     make_specimen(make_visit(study=study))
     instruction = instruct(manager, study, site_id=site.pk, action="ship", destination="DEPOT-3")
     assert instruction.items.get().specimen == primary
-    make_specimen(make_visit(study=study, site=site.site))
-    assert instruction.items.count() == 1
+    pending = primary.visit.specimens.get(status="declared")
+    later = services.receive(actor=receiver, **(arrival(pending) | {"received_at": timezone.now()}))
+    assert later.status == "accepted"
+    assert instruction.items.get().specimen == primary
+    assert not hasattr(later, "disposition_item")
 
 
-@pytest.mark.requirement("RET-004")
+@pytest.mark.requirement("RET-004", "RET-020")
 def test_scope_and_separation_of_duties(
     primary, study, supervisor, manager, receiver, site_user, account
 ):
@@ -183,13 +197,54 @@ def test_scope_and_separation_of_duties(
     disposition.approve_instruction(actor=outsider, instruction_id=instruction.pk)
     with pytest.raises(ValidationError, match="changed"):
         disposition.approve_instruction(actor=outsider, instruction_id=instruction.pk)
-    study.members.filter(user=receiver).update(is_active=False)
+    assignment = study.members.filter(user=receiver)
+    assert assignment.update(is_active=False) == 1
     for denied in (receiver, manager, site_user):
         with pytest.raises(PermissionDenied):
             execute(denied, item, method="M1")
     assert not DispositionExecution.objects.exists()
+    assert not AuditEvent.objects.filter(action="disposition.executed").exists()
+    assignment.update(is_active=True)
+    assert execute(receiver, item, method="M1").recorded_by == receiver
 
 
+@pytest.mark.requirement("RET-021")
+def test_failed_approval_audit_leaves_instruction_pending_until_retry(
+    primary, study, manager, supervisor, receiver, monkeypatch
+):
+    instruction = instruct(manager, study)
+    item = instruction.items.get(specimen=primary)
+    record_event = disposition.record_event
+
+    def fail_after_insert(**kwargs):
+        event = record_event(**kwargs)
+        assert event.action == "disposition.approved"
+        assert DispositionApproval.objects.get().instruction == instruction
+        raise RuntimeError("audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(disposition, "record_event", fail_after_insert)
+        with pytest.raises(RuntimeError, match="audit unavailable"):
+            disposition.approve_instruction(actor=supervisor, instruction_id=instruction.pk)
+    events = AuditEvent.objects.filter(action="disposition.approved")
+    assert not DispositionApproval.objects.exists()
+    assert not events.exists()
+    with pytest.raises(ValidationError, match="approve"):
+        execute(receiver, item, method="M1")
+    assert not DispositionExecution.objects.exists()
+    assert not primary.custody_events.filter(kind="dispose").exists()
+
+    approval = disposition.approve_instruction(actor=supervisor, instruction_id=instruction.pk)
+    assert DispositionApproval.objects.get() == approval
+    assert approval.instruction == instruction and approval.approved_by == supervisor
+    event = events.get()
+    assert event.actor == supervisor and event.object_id == str(approval.pk)
+    assert event.object_type == "specimens.dispositionapproval"
+    assert event.after == {"study": study.pk, "instruction": instruction.pk}
+    assert execute(receiver, item, method="M1").recorded_by == receiver
+
+
+@pytest.mark.requirement("RET-022")
 @pytest.mark.parametrize(
     ("action", "destination", "location"),
     [("return", "", "Returned to site"), ("ship", "DEPOT-1", "Shipped")],
@@ -202,13 +257,18 @@ def test_return_or_shipment_requires_current_custody(
     item = instruction.items.select_related("specimen").get()
     with pytest.raises(ValidationError, match="only to destruction"):
         execute(supervisor, item, method="M1")
-    unit = StorageUnit.objects.create(code="UNIT", name="Storage", condition="ambient")
-    storage.store(actor=supervisor, **movement(primary), unit_id=unit.pk)
-    with pytest.raises(ValidationError, match="changed"):
-        execute(supervisor, item)
-    item.specimen.refresh_from_db()
+    for code, kind in (("UNIT-1", "store"), ("UNIT-2", "move")):
+        unit = StorageUnit.objects.create(code=code, name=code, condition="ambient")
+        event = storage.store(actor=supervisor, **movement(item.specimen), unit_id=unit.pk)
+        assert event.kind == kind
+        with pytest.raises(ValidationError, match="changed"):
+            execute(supervisor, item)
+        assert unit.placements.get().specimen == primary
+        assert primary.custody_events.last() == event
+        assert not DispositionExecution.objects.exists()
+        item.specimen.refresh_from_db()
     assert execute(supervisor, item).custody.display_location == location
-    assert not unit.placements.exists()
+    assert not StoragePlacement.objects.filter(specimen=primary).exists()
 
 
 @pytest.mark.requirement("RET-005")
@@ -284,19 +344,35 @@ def test_destroy_after_closeout_keeps_history_releases_position_and_rolls_back_o
     assert box.placements.get().specimen == new
 
 
+@pytest.mark.requirement("RET-023", "RET-024")
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_instruction_and_execution_each_commit_once(
-    study, primary, manager, supervisor, receiver
+    study, primary, manager, supervisor, receiver, account
 ):
-    outcomes = _race(lambda: instruct(manager, study), lambda: instruct(manager, study))
+    second = account("second", "study_manager")
+    study.members.create(user=second)
+    outcomes = _race(lambda: instruct(manager, study), lambda: instruct(second, study))
     assert outcomes.count("") == 1 and "already covers" in "".join(outcomes)
+    instruction = study.disposition_instructions.get()
+    assert instruction.recorded_by == (manager, second)[outcomes.index("")]
+    event = AuditEvent.objects.get(action="disposition.recorded")
+    assert event.actor == instruction.recorded_by and event.object_id == str(instruction.pk)
     item = DispositionItem.objects.select_related("specimen").get()
+    assert item.instruction == instruction and item.specimen == primary
     disposition.approve_instruction(actor=supervisor, instruction_id=item.instruction_id)
     outcomes = _race(
         lambda: execute(receiver, item, method="EX-2"),
         lambda: execute(supervisor, item, method="EX-1"),
     )
     assert outcomes.count("") == 1 and "changed" in "".join(outcomes)
-    assert DispositionExecution.objects.count() == 1
-    assert primary.custody_events.filter(kind="dispose").count() == 1
-    assert AuditEvent.objects.filter(action="disposition.executed").count() == 1
+    execution = DispositionExecution.objects.get()
+    assert execution.item == item
+    assert execution.custody == primary.custody_events.get(kind="dispose")
+    assert execution.recorded_by == (receiver, supervisor)[outcomes.index("")]
+    assert execution.method == ("EX-2", "EX-1")[outcomes.index("")]
+    event = AuditEvent.objects.get(action="disposition.executed")
+    assert event.actor == execution.recorded_by and event.object_id == str(execution.pk)
+    assert event.after["custody"] == execution.custody_id
+    custody_event = AuditEvent.objects.get(action="custody.recorded", after__kind="dispose")
+    assert custody_event.actor == execution.recorded_by
+    assert custody_event.object_id == str(execution.custody_id)
