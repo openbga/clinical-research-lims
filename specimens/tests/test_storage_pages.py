@@ -175,6 +175,11 @@ def test_unit_retirement_rechecks_boxes_added_since_confirmation(client, account
     add = route("storage-box-create", box.unit)
     assert client.post(add, {"code": "BX-2", "rows": 3, "columns": 2}).status_code == 302
     response = client.post(retire, {"reason": "EX-1", "original_state": token})
-    assert response.context["form"].non_field_errors()
+    errors = response.context["form"].non_field_errors()
+    assert "This record changed after you opened it" in str(errors)
     assert not StorageUnit.objects.get().retired
     assert box.unit.boxes.filter(retired=False).count() == 2
+    fresh = client.get(retire).context["form"]["original_state"].value()
+    assert client.post(retire, {"reason": "EX-1", "original_state": fresh}).status_code == 302
+    assert StorageUnit.objects.get().retired
+    assert box.unit.boxes.filter(retired=True).count() == 2
