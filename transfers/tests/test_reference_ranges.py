@@ -20,6 +20,7 @@ from transfers.services import prepare, record_step
 from .conftest import configure
 
 
+@pytest.mark.requirement("RNG-012")
 def test_opt_in_preserves_original_limits_and_archive_across_range_correction(db, client):
     t = make_grouped_team()
     t.scope = dict(actor=t.manager, study_id=t.study.pk)
@@ -56,7 +57,7 @@ def test_opt_in_preserves_original_limits_and_archive_across_range_correction(db
         headers=DEFAULT_HEADERS
         | {"range_indicator": "FLAG", "range_lower": "L", "range_upper": "U"},
     )
-    record_range(
+    corrected = record_range(
         **fields,
         lower=Decimal("-4.00"),
         replaces_id=limits.pk,
@@ -85,6 +86,15 @@ def test_opt_in_preserves_original_limits_and_archive_across_range_correction(db
         "A3": ("", "", ""),
         "A4": ("", "", "none"),
     }
+    record_range(
+        **fields,
+        lower=Decimal("-5.00"),
+        replaces_id=corrected.pk,
+        reason="Update lower limit again",
+        expected_version=2,
+    )
+    batch.refresh_from_db()
+    assert edc_bytes(batch, batch.rows.all()) == package
     assert edc_bytes(first, first.rows.all()) == original
 
 
