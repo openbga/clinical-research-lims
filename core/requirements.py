@@ -154,6 +154,46 @@ REQUIREMENTS = {
         "Collection kits",
         "Concurrent cancellation and dispatch save one outcome and one request audit event.",
     ),
+    "KIT-021": (
+        "Collection kits",
+        "A kit receipt date must fall between the dispatch date and today, inclusive.",
+    ),
+    "KIT-022": (
+        "Collection kits",
+        "Each kit needs an outcome and each missing or damaged kit needs a note.",
+    ),
+    "KIT-023": (
+        "Collection kits",
+        "Staff can resolve a missing or damaged kit only once and must give a reason.",
+    ),
+    "KIT-024": (
+        "Collection kits",
+        "Resolving a kit problem requires a receiving role and current study access.",
+    ),
+    "KIT-025": (
+        "Collection kits",
+        "A study lock blocks kit receipt and problem resolution.",
+    ),
+    "KIT-026": (
+        "Collection kits",
+        "Sites can read their original kit notes but cannot see staff resolution reasons.",
+    ),
+    "KIT-027": (
+        "Collection kits",
+        "Only unconfirmed kit shipments past the configured interval appear as overdue.",
+    ),
+    "KIT-028": (
+        "Collection kits",
+        "Concurrent confirmations save one site account’s complete receipt and one audit event.",
+    ),
+    "KIT-029": (
+        "Collection kits",
+        "Retrying a kit receipt after an audit failure saves each outcome and the audit once.",
+    ),
+    "KIT-030": (
+        "Collection kits",
+        "Retrying a resolution after an audit failure preserves the original kit outcome.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),

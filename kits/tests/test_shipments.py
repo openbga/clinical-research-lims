@@ -14,6 +14,7 @@ from django.utils import timezone
 
 from accounts.models import User
 from clients.models import Client, ClientSite, PortalAccess
+from core.audit import record_event
 from core.models import AuditEvent
 from kits import assembly, definitions, services, shipments
 from kits.models import (
@@ -98,6 +99,7 @@ def receive(team, shipment, actor=None, **changes):
     return shipments.confirm(actor or team.portal, shipment, **(fields | changes))
 
 
+@pytest.mark.requirement("KIT-023")
 def test_dispatch_receipt_and_resolution_keep_the_original_evidence(team):
     assert list(shipments.destinations(team.receiver)) == [team.link]
     assert list(shipments.available_kits(team.supervisor)) == team.kits
@@ -244,6 +246,7 @@ def test_dispatch_uses_current_study_and_directory(team, target):
     assert not Shipment.objects.exists()
 
 
+@pytest.mark.requirement("KIT-022")
 def test_date_selection_and_receipt_validation(team, settings):
     now = timezone.now()
     for choice in [
@@ -261,9 +264,6 @@ def test_date_selection_and_receipt_validation(team, settings):
     shipment = send(team, kits=team.kits[:2])
     assert list(shipments.available_kits(team.receiver)) == team.kits[2:]
     first, second = shipment.items.all()
-    for day in (-1, 1):
-        with pytest.raises(ValidationError, match="receipt date"):
-            receive(team, shipment, received_on=timezone.localdate() + timedelta(days=day))
     received = ("received", "")
     for bad in [
         {},
@@ -271,12 +271,28 @@ def test_date_selection_and_receipt_validation(team, settings):
         {second.pk: received, 0: received},
         {first.pk: ("unknown", ""), second.pk: received},
         {first.pk: ("missing", " "), second.pk: received},
+        {first.pk: ("damaged", ""), second.pk: received},
         {first.pk: ("damaged", "x" * 501), second.pk: received},
     ]:
         with pytest.raises(ValidationError):
             receive(team, shipment, outcomes=bad)
     assert not ShipmentReceipt.objects.exists()
     assert not ShipmentOutcome.objects.exists()
+    assert not AuditEvent.objects.filter(action="kit.confirmed").exists()
+
+
+@pytest.mark.requirement("KIT-021")
+@pytest.mark.parametrize("offset", [0, 1, 2], ids=["dispatch", "between", "today"])
+def test_receipt_dates_from_dispatch_through_today(team, monkeypatch, offset):
+    shipment = send(team)
+    dispatched = timezone.localdate(shipment.dispatched_at)
+    now = timezone.localtime(shipment.dispatched_at) + timedelta(days=2)
+    monkeypatch.setattr(timezone, "now", lambda: now)
+    for day in (dispatched - timedelta(days=1), timezone.localdate() + timedelta(days=1)):
+        with pytest.raises(ValidationError, match="receipt date"):
+            receive(team, shipment, received_on=day)
+    day = dispatched + timedelta(days=offset)
+    assert receive(team, shipment, received_on=day).received_on == day
 
 
 @pytest.mark.parametrize(
@@ -303,6 +319,7 @@ def test_portal_needs_a_current_grant_and_active_link(team, change):
     assert not ShipmentReceipt.objects.exists()
 
 
+@pytest.mark.requirement("KIT-024", "KIT-025")
 def test_all_changes_require_current_scope_and_open_study(team):
     shipment = send(team, kits=team.kits[:1])
     problem = shipment.items.get()
@@ -364,3 +381,118 @@ def test_concurrent_dispatches_do_not_split_or_duplicate_stock(team):
     assert results.count(True) == 1
     assert Shipment.objects.get().items.count() == 3
     assert AuditEvent.objects.filter(action="kit.sent").count() == 1
+
+
+def assert_receipt(shipment, actor, outcomes):
+    receipt = ShipmentReceipt.objects.get(shipment=shipment)
+    assert receipt.confirmed_by == actor
+    assert {row.item_id: (row.state, row.note) for row in ShipmentOutcome.objects.all()} == outcomes
+    event = AuditEvent.objects.get(action="kit.confirmed")
+    assert (event.object_type, event.object_id, event.actor) == (
+        "kits.shipment",
+        str(shipment.pk),
+        actor,
+    )
+    assert event.after["confirmed_by"] == actor.pk
+    assert event.after["received_on"] == receipt.received_on.isoformat()
+    rows = event.after["outcomes"]
+    assert len(rows) == len(outcomes)
+    assert {row["item"]: (row["state"], row["note"]) for row in rows} == outcomes
+
+
+@pytest.mark.requirement("KIT-028")
+@pytest.mark.django_db(transaction=True)
+def test_concurrent_confirmations_keep_one_complete_site_submission(team):
+    shipment = send(team)
+    other = User.objects.create_user("second", "second@example.invalid", client=team.portal.client)
+    grant = PortalAccess.objects.create(user=other, client=other.client)
+    grant.sites.add(team.link.site)
+    first, second, third = shipment.items.all()
+    submissions = {
+        team.portal: {
+            first.pk: ("missing", "Box short"),
+            second.pk: ("received", ""),
+            third.pk: ("damaged", "Split cap"),
+        },
+        other: {
+            first.pk: ("received", ""),
+            second.pk: ("damaged", "Broken lid"),
+            third.pk: ("missing", "Not in box"),
+        },
+    }
+    ready = Barrier(2, timeout=10)
+
+    def compete(actor):
+        try:
+            ready.wait()
+            receive(team, shipment, actor, outcomes=submissions[actor])
+            return actor
+        except ValidationError as exc:
+            assert "already been confirmed" in str(exc)
+            return None
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(compete, submissions, timeout=30))
+    assert results.count(None) == 1
+    winner = next(actor for actor in results if actor is not None)
+    assert_receipt(shipment, winner, submissions[winner])
+
+
+def fail_after_audit(**kwargs):
+    record_event(**kwargs)
+    raise RuntimeError("Audit interrupted")
+
+
+@pytest.mark.requirement("KIT-029")
+def test_receipt_audit_failure_rolls_back_all_outcomes_before_retry(team, monkeypatch):
+    shipment = send(team)
+    first, second, third = shipment.items.all()
+    outcomes = {
+        first.pk: ("received", ""),
+        second.pk: ("missing", "Box short"),
+        third.pk: ("damaged", "Broken cover"),
+    }
+    with monkeypatch.context() as patch:
+        patch.setattr(shipments, "record_event", fail_after_audit)
+        with pytest.raises(RuntimeError, match="Audit interrupted"):
+            receive(team, shipment, outcomes=outcomes)
+    assert not ShipmentReceipt.objects.exists()
+    assert not ShipmentOutcome.objects.exists()
+    assert not AuditEvent.objects.filter(action="kit.confirmed").exists()
+
+    receive(team, shipment, outcomes=outcomes)
+    assert_receipt(shipment, team.portal, outcomes)
+
+
+@pytest.mark.requirement("KIT-030")
+def test_resolution_audit_failure_leaves_the_site_evidence_intact_for_retry(team, monkeypatch):
+    shipment = send(team, kits=team.kits[:1])
+    item = shipment.items.get()
+    outcomes = {item.pk: ("damaged", "Split cap")}
+    receive(team, shipment, outcomes=outcomes)
+    with monkeypatch.context() as patch:
+        patch.setattr(shipments, "record_event", fail_after_audit)
+        with pytest.raises(RuntimeError, match="Audit interrupted"):
+            shipments.resolve(team.receiver, item, reason="Replacement pending")
+    assert not ShipmentResolution.objects.exists()
+    assert not AuditEvent.objects.filter(action="kit.resolved").exists()
+    assert_receipt(shipment, team.portal, outcomes)
+
+    shipments.resolve(team.supervisor, item, reason="Replacement sent")
+    resolution = ShipmentResolution.objects.get()
+    assert (resolution.item, resolution.actor, resolution.reason) == (
+        item,
+        team.supervisor,
+        "Replacement sent",
+    )
+    event = AuditEvent.objects.get(action="kit.resolved")
+    assert (event.object_type, event.object_id, event.actor, event.reason) == (
+        "kits.shipment",
+        str(shipment.pk),
+        team.supervisor,
+        resolution.reason,
+    )
+    assert event.after["item"] == item.pk
+    assert_receipt(shipment, team.portal, outcomes)
