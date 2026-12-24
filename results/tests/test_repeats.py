@@ -82,12 +82,14 @@ def test_repeat_suspends_release_and_freezes_selected_value_and_limits(team, cli
     assert not old.events.filter(action="sent").exists()
     record_step(**scope, transfer_id=old.pk, action="void", reason="Repeat requested")
     assert preview(team.manager, team.study) is None
+    # More fractional digits than a timestamp so we can check the entire CSV for this value.
+    repeat_value = "2.551234567"
     with pytest.raises(ValidationError, match="changed"):
-        enter(team, first, "2.55")
+        enter(team, first, repeat_value)
     with pytest.raises(ValidationError, match="changed"):
-        enter(team, first, "2.55", repeat=repeat, token=amend)
+        enter(team, first, repeat_value, repeat=repeat, token=amend)
     limits(team, lower="2.60", upper="3", replaces=version, version=1)
-    second = enter(team, first, "2.55", repeat=repeat)
+    second = enter(team, first, repeat_value, repeat=repeat)
     assert (second.observation, second.repeat_count, second.revision) == (2, 1, 2)
     assert not released_results(team.manager).exists()
     review = dict(
@@ -108,7 +110,7 @@ def test_repeat_suspends_release_and_freezes_selected_value_and_limits(team, cli
     assert exported["RELEASE"] == str(second.pk)
     assert (exported["RESULT"], exported["N"]) == ("3.4000", "1")
     assert (exported["L"], exported["U"], exported["FLAG"]) == ("1.00", "3.40", "within")
-    assert second.value not in exported.values()
+    assert repeat_value.encode() not in content
     assert old.rows.get().cells["repeat_count"] == "0"
 
 
