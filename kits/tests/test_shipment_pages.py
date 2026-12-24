@@ -80,6 +80,7 @@ def test_lookups_scope_and_paging(client, team):
     assert not client.get(filters).json()["results"]
 
 
+@pytest.mark.requirement("KIT-027")
 def test_overdue_threshold_filters_and_receipt(client, team, settings, monkeypatch):
     shipment = send(team)
     client.force_login(team.receiver)
@@ -101,6 +102,7 @@ def test_overdue_threshold_filters_and_receipt(client, team, settings, monkeypat
     assert rows(client.get(url, {"status": "confirmed"})) == [shipment.pk]
 
 
+@pytest.mark.requirement("KIT-006", "KIT-026")
 def test_scope_on_lists_records_and_actions(client, team):
     shipment = send(team)
     first, *rest = shipment.items.all()
