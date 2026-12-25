@@ -1,7 +1,7 @@
 """One immutable kit code per container, independent site questions and hold decisions."""
 
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from threading import Barrier
 
 import pytest
@@ -61,10 +61,12 @@ def resolve(team, issue, **changes):
     return services.resolve_query(**(fields | changes))
 
 
+@pytest.mark.requirement("KIT-068")
 def test_site_dispatch_links_both_lines_and_preserves_receiving_scope(team, client, account):
     send(team)
     declare(team)
     assert team.kits[0].status == "Used"
+    assert team.visit.specimens.count() == len(team.codes) == 2
     client.force_login(team.receiver)
     assert (
         team.kits[0].code
@@ -119,6 +121,7 @@ def test_reserved_codes_cannot_cross_study_or_be_reused_for_aliquots(team):
     assert not another.specimens.exists()
 
 
+@pytest.mark.requirement("KIT-071", "KIT-073", "KIT-075")
 def test_mismatch_and_unsent_kit_need_separate_reviews_and_reject_is_final(team, client):
     declare(team, barcodes=dict(zip(team.codes, reversed(team.codes.values()), strict=True)))
     item = receive(team, team.visit.specimens.first())
@@ -137,6 +140,8 @@ def test_mismatch_and_unsent_kit_need_separate_reviews_and_reject_is_final(team,
     services.answer_query(actor=team.portal, discrepancy_id=site.pk, answer="Checking")
     with pytest.raises(ValidationError, match="changed"):
         resolve(team, site)
+    site.refresh_from_db()
+    assert site.answer == "Checking" and site.resolved_at is None
     with pytest.raises(ValidationError, match="reason"):
         resolve(team, mismatch, reason=" ")
     with pytest.raises(ValidationError, match="decision"):
@@ -152,6 +157,7 @@ def test_mismatch_and_unsent_kit_need_separate_reviews_and_reject_is_final(team,
     assert item.status == "rejected" and not eligible_specimens().exists()
 
 
+@pytest.mark.requirement("KIT-072")
 @pytest.mark.parametrize("kit_first", [True, False])
 def test_setting_at_receipt_and_timing_hold_both_gate_acceptance(team, client, kit_first):
     declare(
@@ -184,16 +190,38 @@ def test_setting_at_receipt_and_timing_hold_both_gate_acceptance(team, client, k
     )
 
 
-@pytest.mark.parametrize("collected", [False, True])
-def test_expiry_uses_collection_through_printed_day_or_dispatch(team, monkeypatch, collected):
-    send(team)
-    expiry = team.batch.expiry
-    day = timezone.localdate()
-    now = timezone.now() + timedelta(days=(expiry - day).days + 1)
-    monkeypatch.setattr(timezone, "now", lambda: now)
-    declare(team, collected_at=now - timedelta(days=1) if collected else None)
+@pytest.mark.requirement("KIT-072")
+def test_accepting_a_mismatch_leaves_the_site_question_on_hold(team):
+    declare(team, barcodes=dict(zip(team.codes, reversed(team.codes.values()), strict=True)))
     item = receive(team, team.visit.specimens.first())
-    assert item.discrepancies.filter(kind=Kind.KIT_EXPIRED).exists() is (not collected)
+    mismatch = item.discrepancies.get(kind=Kind.KIT_MISMATCH)
+    site = item.discrepancies.get(kind=Kind.KIT_SITE)
+    resolve(team, mismatch)
+    item.refresh_from_db()
+    assert item.status == "kit" and not eligible_specimens().exists()
+    with pytest.raises(ValidationError, match="changed"):
+        resolve(team, site)
+    site.refresh_from_db()
+    assert site.resolved_at is None
+    resolve(team, site)
+    assert eligible_specimens().get() == item
+
+
+@pytest.mark.requirement("KIT-070")
+@pytest.mark.parametrize("collected", [False, True])
+@pytest.mark.parametrize("days_after_expiry", [0, 1])
+def test_expiry_uses_collection_through_printed_day_or_dispatch(
+    team, monkeypatch, collected, days_after_expiry
+):
+    send(team)
+    day = team.batch.expiry + timedelta(days=days_after_expiry)
+    when = datetime.combine(day, time(12), tzinfo=timezone.get_current_timezone())
+    dispatch = when + timedelta(days=1) if collected else when
+    receipt = dispatch + timedelta(days=1)
+    monkeypatch.setattr(timezone, "now", lambda: receipt)
+    declare(team, collected_at=when if collected else None, dispatched_at=dispatch)
+    item = receive(team, team.visit.specimens.first())
+    assert item.discrepancies.filter(kind=Kind.KIT_EXPIRED).exists() is (days_after_expiry > 0)
 
 
 def test_unsuitable_and_extra_arrivals_cannot_be_released_by_kit_review(team):
@@ -219,6 +247,7 @@ def test_unsuitable_and_extra_arrivals_cannot_be_released_by_kit_review(team):
         assert item.status == "held"
 
 
+@pytest.mark.requirement("KIT-069")
 @pytest.mark.django_db(transaction=True)
 def test_simultaneous_declarations_use_each_code_once(team):
     other = make_visit(team.supervisor, study=team.link.study)
@@ -241,9 +270,13 @@ def test_simultaneous_declarations_use_each_code_once(team):
             pool.map(submit, [(team.receiver, team.visit), (team.supervisor, other)], timeout=30)
         )
     assert sum(outcomes) == 1
-    assert Specimen.objects.filter(kit_container__isnull=False).count() == 2
+    winner = [team.visit, other][outcomes.index(True)]
+    links = list(Specimen.objects.values_list("visit_id", "kit_container_id"))
+    assert len(links) == 2
+    assert set(links) == {(winner.pk, code.pk) for code in team.kits[0].containers.all()}
 
 
+@pytest.mark.requirement("KIT-071")
 def test_other_site_and_prior_protocol_are_separate_problems(team):
     from studies.tests.factories import amend_result_formats
 
@@ -286,3 +319,96 @@ def test_failed_audit_rolls_back_link_and_hold(team, monkeypatch):
         receive(team, item)
     item.refresh_from_db()
     assert item.status == "declared" and not item.discrepancies.exists()
+
+
+@pytest.fixture
+def kit_hold(team):
+    declare(team)
+    item = receive(team, team.visit.specimens.first())
+    issue = item.discrepancies.get()
+    assert item.status == "kit" and issue.kind == Kind.KIT_SITE
+    return item, issue
+
+
+def assert_kit_decision(item, issue, actor, decision):
+    item.refresh_from_db()
+    issue.refresh_from_db()
+    assert item.status == decision
+    assert issue.resolved_at and issue.resolved_by == actor and issue.resolution == "Verified"
+    resolved = AuditEvent.objects.get(action="discrepancy.resolved")
+    reviewed = AuditEvent.objects.get(action="specimen.kit_reviewed")
+    assert resolved.actor == reviewed.actor == actor
+    assert resolved.object_id == str(issue.pk) and resolved.after["kit_decision"] == decision
+    assert reviewed.object_id == str(item.pk) and reviewed.before["status"] == "kit"
+    assert reviewed.after["status"] == decision
+
+
+@pytest.mark.requirement("KIT-074")
+def test_kit_decision_rechecks_role_and_study_assignment(team, kit_hold, account):
+    item, issue = kit_hold
+    analyst = account("analyst", "analyst")
+    study = team.link.study
+    study.members.create(user=analyst)
+    study.members.filter(user=team.receiver).update(is_active=False)
+    for actor in (team.portal, analyst, team.receiver):
+        with pytest.raises(PermissionDenied):
+            resolve(team, issue, actor=actor)
+    resolve(team, issue, actor=team.supervisor)
+    assert_kit_decision(item, issue, team.supervisor, "accepted")
+
+
+@pytest.mark.requirement("KIT-076")
+@pytest.mark.django_db(transaction=True)
+def test_competing_kit_decisions_record_one_outcome(team, kit_hold):
+    item, issue = kit_hold
+    ready = Barrier(2, timeout=10)
+
+    def decide(actor, decision):
+        try:
+            ready.wait()
+            resolve(team, issue, actor=actor, decision=decision)
+            return True
+        except ValidationError as error:
+            assert "changed" in str(error)
+            return False
+        finally:
+            connections.close_all()
+
+    actors = [team.receiver, team.supervisor]
+    decisions = ["accepted", "rejected"]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(decide, actors, decisions, timeout=30))
+    assert outcomes.count(True) == 1
+    winner = outcomes.index(True)
+    assert_kit_decision(item, issue, actors[winner], decisions[winner])
+
+
+@pytest.mark.requirement("KIT-077")
+@pytest.mark.parametrize("decision", ["accepted", "rejected"])
+def test_kit_decision_rolls_back_with_its_audit_and_can_be_retried(
+    team, kit_hold, monkeypatch, decision
+):
+    item, issue = kit_hold
+    revisions = item.revision, issue.revision
+    record = services.record_event
+
+    def fail(**kwargs):
+        event = record(**kwargs)
+        if event.action == "specimen.kit_reviewed":
+            raise RuntimeError("Audit failed")
+        return event
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            resolve(team, issue, decision=decision)
+    item.refresh_from_db()
+    issue.refresh_from_db()
+    assert (item.revision, issue.revision) == revisions
+    assert item.status == "kit" and issue.resolved_at is None
+    assert not AuditEvent.objects.filter(
+        action__in=["discrepancy.resolved", "specimen.kit_reviewed"]
+    ).exists()
+
+    resolve(team, issue, decision=decision)
+    assert_kit_decision(item, issue, team.receiver, decision)

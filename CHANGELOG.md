@@ -452,6 +452,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for simultaneous label requests, reprint reasons and retries after audit failures.
 
+- **Changed:** Find tests for kit tracing and holds (2026-12-25)
+
+  The requirement report lists tests for container links, competing kit decisions and retries after audit failures.
+
 - **Changed:** Find tests for visit kit approvals (2026-12-25)
 
   The requirement report lists tests for competing kit approvals, retirement and retries after audit failures.
