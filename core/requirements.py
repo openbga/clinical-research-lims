@@ -216,6 +216,31 @@ REQUIREMENTS = {
         "Collection kits",
         "Retrying after an audit failure saves one discard and one matching audit event.",
     ),
+    "KIT-038": (
+        "Collection kits",
+        "Reviewing a kit batch requires a receiving role and current study access.",
+    ),
+    "KIT-039": (
+        "Collection kits",
+        "A study lock blocks both approval and rejection of a kit batch.",
+    ),
+    "KIT-040": (
+        "Collection kits",
+        "A new lot number or expiry blocks approval and leaves the batch record intact.",
+    ),
+    "KIT-041": ("Collection kits", "A withdrawn lot blocks kit batch approval."),
+    "KIT-042": (
+        "Collection kits",
+        "Batch rejection requires a reason and leaves codes reserved and stock deducted.",
+    ),
+    "KIT-043": (
+        "Collection kits",
+        "Competing batch reviews save one decision and one matching audit event.",
+    ),
+    "KIT-044": (
+        "Collection kits",
+        "Retrying a batch review after an audit failure saves one decision and one audit event.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),
