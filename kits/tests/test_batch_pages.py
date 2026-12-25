@@ -44,6 +44,7 @@ def setup(client):
     return supervisor, receiver, kit, lot
 
 
+@pytest.mark.requirement("KIT-055")
 def test_assembly_form_defaults_stale_choices_and_label_sheet(client, setup):
     supervisor, receiver, kit, lot = setup
     assert b"Assemble kits" in client.get(reverse("kit-batches")).content
@@ -91,6 +92,7 @@ def test_assembly_form_defaults_stale_choices_and_label_sheet(client, setup):
     assert assembly.history(batch).count() == 4
 
 
+@pytest.mark.requirement("KIT-053", "KIT-054")
 def test_scope_withdrawal_and_closeout(client, setup):
     supervisor, receiver, kit, lot = setup
     batch = assembly.assemble(

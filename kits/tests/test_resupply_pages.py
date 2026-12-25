@@ -32,7 +32,14 @@ def url(team, name):
 
 
 @pytest.mark.requirement("KIT-035")
-def test_counts_by_kit_and_site_through_dispatch_and_discard(team, client):
+@pytest.mark.parametrize(
+    "reprint",
+    [
+        pytest.param(False, id="first-issue"),
+        pytest.param(True, id="reprint", marks=pytest.mark.requirement("KIT-059")),
+    ],
+)
+def test_counts_by_kit_and_site_through_dispatch_and_discard(team, client, reprint):
     def counts():
         row = stock.rows(team.portal, portal=True).get()
         return row.usable, row.expiring, row.used, row.discarded, row.coming, row.shortage
@@ -42,6 +49,9 @@ def test_counts_by_kit_and_site_through_dispatch_and_discard(team, client):
     receive(team, shipment)
     assert counts() == (3, 3, 0, 0, 1, False)
     a, b, c = team.kits
+    original = [a.pk, b.pk, c.pk]
+    if reprint:
+        assert assembly.issue_labels(team.receiver, team.batch) == original
     first, second = a.containers.select_related("line")
     dispatch(
         actor=team.portal,
@@ -57,7 +67,13 @@ def test_counts_by_kit_and_site_through_dispatch_and_discard(team, client):
     assert b"Check the kit code" in client.post(endpoint, data).content
     assert client.post(endpoint, {**data, "code": b.code}).status_code == 302
     assert counts() == (1, 1, 1, 1, 0, False)
-    assert assembly.issue_labels(team.receiver, team.batch) == [c.pk]
+    if reprint:
+        assert assembly.issue_labels(team.receiver, team.batch, reason="Sheet damaged") == [c.pk]
+        history = assembly.history(team.batch)
+        assert history.get(action="kit.labels").after["kits"] == original
+        assert history.get(action="kit.reprint").after["kits"] == [c.pk]
+    else:
+        assert assembly.issue_labels(team.receiver, team.batch) == [c.pk]
     assert b"Discarded" in client.get(reverse("portal-kit-shipment", args=[shipment.pk])).content
     services.change_state(
         actor=team.supervisor, lot_id=team.lot.pk, state=Lot.State.WITHDRAWN, reason="Check lot"
