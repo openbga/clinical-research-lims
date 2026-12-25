@@ -14,6 +14,7 @@ from specimens.models import Discrepancy, Specimen
 from studies.models import Visit
 
 
+@pytest.mark.requirement("KIT-067")
 @pytest.mark.django_db
 def test_baseline_kits_follow_the_published_plan(monkeypatch, client):
     monkeypatch.setenv("DEMO_PASSWORD", "example-demo-test-only")
@@ -22,7 +23,7 @@ def test_baseline_kits_follow_the_published_plan(monkeypatch, client):
     call_command("seed_demo", verbosity=0)
     assert KitDefinition.objects.count() == 2
 
-    for participant, version in [("A-004", 1), ("A-005", 2)]:
+    for participant, version, other_version in [("A-004", 1, 2), ("A-005", 2, 1)]:
         visit = Visit.objects.get(participant__code=participant, plan__day=1)
         kit = current_kit(visit.plan)
         assert kit.code == "AUR-BASE" and kit.version == version
@@ -40,6 +41,7 @@ def test_baseline_kits_follow_the_published_plan(monkeypatch, client):
         assert response.status_code == 200
         page = strip_tags(response.content.decode())
         assert f"AUR-BASE · Version {version}" in page
+        assert f"AUR-BASE · Version {other_version}" not in page
         assert kit.agreement not in page and "Requisition sheet" not in page
         client.force_login(User.objects.get(username="demo_client"))
         assert client.get(url).status_code == 404

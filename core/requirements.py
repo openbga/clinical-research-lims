@@ -301,6 +301,38 @@ REQUIREMENTS = {
         "Collection kits",
         "Reprints omit used and discarded kits and preserve the original sheet’s kit list.",
     ),
+    "KIT-060": (
+        "Collection kits",
+        "Kit approval and retirement require a study manager or supervisor with study access.",
+    ),
+    "KIT-061": (
+        "Collection kits",
+        "A study lock blocks changes to kit definitions.",
+    ),
+    "KIT-062": (
+        "Collection kits",
+        "Adding a component invalidates an earlier approval form.",
+    ),
+    "KIT-063": (
+        "Collection kits",
+        "Kit approvals and retirements require a reason recorded with the decision maker.",
+    ),
+    "KIT-064": (
+        "Collection kits",
+        "A retired kit version cannot be approved again.",
+    ),
+    "KIT-065": (
+        "Collection kits",
+        "Competing approvals for one visit plan save one approved kit and one audit event.",
+    ),
+    "KIT-066": (
+        "Collection kits",
+        "Retrying kit approval or retirement after an audit failure records the decision once.",
+    ),
+    "KIT-067": (
+        "Collection kits",
+        "After an amendment, sites see the approved kit version for each visit’s original plan.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),
