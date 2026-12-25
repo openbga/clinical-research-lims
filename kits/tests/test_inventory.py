@@ -288,6 +288,7 @@ def test_laboratory_roles_on_reads_forms_and_services(client, receiver, material
     data = {field.name: field.value() for field in form.hidden_fields()}
     receiver.groups.set(study_manager.groups.all())
     assert client.post(adjust, {**data, "quantity": "1", "reason": "Count"}).status_code == 403
+    receiver.groups.clear()
     with pytest.raises(PermissionDenied):
         services.adjust_stock(actor=receiver, lot_id=lot.pk, quantity=Decimal("1"), reason="Count")
     lot.refresh_from_db()
