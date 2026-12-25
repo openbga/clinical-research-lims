@@ -10,6 +10,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import DatabaseError, connections, transaction
 from django.utils import timezone
 
+from accounts.models import User
 from core.models import AuditEvent
 from kits import assembly, definitions, services
 from kits.models import BatchReview, CodeReservation, KitBatch, Lot, Material
@@ -148,6 +149,7 @@ def test_unavailable_lot_is_hidden_and_refused(supervisor, receiver, kit, lot, s
     assert not KitBatch.objects.exists()
 
 
+@pytest.mark.requirement("KIT-038", "KIT-039")
 def test_each_write_requires_role_assignment_and_open_study(supervisor, receiver, kit, lot, batch):
     manager = staff("study_manager")
     kit.study.members.create(user=manager)
@@ -158,7 +160,10 @@ def test_each_write_requires_role_assignment_and_open_study(supervisor, receiver
         with pytest.raises(PermissionDenied):
             assembly.review(account, batch, accepted=True)
         with pytest.raises(PermissionDenied):
+            assembly.review(account, batch, accepted=False, reason="Wrong labels")
+        with pytest.raises(PermissionDenied):
             assembly.issue_labels(account, batch)
+    kit.study.members.filter(user=supervisor).update(is_active=True)
     StudyCloseout.objects.create(
         study=kit.study, actor=manager, revision=1, locked=True, checklist={}, reason="Done"
     )
@@ -167,7 +172,12 @@ def test_each_write_requires_role_assignment_and_open_study(supervisor, receiver
     with pytest.raises(StudyLocked):
         assembly.review(receiver, batch, accepted=True)
     with pytest.raises(StudyLocked):
+        assembly.review(supervisor, batch, accepted=True)
+    with pytest.raises(StudyLocked):
+        assembly.review(supervisor, batch, accepted=False, reason="Wrong labels")
+    with pytest.raises(StudyLocked):
         assembly.issue_labels(receiver, batch)
+    assert not BatchReview.objects.exists()
     assert assembly.history(batch).count() == 1
 
 
@@ -202,6 +212,89 @@ def test_independent_check_reprint_and_history(batch, supervisor, receiver):
         batch.kits.get().containers.all().delete()
 
 
+@pytest.mark.requirement("KIT-040")
+@pytest.mark.parametrize("field", ["number", "expiry"])
+def test_lot_correction_blocks_approval_and_preserves_batch(supervisor, batch, lot, field):
+    services.correct_lot(
+        actor=supervisor,
+        lot_id=lot.pk,
+        number="CAP-2" if field == "number" else lot.number,
+        expiry=lot.expiry + timedelta(days=1) if field == "expiry" else lot.expiry,
+        received=lot.received,
+        reference=lot.reference,
+        reason="Checked supplier record",
+    )
+    with pytest.raises(ValidationError, match="lot changed"):
+        assembly.review(supervisor, batch, accepted=True)
+    batch.refresh_from_db()
+    assert batch.expiry == lot.expiry
+    assert list(batch.components.values_list("number", "expiry")) == [(lot.number, lot.expiry)] * 3
+    assert not BatchReview.objects.exists()
+    assert assembly.history(batch).get().action == "kit.assembled"
+
+
+def assert_review(batch, actor, accepted, reason):
+    decision = BatchReview.objects.get(batch=batch)
+    assert (decision.reviewer, decision.accepted, decision.reason) == (actor, accepted, reason)
+    event = assembly.history(batch).get(action__in=["kit.checked", "kit.rejected"])
+    assert event.action == ("kit.checked" if accepted else "kit.rejected")
+    assert (event.actor, event.reason) == (actor, reason)
+    assert (event.after["id"], event.after["batch"]) == (decision.pk, batch.pk)
+    assert (event.after["reviewer"], event.after["accepted"]) == (actor.pk, accepted)
+    assert event.after["reason"] == reason
+
+
+@pytest.mark.requirement("KIT-043")
+@pytest.mark.django_db(transaction=True)
+def test_competing_approval_and_rejection_save_only_the_winning_review(supervisor, receiver, batch):
+    other = User.objects.create_user("second-receiver", "second@example.invalid")
+    other.groups.set(receiver.groups.all())
+    batch.definition.study.members.create(user=other)
+    ready = Barrier(2, timeout=10)
+
+    def review(actor, accepted, reason):
+        try:
+            ready.wait()
+            assembly.review(actor, batch, accepted=accepted, reason=reason)
+            return True
+        except ValidationError as error:
+            assert "already reviewed" in str(error)
+            return False
+        finally:
+            connections.close_all()
+
+    attempts = [(supervisor, True, ""), (other, False, "Wrong labels")]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(review, *attempt) for attempt in attempts]
+        outcomes = [future.result(timeout=30) for future in futures]
+    assert outcomes.count(True) == 1
+    assert_review(batch, *attempts[outcomes.index(True)])
+
+
+@pytest.mark.requirement("KIT-044")
+@pytest.mark.parametrize(
+    ("accepted", "reason"), [(True, ""), (False, "Wrong labels")], ids=["approve", "reject"]
+)
+def test_batch_review_and_audit_roll_back_together_before_retry(
+    supervisor, batch, monkeypatch, accepted, reason
+):
+    record = assembly.record_event
+
+    def fail(**kwargs):
+        record(**kwargs)
+        raise RuntimeError("Audit failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(assembly, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            assembly.review(supervisor, batch, accepted=accepted, reason=reason)
+    assert not BatchReview.objects.exists()
+    assert assembly.history(batch).get().action == "kit.assembled"
+
+    assembly.review(supervisor, batch, accepted=accepted, reason=reason)
+    assert_review(batch, supervisor, accepted, reason)
+
+
 def register(visit, receiver, barcode):
     first, second = visit.requirements()
     dispatch(
@@ -213,11 +306,12 @@ def register(visit, receiver, barcode):
     )
 
 
+@pytest.mark.requirement("KIT-041", "KIT-042")
 def test_recalled_lot_blocks_check_and_void_codes_stay_reserved(
     supervisor, receiver, batch, lot, visit
 ):
     item = batch.kits.get()
-    codes = [item.code, item.containers.first().code.lower()]
+    codes = [item.code, *(code.lower() for code in item.containers.values_list("code", flat=True))]
     services.change_state(actor=supervisor, lot_id=lot.pk, state="withdrawn", reason="Recall")
     with pytest.raises(ValidationError, match="unavailable"):
         assembly.review(supervisor, batch, accepted=True)
@@ -227,7 +321,10 @@ def test_recalled_lot_blocks_check_and_void_codes_stay_reserved(
         with pytest.raises(ValidationError, match="unavailable"):
             register(visit, receiver, code)
     assembly.review(supervisor, batch, accepted=False, reason="Recall")
-    assert assembly.history(batch).get(action="kit.rejected").reason == "Recall"
+    assert_review(batch, supervisor, False, "Recall")
+    assert set(CodeReservation.objects.values_list("barcode", flat=True)) == {
+        code.upper() for code in codes
+    }
     with pytest.raises(ValidationError, match="void"):
         assembly.issue_labels(receiver, batch)
     for code in codes:
