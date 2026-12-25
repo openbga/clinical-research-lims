@@ -149,7 +149,7 @@ def test_unavailable_lot_is_hidden_and_refused(supervisor, receiver, kit, lot, s
     assert not KitBatch.objects.exists()
 
 
-@pytest.mark.requirement("KIT-038", "KIT-039")
+@pytest.mark.requirement("KIT-038", "KIT-039", "KIT-053", "KIT-054")
 def test_each_write_requires_role_assignment_and_open_study(supervisor, receiver, kit, lot, batch):
     manager = staff("study_manager")
     kit.study.members.create(user=manager)
@@ -181,7 +181,7 @@ def test_each_write_requires_role_assignment_and_open_study(supervisor, receiver
     assert assembly.history(batch).count() == 1
 
 
-@pytest.mark.requirement("KIT-003")
+@pytest.mark.requirement("KIT-003", "KIT-056")
 def test_independent_check_reprint_and_history(batch, supervisor, receiver):
     assert batch.status == "Assembled"
     assembly.issue_labels(receiver, batch)
@@ -210,6 +210,77 @@ def test_independent_check_reprint_and_history(batch, supervisor, receiver):
         batch.components.update(number="Changed")
     with pytest.raises(DatabaseError), transaction.atomic():
         batch.kits.get().containers.all().delete()
+
+
+@pytest.mark.requirement("KIT-057")
+@pytest.mark.django_db(transaction=True)
+def test_competing_first_label_requests_require_a_reason_for_the_second_sheet(
+    batch, supervisor, receiver
+):
+    ids = [batch.kits.get().pk]
+    ready = Barrier(2, timeout=10)
+
+    def issue(actor):
+        try:
+            ready.wait()
+            return assembly.issue_labels(actor, batch)
+        except ValidationError as error:
+            assert "reason" in error.message_dict
+            return None
+        finally:
+            connections.close_all()
+
+    actors = [receiver, supervisor]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(issue, actors, timeout=30))
+    assert outcomes.count(ids) == outcomes.count(None) == 1
+    winner, other = actors[outcomes.index(ids)], actors[outcomes.index(None)]
+    events = assembly.history(batch).filter(action__in=["kit.labels", "kit.reprint"])
+    first = events.get()
+    assert (first.action, first.actor, first.reason, first.after["kits"]) == (
+        "kit.labels",
+        winner,
+        "",
+        ids,
+    )
+
+    assert assembly.issue_labels(other, batch, reason="Sheet damaged") == ids
+    reprint = events.exclude(pk=first.pk).get()
+    assert (reprint.action, reprint.actor, reprint.reason, reprint.after["kits"]) == (
+        "kit.reprint",
+        other,
+        "Sheet damaged",
+        ids,
+    )
+
+
+@pytest.mark.requirement("KIT-058")
+@pytest.mark.parametrize("action", ["kit.labels", "kit.reprint"])
+def test_label_audit_failure_leaves_the_same_action_available_for_retry(
+    batch, receiver, supervisor, monkeypatch, action
+):
+    reason = ""
+    if action == "kit.reprint":
+        assembly.issue_labels(receiver, batch)
+        reason = "Sheet damaged"
+    previous = list(assembly.history(batch))
+    record = assembly.record_event
+
+    def fail(**kwargs):
+        record(**kwargs)
+        raise RuntimeError("Audit failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(assembly, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            assembly.issue_labels(supervisor, batch, reason=reason)
+    assert list(assembly.history(batch)) == previous
+
+    ids = assembly.issue_labels(supervisor, batch, reason=reason)
+    assert ids == [batch.kits.get().pk]
+    event = assembly.history(batch).get(action=action)
+    assert (event.actor, event.reason, event.after["kits"]) == (supervisor, reason, ids)
+    assert list(assembly.history(batch)) == [*previous, event]
 
 
 @pytest.mark.requirement("KIT-040")
@@ -306,7 +377,7 @@ def register(visit, receiver, barcode):
     )
 
 
-@pytest.mark.requirement("KIT-041", "KIT-042")
+@pytest.mark.requirement("KIT-041", "KIT-042", "KIT-055")
 def test_recalled_lot_blocks_check_and_void_codes_stay_reserved(
     supervisor, receiver, batch, lot, visit
 ):

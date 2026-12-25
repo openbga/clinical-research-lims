@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-24)
+## December 2026 (2026-12-14 to 2026-12-25)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Changed:** Find tests for kit labels (2026-12-25)
+
+  The requirement report lists tests for simultaneous label requests, reprint reasons and retries after audit failures.
 
 - **Changed:** Find tests for kit batch reviews (2026-12-24)
 

@@ -273,6 +273,34 @@ REQUIREMENTS = {
         "Collection kits",
         "Retrying a stock adjustment after an audit failure saves one count and one audit event.",
     ),
+    "KIT-053": (
+        "Collection kits",
+        "Issuing kit labels requires a receiving role and current study access.",
+    ),
+    "KIT-054": (
+        "Collection kits",
+        "A study lock blocks kit label issuance.",
+    ),
+    "KIT-055": (
+        "Collection kits",
+        "Staff cannot issue or reprint labels for a rejected batch.",
+    ),
+    "KIT-056": (
+        "Collection kits",
+        "Each label reprint requires a reason recorded with the operator.",
+    ),
+    "KIT-057": (
+        "Collection kits",
+        "Only one concurrent request can issue a batch’s first label sheet without a reason.",
+    ),
+    "KIT-058": (
+        "Collection kits",
+        "Retrying a label issue or reprint after an audit failure records it exactly once.",
+    ),
+    "KIT-059": (
+        "Collection kits",
+        "Reprints omit used and discarded kits and preserve the original sheet’s kit list.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),
