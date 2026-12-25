@@ -216,9 +216,10 @@ def test_expiry_uses_collection_through_printed_day_or_dispatch(
     send(team)
     day = team.batch.expiry + timedelta(days=days_after_expiry)
     when = datetime.combine(day, time(12), tzinfo=timezone.get_current_timezone())
-    now = when + timedelta(days=1) if collected else when
-    monkeypatch.setattr(timezone, "now", lambda: now)
-    declare(team, collected_at=when if collected else None)
+    dispatch = when + timedelta(days=1) if collected else when
+    receipt = dispatch + timedelta(days=1)
+    monkeypatch.setattr(timezone, "now", lambda: receipt)
+    declare(team, collected_at=when if collected else None, dispatched_at=dispatch)
     item = receive(team, team.visit.specimens.first())
     assert item.discrepancies.filter(kind=Kind.KIT_EXPIRED).exists() is (days_after_expiry > 0)
 
