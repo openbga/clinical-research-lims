@@ -88,6 +88,31 @@ def test_one_line_per_published_container(manager, plan, material):
         KitLine.objects.create(definition=kit, container=shared, material=material, quantity=1)
 
 
+@pytest.mark.requirement("KIT-062")
+def test_stale_approval_keeps_the_reason_and_leaves_the_changed_kit_in_draft(
+    client, manager, material, draft
+):
+    client.force_login(manager)
+    url = reverse("kit-definition-approve", args=[draft.pk])
+    revision = client.get(url).context["form"]["expected_revision"].value()
+    definitions.add_component(
+        manager,
+        draft,
+        expected_revision=1,
+        material=material,
+        quantity=Decimal("1"),
+        reason="Add a spare cap",
+    )
+    response = client.post(url, {"expected_revision": revision, "reason": "Checked first draft"})
+    assert response.status_code == 200
+    assert b"record changed" in response.content and b"Checked first draft" in response.content
+    draft.refresh_from_db()
+    assert (draft.state, draft.revision) == ("draft", 2)
+    assert draft.lines.get(container=None).quantity == Decimal("1")
+    assert not AuditEvent.objects.filter(action="kit.approved").exists()
+
+
+@pytest.mark.requirement("KIT-060", "KIT-062", "KIT-064")
 def test_versions_approval_history_and_exact_quantities(manager, material, draft):
     plan = draft.plan
     assert definitions.current_kit(plan) is None
@@ -200,11 +225,13 @@ def test_reject_bad_quantity_and_roll_back(manager, plan, material, bad):
     )
 
 
+@pytest.mark.requirement("KIT-060", "KIT-061")
 def test_scope_and_locked_study(client, manager, draft, material):
     study = draft.study
     overview = reverse("study-kits", args=[study.pk])
     create = reverse("kit-definition-create", args=[draft.plan_id])
     approve = reverse("kit-definition-approve", args=[draft.pk])
+    retire = reverse("kit-definition-retire", args=[draft.pk])
     receiver = staff("client_services")
     study.members.create(user=receiver)
     outsider = staff("supervisor")
@@ -213,15 +240,23 @@ def test_scope_and_locked_study(client, manager, draft, material):
         client.force_login(account)
         assert client.get(overview).status_code == status
         assert client.get(create).status_code == status
-        assert client.post(approve, {"reason": "No", "expected_revision": 1}).status_code == status
-        with pytest.raises(PermissionDenied):
-            definitions.approve_definition(account, draft, expected_revision=1, reason="No")
+        for url in (approve, retire):
+            assert client.post(url, {"reason": "No", "expected_revision": 1}).status_code == status
+        for decide in (definitions.approve_definition, definitions.retire_definition):
+            with pytest.raises(PermissionDenied):
+                decide(account, draft, expected_revision=1, reason="No")
         with pytest.raises(PermissionDenied):
             definitions.create_definition(account, draft.plan, **values(draft.plan, material))
     client.force_login(manager)
     assert client.get(overview, {"kit": "999999"}).status_code == 404
     assert client.get(overview).status_code == 200
     assert AccessRecord.objects.filter(kind=AccessKind.HISTORY).exists()
+    assignment = study.members.filter(user=manager)
+    assignment.update(is_active=False)
+    for decide in (definitions.approve_definition, definitions.retire_definition):
+        with pytest.raises(PermissionDenied):
+            decide(manager, draft, expected_revision=1, reason="Assignment ended")
+    assignment.update(is_active=True)
     StudyCloseout.objects.create(
         study=study, actor=manager, revision=1, locked=True, checklist={}, reason="Done"
     )
@@ -238,6 +273,7 @@ def test_scope_and_locked_study(client, manager, draft, material):
             manager, draft, expected_revision=1, material=material, quantity=Decimal(1), reason="No"
         )
     assert KitDefinition.objects.get().revision == 1
+    assert AuditEvent.objects.filter(object_type="kits.kitdefinition").get().action == "kit.drafted"
 
 
 def test_lookup_and_stale_selection(client, manager, plan, material):
@@ -267,6 +303,7 @@ def test_lookup_and_stale_selection(client, manager, plan, material):
     assert not KitDefinition.objects.exists()
 
 
+@pytest.mark.requirement("KIT-065")
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_approvals_leave_one_kit_and_one_decision(manager, draft, material):
     other = definitions.create_definition(manager, draft.plan, **values(draft.plan, material))
@@ -285,9 +322,66 @@ def test_concurrent_approvals_leave_one_kit_and_one_decision(manager, draft, mat
             connections.close_all()
         return True
 
+    actors = [manager, supervisor]
+    kits = [draft, other]
     with ThreadPoolExecutor(max_workers=2) as pool:
-        outcomes = list(pool.map(approve, [manager, supervisor], [draft, other], timeout=30))
+        outcomes = list(pool.map(approve, actors, kits, timeout=30))
     assert outcomes.count(True) == 1
-    winner = definitions.current_kit(draft.plan)
-    assert AuditEvent.objects.get(action="kit.approved").object_id == str(winner.pk)
-    assert KitDefinition.objects.filter(state="draft").count() == 1
+    winner = outcomes.index(True)
+    assert definitions.current_kit(draft.plan) == kits[winner]
+    remaining = KitDefinition.objects.get(state="draft")
+    assert remaining == kits[outcomes.index(False)] and remaining.revision == 1
+    event = AuditEvent.objects.get(action="kit.approved")
+    assert (event.actor, event.object_id, event.reason) == (
+        actors[winner],
+        str(kits[winner].pk),
+        "Reviewed",
+    )
+    assert (event.before["state"], event.after["state"]) == ("draft", "approved")
+
+
+@pytest.mark.requirement("KIT-063", "KIT-066")
+@pytest.mark.parametrize(
+    ("decide", "action", "state"),
+    [
+        (definitions.approve_definition, "kit.approved", "approved"),
+        (definitions.retire_definition, "kit.retired", "retired"),
+    ],
+    ids=["approve", "retire"],
+)
+def test_kit_decision_requires_a_reason_and_rolls_back_with_its_audit(
+    manager, draft, monkeypatch, decide, action, state
+):
+    kit = draft
+    if state == "retired":
+        kit = definitions.approve_definition(manager, draft, expected_revision=1, reason="Checked")
+    supervisor = staff("supervisor")
+    kit.study.members.create(user=supervisor)
+    original = (kit.state, kit.revision)
+    history = AuditEvent.objects.filter(object_type="kits.kitdefinition", object_id=str(kit.pk))
+    previous = set(history)
+    with pytest.raises(ValidationError, match="reason"):
+        decide(supervisor, kit, expected_revision=kit.revision, reason=" ")
+
+    record = definitions.record_event
+
+    def fail(**kwargs):
+        record(**kwargs)
+        raise RuntimeError("Audit failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(definitions, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            decide(supervisor, kit, expected_revision=kit.revision, reason="Agreement updated")
+    kit.refresh_from_db()
+    assert (kit.state, kit.revision) == original
+    assert set(history.all()) == previous
+
+    decide(supervisor, kit, expected_revision=kit.revision, reason="Agreement updated")
+    kit.refresh_from_db()
+    assert (kit.state, kit.revision) == (state, original[1] + 1)
+    event = history.get(action=action)
+    assert (event.actor, event.reason) == (supervisor, "Agreement updated")
+    assert (event.before["state"], event.before["revision"]) == original
+    assert (event.after["state"], event.after["revision"]) == (kit.state, kit.revision)
+    assert set(history.all()) == previous | {event}
