@@ -51,6 +51,7 @@ def test_baseline_kits_follow_the_published_plan(monkeypatch, client):
     assert response.status_code == 200 and b"AUR-BASE" not in response.content
 
 
+@pytest.mark.requirement("KIT-070")
 @pytest.mark.django_db
 def test_kit_receipts_before_and_after_expiry(monkeypatch):
     monkeypatch.setenv("DEMO_PASSWORD", "example-demo-test-only")

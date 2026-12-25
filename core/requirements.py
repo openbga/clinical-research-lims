@@ -333,6 +333,46 @@ REQUIREMENTS = {
         "Collection kits",
         "After an amendment, sites see the approved kit version for each visit’s original plan.",
     ),
+    "KIT-068": (
+        "Collection kits",
+        "Site dispatch records an immutable link to each declared kit container and audits it.",
+    ),
+    "KIT-069": (
+        "Collection kits",
+        "Competing visit declarations can use the same kit container only once.",
+    ),
+    "KIT-070": (
+        "Collection kits",
+        "Kit expiry checks use the collection date if known, otherwise the dispatch date.",
+    ),
+    "KIT-071": (
+        "Collection kits",
+        "A container mismatch and a kit not sent to the site raise separate questions.",
+    ),
+    "KIT-072": (
+        "Collection kits",
+        "Accepting one kit or timing issue leaves other holds in place.",
+    ),
+    "KIT-073": (
+        "Collection kits",
+        "Rejecting a container over a kit problem is final.",
+    ),
+    "KIT-074": (
+        "Collection kits",
+        "A kit hold decision requires a receiving role and current study access.",
+    ),
+    "KIT-075": (
+        "Collection kits",
+        "A site reply invalidates a pending decision on that kit problem.",
+    ),
+    "KIT-076": (
+        "Collection kits",
+        "Competing decisions on a kit hold record only the winning decision and its audit.",
+    ),
+    "KIT-077": (
+        "Collection kits",
+        "Retrying a kit decision after an audit failure resolves the hold exactly once.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),
