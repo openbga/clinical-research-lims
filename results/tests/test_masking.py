@@ -263,6 +263,7 @@ def test_protection_across_versions_preserves_normal_work_and_independent_review
     assert not released_results(team.manager).exists()
 
 
+@pytest.mark.requirement("RES-021")
 def test_csv_checks_the_resolved_test_before_any_observation_and_audits_only_previews(
     team, sibling, decide, client, monkeypatch
 ):

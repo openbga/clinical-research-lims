@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Find tests for CSV result imports (2026-12-25)
+
+  The requirement report lists tests for masked results, competing CSV imports and retries after audit failures.
+
 - **Changed:** Find tests for kit labels (2026-12-25)
 
   The requirement report lists tests for simultaneous label requests, reprint reasons and retries after audit failures.
