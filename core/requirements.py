@@ -241,6 +241,38 @@ REQUIREMENTS = {
         "Collection kits",
         "Retrying a batch review after an audit failure saves one decision and one audit event.",
     ),
+    "KIT-045": (
+        "Collection kits",
+        "The first lot receipt fixes the material’s unit and expiry rule.",
+    ),
+    "KIT-046": (
+        "Collection kits",
+        "Stock adjustments require a current receiving role.",
+    ),
+    "KIT-047": (
+        "Collection kits",
+        "Available stock excludes quarantined, withdrawn and expired lots.",
+    ),
+    "KIT-048": (
+        "Collection kits",
+        "Adjusting a quarantined lot’s stock preserves its status and quarantine reason.",
+    ),
+    "KIT-049": (
+        "Collection kits",
+        "A stock adjustment requires a reason and cannot leave a negative quantity.",
+    ),
+    "KIT-050": (
+        "Collection kits",
+        "A stale stock form keeps the entered count without overwriting the saved count.",
+    ),
+    "KIT-051": (
+        "Collection kits",
+        "Competing counts for the same lot revision save one count and one audit event.",
+    ),
+    "KIT-052": (
+        "Collection kits",
+        "Retrying a stock adjustment after an audit failure saves one count and one audit event.",
+    ),
     "POR-001": ("Site portal", "The portal home hides other organizations and their contacts."),
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),

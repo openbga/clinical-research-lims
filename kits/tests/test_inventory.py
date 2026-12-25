@@ -1,12 +1,14 @@
 """Inventory belongs to the laboratory. Role checks and history follow every change."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from decimal import Decimal
+from threading import Barrier
 
 import pytest
 from django.contrib.auth.models import Group
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, connections, transaction
 from django.urls import reverse
 from django.utils import timezone
 
@@ -125,30 +127,92 @@ def test_corrections_preserve_original_values_and_require_reasons(
         assert text in page.content.decode()
 
 
-def test_adjustment_is_exact_zero_is_used_up_and_audit_failure_rolls_back(
-    receiver, lot, monkeypatch
-):
-    change = dict(actor=receiver, lot_id=lot.pk, quantity=Decimal("0"))
-    with pytest.raises(ValidationError, match="reason"):
-        services.adjust_stock(**change, reason="  ")
-    with pytest.raises(ValidationError):
-        services.adjust_stock(**{**change, "quantity": Decimal("-0.001")}, reason="Bad count")
+@pytest.mark.requirement("KIT-048")
+def test_recount_keeps_quarantine_and_its_reason(supervisor, receiver, lot):
+    services.change_state(
+        actor=supervisor, lot_id=lot.pk, state=Lot.State.QUARANTINED, reason="Seal check"
+    )
+    services.adjust_stock(
+        actor=receiver, lot_id=lot.pk, quantity=Decimal("8.125"), reason="Recount"
+    )
+    lot.refresh_from_db()
+    assert lot.quantity == Decimal("8.125")
+    assert (lot.state, lot.state_reason) == (Lot.State.QUARANTINED, "Seal check")
+
+
+def assert_adjustment(lot, actor, quantity, reason):
+    lot.refresh_from_db()
+    assert (lot.quantity, lot.revision) == (quantity, 2)
+    event = AuditEvent.objects.get(action="kit.stock_adjusted")
+    assert (event.object_type, event.object_id) == ("kits.lot", str(lot.pk))
+    assert (event.actor, event.reason) == (actor, reason)
+    assert event.before["quantity"] == "12.625" and Decimal(event.after["quantity"]) == quantity
+
+
+@pytest.mark.requirement("KIT-051")
+@pytest.mark.django_db(transaction=True)
+def test_competing_counts_save_only_one_adjustment(supervisor, receiver, lot):
+    token = record_token(lot)
+    ready = Barrier(2, timeout=10)
+
+    def adjust(actor, quantity, reason):
+        try:
+            ready.wait()
+            services.adjust_stock(
+                actor=actor, lot_id=lot.pk, quantity=quantity, reason=reason, original_state=token
+            )
+            return True
+        except ValidationError as error:
+            assert "This record changed" in str(error)
+            return False
+        finally:
+            connections.close_all()
+
+    counts = [(receiver, Decimal("4.125"), "Recount"), (supervisor, Decimal("7.500"), "Damage")]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(adjust, *count) for count in counts]
+        outcomes = [future.result(timeout=30) for future in futures]
+    assert outcomes.count(True) == 1
+    assert_adjustment(lot, *counts[outcomes.index(True)])
+
+
+@pytest.mark.requirement("KIT-052")
+def test_stock_adjustment_and_audit_roll_back_together_before_retry(receiver, lot, monkeypatch):
+    change = dict(
+        actor=receiver,
+        lot_id=lot.pk,
+        quantity=Decimal("3.125"),
+        reason="Recount",
+        original_state=record_token(lot),
+    )
+    record = services.record_event
 
     def fail(**kwargs):
+        record(**kwargs)
         raise RuntimeError("audit unavailable")
 
     with monkeypatch.context() as patch:
         patch.setattr(services, "record_event", fail)
         with pytest.raises(RuntimeError, match="audit unavailable"):
-            services.adjust_stock(**change, reason="Count")
+            services.adjust_stock(**change)
     lot.refresh_from_db()
     assert lot.quantity == Decimal("12.625") and lot.revision == 1
+    assert not AuditEvent.objects.filter(action="kit.stock_adjusted").exists()
+
+    services.adjust_stock(**change)
+    assert_adjustment(lot, receiver, change["quantity"], change["reason"])
+
+
+@pytest.mark.requirement("KIT-049")
+def test_adjustment_requires_reason_and_allows_zero_but_not_negative_stock(receiver, lot):
+    change = dict(actor=receiver, lot_id=lot.pk, quantity=Decimal("0"))
+    with pytest.raises(ValidationError, match="reason"):
+        services.adjust_stock(**change, reason="  ")
+    with pytest.raises(ValidationError, match="quantity"):
+        services.adjust_stock(**{**change, "quantity": Decimal("-0.001")}, reason="Bad count")
     services.adjust_stock(**change, reason="Damaged")
-    lot.refresh_from_db()
+    assert_adjustment(lot, receiver, Decimal("0"), "Damaged")
     assert lot.stock_status(timezone.localdate()) == "Used up"
-    event = AuditEvent.objects.get(action="kit.stock_adjusted")
-    assert event.before["quantity"] == "12.625" and Decimal(event.after["quantity"]) == 0
-    assert event.actor == receiver and event.reason == "Damaged"
     for data in ({"quantity": -1}, {"state": Lot.State.WITHDRAWN, "state_reason": ""}):
         with pytest.raises(IntegrityError), transaction.atomic():
             Lot.objects.filter(pk=lot.pk).update(**data)
@@ -186,6 +250,7 @@ def test_stale_material_and_lot_forms_cannot_overwrite_new_decisions(
     assert AuditEvent.objects.filter(action="kit.status_changed", actor=supervisor).count() == 3
 
 
+@pytest.mark.requirement("KIT-046")
 def test_laboratory_roles_on_reads_forms_and_services(client, receiver, material, lot, receipt):
     overview = reverse("kit-materials")
     detail = reverse("kit-material", args=[material.pk])
@@ -199,6 +264,10 @@ def test_laboratory_roles_on_reads_forms_and_services(client, receiver, material
     assert client.post(receive, receipt).status_code == 403
     with pytest.raises(PermissionDenied):
         services.receive_lot(actor=study_manager, **receipt)
+    with pytest.raises(PermissionDenied):
+        services.adjust_stock(
+            actor=study_manager, lot_id=lot.pk, quantity=Decimal("1"), reason="Count"
+        )
     client.force_login(receiver)
     assert client.get(receive).status_code == 200
     assert client.post(change_status, {"state": "withdrawn", "reason": "Review"}).status_code == 403
@@ -213,16 +282,38 @@ def test_laboratory_roles_on_reads_forms_and_services(client, receiver, material
         client.force_login(outsider)
         for path in (overview, detail, record, receive):
             assert client.get(path).status_code == 403
+    adjust = reverse("kit-stock-adjust", args=[lot.pk])
+    client.force_login(receiver)
+    form = client.get(adjust).context["form"]
+    data = {field.name: field.value() for field in form.hidden_fields()}
+    receiver.groups.set(study_manager.groups.all())
+    assert client.post(adjust, {**data, "quantity": "1", "reason": "Count"}).status_code == 403
     receiver.groups.clear()
     with pytest.raises(PermissionDenied):
         services.adjust_stock(actor=receiver, lot_id=lot.pk, quantity=Decimal("1"), reason="Count")
+    lot.refresh_from_db()
+    assert lot.quantity == receipt["quantity"]
+    assert not AuditEvent.objects.filter(action="kit.stock_adjusted").exists()
 
 
+@pytest.mark.requirement("KIT-047")
 def test_expiry_window_and_stock_exclusions(client, supervisor, receiver, settings, receipt):
     today = timezone.localdate()
-    for number, days in [("Today", 0), ("Held", 1), ("Gone", 10), ("Limit", 60), ("Later", 61)]:
+    for number, days, count in [
+        ("Today", 0, "1"),
+        ("Held", 1, "2"),
+        ("Gone", 10, "4"),
+        ("Limit", 60, "12.625"),
+        ("Later", 61, "8"),
+    ]:
         lot = services.receive_lot(
-            actor=receiver, **{**receipt, "number": number, "expiry": today + timedelta(days=days)}
+            actor=receiver,
+            **{
+                **receipt,
+                "number": number,
+                "expiry": today + timedelta(days=days),
+                "quantity": Decimal(count),
+            },
         )
         if number == "Today":
             assert lot.stock_status(today) == "Expired"
@@ -244,13 +335,14 @@ def test_expiry_window_and_stock_exclusions(client, supervisor, receiver, settin
     page = client.get(overview)
     assert [lot.number for lot in page.context["expiring"]] == ["Held", "Limit"]
     (stock,) = page.context["materials"]
-    assert stock.on_hand == Decimal("50.500")
+    assert stock.on_hand == Decimal("23.625")
     assert stock.available == Decimal("12.625")
     settings.KIT_EXPIRY_DAYS = 30
     page = client.get(overview)
     assert [lot.number for lot in page.context["expiring"]] == ["Held"]
 
 
+@pytest.mark.requirement("KIT-046", "KIT-050")
 def test_stock_form_requires_a_reason_and_keeps_stale_input(client, receiver, lot):
     client.force_login(receiver)
     url = reverse("kit-stock-adjust", args=[lot.pk])
@@ -263,8 +355,7 @@ def test_stock_form_requires_a_reason_and_keeps_stale_input(client, receiver, lo
     data["quantity"] = "3.125"
     stale = client.post(url, data)
     assert b"This record changed" in stale.content and b"3.125" in stale.content
-    lot.refresh_from_db()
-    assert lot.quantity == Decimal("5.625")
+    assert_adjustment(lot, receiver, Decimal("5.625"), "Recount")
 
 
 def test_overview_query_budget(client, receiver, receipt, django_assert_max_num_queries):
@@ -277,6 +368,7 @@ def test_overview_query_budget(client, receiver, receipt, django_assert_max_num_
         assert client.get(reverse("kit-materials")).status_code == 200
 
 
+@pytest.mark.requirement("KIT-045")
 def test_first_receipt_locks_unit_and_expiry_and_invalidates_open_edit(
     client, supervisor, receiver, material, receipt
 ):
@@ -295,6 +387,10 @@ def test_first_receipt_locks_unit_and_expiry_and_invalidates_open_edit(
     assert form.fields["expires"].disabled and form.fields["unit"].disabled
     with pytest.raises(ValidationError, match="unit"):
         services.save_material(actor=supervisor, material_id=material.pk, expires=True, **data)
+    with pytest.raises(ValidationError, match="expiry"):
+        services.save_material(
+            actor=supervisor, material_id=material.pk, expires=False, **{**data, "unit": "roll"}
+        )
     assert not AuditEvent.objects.filter(action="kit.material_corrected").exists()
 
     # A later correction opened after receipt posts neither disabled field.
