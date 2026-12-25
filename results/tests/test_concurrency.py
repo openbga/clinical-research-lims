@@ -69,6 +69,7 @@ def test_simultaneous_entries_and_reviews_are_serialized(team):
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("RES-028")
 def test_import_and_manual_entry_cannot_both_record_the_same_specimen(team):
     second = make_specimen(
         team.visit, barcode="EX-456", requirement=team.visit.requirements().last()
@@ -91,11 +92,59 @@ def test_import_and_manual_entry_cannot_both_record_the_same_specimen(team):
     refused, saved = _race(manual_entry, lambda: confirm_import(actor=team.analyst, token=token))
     assert saved == "saved"
     if "Line 3" in refused:
-        assert Result.objects.get().entered_by == team.supervisor
+        manual = Result.objects.get()
+        assert (manual.entered_by, manual.specimen, manual.value) == (
+            team.supervisor,
+            second,
+            "3.50",
+        )
     else:
         assert "changed" in refused
-        assert Result.objects.filter(entered_by=team.analyst).count() == 2
+        first, last = Result.objects.order_by("pk")
+        assert first.entered_by == last.entered_by == team.analyst
+        assert (first.specimen, first.value) == (team.specimen, "1.50")
+        assert (last.specimen, last.value) == (second, "2.50")
     assert AuditEvent.objects.filter(action="result.submitted").count() == Result.objects.count()
+    assert StudyActivity.objects.get(study=team.study).revision == 1
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("RES-029")
+def test_overlapping_csv_imports_save_only_the_winning_file():
+    team = make_grouped_team()
+    # Each file starts with a different test. Only the last row competes for the same request.
+    _, analyst_token = preview_import(
+        actor=team.analyst,
+        study_id=team.study.pk,
+        content=HEADER + b"EX-123,MX2,,007,pass,\nEX-123,MX1,AU,1.50,pass,\n",
+    )
+    _, supervisor_token = preview_import(
+        actor=team.supervisor,
+        study_id=team.study.pk,
+        content=HEADER + b"EX-123,MX3,,Band A,pass,\nEX-123,MX1,AU,2.50,pass,\n",
+    )
+
+    refused, saved = _race(
+        lambda: confirm_import(actor=team.analyst, token=analyst_token),
+        lambda: confirm_import(actor=team.supervisor, token=supervisor_token),
+    )
+    assert "Line 3" in refused and saved == "saved"
+    first, shared = Result.objects.order_by("pk")
+    expected = {
+        team.analyst.pk: ("MX2", "007", "1.50"),
+        team.supervisor.pk: ("MX3", "Band A", "2.50"),
+    }
+    assert first.entered_by_id == shared.entered_by_id and shared.test_code == "MX1"
+    assert (first.test_code, first.value, shared.value) == expected[shared.entered_by_id]
+    events = AuditEvent.objects.filter(action="result.submitted")
+    assert len(events) == 2
+    assert all(event.actor_id == shared.entered_by_id for event in events)
+    assert {(event.object_id, event.after["line"]) for event in events} == {
+        (str(first.pk), 2),
+        (str(shared.pk), 3),
+    }
+    assert len({event.after["csv_batch"] for event in events}) == 1
+    assert StudyActivity.objects.get(study=team.study).revision == 1
 
 
 @pytest.mark.django_db(transaction=True)

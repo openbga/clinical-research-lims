@@ -591,6 +591,50 @@ REQUIREMENTS = {
         "Results",
         "A correction revises the selected observation without increasing the repeat count.",
     ),
+    "RES-019": (
+        "Results",
+        "CSV confirmation requires the original uploader and current study access.",
+    ),
+    "RES-020": (
+        "Results",
+        "An altered or expired CSV preview cannot submit results.",
+    ),
+    "RES-021": (
+        "Results",
+        "If a test is masked for the uploader, CSV preview stops before checking any values.",
+    ),
+    "RES-022": (
+        "Results",
+        "A CSV preview identifies the line that repeats a barcode and test code pair.",
+    ),
+    "RES-023": (
+        "Results",
+        "CSV import preserves decimal places, leading zeros in codes and qualitative text.",
+    ),
+    "RES-024": (
+        "Results",
+        "If one specimen becomes ineligible after preview, the whole CSV import stops.",
+    ),
+    "RES-025": (
+        "Results",
+        "CSV confirmation submits first results without releasing them.",
+    ),
+    "RES-026": (
+        "Results",
+        "Each CSV submission event identifies the batch and line without the value or reason.",
+    ),
+    "RES-027": (
+        "Results",
+        "An audit failure rolls back the CSV import so a valid preview can be retried.",
+    ),
+    "RES-028": (
+        "Results",
+        "A competing manual entry cannot cause a partial CSV import.",
+    ),
+    "RES-029": (
+        "Results",
+        "When two CSV imports compete for one request, only one complete file is saved.",
+    ),
     "RNG-001": (
         "Reference ranges",
         "Range changes require study access and a study manager or supervisor role.",

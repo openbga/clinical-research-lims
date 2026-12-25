@@ -206,6 +206,7 @@ def test_mixed_preview_validates_every_line_and_rechecks_signed_values(mixed):
     assert not Result.objects.exists()
 
 
+@pytest.mark.requirement("RES-023")
 def test_import_view_confirms_a_mixed_file_and_preserves_the_signed_values(mixed, client):
     client.force_login(mixed.analyst)
     url = reverse("result-import")

@@ -14,7 +14,7 @@ from results.selectors import released_results
 from results.tests.factories import release_result
 from specimens.models import Discrepancy
 from specimens.tests.factories import make_specimen
-from studies.models import StudyMember
+from studies.models import StudyActivity, StudyMember
 from studies.tests.factories import make_visit
 
 FIRST = b"EX-123,MX1,AU,-0.012300,pass,\r\n"
@@ -58,6 +58,7 @@ def test_file_structure_and_limits(content, message):
         csv_entry.read_rows(content)
 
 
+@pytest.mark.requirement("RES-022")
 def test_row_errors_are_numbered_and_do_not_disclose_other_studies(team, second):
     foreign = make_specimen(make_visit(code="OTHER"), barcode="FOREIGN-01")
     with pytest.raises(ValidationError) as error:
@@ -84,6 +85,7 @@ def test_row_errors_are_numbered_and_do_not_disclose_other_studies(team, second)
     assert not Result.objects.exists()
 
 
+@pytest.mark.requirement("RES-025", "RES-026")
 def test_confirm_checks_again_and_records_one_event_per_row_without_values(team, second):
     rows, token = services.preview_import(
         actor=team.analyst,
@@ -93,24 +95,36 @@ def test_confirm_checks_again_and_records_one_event_per_row_without_values(team,
     assert len(rows) == 2
     assert not Result.objects.exists()
     assert services.confirm_import(actor=team.analyst, token=token) == 2
-    passed, held = Result.objects.order_by("pk")
-    assert (passed.specimen, passed.value, passed.unit) == (team.specimen, "-0.012300", "AU")
-    assert held.specimen == second and held.qc == "hold"
-    assert held.reason == "QC record incomplete, await source"
-    assert all(entry.entered_by == team.analyst and entry.revision == 1 for entry in [passed, held])
-    assert not ResultReview.objects.exists() and not released_results(team.manager).exists()
-    # Audit IDs are random UUIDs. Match each event to the result it actually describes.
-    events = AuditEvent.objects.filter(action="result.submitted")
-    assert len(events) == 2
-    by_result = {event.object_id: event.after for event in events}
-    first, last = by_result[str(passed.pk)], by_result[str(held.pk)]
-    assert first == {"revision": 1, "qc": "pass", "line": 2, "csv_batch": last["csv_batch"]}
-    assert last == {"revision": 1, "qc": "hold", "line": 3, "csv_batch": first["csv_batch"]}
+    assert_imported_batch(team, second)
     with pytest.raises(ValidationError, match="no specimen"):
         services.confirm_import(actor=team.analyst, token=token)
     assert Result.objects.count() == 2
 
 
+def assert_imported_batch(team, second):
+    passed, held = Result.objects.order_by("pk")
+    assert (passed.specimen, passed.value, passed.unit) == (team.specimen, "-0.012300", "AU")
+    assert (held.specimen, held.value, held.unit) == (second, "3.840", "AU")
+    assert (passed.qc, held.qc) == ("pass", "hold")
+    assert held.reason == "QC record incomplete, await source"
+    assert all(entry.entered_by == team.analyst and entry.revision == 1 for entry in [passed, held])
+    assert not ResultReview.objects.exists() and not released_results(team.manager).exists()
+    assert StudyActivity.objects.get(study=team.study).revision == 1
+    # Audit IDs are random UUIDs. Match each event to the result it actually describes.
+    events = AuditEvent.objects.filter(action="result.submitted")
+    assert len(events) == 2
+    assert all(
+        event.actor_id == team.analyst.pk and not event.before and not event.reason
+        for event in events
+    )
+    by_result = {event.object_id: event.after for event in events}
+    first, last = by_result[str(passed.pk)], by_result[str(held.pk)]
+    assert first["csv_batch"]
+    assert first == {"revision": 1, "qc": "pass", "line": 2, "csv_batch": last["csv_batch"]}
+    assert last == {"revision": 1, "qc": "hold", "line": 3, "csv_batch": first["csv_batch"]}
+
+
+@pytest.mark.requirement("RES-024")
 def test_reuses_first_entry_rules_for_changed_eligibility_and_superseded_previews(team, second):
     _, token = preview(team, FIRST + SECOND)
     second.revision += 1
@@ -124,6 +138,7 @@ def test_reuses_first_entry_rules_for_changed_eligibility_and_superseded_preview
     with pytest.raises(ValidationError, match="Line 3"):
         services.confirm_import(actor=team.analyst, token=token)
     assert not Result.objects.exists()
+    assert not AuditEvent.objects.filter(action="result.submitted").exists()
     _, token = preview(team)
     release_result(team.specimen, team.analyst, team.reviewer)
     with pytest.raises(ValidationError, match="no specimen"):
@@ -133,7 +148,8 @@ def test_reuses_first_entry_rules_for_changed_eligibility_and_superseded_preview
         preview(team)
 
 
-def test_no_import_survives_a_failed_audit(team, second, monkeypatch):
+@pytest.mark.requirement("RES-027")
+def test_failed_second_audit_rolls_back_the_batch_and_allows_retry(team, second, monkeypatch):
     _, token = preview(team, FIRST + SECOND)
     original = services.record_event
 
@@ -142,13 +158,21 @@ def test_no_import_survives_a_failed_audit(team, second, monkeypatch):
             raise RuntimeError("audit unavailable")
         return original(**kwargs)
 
-    monkeypatch.setattr(services, "record_event", fail_after_first)
-    with pytest.raises(RuntimeError, match="audit unavailable"):
-        services.confirm_import(actor=team.analyst, token=token)
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", fail_after_first)
+        with pytest.raises(RuntimeError, match="audit unavailable"):
+            services.confirm_import(actor=team.analyst, token=token)
     assert not Result.objects.exists()
     assert not AuditEvent.objects.filter(action="result.submitted").exists()
+    assert not StudyActivity.objects.filter(study=team.study).exists()
+
+    assert services.confirm_import(actor=team.analyst, token=token) == 2
+    with pytest.raises(ValidationError, match="no specimen"):
+        services.confirm_import(actor=team.analyst, token=token)
+    assert_imported_batch(team, second)
 
 
+@pytest.mark.requirement("RES-019")
 def test_confirmation_belongs_to_one_actor_and_requires_current_assignment(team):
     _, token = preview(team)
     with pytest.raises(PermissionDenied):
@@ -165,6 +189,7 @@ def test_confirmation_belongs_to_one_actor_and_requires_current_assignment(team)
     assert not Result.objects.exists()
 
 
+@pytest.mark.requirement("RES-020")
 def test_confirmation_rejects_changed_expired_and_oversized_tokens(team, monkeypatch):
     _, token = preview(team)
     for invalid in (token + "X", "X" * (csv_entry.MAX_TOKEN + 1)):

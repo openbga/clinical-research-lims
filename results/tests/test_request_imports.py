@@ -79,6 +79,7 @@ def test_same_barcode_on_mixed_rows_preserves_each_format_precision_and_target(g
         assert receipt == 3 and not InstrumentAttempt.objects.exists()
 
 
+@pytest.mark.requirement("RES-022")
 def test_protocol_errors_and_duplicates_have_stable_pair_specific_line_codes(group):
     rows = [
         NUMERIC,
