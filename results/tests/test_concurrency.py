@@ -220,6 +220,7 @@ def test_changed_instrument_files_competing_for_one_attempt_cannot_both_win(team
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("RES-038")
 @pytest.mark.parametrize("method", ["entry", "csv", "instrument"])
 def test_a_close_and_first_entry_cannot_both_commit(method):
     group = make_grouped_team()
@@ -267,6 +268,54 @@ def test_a_close_and_first_entry_cannot_both_commit(method):
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("RES-039")
+@pytest.mark.parametrize("action", ["close", "reopen"])
+def test_competing_request_decisions_save_only_the_winning_reason_and_audit(action):
+    group = make_grouped_team()
+    target = group.coded
+    scope = dict(request_id=target.pk, expected_revision=0)
+    history = []
+    if action == "reopen":
+        history.append(
+            services.decide_request(
+                actor=group.reviewer,
+                action="close",
+                reason="Source missing",
+                expected_sequence=0,
+                **scope,
+            )
+        )
+
+    def decide(actor, reason):
+        services.decide_request(
+            actor=actor, action=action, reason=reason, expected_sequence=len(history), **scope
+        )
+
+    refused, saved = _race(
+        lambda: decide(group.reviewer, "Source checked"),
+        lambda: decide(group.supervisor, "Record checked"),
+    )
+    assert "changed" in refused and saved == "saved"
+    decision = target.dispositions.get(action=action)
+    assert list(target.dispositions.all()) == [*history, decision]
+    assert decision.sequence == len(history) + 1
+    assert (decision.actor, decision.reason) in (
+        (group.reviewer, "Source checked"),
+        (group.supervisor, "Record checked"),
+    )
+    audit_action = "result.request_closed" if action == "close" else "result.request_reopened"
+    event = AuditEvent.objects.get(action=audit_action)
+    assert (event.actor, event.object_type, event.object_id) == (
+        decision.actor,
+        "results.testrequest",
+        str(target.pk),
+    )
+    assert event.after == {"disposition": decision.pk}
+    assert AuditEvent.objects.count() == StudyActivity.objects.get().revision == len(history) + 1
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("RES-032")
 @pytest.mark.parametrize("decision", ["return", "release"])
 def test_a_close_cannot_bypass_a_concurrent_independent_review(decision):
     group = make_grouped_team()

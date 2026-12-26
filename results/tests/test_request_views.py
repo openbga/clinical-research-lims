@@ -286,6 +286,7 @@ def test_no_closing_pending_or_amended_releases(group, client):
     assert not row.dispositions.exists()
 
 
+@pytest.mark.requirement("RES-035")
 def test_masked_closed_request_excludes_observations_reasons_history_and_actions(group, client):
     row = group.text
     services.submit_result(

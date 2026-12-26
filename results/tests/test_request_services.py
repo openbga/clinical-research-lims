@@ -123,6 +123,7 @@ def test_ambiguous_specimen_alias_never_selects_the_first_or_only_remaining_test
     assert ResultReview.objects.count() == 1 and Result.objects.count() == 2
 
 
+@pytest.mark.requirement("RES-031", "RES-033")
 @pytest.mark.parametrize("underlying", [State.NEW, State.HOLD, State.RETURNED])
 def test_dispositions_restore_the_underlying_revision_and_preserve_evidence(group, underlying):
     target = group.coded
@@ -145,6 +146,8 @@ def test_dispositions_restore_the_underlying_revision_and_preserve_evidence(grou
             reason="Transcription unclear",
         )
     revision = previous.revision if previous else 0
+    with pytest.raises(ValidationError, match="reason"):
+        decide(group.reviewer, target, revision=revision, reason=" ")
     close = decide(
         group.reviewer,
         target,
@@ -177,7 +180,7 @@ def test_dispositions_restore_the_underlying_revision_and_preserve_evidence(grou
         "Reading found",
         token=proof(group.supervisor, target, "reopen"),
     )
-    assert (reopen.result, reopen.sequence) == (previous, 2)
+    assert (reopen.result, reopen.reason, reopen.sequence) == (previous, "Reading found", 2)
     assert states(group)["MX2"] == (underlying, 2)
     with pytest.raises(ValidationError, match="open"):
         decide(group.reviewer, target, "reopen", revision, 2)
@@ -200,6 +203,7 @@ def test_dispositions_restore_the_underlying_revision_and_preserve_evidence(grou
     assert states(group)["MX2"] == (State.RELEASED, 2)
 
 
+@pytest.mark.requirement("RES-032")
 def test_decision_needs_a_reason_and_cannot_hide_any_prior_release_or_pending_pass(group):
     for reason in ("", "   ", "\u00a0", "\u2003", "\x00", "x" * 501):
         with pytest.raises(ValidationError, match="reason"):
@@ -241,13 +245,23 @@ def test_decision_needs_a_reason_and_cannot_hide_any_prior_release_or_pending_pa
     assert original.released_at is not None and not RequestDisposition.objects.exists()
 
 
-def test_decisions_recheck_scope_role_eligibility_and_independence(group):
+@pytest.mark.requirement("RES-030")
+@pytest.mark.parametrize("action", ["close", "reopen"])
+def test_decisions_require_a_review_role_and_study_access_before_first_entry(group, action):
     target = group.text
+    history = [decide(group.reviewer, target)] if action == "reopen" else []
     for actor in (group.analyst, group.manager, worker("reviewer", "outside")):
         with pytest.raises(PermissionDenied):
-            decide(actor, target)
+            decide(actor, target, action, sequence=len(history))
         with pytest.raises(PermissionDenied):
-            proof(actor, target, "close")
+            proof(actor, target, action)
+    assert list(target.dispositions.all()) == history
+
+
+@pytest.mark.requirement("RES-030")
+@pytest.mark.parametrize("action", ["close", "reopen"])
+def test_decisions_recheck_scope_eligibility_and_independence(group, action):
+    target = group.text
     admin = worker("admin")
     for revision, entrant in enumerate((admin, group.supervisor)):
         services.submit_result(
@@ -258,39 +272,76 @@ def test_decisions_recheck_scope_role_eligibility_and_independence(group):
             qc="hold",
             reason="Pending source",
         )
+    history = [decide(group.reviewer, target, revision=2)] if action == "reopen" else []
+    args = dict(action=action, revision=2, sequence=len(history))
     for actor in (admin, group.supervisor):
         with pytest.raises(PermissionDenied):
-            decide(actor, target, revision=2)
-    token = proof(group.reviewer, target, "close")
+            decide(actor, target, **args)
+        with pytest.raises(PermissionDenied):
+            proof(actor, target, action)
+    token = proof(group.reviewer, target, action)
     member = StudyMember.objects.filter(user=group.reviewer, study=group.study)
     member.update(is_active=False)
     with pytest.raises(PermissionDenied):
-        decide(group.reviewer, target, revision=2, token=token)
+        decide(group.reviewer, target, token=token, **args)
     member.update(is_active=True)
     Discrepancy.objects.create(
         specimen=group.specimen, kind="missing", question="Check file", opened_by=group.supervisor
     )
     assert not result_worklist(group.reviewer).exists()
     with pytest.raises(PermissionDenied):
-        decide(group.reviewer, target, revision=2, token=token)
-    assert not RequestDisposition.objects.exists()
-    assert StudyActivity.objects.get(study=group.study).revision == 2
+        decide(group.reviewer, target, token=token, **args)
+    assert list(RequestDisposition.objects.all()) == history
+    assert StudyActivity.objects.get(study=group.study).revision == 2 + len(history)
 
 
-def test_rollback_and_locked_study_keep_the_last_decision(group, monkeypatch):
+@pytest.mark.requirement("RES-040")
+@pytest.mark.parametrize("action", ["close", "reopen"])
+def test_audit_failure_allows_retry_of_the_same_request_decision(group, monkeypatch, action):
     target = group.numeric
-    closed = decide(group.reviewer, target)
-    token = proof(group.reviewer, target, "reopen")
+    history = [decide(group.reviewer, target)] if action == "reopen" else []
+    token = proof(group.supervisor, target, action)
+    reason = "Source unavailable" if action == "close" else "Source found"
+    record_event = services.record_event
+
+    def save():
+        return decide(
+            group.supervisor, target, action, sequence=len(history), reason=reason, token=token
+        )
 
     def fail(**kwargs):
+        record_event(**kwargs)
         raise RuntimeError("Audit unavailable")
 
     with monkeypatch.context() as patch:
         patch.setattr(services, "record_event", fail)
         with pytest.raises(RuntimeError, match="Audit unavailable"):
-            decide(group.reviewer, target, "reopen", sequence=1, token=token)
-        with pytest.raises(RuntimeError, match="Audit unavailable"):
-            decide(group.supervisor, group.coded)
+            save()
+    assert list(target.dispositions.all()) == history
+    assert AuditEvent.objects.count() == len(history)
+    if history:
+        assert StudyActivity.objects.get(study=group.study).revision == 1
+    else:
+        assert not StudyActivity.objects.exists()
+
+    decision = save()
+    with pytest.raises(ValidationError, match="changed"):
+        save()
+    assert list(target.dispositions.all()) == [*history, decision]
+    assert decision.sequence == len(history) + 1
+    assert (decision.action, decision.reason) == (action, reason)
+    assert AuditEvent.objects.count() == len(history) + 1
+    event = AuditEvent.objects.get(actor=group.supervisor)
+    assert decision.actor == event.actor and event.object_id == str(target.pk)
+    assert event.after == {"disposition": decision.pk}
+    assert StudyActivity.objects.get(study=group.study).revision == len(history) + 1
+
+
+@pytest.mark.requirement("RES-036")
+def test_locked_study_keeps_the_last_request_decision(group):
+    target = group.numeric
+    closed = decide(group.reviewer, target)
+    token = proof(group.reviewer, target, "reopen")
     StudyCloseout.objects.create(
         study=group.study,
         actor=group.supervisor,
@@ -351,6 +402,7 @@ def test_confirmation_binds_the_actor_role_action_request_and_effective_review(g
     assert RequestDisposition.objects.count() == 1
 
 
+@pytest.mark.requirement("RES-037")
 def test_reopening_at_revision_zero_invalidates_old_forms_and_legacy_writes(team):
     target = team.specimen.test_requests.get()
     entry_token = proof(team.analyst, target, "entry")

@@ -635,6 +635,44 @@ REQUIREMENTS = {
         "Results",
         "When two CSV imports compete for one request, only one complete file is saved.",
     ),
+    "RES-030": (
+        "Results",
+        "Only an independent reviewer with study access can close or reopen a test request.",
+    ),
+    "RES-031": ("Results", "Closing or reopening a test request requires a reason."),
+    "RES-032": (
+        "Results",
+        "A pending review or a previous release prevents closure without a result.",
+    ),
+    "RES-033": (
+        "Results",
+        "Reopening a test request restores its previous state and keeps both decisions.",
+    ),
+    "RES-034": (
+        "Results",
+        "Earlier decisions to close or reopen a test request cannot be edited or deleted.",
+    ),
+    "RES-035": (
+        "Results",
+        "Masking hides the closure reason and blocks reopening without a current grant.",
+    ),
+    "RES-036": ("Results", "A study lock blocks test request closure and reopening."),
+    "RES-037": (
+        "Results",
+        "Reopening before first entry invalidates earlier entry and closure forms.",
+    ),
+    "RES-038": (
+        "Results",
+        "A closure and a competing first entry for the same request cannot both succeed.",
+    ),
+    "RES-039": (
+        "Results",
+        "Competing closures or reopenings save one decision and one matching audit event.",
+    ),
+    "RES-040": (
+        "Results",
+        "Retrying closure or reopening after an audit failure records the decision once.",
+    ),
     "RNG-001": (
         "Reference ranges",
         "Range changes require study access and a study manager or supervisor role.",

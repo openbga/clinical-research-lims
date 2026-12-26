@@ -189,6 +189,7 @@ def test_a_physical_line_cannot_be_replaced_under_its_requests(grouped, team):
     assert item.results().get() == entered
 
 
+@pytest.mark.requirement("RES-034")
 def test_dispositions_alternate_and_reopening_keeps_closed_history(grouped, team):
     item = grouped.test_requests.get(requirement__test_code="MX1")
     for invalid in [
@@ -224,12 +225,12 @@ def test_dispositions_alternate_and_reopening_keeps_closed_history(grouped, team
         with pytest.raises(DatabaseError), transaction.atomic():
             decide(item, team.reviewer, **invalid)
     reopened = decide(item, team.reviewer, 2, Disposition.REOPEN)
-    for change in [
-        lambda: item.dispositions.update(reason="Other"),
-        item.dispositions.all().delete,
-    ]:
-        with pytest.raises(DatabaseError), transaction.atomic():
-            change()
+    for decision in (closed, reopened):
+        row = item.dispositions.filter(pk=decision.pk)
+        with pytest.raises(DatabaseError, match="Historical records"), transaction.atomic():
+            row.update(reason="Other")
+        with pytest.raises(DatabaseError, match="Historical records"), transaction.atomic():
+            row.delete()
     assert list(item.dispositions.all()) == [closed, reopened]
     assert enter(grouped, team.reviewer) == item.results().get()
 
