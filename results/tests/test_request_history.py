@@ -189,6 +189,7 @@ def test_a_physical_line_cannot_be_replaced_under_its_requests(grouped, team):
     assert item.results().get() == entered
 
 
+@pytest.mark.requirement("RES-034")
 def test_dispositions_alternate_and_reopening_keeps_closed_history(grouped, team):
     item = grouped.test_requests.get(requirement__test_code="MX1")
     for invalid in [
