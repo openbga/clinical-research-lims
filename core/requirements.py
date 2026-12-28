@@ -83,6 +83,35 @@ REQUIREMENTS = {
     "STU-003": ("Study setup", "Existing visits keep their protocol version after amendment."),
     "STU-004": ("Study setup", "Registration requires study access and an active linked site."),
     "STU-005": ("Study setup", "A visit cannot be both dispatched and cancelled."),
+    "STU-006": (
+        "Study setup",
+        "Changing visit status requires study access and a study manager, supervisor "
+        "or accessioning role.",
+    ),
+    "STU-007": (
+        "Study setup",
+        "A visit can be cancelled before its window opens but marked missed only from opening day.",
+    ),
+    "STU-008": (
+        "Study setup",
+        "Each visit status change records the actor, reason and previous and new status.",
+    ),
+    "STU-009": (
+        "Study setup",
+        "Restoring a visit requires an open study and an active site link.",
+    ),
+    "STU-010": (
+        "Study setup",
+        "Sites see missed and cancelled visits without staff reasons and cannot dispatch them.",
+    ),
+    "STU-011": (
+        "Study setup",
+        "Competing status changes for one visit revision save one decision and one audit event.",
+    ),
+    "STU-012": (
+        "Study setup",
+        "An audit failure rolls back the visit status and both visit and study revisions.",
+    ),
     "KIT-001": (
         "Collection kits",
         "Lot corrections keep the original values and require a reason.",

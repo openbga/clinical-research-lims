@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-25)
+## December 2026 (2026-12-14 to 2026-12-28)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Changed:** Trace visit status changes (2026-12-28)
+
+  The requirement report lists tests for missed and cancelled visits, including who can restore them and what sites can see.
 
 - **Changed:** Find tests for CSV result imports (2026-12-25)
 
