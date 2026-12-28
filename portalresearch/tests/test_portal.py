@@ -490,6 +490,7 @@ def test_invalid_or_outdated_declarations_save_nothing(client, account, visit):
 
 
 @pytest.mark.parametrize("status", [Visit.Status.MISSED, Visit.Status.CANCELLED])
+@pytest.mark.requirement("STU-010")
 def test_exception_is_visible_but_cannot_accept_a_manifest(client, account, visit, staff, status):
     action = visit_url(visit, "dispatch")
     assert client.get(action).status_code == 200
