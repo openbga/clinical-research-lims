@@ -31,7 +31,7 @@ def revise(team, actor, codes, reason):
 
 
 def specification_audits():
-    return AuditEvent.objects.filter(action="transfer.specification").order_by("pk")
+    return AuditEvent.objects.filter(action="transfer.specification")
 
 
 def assert_revision(team, actor, codes, reason):
@@ -39,10 +39,12 @@ def assert_revision(team, actor, codes, reason):
     assert original == team.spec and original.test_codes == {"MX1": "A1", "MX2": "A2"}
     assert revised.study == team.study and revised.version == 2
     assert (revised.created_by, revised.test_codes, revised.reason) == (actor, codes, reason)
-    first, audit = specification_audits()
-    assert first.object_id == str(original.pk)
+    audits = specification_audits()
+    assert audits.count() == 2
+    assert audits.get(object_id=str(original.pk)).actor == original.created_by
+    audit = audits.get(object_id=str(revised.pk))
     assert audit.actor == actor and audit.study_id == team.study.pk
-    assert audit.object_type == "transfers.specification" and audit.object_id == str(revised.pk)
+    assert audit.object_type == "transfers.specification"
     assert audit.after == {"study": team.study.pk, "version": 2}
     assert not audit.before and not audit.reason
 
