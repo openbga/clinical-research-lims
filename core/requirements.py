@@ -112,6 +112,25 @@ REQUIREMENTS = {
         "Study setup",
         "An audit failure rolls back the visit status and both visit and study revisions.",
     ),
+    "STU-013": (
+        "Study setup",
+        "Visit windows use the reference date as day 1 and the preceding date as day −1.",
+    ),
+    "STU-014": (
+        "Study setup",
+        "If a later visit window is out of range, registration saves no participant, "
+        "visits or audit events.",
+    ),
+    "STU-015": (
+        "Study setup",
+        "Registration and scheduling audit events identify the actor and records "
+        "without copying participant codes or visit dates.",
+    ),
+    "STU-016": (
+        "Study setup",
+        "After an amendment, a participant cannot be booked twice for the same visit "
+        "name and time point, regardless of case.",
+    ),
     "KIT-001": (
         "Collection kits",
         "Lot corrections keep the original values and require a reason.",

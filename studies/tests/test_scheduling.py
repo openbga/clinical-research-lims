@@ -5,7 +5,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 
 from core.models import AuditEvent
 from studies import protocols, scheduling, services
-from studies.models import Participant
+from studies.models import Participant, StudyActivity, Visit
 from studies.tests.factories import make_visit
 
 
@@ -33,6 +33,7 @@ def scheduled_plan(manager, draft, *, day, name, timepoint=""):
     return plan
 
 
+@pytest.mark.requirement("STU-013", "STU-015")
 def test_register_computes_signed_days_and_inclusive_windows_without_exposing_values(
     manager, study, site
 ):
@@ -53,12 +54,22 @@ def test_register_computes_signed_days_and_inclusive_windows_without_exposing_va
     ]
     assert visits[0].window_from == date(2024, 2, 28)
     assert visits[0].window_to == date(2024, 3, 2)
+    assert visits[1].window_from == date(2024, 2, 29)
+    assert visits[1].window_to == date(2024, 3, 3)
     assert all(v.requirements().count() == 1 for v in visits)
     events = AuditEvent.objects.filter(object_type__in=["studies.participant", "studies.visit"])
     assert events.count() == 4
+    registration = events.get(action="participant.registered", object_type="studies.participant")
+    assert registration.object_id == str(participant.pk)
+    assert registration.after == {"study_id": study.pk, "protocol_id": draft.pk, "site_id": site.pk}
+    for visit in visits:
+        event = events.get(
+            action="visit.scheduled", object_type="studies.visit", object_id=str(visit.pk)
+        )
+        assert event.after == {"plan_id": visit.plan_id}
     for event in events:
-        assert participant.code not in str(event.after)
-        assert participant.reference_on.isoformat() not in str(event.after)
+        assert event.actor_id == manager.pk and event.study_id == study.pk
+        assert not event.before and not event.reason
     with pytest.raises(ValidationError, match="already in the study"):
         scheduling.register_participant(**{**args, "code": "coded-01"})
     with pytest.raises(ValidationError, match="supported date range"):
@@ -67,7 +78,34 @@ def test_register_computes_signed_days_and_inclusive_windows_without_exposing_va
     assert events.count() == 4
 
 
-@pytest.mark.requirement("STU-003")
+@pytest.mark.requirement("STU-014")
+def test_later_window_overflow_rolls_back_registration_and_allows_retry(manager, study, site):
+    draft = study.protocols.get()
+    scheduled_plan(manager, draft, day=1, name="Start")
+    scheduled_plan(manager, draft, day=2, name="Next")
+    key = {"actor": manager, "study_id": study.pk, "protocol_id": draft.pk}
+    protocols.publish_protocol(**key, expected_revision=draft.revision, reason="Approved")
+    args = {**key, "code": "LIMIT", "site_id": site.pk}
+    events = AuditEvent.objects.filter(study_id=study.pk)
+    count = events.count()
+    revision = StudyActivity.objects.get(study=study).revision
+
+    # Both targets fit, but only the first visit has room for its two late days.
+    with pytest.raises(ValidationError, match="supported date range"):
+        scheduling.register_participant(**args, reference_on=date.max - timedelta(days=2))
+    assert not Participant.objects.exists()
+    assert not Visit.objects.exists()
+    assert events.count() == count
+    assert StudyActivity.objects.get(study=study).revision == revision
+
+    participant = scheduling.register_participant(**args, reference_on=date.max - timedelta(days=3))
+    assert participant.visits.count() == 2
+    assert participant.visits.last().window_to == date.max
+    assert events.count() == count + 3
+    assert StudyActivity.objects.get(study=study).revision == revision + 1
+
+
+@pytest.mark.requirement("STU-003", "STU-016")
 def test_amendment_adds_only_new_timepoints_to_existing_participant_by_explicit_choice(manager):
     first = make_visit(manager)
     participant = first.participant
@@ -80,8 +118,18 @@ def test_amendment_adds_only_new_timepoints_to_existing_participant_by_explicit_
         label="2",
         reason="New time",
     )
-    added = scheduled_plan(manager, draft, day=2, name=first.plan.name, timepoint="Afternoon")
     key = {"actor": manager, "study_id": study.pk, "protocol_id": draft.pk}
+    protocols.save_plan(
+        **key,
+        expected_revision=draft.revision,
+        plan_id=draft.plans.get().pk,
+        name=first.plan.name.upper(),
+        timepoint=first.plan.timepoint.lower(),
+        day=first.plan.day,
+        reason="Update capitalization",
+    )
+    draft.refresh_from_db()
+    added = scheduled_plan(manager, draft, day=2, name=first.plan.name, timepoint="Afternoon")
     protocols.publish_protocol(**key, expected_revision=draft.revision, reason="Approved")
     assert participant.visits.count() == 1
     assert list(scheduling.remaining_plans(participant, draft)) == [added]

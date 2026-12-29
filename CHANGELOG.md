@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Trace participant scheduling tests (2026-12-29)
+
+  The requirement report lists tests for visit windows, registration rollback, audit records and duplicate bookings after protocol amendments.
+
 - **Changed:** Trace sponsor decisions on transfer batches (2026-12-29)
 
   The requirement report lists tests for who can record sponsor responses, competing decisions and retries after an audit failure.
