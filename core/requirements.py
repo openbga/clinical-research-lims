@@ -425,6 +425,27 @@ REQUIREMENTS = {
     "POR-002": ("Site portal", "Visits and replies require current site access and a study link."),
     "POR-003": ("Site portal", "Dispatch rejects duplicate barcodes regardless of case."),
     "POR-004": ("Site portal", "A site reply preserves the declared omissions on the manifest."),
+    "POR-005": (
+        "Site portal",
+        "The audit event identifies the site account and the question without copying the reply.",
+    ),
+    "POR-006": ("Site portal", "A site reply leaves the timing hold in place for staff review."),
+    "POR-007": (
+        "Site portal",
+        "A site reply about a missing container invalidates a pending late receipt.",
+    ),
+    "POR-008": (
+        "Site portal",
+        "A recorded site reply, its author and its timestamp cannot be rewritten.",
+    ),
+    "POR-009": (
+        "Site portal",
+        "Competing site replies to one question save one reply and one matching audit event.",
+    ),
+    "POR-010": (
+        "Site portal",
+        "An audit failure rolls back the site reply so a retry records it exactly once.",
+    ),
     "REC-001": ("Receiving", "Receipt requires an authorized role and current study access."),
     "REC-002": ("Receiving", "The received barcode must match the declared container."),
     "REC-003": ("Receiving", "Receipt cannot precede dispatch or be in the future."),

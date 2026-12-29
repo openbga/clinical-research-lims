@@ -456,6 +456,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for who can record sponsor responses, competing decisions and retries after an audit failure.
 
+- **Changed:** Trace tests for site replies (2026-12-29)
+
+  The requirement report lists tests for competing site replies, reply history, timing holds, late receipts and retries after an audit failure.
+
 - **Changed:** Trace corrections to arrival conditions (2026-12-28)
 
   The requirement report lists tests for competing corrections, what sites can see and when condition changes block sponsor handoff.

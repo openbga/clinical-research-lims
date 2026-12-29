@@ -74,6 +74,7 @@ def test_collection_must_be_aware_and_not_later_than_dispatch(receiver, visit):
     assert not Discrepancy.objects.exists()
 
 
+@pytest.mark.requirement("POR-006")
 def test_only_sent_containers_get_timing_questions_and_replies_do_not_release(
     receiver, site_user, visit, client
 ):
@@ -100,6 +101,7 @@ def test_only_sent_containers_get_timing_questions_and_replies_do_not_release(
     services.answer_query(actor=site_user, discrepancy_id=timing.pk, answer="Site verified.")
     assert not eligible_specimens().exists()
     specimen.refresh_from_db()
+    assert specimen.status == Specimen.Status.TIMING
     with pytest.raises(ValidationError, match="accepted"):
         services.record_aliquot(
             actor=receiver,
@@ -110,6 +112,7 @@ def test_only_sent_containers_get_timing_questions_and_replies_do_not_release(
             location="Shelf",
         )
     timing.refresh_from_db()
+    assert timing.answered_by == site_user and not timing.resolved_at
     resolution_url = reverse("discrepancy-resolve", args=[timing.pk])
     assert b"Decide the timing hold" in client.get(resolution_url).content
     _resolve(receiver, timing, decision="accepted")
@@ -267,6 +270,7 @@ def test_timing_question_alone_cannot_reopen_missing_receipt(receiver, visit, cl
         services.receive(actor=receiver, **arrival(item), reason="Unexpected attempt")
 
 
+@pytest.mark.requirement("POR-007")
 def test_site_reply_invalidates_a_pending_late_arrival_form(visit, receiver, site_user):
     services.dispatch(actor=receiver, **manifest(visit))
     item = visit.specimens.first()
