@@ -18,6 +18,7 @@ from specimens.models import (
     StoragePlacement,
     StorageUnit,
 )
+from studies.models import StudyMember
 from studies.tests.factories import make_visit
 
 from .factories import arrival, make_specimen, manifest
@@ -91,6 +92,39 @@ def test_late_arrival_cannot_close_a_missing_question_with_an_unseen_reply(
     else:
         assert specimen.status == Specimen.Status.MISSING
         assert issue.answered_by == site_user and not issue.resolved_at
+
+
+@pytest.mark.requirement("REC-011")
+def test_competing_arrival_corrections_save_only_the_winner(account, receiver, visit):
+    supervisor = account("supervisor", "supervisor")
+    StudyMember.objects.create(study=visit.participant.study, user=supervisor)
+    services.dispatch(actor=receiver, **manifest(visit))
+    line = services.receive(actor=receiver, **arrival(visit.specimens.first()))
+    original = line.arrival
+    revision = line.revision
+
+    def correct(actor, temperature, reason):
+        services.correct_arrival(
+            actor=actor,
+            specimen_id=line.pk,
+            expected_revision=revision,
+            temperature=temperature,
+            reason=reason,
+        )
+
+    first = (receiver, "outside", "EX-1")
+    second = (supervisor, "as_required", "EX-2")
+    outcomes = _race(lambda: correct(*first), lambda: correct(*second))
+    assert outcomes.count("") == 1 and "changed" in "".join(outcomes)
+    winner = first if not outcomes[0] else second
+    line.refresh_from_db()
+    assert line.revision == revision + 1
+    current = line.arrival
+    assert list(line.arrivals.all()) == [current, original]
+    assert (current.recorded_by, current.temperature, current.reason) == winner
+    event = AuditEvent.objects.get(action="specimen.arrival_corrected")
+    assert event.actor == current.recorded_by and event.object_id == str(line.pk)
+    assert event.after == {"arrival": current.pk}
 
 
 @pytest.mark.requirement("RET-008")

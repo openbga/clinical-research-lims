@@ -412,6 +412,35 @@ REQUIREMENTS = {
     "REC-004": ("Receiving", "Late receipt requires a reason and resolves the missing item."),
     "REC-005": ("Receiving", "A custody transfer must change the container’s location."),
     "REC-006": ("Receiving", "Arrival corrections require a reason and preserve earlier records."),
+    "REC-007": (
+        "Receiving",
+        "Correcting an arrival requires a receiving role and current study access.",
+    ),
+    "REC-008": ("Receiving", "A study lock blocks arrival corrections."),
+    "REC-009": (
+        "Receiving",
+        "Sites see current arrival conditions without staff notes, logger references or reasons.",
+    ),
+    "REC-010": (
+        "Receiving",
+        "An arrival correction invalidates pending site replies and staff decisions on the hold.",
+    ),
+    "REC-011": (
+        "Receiving",
+        "Competing corrections to one arrival save one correction and one audit event.",
+    ),
+    "REC-012": (
+        "Receiving",
+        "Retrying an arrival correction after an audit failure records it exactly once.",
+    ),
+    "REC-013": (
+        "Receiving",
+        "Changed condition codes block handoff only when the prepared file includes those codes.",
+    ),
+    "REC-014": (
+        "Receiving",
+        "Correcting arrival conditions after handoff leaves the delivered file unchanged.",
+    ),
     "RET-001": (
         "Retained specimens",
         "Removing a container from storage must commit with its audit event.",

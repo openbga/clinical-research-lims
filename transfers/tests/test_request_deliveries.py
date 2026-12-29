@@ -254,6 +254,7 @@ def test_protecting_a_closed_sibling_still_restricts_the_entire_archive(shared, 
     ]
 
 
+@pytest.mark.requirement("REC-013", "REC-014")
 def test_condition_corrections_affect_only_files_with_the_codes(shared, client):
     t = shared
 
