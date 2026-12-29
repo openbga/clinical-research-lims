@@ -60,6 +60,7 @@ def denied(response, *private):
     assert not AccessRecord.objects.filter(request_ref=response["X-Request-ID"]).exists()
 
 
+@pytest.mark.requirement("TRF-015")
 def test_first_protection_hides_the_study_even_when_only_another_test_was_released(
     ready, policy, client
 ):
@@ -105,13 +106,19 @@ def test_first_protection_hides_the_study_even_when_only_another_test_was_releas
         with pytest.raises(PermissionDenied):
             selectors.preview(user, t.study)
     with pytest.raises(PermissionDenied):
-        configure(t, version=1)
+        configure(t, version=1, codes={"MX1": "B1", "MX2": "B2"})
     with pytest.raises(PermissionDenied):
         services.prepare(**t.scope, token=plan.token)
     policy("grant", user=t.analyst)
     with pytest.raises(PermissionDenied):
         selectors.preview(t.analyst, t.study)
     assert not Transfer.objects.exists() and Specification.objects.get() == t.spec
+    policy("grant")
+    assert configure(t, version=1, codes={"MX1": "B1", "MX2": "B2"}).version == 2
+    policy("revoke")
+    with pytest.raises(PermissionDenied):
+        configure(t, version=2)
+    assert Specification.objects.count() == 2
 
 
 def test_preview_tracks_protections_and_the_current_grant_without_changing_mixed_rows(

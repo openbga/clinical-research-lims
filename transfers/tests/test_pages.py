@@ -197,6 +197,7 @@ def test_queue_queries_are_bounded_for_more_than_one_page(client, team):
     assert len(queries) < 35
 
 
+@pytest.mark.requirement("TRF-019")
 def test_new_columns_require_a_new_version_without_changing_the_archive(client, team, monkeypatch):
     t = team
     client.force_login(t.manager)
@@ -214,6 +215,7 @@ def test_new_columns_require_a_new_version_without_changing_the_archive(client, 
         batch = prepare(**t.scope, token=preview(t.manager, t.study).token)
         record_step(**t.scope, transfer_id=batch.pk, action=State.SENT, reference="EX-OLD")
         original = client.get(url("download", batch)).content
+        assert layout.checksum(original) == batch.checksum
         wrapped = client.get(url("edc-download", batch)).content
         assert wrapped == f"EDC1,{batch},1,1,{batch.checksum}\r\n".encode() + original
     assert tuple(REQUIRED_FIELDS) == field_order
