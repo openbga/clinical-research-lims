@@ -229,6 +229,7 @@ def test_new_layout_and_changed_delivery_cannot_look_clear_to_the_data_manager(c
     assert b"6.240" not in dashboard.content
 
 
+@pytest.mark.requirement("TRF-013")
 def test_final_response_does_not_clear_the_last_acknowledgement_queue(client, team):
     manager = team["data_manager"]
     aurora = Study.objects.get(code="AURORA-01")

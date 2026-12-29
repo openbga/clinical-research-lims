@@ -1074,6 +1074,34 @@ REQUIREMENTS = {
     "TRF-004": ("Transfers", "Row acknowledgements leave the batch decision separate."),
     "TRF-005": ("Transfers", "Only a sent batch can receive a single final response."),
     "TRF-006": ("Transfers", "A signed handoff binds the file checksum and delivery reference."),
+    "TRF-007": (
+        "Transfers",
+        "Recording a final batch response requires a transfer role and current study access.",
+    ),
+    "TRF-008": (
+        "Transfers",
+        "Revoking a masking grant blocks both acceptance and rejection of a protected batch.",
+    ),
+    "TRF-009": (
+        "Transfers",
+        "Each final response needs a reference and a rejection also needs a reason.",
+    ),
+    "TRF-010": (
+        "Transfers",
+        "Competing acceptance and rejection of one batch save one response and one audit event.",
+    ),
+    "TRF-011": (
+        "Transfers",
+        "After an audit failure the batch still awaits a response and a retry records it once.",
+    ),
+    "TRF-012": (
+        "Transfers",
+        "Rejection makes an unchanged release available for reissue against the rejected batch.",
+    ),
+    "TRF-013": (
+        "Transfers",
+        "Accepting a batch leaves outstanding acknowledgement findings in the review queue.",
+    ),
     "ACK-001": (
         "Sponsor reconciliation",
         "Only delivered transfers can receive acknowledgements.",
