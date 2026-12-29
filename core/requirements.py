@@ -446,6 +446,10 @@ REQUIREMENTS = {
         "Site portal",
         "An audit failure rolls back the site reply so a retry records it exactly once.",
     ),
+    "POR-011": (
+        "Site portal",
+        "The manifest shows declared barcodes and excludes unexpected arrivals and aliquots.",
+    ),
     "REC-001": ("Receiving", "Receipt requires an authorized role and current study access."),
     "REC-002": ("Receiving", "The received barcode must match the declared container."),
     "REC-003": ("Receiving", "Receipt cannot precede dispatch or be in the future."),
@@ -480,6 +484,33 @@ REQUIREMENTS = {
     "REC-014": (
         "Receiving",
         "Correcting arrival conditions after handoff leaves the delivered file unchanged.",
+    ),
+    "REC-015": (
+        "Receiving",
+        "Omitting a container requires confirmation and opens a question without starting custody.",
+    ),
+    "REC-016": (
+        "Receiving",
+        "Dispatch saves one line per expected container and one request per test, "
+        "including tests on omitted containers.",
+    ),
+    "REC-017": (
+        "Receiving",
+        "The collection window uses the laboratory time zone recorded at dispatch.",
+    ),
+    "REC-018": (
+        "Receiving",
+        "A collection outside the visit window opens timing questions only for sent containers.",
+    ),
+    "REC-019": (
+        "Receiving",
+        "Competing site and staff declarations for one visit save one manifest "
+        "and one matching declaration audit event.",
+    ),
+    "REC-020": (
+        "Receiving",
+        "Retrying dispatch after a custody audit failure records the manifest, "
+        "requests, omissions and custody once.",
     ),
     "RET-001": (
         "Retained specimens",

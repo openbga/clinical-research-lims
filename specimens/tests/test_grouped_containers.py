@@ -32,6 +32,7 @@ def visit(receiver):
     return make_grouped_visit(receiver)
 
 
+@pytest.mark.requirement("REC-016")
 def test_one_barcode_per_container_even_with_the_same_type(client, visit, receiver):
     client.force_login(receiver)
     first, other = visit.requirements()
@@ -196,6 +197,53 @@ def test_dispatch_audit_failure_rolls_back_created_requests(receiver, visit, mon
     assert not Shipment.objects.exists() and not Specimen.objects.exists()
     assert not Request.objects.exists() and not CustodyEvent.objects.exists()
     assert not AuditEvent.objects.filter(action="shipment.declared").exists()
+
+
+@pytest.mark.requirement("REC-020")
+def test_site_can_retry_dispatch_after_custody_audit_failure(visit, site_user, monkeypatch):
+    shared, single = visit.requirements()
+    values = manifest(visit)
+    values["barcodes"][shared.pk] = ""
+    audit = services.record_event
+    events = AuditEvent.objects.filter(object_type__startswith="specimens.")
+
+    def fail_on_custody(**event):
+        if event["action"] == "custody.recorded":
+            assert Request.objects.count() == 4
+            assert Discrepancy.objects.filter(kind="not_sent").exists()
+            raise RuntimeError("Custody audit failed")
+        audit(**event)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", fail_on_custody)
+        with pytest.raises(RuntimeError, match="Custody audit failed"):
+            services.dispatch(actor=site_user, **values, confirm_omissions=True)
+    assert not Shipment.objects.exists() and not Specimen.objects.exists()
+    assert not Request.objects.exists() and not CustodyEvent.objects.exists()
+    assert not Discrepancy.objects.exists() and not events.exists()
+
+    services.dispatch(actor=site_user, **values, confirm_omissions=True)
+    shipment = Shipment.objects.get(visit=visit)
+    assert shipment.declared_by == site_user
+    assert visit.specimens.count() == 2
+    omitted = visit.specimens.get(requirement=shared)
+    sent = visit.specimens.get(requirement=single)
+    assert omitted.status == Specimen.Status.NOT_SENT and omitted.barcode is None
+    assert sent.status == Specimen.Status.DECLARED and sent.barcode == values["barcodes"][single.pk]
+    assert omitted.test_requests.count() == 3 and sent.test_requests.count() == 1
+    issue = Discrepancy.objects.get()
+    assert issue.specimen == omitted and issue.kind == Discrepancy.Kind.NOT_SENT
+    movement = CustodyEvent.objects.get()
+    assert movement.specimen == sent and movement.kind == CustodyEvent.Kind.DISPATCH
+    assert events.count() == 5
+    for action, record in (
+        ("shipment.declared", shipment),
+        ("specimen.registered", omitted),
+        ("specimen.registered", sent),
+        ("discrepancy.opened", issue),
+        ("custody.recorded", movement),
+    ):
+        assert events.get(action=action, object_id=str(record.pk)).actor == site_user
 
 
 def test_result_links_use_each_request_even_when_a_sibling_is_masked(
