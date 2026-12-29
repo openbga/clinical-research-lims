@@ -82,7 +82,10 @@ def test_only_sent_containers_get_timing_questions_and_replies_do_not_release(
     values = manifest(visit)
     values["barcodes"][visit.requirements().last().pk] = ""
     shipment = services.dispatch(
-        actor=site_user, **values, confirm_omissions=True, collected_at=values["dispatched_at"]
+        actor=site_user,
+        **values,
+        confirm_omissions=True,
+        collected_at=values["dispatched_at"] - timedelta(days=2),
     )
     assert shipment.outside_window
     queries = portal_discrepancies(site_user)
