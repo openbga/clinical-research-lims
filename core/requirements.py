@@ -601,6 +601,51 @@ REQUIREMENTS = {
         "Retained specimens",
         "Resolving a shipment discrepancy requires a reason and preserves the recipient’s reply.",
     ),
+    "MSK-001": (
+        "Result masking",
+        "Only personal accounts with the right role, study access and masking capability can "
+        "manage result masking.",
+    ),
+    "MSK-002": (
+        "Result masking",
+        "Managers cannot grant themselves access to masked results.",
+    ),
+    "MSK-003": (
+        "Result masking",
+        "Protecting a test covers the same code across protocol versions, regardless of case.",
+    ),
+    "MSK-004": (
+        "Result masking",
+        "Managers must confirm their identity to protect tests, grant access or revoke it.",
+    ),
+    "MSK-005": (
+        "Result masking",
+        "A change to the protected tests invalidates a pending grant.",
+    ),
+    "MSK-006": (
+        "Result masking",
+        "A new access grant invalidates a pending decision to protect a test.",
+    ),
+    "MSK-007": (
+        "Result masking",
+        "A study lock blocks new protections and grants but allows revocation.",
+    ),
+    "MSK-008": (
+        "Result masking",
+        "Competing decisions to make the same masking change can succeed only once.",
+    ),
+    "MSK-009": (
+        "Result masking",
+        "Masking decisions require a reason that stays out of the study audit event.",
+    ),
+    "MSK-010": (
+        "Result masking",
+        "An audit failure rolls back the masking decision and the study revision.",
+    ),
+    "MSK-011": (
+        "Result masking",
+        "If the audit write fails, sites keep seeing the result until protection succeeds.",
+    ),
     "RES-001": ("Results", "Numeric revisions preserve the entered decimal places and unit."),
     "RES-002": ("Results", "An account that entered any revision cannot review the request."),
     "RES-003": ("Results", "A quality hold requires a reason and prevents release."),

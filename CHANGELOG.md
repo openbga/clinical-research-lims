@@ -452,6 +452,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for competing corrections, what sites can see and when condition changes block sponsor handoff.
 
+- **Changed:** Trace result masking decisions (2026-12-28)
+
+  The requirement report lists tests for who can manage result masking, revocation after study lock and what sites see after an audit failure.
+
 - **Changed:** Trace visit status changes (2026-12-28)
 
   The requirement report lists tests for missed and cancelled visits, including who can restore them and what sites can see.
