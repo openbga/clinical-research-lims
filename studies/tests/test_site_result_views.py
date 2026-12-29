@@ -35,6 +35,7 @@ def proposed(client, path):
     return {"token": response.context["form"]["token"].value(), "reason": "Schedule approved"}
 
 
+@pytest.mark.requirement("SIT-026")
 def test_manage_results_keep_history_and_restrict_after_closeout(setup, client):
     t = setup
     assert t.path in client.get(t.detail).content.decode()
@@ -72,6 +73,7 @@ def test_manage_results_keep_history_and_restrict_after_closeout(setup, client):
     assert b"Schedule approved" not in client.get(t.detail).content
 
 
+@pytest.mark.requirement("SIT-023")
 def test_settings_require_study_scope_management_role_and_matching_site(setup, staff, client):
     t = setup
     other = make_visit(t.manager, code="DISTINCT")
@@ -97,6 +99,7 @@ def test_settings_require_study_scope_management_role_and_matching_site(setup, s
     assert not SiteRecipientDecision.objects.exists()
 
 
+@pytest.mark.requirement("SIT-025")
 def test_target_and_settings_bound_to_confirmation(setup, client):
     t = setup
     proposal = proposed(client, t.add)

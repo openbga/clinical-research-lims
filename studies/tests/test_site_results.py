@@ -21,7 +21,7 @@ from specimens.tests.factories import make_specimen
 from studies import masking
 from studies import site_results as sharing
 from studies.locking import StudyLocked
-from studies.models import SiteRecipientDecision, SiteTestDecision, Visit
+from studies.models import SiteRecipientDecision, SiteTestDecision, StudyActivity, Visit
 from studies.tests.closeout_helpers import lock, sheet
 from studies.tests.factories import make_visit
 from studies.tests.test_masking import permission
@@ -51,6 +51,7 @@ def name(t, granted=True, *, version=0, **kwargs):
     )
 
 
+@pytest.mark.requirement("SIT-001")
 def test_named_recipient_and_test_are_both_required_and_limited_to_the_pair(closeout_received):
     t = closeout_received
     assert not has_site_results(t.portal)
@@ -191,7 +192,8 @@ def test_protection_audit_failure_preserves_site_visibility_until_retry(
     }
 
 
-def test_scope_stale_settings_expiry_and_permanent_decisions(closeout_team, staff):
+@pytest.mark.requirement("SIT-023", "SIT-025")
+def test_scope_stale_settings_and_permanent_decisions(closeout_team, staff):
     t = closeout_team
     for actor in (t.analyst, t.portal, staff("unassigned", "supervisor")):
         with pytest.raises(PermissionDenied):
@@ -222,7 +224,7 @@ def test_scope_stale_settings_expiry_and_permanent_decisions(closeout_team, staf
     decision = publish(t)
     with pytest.raises(ValidationError, match="changed"):
         name(t, expected_visibility=0)
-    grant = name(t)
+    name(t)
     with pytest.raises(ValidationError, match="changed"):
         publish(t, False, version=decision.pk, expected_recipients=0)
     with pytest.raises(ValidationError, match="changed"):
@@ -232,7 +234,14 @@ def test_scope_stale_settings_expiry_and_permanent_decisions(closeout_team, staf
             model.objects.update(reason="Rewrite")
         with pytest.raises(DatabaseError), transaction.atomic():
             model.objects.all().delete()
-    # An expired renewal must never revive the original grant.
+
+
+@pytest.mark.requirement("SIT-029")
+def test_expired_renewal_does_not_revive_the_original_grant(closeout_received):
+    t = closeout_received
+    publish(t)
+    grant = name(t)
+    assert site_results(t.portal).get().release_id == t.release.pk
     SiteRecipientDecision.objects.create(
         study_site=grant.study_site,
         user=t.portal,
@@ -243,9 +252,11 @@ def test_scope_stale_settings_expiry_and_permanent_decisions(closeout_team, staf
         revision=2,
     )
     assert not has_site_results(t.portal)
+    assert not site_results(t.portal).exists()
     assert sharing.recipient_choices(t.manager, t.study.pk)
 
 
+@pytest.mark.requirement("SIT-026")
 def test_locked_study_allows_only_restrictions(closeout_team):
     t = closeout_team
     change(t.manager, t.visit, Visit.Status.CANCELLED)
@@ -264,51 +275,106 @@ def test_locked_study_allows_only_restrictions(closeout_team):
         name(t, version=removed.pk)
 
 
-def test_failed_audit_rolls_back_settings(closeout_team, monkeypatch):
+@pytest.mark.requirement("SIT-028")
+@pytest.mark.parametrize(
+    ("first", "second", "action"),
+    [
+        (name, publish, "study.site_test_shown"),
+        (publish, name, "study.site_recipient_added"),
+    ],
+    ids=["show-test", "add-recipient"],
+)
+def test_failed_audit_rolls_back_sharing_until_retry(
+    closeout_received, monkeypatch, first, second, action
+):
+    t = closeout_received
+    original = first(t)
+    revision = StudyActivity.objects.get(study=t.study).revision
+    events = AuditEvent.objects.filter(action=action)
+    record = sharing.record_event
+
     def failed(**kwargs):
+        assert kwargs["action"] == action
+        record(**kwargs)
         raise RuntimeError("Audit failed")
 
-    monkeypatch.setattr(sharing, "record_event", failed)
-    with pytest.raises(RuntimeError):
-        publish(closeout_team)
-    with pytest.raises(RuntimeError):
-        name(closeout_team)
-    assert not SiteTestDecision.objects.exists() and not SiteRecipientDecision.objects.exists()
+    with monkeypatch.context() as patch:
+        patch.setattr(sharing, "record_event", failed)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            second(t)
+
+    assert not events.exists()
+    assert [*SiteTestDecision.objects.all(), *SiteRecipientDecision.objects.all()] == [original]
+    assert StudyActivity.objects.get(study=t.study).revision == revision
+    assert not site_results(t.portal).exists()
+
+    decision = second(t)
+    assert SiteTestDecision.objects.count() == SiteRecipientDecision.objects.count() == 1
+    assert StudyActivity.objects.get(study=t.study).revision == revision + 1
+    assert site_results(t.portal).get().release_id == t.release.pk
+    event = events.get()
+    assert event.actor == decision.actor == t.supervisor
+    assert event.study == t.study and event.after == {"decision": decision.pk}
+    assert not event.before and not event.reason
 
 
+@pytest.mark.requirement("SIT-027")
 @pytest.mark.django_db(transaction=True)
-def test_two_managers_cannot_publish_from_the_same_settings(closeout_team):
-    t = closeout_team
+@pytest.mark.parametrize("other_change", ["show-test", "add-recipient"])
+def test_two_managers_cannot_change_the_same_settings(closeout_received, other_change):
+    t = closeout_received
     start = Barrier(2)
+    revision = StudyActivity.objects.get(study=t.study).revision
 
-    def attempt(actor, code):
+    def show_test():
+        return sharing.set_visibility(
+            actor=t.manager,
+            study_id=t.study.pk,
+            test_code="MX1",
+            shown=True,
+            reason="Publish",
+            expected_revision=0,
+            expected_recipients=0,
+        )
+
+    def supervisor_change():
+        if other_change == "show-test":
+            return publish(t, code="MX2", expected_recipients=0)
+        return name(t, expected_visibility=0)
+
+    def attempt(save):
         try:
             start.wait(timeout=10)
-            sharing.set_visibility(
-                actor=actor,
-                study_id=t.study.pk,
-                test_code=code,
-                shown=True,
-                reason="Publish",
-                expected_revision=0,
-            )
-            return True
+            return save()
         except ValidationError as error:
             assert "changed" in str(error)
-            return False
+            return None
         finally:
             connections.close_all()
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        assert sorted(pool.map(attempt, [t.manager, t.supervisor], ["MX1", "MX2"])) == [False, True]
-    assert SiteTestDecision.objects.count() == 1
-    assert AuditEvent.objects.filter(action="study.site_test_shown").count() == 1
+        results = list(pool.map(attempt, [show_test, supervisor_change]))
+
+    assert results.count(None) == 1
+    winner = results[0] or results[1]
+    assert [*SiteTestDecision.objects.all(), *SiteRecipientDecision.objects.all()] == [winner]
+    assert StudyActivity.objects.get(study=t.study).revision == revision + 1
+    shown, added = "study.site_test_shown", "study.site_recipient_added"
+    event = AuditEvent.objects.get(action__in=[shown, added])
+    assert event.actor == winner.actor and event.after == {"decision": winner.pk}
+    assert event.action == (shown if isinstance(winner, SiteTestDecision) else added)
+    assert not site_results(t.portal).exists()
 
 
+@pytest.mark.requirement("SIT-024")
 def test_grant_requires_current_directory_and_confirmed_label(closeout_team):
     t = closeout_team
     with pytest.raises(ValidationError, match="changed"):
         name(t, expected_label="Obsolete site label")
+    t.portal.portal_access.sites.clear()
+    with pytest.raises(ValidationError, match="current access"):
+        name(t)
+    t.portal.portal_access.sites.add(t.site)
     t.site.is_active = False
     t.site.save()
     with pytest.raises(ValidationError, match="active site"):

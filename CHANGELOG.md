@@ -460,6 +460,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for omitted containers, collection windows, competing declarations and retries after an audit failure.
 
+- **Added:** Trace tests for sharing results with sites (2026-12-29)
+
+  The requirement report lists tests for recipient access, competing changes to sharing settings and retries after an audit failure.
+
 - **Changed:** Trace tests for site replies (2026-12-29)
 
   The requirement report lists tests for competing site replies, reply history, timing holds, late receipts and retries after an audit failure.
