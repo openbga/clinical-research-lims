@@ -8,6 +8,7 @@ from django.core.exceptions import ValidationError
 from django.db import connections
 from django.utils import timezone
 
+from clients.models import PortalAccess
 from core.models import AuditEvent
 from specimens import services, storage
 from specimens.models import (
@@ -63,6 +64,37 @@ def test_overlapping_barcodes_on_two_studies_save_one_complete_manifest(receiver
     assert CustodyEvent.objects.count() == 2
 
 
+@pytest.mark.requirement("POR-009")
+def test_competing_site_replies_save_one_answer_and_its_audit(account, visit, receiver, site_user):
+    site = visit.participant.site
+    other = account("second_site_user", client=site.client)
+    PortalAccess.objects.create(user=other, client=site.client).sites.add(site)
+    services.dispatch(actor=site_user, **manifest(visit))
+    specimen = visit.specimens.first()
+    issue = services.mark_missing(
+        actor=receiver,
+        specimen_id=specimen.pk,
+        expected_revision=specimen.revision,
+        reason="Absent",
+    )
+    revision = issue.revision
+    first = (site_user, "Sent separately")
+    second = (other, "Checking dispatch")
+
+    def reply(actor, answer):
+        services.answer_query(actor=actor, discrepancy_id=issue.pk, answer=answer)
+
+    outcomes = _race(lambda: reply(*first), lambda: reply(*second))
+    assert outcomes.count("") == 1 and "already" in "".join(outcomes)
+    winner = first if not outcomes[0] else second
+    issue.refresh_from_db()
+    assert (issue.answered_by, issue.answer) == winner
+    assert issue.answered_at and issue.revision == revision + 1
+    event = AuditEvent.objects.get(action="discrepancy.answered")
+    assert event.actor == issue.answered_by and event.object_id == str(issue.pk)
+
+
+@pytest.mark.requirement("POR-007")
 def test_late_arrival_cannot_close_a_missing_question_with_an_unseen_reply(
     receiver, visit, site_user
 ):

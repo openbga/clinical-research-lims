@@ -15,7 +15,7 @@ from specimens.selectors import (
     portal_specimens,
     staff_specimens,
 )
-from studies.models import StudyMember, StudySite
+from studies.models import StudyActivity, StudyMember, StudySite
 from studies.tests.factories import make_visit
 
 from .factories import arrival, manifest
@@ -126,6 +126,7 @@ def test_read_and_write_scope_holds_for_unassigned_and_wrong_roles(receiver, vis
     assert line.status == Specimen.Status.DECLARED
 
 
+@pytest.mark.requirement("POR-002")
 def test_portal_scope_is_rechecked_for_each_action(receiver, visit, site_user):
     other = make_visit(receiver)
     with pytest.raises(PermissionDenied):
@@ -301,6 +302,51 @@ def test_database_preserves_evidence_on_update_or_delete(receiver, visit):
             modify()
 
 
+@pytest.mark.requirement("POR-005", "POR-010")
+def test_site_reply_can_be_retried_after_audit_failure(visit, receiver, site_user, monkeypatch):
+    services.dispatch(actor=site_user, **manifest(visit))
+    specimen = visit.specimens.first()
+    issue = services.mark_missing(
+        actor=receiver,
+        specimen_id=specimen.pk,
+        expected_revision=specimen.revision,
+        reason="Absent",
+    )
+    activity = StudyActivity.objects.get(study_id=visit.participant.study_id)
+    reply = dict(actor=site_user, discrepancy_id=issue.pk, answer="Sent separately")
+    events = AuditEvent.objects.filter(action="discrepancy.answered")
+    record = services.record_event
+
+    def fail_after_insert(**kwargs):
+        record(**kwargs)
+        raise RuntimeError("Audit failed")
+
+    def revisions():
+        issue.refresh_from_db()
+        specimen.refresh_from_db()
+        activity.refresh_from_db()
+        return issue.revision, specimen.revision, activity.revision
+
+    before = revisions()
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", fail_after_insert)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            services.answer_query(**reply)
+    assert revisions() == before
+    assert issue.answer == "" and issue.answered_by is None and issue.answered_at is None
+    assert not events.exists()
+
+    services.answer_query(**reply)
+    assert revisions() == tuple(revision + 1 for revision in before)
+    assert issue.answer == reply["answer"] and issue.answered_at and not issue.resolved_at
+    event = events.get()
+    assert event.actor == issue.answered_by == site_user
+    assert event.study_id == visit.participant.study_id
+    assert event.object_type == "specimens.discrepancy" and event.object_id == str(issue.pk)
+    assert event.before == {} and event.after == {"answered": True} and event.reason == ""
+
+
+@pytest.mark.requirement("POR-008")
 def test_database_retains_each_attributed_discrepancy_record(receiver, visit, site_user):
     services.dispatch(actor=site_user, **manifest(visit))
     issue = services.mark_missing(
@@ -308,7 +354,12 @@ def test_database_retains_each_attributed_discrepancy_record(receiver, visit, si
     )
     issue = services.answer_query(actor=site_user, discrepancy_id=issue.pk, answer="Site report")
     rows = Discrepancy.objects.filter(pk=issue.pk)
-    for change in ({"answer": "Different"}, {"finding": "Different"}, {"answered_by": receiver}):
+    for change in (
+        {"answer": "Different"},
+        {"finding": "Different"},
+        {"answered_by": receiver},
+        {"answered_at": issue.answered_at + timedelta(minutes=1)},
+    ):
         with pytest.raises(DatabaseError, match="Historical"), transaction.atomic():
             rows.update(**change)
     services.resolve_query(
