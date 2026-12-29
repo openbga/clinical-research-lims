@@ -64,6 +64,24 @@ def test_overlapping_barcodes_on_two_studies_save_one_complete_manifest(receiver
     assert CustodyEvent.objects.count() == 2
 
 
+@pytest.mark.requirement("REC-019")
+def test_site_and_staff_compete_to_declare_one_manifest(receiver, visit, site_user):
+    site = manifest(visit, "SITE")
+    staff = manifest(visit, "STAFF")
+    outcomes = _race(
+        lambda: services.dispatch(actor=site_user, **site),
+        lambda: services.dispatch(actor=receiver, **staff),
+    )
+    assert outcomes.count("") == 1 and "already has a manifest" in "".join(outcomes)
+    actor, values = (site_user, site) if not outcomes[0] else (receiver, staff)
+    shipment = Shipment.objects.get(visit=visit)
+    assert shipment.declared_by == actor and shipment.reference == values["reference"]
+    assert dict(visit.specimens.values_list("requirement_id", "barcode")) == values["barcodes"]
+    event = AuditEvent.objects.get(action="shipment.declared")
+    assert event.actor == actor and event.object_id == str(shipment.pk)
+    assert event.after == {"visit": visit.pk}
+
+
 @pytest.mark.requirement("POR-009")
 def test_competing_site_replies_save_one_answer_and_its_audit(account, visit, receiver, site_user):
     site = visit.participant.site

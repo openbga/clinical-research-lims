@@ -23,6 +23,7 @@ from .factories import arrival, manifest
 pytestmark = pytest.mark.django_db
 
 
+@pytest.mark.requirement("REC-015")
 def test_omission_needs_deliberate_confirmation_and_site_only_sees_authorized_records(
     visit, receiver, site_user
 ):

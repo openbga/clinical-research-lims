@@ -378,6 +378,7 @@ def test_visitors_and_staff_cannot_use_portal(client, visit, staff):
     assert not Shipment.objects.exists()
 
 
+@pytest.mark.requirement("POR-011")
 def test_receipt_and_resolution_do_not_change_the_manifest(client, account, visit, staff):
     client.post(visit_url(visit, "dispatch"), payload(visit))
     main = Specimen.objects.get(barcode="BOX-001")
