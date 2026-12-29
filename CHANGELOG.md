@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-28)
+## December 2026 (2026-12-14 to 2026-12-29)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Changed:** Trace sponsor decisions on transfer batches (2026-12-29)
+
+  The requirement report lists tests for who can record sponsor responses, competing decisions and retries after an audit failure.
 
 - **Changed:** Trace corrections to arrival conditions (2026-12-28)
 

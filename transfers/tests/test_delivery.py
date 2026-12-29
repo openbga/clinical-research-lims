@@ -20,7 +20,7 @@ from results.tests.factories import release_result
 from specimens.models import Shipment
 from specimens.tests.factories import make_specimen
 from studies import protocols
-from studies.models import StudyMember
+from studies.models import StudyActivity, StudyMember
 from studies.tests.factories import make_visit
 from transfers import selectors, services
 from transfers.layout import DEFAULT_HEADERS, csv_bytes
@@ -86,7 +86,7 @@ def test_only_approved_latest_revisions_are_prepared(ready):
         prepare(**ready.scope, token=next_plan.token)
 
 
-@pytest.mark.requirement("TRF-003")
+@pytest.mark.requirement("TRF-003", "TRF-012")
 def test_rejection_and_correction_are_linked_to_what_was_sent(prepared):
     t = prepared
     original = t.batch.rows.get()
@@ -150,7 +150,7 @@ def test_pending_correction_suspends_prepared_file_until_void(prepared):
     assert row.cells["result"] == "9.00"
 
 
-@pytest.mark.requirement("TRF-005")
+@pytest.mark.requirement("TRF-005", "TRF-009")
 def test_cannot_acknowledge_an_unsent_or_already_decided_batch(prepared):
     t = prepared
     for invalid in (State.ACCEPTED, State.REJECTED, State.PREPARED, "unknown"):
@@ -159,8 +159,13 @@ def test_cannot_acknowledge_an_unsent_or_already_decided_batch(prepared):
     with pytest.raises(ValidationError):
         step(t, State.SENT, reference=" ")
     step(t, State.SENT, reference="DELIVERY-99")
-    with pytest.raises(ValidationError):
+    for action in (State.ACCEPTED, State.REJECTED):
+        with pytest.raises(ValidationError) as missing:
+            step(t, action, reference=" ", reason="Check mapping")
+        assert "reference" in missing.value.message_dict
+    with pytest.raises(ValidationError) as missing:
         step(t, State.REJECTED, reason=" ")
+    assert "reason" in missing.value.message_dict
     step(t, State.ACCEPTED, reference="RECEIPT-4")
     for closed in State.values:
         with pytest.raises(ValidationError):
@@ -177,6 +182,114 @@ def test_cannot_acknowledge_an_unsent_or_already_decided_batch(prepared):
         assert event.actor == t.manager
         for private in ["DELIVERY-99", "RECEIPT-4", t.first.barcode, "-0.3400", "Agreed layout"]:
             assert private not in str((event.before, event.after, event.reason))
+
+
+def response_audits():
+    return AuditEvent.objects.filter(action__in=["transfer.accepted", "transfer.rejected"])
+
+
+def assert_response(team, actor, action, reference, reason):
+    sent, response = team.batch.events.all()
+    assert sent.action == State.SENT
+    assert (response.actor, response.action) == (actor, action)
+    assert (response.reference, response.reason) == (reference, reason)
+    audit = response_audits().get()
+    assert audit.actor == actor and audit.action == f"transfer.{action}"
+    assert audit.study_id == team.study.pk and audit.object_id == str(team.batch.pk)
+    assert audit.before == {"state": State.SENT}
+    assert audit.after == {"state": action, "event": response.pk}
+    assert not audit.reason
+
+
+@pytest.mark.requirement("TRF-007")
+@pytest.mark.parametrize("action", [State.ACCEPTED, State.REJECTED])
+def test_final_response_rechecks_role_and_study_access(prepared, action):
+    t = prepared
+    sent = step(t, State.SENT)
+    StudyMember.objects.filter(study=t.study, user=t.manager).update(is_active=False)
+    for actor in (t.analyst, t.manager):
+        with pytest.raises(PermissionDenied):
+            record_step(
+                actor=actor,
+                study_id=t.study.pk,
+                transfer_id=t.batch.pk,
+                action=action,
+                reference="EX-REPLY",
+                reason="Check mapping",
+            )
+    assert list(t.batch.events.all()) == [sent]
+    assert not response_audits().exists()
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.requirement("TRF-010")
+def test_competing_final_responses_save_one_decision_and_matching_audit(prepared):
+    t = prepared
+    step(t, State.SENT)
+    other = staff("supervisor")
+    StudyMember.objects.create(user=other, study=t.study)
+    replies = [
+        (t.manager, State.ACCEPTED, "EX-ACCEPT", ""),
+        (other, State.REJECTED, "EX-REJECT", "Check mapping"),
+    ]
+    start = Barrier(2, timeout=10)
+
+    def respond(reply):
+        actor, action, reference, reason = reply
+        try:
+            start.wait()
+            record_step(
+                actor=actor,
+                study_id=t.study.pk,
+                transfer_id=t.batch.pk,
+                action=action,
+                reference=reference,
+                reason=reason,
+            )
+            return reply
+        except ValidationError as error:
+            assert "no longer at this step" in str(error)
+            return None
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(respond, replies))
+    (winner,) = [reply for reply in outcomes if reply is not None]
+    assert_response(t, *winner)
+
+
+@pytest.mark.requirement("TRF-011")
+@pytest.mark.parametrize("action", [State.ACCEPTED, State.REJECTED])
+def test_final_response_can_be_retried_after_audit_failure(prepared, monkeypatch, action):
+    t = prepared
+    sent = step(t, State.SENT)
+    activity = StudyActivity.objects.get(study=t.study)
+    revision = activity.revision
+    reason = "Check mapping" if action == State.REJECTED else ""
+    record = services.record_event
+
+    def fail_after_write(**kwargs):
+        record(**kwargs)
+        raise RuntimeError("audit failure")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", fail_after_write)
+        with pytest.raises(RuntimeError, match="audit failure"):
+            step(t, action, reference="EX-REPLY", reason=reason)
+    activity.refresh_from_db()
+    assert activity.revision == revision
+    assert list(t.batch.events.all()) == [sent]
+    assert not response_audits().exists()
+    assert study_queue(t.manager).get().awaiting_response
+    assert not preview(t.manager, t.study)
+
+    step(t, action, reference="EX-REPLY", reason=reason)
+    activity.refresh_from_db()
+    assert activity.revision == revision + 1
+    assert_response(t, t.manager, action, "EX-REPLY", reason)
+    assert not study_queue(t.manager).get().awaiting_response
+    assert bool(preview(t.manager, t.study)) == (action == State.REJECTED)
 
 
 def test_approval_in_another_study_is_never_issued(ready):
