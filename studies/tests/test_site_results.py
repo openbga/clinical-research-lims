@@ -154,6 +154,43 @@ def test_masking_hides_in_same_transaction_without_copying_the_private_reason(cl
         publish(t, version=hidden.pk)
 
 
+@pytest.mark.requirement("MSK-011", "SIT-003")
+def test_protection_audit_failure_preserves_site_visibility_until_retry(
+    closeout_received, monkeypatch
+):
+    t = closeout_received
+    shown = publish(t)
+    name(t)
+    t.manager.user_permissions.add(permission())
+    action = dict(actor=t.manager, study_id=t.study.pk, intent="protect", test_code="MX1")
+    token = masking.confirmation_token(**action)
+    assert site_results(t.portal).get().release_id == t.release.pk
+
+    def fail(**kwargs):
+        assert kwargs["action"] == "study.test_protected"
+        assert AuditEvent.objects.filter(action="study.site_test_hidden").exists()
+        raise RuntimeError("Audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(masking, "record_event", fail)
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
+            masking.decide(**action, token=token, reason="Restrict access")
+
+    assert not t.study.protected_tests.exists()
+    assert SiteTestDecision.objects.get(study=t.study) == shown
+    assert not AuditEvent.objects.filter(action="study.site_test_hidden").exists()
+    assert site_results(t.portal).get().release_id == t.release.pk
+
+    protection = masking.decide(**action, token=token, reason="Restrict access")
+    assert not site_results(t.portal).exists()
+    hidden = SiteTestDecision.objects.get(study=t.study, shown=False)
+    assert hidden.protection == protection
+    assert AuditEvent.objects.get(action="study.site_test_hidden").after == {"decision": hidden.pk}
+    assert AuditEvent.objects.get(action="study.test_protected").after == {
+        "protection": protection.pk
+    }
+
+
 def test_scope_stale_settings_expiry_and_permanent_decisions(closeout_team, staff):
     t = closeout_team
     for actor in (t.analyst, t.portal, staff("unassigned", "supervisor")):

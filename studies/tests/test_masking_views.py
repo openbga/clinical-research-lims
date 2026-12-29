@@ -202,6 +202,7 @@ def test_revoking_before_protection_keeps_ordinary_file_access(closeout_received
         assert client.get(path).content == content
 
 
+@pytest.mark.requirement("MSK-001")
 def test_manager_role_capability_scope_and_target_are_all_required(console, client, staff):
     t = console
     wrong = staff("other", "supervisor")
@@ -242,6 +243,7 @@ def test_manager_role_capability_scope_and_target_are_all_required(console, clie
 
 
 @pytest.mark.confirmation
+@pytest.mark.requirement("MSK-004")
 def test_every_action_requires_current_proof_without_echoing_it(closeout_team, client):
     t = closeout_team
     secret = token_urlsafe(26)
@@ -272,6 +274,7 @@ def test_every_action_requires_current_proof_without_echoing_it(closeout_team, c
     ) == [True, False]
 
 
+@pytest.mark.requirement("MSK-006")
 def test_invalid_stale_and_withdrawn_permissions_never_supply_a_new_confirmation(console, client):
     t = console
     token = proof(client, t.grant)
@@ -426,6 +429,7 @@ def test_amendments_keep_exact_published_spellings_and_old_codes_once(console, c
     ]
 
 
+@pytest.mark.requirement("MSK-007")
 def test_expired_approval_and_inactive_recipient_while_locked(console, client):
     t = console
     assert save(client, t.grant, "Initial permission").status_code == 302

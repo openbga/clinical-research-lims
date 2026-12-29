@@ -64,6 +64,7 @@ def decide(t, intent="protect", **fields):
     return masking.decide(**confirm(t, intent, **fields), reason=" Review completed ")
 
 
+@pytest.mark.requirement("MSK-001")
 def test_management_needs_a_personal_account_role_assignment_and_capability(closeout_team, staff):
     t = closeout_team
     code = permission()
@@ -112,6 +113,7 @@ def test_management_needs_a_personal_account_role_assignment_and_capability(clos
     assert not ProtectedTest.objects.exists()
 
 
+@pytest.mark.requirement("MSK-002")
 def test_recipient_picker_and_confirmation_enforce_the_same_eligibility(team, staff):
     t = team
     admin, reviewer, exporter = (
@@ -137,6 +139,8 @@ def test_recipient_picker_and_confirmation_enforce_the_same_eligibility(team, st
         exporter,
         t.analyst,
     }
+    with pytest.raises(ValidationError, match="another manager"):
+        confirm(t, "grant", actor=t.supervisor, user=t.supervisor)
     for user in [owner, outside, t.supervisor, t.manager, t.portal, shared, inactive]:
         refused = target(t, "grant", actor=t.supervisor, user=user)
         with pytest.raises(ValidationError):
@@ -233,6 +237,7 @@ def test_named_grants_are_additional_to_role_and_scope_and_apply_per_requested_t
     assert t.study.result_access_decisions.count() == 3
 
 
+@pytest.mark.requirement("MSK-003")
 def test_historical_and_future_published_codes_match_postgresql_upper_only(team):
     t = team
     draft = protocols.amend_protocol(
@@ -408,6 +413,7 @@ def test_confirmations_bind_actor_study_action_target_and_eligibility(team):
     assert not ProtectedTest.objects.exists() and not ResultAccessDecision.objects.exists()
 
 
+@pytest.mark.requirement("MSK-005", "MSK-006")
 def test_stale_confirmation_after_selection_or_decision_change(team):
     t = team
     opened = confirm(t)
@@ -432,6 +438,7 @@ def test_stale_confirmation_after_selection_or_decision_change(team):
 
 
 @pytest.mark.confirmation
+@pytest.mark.requirement("MSK-004")
 def test_management_checks_the_acting_persons_confirmation_at_save_time(team):
     t = team
     t.manager.set_password(token_urlsafe(32))
@@ -455,6 +462,7 @@ def test_management_checks_the_acting_persons_confirmation_at_save_time(team):
     assert ProtectedTest.objects.count() == 1 and ResultAccessDecision.objects.count() == 2
 
 
+@pytest.mark.requirement("MSK-007")
 def test_lock_keeps_access_but_allows_revocation_even_of_an_inactive_recipient(team):
     t = team
     change(t.manager, t.visit, Visit.Status.CANCELLED)
@@ -489,6 +497,7 @@ def test_lock_keeps_access_but_allows_revocation_even_of_an_inactive_recipient(t
     assert not masking.granted_studies(t.analyst).exists()
 
 
+@pytest.mark.requirement("MSK-009")
 def test_reasons_and_study_history_disclose_only_the_decision_id(team):
     t = team
     for index, (intent, action, key) in enumerate(
@@ -514,6 +523,7 @@ def test_reasons_and_study_history_disclose_only_the_decision_id(team):
 
 
 @pytest.mark.parametrize("intent", ["protect", "grant", "revoke"])
+@pytest.mark.requirement("MSK-010")
 def test_audit_failure_rolls_back_the_decision_and_activity(team, intent, monkeypatch):
     t = team
     if intent == "revoke":
@@ -579,6 +589,7 @@ def test_database_guards_append_only_evidence_and_distinct_revisions(team):
 
 @pytest.mark.django_db(transaction=True)
 @pytest.mark.parametrize("intent", ["protect", "grant", "revoke"])
+@pytest.mark.requirement("MSK-008")
 def test_two_managers_cannot_commit_the_same_confirmation_twice(team, intent):
     t = team
     t.supervisor.user_permissions.add(permission())
