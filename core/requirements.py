@@ -1142,6 +1142,38 @@ REQUIREMENTS = {
         "Transfers",
         "Accepting a batch leaves outstanding acknowledgement findings in the review queue.",
     ),
+    "TRF-014": (
+        "Transfers",
+        "Revising a transfer specification requires a transfer role and current study access.",
+    ),
+    "TRF-015": (
+        "Transfers",
+        "If any test is protected, changing the specification requires a current masking grant.",
+    ),
+    "TRF-016": (
+        "Transfers",
+        "Sponsor codes must be distinct and cover exactly the published tests.",
+    ),
+    "TRF-017": (
+        "Transfers",
+        "A new specification invalidates the previous preview even when the CSV is unchanged.",
+    ),
+    "TRF-018": (
+        "Transfers",
+        "A prepared file blocks specification changes until staff record a handoff or void it.",
+    ),
+    "TRF-019": (
+        "Transfers",
+        "Revising the specification preserves earlier CSV and EDC downloads byte for byte.",
+    ),
+    "TRF-020": (
+        "Transfers",
+        "Competing edits to one specification save one new version and one matching audit event.",
+    ),
+    "TRF-021": (
+        "Transfers",
+        "Retrying a specification change after an audit failure records the new version once.",
+    ),
     "ACK-001": (
         "Sponsor reconciliation",
         "Only delivered transfers can receive acknowledgements.",

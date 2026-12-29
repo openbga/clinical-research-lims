@@ -332,6 +332,7 @@ def test_stale_actor_or_incorrect_role_cannot_record_handoff(prepared):
     assert not Event.objects.exists()
 
 
+@pytest.mark.requirement("TRF-018")
 def test_specification_changes_are_versioned_and_old_confirmations_expire(ready):
     plan = preview(ready.manager, ready.study)
     changed = {**DEFAULT_HEADERS, "test": "ASSAY"}
@@ -353,10 +354,17 @@ def test_specification_changes_are_versioned_and_old_confirmations_expire(ready)
     with pytest.raises(ValidationError):
         prepare(**ready.scope, token=current.token)
     assert list(Specification.objects.order_by("pk").values_list("version", flat=True)) == [1, 2]
+    assert configure(ready, version=2).version == 3
 
 
+@pytest.mark.requirement("TRF-016")
 def test_mapping_requires_exact_coverage_and_distinct_safe_codes(team):
-    for codes in ({"MX1": "MISS"}, {"MX1": "A", "MX2": "a"}, {"MX1": "-A", "MX2": "B"}):
+    for codes in (
+        {"MX1": "MISS"},
+        {"MX1": "A1", "MX2": "A2", "MX3": "A3"},
+        {"MX1": "A", "MX2": "a"},
+        {"MX1": "-A", "MX2": "B"},
+    ):
         with pytest.raises(ValidationError):
             configure(team, codes=codes)
     for heading in ("@STUDY", "test", "1subject", "x\nheader", "x" * 41):
@@ -477,6 +485,7 @@ def test_two_managers_confirming_one_preview_create_one_file(ready):
     assert TransferRow.objects.count() == 1
 
 
+@pytest.mark.requirement("TRF-016", "TRF-018")
 def test_an_amended_protocol_cannot_relabel_an_earlier_release_or_file(prepared):
     t = prepared
     actor = staff("study_manager")
