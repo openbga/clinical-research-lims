@@ -1057,6 +1057,36 @@ REQUIREMENTS = {
         "Site results",
         "Before sending a reminder, the system rechecks email settings and unseen corrections.",
     ),
+    "SIT-023": (
+        "Site results",
+        "Changing visible tests or recipients requires study access and a study manager "
+        "or supervisor role.",
+    ),
+    "SIT-024": (
+        "Site results",
+        "Adding a recipient requires current portal access to the selected study site.",
+    ),
+    "SIT-025": (
+        "Site results",
+        "A change to visible tests or recipients invalidates earlier sharing confirmations.",
+    ),
+    "SIT-026": (
+        "Site results",
+        "After study lock, managers can hide tests and remove recipients but cannot add either.",
+    ),
+    "SIT-027": (
+        "Site results",
+        "Competing changes to the same site result settings save one decision and one audit event.",
+    ),
+    "SIT-028": (
+        "Site results",
+        "If the audit write fails, a sharing decision leaves site access and the study revision "
+        "unchanged.",
+    ),
+    "SIT-029": (
+        "Site results",
+        "An expired recipient renewal cannot restore an earlier grant.",
+    ),
     "EXC-001": (
         "File exchanges",
         "Instrument confirmation rechecks study access and the target revision.",
