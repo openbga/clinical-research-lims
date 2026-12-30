@@ -10,9 +10,11 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.management import call_command
 from django.db import DatabaseError, connections, transaction
 from django.db.models import F
+from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
+from core.audit import record_event
 from core.models import AuditEvent
 from results.models import Decision, Quality
 from results.services import review_result, submit_result
@@ -122,7 +124,7 @@ def test_rejection_and_correction_are_linked_to_what_was_sent(prepared):
     assert revised.cells["revision"] == "2" and revised.cells["result"] == "4.60"
 
 
-@pytest.mark.requirement("RES-004", "TRF-002")
+@pytest.mark.requirement("RES-004", "TRF-002", "TRF-024")
 def test_pending_correction_suspends_prepared_file_until_void(prepared):
     t = prepared
     entry = submit_result(
@@ -135,9 +137,14 @@ def test_pending_correction_suspends_prepared_file_until_void(prepared):
     )
     with pytest.raises(ValidationError, match="Void"):
         step(t, State.SENT)
-    with pytest.raises(ValidationError, match="required"):
-        step(t, State.VOID)
-    step(t, State.VOID, reference="", reason="Previous value is under review.")
+    for blank in ("", " "):
+        with pytest.raises(ValidationError) as missing:
+            step(t, State.VOID, reason=blank)
+        assert "reason" in missing.value.message_dict
+    reason = "Previous value is under review."
+    step(t, State.VOID, reference="", reason=reason)
+    event = t.batch.events.get()
+    assert (event.action, event.actor, event.reason) == (State.VOID, t.manager, reason)
     assert preview(t.manager, t.study) is None
     review_result(
         actor=t.reviewer,
@@ -148,6 +155,93 @@ def test_pending_correction_suspends_prepared_file_until_void(prepared):
     (row,) = preview(t.manager, t.study).rows
     assert row.cells["change"] == "NEW" and not row.previous
     assert row.cells["result"] == "9.00"
+
+
+@pytest.mark.requirement("TRF-022")
+def test_void_rechecks_role_and_study_access(prepared):
+    t = prepared
+    StudyMember.objects.filter(study=t.study, user=t.manager).update(is_active=False)
+    for actor in (t.analyst, t.manager):
+        with pytest.raises(PermissionDenied):
+            record_step(
+                actor=actor,
+                study_id=t.study.pk,
+                transfer_id=t.batch.pk,
+                action=State.VOID,
+                reason="Unsent",
+            )
+    assert not t.batch.events.exists()
+    assert not AuditEvent.objects.filter(action="transfer.void").exists()
+
+
+def fail_after_write(**kwargs):
+    record_event(**kwargs)
+    raise RuntimeError("audit failure")
+
+
+@pytest.mark.requirement("TRF-026")
+def test_void_can_be_retried_after_audit_failure(prepared, monkeypatch):
+    t = prepared
+    activity = StudyActivity.objects.get(study=t.study)
+    revision = activity.revision
+    reason = "Replace unsent file"
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", fail_after_write)
+        with pytest.raises(RuntimeError, match="audit failure"):
+            step(t, State.VOID, reference="", reason=reason)
+    activity.refresh_from_db()
+    assert activity.revision == revision
+    assert not t.batch.events.exists()
+    assert not AuditEvent.objects.filter(action="transfer.void").exists()
+    assert study_queue(t.manager).get().awaiting_handoff
+    assert preview(t.manager, t.study) is None
+
+    step(t, State.VOID, reference="", reason=reason)
+    with pytest.raises(ValidationError, match="no longer at this step"):
+        step(t, State.VOID, reference="", reason=reason)
+    activity.refresh_from_db()
+    assert activity.revision == revision + 1
+    event = t.batch.events.get()
+    assert (event.action, event.actor, event.reason) == (State.VOID, t.manager, reason)
+    audit = AuditEvent.objects.get(action="transfer.void")
+    assert audit.actor == t.manager and not audit.reason
+    assert audit.study_id == t.study.pk and audit.object_id == str(t.batch.pk)
+    assert audit.before == {"state": State.PREPARED}
+    assert audit.after == {"state": State.VOID, "event": event.pk}
+    assert not study_queue(t.manager).get().awaiting_handoff
+    (replacement,) = preview(t.manager, t.study).rows
+    assert replacement.result == t.released
+
+
+@pytest.mark.requirement("TRF-027", "TRF-028")
+def test_void_preserves_history_and_the_last_actual_delivery(prepared, client):
+    t = prepared
+    original = t.batch.rows.get()
+    step(t, State.SENT)
+    step(t, State.REJECTED, reason="Check headings")
+    t.batch = prepare(**t.scope, token=preview(t.manager, t.study).token)
+    row = t.batch.rows.get()
+    client.force_login(t.manager)
+    downloads = [
+        reverse(route, args=[t.batch.pk])
+        for route in ("transfer-download", "transfer-edc-download")
+    ]
+    for path in downloads:
+        assert client.get(path).status_code == 200
+    step(t, State.VOID, reference="", reason="Replace unsent reissue")
+    for path in downloads:
+        assert client.get(path).status_code == 404
+    with pytest.raises(ValidationError, match="no longer at this step"):
+        step(t, State.SENT)
+    archived = selectors.delivery_history(t.manager, t.study).get(pk=t.batch.pk)
+    assert archived.state == State.VOID
+    frozen = selectors.frozen_rows(t.manager, archived).get()
+    assert frozen == row and frozen.cells == row.cells
+    (replacement,) = preview(t.manager, t.study).rows
+    assert replacement.previous == original
+    assert replacement.cells["prior_batch"] == str(original.transfer)
+    assert replacement.cells["change"] == "REISSUE"
 
 
 @pytest.mark.requirement("TRF-005", "TRF-009")
@@ -267,11 +361,6 @@ def test_final_response_can_be_retried_after_audit_failure(prepared, monkeypatch
     activity = StudyActivity.objects.get(study=t.study)
     revision = activity.revision
     reason = "Check mapping" if action == State.REJECTED else ""
-    record = services.record_event
-
-    def fail_after_write(**kwargs):
-        record(**kwargs)
-        raise RuntimeError("audit failure")
 
     with monkeypatch.context() as patch:
         patch.setattr(services, "record_event", fail_after_write)

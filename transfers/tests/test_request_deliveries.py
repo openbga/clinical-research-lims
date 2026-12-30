@@ -118,6 +118,7 @@ def test_rejection_with_remapped_tests_keeps_each_prior_release_and_frozen_bytes
     assert edc_bytes(first, first.rows.all()) == package
 
 
+@pytest.mark.requirement("TRF-028")
 @pytest.mark.parametrize("quality", [Quality.PASS, Quality.HOLD])
 def test_an_amendment_blocks_the_preparation_but_a_void_gives_neither_test_a_prior(
     shared, quality, client
