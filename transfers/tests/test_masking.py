@@ -153,17 +153,20 @@ def test_preview_tracks_protections_and_the_current_grant_without_changing_mixed
     assert client.get(url("download", batch)).content == layout.csv_bytes(t.spec, plain.rows)
 
 
+@pytest.mark.requirement("TRF-023")
+@pytest.mark.parametrize("protected_code", ["MX1", "MX2"], ids=["in-file", "outside-file"])
 @pytest.mark.parametrize("action", [State.SENT, State.VOID])
 def test_prepared_file_cannot_be_handed_off_or_voided_without_access(
-    prepared, policy, action, client
+    prepared, policy, action, protected_code, client
 ):
     t = prepared
+    assert t.batch.rows.get().result.test_code == "MX1"
     target = dict(**t.scope, transfer_id=t.batch.pk, action=action)
     data = {"reference": "HANDOFF-51"} if action == State.SENT else {"reason": "Still unsent"}
     path = url("handoff" if action == State.SENT else "void", t.batch)
     client.force_login(t.manager)
     assert client.get(path).status_code == 200
-    policy()
+    policy(test=protected_code)
     denied(client.get(path), t.batch.checksum)
     denied(client.post(path, data), *data.values())
     with pytest.raises(PermissionDenied):

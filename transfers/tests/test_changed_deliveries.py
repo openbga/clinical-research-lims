@@ -14,7 +14,7 @@ from core.models import AuditEvent
 from results.models import Decision, Quality
 from results.services import review_result, submit_result
 from results.tests.factories import release_result
-from studies.models import StudyMember
+from studies.models import StudyActivity, StudyMember
 from transfers.models import Event, State
 from transfers.selectors import QUEUES, delivery_history, preview, study_queue
 from transfers.services import prepare, record_prior_delivery, record_step
@@ -264,25 +264,61 @@ def test_flag_tracks_latest_delivery_even_after_a_correction_is_prepared(client,
     assert list(client.get(study, {"changed": "yes"}).context["batches"]) == [correction]
 
 
-@pytest.mark.django_db(transaction=True)
-def test_void_and_prior_delivery_cannot_both_commit(delayed):
-    t = delayed
+def _compete_with_void(t, supervisor, *, prior=False):
+    activity = StudyActivity.objects.get(study=t.study)
+    revision = activity.revision
     start = Barrier(2, timeout=10)
 
-    def save(prior):
+    def save(action):
         try:
             start.wait()
-            if prior:
-                return record_prior_delivery(**t.prior).action
-            return record_step(
-                **t.scope, transfer_id=t.batch.pk, action=State.VOID, reason="Unsent"
-            ).action
-        except ValidationError:
+            if action == State.VOID:
+                record_step(**t.scope, transfer_id=t.batch.pk, action=action, reason="Unsent")
+            elif prior:
+                record_prior_delivery(**t.prior)
+            else:
+                record_step(
+                    actor=supervisor,
+                    study_id=t.study.pk,
+                    transfer_id=t.batch.pk,
+                    action=action,
+                    reference="EX-SENT",
+                )
+            return action
+        except ValidationError as error:
+            if prior and action == State.SENT:
+                assert "Only a blocked preparation" in str(error)
+            else:
+                assert "no longer at this step" in str(error)
             return None
         finally:
             connections.close_all()
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        outcomes = list(pool.map(save, [True, False]))
-    assert outcomes.count(None) == 1
-    assert t.batch.events.get().action in outcomes
+        outcomes = list(pool.map(save, [State.SENT, State.VOID]))
+    (winner,) = [action for action in outcomes if action is not None]
+    event = t.batch.events.get()
+    assert event.action == winner
+    assert event.actor == (supervisor if winner == State.SENT else t.manager)
+    audit = AuditEvent.objects.get(action__in=["transfer.sent", "transfer.void"])
+    assert audit.actor == event.actor and audit.action == f"transfer.{winner}"
+    assert audit.study_id == t.study.pk and audit.object_id == str(t.batch.pk)
+    assert audit.before == {"state": State.PREPARED}
+    after = {"state": winner, "event": event.pk}
+    if prior and winner == State.SENT:
+        after["prior_delivery_confirmed"] = True
+    assert audit.after == after
+    activity.refresh_from_db()
+    assert activity.revision == revision + 1
+
+
+@pytest.mark.requirement("TRF-025")
+@pytest.mark.django_db(transaction=True)
+def test_void_and_handoff_cannot_both_commit(prepared):
+    _compete_with_void(prepared, _supervisor(prepared))
+
+
+@pytest.mark.requirement("TRF-025")
+@pytest.mark.django_db(transaction=True)
+def test_void_and_prior_delivery_cannot_both_commit(delayed):
+    _compete_with_void(delayed, delayed.prior["actor"], prior=True)

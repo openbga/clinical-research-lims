@@ -1257,6 +1257,34 @@ REQUIREMENTS = {
         "Transfers",
         "Retrying a specification change after an audit failure records the new version once.",
     ),
+    "TRF-022": (
+        "Transfers",
+        "Voiding a prepared transfer requires a transfer role and current study access.",
+    ),
+    "TRF-023": (
+        "Transfers",
+        "If any test is protected, handoff and voiding require a current masking grant.",
+    ),
+    "TRF-024": (
+        "Transfers",
+        "Voiding a transfer requires a reason recorded with the staff member who voided it.",
+    ),
+    "TRF-025": (
+        "Transfers",
+        "A void and a competing handoff save one decision and one matching audit event.",
+    ),
+    "TRF-026": (
+        "Transfers",
+        "After an audit failure the file stays prepared and a retry records the void once.",
+    ),
+    "TRF-027": (
+        "Transfers",
+        "A voided file cannot be downloaded or handed off, but its frozen rows remain in history.",
+    ),
+    "TRF-028": (
+        "Transfers",
+        "A voided transfer never counts as a previous delivery for a replacement file.",
+    ),
     "ACK-001": (
         "Sponsor reconciliation",
         "Only delivered transfers can receive acknowledgements.",
