@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-29)
+## December 2026 (2026-12-14 to 2026-12-30)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Added:** Trace tests for protocol amendments (2026-12-30)
+
+  The requirement report lists tests for amendment permissions, competing drafts and retries after a failed schedule copy.
 
 - **Changed:** Trace participant scheduling tests (2026-12-29)
 
