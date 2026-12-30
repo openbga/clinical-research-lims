@@ -131,6 +131,28 @@ REQUIREMENTS = {
         "After an amendment, a participant cannot be booked twice for the same visit "
         "name and time point, regardless of case.",
     ),
+    "STU-017": (
+        "Study setup",
+        "Starting an amendment requires study access and a study manager or supervisor role.",
+    ),
+    "STU-018": (
+        "Study setup",
+        "An amendment must start from the current published protocol and use a new version label.",
+    ),
+    "STU-019": (
+        "Study setup",
+        "Amendments copy each visit’s container groups, result formats, units and allowed codes.",
+    ),
+    "STU-020": (
+        "Study setup",
+        "Competing amendments to one protocol create one draft and one audit event "
+        "identifying the source version.",
+    ),
+    "STU-021": (
+        "Study setup",
+        "If copying the schedule fails, the draft, audit event and study revision change "
+        "roll back together.",
+    ),
     "KIT-001": (
         "Collection kits",
         "Lot corrections keep the original values and require a reason.",

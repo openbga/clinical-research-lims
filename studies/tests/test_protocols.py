@@ -1,14 +1,16 @@
 """Draft integrity, concurrent edits and retention of the plan a visit actually used."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from threading import Barrier
 
 import pytest
-from django.core.exceptions import ValidationError
-from django.db import DatabaseError, transaction
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import DatabaseError, connections, transaction
 
 from core.models import AuditEvent
 from studies import protocols
-from studies.models import Protocol, Requirement, Study, Visit, VisitPlan
+from studies.models import Protocol, Requirement, Study, StudyActivity, Visit, VisitPlan
 from studies.tests.factories import make_visit
 
 
@@ -119,6 +121,7 @@ def test_draft_change_reasons_required_and_only_remove_empty_visits(setup, study
     assert change.after["draft_revision"] == 5
 
 
+@pytest.mark.requirement("STU-018")
 def test_a_draft_is_isolated_from_other_studies_and_published_versions(manager):
     visit = make_visit(manager)
     other = make_visit(manager, code="OTHER-1")
@@ -164,6 +167,96 @@ def test_a_draft_is_isolated_from_other_studies_and_published_versions(manager):
     assert study.current_protocol().plans.get().requirements.count() == 1
     with pytest.raises(ValidationError, match="current published version"):
         protocols.amend_protocol(**amend, label="3.0")
+    assert not study.protocols.filter(published_at=None).exists()
+
+
+@pytest.mark.requirement("STU-017")
+def test_amendment_requires_a_manager_with_current_study_access(closeout_team, staff):
+    t = closeout_team
+    amendment = dict(
+        study_id=t.study.pk, source_id=t.visit.plan.protocol_id, label="2", reason="New schedule"
+    )
+    for actor in (t.analyst, t.portal, staff("unassigned", "study_manager")):
+        with pytest.raises(PermissionDenied):
+            protocols.amend_protocol(actor=actor, **amendment)
+    assert not t.study.protocols.filter(published_at=None).exists()
+    assert not AuditEvent.objects.filter(action="protocol.amendment_started").exists()
+    draft = protocols.amend_protocol(actor=t.supervisor, **amendment)
+    assert t.study.protocols.get(published_at=None) == draft
+
+
+@pytest.mark.requirement("STU-020")
+@pytest.mark.django_db(transaction=True)
+def test_competing_amendments_save_one_schedule_and_its_source(closeout_team):
+    t = closeout_team
+    source = t.visit.plan.protocol
+    start = Barrier(2)
+
+    def attempt(actor):
+        try:
+            start.wait(timeout=10)
+            return protocols.amend_protocol(
+                actor=actor,
+                study_id=t.study.pk,
+                source_id=source.pk,
+                label=f"Draft {actor.username}",
+                reason=f"Proposal by {actor.username}",
+            )
+        except ValidationError as error:
+            assert "existing draft" in str(error)
+            return None
+        finally:
+            connections.close_all()
+
+    actors = [t.manager, t.supervisor]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(attempt, actors))
+
+    assert results.count(None) == 1
+    draft = t.study.protocols.get(published_at=None)
+    winner = actors[results.index(draft)]
+    assert draft.label == f"Draft {winner.username}"
+    assert draft.number == source.number + 1
+    copied = draft.plans.get().requirements.values_list("test_code", flat=True)
+    assert sorted(copied) == ["MX1", "MX2"]
+    assert t.study.current_protocol() == source
+    assert StudyActivity.objects.get(study=t.study).revision == 1
+    event = AuditEvent.objects.get(action="protocol.amendment_started")
+    assert event.actor == winner and event.study == t.study
+    assert event.object_id == str(draft.pk) and event.after["source_id"] == source.pk
+    assert event.reason == f"Proposal by {winner.username}"
+
+
+@pytest.mark.requirement("STU-021")
+def test_failed_schedule_copy_leaves_no_amendment_until_retry(closeout_team, monkeypatch):
+    t = closeout_team
+    source = t.visit.plan.protocol
+    amendment = dict(**t.scope, source_id=source.pk, label="2", reason="Revise schedule")
+    events = AuditEvent.objects.filter(action="protocol.amendment_started")
+    bulk_create = Requirement.objects.bulk_create
+
+    def fail_after_copy(items):
+        bulk_create(items)
+        draft = t.study.protocols.get(published_at=None)
+        assert draft.plans.get().requirements.exists()
+        assert events.get().object_id == str(draft.pk)
+        raise RuntimeError("Copy interrupted")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Requirement.objects, "bulk_create", fail_after_copy)
+        with pytest.raises(RuntimeError, match="Copy interrupted"):
+            protocols.amend_protocol(**amendment)
+
+    assert t.study.protocols.get() == source
+    assert not events.exists()
+    assert not StudyActivity.objects.filter(study=t.study).exists()
+    assert t.visit.requirements().count() == 2
+
+    draft = protocols.amend_protocol(**amendment)
+    assert draft.number == source.number + 1
+    assert draft.plans.get().requirements.count() == 2
+    assert StudyActivity.objects.get(study=t.study).revision == 1
+    assert events.get().object_id == str(draft.pk)
 
 
 @pytest.mark.requirement("STU-002")

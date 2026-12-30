@@ -244,6 +244,7 @@ def test_publication_checks_every_group_and_every_members_format_before_commit(d
         )
 
 
+@pytest.mark.requirement("STU-003", "STU-019")
 def test_amendment_remaps_every_plan_and_keeps_earlier_visits_and_exact_codes(draft, site):
     scope, plan = draft
     first, second, third = plan.requirements.all()
