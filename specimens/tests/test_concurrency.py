@@ -1,6 +1,7 @@
 """Competing changes to declarations, discrepancies, custody, aliquots and storage placements."""
 
 from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
 from threading import Barrier
 
 import pytest
@@ -215,6 +216,44 @@ def test_competing_arrival_corrections_save_only_the_winner(account, receiver, v
     event = AuditEvent.objects.get(action="specimen.arrival_corrected")
     assert event.actor == current.recorded_by and event.object_id == str(line.pk)
     assert event.after == {"arrival": current.pk}
+
+
+@pytest.mark.requirement("REC-045")
+def test_competing_timing_decisions_save_one_outcome_and_both_audits(account, receiver, visit):
+    supervisor = account("supervisor", "supervisor")
+    StudyMember.objects.create(study=visit.participant.study, user=supervisor)
+    values = manifest(visit)
+    services.dispatch(
+        actor=receiver, **values, collected_at=values["dispatched_at"] - timedelta(days=2)
+    )
+    item = services.receive(actor=receiver, **arrival(visit.specimens.first()))
+    issue = item.discrepancies.get(kind="window")
+    issue_revision, item_revision = issue.revision, item.revision
+
+    def decide(actor, decision, reason):
+        services.resolve_query(
+            actor=actor,
+            discrepancy_id=issue.pk,
+            expected_revision=issue_revision,
+            decision=decision,
+            reason=reason,
+        )
+
+    first = (receiver, "accepted", "Exception approved")
+    second = (supervisor, "rejected", "Outside agreed window")
+    outcomes = _race(lambda: decide(*first), lambda: decide(*second))
+    assert outcomes.count("") == 1 and "record changed" in "".join(outcomes)
+    winner = first if not outcomes[0] else second
+    issue.refresh_from_db()
+    item.refresh_from_db()
+    assert issue.revision == issue_revision + 1 and item.revision == item_revision + 1
+    assert issue.resolved_at and (issue.resolved_by, item.status, issue.resolution) == winner
+    resolution = AuditEvent.objects.get(action="discrepancy.resolved")
+    transition = AuditEvent.objects.get(action="specimen.timing_reviewed")
+    assert resolution.actor == transition.actor == issue.resolved_by
+    assert resolution.object_id == str(issue.pk) and transition.object_id == str(item.pk)
+    assert resolution.after == {"resolved": True, "timing_decision": item.status}
+    assert transition.before == {"status": "timing"} and transition.after == {"status": item.status}
 
 
 @pytest.mark.requirement("REC-031")

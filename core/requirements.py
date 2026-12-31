@@ -708,6 +708,31 @@ REQUIREMENTS = {
         "Receiving",
         "An audit failure preserves the previous location and a retry records the transfer once.",
     ),
+    "REC-041": (
+        "Receiving",
+        "Deciding a timing hold requires a receiving role and current study access.",
+    ),
+    "REC-042": (
+        "Receiving",
+        "A timing hold requires an explicit choice to accept or reject and a reason.",
+    ),
+    "REC-043": (
+        "Receiving",
+        "A site reply invalidates a pending timing decision.",
+    ),
+    "REC-044": (
+        "Receiving",
+        "When timing is the only hold, acceptance allows result entry and rejection blocks it.",
+    ),
+    "REC-045": (
+        "Receiving",
+        "Competing timing decisions save one outcome with matching audit events "
+        "for the discrepancy and specimen.",
+    ),
+    "REC-046": (
+        "Receiving",
+        "An audit failure leaves the timing hold in place and a retry records the decision once.",
+    ),
     "RET-001": (
         "Retained specimens",
         "Removing a container from storage must commit with its audit event.",
