@@ -42,6 +42,34 @@ REQUIREMENTS = {
         "Accounts and access",
         "Concurrent submissions of the first access review save one review and one audit event.",
     ),
+    "ACC-012": (
+        "Accounts and access",
+        "Only an active superuser with staff status can use the Deactivate page.",
+    ),
+    "ACC-013": (
+        "Accounts and access",
+        "The Deactivate page requires a reason and confirmation of the superuser’s identity.",
+    ),
+    "ACC-014": (
+        "Accounts and access",
+        "A change to the access shown on the Deactivate page invalidates the pending decision.",
+    ),
+    "ACC-015": (
+        "Accounts and access",
+        "Saving the Deactivate page ends the account’s sessions and records the superuser, "
+        "reason and access shown.",
+    ),
+    "ACC-016": ("Accounts and access", "Deactivation records cannot be changed or deleted."),
+    "ACC-017": (
+        "Accounts and access",
+        "When two active staff superusers try to deactivate each other at the same time, "
+        "only one succeeds and one audit event records the change.",
+    ),
+    "ACC-018": (
+        "Accounts and access",
+        "If the deactivation audit fails, the account and its sessions stay active "
+        "and the superuser can retry the same request.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
