@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Trace tests for assigning discrepancies (2026-12-30)
+
+  The requirement report lists tests for who can assign discrepancies, competing assignments and retries after an audit failure.
+
 - **Added:** Trace tests for protocol amendments (2026-12-30)
 
   The requirement report lists tests for amendment permissions, competing drafts and retries after a failed schedule copy.

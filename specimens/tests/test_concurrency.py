@@ -82,6 +82,46 @@ def test_site_and_staff_compete_to_declare_one_manifest(receiver, visit, site_us
     assert event.after == {"visit": visit.pk}
 
 
+@pytest.mark.requirement("REC-025")
+def test_competing_assignments_save_one_owner_and_reason(account, receiver, visit):
+    supervisor = account("supervisor", "supervisor")
+    StudyMember.objects.create(study=visit.participant.study, user=supervisor)
+    services.dispatch(actor=receiver, **manifest(visit))
+    item = visit.specimens.first()
+    issue = services.mark_missing(
+        actor=receiver, specimen_id=item.pk, expected_revision=item.revision, reason="Missing"
+    )
+    item.refresh_from_db()
+    revisions = issue.revision, item.revision
+
+    def assign(actor, owner, reason):
+        services.assign_query(
+            actor=actor,
+            discrepancy_id=issue.pk,
+            expected_revision=issue.revision,
+            assignee=owner,
+            reason=reason,
+        )
+
+    outcomes = _race(
+        lambda: assign(receiver, supervisor, "handover"),
+        lambda: assign(supervisor, receiver, "follow_up"),
+    )
+    assert outcomes.count("") == 1 and "changed" in "".join(outcomes)
+    if not outcomes[0]:
+        actor, owner, reason = receiver, supervisor, "Hand over responsibility"
+    else:
+        actor, owner, reason = supervisor, receiver, "Follow up with the site"
+    issue.refresh_from_db()
+    item.refresh_from_db()
+    assert issue.assigned_to == owner
+    assert (issue.revision, item.revision) == (revisions[0] + 1, revisions[1] + 1)
+    event = AuditEvent.objects.get(action="discrepancy.assigned")
+    assert event.actor == actor and event.object_id == str(issue.pk)
+    assert event.before == {"assigned_to": None} and event.after == {"assigned_to": owner.pk}
+    assert event.reason == reason
+
+
 @pytest.mark.requirement("POR-009")
 def test_competing_site_replies_save_one_answer_and_its_audit(account, visit, receiver, site_user):
     site = visit.participant.site
