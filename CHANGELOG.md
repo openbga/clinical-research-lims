@@ -448,6 +448,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Trace tests for account deactivation (2026-12-31)
+
+  The requirement report lists tests for who can deactivate accounts, when sessions end and how retries work after an audit failure.
+
 - **Changed:** Trace tests for protocol publication (2026-12-31)
 
   The requirement report lists tests for who can publish a protocol, simultaneous publication requests and retries after an audit failure.

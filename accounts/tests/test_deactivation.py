@@ -172,6 +172,7 @@ def test_a_stale_copy_saved_inactive_after_a_reactivation_is_a_deactivation(pers
     assert Deactivation.objects.filter(user=person).count() == 2
 
 
+@pytest.mark.requirement("ACC-016")
 def test_records_cannot_be_changed_or_deleted(person):
     person.is_active = False
     person.save(update_fields=["is_active"])
@@ -204,6 +205,7 @@ def test_the_page_shows_what_the_account_holds_and_what_deactivating_does(owner,
     assert "ticket" not in text.split('id="content-main"')[1].split("</form>")[0].lower()
 
 
+@pytest.mark.requirement("ACC-012", "ACC-015")
 def test_deactivating_records_what_it_held_with_the_reason_in_one_change(owner, person):
     target = browser_for(person)
     browser = browser_for(owner)
@@ -235,6 +237,43 @@ def test_deactivating_records_what_it_held_with_the_reason_in_one_change(owner, 
     assert "Reason: Left the laboratory" in text
     assert "What it held when it was deactivated:" in text
     assert "Roles: Laboratory supervisor" in text
+
+
+@pytest.mark.requirement("ACC-018")
+def test_failed_deactivation_audit_preserves_sessions_and_allows_retry(owner, person, monkeypatch):
+    session_ids = [browser_for(person).session["_account_session"] for _ in range(2)]
+    sessions = AccountSession.objects.filter(pk__in=session_ids)
+    assert sessions.filter(ended_at__isnull=True).count() == 2
+    held = deactivation.holdings(person.pk)
+    drawn = deactivation.fingerprint(held)
+    events = AuditEvent.objects.filter(action="account.updated", object_id=str(person.pk))
+
+    def submit():
+        return deactivation.deactivate(
+            actor=owner, account_id=person.pk, reason="On leave", drawn=drawn
+        )
+
+    def fail_audit(**kwargs):
+        assert kwargs["action"] == "account.updated"
+        raise RuntimeError("Audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("core.audit.record_event", fail_audit)
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
+            submit()
+
+    person.refresh_from_db()
+    assert person.is_active and sessions.filter(ended_at__isnull=True).count() == 2
+    assert not Deactivation.objects.filter(user=person).exists()
+    assert not events.exists()
+
+    record = submit()
+    person.refresh_from_db()
+    assert not person.is_active and sessions.filter(ended_at__isnull=False).count() == 2
+    assert Deactivation.objects.get(user=person) == record
+    assert record.held == held and record.deactivated_by_id == owner.pk
+    event = events.get()
+    assert event.actor_id == owner.pk and event.reason == record.reason == "On leave"
 
 
 def test_the_account_page_offers_deactivate_and_says_when_nothing_was_recorded(owner, person):
@@ -288,6 +327,7 @@ def test_clearing_active_on_the_account_page_records_what_it_held_before_that_sa
     assert "No reason was recorded" in text
 
 
+@pytest.mark.requirement("ACC-013")
 def test_a_reason_is_required_and_kept_short(owner, person):
     browser = browser_for(owner)
     drawn = drawn_of(browser.get(page_url(person)))
@@ -299,6 +339,7 @@ def test_a_reason_is_required_and_kept_short(owner, person):
         deactivation.deactivate(actor=owner, account_id=person.pk, reason=" ", drawn=drawn)
 
 
+@pytest.mark.requirement("ACC-014")
 def test_a_page_opened_before_a_change_of_what_it_holds_is_refused_and_shows_it_now(owner, person):
     browser = browser_for(owner)
     drawn = drawn_of(browser.get(page_url(person)))
@@ -319,6 +360,7 @@ def test_a_page_opened_before_a_change_of_what_it_holds_is_refused_and_shows_it_
     ]
 
 
+@pytest.mark.requirement("ACC-014")
 @pytest.mark.parametrize(
     "change",
     [
@@ -360,7 +402,10 @@ def test_own_inactive_and_scheduled_jobs_accounts_are_refused(owner, person):
     assert "Deactivate</a>" not in browser.get(change_url(owner)).content.decode()
 
 
-@pytest.mark.parametrize("kind", ["staff without superuser", "superuser without staff", "portal"])
+@pytest.mark.requirement("ACC-012")
+@pytest.mark.parametrize(
+    "kind", ["staff without superuser", "superuser without staff", "inactive superuser", "portal"]
+)
 def test_only_an_owner_of_the_administration_opens_or_saves_the_page(person, kind):
     if kind == "portal":
         organization = Client.objects.create(name="Dar Clinic", account_number="DARC2")
@@ -369,6 +414,10 @@ def test_only_an_owner_of_the_administration_opens_or_saves_the_page(person, kin
         )
     elif kind == "staff without superuser":
         actor = User.objects.create_user("dar-s", "dar-s@example.invalid", PASSWORD, is_staff=True)
+    elif kind == "inactive superuser":
+        actor = make_owner()
+        actor.is_active = False
+        actor.save(update_fields=["is_active"])
     else:
         actor = User.objects.create_user(
             "dar-u", "dar-u@example.invalid", PASSWORD, is_superuser=True
@@ -394,6 +443,7 @@ def test_a_missing_account_is_not_found(owner):
         deactivation.deactivate(actor=owner, account_id=987654, reason="x", drawn="x")
 
 
+@pytest.mark.requirement("ACC-013")
 @pytest.mark.confirmation
 def test_saving_asks_the_owner_to_confirm_it_is_them(owner, person):
     browser = browser_for(owner)
@@ -410,6 +460,7 @@ def test_saving_asks_the_owner_to_confirm_it_is_them(owner, person):
 # ------------------------------------------------------------------------------ at the same time
 
 
+@pytest.mark.requirement("ACC-017")
 @pytest.mark.django_db(transaction=True)
 def test_two_owners_deactivating_each_other_take_turns():
     first, second = make_owner("dar-first"), make_owner("dar-second")
@@ -442,9 +493,14 @@ def test_two_owners_deactivating_each_other_take_turns():
         thread.join(timeout=30)
     assert sorted(outcomes.values()) == ["deactivated", "refused"]
     assert User.objects.filter(pk__in=[first.pk, second.pk], is_active=True).count() == 1
-    assert Deactivation.objects.count() == 1
+    record = Deactivation.objects.get()
+    event = AuditEvent.objects.get(action="account.updated")
+    assert event.actor_id == record.deactivated_by_id
+    assert event.object_id == str(record.user_id)
+    assert outcomes[event.actor_id] == "deactivated" and outcomes[record.user_id] == "refused"
 
 
+@pytest.mark.requirement("ACC-014")
 @pytest.mark.django_db(transaction=True)
 def test_a_change_holding_the_accounts_gate_finishes_first_and_the_page_is_refused(person):
     owner = make_owner()
