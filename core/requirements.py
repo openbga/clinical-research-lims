@@ -534,6 +534,32 @@ REQUIREMENTS = {
         "Retrying dispatch after a custody audit failure records the manifest, "
         "requests, omissions and custody once.",
     ),
+    "REC-021": (
+        "Receiving",
+        "Assigning a discrepancy requires a receiving role and current study access.",
+    ),
+    "REC-022": (
+        "Receiving",
+        "Only an active member of the study’s receiving team can take ownership of a discrepancy.",
+    ),
+    "REC-023": (
+        "Receiving",
+        "An assignment must change the owner and use a listed reason.",
+    ),
+    "REC-024": (
+        "Receiving",
+        "Open discrepancies return to the unassigned queue when the owner loses access, "
+        "with the previous owner still in the history.",
+    ),
+    "REC-025": (
+        "Receiving",
+        "Competing assignments of the same discrepancy revision save one owner "
+        "and one matching audit event.",
+    ),
+    "REC-026": (
+        "Receiving",
+        "An audit failure preserves the previous owner and a retry records the reassignment once.",
+    ),
     "RET-001": (
         "Retained specimens",
         "Removing a container from storage must commit with its audit event.",

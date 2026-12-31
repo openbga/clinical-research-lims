@@ -372,6 +372,7 @@ def test_database_retains_each_attributed_discrepancy_record(receiver, visit, si
         rows.delete()
 
 
+@pytest.mark.requirement("REC-022")
 def test_assignment_requires_active_receiving_team_membership(visit, receiver, account):
     services.dispatch(actor=receiver, **manifest(visit))
     issue = services.mark_missing(
@@ -389,7 +390,17 @@ def test_assignment_requires_active_receiving_team_membership(visit, receiver, a
     for ineligible in (other, reader):
         with pytest.raises(ValidationError, match="active member"):
             services.assign_query(**assign, assignee=ineligible)
-    StudyMember.objects.create(study=visit.participant.study, user=other)
+    member = StudyMember.objects.create(study=visit.participant.study, user=other, is_active=False)
+    with pytest.raises(ValidationError, match="active member"):
+        services.assign_query(**assign, assignee=other)
+    member.is_active = True
+    member.save(update_fields=["is_active"])
+    other.is_active = False
+    other.save(update_fields=["is_active"])
+    with pytest.raises(ValidationError, match="active member"):
+        services.assign_query(**assign, assignee=other)
+    other.is_active = True
+    other.save(update_fields=["is_active"])
     assigned = services.assign_query(**assign, assignee=other)
     assert assigned.assigned_to == other
     with pytest.raises(ValidationError, match="changed"):
