@@ -425,7 +425,7 @@ def test_locked_study_preserves_access_revocation_and_other_studies(closeout_tea
     assert not t.study.study_sites.get().is_active
 
 
-@pytest.mark.requirement("CLS-003")
+@pytest.mark.requirement("CLS-003", "REC-038")
 def test_locked_study_blocks_receiving_results_and_transfer_writes(closeout_received):
     t = closeout_received
     deliver(t)

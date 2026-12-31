@@ -1,4 +1,4 @@
-"""Competing changes to declarations, discrepancies, aliquots and storage placements."""
+"""Competing changes to declarations, discrepancies, custody, aliquots and storage placements."""
 
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
@@ -249,6 +249,38 @@ def test_competing_aliquot_entries_use_one_parent_revision(account, receiver, vi
     custody = AuditEvent.objects.get(action="custody.recorded")
     assert registration.actor == custody.actor == movement.recorded_by
     assert registration.object_id == str(child.pk) and custody.object_id == str(movement.pk)
+
+
+@pytest.mark.requirement("REC-039")
+def test_competing_transfers_record_one_location_and_its_audit(account, receiver, visit):
+    supervisor = account("supervisor", "supervisor")
+    StudyMember.objects.create(study=visit.participant.study, user=supervisor)
+    item = make_specimen(visit)
+    revision = item.revision
+    instant = timezone.now()
+
+    def move(actor, location):
+        services.record_custody(
+            actor=actor,
+            specimen_id=item.pk,
+            expected_revision=revision,
+            occurred_at=instant,
+            location=location,
+        )
+
+    first = (receiver, "Bench A")
+    second = (supervisor, "Bench B")
+    outcomes = _race(lambda: move(*first), lambda: move(*second))
+    assert outcomes.count("") == 1 and "record changed" in "".join(outcomes)
+    winner = first if not outcomes[0] else second
+    item.refresh_from_db()
+    assert item.revision == revision + 1
+    moved = item.custody_events.get()
+    assert moved.kind == CustodyEvent.Kind.TRANSFER and moved.occurred_at == instant
+    assert (moved.recorded_by, moved.location) == winner
+    audit = AuditEvent.objects.get(action="custody.recorded")
+    assert audit.actor == moved.recorded_by and audit.object_id == str(moved.pk)
+    assert audit.after == {"specimen": item.pk, "kind": "transfer"}
 
 
 @pytest.mark.requirement("RET-008")
