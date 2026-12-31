@@ -45,7 +45,7 @@ def movement(item):
     return dict(specimen_id=item.pk, expected_revision=item.revision, occurred_at=timezone.now())
 
 
-@pytest.mark.requirement("RET-001")
+@pytest.mark.requirement("RET-001", "REC-036")
 def test_storage_moves_are_atomic_and_invalidate_pending_custody(
     item, receiver, unit, box, supervisor, monkeypatch
 ):

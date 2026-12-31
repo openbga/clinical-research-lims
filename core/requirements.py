@@ -681,6 +681,33 @@ REQUIREMENTS = {
         "After a custody audit failure, retrying with the same barcode records the aliquot "
         "and both audit events once.",
     ),
+    "REC-033": (
+        "Receiving",
+        "Recording a custody transfer requires a receiving role and current study access.",
+    ),
+    "REC-034": ("Receiving", "A container cannot change custody before receipt."),
+    "REC-035": (
+        "Receiving",
+        "A custody transfer cannot precede the latest movement or be in the future.",
+    ),
+    "REC-036": (
+        "Receiving",
+        "A custody transfer cannot move a container that is in storage.",
+    ),
+    "REC-037": (
+        "Receiving",
+        "A disposition instruction blocks custody transfers for the containers it covers.",
+    ),
+    "REC-038": ("Receiving", "A study lock blocks custody transfers."),
+    "REC-039": (
+        "Receiving",
+        "Competing custody transfers for one container revision record one move "
+        "and one matching audit event.",
+    ),
+    "REC-040": (
+        "Receiving",
+        "An audit failure preserves the previous location and a retry records the transfer once.",
+    ),
     "RET-001": (
         "Retained specimens",
         "Removing a container from storage must commit with its audit event.",

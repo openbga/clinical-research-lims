@@ -115,7 +115,7 @@ def test_retention_correction_requires_current_terms_and_reason(
         study.retention_rules.filter(pk=first.pk).update(agreement="New")
 
 
-@pytest.mark.requirement("RET-019")
+@pytest.mark.requirement("RET-019", "REC-037")
 def test_instruction_freezes_participant_and_types_including_aliquots(
     study, visit, primary, manager, receiver
 ):
