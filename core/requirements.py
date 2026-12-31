@@ -180,6 +180,36 @@ REQUIREMENTS = {
         "An audit failure rolls back the assignment change and study revision, "
         "allowing a retry with the original revision.",
     ),
+    "STU-028": (
+        "Study setup",
+        "Suspending or restoring a site link requires study access and a study manager "
+        "or supervisor role.",
+    ),
+    "STU-029": (
+        "Study setup",
+        "Suspending or restoring a site link requires a reason and the current revision.",
+    ),
+    "STU-030": (
+        "Study setup",
+        "Restoring a site link requires an active site at an active organization.",
+    ),
+    "STU-031": (
+        "Study setup",
+        "Suspending a site link hides only that study’s visits at that site from the portal.",
+    ),
+    "STU-032": (
+        "Study setup",
+        "A locked study allows site links to be suspended but blocks additions and restorations.",
+    ),
+    "STU-033": (
+        "Study setup",
+        "Competing suspensions of one site link revision save one change and one audit event.",
+    ),
+    "STU-034": (
+        "Study setup",
+        "If the restoration audit fails, the site link stays suspended until a retry "
+        "with the same revision succeeds.",
+    ),
     "KIT-001": (
         "Collection kits",
         "Lot corrections keep the original values and require a reason.",
