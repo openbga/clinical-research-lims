@@ -8,6 +8,7 @@ import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import DatabaseError, connections, transaction
 
+from core.audit import snapshot
 from core.models import AuditEvent
 from studies import protocols
 from studies.models import Protocol, Requirement, Study, StudyActivity, Visit, VisitPlan
@@ -19,7 +20,7 @@ def setup(study, manager):
     return {"actor": manager, "study_id": study.pk, "protocol_id": study.protocols.get().pk}
 
 
-@pytest.mark.requirement("STU-001")
+@pytest.mark.requirement("STU-001", "STU-036")
 def test_publishing_requires_a_complete_schedule_and_review_of_last_change(setup, study):
     with pytest.raises(ValidationError, match="at least one visit"):
         protocols.publish_protocol(**setup, expected_revision=1, reason="Ready")
@@ -58,9 +59,15 @@ def test_publishing_requires_a_complete_schedule_and_review_of_last_change(setup
     assert current.published_by == setup["actor"]
     assert current == study.current_protocol()
     event = AuditEvent.objects.get(action="protocol.published")
+    assert event.actor == current.published_by and event.study == study
+    assert event.object_id == str(current.pk)
     assert event.reason == "Schedule reviewed"
+    assert event.before["published_by"] is None
+    assert event.after["published_by"] == current.published_by_id
     assert event.before["published_at"] is None
-    assert event.after["published_at"]
+    assert event.after["published_at"] == snapshot(current)["published_at"]
+    assert event.before["revision"] == 3
+    assert event.after["revision"] == current.revision == 4
     with pytest.raises(ValidationError, match="unpublished"):
         protocols.remove_requirement(
             **setup,
@@ -69,6 +76,100 @@ def test_publishing_requires_a_complete_schedule_and_review_of_last_change(setup
             requirement_id=item.pk,
             reason="Wrong version",
         )
+
+
+@pytest.fixture
+def publication(closeout_team):
+    t = closeout_team
+    draft = protocols.amend_protocol(
+        **t.scope, source_id=t.visit.plan.protocol_id, label="2", reason="Update schedule"
+    )
+    return dict(study_id=t.study.pk, protocol_id=draft.pk, expected_revision=draft.revision)
+
+
+@pytest.mark.requirement("STU-035")
+def test_publication_requires_a_manager_with_current_study_access(
+    closeout_team, staff, publication
+):
+    t = closeout_team
+    for actor in (t.analyst, t.portal, staff("unassigned", "study_manager")):
+        with pytest.raises(PermissionDenied):
+            protocols.publish_protocol(**publication, actor=actor, reason="Reviewed")
+
+    draft = t.study.protocols.get(published_at=None)
+    assert draft.revision == publication["expected_revision"]
+    assert t.study.current_protocol() == t.visit.plan.protocol
+    assert StudyActivity.objects.get(study=t.study).revision == 1
+    assert not AuditEvent.objects.filter(action="protocol.published").exists()
+    protocols.publish_protocol(**publication, actor=t.supervisor, reason="Reviewed")
+    assert t.study.current_protocol() == draft
+
+
+@pytest.mark.requirement("STU-037")
+@pytest.mark.django_db(transaction=True)
+def test_competing_publishers_save_one_decision_and_event(closeout_team, publication):
+    t = closeout_team
+    start = Barrier(2)
+
+    def attempt(actor):
+        try:
+            start.wait(timeout=10)
+            protocols.publish_protocol(
+                **publication, actor=actor, reason=f"Reviewed by {actor.username}"
+            )
+            return actor
+        except ValidationError as error:
+            assert "unpublished" in str(error)
+            return None
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(attempt, [t.manager, t.supervisor]))
+
+    assert results.count(None) == 1
+    winner = next(actor for actor in results if actor is not None)
+    current = t.study.current_protocol()
+    assert current.pk == publication["protocol_id"]
+    assert current.published_by == winner
+    assert current.revision == publication["expected_revision"] + 1
+    assert StudyActivity.objects.get(study=t.study).revision == 2
+    event = AuditEvent.objects.get(action="protocol.published")
+    assert event.actor == winner and event.study == t.study
+    assert event.object_id == str(current.pk)
+    assert event.reason == f"Reviewed by {winner.username}"
+
+
+@pytest.mark.requirement("STU-038")
+def test_failed_publication_audit_keeps_the_previous_schedule_until_retry(
+    closeout_team, publication, monkeypatch
+):
+    t = closeout_team
+    request = dict(**publication, actor=t.manager, reason="Reviewed")
+    events = AuditEvent.objects.filter(action="protocol.published")
+    record_event = protocols.record_event
+
+    def fail_after_recording(**kwargs):
+        record_event(**kwargs)
+        assert events.get().object_id == str(publication["protocol_id"])
+        assert t.study.current_protocol().pk == publication["protocol_id"]
+        raise RuntimeError("Audit interrupted")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(protocols, "record_event", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Audit interrupted"):
+            protocols.publish_protocol(**request)
+
+    assert not events.exists()
+    assert t.study.current_protocol() == t.visit.plan.protocol
+    draft = t.study.protocols.get(published_at=None)
+    assert draft.published_by is None and draft.revision == publication["expected_revision"]
+    assert StudyActivity.objects.get(study=t.study).revision == 1
+
+    protocols.publish_protocol(**request)
+    assert t.study.current_protocol() == draft
+    assert StudyActivity.objects.get(study=t.study).revision == 2
+    assert events.get().object_id == str(draft.pk)
 
 
 def test_draft_change_reasons_required_and_only_remove_empty_visits(setup, study):
