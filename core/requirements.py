@@ -210,6 +210,23 @@ REQUIREMENTS = {
         "If the restoration audit fails, the site link stays suspended until a retry "
         "with the same revision succeeds.",
     ),
+    "STU-035": (
+        "Study setup",
+        "Publishing a protocol requires study access and a study manager or supervisor role.",
+    ),
+    "STU-036": (
+        "Study setup",
+        "Publication requires a reason and records the publisher, time and change in revision.",
+    ),
+    "STU-037": (
+        "Study setup",
+        "Competing requests to publish one draft save one publication and one audit event.",
+    ),
+    "STU-038": (
+        "Study setup",
+        "If the publication audit fails, the previous protocol stays current and the same "
+        "draft revision can be retried.",
+    ),
     "KIT-001": (
         "Collection kits",
         "Lot corrections keep the original values and require a reason.",
