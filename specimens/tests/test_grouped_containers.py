@@ -88,6 +88,7 @@ def test_one_barcode_per_container_even_with_the_same_type(client, visit, receiv
     assert not eligible_specimens().exists() and not RequestDisposition.objects.exists()
 
 
+@pytest.mark.requirement("REC-030")
 def test_late_receipt_and_custody_do_not_multiply_containers(client, receiver, site_user, visit):
     services.dispatch(actor=site_user, **manifest(visit))
     item = visit.specimens.get(requirement__test_code="MX1")
@@ -111,6 +112,8 @@ def test_late_receipt_and_custody_do_not_multiply_containers(client, receiver, s
     services.record_custody(**movement, expected_revision=item.revision)
     item.refresh_from_db()
     child = services.record_aliquot(**movement, expected_revision=item.revision, barcode="CHILD")
+    assert child.parent == item and child.visit == visit
+    assert child.specimen_type == item.specimen_type
     extra = services.record_unexpected(
         actor=receiver,
         visit_id=visit.pk,
