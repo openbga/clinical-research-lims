@@ -4,7 +4,7 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## December 2026 (2026-12-14 to 2026-12-30)
+## December 2026 (2026-12-14 to 2026-12-31)
 
 ### High impact
 
@@ -447,6 +447,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
   </details>
 
 ### Low impact
+
+- **Changed:** Trace tests for study team assignments (2026-12-31)
+
+  The requirement report lists tests for study team eligibility, competing suspensions and restoring access after an audit failure.
 
 - **Changed:** Trace tests for assigning discrepancies (2026-12-30)
 

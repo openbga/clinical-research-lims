@@ -153,6 +153,33 @@ REQUIREMENTS = {
         "If copying the schedule fails, the draft, audit event and study revision change "
         "roll back together.",
     ),
+    "STU-022": (
+        "Study setup",
+        "Only active laboratory staff with a study role and without administrator access "
+        "can be added to a study team.",
+    ),
+    "STU-023": (
+        "Study setup",
+        "Suspending an assignment requires another study manager or supervisor with study access.",
+    ),
+    "STU-024": (
+        "Study setup",
+        "Suspending or restoring an assignment requires a reason and the current revision.",
+    ),
+    "STU-025": (
+        "Study setup",
+        "A locked study allows staff assignments to be suspended but blocks additions "
+        "and restorations.",
+    ),
+    "STU-026": (
+        "Study setup",
+        "Competing suspensions of one assignment revision save one change and one audit event.",
+    ),
+    "STU-027": (
+        "Study setup",
+        "An audit failure rolls back the assignment change and study revision, "
+        "allowing a retry with the original revision.",
+    ),
     "KIT-001": (
         "Collection kits",
         "Lot corrections keep the original values and require a reason.",
