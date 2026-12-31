@@ -468,6 +468,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for study team eligibility, competing suspensions and restoring access after an audit failure.
 
+- **Changed:** Trace tests for timing hold decisions (2026-12-31)
+
+  The requirement report lists tests for who can decide a timing hold, competing decisions and retries after an audit failure.
+
 - **Changed:** Trace tests for assigning discrepancies (2026-12-30)
 
   The requirement report lists tests for who can assign discrepancies, competing assignments and retries after an audit failure.

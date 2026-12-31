@@ -16,6 +16,7 @@ from specimens.models import Discrepancy, Shipment, Specimen
 from specimens.selectors import eligible_specimens, portal_discrepancies
 from studies.models import StudyMember, Visit
 from studies.scheduling import change_visit_status
+from studies.services import change_member
 from studies.tests.factories import make_visit
 
 from .factories import arrival, manifest
@@ -31,6 +32,15 @@ def _resolve(actor, issue, **kwargs):
         reason="Review complete",
         **kwargs,
     )
+
+
+def _assert_timing_audits(issue, item, actor, decision):
+    resolution = AuditEvent.objects.get(action="discrepancy.resolved")
+    transition = AuditEvent.objects.get(action="specimen.timing_reviewed")
+    assert resolution.actor == transition.actor == actor
+    assert resolution.object_id == str(issue.pk) and transition.object_id == str(item.pk)
+    assert resolution.after == {"resolved": True, "timing_decision": decision}
+    assert transition.before == {"status": "timing"} and transition.after == {"status": decision}
 
 
 def _outside(visit, actor):
@@ -124,6 +134,43 @@ def test_only_sent_containers_get_timing_questions_and_replies_do_not_release(
     assert client.get(resolution_url).status_code == 302
 
 
+@pytest.mark.requirement("REC-041")
+def test_timing_decision_rechecks_role_and_assignment(receiver, visit, client, account, site_user):
+    study = visit.participant.study
+    supervisor = account("supervisor", "supervisor")
+    analyst = account("analyst", "analyst")
+    for user in (supervisor, analyst):
+        StudyMember.objects.create(study=study, user=user)
+    _outside(visit, site_user)
+    item = services.receive(actor=receiver, **arrival(visit.specimens.first()))
+    issue = item.discrepancies.get(kind="window")
+    url = reverse("discrepancy-resolve", args=[issue.pk])
+    client.force_login(receiver)
+    revision = client.get(url).context["form"]["expected_revision"].value()
+    data = {"expected_revision": revision, "decision": "accepted", "reason": "Timing verified"}
+    change_member(
+        actor=supervisor,
+        study_id=study.pk,
+        user_id=receiver.pk,
+        expected_revision=1,
+        reason="Assignment ended",
+    )
+    assert client.post(url, data).status_code == 404
+    client.force_login(analyst)
+    assert client.post(url, data).status_code == 403
+    for actor in (receiver, analyst, site_user):
+        with pytest.raises(PermissionDenied):
+            _resolve(actor, issue, decision="accepted")
+    item.refresh_from_db()
+    assert item.status == Specimen.Status.TIMING
+    assert not AuditEvent.objects.filter(
+        action__in=["discrepancy.resolved", "specimen.timing_reviewed"]
+    ).exists()
+    resolved = _resolve(supervisor, issue, decision="accepted")
+    assert resolved.resolved_by == supervisor and eligible_specimens().get() == item
+
+
+@pytest.mark.requirement("REC-042")
 def test_timing_hold_requires_one_explicit_choice_and_a_reason(receiver, visit, client):
     _outside(visit, receiver)
     item = services.receive(actor=receiver, **arrival(visit.specimens.first()))
@@ -152,6 +199,7 @@ def test_timing_hold_requires_one_explicit_choice_and_a_reason(receiver, visit, 
     assert AuditEvent.objects.count() == count
 
 
+@pytest.mark.requirement("REC-043", "REC-044")
 @pytest.mark.parametrize("decision", ["accepted", "rejected"])
 def test_decision_after_site_reply_is_final_and_controls_result_entry(
     receiver, visit, site_user, client, account, decision
@@ -183,13 +231,7 @@ def test_decision_after_site_reply_is_final_and_controls_result_entry(
     issue.refresh_from_db()
     assert item.status == decision
     assert issue.resolved_by == receiver and issue.resolution == current["reason"]
-    audit = AuditEvent.objects.get(action="discrepancy.resolved")
-    assert audit.actor == receiver and audit.after == {
-        "resolved": True,
-        "timing_decision": decision,
-    }
-    transition = AuditEvent.objects.get(action="specimen.timing_reviewed")
-    assert transition.before == {"status": "timing"} and transition.after == {"status": decision}
+    _assert_timing_audits(issue, item, receiver, decision)
     detail = client.get(result.url).content.decode()
     assert f"Timing hold to {item.get_status_display()}" in detail
     analyst = account("analyst", "analyst")
@@ -206,6 +248,51 @@ def test_decision_after_site_reply_is_final_and_controls_result_entry(
             submit_result(**args)
         with pytest.raises(ValidationError, match="Only a declared"):
             services.receive(actor=receiver, **arrival(item))
+
+
+@pytest.mark.requirement("REC-046")
+@pytest.mark.parametrize("decision", ["accepted", "rejected"])
+def test_timing_decision_retry_after_audit_failure(
+    receiver, visit, site_user, monkeypatch, decision
+):
+    _outside(visit, site_user)
+    item = services.receive(actor=receiver, **arrival(visit.specimens.first()))
+    issue = item.discrepancies.get(kind="window")
+    issue = services.answer_query(actor=site_user, discrepancy_id=issue.pk, answer="Time confirmed")
+    item.refresh_from_db()
+    issue_revision, item_revision = issue.revision, item.revision
+    record = services.record_event
+
+    def interrupt(**event):
+        record(**event)
+        if event["action"] == "specimen.timing_reviewed":
+            raise RuntimeError("Timing audit failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", interrupt)
+        with pytest.raises(RuntimeError, match="Timing audit failed"):
+            _resolve(receiver, issue, decision=decision)
+    issue.refresh_from_db()
+    item.refresh_from_db()
+    assert issue.revision == issue_revision and item.revision == item_revision
+    assert not issue.resolved_at and not issue.resolved_by_id and not issue.resolution
+    assert item.status == Specimen.Status.TIMING and not eligible_specimens().exists()
+    assert not AuditEvent.objects.filter(
+        action__in=["discrepancy.resolved", "specimen.timing_reviewed"]
+    ).exists()
+
+    _resolve(receiver, issue, decision=decision)
+    issue.refresh_from_db()
+    item.refresh_from_db()
+    assert issue.revision == issue_revision + 1 and item.revision == item_revision + 1
+    assert issue.answered_by == site_user and issue.answer == "Time confirmed"
+    assert (
+        issue.resolved_at
+        and issue.resolved_by == receiver
+        and issue.resolution == "Review complete"
+    )
+    assert item.status == decision
+    _assert_timing_audits(issue, item, receiver, decision)
 
 
 def test_unreceived_window_question_cannot_silently_discard_a_decision(receiver, visit, client):
