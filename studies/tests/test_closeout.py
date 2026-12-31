@@ -366,7 +366,7 @@ def test_current_result_and_sponsor_checks_are_independent(closeout_received):
     lock(t.manager, t.study)
 
 
-@pytest.mark.requirement("STU-009")
+@pytest.mark.requirement("STU-009", "STU-025")
 def test_locked_study_preserves_access_revocation_and_other_studies(closeout_team, staff):
     t = closeout_team
     stopped = change(t.manager, t.visit, Visit.Status.CANCELLED)

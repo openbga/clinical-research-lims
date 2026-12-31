@@ -1,16 +1,20 @@
 """The intersection of study team membership, laboratory roles and directory grants."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from threading import Barrier
 
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import connections
 from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
 from clients.models import ClientSite, PortalAccess
+from core.models import AuditEvent
 from studies import services
-from studies.models import Study
+from studies.models import Study, StudyActivity
 from studies.permissions import portal_visits, staff_studies
 from studies.tests.factories import make_visit
 
@@ -33,6 +37,7 @@ def test_admin_has_global_access_but_does_not_retain_a_hidden_assignment(study, 
     assert Study.objects.count() == 2
 
 
+@pytest.mark.requirement("STU-024")
 def test_assignment_never_grants_roles_and_stale_changes_fail(study, manager, staff):
     peer = staff("peer", "supervisor")
     assert not staff_studies(peer).exists()
@@ -51,7 +56,11 @@ def test_assignment_never_grants_roles_and_stale_changes_fail(study, manager, st
         services.add_member(actor=peer, study_id=study.pk, user_id=manager.pk)
     with pytest.raises(ValidationError, match="Reload"):
         services.change_member(**key, expected_revision=1, reason="Old request")
+    with pytest.raises(ValidationError, match="reason"):
+        services.change_member(**key, expected_revision=2, reason=" ")
     services.change_member(**key, expected_revision=2, reason="Back on team")
+    with pytest.raises(ValidationError, match="Reload"):
+        services.change_member(**key, expected_revision=1, reason="Outdated suspension")
     assert list(staff_studies(peer)) == [study]
     peer.groups.clear()
     assert not staff_studies(peer).exists()
@@ -60,6 +69,7 @@ def test_assignment_never_grants_roles_and_stale_changes_fail(study, manager, st
         services.add_member(actor=peer, study_id=study.pk, user_id=manager.pk)
 
 
+@pytest.mark.requirement("STU-022")
 def test_team_picker_and_service_both_exclude_ineligible_accounts(
     study, manager, staff, site, client
 ):
@@ -84,6 +94,101 @@ def test_team_picker_and_service_both_exclude_ineligible_accounts(
     assert [row["text"] for row in client.get(mine).json()["results"]] == [study.code]
     client.force_login(portal)
     assert client.get(mine).status_code == 403
+
+
+@pytest.mark.requirement("STU-023")
+def test_suspension_requires_another_manager_with_study_access(closeout_team, staff):
+    t = closeout_team
+    change = dict(study_id=t.study.pk, user_id=t.manager.pk, expected_revision=1, reason="Handoff")
+    for actor in (t.analyst, t.portal, staff("unassigned", "study_manager")):
+        with pytest.raises(PermissionDenied):
+            services.change_member(actor=actor, **change)
+    with pytest.raises(ValidationError, match="another manager"):
+        services.change_member(actor=t.manager, **change)
+    assert staff_studies(t.manager).filter(pk=t.study.pk).exists()
+    assert not AuditEvent.objects.filter(action="study.assignment_suspended").exists()
+
+    services.change_member(actor=t.supervisor, **change)
+    assert not staff_studies(t.manager).filter(pk=t.study.pk).exists()
+
+
+@pytest.mark.requirement("STU-026")
+@pytest.mark.django_db(transaction=True)
+def test_competing_suspensions_record_only_the_winning_decision(closeout_team):
+    t = closeout_team
+    member = t.study.members.get(user=t.analyst)
+    start = Barrier(2, timeout=10)
+
+    def suspend(actor):
+        try:
+            start.wait()
+            services.change_member(
+                actor=actor,
+                study_id=t.study.pk,
+                user_id=t.analyst.pk,
+                expected_revision=member.revision,
+                reason=f"Handoff by {actor.username}",
+            )
+            return actor
+        except ValidationError as error:
+            assert "Reload" in str(error)
+            return None
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(suspend, [t.manager, t.supervisor]))
+
+    assert outcomes.count(None) == 1
+    winner = next(actor for actor in outcomes if actor is not None)
+    member.refresh_from_db()
+    assert not member.is_active and member.revision == 2
+    assert StudyActivity.objects.get(study=t.study).revision == 1
+    event = AuditEvent.objects.get(action__startswith="study.assignment_")
+    assert event.action == "study.assignment_suspended"
+    assert event.actor == winner and event.reason == f"Handoff by {winner.username}"
+    assert event.study == t.study and event.object_id == str(member.pk)
+    assert event.before["is_active"] and not event.after["is_active"]
+    assert (event.before["revision"], event.after["revision"]) == (1, 2)
+
+
+@pytest.mark.requirement("STU-027")
+def test_failed_restoration_preserves_suspension_until_retry(closeout_team, monkeypatch):
+    t = closeout_team
+    member = services.change_member(
+        **t.scope, user_id=t.analyst.pk, expected_revision=1, reason="Rotation ended"
+    )
+    restore = dict(**t.scope, user_id=t.analyst.pk, expected_revision=2, reason="Reassigned")
+    events = AuditEvent.objects.filter(action="study.assignment_restored")
+    activity = StudyActivity.objects.get(study=t.study)
+    record_event = services.record_event
+
+    def interrupt(**kwargs):
+        record_event(**kwargs)
+        assert events.get().object_id == str(member.pk)
+        assert staff_studies(t.analyst).filter(pk=t.study.pk).exists()
+        raise RuntimeError("Audit interrupted")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", interrupt)
+        with pytest.raises(RuntimeError, match="Audit interrupted"):
+            services.change_member(**restore)
+
+    member.refresh_from_db()
+    activity.refresh_from_db()
+    assert not member.is_active and member.revision == 2
+    assert activity.revision == 1 and not events.exists()
+    assert not staff_studies(t.analyst).filter(pk=t.study.pk).exists()
+
+    services.change_member(**restore)
+    member.refresh_from_db()
+    activity.refresh_from_db()
+    assert member.is_active and member.revision == 3
+    assert activity.revision == 2 and staff_studies(t.analyst).filter(pk=t.study.pk).exists()
+    event = events.get()
+    assert event.actor == t.supervisor and event.reason == restore["reason"]
+    assert event.object_id == str(member.pk) and event.study == t.study
+    assert not event.before["is_active"] and event.after["is_active"]
 
 
 def test_portal_requires_current_grant_active_organization_and_matching_site(manager):
