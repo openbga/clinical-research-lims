@@ -1,4 +1,4 @@
-"""Competing changes to declarations, discrepancies and storage placements."""
+"""Competing changes to declarations, discrepancies, aliquots and storage placements."""
 
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
@@ -215,6 +215,40 @@ def test_competing_arrival_corrections_save_only_the_winner(account, receiver, v
     event = AuditEvent.objects.get(action="specimen.arrival_corrected")
     assert event.actor == current.recorded_by and event.object_id == str(line.pk)
     assert event.after == {"arrival": current.pk}
+
+
+@pytest.mark.requirement("REC-031")
+def test_competing_aliquot_entries_use_one_parent_revision(account, receiver, visit):
+    supervisor = account("supervisor", "supervisor")
+    StudyMember.objects.create(study=visit.participant.study, user=supervisor)
+    parent = make_specimen(visit)
+    revision = parent.revision
+
+    def register(actor, barcode, location):
+        services.record_aliquot(
+            actor=actor,
+            specimen_id=parent.pk,
+            expected_revision=revision,
+            occurred_at=timezone.now(),
+            barcode=barcode,
+            location=location,
+        )
+
+    first = (receiver, "AL-1", "Shelf A")
+    second = (supervisor, "AL-2", "Shelf B")
+    outcomes = _race(lambda: register(*first), lambda: register(*second))
+    assert outcomes.count("") == 1 and "record changed" in "".join(outcomes)
+    winner = first if not outcomes[0] else second
+    parent.refresh_from_db()
+    assert parent.revision == revision + 1
+    child = parent.aliquots.get()
+    movement = CustodyEvent.objects.get()
+    assert movement.specimen == child and movement.kind == CustodyEvent.Kind.ALIQUOT
+    assert (movement.recorded_by, child.barcode, movement.location) == winner
+    registration = AuditEvent.objects.get(action="specimen.registered")
+    custody = AuditEvent.objects.get(action="custody.recorded")
+    assert registration.actor == custody.actor == movement.recorded_by
+    assert registration.object_id == str(child.pk) and custody.object_id == str(movement.pk)
 
 
 @pytest.mark.requirement("RET-008")

@@ -75,7 +75,7 @@ def test_collection_must_be_aware_and_not_later_than_dispatch(receiver, visit):
     assert not Discrepancy.objects.exists()
 
 
-@pytest.mark.requirement("POR-006", "REC-018")
+@pytest.mark.requirement("POR-006", "REC-018", "REC-029")
 def test_only_sent_containers_get_timing_questions_and_replies_do_not_release(
     receiver, site_user, visit, client
 ):

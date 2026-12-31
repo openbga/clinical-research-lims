@@ -456,6 +456,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for amendment permissions, competing drafts and retries after a failed schedule copy.
 
+- **Changed:** Trace tests for recording aliquots (2026-12-30)
+
+  The requirement report lists tests for who can record aliquots, competing entries for one parent container and retries after an audit failure.
+
 - **Changed:** Trace tests for voiding unsent transfers (2026-12-30)
 
   The requirement report lists tests for who can void a transfer, competing handoffs and retries after an audit failure.

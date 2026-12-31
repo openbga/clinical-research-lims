@@ -560,6 +560,25 @@ REQUIREMENTS = {
         "Receiving",
         "An audit failure preserves the previous owner and a retry records the reassignment once.",
     ),
+    "REC-027": (
+        "Receiving",
+        "Recording an aliquot requires a receiving role and current study access.",
+    ),
+    "REC-028": ("Receiving", "A study lock blocks new aliquot records."),
+    "REC-029": ("Receiving", "Only an accepted primary container can have aliquots."),
+    "REC-030": (
+        "Receiving",
+        "An aliquot keeps its parent’s visit and specimen type without duplicating test requests.",
+    ),
+    "REC-031": (
+        "Receiving",
+        "Competing entries for the same parent revision record only one aliquot and its custody.",
+    ),
+    "REC-032": (
+        "Receiving",
+        "After a custody audit failure, retrying with the same barcode records the aliquot "
+        "and both audit events once.",
+    ),
     "RET-001": (
         "Retained specimens",
         "Removing a container from storage must commit with its audit event.",
