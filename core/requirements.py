@@ -264,6 +264,31 @@ REQUIREMENTS = {
         "If recording the notice fails, the original recovery codes remain in place. "
         "A retry replaces them with one audit event and one notice.",
     ),
+    "ACC-061": (
+        "Accounts and access",
+        "Once the confirmation period expires, the account holder must confirm their "
+        "identity again before removing their authenticator app.",
+    ),
+    "ACC-062": (
+        "Accounts and access",
+        "If another request replaces the app after the removal form passes validation, "
+        "the removal leaves the new app and its codes intact and records no change.",
+    ),
+    "ACC-063": (
+        "Accounts and access",
+        "Removing your own authenticator app also removes its recovery codes. The audit "
+        "identifies the account holder and both factors without recording secrets or codes.",
+    ),
+    "ACC-064": (
+        "Accounts and access",
+        "Removing your own app and recovery codes records one notice. The email names "
+        "both factors without revealing secrets or codes.",
+    ),
+    "ACC-065": (
+        "Accounts and access",
+        "If recording the removal notice fails, the app and codes remain in place and "
+        "no success message appears. A retry removes both with one audit event and one notice.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
