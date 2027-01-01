@@ -24,6 +24,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for portal site access, expiry, stale edits and retries after an audit failure.
 
+- **Changed:** Trace tests for recovery code replacement (2027-01-01)
+
+  The requirement report lists tests for identity checks, audit records and email notices when account holders replace their recovery codes.
+
 ## December 2026 (2026-12-14 to 2026-12-31)
 
 ### High impact
