@@ -202,6 +202,43 @@ REQUIREMENTS = {
         "If the audit fails, the original portal sites and expiry stay in force. "
         "Retrying the same edit records one change.",
     ),
+    "ACC-048": (
+        "Accounts and access",
+        "Only an active superuser with staff status can remove an authenticator "
+        "in account administration.",
+    ),
+    "ACC-049": (
+        "Accounts and access",
+        "Authenticator pages in account administration hide app secrets and recovery codes.",
+    ),
+    "ACC-050": (
+        "Accounts and access",
+        "Account administration blocks adding, editing and bulk removal of authenticators.",
+    ),
+    "ACC-051": (
+        "Accounts and access",
+        "Removing an authenticator in account administration requires confirmation "
+        "of the superuser’s identity.",
+    ),
+    "ACC-052": (
+        "Accounts and access",
+        "The superuser removes only the selected factor. The audit identifies the superuser, "
+        "account and factor without recording secrets or codes.",
+    ),
+    "ACC-053": (
+        "Accounts and access",
+        "The email to the account holder identifies which factor an administrator removed "
+        "without revealing secrets or recovery codes.",
+    ),
+    "ACC-054": (
+        "Accounts and access",
+        "If the removal audit fails, the authenticator stays on the account.",
+    ),
+    "ACC-055": (
+        "Accounts and access",
+        "If recording the notice fails, the removal and audit event roll back. "
+        "Retrying removes the factor with one audit event and one notice.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),

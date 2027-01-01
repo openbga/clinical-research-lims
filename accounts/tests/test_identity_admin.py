@@ -10,6 +10,7 @@ from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
 from django.contrib.auth.models import Permission
 from django.urls import reverse
 
+from accounts.models import User
 from core.models import AuditEvent
 
 pytestmark = pytest.mark.django_db
@@ -45,6 +46,7 @@ def secret_free(response, enrolled):
     return body
 
 
+@pytest.mark.requirement("ACC-049")
 def test_authenticator_pages_never_show_secrets_or_recovery_codes(owner, enrolled, client):
     client.force_login(owner)
     pages = [
@@ -66,6 +68,7 @@ def test_authenticator_pages_never_show_secrets_or_recovery_codes(owner, enrolle
     assert b'name="_save"' not in change.content  # read only: no save controls
 
 
+@pytest.mark.requirement("ACC-050")
 def test_authenticators_cannot_be_added_edited_or_bulk_deleted(owner, enrolled, client):
     client.force_login(owner)
     totp = enrolled["totp"]
@@ -94,39 +97,66 @@ def test_authenticators_cannot_be_added_edited_or_bulk_deleted(owner, enrolled, 
     assert response.status_code in (200, 302)
 
 
-def test_superuser_removal_of_a_lost_authenticator_is_audited(owner, enrolled, client):
+@pytest.mark.requirement("ACC-048", "ACC-052")
+@pytest.mark.parametrize(("selected", "kept"), [("totp", "recovery"), ("recovery", "totp")])
+def test_superuser_removal_of_a_lost_authenticator_is_audited(
+    owner, enrolled, client, selected, kept
+):
     client.force_login(owner)
-    totp = enrolled["totp"]
+    factor = enrolled[selected]
     response = client.post(
-        reverse("admin:mfa_authenticator_delete", args=[totp.pk]), {"post": "yes"}
+        reverse("admin:mfa_authenticator_delete", args=[factor.pk]), {"post": "yes"}
     )
     assert response.status_code == 302
-    assert not Authenticator.objects.filter(pk=totp.pk).exists()
+    assert not Authenticator.objects.filter(pk=factor.pk).exists()
+    assert Authenticator.objects.get(user=enrolled["user"]) == enrolled[kept]
     event = AuditEvent.objects.get(action="account.authenticator_removed")
     assert event.actor == owner
     assert (event.object_type, event.object_id) == ("accounts.user", str(enrolled["user"].pk))
-    assert event.before["authenticator_id"] == totp.pk and event.before["type"] == "totp"
-    assert enrolled["secret"] not in str(event.before) + str(event.after) + event.reason
-    assert enrolled["totp"].data["secret"] not in str(event.before)
-    # The recovery-code record is a separate factor; it is removed only when chosen.
-    assert Authenticator.objects.filter(pk=enrolled["recovery"].pk).exists()
+    assert event.before == {
+        "authenticator_id": factor.pk,
+        "type": factor.type,
+        "created_at": factor.created_at.isoformat(),
+        "last_used_at": None,
+    }
+    assert event.after == {}
+    assert enrolled["secret"] not in event.reason
+    assert enrolled["totp"].data["secret"] not in event.reason
+    assert enrolled["recovery"].data["seed"] not in event.reason
+    assert not any(code in event.reason for code in enrolled["codes"])
 
 
+@pytest.mark.requirement("ACC-048")
+@pytest.mark.parametrize("status", ["is_active", "is_staff", "is_superuser"])
+def test_losing_admin_access_after_opening_the_page_blocks_removal(
+    owner, enrolled, client, make_user, status
+):
+    make_user("second_owner", is_staff=True, is_superuser=True)
+    client.force_login(owner)
+    factor = enrolled["totp"]
+    url = reverse("admin:mfa_authenticator_delete", args=[factor.pk])
+    assert client.get(url).status_code == 200
+    User.objects.filter(pk=owner.pk).update(**{status: False})
+    assert client.post(url, {"post": "yes"}).status_code in (302, 403)
+    assert Authenticator.objects.filter(pk=factor.pk).exists()
+    assert not AuditEvent.objects.filter(action="account.authenticator_removed").exists()
+
+
+@pytest.mark.requirement("ACC-054")
 def test_failed_audit_rolls_back_the_removal(owner, enrolled, client, monkeypatch):
     def broken(**kwargs):
         raise RuntimeError("audit store unavailable")
 
     monkeypatch.setattr("accounts.admin.record_event", broken)
-    client.raise_request_exception = False
     client.force_login(owner)
     totp = enrolled["totp"]
-    response = client.post(
-        reverse("admin:mfa_authenticator_delete", args=[totp.pk]), {"post": "yes"}
-    )
-    assert response.status_code == 500
+    with pytest.raises(RuntimeError, match="audit store unavailable"):
+        client.post(reverse("admin:mfa_authenticator_delete", args=[totp.pk]), {"post": "yes"})
     assert Authenticator.objects.filter(pk=totp.pk).exists()
+    assert not AuditEvent.objects.filter(action="account.authenticator_removed").exists()
 
 
+@pytest.mark.requirement("ACC-048")
 def test_staff_without_superuser_is_refused_even_with_model_permissions(
     make_user, enrolled, client
 ):
