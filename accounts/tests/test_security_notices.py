@@ -524,6 +524,7 @@ def test_failed_security_notice_rolls_back_the_mark_and_allows_retry(owner, pers
     assert only_mail().to == [person.email]
 
 
+@pytest.mark.requirement("ACC-032")
 def test_a_mark_lifted_before_sending_says_a_new_password_was_chosen(owner, person):
     with transaction.atomic():  # committed; its first attempt is not made
         compromised.mark_compromised(
@@ -537,7 +538,11 @@ def test_a_mark_lifted_before_sending_says_a_new_password_was_chosen(owner, pers
     person.save(update_fields=["password"])
     assert compromised.open_mark(person.pk) is None
     assert outbox.deliver_due()["sent"] == 1
-    assert "A new password has been chosen for the account since." in only_mail().body
+    sent = only_mail()
+    assert sent.to == [person.email]
+    assert "Leaked" not in sent.subject + sent.body
+    assert "A new password has been chosen for the account since." in sent.body
+    assert "Your password no longer signs you in." not in sent.body
 
 
 @pytest.mark.parametrize("case", ["own", "fingerprint"])

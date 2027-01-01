@@ -130,8 +130,8 @@ REQUIREMENTS = {
     ),
     "ACC-032": (
         "Accounts and access",
-        "The email about a compromised password tells the account holder how to change it "
-        "and omits the superuser’s reason.",
+        "The email omits the superuser’s reason. It explains how to change the compromised "
+        "password if the mark is still open, or confirms the change if it has already happened.",
     ),
     "ACC-033": (
         "Accounts and access",
