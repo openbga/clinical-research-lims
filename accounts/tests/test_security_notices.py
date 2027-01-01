@@ -375,32 +375,110 @@ def test_failed_notice_rolls_back_recovery_code_replacement_and_allows_retry(per
 # --- removed by the person ----------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-063", "ACC-064")
 def test_removing_ones_own_app_removes_its_codes_and_records_one_notice(person, committed):
     secret, codes = enrol(person)
-    ids = set(Authenticator.objects.filter(user=person).values_list("pk", flat=True))
+    factors = Authenticator.objects.filter(user=person)
+    app = factors.get(type=Authenticator.Type.TOTP)
+    recovery = factors.get(type=Authenticator.Type.RECOVERY_CODES)
+    secrets = (secret, recovery.data["seed"], *codes)
     browser = browser_for(person)
     with committed():
         response = browser.post(reverse("mfa_deactivate_totp"))
     assert response.status_code == 302 and response.url == reverse("mfa_index")
-    assert not Authenticator.objects.filter(user=person).exists()
+    assert not factors.exists()
 
     notice = notice_of(person)
     assert notice.events == ["authenticator_removed"]
     assert notice.data["types"] == ["recovery_codes", "totp"] and notice.data["by"] == "self"
     assert_data_is_codes_only(notice)
+    assert notice.status == NoticeStatus.SENT
 
     sent = only_mail()
+    assert sent.to == [person.email]
     assert sent.subject == f"{LAB}: an authenticator app was removed from your account"
     assert (
         f"The authenticator app and its recovery codes were removed from your account "
         f"{person.username} on " in sent.body
     )
-    assert_nothing_secret(sent.body, secret, *codes)
+    assert_nothing_secret(sent.subject + sent.body + str(notice.data), *secrets)
 
     event = AuditEvent.objects.get(action="account.authenticator_removed")
-    assert event.actor == person and event.object_id == str(person.pk)
-    assert {a["authenticator_id"] for a in event.before["authenticators"]} == ids
-    assert_nothing_secret(str(event.before) + str(event.after), secret, *codes)
+    assert event.actor == person
+    assert (event.object_type, event.object_id) == ("accounts.user", str(person.pk))
+    assert {(a["authenticator_id"], a["type"]) for a in event.before["authenticators"]} == {
+        (app.pk, "totp"),
+        (recovery.pk, "recovery_codes"),
+    }
+    assert_nothing_secret(str(event.before) + str(event.after) + event.reason, *secrets)
+
+
+@pytest.mark.requirement("ACC-062")
+def test_removal_leaves_an_app_replaced_after_validation_intact(person, committed, monkeypatch):
+    enrol(person)
+    factors = Authenticator.objects.filter(user=person)
+    original = factors.get(type=Authenticator.Type.TOTP)
+    browser = browser_for(person)
+    view = mfa_views.DeactivateTOTPView
+    save = view.form_valid
+    replacement = {}
+
+    def replace_then_save(self, form):
+        assert self.authenticator.pk == original.pk
+        factors.delete()
+        enrol(person)
+        replacement.update(factors.values_list("pk", "data"))
+        return save(self, form)
+
+    monkeypatch.setattr(view, "form_valid", replace_then_save)
+    with committed():
+        response = browser.post(reverse("mfa_deactivate_totp"))
+    assert response.status_code == 302 and response.url == reverse("mfa_index")
+    assert len(replacement) == 2 and original.pk not in replacement
+    assert dict(factors.values_list("pk", "data")) == replacement
+    assert not AuditEvent.objects.exists() and not Notice.objects.exists() and mail.outbox == []
+
+
+@pytest.mark.requirement("ACC-065")
+@pytest.mark.django_db(transaction=True)
+def test_failed_notice_rolls_back_own_app_removal_and_allows_retry(person, monkeypatch):
+    enrol(person)
+    factors = Authenticator.objects.filter(user=person)
+    original = dict(factors.values_list("pk", "data"))
+    events = AuditEvent.objects.filter(action="account.authenticator_removed")
+    browser = browser_for(person)
+    url = reverse("mfa_deactivate_totp")
+    record = security_notices.record
+
+    def removed_ids():
+        return {a["authenticator_id"] for a in events.get().before["authenticators"]}
+
+    def fail_after_recording(*args, **kwargs):
+        notice = record(*args, **kwargs)
+        assert notice.events == ["authenticator_removed"]
+        assert not factors.exists()
+        assert removed_ids() == original.keys()
+        assert mail.outbox == []
+        raise RuntimeError("Notice unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(security_notices, "record", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Notice unavailable"):
+            browser.post(url)
+
+    assert dict(factors.values_list("pk", "data")) == original
+    assert not events.exists() and not Notice.objects.exists() and mail.outbox == []
+    message = "Authenticator app deactivated."
+    assert message not in [str(m) for m in browser.get(reverse("mfa_index")).context["messages"]]
+
+    response = browser.post(url)
+    assert response.status_code == 302 and response.url == reverse("mfa_index")
+    assert not factors.exists()
+    assert removed_ids() == original.keys()
+    notice = notice_of(person)
+    assert notice.events == ["authenticator_removed"] and notice.status == NoticeStatus.SENT
+    assert only_mail().to == [person.email]
+    assert message in [str(m) for m in browser.get(response.url).context["messages"]]
 
 
 # --- allauth's reauthentication still guards the three pages ------------------------------------
@@ -410,7 +488,7 @@ def test_removing_ones_own_app_removes_its_codes_and_records_one_notice(person, 
     "name",
     [
         "mfa_activate_totp",
-        "mfa_deactivate_totp",
+        pytest.param("mfa_deactivate_totp", marks=pytest.mark.requirement("ACC-061")),
         pytest.param("mfa_generate_recovery_codes", marks=pytest.mark.requirement("ACC-056")),
     ],
 )

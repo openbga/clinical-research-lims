@@ -28,6 +28,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for identity checks, audit records and email notices when account holders replace their recovery codes.
 
+- **Changed:** Trace tests for removing your own authenticator app (2027-01-01)
+
+  The requirement report lists tests for identity checks, audit records and retries when the removal notice cannot be recorded.
+
 ## December 2026 (2026-12-14 to 2026-12-31)
 
 ### High impact
