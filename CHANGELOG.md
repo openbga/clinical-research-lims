@@ -8,6 +8,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Trace tests for capability end dates (2027-01-01)
+
+  The requirement report lists tests for setting and clearing end dates on direct grants and retrying changes after an audit failure.
+
 - **Changed:** Trace tests for consent withdrawal notices (2027-01-01)
 
   The requirement report lists tests for competing withdrawal notices, who can review them and retries after an audit failure.

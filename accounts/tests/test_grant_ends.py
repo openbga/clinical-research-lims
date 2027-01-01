@@ -17,6 +17,7 @@ from accounts.admin import CHANGED_SINCE_DRAWN, NOT_DIRECT, AccountChangeForm, e
 from accounts.models import CapabilityEnd, User
 from accounts.roles import CAPABILITIES, direct_grants, has_capability, roles_and_capabilities
 from accounts.tests.test_confirm_identity import page_data
+from core.audit import record_event
 from core.models import AuditEvent
 
 from .conftest import declare_capabilities
@@ -76,6 +77,7 @@ def test_a_grant_with_an_end_to_come_holds_and_an_ended_one_gives_nothing(make_u
     assert not direct_grants(user_id=holder.pk).exists()
 
 
+@pytest.mark.requirement("ACC-036")
 def test_an_end_applies_to_the_direct_grant_only_not_a_roles(make_user):
     holder = make_user("member", "supervisor")
     Group.objects.get(name="supervisor").permissions.add(capability(FIRST))
@@ -84,6 +86,7 @@ def test_an_end_applies_to_the_direct_grant_only_not_a_roles(make_user):
     assert roles_and_capabilities(holder)[1] == {FIRST}
 
 
+@pytest.mark.requirement("ACC-036")
 def test_ending_one_capability_leaves_the_other(make_user):
     holder = make_user("both", "supervisor")
     give(holder, FIRST, past())
@@ -106,6 +109,7 @@ def test_the_second_factor_rule_and_security_settings_count_only_grants_in_force
     assert patient_capability_holders() == 1
 
 
+@pytest.mark.requirement("ACC-002")
 def test_checks_in_one_transaction_agree_on_the_moment(make_user):
     """transaction_timestamp(): the clock at the transaction's start, so a grant read twice in one
     change or page reading is read the same way both times."""
@@ -119,11 +123,15 @@ def test_checks_in_one_transaction_agree_on_the_moment(make_user):
         give(holder, FIRST, start + timedelta(microseconds=1))
         assert has_capability(holder, FIRST)
         assert has_capability(holder, FIRST)  # still: the moment is the transaction's start
+        CapabilityEnd.objects.filter(user=holder).update(ends_at=start)
+        assert not has_capability(holder, FIRST)
+        assert not direct_grants(user_id=holder.pk).exists()
 
 
 # --- the end goes with its grant ---------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-040")
 def test_removing_the_grant_removes_its_end_and_a_grant_given_anew_has_none(make_user):
     holder = make_user("again", "analyst")
     give(holder, FIRST, past())
@@ -170,6 +178,7 @@ def test_a_last_day_ends_at_the_start_of_the_next_day_in_the_laboratorys_zone():
         assert grant_ends.iso(moment) == grant_ends.iso(moment.astimezone(UTC))
 
 
+@pytest.mark.requirement("ACC-035")
 def test_a_new_day_must_be_today_or_later_but_a_kept_one_is_never_refused():
     today = grant_ends.today()
     yesterday = today - timedelta(days=1)
@@ -177,6 +186,13 @@ def test_a_new_day_must_be_today_or_later_but_a_kept_one_is_never_refused():
     assert grant_ends.check_new_day(yesterday, None) == grant_ends.PAST_DAY
     assert grant_ends.check_new_day(yesterday, yesterday) is None
     assert grant_ends.check_new_day(None, yesterday) is None
+
+
+@pytest.mark.requirement("ACC-035")
+def test_last_day_limit_includes_the_last_day_of_february_a_century_after_leap_day(monkeypatch):
+    monkeypatch.setattr(grant_ends, "today", lambda: date(2000, 2, 29))
+    assert grant_ends.check_new_day(date(2100, 2, 28), None) is None
+    assert grant_ends.check_new_day(date(2100, 3, 1), None) == grant_ends.TOO_LATE
 
 
 # --- the account page --------------------------------------------------------------------------
@@ -193,6 +209,7 @@ def change(http, account, **changes):
     return form, http.post(url, page_data(form, **changes))
 
 
+@pytest.mark.requirement("ACC-034", "ACC-039")
 def test_a_superuser_sets_a_last_day_with_the_grant_and_it_is_audited(owner, make_user, client):
     person = make_user("temp", "analyst")
     client.force_login(owner)
@@ -208,6 +225,7 @@ def test_a_superuser_sets_a_last_day_with_the_grant_and_it_is_audited(owner, mak
     assert end.ends_at == grant_ends.end_of(day)
     assert has_capability(person, FIRST)
     event = AuditEvent.objects.filter(action="account.updated", object_id=str(person.pk)).get()
+    assert event.actor == owner
     assert event.before["capability_ends"] == {}
     assert event.after["capability_ends"] == {
         f"accounts.{FIRST}": grant_ends.iso(grant_ends.end_of(day))
@@ -222,6 +240,7 @@ def test_a_superuser_sets_a_last_day_with_the_grant_and_it_is_audited(owner, mak
     assert form.initial[end_field(FIRST)] == day
 
 
+@pytest.mark.requirement("ACC-039")
 def test_an_end_only_change_is_saved_and_clearing_it_removes_the_end(owner, make_user, client):
     person = make_user("shorten", "analyst")
     give(person, FIRST, grant_ends.end_of(grant_ends.today() + timedelta(days=30)))
@@ -233,7 +252,9 @@ def test_an_end_only_change_is_saved_and_clearing_it_removes_the_end(owner, make
     _form, response = change(client, person, **{end_field(FIRST): ""})
     assert response.status_code == 302
     assert not CapabilityEnd.objects.filter(user=person).exists()
+    assert has_capability(person, FIRST)
     events = AuditEvent.objects.filter(action="account.updated", object_id=str(person.pk))
+    assert all(event.actor == owner for event in events)
     moment = grant_ends.iso(grant_ends.end_of(day))
     assert sorted(
         (
@@ -252,6 +273,7 @@ def test_an_end_only_change_is_saved_and_clearing_it_removes_the_end(owner, make
     )
 
 
+@pytest.mark.requirement("ACC-034")
 def test_a_day_for_a_capability_not_given_directly_is_refused(owner, make_user, client):
     person = make_user("nogrant", "supervisor")
     Group.objects.get(name="supervisor").permissions.add(capability(FIRST))  # through the role
@@ -264,6 +286,7 @@ def test_a_day_for_a_capability_not_given_directly_is_refused(owner, make_user, 
     assert not AuditEvent.objects.filter(action="account.updated").exists()
 
 
+@pytest.mark.requirement("ACC-035")
 def test_a_new_day_in_the_past_is_refused_and_a_kept_past_day_is_not(owner, make_user, client):
     person = make_user("pastday", "analyst")
     client.force_login(owner)
@@ -286,29 +309,33 @@ def test_a_new_day_in_the_past_is_refused_and_a_kept_past_day_is_not(owner, make
     assert not has_capability(person, FIRST)
 
 
-def test_an_end_changed_after_the_page_was_opened_refuses_the_save(owner, make_user, client):
+@pytest.mark.requirement("ACC-038")
+@pytest.mark.parametrize("edit", ["add", "change", "clear"])
+def test_an_end_changed_after_the_page_was_opened_refuses_the_save(owner, make_user, client, edit):
     person = make_user("stale", "analyst")
-    give(person, FIRST, grant_ends.end_of(grant_ends.today() + timedelta(days=30)))
+    today = grant_ends.today()
+    give(person, FIRST, None if edit == "add" else grant_ends.end_of(today + timedelta(days=30)))
     client.force_login(owner)
     url = reverse("admin:accounts_user_change", args=[person.pk])
     form = client.get(url).context["adminform"].form
-    with transaction.atomic():
-        CapabilityEnd.objects.filter(user=person).update(
-            ends_at=grant_ends.end_of(grant_ends.today() + timedelta(days=3))
-        )
+    grant = {"user": person, "permission": capability(FIRST)}
+    ends = CapabilityEnd.objects.filter(**grant)
+    revised = grant_ends.end_of(today + timedelta(days=3))
+    if edit == "clear":
+        ends.delete()
+    else:
+        CapabilityEnd.objects.update_or_create(**grant, defaults={"ends_at": revised})
     response = client.post(url, page_data(form, first_name="Late"))
     assert response.status_code == 200
     assert CHANGED_SINCE_DRAWN in response.context["adminform"].form.non_field_errors()
     person.refresh_from_db()
     assert person.first_name == ""
-    # An end added elsewhere since the page opened refuses it too.
-    CapabilityEnd.objects.all().delete()
-    form = client.get(url).context["adminform"].form
-    CapabilityEnd.objects.create(user=person, permission=capability(FIRST), ends_at=future())
-    response = client.post(url, page_data(form, first_name="Late"))
-    assert CHANGED_SINCE_DRAWN in response.context["adminform"].form.non_field_errors()
+    assert [end.ends_at for end in ends] == ([] if edit == "clear" else [revised])
+    assert has_capability(person, FIRST)
+    assert not AuditEvent.objects.filter(action="account.updated").exists()
 
 
+@pytest.mark.requirement("ACC-040")
 def test_removing_the_capability_on_the_page_removes_its_end(owner, make_user, client):
     person = make_user("remove", "analyst")
     give(person, FIRST, grant_ends.end_of(grant_ends.today() + timedelta(days=30)))
@@ -319,6 +346,57 @@ def test_removing_the_capability_on_the_page_removes_its_end(owner, make_user, c
     event = AuditEvent.objects.get(action="account.updated", object_id=str(person.pk))
     assert list(event.before["capability_ends"]) == [f"accounts.{FIRST}"]
     assert event.after["capability_ends"] == {} and event.after["permissions"] == []
+
+
+@pytest.mark.requirement("ACC-041")
+@pytest.mark.django_db(transaction=True)
+def test_failed_audit_rolls_back_replacing_a_dated_grant_and_allows_retry(
+    owner, make_user, client, monkeypatch
+):
+    person = make_user("replace", "analyst")
+    day = grant_ends.later_today() + timedelta(days=10)
+    original = grant_ends.end_of(day + timedelta(days=20))
+    replacement = grant_ends.end_of(day)
+    with transaction.atomic():
+        give(person, FIRST, original)
+    client.force_login(owner)
+    url = reverse("admin:accounts_user_change", args=[person.pk])
+    form = client.get(url).context["adminform"].form
+    data = page_data(
+        form,
+        user_permissions=[capability(SECOND).pk],
+        **{end_field(FIRST): "", end_field(SECOND): day.isoformat()},
+    )
+    events = AuditEvent.objects.filter(action="account.updated", object_id=str(person.pk))
+
+    def assert_grant(codename, moment):
+        assert list(person.user_permissions.all()) == [capability(codename)]
+        end = CapabilityEnd.objects.get(user=person)
+        assert end.permission.codename == codename
+        assert end.ends_at == moment
+        assert roles_and_capabilities(person)[1] == {codename}
+
+    def fail_after_insert(**kwargs):
+        record_event(**kwargs)
+        assert events.count() == 1
+        assert_grant(SECOND, replacement)
+        raise RuntimeError("Audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("accounts.admin.record_event", fail_after_insert)
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
+            client.post(url, data)
+
+    assert_grant(FIRST, original)
+    assert not events.exists()
+    assert client.post(url, data).status_code == 302
+    assert_grant(SECOND, replacement)
+    event = events.get()
+    assert event.actor == owner
+    assert event.before["permissions"] == [f"accounts.{FIRST}"]
+    assert event.before["capability_ends"] == {f"accounts.{FIRST}": grant_ends.iso(original)}
+    assert event.after["permissions"] == [f"accounts.{SECOND}"]
+    assert event.after["capability_ends"] == {f"accounts.{SECOND}": grant_ends.iso(replacement)}
 
 
 def test_an_account_without_ends_records_no_end_key(owner, make_user, client):
@@ -347,6 +425,7 @@ def test_the_account_list_leaves_out_an_ended_capability(owner, make_user, clien
 # --- a day sent back as the page showed it (review round 1) -----------------------------------
 
 
+@pytest.mark.requirement("ACC-037")
 def test_a_day_sent_back_as_shown_keeps_the_end_and_a_changed_one_is_new_after_a_zone_change(
     owner, make_user, client
 ):
@@ -501,6 +580,7 @@ def test_the_seeds_day_is_the_later_of_the_two_clocks_days(monkeypatch):
         assert later > database_day
 
 
+@pytest.mark.requirement("ACC-035")
 @pytest.mark.parametrize("years", [99, 101])
 def test_a_new_day_more_than_a_hundred_years_ahead_is_refused(owner, make_user, client, years):
     person = make_user(f"far{years}", "analyst")

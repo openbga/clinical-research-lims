@@ -138,6 +138,43 @@ REQUIREMENTS = {
         "If recording the security notice fails, the mark, session endings, sign-out history "
         "and audit event roll back. A retry records one mark and one notice.",
     ),
+    "ACC-034": (
+        "Accounts and access",
+        "A superuser can set a last day only for a capability granted directly to the account.",
+    ),
+    "ACC-035": (
+        "Accounts and access",
+        "A new last day must be between today and 100 years from today. "
+        "An unchanged last day can stay in the past.",
+    ),
+    "ACC-036": (
+        "Accounts and access",
+        "Expiry of a direct grant leaves other capabilities and access through roles intact.",
+    ),
+    "ACC-037": (
+        "Accounts and access",
+        "After a laboratory time zone change, saving the last day as shown preserves "
+        "the original expiry time. A new day uses the new zone.",
+    ),
+    "ACC-038": (
+        "Accounts and access",
+        "Adding, changing or clearing a direct grant’s end after the account page opens "
+        "invalidates the pending edit.",
+    ),
+    "ACC-039": (
+        "Accounts and access",
+        "Account history records the previous and new expiry times when a superuser "
+        "sets, changes or clears a last day.",
+    ),
+    "ACC-040": (
+        "Accounts and access",
+        "Removing a direct grant removes its end. A new grant does not inherit that end.",
+    ),
+    "ACC-041": (
+        "Accounts and access",
+        "If the audit fails when replacing a direct grant, the original grant and its end "
+        "remain in force. Retrying the same edit records one change.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
