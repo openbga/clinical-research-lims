@@ -158,8 +158,8 @@ REQUIREMENTS = {
     ),
     "ACC-038": (
         "Accounts and access",
-        "Adding, changing or clearing a direct grant’s end after the account page opens "
-        "invalidates the pending edit.",
+        "The account page rejects an edit if a direct grant’s end at save time differs "
+        "from its value when the page opened.",
     ),
     "ACC-039": (
         "Accounts and access",

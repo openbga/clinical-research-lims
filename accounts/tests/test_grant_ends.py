@@ -486,6 +486,7 @@ def moved_back_at_the_gate(monkeypatch, rows, ends_at):
     monkeypatch.setattr(acting, "close_access", moved_back)
 
 
+@pytest.mark.requirement("ACC-038")
 @pytest.mark.parametrize("posted", ["moved-day", "drawn-day", "cleared"])
 def test_a_page_that_sends_no_shown_day_is_read_against_the_end_the_save_holds(
     owner, make_user, client, monkeypatch, posted
