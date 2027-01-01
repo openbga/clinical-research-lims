@@ -413,7 +413,7 @@ def test_portal_scope_at_the_expiry_instant(manager, portal_account, clinic, pat
         expected_client_id=clinic.pk,
         whole_organization=whole,
         sites=[] if whole else [site],
-        last_day=later_today(),
+        last_day=later_today() + timedelta(days=1),
     )
     assert list(portal_sites(portal_account)) == [site]
     assert set(portal_contacts(portal_account)) == {pat, local}
