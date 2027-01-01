@@ -261,6 +261,7 @@ def test_an_app_added_meanwhile_is_not_added_again(person, rf, committed):
 # --- new recovery codes -------------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-058", "ACC-059")
 def test_new_recovery_codes_record_a_notice_and_an_audit_event(person, committed):
     secret, old_codes = enrol(person)
     old = Authenticator.objects.get(user=person, type=Authenticator.Type.RECOVERY_CODES)
@@ -271,35 +272,104 @@ def test_new_recovery_codes_record_a_notice_and_an_audit_event(person, committed
     new = Authenticator.objects.get(user=person, type=Authenticator.Type.RECOVERY_CODES)
     assert new.pk != old.pk
     new_codes = new.wrap().get_unused_codes()
+    assert new_codes and new_codes != old_codes
+    secrets = (secret, old.data["seed"], new.data["seed"], *old_codes, *new_codes)
 
     notice = notice_of(person)
     assert notice.events == ["recovery_codes_replaced"]
     assert notice.data["types"] == ["recovery_codes"] and notice.data["by"] == "self"
     assert_data_is_codes_only(notice)
+    assert notice.status == NoticeStatus.SENT
 
     sent = only_mail()
+    assert sent.to == [person.email]
     assert sent.subject == f"{LAB}: new recovery codes were issued for your account"
     assert f"New recovery codes were issued for your account {person.username} on " in sent.body
     assert "Any earlier recovery codes no longer work." in sent.body
     assert "your laboratory's administrator" in sent.body  # no security contact recorded
-    assert_nothing_secret(sent.body, secret, *old_codes, *new_codes)
+    assert_nothing_secret(sent.subject + sent.body + str(notice.data), *secrets)
 
     event = AuditEvent.objects.get(action="account.recovery_codes_replaced")
-    assert event.actor == person and event.object_id == str(person.pk)
+    assert event.actor == person
+    assert (event.object_type, event.object_id) == ("accounts.user", str(person.pk))
     assert [a["authenticator_id"] for a in event.before["authenticators"]] == [old.pk]
     assert [a["authenticator_id"] for a in event.after["authenticators"]] == [new.pk]
-    assert_nothing_secret(str(event.before) + str(event.after), secret, *old_codes, *new_codes)
+    assert_nothing_secret(str(event.before) + str(event.after) + event.reason, *secrets)
 
 
-def test_new_codes_are_refused_once_the_app_is_gone(person, committed):
+@pytest.mark.requirement("ACC-057")
+@pytest.mark.parametrize("removal", ["before_post", "after_validation"])
+def test_new_codes_are_refused_once_the_app_is_gone(person, committed, monkeypatch, removal):
     enrol(person)
+    factors = Authenticator.objects.filter(user=person)
+    app = factors.get(type=Authenticator.Type.TOTP)
+    original = factors.get(type=Authenticator.Type.RECOVERY_CODES)
     browser = browser_for(person)
-    browser.get(reverse("mfa_generate_recovery_codes"))
-    Authenticator.objects.filter(user=person, type=Authenticator.Type.TOTP).delete()
+    url = reverse("mfa_generate_recovery_codes")
+    assert browser.get(url).status_code == 200
+    if removal == "before_post":
+        app.delete()
+    else:
+        view = mfa_views.GenerateRecoveryCodesView
+        save = view.form_valid
+
+        def remove_then_save(self, form):
+            app.delete()
+            return save(self, form)
+
+        monkeypatch.setattr(view, "form_valid", remove_then_save)
+
     with committed():
-        response = browser.post(reverse("mfa_generate_recovery_codes"))
+        response = browser.post(url)
     assert response.status_code == 200
+    assert response.context["form"].has_error("__all__", "cannot_generate_recovery_codes")
+    remaining = factors.get()
+    assert remaining.pk == original.pk and remaining.data == original.data
     assert not Notice.objects.exists() and not AuditEvent.objects.exists()
+    assert mail.outbox == []
+
+
+@pytest.mark.requirement("ACC-060")
+@pytest.mark.django_db(transaction=True)
+def test_failed_notice_rolls_back_recovery_code_replacement_and_allows_retry(person, monkeypatch):
+    _, old_codes = enrol(person)
+    codes = Authenticator.objects.filter(user=person, type=Authenticator.Type.RECOVERY_CODES)
+    original = codes.get()
+    events = AuditEvent.objects.filter(action="account.recovery_codes_replaced")
+    browser = browser_for(person)
+    url = reverse("mfa_generate_recovery_codes")
+    record = security_notices.record
+
+    def fail_after_recording(*args, **kwargs):
+        notice = record(*args, **kwargs)
+        assert notice.events == ["recovery_codes_replaced"]
+        replacement = codes.get()
+        assert replacement.pk != original.pk
+        assert events.get().after["authenticators"][0]["authenticator_id"] == replacement.pk
+        assert mail.outbox == []
+        raise RuntimeError("Notice unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(security_notices, "record", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Notice unavailable"):
+            browser.post(url)
+
+    restored = codes.get()
+    assert restored.pk == original.pk and restored.wrap().get_unused_codes() == old_codes
+    assert not events.exists() and not Notice.objects.exists() and mail.outbox == []
+
+    response = browser.post(url)
+    assert response.status_code == 302 and response.url == reverse("mfa_view_recovery_codes")
+    replacement = codes.get()
+    assert replacement.pk != original.pk
+    new_codes = replacement.wrap().get_unused_codes()
+    assert new_codes and new_codes != old_codes
+    event = events.get()
+    assert event.before["authenticators"][0]["authenticator_id"] == original.pk
+    assert event.after["authenticators"][0]["authenticator_id"] == replacement.pk
+    notice = notice_of(person)
+    assert notice.events == ["recovery_codes_replaced"] and notice.status == NoticeStatus.SENT
+    assert only_mail().to == [person.email]
 
 
 # --- removed by the person ----------------------------------------------------------------------
@@ -337,7 +407,12 @@ def test_removing_ones_own_app_removes_its_codes_and_records_one_notice(person, 
 
 
 @pytest.mark.parametrize(
-    "name", ["mfa_activate_totp", "mfa_deactivate_totp", "mfa_generate_recovery_codes"]
+    "name",
+    [
+        "mfa_activate_totp",
+        "mfa_deactivate_totp",
+        pytest.param("mfa_generate_recovery_codes", marks=pytest.mark.requirement("ACC-056")),
+    ],
 )
 def test_a_post_without_reauthentication_changes_nothing(person, committed, name):
     if name != "mfa_activate_totp":

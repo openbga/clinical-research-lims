@@ -239,6 +239,31 @@ REQUIREMENTS = {
         "If recording the notice fails, the removal and audit event roll back. "
         "Retrying removes the factor with one audit event and one notice.",
     ),
+    "ACC-056": (
+        "Accounts and access",
+        "Once the confirmation period expires, the account holder must confirm their "
+        "identity again before replacing recovery codes.",
+    ),
+    "ACC-057": (
+        "Accounts and access",
+        "Removing the authenticator app before the save prevents recovery code replacement, "
+        "even if the form already passed validation.",
+    ),
+    "ACC-058": (
+        "Accounts and access",
+        "The audit of a recovery code replacement identifies the account holder and the "
+        "old and new sets without recording secrets or codes.",
+    ),
+    "ACC-059": (
+        "Accounts and access",
+        "With email enabled, the account holder receives one notice that the previous "
+        "recovery codes no longer work. The notice reveals no secrets or codes.",
+    ),
+    "ACC-060": (
+        "Accounts and access",
+        "If recording the notice fails, the original recovery codes remain in place. "
+        "A retry replaces them with one audit event and one notice.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
