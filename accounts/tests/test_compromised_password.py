@@ -132,6 +132,7 @@ def test_the_account_page_shows_whether_the_password_is_marked_and_links_to_mark
     assert "Marked on" in page and "by mark-owner" in page and mark_url(person) not in page
 
 
+@pytest.mark.requirement("ACC-026", "ACC-030")
 def test_a_superuser_marks_a_password_with_a_reason(owner, person):
     one, two = signed_in(person), signed_in(person)
     browser, response = mark(owner, person)
@@ -167,6 +168,7 @@ def test_a_superuser_marks_a_password_with_a_reason(owner, person):
     assert mail.outbox == []  # nobody is emailed
 
 
+@pytest.mark.requirement("ACC-027")
 def test_marking_needs_a_reason(owner, person):
     browser = admin_browser(owner)
     drawn = browser.get(mark_url(person)).context["form"].initial["drawn"]
@@ -177,6 +179,7 @@ def test_marking_needs_a_reason(owner, person):
     assert not AuditEvent.objects.filter(action=compromised.ACTION).exists()
 
 
+@pytest.mark.requirement("ACC-028")
 @pytest.mark.parametrize("case", ["own", "shared", "unusable", "already"])
 def test_passwords_that_cannot_be_marked_are_refused(owner, person, case):
     target = person
@@ -226,6 +229,7 @@ def test_the_scheduled_jobs_account_has_no_mark_page(owner):
     assert mark_url(jobs) not in page
 
 
+@pytest.mark.requirement("ACC-026")
 def test_only_a_superuser_with_staff_status_marks_a_password(owner, person, make_user):
     lab_admin = make_user("lab-admin", "admin")
     User.objects.filter(pk=lab_admin.pk).update(is_staff=True)
@@ -240,6 +244,23 @@ def test_only_a_superuser_with_staff_status_marks_a_password(owner, person, make
     assert not CompromisedPassword.objects.exists()
 
 
+@pytest.mark.requirement("ACC-026")
+@pytest.mark.parametrize("status", ["is_active", "is_staff", "is_superuser"])
+def test_marking_rechecks_the_superusers_status_at_save(owner, person, status):
+    target = row_of(signed_in(person))
+    drawn = compromised.drawn_password(person)
+    User.objects.filter(pk=owner.pk).update(**{status: False})
+    with pytest.raises(PermissionDenied):
+        compromised.mark_compromised(
+            actor=owner, account_id=person.pk, reason="Reported exposure", drawn=drawn
+        )
+    target.refresh_from_db()
+    assert target.ended_at is None
+    assert not CompromisedPassword.objects.exists()
+    assert not AuditEvent.objects.filter(action=compromised.ACTION).exists()
+
+
+@pytest.mark.requirement("ACC-026")
 def test_a_superuser_who_stepped_down_after_opening_the_page_cannot_mark(owner, person, make_user):
     make_user("second-owner", is_superuser=True, is_staff=True)
     browser = admin_browser(owner)
@@ -250,6 +271,7 @@ def test_a_superuser_who_stepped_down_after_opening_the_page_cannot_mark(owner, 
     assert not CompromisedPassword.objects.exists()
 
 
+@pytest.mark.requirement("ACC-029")
 def test_a_password_changed_after_the_page_opened_is_not_marked(owner, person):
     browser = admin_browser(owner)
     drawn = browser.get(mark_url(person)).context["form"].initial["drawn"]
@@ -295,6 +317,7 @@ def test_the_page_says_what_the_person_must_do(owner, person, settings):
 # --- Signing in while marked ------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-031")
 def test_the_password_alone_no_longer_signs_in(owner, person):
     mark(owner, person)
     last_login = User.objects.get(pk=person.pk).last_login
@@ -413,6 +436,7 @@ def test_a_mark_made_during_a_sign_in_holds_the_session_that_proved_a_second_fac
     assert browser.get("/")["Location"] == NEW_PAGE
 
 
+@pytest.mark.requirement("ACC-031")
 def test_a_sign_in_that_started_before_the_mark_with_the_password_alone_starts_ended(
     owner, person, rf
 ):

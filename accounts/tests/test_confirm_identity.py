@@ -445,6 +445,7 @@ def test_another_accounts_password_page_asks(owner, person):
     assert person.check_password("a long synthetic password 5512")
 
 
+@pytest.mark.requirement("ACC-027")
 def test_marking_a_password_compromised_asks(owner, person):
     from accounts.models import CompromisedPassword
 
