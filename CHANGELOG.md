@@ -456,6 +456,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for who can transfer a container, simultaneous transfers and retries after an audit failure.
 
+- **Changed:** Trace tests for End sessions (2026-12-31)
+
+  The requirement report lists tests for who can end sessions, which sessions count and how retries work after an audit failure.
+
 - **Changed:** Trace tests for protocol publication (2026-12-31)
 
   The requirement report lists tests for who can publish a protocol, simultaneous publication requests and retries after an audit failure.

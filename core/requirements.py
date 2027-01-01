@@ -70,6 +70,37 @@ REQUIREMENTS = {
         "If the deactivation audit fails, the account and its sessions stay active "
         "and the superuser can retry the same request.",
     ),
+    "ACC-019": (
+        "Accounts and access",
+        "Only an active superuser with staff status can end sessions from account administration.",
+    ),
+    "ACC-020": (
+        "Accounts and access",
+        "Ending sessions from account administration requires a reason.",
+    ),
+    "ACC-021": (
+        "Accounts and access",
+        "End sessions includes new sign-ins up to the save and records the superuser, "
+        "reason and session IDs in one audit event.",
+    ),
+    "ACC-022": (
+        "Accounts and access",
+        "Sessions already past a limit keep that cause in sign-in history and are excluded "
+        "from the administrator’s count.",
+    ),
+    "ACC-023": (
+        "Accounts and access",
+        "On the superuser’s own account, End sessions keeps the current session open.",
+    ),
+    "ACC-024": (
+        "Accounts and access",
+        "End sessions records no audit event when the account has no open sessions.",
+    ),
+    "ACC-025": (
+        "Accounts and access",
+        "If the audit fails, End sessions leaves sessions and sign-in history unchanged. "
+        "A retry records one sign-out per ended session.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
