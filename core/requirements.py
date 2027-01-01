@@ -256,8 +256,8 @@ REQUIREMENTS = {
     ),
     "ACC-059": (
         "Accounts and access",
-        "With email enabled, the account holder receives one notice that the previous "
-        "recovery codes no longer work. The notice reveals no secrets or codes.",
+        "Replacing recovery codes records one notice for the account holder. The email "
+        "says the old codes no longer work and reveals no secrets or codes.",
     ),
     "ACC-060": (
         "Accounts and access",
