@@ -20,7 +20,8 @@ from django.urls import reverse
 
 from accounts import session_list, sessions
 from accounts.acting import hold_actor
-from accounts.models import AccountSession, User
+from accounts.models import AccountSession, SignInEvent, User
+from core.audit import record_event
 from core.models import AuditEvent
 
 pytestmark = pytest.mark.django_db
@@ -604,6 +605,7 @@ def test_the_account_page_counts_open_sessions_and_links_to_end_them(owner, agen
     assert reverse("admin:accounts_user_sessions", args=[agent.pk]) in text
 
 
+@pytest.mark.requirement("ACC-020")
 def test_ending_an_accounts_sessions_needs_a_reason(owner, agent):
     target = signed_in(agent)
     browser = admin_browser(owner)
@@ -613,13 +615,16 @@ def test_ending_an_accounts_sessions_needs_a_reason(owner, agent):
     refused = browser.post(url, {"reason": "   "})
     assert refused.status_code == 200 and refused.context["form"].errors
     assert row_of(target).ended_at is None
+    assert not AuditEvent.objects.filter(action=session_list.ACTION).exists()
 
 
+@pytest.mark.requirement("ACC-019", "ACC-021")
 def test_a_superuser_ends_an_accounts_sessions_with_a_reason(owner, agent):
     one = signed_in(agent)
-    two = signed_in(agent, REMOTE_ADDR="198.51.100.40")
     browser = admin_browser(owner)
     url = reverse("admin:accounts_user_sessions", args=[agent.pk])
+    assert "1 session is open now" in browser.get(url).content.decode()
+    two = signed_in(agent, REMOTE_ADDR="198.51.100.40", HTTP_USER_AGENT=FIREFOX)
     response = browser.post(url, {"reason": "Laptop reported lost"})
     assert response.status_code == 302
     assert response["Location"] == reverse("admin:accounts_user_change", args=[agent.pk])
@@ -628,7 +633,13 @@ def test_a_superuser_ends_an_accounts_sessions_with_a_reason(owner, agent):
     event = AuditEvent.objects.get(action=session_list.ACTION)
     assert event.actor == owner and event.object_id == str(agent.pk)
     assert event.reason == "Laptop reported lost"
-    assert event.after["count"] == 2 and "198.51.100.40" not in str(event.after)
+    assert event.after == {
+        "ending": Ending.ADMINISTRATOR,
+        "sessions": sorted(str(row_of(b).pk) for b in (one, two)),
+        "count": 2,
+    }
+    stored = f"{event.before} {event.after} {event.reason}"
+    assert "198.51.100.40" not in stored and "Firefox" not in stored
     assert LogEntry.objects.filter(object_id=str(agent.pk), change_message="Ended 2 sessions.")
     assert row_of(browser).ended_at is None
     landed = one.get("/")
@@ -639,6 +650,34 @@ def test_a_superuser_ends_an_accounts_sessions_with_a_reason(owner, agent):
     assert signed_in(agent).get("/").status_code == 200
 
 
+@pytest.mark.requirement("ACC-022")
+@pytest.mark.parametrize("cause", [Ending.INACTIVITY, Ending.MAXIMUM])
+def test_end_sessions_excludes_expired_sessions_from_the_count(owner, agent, cause):
+    expired = row_of(signed_in(agent))
+    active = row_of(signed_in(agent))
+    target = AccountSession.objects.filter(pk=expired.pk)
+    if cause == Ending.INACTIVITY:
+        target.update(
+            started_at=Now() - timedelta(hours=2), last_active_at=Now() - timedelta(hours=1)
+        )
+    else:
+        target.update(started_at=Now() - timedelta(days=2))
+
+    url = reverse("admin:accounts_user_sessions", args=[agent.pk])
+    response = admin_browser(owner).post(url, {"reason": "Laptop reported lost"})
+    assert response.status_code == 302
+    expired.refresh_from_db()
+    active.refresh_from_db()
+    assert expired.ending == cause
+    assert active.ending == Ending.ADMINISTRATOR
+    history = SignInEvent.objects.filter(user=agent, kind=SignInEvent.Kind.SIGNED_OUT)
+    assert history.get(session=expired.pk).ending == cause
+    assert history.get(session=active.pk).ending == Ending.ADMINISTRATOR
+    event = AuditEvent.objects.get(action=session_list.ACTION)
+    assert event.after["sessions"] == [str(active.pk)] and event.after["count"] == 1
+
+
+@pytest.mark.requirement("ACC-023")
 def test_on_their_own_account_a_superuser_keeps_the_session_in_use(owner):
     other = signed_in(owner)
     browser = admin_browser(owner)
@@ -650,6 +689,7 @@ def test_on_their_own_account_a_superuser_keeps_the_session_in_use(owner):
     assert browser.get("/admin/").status_code == 200
 
 
+@pytest.mark.requirement("ACC-024")
 def test_ending_sessions_when_none_are_open_records_nothing(owner, agent):
     browser = admin_browser(owner)
     url = reverse("admin:accounts_user_sessions", args=[agent.pk])
@@ -658,6 +698,47 @@ def test_ending_sessions_when_none_are_open_records_nothing(owner, agent):
     assert not AuditEvent.objects.filter(action=session_list.ACTION).exists()
 
 
+@pytest.mark.requirement("ACC-025")
+def test_failed_session_audit_rolls_back_sign_outs_and_allows_retry(owner, agent, monkeypatch):
+    targets = sorted(row_of(signed_in(agent)).pk for _ in range(2))
+    rows = AccountSession.objects.filter(pk__in=targets)
+    history = SignInEvent.objects.filter(user=agent)
+    original = list(history.order_by("pk").values())
+    sign_outs = history.filter(kind=SignInEvent.Kind.SIGNED_OUT)
+    events = AuditEvent.objects.filter(action=session_list.ACTION)
+    reason = "Laptop reported lost"
+
+    def submit():
+        return session_list.end_account_sessions(actor=owner, account_id=agent.pk, reason=reason)
+
+    def fail_after_audit(**kwargs):
+        record_event(**kwargs)
+        assert events.get().reason == reason
+        assert sign_outs.count() == 2
+        raise RuntimeError("Audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("core.audit.record_event", fail_after_audit)
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
+            submit()
+
+    assert rows.filter(ended_at__isnull=True, ending="").count() == 2
+    assert list(history.order_by("pk").values()) == original
+    assert not sign_outs.exists()
+    assert not events.exists()
+
+    ids = [str(pk) for pk in targets]
+    assert submit() == ids
+    assert rows.filter(ended_at__isnull=False, ending=Ending.ADMINISTRATOR).count() == 2
+    assert list(sign_outs.order_by("session").values_list("session", "ending")) == [
+        (pk, Ending.ADMINISTRATOR) for pk in targets
+    ]
+    event = events.get()
+    assert event.actor == owner and event.object_id == str(agent.pk) and event.reason == reason
+    assert event.after == {"ending": Ending.ADMINISTRATOR, "sessions": ids, "count": 2}
+
+
+@pytest.mark.requirement("ACC-019")
 @pytest.mark.parametrize("role", ["admin", "supervisor", "client_services"])
 def test_only_a_superuser_reaches_end_sessions(staff, agent, role):
     target = signed_in(agent)
@@ -673,6 +754,7 @@ def test_only_a_superuser_reaches_end_sessions(staff, agent, role):
     assert row_of(target).ended_at is None
 
 
+@pytest.mark.requirement("ACC-019")
 def test_a_portal_account_cannot_reach_end_sessions(portal, agent):
     target = signed_in(agent)
     browser = signed_in(portal)
@@ -682,12 +764,15 @@ def test_a_portal_account_cannot_reach_end_sessions(portal, agent):
     assert row_of(target).ended_at is None
 
 
-def test_a_superuser_whose_status_was_removed_meanwhile_is_refused(owner, agent):
+@pytest.mark.requirement("ACC-019")
+@pytest.mark.parametrize("status", ["is_active", "is_staff", "is_superuser"])
+def test_a_superuser_whose_status_was_removed_meanwhile_is_refused(owner, agent, status):
     target = signed_in(agent)
+    User.objects.filter(pk=owner.pk).update(**{status: False})
     with pytest.raises(PermissionDenied):
-        User.objects.filter(pk=owner.pk).update(is_superuser=False)
         session_list.end_account_sessions(actor=owner, account_id=agent.pk, reason="Leaving")
     assert row_of(target).ended_at is None
+    assert not AuditEvent.objects.filter(action=session_list.ACTION).exists()
 
 
 def test_the_scheduled_jobs_account_has_no_end_sessions(owner):
@@ -709,6 +794,7 @@ def test_an_unknown_account_is_not_found(owner):
         session_list.end_account_sessions(actor=owner, account_id=987654, reason="x")
 
 
+@pytest.mark.requirement("ACC-020")
 def test_the_reason_is_required_by_the_service_too(owner, agent):
     with pytest.raises(ValidationError):
         session_list.end_account_sessions(actor=owner, account_id=agent.pk, reason=" ")
