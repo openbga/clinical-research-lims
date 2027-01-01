@@ -961,6 +961,42 @@ REQUIREMENTS = {
         "Retained specimens",
         "Resolving a shipment discrepancy requires a reason and preserves the recipient’s reply.",
     ),
+    "RET-041": (
+        "Retained specimens",
+        "A withdrawal notice requires the visit’s participant code and a date no later than today.",
+    ),
+    "RET-042": (
+        "Retained specimens",
+        "Competing withdrawal notices for one participant leave one pending notice and one "
+        "audit event, even for different dates.",
+    ),
+    "RET-043": (
+        "Retained specimens",
+        "After closeout, a site can report a withdrawal and the laboratory can issue an "
+        "instruction limited to that participant.",
+    ),
+    "RET-044": (
+        "Retained specimens",
+        "Reviewing a withdrawal notice requires a study manager or supervisor role and "
+        "current access to the notice’s study.",
+    ),
+    "RET-045": (
+        "Retained specimens",
+        "Closing a withdrawal notice without an instruction requires a reason the site cannot see.",
+    ),
+    "RET-046": (
+        "Retained specimens",
+        "Competing decisions on one withdrawal notice save one response and one review event.",
+    ),
+    "RET-047": (
+        "Retained specimens",
+        "If the audit fails, the site can retry the withdrawal without leaving a duplicate notice.",
+    ),
+    "RET-048": (
+        "Retained specimens",
+        "A failed review audit leaves the withdrawal notice pending for retry and saves "
+        "no disposition instruction.",
+    ),
     "MSK-001": (
         "Result masking",
         "Only personal accounts with the right role, study access and masking capability can "

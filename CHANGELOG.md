@@ -4,6 +4,14 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
+## January 2027 (2027-01-01)
+
+### Low impact
+
+- **Changed:** Trace tests for consent withdrawal notices (2027-01-01)
+
+  The requirement report lists tests for competing withdrawal notices, who can review them and retries after an audit failure.
+
 ## December 2026 (2026-12-14 to 2026-12-31)
 
 ### High impact
