@@ -24,7 +24,7 @@ from django.test import Client as HttpClient
 from django.urls import resolve, reverse
 
 from accounts import compromised, mfa_views, security_notices
-from accounts.models import User
+from accounts.models import AccountSession, CompromisedPassword, SignInEvent, User
 from core.models import AuditEvent, Lab, LabContact
 from jobs import outbox
 from jobs.models import Notice, NoticeStatus, NotSentReason
@@ -435,6 +435,7 @@ def mark(owner, person, committed):
     return compromised.open_mark(person.pk)
 
 
+@pytest.mark.requirement("ACC-032")
 def test_a_compromised_mark_is_noticed_with_what_to_do_next(owner, person, committed, settings):
     settings.ACCOUNT_LOGIN_BY_CODE_ENABLED = True
     marked = mark(owner, person, committed)
@@ -453,18 +454,74 @@ def test_a_compromised_mark_is_noticed_with_what_to_do_next(owner, person, commi
         'Your password no longer signs you in. Choose a new one with "Forgot your password?" on '
         'the sign-in page, or choose "Email me a sign-in code" and then a new password.'
     ) in sent.body
-    assert "Typed into a look-alike page" not in sent.body  # the reason stays in the audit
+    assert "Typed into a look-alike page" not in sent.subject + sent.body
     assert PASSWORD not in sent.body and owner.username not in sent.body
 
 
+@pytest.mark.requirement("ACC-032")
 def test_a_marked_account_with_a_second_factor_is_told_to_sign_in_with_it(owner, person, committed):
     enrol(person)
     mark(owner, person, committed)
-    body = only_mail().body
+    sent = only_mail()
+    assert sent.to == [person.email]
+    assert "Typed into a look-alike page" not in sent.subject + sent.body
     assert (
         "Sign in with your password and your second sign-in factor: you will be asked to choose "
         "a new password before anything else."
-    ) in body
+    ) in sent.body
+
+
+@pytest.mark.requirement("ACC-033")
+@pytest.mark.django_db(transaction=True)
+def test_failed_security_notice_rolls_back_the_mark_and_allows_retry(owner, person, monkeypatch):
+    for _ in range(2):
+        browser_for(person, reauthenticated=False)
+    sessions = AccountSession.objects.filter(user=person)
+    ids = list(sessions.order_by("pk").values_list("pk", flat=True))
+    assert len(ids) == 2
+    marks = CompromisedPassword.objects.filter(user=person)
+    events = AuditEvent.objects.filter(action=compromised.ACTION)
+    sign_outs = SignInEvent.objects.filter(user=person, kind=SignInEvent.Kind.SIGNED_OUT)
+    drawn = compromised.drawn_password(person)
+    record = security_notices.record
+
+    def submit():
+        return compromised.mark_compromised(
+            actor=owner, account_id=person.pk, reason="Reported exposure", drawn=drawn
+        )
+
+    def fail_after_recording(*args, **kwargs):
+        notice = record(*args, **kwargs)
+        assert notice.data["mark"] == marks.get().pk == events.get().after["mark"]
+        assert sign_outs.count() == 2
+        assert mail.outbox == []
+        raise RuntimeError("Notice unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(security_notices, "record", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Notice unavailable"):
+            submit()
+
+    assert not marks.exists() and not events.exists()
+    assert sessions.filter(ended_at__isnull=True, ending="").count() == 2
+    assert not sign_outs.exists()
+    assert not Notice.objects.exists() and mail.outbox == []
+
+    result = submit()
+    assert marks.get() == result.mark
+    assert events.get().after == {
+        "mark": result.mark.pk,
+        "sessions": [str(pk) for pk in ids],
+        "count": 2,
+    }
+    ending = AccountSession.Ending.MARKED_COMPROMISED
+    assert sessions.filter(ended_at__isnull=False, ending=ending).count() == 2
+    assert list(sign_outs.order_by("session").values_list("session", "ending")) == [
+        (pk, ending) for pk in ids
+    ]
+    notice = notice_of(person)
+    assert notice.data["mark"] == result.mark.pk and notice.status == NoticeStatus.SENT
+    assert only_mail().to == [person.email]
 
 
 def test_a_mark_lifted_before_sending_says_a_new_password_was_chosen(owner, person):

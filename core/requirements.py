@@ -101,6 +101,43 @@ REQUIREMENTS = {
         "If the audit fails, End sessions leaves sessions and sign-in history unchanged. "
         "A retry records one sign-out per ended session.",
     ),
+    "ACC-026": (
+        "Accounts and access",
+        "Only an active superuser with staff status can mark a password as compromised.",
+    ),
+    "ACC-027": (
+        "Accounts and access",
+        "Marking a password as compromised in account administration requires a reason "
+        "and confirmation of the superuser’s identity.",
+    ),
+    "ACC-028": (
+        "Accounts and access",
+        "A superuser cannot mark their own password, a shared demo password, an unusable "
+        "password or one already marked as compromised.",
+    ),
+    "ACC-029": (
+        "Accounts and access",
+        "Changing the password after the superuser opens the page invalidates the pending mark.",
+    ),
+    "ACC-030": (
+        "Accounts and access",
+        "Marking a password as compromised ends the account’s active sessions and records "
+        "the superuser, reason, mark and session IDs in one audit event.",
+    ),
+    "ACC-031": (
+        "Accounts and access",
+        "A password marked as compromised is insufficient on its own to sign in.",
+    ),
+    "ACC-032": (
+        "Accounts and access",
+        "The email about a compromised password tells the account holder how to change it "
+        "and omits the superuser’s reason.",
+    ),
+    "ACC-033": (
+        "Accounts and access",
+        "If recording the security notice fails, the mark, session endings, sign-out history "
+        "and audit event roll back. A retry records one mark and one notice.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
