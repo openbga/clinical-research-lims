@@ -286,8 +286,8 @@ REQUIREMENTS = {
     ),
     "ACC-065": (
         "Accounts and access",
-        "If recording the removal notice fails, the app and codes remain in place. "
-        "A retry removes both with one audit event and one notice.",
+        "If recording the removal notice fails, the app and codes remain in place and "
+        "no success message appears. A retry removes both with one audit event and one notice.",
     ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),

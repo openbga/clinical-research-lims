@@ -449,6 +449,7 @@ def test_failed_notice_rolls_back_own_app_removal_and_allows_retry(person, monke
     browser = browser_for(person)
     url = reverse("mfa_deactivate_totp")
     record = security_notices.record
+    failure = RuntimeError("Notice unavailable")
 
     def removed_ids():
         return {a["authenticator_id"] for a in events.get().before["authenticators"]}
@@ -459,12 +460,14 @@ def test_failed_notice_rolls_back_own_app_removal_and_allows_retry(person, monke
         assert not factors.exists()
         assert removed_ids() == original.keys()
         assert mail.outbox == []
-        raise RuntimeError("Notice unavailable")
+        raise failure
 
     with monkeypatch.context() as patch:
         patch.setattr(security_notices, "record", fail_after_recording)
-        with pytest.raises(RuntimeError, match="Notice unavailable"):
-            browser.post(url)
+        # Let the client keep the failed response's cookies, including any queued message.
+        patch.setattr(browser, "raise_request_exception", False)
+        failed = browser.post(url)
+    assert failed.status_code == 500 and failed.exc_info[1] is failure
 
     assert dict(factors.values_list("pk", "data")) == original
     assert not events.exists() and not Notice.objects.exists() and mail.outbox == []
