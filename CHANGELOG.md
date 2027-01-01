@@ -16,6 +16,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for competing withdrawal notices, who can review them and retries after an audit failure.
 
+- **Changed:** Trace tests for portal access changes (2027-01-01)
+
+  The requirement report lists tests for portal site access, expiry, stale edits and retries after an audit failure.
+
 ## December 2026 (2026-12-14 to 2026-12-31)
 
 ### High impact
