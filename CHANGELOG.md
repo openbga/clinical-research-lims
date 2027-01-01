@@ -8,6 +8,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Trace tests for authenticator removal (2027-01-01)
+
+  The requirement report lists tests for who can remove an authenticator in account administration, what gets audited and who receives an email.
+
 - **Changed:** Trace tests for capability end dates (2027-01-01)
 
   The requirement report lists tests for setting and clearing end dates on direct grants and retrying changes after an audit failure.

@@ -362,6 +362,7 @@ def test_a_post_without_reauthentication_changes_nothing(person, committed, name
 # --- removed by a superuser in the account administration ---------------------------------------
 
 
+@pytest.mark.requirement("ACC-053")
 @pytest.mark.parametrize(
     ("kind", "subject", "line"),
     [
@@ -404,6 +405,7 @@ def test_a_superuser_removal_is_noticed_as_by_an_administrator(
     assert event.actor == owner and event.before["authenticator_id"] == factor.pk
 
 
+@pytest.mark.requirement("ACC-051")
 @pytest.mark.confirmation
 def test_a_removal_refused_by_the_superusers_confirmation_records_no_notice(
     owner, person, committed
@@ -419,6 +421,47 @@ def test_a_removal_refused_by_the_superusers_confirmation_records_no_notice(
     assert response.status_code == 200
     assert Authenticator.objects.filter(pk=factor.pk).exists()
     assert not Notice.objects.exists() and mail.outbox == []
+
+
+@pytest.mark.requirement("ACC-055")
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("kind", ["totp", "recovery_codes"])
+def test_failed_notice_rolls_back_authenticator_removal_and_allows_retry(
+    owner, person, client, kind, monkeypatch
+):
+    enrol(person)
+    factors = Authenticator.objects.filter(user=person)
+    factor = factors.get(type=kind)
+    kept = factors.exclude(pk=factor.pk).get()
+    events = AuditEvent.objects.filter(action="account.authenticator_removed")
+    client.force_login(owner)
+    url = reverse("admin:mfa_authenticator_delete", args=[factor.pk])
+    record = security_notices.record
+
+    def fail_after_recording(*args, **kwargs):
+        notice = record(*args, **kwargs)
+        assert notice.data["types"] == [kind]
+        assert factors.get() == kept
+        assert events.get().before["authenticator_id"] == factor.pk
+        assert mail.outbox == []
+        raise RuntimeError("Notice unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(security_notices, "record", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Notice unavailable"):
+            client.post(url, {"post": "yes"})
+
+    assert set(factors) == {factor, kept}
+    assert not events.exists()
+    assert not Notice.objects.exists() and mail.outbox == []
+
+    assert client.post(url, {"post": "yes"}).status_code == 302
+    assert factors.get() == kept
+    assert events.get().before["authenticator_id"] == factor.pk
+    notice = notice_of(person)
+    assert notice.events == ["authenticator_removed"] and notice.data["types"] == [kind]
+    assert notice.status == NoticeStatus.SENT
+    assert only_mail().to == [person.email]
 
 
 # --- password marked as compromised -------------------------------------------------------------

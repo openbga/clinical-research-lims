@@ -463,6 +463,7 @@ def test_marking_a_password_compromised_asks(owner, person):
     assert CompromisedPassword.objects.filter(user=person, lifted_at=None).exists()
 
 
+@pytest.mark.requirement("ACC-051")
 def test_removing_an_authenticator_asks(owner, person):
     with_authenticator(person)
     authenticator = Authenticator.objects.get(user=person, type="totp")
