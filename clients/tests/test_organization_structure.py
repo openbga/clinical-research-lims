@@ -1,12 +1,18 @@
 """C1 organization type, parent and account owner; C3 contact responsibilities and tap-to-call;
 C4 portal access (linked contact and scope)."""
 
+from datetime import UTC, datetime, time, timedelta
+
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
+from django.test import override_settings
 from django.urls import reverse
 
-from clients.models import Client, ClientContact, PortalAccess
+from accounts.grant_ends import TransactionTime, later_today
+from clients import services
+from clients.models import Client, ClientContact, ClientSite, PortalAccess
+from clients.portal import portal_contacts, portal_sites
 from clients.services import (
     add_contact,
     create_client,
@@ -16,7 +22,7 @@ from clients.services import (
 )
 from core.models import AuditEvent
 
-from .conftest import PASSWORD, READ_ONLY
+from .conftest import MANAGERS, PASSWORD, READ_ONLY
 
 pytestmark = pytest.mark.django_db
 
@@ -243,7 +249,10 @@ def portal_account(make_user, clinic):
     return make_user("portal", client=clinic)
 
 
-def test_portal_access_set_then_changed_with_reason_and_audit(manager, portal_account, pat):
+@pytest.mark.requirement("ACC-042", "ACC-044")
+@pytest.mark.parametrize("role", MANAGERS)
+def test_portal_access_set_then_changed_with_reason_and_audit(make_user, role, portal_account, pat):
+    manager = make_user("manager", role)
     access = set_portal_access(
         actor=manager,
         user_id=portal_account.pk,
@@ -272,6 +281,7 @@ def test_portal_access_set_then_changed_with_reason_and_audit(manager, portal_ac
     )
     events = AuditEvent.objects.filter(action="portal_access.set").order_by("occurred_at")
     assert [e.reason for e in events] == ["", "Contact left"]
+    assert all(e.actor == manager and e.object_id == str(access.pk) for e in events)
     assert events[1].before["contact"] == pat.pk and events[1].after["contact"] is None
     assert events[1].after["client"] == portal_account.client_id
     assert PortalAccess.objects.get().revision == 2
@@ -304,6 +314,7 @@ def test_portal_access_refuses_stale_and_unchanged(manager, portal_account):
         )
 
 
+@pytest.mark.requirement("ACC-043")
 def test_portal_access_refuses_contact_of_another_organization(manager, portal_account, hospital):
     stranger = ClientContact.objects.create(client=hospital, name="Other", phone="555-0109")
     with pytest.raises(ValidationError) as exc:
@@ -312,11 +323,30 @@ def test_portal_access_refuses_contact_of_another_organization(manager, portal_a
             user_id=portal_account.pk,
             expected_client_id=portal_account.client_id,
             contact=stranger,
+            whole_organization=True,
         )
     assert "contact" in exc.value.message_dict
     assert not PortalAccess.objects.exists()
+    assert not AuditEvent.objects.filter(action="portal_access.set").exists()
 
 
+@pytest.mark.requirement("ACC-043")
+def test_portal_access_refuses_a_foreign_site_among_local_sites(manager, portal_account, hospital):
+    local = ClientSite.objects.create(client=portal_account.client, name="North")
+    other = ClientSite.objects.create(client=hospital, name="West")
+    with pytest.raises(ValidationError) as exc:
+        set_portal_access(
+            actor=manager,
+            user_id=portal_account.pk,
+            expected_client_id=portal_account.client_id,
+            sites=[local, other],
+        )
+    assert "sites" in exc.value.message_dict
+    assert not PortalAccess.objects.exists()
+    assert not AuditEvent.objects.filter(action="portal_access.set").exists()
+
+
+@pytest.mark.requirement("ACC-042")
 def test_portal_access_is_for_portal_accounts_and_client_managers(
     make_user, manager, portal_account
 ):
@@ -328,7 +358,7 @@ def test_portal_access_is_for_portal_accounts_and_client_managers(
             expected_client_id=staff.client_id,
             whole_organization=True,
         )
-    for role in READ_ONLY:
+    for role in (*READ_ONLY, "study_manager", "data_manager"):
         with pytest.raises(PermissionDenied):
             set_portal_access(
                 actor=make_user(f"r-{role}", role),
@@ -343,6 +373,106 @@ def test_portal_access_is_for_portal_accounts_and_client_managers(
             expected_client_id=portal_account.client_id,
             whole_organization=True,
         )
+    assert not PortalAccess.objects.exists()
+    assert not AuditEvent.objects.filter(action="portal_access.set").exists()
+
+
+@pytest.mark.requirement("ACC-045")
+def test_changing_only_the_last_day_blocks_a_stale_site_edit(manager, portal_account, clinic):
+    north = ClientSite.objects.create(client=clinic, name="North")
+    west = ClientSite.objects.create(client=clinic, name="West")
+    account = dict(actor=manager, user_id=portal_account.pk, expected_client_id=clinic.pk)
+    original = set_portal_access(**account, sites=[north])
+    dated = set_portal_access(
+        **account,
+        sites=[north],
+        last_day=later_today() + timedelta(days=5),
+        expected_revision=original.revision,
+        reason="Temporary access",
+    )
+    with pytest.raises(ValidationError, match="changed"):
+        set_portal_access(
+            **account, sites=[west], expected_revision=original.revision, reason="Site changed"
+        )
+    original.refresh_from_db()
+    assert original.revision == 2
+    assert dated.ends_at is not None and original.ends_at == dated.ends_at
+    assert list(portal_sites(portal_account)) == [north]
+    assert AuditEvent.objects.filter(action="portal_access.set").count() == 2
+
+
+@pytest.mark.requirement("ACC-046")
+@pytest.mark.parametrize("whole", [True, False], ids=["organization", "listed-sites"])
+def test_portal_scope_at_the_expiry_instant(manager, portal_account, clinic, pat, whole):
+    site = ClientSite.objects.create(client=clinic, name="North")
+    local = ClientContact.objects.create(client=clinic, name="North desk", phone="555-0101")
+    local.sites.add(site)
+    access = set_portal_access(
+        actor=manager,
+        user_id=portal_account.pk,
+        expected_client_id=clinic.pk,
+        whole_organization=whole,
+        sites=[] if whole else [site],
+        last_day=later_today() + timedelta(days=1),
+    )
+    assert list(portal_sites(portal_account)) == [site]
+    assert set(portal_contacts(portal_account)) == {pat, local}
+
+    # The database clock used for access checks is fixed throughout this test transaction.
+    PortalAccess.objects.filter(pk=access.pk).update(ends_at=TransactionTime())
+    assert not portal_sites(portal_account).exists()
+    assert list(portal_contacts(portal_account)) == [pat]
+
+
+@pytest.mark.requirement("ACC-047")
+@override_settings(TIME_ZONE="UTC")
+def test_failed_portal_audit_preserves_sites_and_expiry_for_retry(
+    manager, portal_account, clinic, monkeypatch
+):
+    north = ClientSite.objects.create(client=clinic, name="North")
+    west = ClientSite.objects.create(client=clinic, name="West")
+    account = dict(actor=manager, user_id=portal_account.pk, expected_client_id=clinic.pk)
+    day = later_today() + timedelta(days=5)
+    access = set_portal_access(**account, sites=[north], last_day=day)
+    old_end = datetime.combine(day + timedelta(days=1), time.min, tzinfo=UTC)
+    new_end = old_end + timedelta(days=1)
+    change = dict(
+        **account,
+        sites=[west],
+        last_day=day + timedelta(days=1),
+        expected_revision=access.revision,
+        reason="Cover the west site",
+    )
+    events = AuditEvent.objects.filter(action="portal_access.set")
+    initial = events.get()
+    record_event = services.record_event
+
+    def interrupt(**kwargs):
+        record_event(**kwargs)
+        assert events.count() == 2
+        assert list(portal_sites(portal_account)) == [west]
+        assert PortalAccess.objects.get(pk=access.pk).ends_at == new_end
+        raise RuntimeError("Audit interrupted")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(services, "record_event", interrupt)
+        with pytest.raises(RuntimeError, match="Audit interrupted"):
+            set_portal_access(**change)
+
+    access.refresh_from_db()
+    assert access.revision == 1 and access.ends_at == old_end
+    assert list(portal_sites(portal_account)) == [north]
+    assert events.get() == initial
+
+    set_portal_access(**change)
+    access.refresh_from_db()
+    assert access.revision == 2 and access.ends_at == new_end
+    assert list(portal_sites(portal_account)) == [west]
+    event = events.exclude(pk=initial.pk).get()
+    assert event.actor == manager and event.reason == change["reason"]
+    assert event.object_id == str(access.pk) and event.after["user"] == portal_account.pk
+    assert event.before["sites"] == [north.pk] and event.before["ends_at"] == old_end.isoformat()
+    assert event.after["sites"] == [west.pk] and event.after["ends_at"] == new_end.isoformat()
 
 
 def test_portal_access_page(client, make_user, manager, portal_account, pat, hospital):

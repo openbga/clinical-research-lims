@@ -175,6 +175,33 @@ REQUIREMENTS = {
         "If the audit fails when replacing a direct grant, the original grant and its end "
         "remain in force. Retrying the same edit records one change.",
     ),
+    "ACC-042": (
+        "Accounts and access",
+        "Only administrators, supervisors and client services staff can set portal access.",
+    ),
+    "ACC-043": (
+        "Accounts and access",
+        "The linked contact and every site on a portal grant must belong to the account’s "
+        "organization.",
+    ),
+    "ACC-044": (
+        "Accounts and access",
+        "Changing portal access requires a reason and records who made the change and why.",
+    ),
+    "ACC-045": (
+        "Accounts and access",
+        "Changing only the last day of portal access invalidates a pending change to its sites.",
+    ),
+    "ACC-046": (
+        "Accounts and access",
+        "At expiry, the portal account can no longer see sites and can see only contacts "
+        "who serve the whole organization.",
+    ),
+    "ACC-047": (
+        "Accounts and access",
+        "If the audit fails, the original portal sites and expiry stay in force. "
+        "Retrying the same edit records one change.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
