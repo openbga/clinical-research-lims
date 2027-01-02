@@ -8,6 +8,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
 ### Low impact
 
+- **Changed:** Trace tests for changes to session limits (2027-01-02)
+
+  The requirement report lists tests for who can change session limits, when changes take effect and what happens if the audit fails.
+
 - **Changed:** Trace tests for signing out other sessions (2027-01-02)
 
   The requirement report lists tests for which sessions you can see and sign out, including what happens if the audit fails.
