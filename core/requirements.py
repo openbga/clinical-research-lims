@@ -350,6 +350,41 @@ REQUIREMENTS = {
         "On a shared demonstration account, Sign-in history shows the browser and address "
         "only for the current session.",
     ),
+    "ACC-079": (
+        "Accounts and access",
+        "Where you are signed in lists only the signed-in account’s open, unexpired sessions.",
+    ),
+    "ACC-080": (
+        "Accounts and access",
+        "Signing out one other session ends only the selected session. Its browser returns "
+        "to sign-in at the next request.",
+    ),
+    "ACC-081": (
+        "Accounts and access",
+        "Signing out of all other sessions includes new sign-ins since the page opened "
+        "and keeps the current session open.",
+    ),
+    "ACC-082": (
+        "Accounts and access",
+        "Trying to sign out another account’s session gives the same response as an ended "
+        "session and records no sign-out.",
+    ),
+    "ACC-083": (
+        "Accounts and access",
+        "On a shared demonstration account, visitors cannot see other sessions’ details "
+        "or sign them out.",
+    ),
+    "ACC-084": (
+        "Accounts and access",
+        "The audit event for signing out another session identifies the account holder "
+        "and session without the browser or address.",
+    ),
+    "ACC-085": (
+        "Accounts and access",
+        "If the audit fails when signing out one or all other sessions, sessions and "
+        "sign-in history stay unchanged. Retrying records one sign-out per ended session "
+        "and one audit event.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),

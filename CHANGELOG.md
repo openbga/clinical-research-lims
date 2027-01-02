@@ -4,9 +4,13 @@
 
 Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
-## January 2027 (2027-01-01)
+## January 2027 (2027-01-01 to 2027-01-02)
 
 ### Low impact
+
+- **Changed:** Trace tests for signing out other sessions (2027-01-02)
+
+  The requirement report lists tests for which sessions you can see and sign out, including what happens if the audit fails.
 
 - **Changed:** Trace tests for authenticator removal (2027-01-01)
 

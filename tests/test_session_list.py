@@ -208,6 +208,7 @@ def test_browser_labels(agent_text, label):
 # The page
 
 
+@pytest.mark.requirement("ACC-079")
 def test_the_page_lists_the_accounts_open_sessions_this_browser_first(agent):
     first = signed_in(agent, HTTP_USER_AGENT=FIREFOX, REMOTE_ADDR="198.51.100.1")
     second = signed_in(agent, HTTP_USER_AGENT=SAFARI_PHONE, REMOTE_ADDR="198.51.100.2")
@@ -224,6 +225,7 @@ def test_the_page_lists_the_accounts_open_sessions_this_browser_first(agent):
     )
 
 
+@pytest.mark.requirement("ACC-079")
 def test_the_page_leaves_out_ended_and_expired_sessions_and_other_accounts(agent, other_agent):
     me = signed_in(agent)
     ended = signed_in(agent)
@@ -243,6 +245,7 @@ def test_the_page_leaves_out_ended_and_expired_sessions_and_other_accounts(agent
     assert row_of(foreign).ended_at is None
 
 
+@pytest.mark.requirement("ACC-079")
 def test_a_client_portal_account_has_the_page_too(portal):
     first = signed_in(portal)
     second = signed_in(portal)
@@ -256,6 +259,7 @@ def test_the_user_menu_links_to_the_page(agent, portal):
         assert 'href="/account/sessions/"' in signed_in(user).get(PAGE).content.decode()
 
 
+@pytest.mark.requirement("ACC-079")
 def test_signed_out_visitors_are_sent_to_sign_in():
     for method, url in (
         ("get", PAGE),
@@ -279,8 +283,10 @@ def test_sign_out_addresses_accept_only_post(agent):
 # Signing out one other session
 
 
+@pytest.mark.requirement("ACC-080")
 def test_signing_out_another_session_ends_it_and_its_browser_is_told(agent):
     me = signed_in(agent)
+    unselected = signed_in(agent)
     other = signed_in(agent, REMOTE_ADDR="198.51.100.4", HTTP_USER_AGENT=FIREFOX)
     target = row_of(other)
     response = me.post(f"/account/sessions/{target.pk}/sign-out/")
@@ -289,12 +295,14 @@ def test_signing_out_another_session_ends_it_and_its_browser_is_told(agent):
     target.refresh_from_db()
     assert target.ending == Ending.SIGNED_OUT_ELSEWHERE and target.ended_at is not None
     assert row_of(me).ended_at is None
+    assert row_of(unselected).ended_at is None
     landed = other.get("/")
     assert landed.status_code == 302 and landed["Location"].startswith(reverse("account_login"))
     notices = [str(m) for m in other.get(reverse("account_login")).context["messages"]]
     assert notices == [sessions.ENDED_BY_MESSAGES[Ending.SIGNED_OUT_ELSEWHERE]]
 
 
+@pytest.mark.requirement("ACC-084")
 def test_the_ending_is_audited_without_the_browser_or_the_address(agent):
     me = signed_in(agent)
     other = signed_in(agent, REMOTE_ADDR="198.51.100.5", HTTP_USER_AGENT=FIREFOX)
@@ -326,6 +334,7 @@ def test_the_sign_in_log_records_the_ending_once_it_commits(
     assert not any("198.51.100.6" in line for line in lines)
 
 
+@pytest.mark.requirement("ACC-082")
 def test_a_session_of_another_account_is_refused_like_one_that_ended(agent, other_agent):
     me = signed_in(agent)
     foreign = signed_in(other_agent)
@@ -334,10 +343,14 @@ def test_a_session_of_another_account_is_refused_like_one_that_ended(agent, othe
     assert messages_of(page) == [session_list.NOT_OPEN]
     target.refresh_from_db()
     assert target.ended_at is None and target.ending == ""
+    assert not SignInEvent.objects.filter(
+        session=target.pk, kind=SignInEvent.Kind.SIGNED_OUT
+    ).exists()
     assert not AuditEvent.objects.filter(action=session_list.ACTION).exists()
     assert foreign.get("/").status_code == 200
 
 
+@pytest.mark.requirement("ACC-082")
 def test_a_session_that_ended_meanwhile_changes_nothing(agent):
     me = signed_in(agent)
     other = signed_in(agent)
@@ -362,6 +375,7 @@ def test_a_session_past_a_limit_ends_as_expired_not_as_signed_out(agent):
     assert not AuditEvent.objects.filter(action=session_list.ACTION).exists()
 
 
+@pytest.mark.requirement("ACC-080")
 def test_the_session_in_use_is_not_signed_out_here(agent):
     me = signed_in(agent)
     mine = row_of(me)
@@ -392,6 +406,7 @@ def test_a_browser_whose_session_ended_cannot_sign_out_others(agent):
 # Signing out every other session
 
 
+@pytest.mark.requirement("ACC-081")
 def test_signing_out_all_others_keeps_this_one_and_names_those_opened_later(agent):
     me = signed_in(agent)
     shown = signed_in(agent)
@@ -411,6 +426,7 @@ def test_signing_out_all_others_keeps_this_one_and_names_those_opened_later(agen
     assert sorted(event.after["sessions"]) == sorted([str(row_of(shown).pk), str(row_of(later).pk)])
 
 
+@pytest.mark.requirement("ACC-081")
 def test_signing_out_all_others_with_none_open_changes_nothing(agent, other_agent):
     me = signed_in(agent)
     foreign = signed_in(other_agent)
@@ -443,6 +459,7 @@ def test_a_tampered_reading_time_only_changes_the_wording(agent, other_agent, dr
 # Shared demonstration accounts
 
 
+@pytest.mark.requirement("ACC-083")
 def test_a_shared_demonstration_account_sees_only_its_own_session(agent):
     User.objects.filter(pk=agent.pk).update(credentials_locked=True)
     other = signed_in(agent, REMOTE_ADDR="198.51.100.30", HTTP_USER_AGENT=FIREFOX)
@@ -458,6 +475,7 @@ def test_a_shared_demonstration_account_sees_only_its_own_session(agent):
     assert row_of(other).ended_at is None
 
 
+@pytest.mark.requirement("ACC-083")
 def test_a_shared_demonstration_account_cannot_sign_out_other_visitors(agent):
     User.objects.filter(pk=agent.pk).update(credentials_locked=True)
     other = signed_in(agent)
@@ -472,6 +490,7 @@ def test_a_shared_demonstration_account_cannot_sign_out_other_visitors(agent):
     assert not AuditEvent.objects.filter(action=session_list.ACTION).exists()
 
 
+@pytest.mark.requirement("ACC-083")
 def test_an_account_locked_after_the_page_opened_is_refused_as_held(agent):
     me = signed_in(agent)
     other = signed_in(agent)
@@ -480,6 +499,58 @@ def test_an_account_locked_after_the_page_opened_is_refused_as_held(agent):
     page = follow(me, me.post("/account/sessions/others/sign-out/", {"drawn_at": ""}))
     assert messages_of(page) == [session_list.LOCKED_REFUSAL]
     assert row_of(other).ended_at is None
+
+
+# Audit and sign-in history for both actions
+
+
+@pytest.mark.requirement("ACC-085")
+@pytest.mark.parametrize("all_others", [False, True], ids=["one", "all"])
+def test_failed_self_sign_out_audit_rolls_back_and_allows_retry(portal, all_others, monkeypatch):
+    current = row_of(signed_in(portal)).pk
+    first, second = sorted(row_of(signed_in(portal)).pk for _ in range(2))
+    targets = [first, second] if all_others else [second]
+    rows = AccountSession.objects.filter(user=portal)
+    history = SignInEvent.objects.filter(user=portal)
+    original = list(history.order_by("pk").values())
+    sign_outs = history.filter(kind=SignInEvent.Kind.SIGNED_OUT)
+    events = AuditEvent.objects.filter(action=session_list.ACTION)
+
+    def submit():
+        if all_others:
+            return session_list.sign_out_others(actor=portal, current=current).ids
+        return session_list.sign_out_other(actor=portal, current=current, session_id=second)
+
+    def fail_after_audit(**kwargs):
+        record_event(**kwargs)
+        assert events.get().actor == portal
+        assert sign_outs.count() == len(targets)
+        raise RuntimeError("Audit unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("core.audit.record_event", fail_after_audit)
+        with pytest.raises(RuntimeError, match="Audit unavailable"):
+            submit()
+
+    assert rows.filter(ended_at__isnull=True, ending="").count() == 3
+    assert list(history.order_by("pk").values()) == original
+    assert not events.exists()
+
+    ids = [str(pk) for pk in targets]
+    assert submit() == ids
+    ended = rows.filter(ended_at__isnull=False, ending=Ending.SIGNED_OUT_ELSEWHERE)
+    assert set(ended.values_list("pk", flat=True)) == set(targets)
+    assert rows.filter(ended_at__isnull=True, ending="").count() == 3 - len(targets)
+    assert list(sign_outs.order_by("session").values_list("session", "ending")) == [
+        (pk, Ending.SIGNED_OUT_ELSEWHERE) for pk in targets
+    ]
+    event = events.get()
+    assert event.actor == portal and event.object_id == str(portal.pk)
+    assert event.after == {
+        "ending": Ending.SIGNED_OUT_ELSEWHERE,
+        "sessions": ids,
+        "count": len(ids),
+    }
 
 
 # A change under way and two sessions ending each other
