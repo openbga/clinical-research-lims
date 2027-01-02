@@ -17,6 +17,7 @@ from allauth.mfa.totp.internal.auth import (
 )
 from django.core.cache import cache
 from django.db import connection, transaction
+from django.db.models.functions import Now
 from django.db.utils import DatabaseError
 from django.test import Client as BrowserClient
 from django.urls import reverse
@@ -95,6 +96,7 @@ def nothing_typed_is_stored():
 # --- Sign-ins and sign-outs --------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-072")
 def test_a_password_sign_in_and_sign_out_are_recorded_with_the_session(make_user):
     user = make_user("history-staff", "analyst")
     http = browser()
@@ -165,6 +167,7 @@ def test_a_forced_sign_in_without_recorded_steps_has_no_factor(make_user):
 # --- Failures, refusals and lockouts -----------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-073")
 def test_wrong_passwords_are_recorded_for_the_one_account_they_name(make_user):
     user = make_user("history-target", "supervisor")
     EmailAddress.objects.create(user=user, email="alias-history@example.invalid", verified=True)
@@ -183,6 +186,7 @@ def test_wrong_passwords_are_recorded_for_the_one_account_they_name(make_user):
     assert nothing_typed_is_stored()
 
 
+@pytest.mark.requirement("ACC-073")
 def test_an_identifier_naming_two_accounts_records_nothing(make_user):
     first = make_user("shared-name@example.invalid", "analyst")
     second = make_user("history-second", "analyst")
@@ -365,6 +369,7 @@ def test_a_session_an_earlier_release_starts_is_recorded_without_its_factor(make
 # --- History is never changed ------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-074")
 @pytest.mark.parametrize("statement", ["UPDATE", "DELETE"])
 def test_the_database_refuses_to_change_or_delete_an_entry(make_user, statement):
     user = make_user("history-immutable", "analyst")
@@ -395,10 +400,13 @@ def test_deleting_an_account_keeps_its_history(make_user):
 # --- The page ----------------------------------------------------------------------------------
 
 
-def test_the_page_lists_only_the_persons_own_entries_newest_first(make_user):
-    user = make_user("history-reader", "analyst")
+@pytest.mark.requirement("ACC-075")
+@pytest.mark.parametrize("superuser", [False, True], ids=["analyst", "superuser"])
+def test_the_page_lists_only_the_persons_own_entries_newest_first(make_user, superuser):
+    user = make_user("history-reader", "analyst", is_staff=superuser, is_superuser=superuser)
     other = make_user("history-stranger", "analyst")
-    sign_in(browser(), other.username, TYPED_SECRET)
+    sign_in(BrowserClient(REMOTE_ADDR="198.51.100.7"), other.username, TYPED_SECRET)
+    assert other.sign_in_events.get().address == "198.51.100.7"
     sign_in(browser(), user.username, TYPED_SECRET)
     http = browser()
     sign_in(http, user.username)
@@ -406,6 +414,9 @@ def test_the_page_lists_only_the_persons_own_entries_newest_first(make_user):
     assert page.status_code == 200
     assert page["Cache-Control"].count("no-store") == 1
     entries = page.context["entries"]
+    assert [entry.id for entry in entries] == list(
+        user.sign_in_events.order_by("-id").values_list("id", flat=True)
+    )
     assert [(entry.kind, entry.details) for entry in entries] == [
         (Kind.SIGNED_IN, "Password"),
         (Kind.FAILED, "Password not accepted"),
@@ -414,6 +425,7 @@ def test_the_page_lists_only_the_persons_own_entries_newest_first(make_user):
     assert entries[0].browser == "Firefox on Windows" and entries[0].address == "192.0.2.10"
     body = page.content.decode()
     assert "This browser" in body and "1 attempt listed below was not let through" in body
+    assert "198.51.100.7" not in body
     assert "history-stranger" not in body and TYPED_SECRET not in body
 
 
@@ -436,42 +448,71 @@ def test_the_page_localizes_the_new_password_ending(make_user, language, detail)
     assert SignInEvent.objects.get(user=user, kind=Kind.SIGNED_OUT).ending == "new_password"
 
 
+@pytest.mark.requirement("ACC-075")
 def test_a_portal_account_reads_its_own_history(make_user):
     from clients.models import Client
 
     organization = Client.objects.create(name="Example Clinic", account_number="EXCLIN")
     user = make_user("history-portal", client=organization)
+    other = make_user("history-colleague", client=organization)
+    sign_in(browser(), other.username)
+    assert other.sign_in_events.get().kind == Kind.SIGNED_IN
     http = browser()
     sign_in(http, user.username)
     page = http.get(PAGE)
     assert page.status_code == 200
     assert [entry.kind for entry in page.context["entries"]] == [Kind.SIGNED_IN]
+    assert page.context["entries"][0].id == user.sign_in_events.get().pk
 
 
+@pytest.mark.requirement("ACC-075")
 def test_the_page_needs_a_sign_in(client):
     response = client.get(PAGE)
     assert response.status_code == 302
     assert response.url.startswith(reverse("account_login"))
 
 
-def test_the_page_shows_ninety_days_and_at_most_a_hundred_entries(make_user):
+@pytest.mark.requirement("ACC-076")
+def test_the_page_excludes_older_entries_even_below_the_entry_limit(make_user):
+    user = make_user("history-window", "analyst")
+    cutoff = Now() - datetime.timedelta(days=90)
+    older, recent = [
+        user.sign_in_events.create(
+            occurred_at=cutoff + datetime.timedelta(minutes=minutes),
+            kind=Kind.FAILED,
+            factor=SignInFactor.PASSWORD,
+        )
+        for minutes in (-1, 1)
+    ]
+    http = browser()
+    sign_in(http, user.username)
+    entries = http.get(PAGE).context["entries"]
+    assert [entry.kind for entry in entries] == [Kind.SIGNED_IN, Kind.FAILED]
+    assert entries[1].id == recent.pk
+    assert user.sign_in_events.filter(pk=older.pk).exists()
+
+
+@pytest.mark.requirement("ACC-077")
+def test_the_page_shows_the_hundred_most_recent_entries_in_order(make_user):
     user = make_user("history-long", "analyst")
     with connection.cursor() as cursor:
         cursor.execute(
             "INSERT INTO accounts_signinevent (user_id, occurred_at, kind, factor, ending, "
-            "user_agent) SELECT %s, now() - interval '91 days', 'failed', 'password', '', '' "
-            "UNION ALL SELECT %s, now() - (n || ' minutes')::interval, 'failed', 'password', "
+            "user_agent) SELECT %s, now() - (n || ' minutes')::interval, 'failed', 'password', "
             "'', '' FROM generate_series(1, 120) AS n",
-            [user.pk, user.pk],
+            [user.pk],
         )
     http = browser()
     sign_in(http, user.username)
     entries = http.get(PAGE).context["entries"]
     assert len(entries) == signin_history.RECENT_LIMIT == 100
     assert entries[0].kind == Kind.SIGNED_IN
-    assert all(entry.occurred_at > entries[-1].occurred_at for entry in entries[:-1])
+    assert [entry.id for entry in entries] == list(
+        user.sign_in_events.order_by("-occurred_at").values_list("id", flat=True)[:100]
+    )
 
 
+@pytest.mark.requirement("ACC-078")
 def test_a_shared_account_sees_other_visitors_entries_without_browser_or_address(make_user):
     user = make_user("history-shared", "client_services", credentials_locked=True)
     other_visitor = browser()

@@ -317,6 +317,39 @@ REQUIREMENTS = {
         "If the audit fails, the previous second sign-in factor rule and its history stay "
         "intact. Retrying saves one revision and one audit event.",
     ),
+    "ACC-072": (
+        "Accounts and access",
+        "Sign-in history links a password sign-in and sign-out to the same session "
+        "and records when each happened.",
+    ),
+    "ACC-073": (
+        "Accounts and access",
+        "A wrong password adds a failed sign-in to history only when the username or "
+        "email address identifies exactly one account.",
+    ),
+    "ACC-074": (
+        "Accounts and access",
+        "The database refuses updates and deletions of sign-in history entries.",
+    ),
+    "ACC-075": (
+        "Accounts and access",
+        "The Sign-in history page requires a sign-in and shows only that account’s entries, "
+        "even for a superuser.",
+    ),
+    "ACC-076": (
+        "Accounts and access",
+        "The Sign-in history page shows only entries from the last 90 days. "
+        "Older entries remain in the database.",
+    ),
+    "ACC-077": (
+        "Accounts and access",
+        "The Sign-in history page lists up to 100 entries, newest first.",
+    ),
+    "ACC-078": (
+        "Accounts and access",
+        "On a shared demonstration account, Sign-in history shows the browser and address "
+        "only for the current session.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
