@@ -289,6 +289,34 @@ REQUIREMENTS = {
         "If recording the removal notice fails, the app and codes remain in place and "
         "no success message appears. A retry removes both with one audit event and one notice.",
     ),
+    "ACC-066": (
+        "Accounts and access",
+        "Only active staff with the Administrator role can change the second sign-in factor rule.",
+    ),
+    "ACC-067": (
+        "Accounts and access",
+        "An administrator without a recent identity confirmation must confirm their identity "
+        "before changing the second sign-in factor rule.",
+    ),
+    "ACC-068": (
+        "Accounts and access",
+        "Changing the second sign-in factor rule requires a reason.",
+    ),
+    "ACC-069": (
+        "Accounts and access",
+        "A stale form keeps the administrator’s input without overwriting the newer "
+        "second sign-in factor rule.",
+    ),
+    "ACC-070": (
+        "Accounts and access",
+        "Each change to the second sign-in factor rule records the administrator, reason "
+        "and previous and new settings. Saving unchanged settings adds no revision or event.",
+    ),
+    "ACC-071": (
+        "Accounts and access",
+        "If the audit fails, the previous second sign-in factor rule and its history stay "
+        "intact. Retrying saves one revision and one audit event.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),

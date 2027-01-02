@@ -576,6 +576,7 @@ def test_a_confirmation_beside_a_refused_limit_is_kept(lab_admin):
     assert http.post(url, limits_data()).status_code == 302
 
 
+@pytest.mark.requirement("ACC-067")
 def test_the_second_factor_rule_asks(lab_admin):
     http = http_for(lab_admin)
     url = reverse("second-factor-edit")
