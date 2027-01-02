@@ -422,6 +422,45 @@ REQUIREMENTS = {
         "Open sessions follow the limits for staff or the client portal from the next "
         "request after a change.",
     ),
+    "ACC-094": (
+        "Accounts and access",
+        "Once the confirmation period expires, the account holder must confirm their "
+        "identity again before adding an authenticator app.",
+    ),
+    "ACC-095": (
+        "Accounts and access",
+        "An invalid app code prevents activation and leaves no new factors, audit event or notice.",
+    ),
+    "ACC-096": (
+        "Accounts and access",
+        "If another request has already added an app, activation keeps that app "
+        "and records no further change.",
+    ),
+    "ACC-097": (
+        "Accounts and access",
+        "When activation issues recovery codes, the audit identifies the account holder "
+        "and both new factors without recording their secrets or recovery codes.",
+    ),
+    "ACC-098": (
+        "Accounts and access",
+        "Adding an app and issuing recovery codes together records one notice for the "
+        "account holder. The email describes both changes without revealing secrets or codes.",
+    ),
+    "ACC-099": (
+        "Accounts and access",
+        "Adding an app preserves existing recovery codes. The audit and notice "
+        "identify only the app as new.",
+    ),
+    "ACC-100": (
+        "Accounts and access",
+        "If the activation audit fails, the account gains no app or recovery codes "
+        "and no notice is recorded.",
+    ),
+    "ACC-101": (
+        "Accounts and access",
+        "If recording the activation notice fails, both new factors and the audit event "
+        "roll back. A retry adds both factors with one audit event and one notice.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
