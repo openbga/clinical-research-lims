@@ -230,10 +230,11 @@ def test_the_longest_session_ends_whatever_the_activity(agent):
     ]
 
 
-def test_staff_and_portal_accounts_follow_their_own_limits(agent, portal):
-    SessionLimit.objects.create(audience="portal", inactivity_minutes=5, maximum_hours=2)
-    SessionLimit.objects.create(audience="staff", inactivity_minutes=60, maximum_hours=24)
+@pytest.mark.requirement("ACC-093")
+def test_staff_and_portal_accounts_follow_their_own_limits(admin, agent, portal):
     staff_browser, portal_browser = browser_for(agent), browser_for(portal)
+    save(admin, audience="portal", inactivity_minutes=5, maximum_hours=2)
+    save(admin, audience="staff", inactivity_minutes=60, maximum_hours=24)
     age(agent, idle=timedelta(minutes=45), since=timedelta(hours=20))
     age(portal, idle=timedelta(minutes=6))
     assert staff_browser.get("/").status_code == 200
@@ -244,6 +245,7 @@ def test_staff_and_portal_accounts_follow_their_own_limits(agent, portal):
     ]
 
 
+@pytest.mark.requirement("ACC-093")
 def test_a_shortened_limit_applies_from_the_next_request(admin, agent):
     browser = browser_for(agent)
     age(agent, idle=timedelta(minutes=10))
@@ -527,6 +529,7 @@ def test_limits_never_saved_are_the_starting_values_and_reading_writes_nothing()
     assert not SessionLimit.objects.exists()
 
 
+@pytest.mark.requirement("ACC-086", "ACC-091")
 def test_the_admin_role_saves_limits_with_a_reason_and_an_audit_event(admin):
     limit, changed = save(admin)
     assert changed and limit.revision == 1
@@ -538,10 +541,58 @@ def test_the_admin_role_saves_limits_with_a_reason_and_an_audit_event(admin):
     assert changed and limit.revision == 2
     unchanged, changed = save(admin, revision=2, inactivity_minutes=20)
     assert not changed and unchanged.revision == 2
+    assert SessionLimit.objects.get(audience="staff").revision == 2
     assert AuditEvent.objects.filter(action=session_limits.ACTION).count() == 2
     assert not SessionLimit.objects.filter(audience="portal").exists()
 
 
+@pytest.mark.requirement("ACC-092", "ACC-093")
+def test_failed_audit_keeps_portal_limits_in_force_until_retry(admin, portal, monkeypatch):
+    original, _ = save(admin, audience="portal")
+    first_event = session_limits.history().get()
+    browser = browser_for(portal)
+    age(portal, idle=timedelta(minutes=10))
+    change = {
+        "audience": "portal",
+        "revision": original.revision,
+        "inactivity_minutes": 5,
+        "maximum_hours": 4,
+        "reason": "Shared portal workstations",
+    }
+    record_event = session_limits.record_event
+
+    def fail_after_recording(**kwargs):
+        record_event(**kwargs)
+        raise RuntimeError("Audit failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(session_limits, "record_event", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            save(admin, **change)
+
+    stored = SessionLimit.objects.get(audience="portal")
+    assert stored.revision == original.revision
+    assert session_limits.values(stored) == session_limits.values(original)
+    assert list(session_limits.history()) == [first_event]
+    # Checking status leaves the session idle for the next request.
+    assert browser.get(reverse("account-session")).json()["signed_in"] is True
+
+    save(admin, **change)
+    stored.refresh_from_db()
+    assert stored.revision == original.revision + 1
+    assert (stored.inactivity_minutes, stored.maximum_hours) == (5, 4)
+    events = AuditEvent.objects.filter(action=session_limits.ACTION)
+    assert events.count() == 2
+    event = events.exclude(pk=first_event.pk).get()
+    assert event.actor == admin and event.reason == change["reason"]
+    assert event.before == {"audience": "portal", "inactivity_minutes": 15, "maximum_hours": 8}
+    assert event.after == {"audience": "portal", "inactivity_minutes": 5, "maximum_hours": 4}
+    home = reverse("portal:home")
+    assert signed_out_to(browser.get(home), home)
+    assert AccountSession.objects.get(user=portal).ending == Ending.INACTIVITY
+
+
+@pytest.mark.requirement("ACC-090")
 def test_a_save_based_on_limits_changed_since_is_refused(admin):
     save(admin)
     with pytest.raises(ValidationError, match="changed after you opened this form"):
@@ -549,6 +600,15 @@ def test_a_save_based_on_limits_changed_since_is_refused(admin):
     assert SessionLimit.objects.get().inactivity_minutes == 15
 
 
+@pytest.mark.requirement("ACC-089")
+@pytest.mark.parametrize(("minutes", "hours"), [(5, 1), (60, 24)])
+def test_session_limits_accept_both_endpoints(admin, minutes, hours):
+    save(admin, inactivity_minutes=minutes, maximum_hours=hours)
+    stored = SessionLimit.objects.get(audience="staff")
+    assert (stored.inactivity_minutes, stored.maximum_hours) == (minutes, hours)
+
+
+@pytest.mark.requirement("ACC-089")
 @pytest.mark.parametrize(
     "new",
     [
@@ -567,12 +627,14 @@ def test_limits_outside_their_bounds_are_refused(admin, new):
     assert not SessionLimit.objects.exists() and not AuditEvent.objects.exists()
 
 
+@pytest.mark.requirement("ACC-088")
 def test_a_reason_is_required(admin):
     with pytest.raises(ValidationError, match="A reason is required"):
         save(admin, reason="   ")
     assert not SessionLimit.objects.exists()
 
 
+@pytest.mark.requirement("ACC-086")
 @pytest.mark.parametrize("role", OPERATIONAL)
 def test_only_the_admin_role_saves_limits(staff, role):
     with pytest.raises(PermissionDenied):
@@ -580,6 +642,7 @@ def test_only_the_admin_role_saves_limits(staff, role):
     assert not SessionLimit.objects.exists()
 
 
+@pytest.mark.requirement("ACC-086")
 def test_a_portal_account_or_a_superuser_without_the_role_cannot_save_limits(portal):
     superuser = User.objects.create_superuser("limits-owner", "owner@example.invalid", PASSWORD)
     for actor in (portal, superuser):
@@ -587,6 +650,7 @@ def test_a_portal_account_or_a_superuser_without_the_role_cannot_save_limits(por
             save(actor)
 
 
+@pytest.mark.requirement("ACC-086")
 def test_the_role_is_decided_as_the_account_stands_when_saving(admin):
     read_earlier = User.objects.get(pk=admin.pk)
     admin.groups.remove(Group.objects.get(name="admin"))
@@ -648,6 +712,7 @@ def test_the_form_saves_and_returns_to_security_settings(admin):
     assert (limit.inactivity_minutes, limit.maximum_hours, limit.revision) == (15, 8, 1)
 
 
+@pytest.mark.requirement("ACC-090")
 def test_the_form_keeps_what_was_typed_when_refused(admin):
     browser = browser_for(admin)
     form = reverse("session-limits-edit", args=["staff"])
@@ -656,11 +721,14 @@ def test_the_form_keeps_what_was_typed_when_refused(admin):
     assert response.status_code == 200
     assert "changed after you opened this form" in response.content.decode()
     assert response.context["form"]["reason"].value() == "Typed reason"
+    assert response.context["form"]["inactivity_minutes"].value() == "45"
+    assert SessionLimit.objects.get().inactivity_minutes == 15
     response = browser.post(form, form_data(inactivity_minutes="90", expected_revision="1"))
     assert response.status_code == 200 and "inactivity_minutes" in response.context["form"].errors
     assert SessionLimit.objects.get().inactivity_minutes == 15
 
 
+@pytest.mark.requirement("ACC-086")
 @pytest.mark.parametrize("role", OPERATIONAL)
 def test_the_form_is_refused_to_other_roles_before_anything_about_it(staff, role):
     browser = browser_for(staff(f"limits-page-{role}", role))
@@ -671,6 +739,7 @@ def test_the_form_is_refused_to_other_roles_before_anything_about_it(staff, role
     assert not SessionLimit.objects.exists()
 
 
+@pytest.mark.requirement("ACC-086")
 def test_the_form_is_refused_to_a_portal_account(portal):
     browser = browser_for(portal)
     assert browser.get(reverse("session-limits-edit", args=["portal"])).status_code == 403
@@ -681,6 +750,7 @@ def test_an_unknown_audience_is_not_found_for_the_admin_role(admin):
     assert browser.get(reverse("session-limits-edit", args=["everyone"])).status_code == 404
 
 
+@pytest.mark.requirement("ACC-086")
 def test_a_role_removed_after_the_form_opened_refuses_the_save(admin):
     browser = browser_for(admin)
     form = reverse("session-limits-edit", args=["staff"])

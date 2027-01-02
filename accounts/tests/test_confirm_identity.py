@@ -541,6 +541,7 @@ def limits_data(**changes):
     }
 
 
+@pytest.mark.requirement("ACC-087")
 def test_session_limits_ask(lab_admin):
     http = http_for(lab_admin)
     url = reverse("session-limits-edit", args=["staff"])
@@ -556,6 +557,7 @@ def test_session_limits_ask(lab_admin):
     assert PASSWORD not in str(event.before) + str(event.after) + str(event.reason)
 
 
+@pytest.mark.requirement("ACC-087")
 def test_session_limits_in_the_form_dialog_ask_in_the_dialog(lab_admin):
     http = http_for(lab_admin)
     url = reverse("session-limits-edit", args=["staff"])

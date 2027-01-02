@@ -385,6 +385,43 @@ REQUIREMENTS = {
         "sign-in history stay unchanged. Retrying records one sign-out per ended session "
         "and one audit event.",
     ),
+    "ACC-086": (
+        "Accounts and access",
+        "Only an active account with the administrator role can change session limits.",
+    ),
+    "ACC-087": (
+        "Accounts and access",
+        "Changing session limits in Security settings requires confirmation of the "
+        "administrator’s identity.",
+    ),
+    "ACC-088": (
+        "Accounts and access",
+        "Changing session limits requires a reason.",
+    ),
+    "ACC-089": (
+        "Accounts and access",
+        "Administrators can set the inactivity limit from 5 to 60 minutes and the "
+        "maximum session length from 1 to 24 hours.",
+    ),
+    "ACC-090": (
+        "Accounts and access",
+        "A stale form keeps the administrator’s input without overwriting newer session limits.",
+    ),
+    "ACC-091": (
+        "Accounts and access",
+        "Each change to session limits records the administrator, reason, audience and "
+        "previous and new limits. Saving unchanged limits adds no revision or audit event.",
+    ),
+    "ACC-092": (
+        "Accounts and access",
+        "If the audit fails, the previous session limits and their history stay intact. "
+        "Retrying the same edit adds one revision and one audit event.",
+    ),
+    "ACC-093": (
+        "Accounts and access",
+        "Open sessions follow the limits for staff or the client portal from the next "
+        "request after a change.",
+    ),
     "API-001": ("Read-only API", "Visit reads use the token holder’s current study access."),
     "API-002": ("Read-only API", "The visits endpoint refuses writes with a valid token."),
     "API-003": ("Read-only API", "Visit responses include container status and exclude results."),
