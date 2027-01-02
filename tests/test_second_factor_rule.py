@@ -58,6 +58,7 @@ def test_nothing_is_required_until_the_rule_is_saved():
     assert not SecondFactorRule.objects.exists()
 
 
+@pytest.mark.requirement("ACC-070")
 def test_saving_records_the_rule_before_and_after_with_the_reason():
     admin = make_user("rule_admin", "admin")
     rule, changed = second_factor.save_rule(
@@ -98,6 +99,47 @@ def test_saving_records_the_rule_before_and_after_with_the_reason():
     assert SecondFactorRule.objects.get(pk=1).revision == 1
 
 
+@pytest.mark.requirement("ACC-071")
+def test_failed_audit_preserves_the_rule_and_allows_retry(monkeypatch):
+    admin = make_user("retry_admin", "admin")
+    original, _ = second_factor.save_rule(
+        actor=admin, new={"staff": True}, expected_revision=0, reason="Cover staff."
+    )
+    first_event = second_factor.history().get()
+    change = {
+        "actor": admin,
+        "new": {"staff": True, "portal": True},
+        "expected_revision": original.revision,
+        "reason": "Include portal accounts.",
+    }
+    record_event = second_factor.record_event
+
+    def fail_after_recording(**kwargs):
+        record_event(**kwargs)
+        raise RuntimeError("Audit failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(second_factor, "record_event", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Audit failed"):
+            second_factor.save_rule(**change)
+
+    stored = SecondFactorRule.objects.get(pk=1)
+    assert stored.revision == original.revision
+    assert second_factor.values(stored) == second_factor.values(original)
+    assert list(second_factor.history()) == [first_event]
+
+    second_factor.save_rule(**change)
+    stored.refresh_from_db()
+    assert stored.revision == original.revision + 1
+    assert stored.staff and stored.portal
+    events = AuditEvent.objects.filter(action=second_factor.ACTION)
+    assert events.count() == 2
+    event = events.exclude(pk=first_event.pk).get()
+    assert event.actor == admin and event.reason == change["reason"]
+    assert event.before == second_factor.values(original)
+    assert event.after == second_factor.values(stored)
+
+
 def test_a_rule_changed_after_the_form_opened_is_not_overwritten():
     admin = make_user("stale_admin", "admin")
     second_factor.save_rule(actor=admin, new={"staff": True}, expected_revision=0, reason="One.")
@@ -113,6 +155,7 @@ def test_a_rule_changed_after_the_form_opened_is_not_overwritten():
     assert stored.staff and not stored.portal and stored.revision == 1
 
 
+@pytest.mark.requirement("ACC-066")
 @pytest.mark.parametrize(
     ("roles", "extra"),
     [(("supervisor",), {}), ((), {"is_staff": True, "is_superuser": True}), (("admin",), {})],
@@ -127,6 +170,7 @@ def test_only_an_active_administrator_saves_the_rule(roles, extra):
     assert not SecondFactorRule.objects.exists()
 
 
+@pytest.mark.requirement("ACC-066")
 def test_a_portal_account_in_the_admin_group_cannot_save_it():
     organization = Client.objects.create(name="Example Clinic")
     actor = make_user("portal_admin", "admin", client=organization)
@@ -150,6 +194,7 @@ def test_unknown_parts_are_refused(new, field):
     assert field in caught.value.error_dict
 
 
+@pytest.mark.requirement("ACC-068")
 def test_a_reason_is_required():
     admin = make_user("reasonless_admin", "admin")
     with pytest.raises(ValidationError) as caught:
@@ -238,6 +283,7 @@ def test_the_page_lists_the_rule_and_its_history(client):
     )
 
 
+@pytest.mark.requirement("ACC-066")
 def test_other_staff_and_portal_accounts_cannot_open_the_form(client):
     organization = Client.objects.create(name="Example Clinic")
     for user in (
@@ -254,6 +300,7 @@ def test_other_staff_and_portal_accounts_cannot_open_the_form(client):
     assert not SecondFactorRule.objects.exists()
 
 
+@pytest.mark.requirement("ACC-066")
 def test_the_form_saves_and_returns_to_security_settings(client):
     admin = make_user("form_admin", "admin")
     client.force_login(admin)
@@ -266,6 +313,7 @@ def test_the_form_saves_and_returns_to_security_settings(client):
     assert stored.staff and stored.roles == ["admin"] and stored.revision == 1
 
 
+@pytest.mark.requirement("ACC-069")
 def test_a_stale_form_is_refused_with_the_input_kept(client):
     admin = make_user("stale_form_admin", "admin")
     client.force_login(admin)
@@ -275,10 +323,13 @@ def test_a_stale_form_is_refused_with_the_input_kept(client):
     html = response.content.decode()
     assert "changed after you opened this form" in html
     assert "Portal too." in html
+    assert response.context["form"]["portal"].value() is True
     stored = SecondFactorRule.objects.get(pk=1)
-    assert stored.staff and not stored.portal
+    assert stored.staff and not stored.portal and stored.revision == 1
+    assert AuditEvent.objects.filter(action=second_factor.ACTION).count() == 1
 
 
+@pytest.mark.requirement("ACC-068")
 def test_a_form_without_a_reason_is_refused(client):
     admin = make_user("form_reasonless", "admin")
     client.force_login(admin)
