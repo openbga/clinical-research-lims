@@ -32,6 +32,10 @@ Changes to OpenBGA Clinical Research LIMS, grouped by month and impact.
 
   The requirement report lists tests for identity checks, audit records and retries when the removal notice cannot be recorded.
 
+- **Changed:** Trace tests for sign-in history (2027-01-01)
+
+  The requirement report lists tests for who can see sign-in history, which entries appear and how the database protects them.
+
 - **Changed:** Trace tests for the second sign-in factor rule (2027-01-01)
 
   The requirement report lists tests for who can change the rule, how changes are recorded and what happens if the audit fails.
