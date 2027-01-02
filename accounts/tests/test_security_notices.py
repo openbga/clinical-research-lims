@@ -5,6 +5,7 @@ account and the laboratory's security contact as they are then. All data is synt
 import time
 
 import pytest
+from allauth.account import app_settings as account_settings
 from allauth.account.internal.flows.login import AUTHENTICATION_METHODS_SESSION_KEY
 from allauth.mfa.models import Authenticator
 from allauth.mfa.recovery_codes.internal.auth import RecoveryCodes
@@ -163,6 +164,39 @@ def test_the_pages_that_change_factors_are_served_here_at_allauths_paths():
 # --- added by the person ------------------------------------------------------------------------
 
 
+@pytest.mark.requirement("ACC-094")
+def test_activation_requires_confirmation_again_if_it_expires_before_submit(person, committed):
+    browser = browser_for(person)
+    url = reverse("mfa_activate_totp")
+    assert browser.get(url).status_code == 200
+    session = browser.session
+    confirmation = session[AUTHENTICATION_METHODS_SESSION_KEY][-1]
+    assert confirmation["reauthenticated"] and confirmation["method"] == "password"
+    confirmation["at"] -= account_settings.REAUTHENTICATION_TIMEOUT + 1
+    session.save()
+
+    with committed():
+        response = browser.post(url, {"code": code_for(session[SECRET_SESSION_KEY])})
+    assert response.status_code == 302
+    assert response.url.split("?")[0] == reverse("account_reauthenticate")
+    assert not Authenticator.objects.filter(user=person).exists()
+    assert not AuditEvent.objects.exists() and not Notice.objects.exists() and mail.outbox == []
+
+
+@pytest.mark.requirement("ACC-095")
+def test_invalid_app_code_leaves_the_account_unchanged(person, committed):
+    browser = browser_for(person)
+    url = reverse("mfa_activate_totp")
+    assert browser.get(url).status_code == 200
+    with committed():
+        response = browser.post(url, {"code": "invalid"})
+    assert response.status_code == 200
+    assert response.context["form"].has_error("code", "incorrect_code")
+    assert not Authenticator.objects.filter(user=person).exists()
+    assert not AuditEvent.objects.exists() and not Notice.objects.exists() and mail.outbox == []
+
+
+@pytest.mark.requirement("ACC-097", "ACC-098")
 def test_adding_an_app_records_one_notice_with_both_events_and_sends_it(
     person, security_contact, committed
 ):
@@ -172,6 +206,7 @@ def test_adding_an_app_records_one_notice_with_both_events_and_sends_it(
     assert response.status_code == 302 and response.url == reverse("mfa_view_recovery_codes")
     totp = Authenticator.objects.get(user=person, type=Authenticator.Type.TOTP)
     codes = Authenticator.objects.get(user=person, type=Authenticator.Type.RECOVERY_CODES)
+    secrets = (secret, totp.data["secret"], codes.data["seed"], *codes.wrap().get_unused_codes())
 
     notice = notice_of(person)
     assert notice.events == ["authenticator_added", "recovery_codes_replaced"]
@@ -192,12 +227,7 @@ def test_adding_an_app_records_one_notice_with_both_events_and_sends_it(
         "(security@example.invalid, 555-0100) straight away." in body
     )
     assert LAB in body and SITE in body
-    assert_nothing_secret(
-        sent.subject + body + str(notice.data),
-        secret,
-        totp.data["secret"],
-        *codes.wrap().get_unused_codes(),
-    )
+    assert_nothing_secret(sent.subject + body + str(notice.data), *secrets)
 
     event = AuditEvent.objects.get(action="account.authenticator_added")
     assert event.actor == person
@@ -207,12 +237,29 @@ def test_adding_an_app_records_one_notice_with_both_events_and_sends_it(
         (totp.pk, "totp"),
         (codes.pk, "recovery_codes"),
     ]
-    assert_nothing_secret(
-        str(event.before) + str(event.after) + event.reason,
-        secret,
-        totp.data["secret"],
-        *codes.wrap().get_unused_codes(),
-    )
+    assert_nothing_secret(str(event.before) + str(event.after) + event.reason, *secrets)
+
+
+@pytest.mark.requirement("ACC-099")
+def test_adding_an_app_keeps_existing_recovery_codes(person, committed):
+    original = RecoveryCodes.activate(person)
+    unused = original.get_unused_codes()
+    browser = browser_for(person)
+    _, response = activate(browser, committed)
+    assert response.status_code == 302 and response.url == reverse("mfa_index")
+    factors = Authenticator.objects.filter(user=person)
+    app = factors.get(type=Authenticator.Type.TOTP)
+    kept = factors.get(type=Authenticator.Type.RECOVERY_CODES)
+    assert kept.pk == original.instance.pk and kept.wrap().get_unused_codes() == unused
+    event = AuditEvent.objects.get(action="account.authenticator_added")
+    assert [(a["authenticator_id"], a["type"]) for a in event.after["authenticators"]] == [
+        (app.pk, "totp")
+    ]
+    notice = notice_of(person)
+    assert notice.events == ["authenticator_added"] and notice.data["types"] == ["totp"]
+    sent = only_mail()
+    assert sent.to == [person.email] and sent.subject == SUBJECT_ADDED
+    assert "recovery codes" not in sent.body.lower()
 
 
 @pytest.mark.django_db(transaction=True)
@@ -232,30 +279,79 @@ def test_with_real_commits_allauths_message_shows_and_the_notice_is_sent(make_us
     assert only_mail().subject == SUBJECT_ADDED
 
 
+@pytest.mark.requirement("ACC-100")
 def test_a_change_that_rolls_back_leaves_no_notice(person, committed, monkeypatch):
+    failure = RuntimeError("audit store unavailable")
+
     def fail(**kwargs):
-        raise RuntimeError("audit store unavailable")
+        raise failure
 
     monkeypatch.setattr(mfa_views, "record_event", fail)
     browser = browser_for(person)
     browser.raise_request_exception = False
     _secret, response = activate(browser, committed)
-    assert response.status_code == 500
+    assert response.status_code == 500 and response.exc_info[1] is failure
     assert not Authenticator.objects.filter(user=person).exists()
+    assert not AuditEvent.objects.exists() and not Notice.objects.exists() and mail.outbox == []
+
+
+@pytest.mark.requirement("ACC-101")
+@pytest.mark.django_db(transaction=True)
+def test_failed_activation_notice_rolls_back_both_factors_and_allows_retry(person, monkeypatch):
+    browser = browser_for(person)
+    url = reverse("mfa_activate_totp")
+    factors = Authenticator.objects.filter(user=person)
+    events = AuditEvent.objects.filter(action="account.authenticator_added")
+    record = security_notices.record
+
+    def submit():
+        assert browser.get(url).status_code == 200
+        return browser.post(url, {"code": code_for(browser.session[SECRET_SESSION_KEY])})
+
+    def check_activation():
+        app = factors.get(type=Authenticator.Type.TOTP)
+        codes = factors.get(type=Authenticator.Type.RECOVERY_CODES)
+        assert {a["authenticator_id"] for a in events.get().after["authenticators"]} == {
+            app.pk,
+            codes.pk,
+        }
+        notice = notice_of(person)
+        assert notice.events == ["authenticator_added", "recovery_codes_replaced"]
+        return notice
+
+    def fail_after_recording(*args, **kwargs):
+        record(*args, **kwargs)
+        check_activation()
+        assert mail.outbox == []
+        raise RuntimeError("Notice unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(security_notices, "record", fail_after_recording)
+        with pytest.raises(RuntimeError, match="Notice unavailable"):
+            submit()
+
+    assert not factors.exists() and not events.exists()
     assert not Notice.objects.exists() and mail.outbox == []
 
+    response = submit()
+    assert response.status_code == 302 and response.url == reverse("mfa_view_recovery_codes")
+    assert check_activation().status == NoticeStatus.SENT
+    assert only_mail().to == [person.email]
 
+
+@pytest.mark.requirement("ACC-096")
 def test_an_app_added_meanwhile_is_not_added_again(person, rf, committed):
     # Added in another tab after allauth checked, before this save took the account's lock.
-    TOTP.activate(person, generate_totp_secret())
+    original = TOTP.activate(person, generate_totp_secret()).instance
     view = mfa_views.ActivateTOTPView()
     view.request = rf.post(reverse("mfa_activate_totp"))
     view.request.user = person
     with committed():
         response = view.form_valid(form=None)  # decided under the lock, before allauth's flow
     assert response.url == reverse("mfa_deactivate_totp")
-    assert Authenticator.objects.filter(user=person).count() == 1
-    assert not Notice.objects.exists() and not AuditEvent.objects.exists()
+    kept = Authenticator.objects.get(user=person)
+    assert kept.pk == original.pk and kept.data == original.data
+    assert not Notice.objects.exists() and not AuditEvent.objects.exists() and mail.outbox == []
 
 
 # --- new recovery codes -------------------------------------------------------------------------
