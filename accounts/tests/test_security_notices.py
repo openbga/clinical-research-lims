@@ -5,6 +5,7 @@ account and the laboratory's security contact as they are then. All data is synt
 import time
 
 import pytest
+from allauth.account import app_settings as account_settings
 from allauth.account.internal.flows.login import AUTHENTICATION_METHODS_SESSION_KEY
 from allauth.mfa.models import Authenticator
 from allauth.mfa.recovery_codes.internal.auth import RecoveryCodes
@@ -161,6 +162,25 @@ def test_the_pages_that_change_factors_are_served_here_at_allauths_paths():
 
 
 # --- added by the person ------------------------------------------------------------------------
+
+
+@pytest.mark.requirement("ACC-094")
+def test_activation_requires_confirmation_again_if_it_expires_before_submit(person, committed):
+    browser = browser_for(person)
+    url = reverse("mfa_activate_totp")
+    assert browser.get(url).status_code == 200
+    session = browser.session
+    confirmation = session[AUTHENTICATION_METHODS_SESSION_KEY][-1]
+    assert confirmation["reauthenticated"] and confirmation["method"] == "password"
+    confirmation["at"] -= account_settings.REAUTHENTICATION_TIMEOUT + 1
+    session.save()
+
+    with committed():
+        response = browser.post(url, {"code": code_for(session[SECRET_SESSION_KEY])})
+    assert response.status_code == 302
+    assert response.url.split("?")[0] == reverse("account_reauthenticate")
+    assert not Authenticator.objects.filter(user=person).exists()
+    assert not AuditEvent.objects.exists() and not Notice.objects.exists() and mail.outbox == []
 
 
 @pytest.mark.requirement("ACC-095")
@@ -566,7 +586,7 @@ def test_failed_notice_rolls_back_own_app_removal_and_allows_retry(person, monke
 @pytest.mark.parametrize(
     "name",
     [
-        pytest.param("mfa_activate_totp", marks=pytest.mark.requirement("ACC-094")),
+        "mfa_activate_totp",
         pytest.param("mfa_deactivate_totp", marks=pytest.mark.requirement("ACC-061")),
         pytest.param("mfa_generate_recovery_codes", marks=pytest.mark.requirement("ACC-056")),
     ],
